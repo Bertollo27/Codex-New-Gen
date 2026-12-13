@@ -1,12 +1,15 @@
-// La cornice del programma: Officina e Tavolo, l'interruttore del MODO PLASMA, le note.
+// La cornice del programma: il sigillo di navigazione (Storia, Officina, Tavolo e i loro sottogruppi),
+// l'interruttore del MODO PLASMA, le note.
 // In Plasma i tasselli si spostano, si ridimensionano, si aggiungono e si legano a un'azione del catalogo;
 // fuori da Plasma un tassello premuto chiede la sua azione al server (o, se non ce l'ha, manda la richiesta a Claude).
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione, leggiCatalogo } from './server.ts'
-import type { Disposizione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo } from '../../condiviso/tipi.ts'
+import { Sigillo } from './Sigillo.tsx'
+import type { Disposizione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
-const NOMI: Record<Schermata, string> = { officina: 'Officina', tavolo: 'Tavolo' }
+const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
+  albero.reduce<VoceNavigazione | undefined>((t, v) => t ?? (v.id === id ? v : cercaVoce(v.figli, id)), undefined)
 const TAVOLOZZA: { tipo: TipoTassello; nome: string; w: number; h: number; testo?: string; icona?: string }[] = [
   { tipo: 'bottone', nome: 'Bottone', w: 12, h: 6, testo: 'Bottone' },
   { tipo: 'icona', nome: 'Icona', w: 5, h: 7, icona: '◆' },
@@ -17,7 +20,9 @@ const TAVOLOZZA: { tipo: TipoTassello; nome: string; w: number; h: number; testo
 const nuovoId = () => 't' + Math.random().toString(36).slice(2, 9)
 
 export function App() {
-  const [schermata, setSchermata] = useState<Schermata>(() => (localStorage.getItem('ng.schermata') as Schermata) || 'officina')
+  const [schermata, setSchermata] = useState<Schermata>(() => localStorage.getItem('ng.schermata') || 'officina')
+  const [albero, setAlbero] = useState<VoceNavigazione[]>([])
+  const [impostazioni, setImpostazioni] = useState(false)
   const [plasma, setPlasma] = useState(false)
   const [disp, setDisp] = useState<Disposizione | null>(null)
   const [catalogo, setCatalogo] = useState<VoceCatalogo[]>([])
@@ -30,6 +35,10 @@ export function App() {
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
   useEffect(() => { localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [schermata, avvisa, ricaricaNote])
   useEffect(() => { leggiCatalogo().then(setCatalogo, () => {}) }, [])
+  useEffect(() => { azione<VoceNavigazione[]>('navigazione.albero').then(setAlbero, (e) => avvisa(e.message)) }, [avvisa])
+  // una schermata ricordata che non c'è più nell'albero: si torna alla prima
+  useEffect(() => { if (albero.length && !cercaVoce(albero, schermata)) setSchermata(albero[0].id) }, [albero, schermata])
+  const nomeSchermata = cercaVoce(albero, schermata)?.nome ?? ''
 
   // ogni modifica in Plasma si salva subito come versione nuova (il server controlla e corregge)
   const salva = (tasselli: Tassello[]) => {
@@ -80,9 +89,7 @@ export function App() {
     <div className={`ng ${schermata}${plasma ? ' plasma' : ''}`}>
       <header className="ng-testa">
         <b className="ng-nome">Codex <span>New Gen</span></b>
-        <nav className="ng-schermate" aria-label="Schermata">
-          {(Object.keys(NOMI) as Schermata[]).map((s) => <button key={s} type="button" aria-pressed={schermata === s} onClick={() => setSchermata(s)}>{NOMI[s]}</button>)}
-        </nav>
+        {nomeSchermata && <span className="ng-dove">{nomeSchermata}</span>}
         <span className="ng-spazio" />
         {plasma && <>
           <span className="ng-tavolozza" aria-label="Aggiungi un tassello">{TAVOLOZZA.map((v) => <button key={v.tipo} type="button" onClick={() => aggiungi(v)}>+ {v.nome}</button>)}</span>
@@ -104,11 +111,16 @@ export function App() {
             {plasma && <span className="ng-maniglia" aria-label="Ridimensiona" onPointerDown={(e) => { e.stopPropagation(); presa.current = { id: t.id, modo: 'misura', x: e.clientX, y: e.clientY, t } }} />}
           </div>
         ))}
-        {!tasselli.length && <p className="ng-vuoto">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : `${NOMI[schermata]} è vuota. Accendi ✎ Plasma per disporre i tasselli.`}</p>}
+        {!tasselli.length && <p className="ng-vuoto">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : `${nomeSchermata || 'La schermata'} è vuota. Accendi ✎ Plasma per disporre i tasselli.`}</p>}
       </main>
       {plasma && sel && <Ispettore t={sel} catalogo={catalogo} note={note.filter((n) => n.tassello === sel.id)} cambia={(x) => cambia(sel.id, x)} togli={() => togli(sel.id)}
         manda={(testo, tipo) => azione('nota.lascia', { schermata, tassello: sel.id, testo, tipo }).then(ricaricaNote, (e) => avvisa(e.message))}
         fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} chiudi={() => setScelto(null)} />}
+      <Sigillo albero={albero} schermata={schermata} scegli={setSchermata} impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)} />
+      {impostazioni && <aside className="ng-impostazioni" aria-label="Impostazioni">
+        <header><b>Impostazioni</b><button type="button" onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
+        <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
+      </aside>}
       {aperte > 0 && <span className="ng-conto-note" title="Note e richieste aperte su questa schermata">{aperte} note aperte</span>}
       {avviso && <div className="ng-avviso" role="status">{avviso}</div>}
     </div>
