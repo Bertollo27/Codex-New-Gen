@@ -2,50 +2,61 @@
 // bottone delle impostazioni. Aperto, lo stesso cerchio si ingrandisce: ogni giro è una fascia attorno al sigillo,
 // divisa in sezioni (primo giro: Storia, Officina, Tavolo). Le sezioni chiuse mostrano solo il simbolo; quella
 // aperta si prende più spazio e scrive il nome. Il giro dopo compare solo se la sezione aperta ha un sottogruppo.
-// L'albero arriva dal server: qui si disegna soltanto.
+// In MODO PLASMA il cerchio resta aperto, mostra tutti i 5 giri previsti e si plasma: voci (nome, simbolo, ordine,
+// sottovoci) e forma delle fasce. Albero e forma sono dati del server: qui si disegnano e si mandano, niente altro.
 
 import { useEffect, useRef, useState, type KeyboardEvent as TastoReact } from 'react'
-import type { Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
+import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
-// misure del disegno, in pixel
+// misure fisse del disegno, in pixel; il resto viene dalla forma salvata
 const CENTRO = 46 // centro del sigillo, dal bordo in alto e da sinistra
 const RAGGIO_SIGILLO = 44 // dove finisce la cera del sigillo
-const SPESSORE = 74 // spessore di ogni fascia
-const STACCO = 3 // spazio fra una fascia e l'altra
-const PESO_APERTA = 2.6 // quanto spazio in più prende la sezione aperta rispetto a una chiusa
-const DA = -4, A = 94 // le fasce coprono il quarto verso il centro dello schermo (gradi, 0 = verso destra)
 const FESSURA = 0.8 // gradi di cera spaccata fra due sezioni
 
-interface Sezione { voce: VoceNavigazione; giro: number; a0: number; a1: number; r0: number; r1: number; aperta: boolean }
+interface Sezione { voce: VoceNavigazione | null; giro: number; a0: number; a1: number; r0: number; r1: number; aperta: boolean; nuova?: boolean }
 
-/** Le fasce: il primo giro con le voci dell'albero, ogni giro dopo col sottogruppo della sezione aperta. */
-function fasce(albero: VoceNavigazione[], percorso: Schermata[]): Sezione[] {
+const raggi = (forma: FormaRaggiere, giro: number) => {
+  let r0 = RAGGIO_SIGILLO + forma.stacco
+  for (let i = 0; i < giro; i++) r0 += forma.spessori[i] + forma.stacco
+  return [r0, r0 + forma.spessori[giro]]
+}
+
+/** Le fasce: il primo giro con le voci dell'albero, ogni giro dopo col sottogruppo della sezione aperta.
+ *  In Plasma anche i giri vuoti: il primo vuoto per aggiungere una sottovoce, gli altri come traccia. */
+function fasce(albero: VoceNavigazione[], percorso: Schermata[], forma: FormaRaggiere, plasma: boolean): Sezione[] {
   const fuori: Sezione[] = []
-  let voci = albero
-  for (let giro = 0; voci.length; giro++) {
-    const r0 = RAGGIO_SIGILLO + STACCO + giro * (SPESSORE + STACCO), r1 = r0 + SPESSORE
-    const pesi = voci.map((v) => v.id === percorso[giro] ? PESO_APERTA : 1)
-    const unità = (A - DA) / pesi.reduce((a, b) => a + b, 0)
-    let a = DA
+  let voci: VoceNavigazione[] | null = albero
+  for (let giro = 0; giro < forma.spessori.length; giro++) {
+    const [r0, r1] = raggi(forma, giro)
+    if (!voci?.length) {
+      if (!plasma) break
+      fuori.push({ voce: null, giro, a0: forma.da, a1: forma.a, r0, r1, aperta: false, nuova: voci !== null })
+      voci = null
+      continue
+    }
+    const pesi = voci.map((v) => v.id === percorso[giro] ? forma.pesoAperta : 1)
+    const unità = (forma.a - forma.da) / pesi.reduce((a, b) => a + b, 0)
+    let a = forma.da
     for (const [i, voce] of voci.entries()) {
       const a1 = a + pesi[i] * unità
       fuori.push({ voce, giro, a0: a, a1, r0, r1, aperta: voce.id === percorso[giro] })
       a = a1
     }
-    voci = voci.find((v) => v.id === percorso[giro])?.figli ?? []
+    voci = voci.find((v) => v.id === percorso[giro])?.figli ?? null
   }
   return fuori
 }
 
-const punto = (r: number, gradi: number) => {
+const punto = (r: number, gradi: number): [number, number] => {
   const rad = gradi * Math.PI / 180
-  return [CENTRO + r * Math.cos(rad), CENTRO + r * Math.sin(rad)].map((n) => n.toFixed(2)).join(' ')
+  return [CENTRO + r * Math.cos(rad), CENTRO + r * Math.sin(rad)]
 }
+const p = (r: number, g: number) => punto(r, g).map((n) => n.toFixed(2)).join(' ')
 
 /** Il disegno di una sezione di fascia (corona circolare fra due angoli). */
 function tracciato(s: Sezione) {
   const a0 = s.a0 + FESSURA / 2, a1 = s.a1 - FESSURA / 2, grande = a1 - a0 > 180 ? 1 : 0
-  return `M ${punto(s.r0, a0)} L ${punto(s.r1, a0)} A ${s.r1} ${s.r1} 0 ${grande} 1 ${punto(s.r1, a1)} L ${punto(s.r0, a1)} A ${s.r0} ${s.r0} 0 ${grande} 0 ${punto(s.r0, a0)} Z`
+  return `M ${p(s.r0, a0)} L ${p(s.r1, a0)} A ${s.r1} ${s.r1} 0 ${grande} 1 ${p(s.r1, a1)} L ${p(s.r0, a1)} A ${s.r0} ${s.r0} 0 ${grande} 0 ${p(s.r0, a0)} Z`
 }
 
 /** La strada nell'albero fino a una schermata (per riaprire il cerchio dove si è). */
@@ -58,40 +69,93 @@ function strada(albero: VoceNavigazione[], id: Schermata): Schermata[] {
   return []
 }
 
+/** Una copia dell'albero con il gruppo di fratelli che contiene `id` cambiato da `fn` (per le modifiche in Plasma). */
+function cambiaFratelli(albero: VoceNavigazione[], id: Schermata, fn: (fratelli: VoceNavigazione[], i: number) => VoceNavigazione[]): VoceNavigazione[] {
+  const i = albero.findIndex((v) => v.id === id)
+  if (i >= 0) return fn(albero, i)
+  return albero.map((v) => ({ ...v, figli: cambiaFratelli(v.figli, id, fn) }))
+}
+const nuovoId = () => 'v-' + Math.random().toString(36).slice(2, 8)
+
 // il bordo irregolare della ceralacca colata
 const BORDO = Array.from({ length: 36 }, (_, i) => {
   const a = i / 36 * Math.PI * 2, r = 46 + Math.sin(i * 2.7) * 1.6 + Math.cos(i * 5.3) * 1.1
   return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`
 }).join(' ')
 
-export function Sigillo({ albero, schermata, scegli, impostazioni, apriImpostazioni }: {
-  albero: VoceNavigazione[]; schermata: Schermata; scegli: (s: Schermata) => void
+export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni, plasma, nascondiPannello, salva, annulla }: {
+  nav: Navigazione | null; schermata: Schermata; scegli: (s: Schermata) => void
   impostazioni: boolean; apriImpostazioni: () => void
+  plasma: boolean; nascondiPannello: boolean
+  salva: (parte: { albero?: VoceNavigazione[]; forma?: FormaRaggiere }) => void; annulla: () => void
 }) {
   const [aperto, setAperto] = useState(false)
   const [percorso, setPercorso] = useState<Schermata[]>([])
   const chiusura = useRef<number | undefined>(undefined)
+  // in Plasma le modifiche si vedono subito e partono verso il server poco dopo l'ultimo ritocco
+  const [bozza, setBozza] = useState<{ albero?: VoceNavigazione[]; forma?: FormaRaggiere }>({})
+  const invio = useRef<number | undefined>(undefined)
+  const albero = bozza.albero ?? nav?.albero ?? [], forma = bozza.forma ?? nav?.forma
+  const ritocca = (parte: { albero?: VoceNavigazione[]; forma?: FormaRaggiere }) => {
+    const nuova = { ...bozza, ...parte }
+    setBozza(nuova)
+    clearTimeout(invio.current)
+    invio.current = window.setTimeout(() => { salva(nuova); setBozza({}) }, 450)
+  }
 
   const apri = () => { clearTimeout(chiusura.current); if (!aperto) { setPercorso(strada(albero, schermata)); setAperto(true) } }
-  const chiudiPresto = () => { clearTimeout(chiusura.current); chiusura.current = window.setTimeout(() => setAperto(false), 450) }
+  const chiudiPresto = () => { if (plasma) return; clearTimeout(chiusura.current); chiusura.current = window.setTimeout(() => setAperto(false), 450) }
+  useEffect(() => { if (plasma) { setPercorso(strada(albero, schermata)); setAperto(true) } else setAperto(false) }, [plasma])
   useEffect(() => {
-    if (!aperto) return
+    if (!aperto || plasma) return
     const tasto = (e: KeyboardEvent) => { if (e.key === 'Escape') setAperto(false) }
     window.addEventListener('keydown', tasto)
     return () => window.removeEventListener('keydown', tasto)
-  }, [aperto])
-  useEffect(() => () => clearTimeout(chiusura.current), [])
+  }, [aperto, plasma])
+  useEffect(() => () => { clearTimeout(chiusura.current); clearTimeout(invio.current) }, [])
 
+  const scelta = percorso.length ? findVoce(albero, percorso[percorso.length - 1]) : undefined
+  const apriVoce = (giro: number, id: Schermata, figli: number) => {
+    setPercorso((x) => [...x.slice(0, giro), id])
+    scegli(id)
+    if (!figli && !plasma) setAperto(false)
+  }
   const premi = (s: Sezione) => {
-    setPercorso((x) => [...x.slice(0, s.giro), s.voce.id])
-    scegli(s.voce.id)
-    if (!s.voce.figli.length) setAperto(false)
+    if (s.voce) return apriVoce(s.giro, s.voce.id, s.voce.figli.length)
+    if (s.nuova) aggiungiSotto(percorso[s.giro - 1] ?? null, s.giro)
   }
   const tasto = (e: TastoReact, s: Sezione) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); premi(s) } }
 
-  const sezioni = aperto ? fasce(albero, percorso) : []
+  // le modifiche di Plasma all'albero
+  const aggiungiSotto = (padre: Schermata | null, giro: number) => {
+    const v: VoceNavigazione = { id: nuovoId(), nome: 'Nuova', icona: '◇', figli: [] }
+    ritocca({ albero: padre ? cambiaFratelli(albero, padre, (f, i) => f.map((x, j) => j === i ? { ...x, figli: [...x.figli, v] } : x)) : [...albero, v] })
+    setPercorso((x) => [...x.slice(0, giro), v.id])
+  }
+  const aggiungiAccanto = (id: Schermata) => {
+    const v: VoceNavigazione = { id: nuovoId(), nome: 'Nuova', icona: '◇', figli: [] }
+    ritocca({ albero: cambiaFratelli(albero, id, (f, i) => [...f.slice(0, i + 1), v, ...f.slice(i + 1)]) })
+    setPercorso((x) => [...x.slice(0, -1), v.id])
+  }
+  const sposta = (id: Schermata, verso: -1 | 1) => ritocca({ albero: cambiaFratelli(albero, id, (f, i) => {
+    const j = i + verso
+    if (j < 0 || j >= f.length) return f
+    const c = [...f]; [c[i], c[j]] = [c[j], c[i]]; return c
+  }) })
+  const cambiaVoce = (id: Schermata, x: Partial<VoceNavigazione>) => ritocca({ albero: cambiaFratelli(albero, id, (f, i) => f.map((v, j) => j === i ? { ...v, ...x } : v)) })
+  const togli = (id: Schermata) => {
+    ritocca({ albero: cambiaFratelli(albero, id, (f, i) => f.filter((_, j) => j !== i)) })
+    const resto = percorso.slice(0, -1)
+    setPercorso(resto)
+    if (resto.length) scegli(resto[resto.length - 1])
+  }
+
+  if (!forma) return null
+  const sezioni = aperto ? fasce(albero, percorso, forma, plasma) : []
   const lato = CENTRO + Math.max(0, ...sezioni.map((s) => s.r1)) + 4
+  const giroScelta = percorso.length - 1
   return (
+    <>
     <nav className={`ng-sigillo${aperto ? ' aperto' : ''}`} aria-label="Navigazione"
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') apri() }}
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') chiudiPresto() }}>
@@ -102,28 +166,37 @@ export function Sigillo({ albero, schermata, scegli, impostazioni, apriImpostazi
           </radialGradient>
         </defs>
         {sezioni.map((s) => {
-          const media = (s.a0 + s.a1) / 2, rm = (s.r0 + s.r1) / 2, [x, y] = punto(rm, media).split(' ').map(Number)
+          const media = (s.a0 + s.a1) / 2, [x, y] = punto((s.r0 + s.r1) / 2, media)
+          if (!s.voce) return (
+            <g key={`vuoto-${s.giro}`} className={`ng-sezione vuota${s.nuova ? ' nuova' : ''}`} style={{ animationDelay: `${s.giro * 60}ms` }}
+              {...(s.nuova ? { role: 'button', tabIndex: 0, 'aria-label': `Aggiungi una voce al giro ${s.giro + 1}`, onClick: () => premi(s), onKeyDown: (e: TastoReact) => tasto(e, s) } : { 'aria-hidden': true })}>
+              <title>{s.nuova ? `Giro ${s.giro + 1}: aggiungi una voce` : `Giro ${s.giro + 1}`}</title>
+              <path d={tracciato(s)} />
+              <text x={x} y={y} dy=".35em">{s.nuova ? '+' : s.giro + 1}</text>
+            </g>
+          )
+          const v = s.voce
           return (
-            <g key={s.voce.id} className={`ng-sezione${s.aperta ? ' aperta' : ''}${s.voce.id === schermata ? ' qui' : ''}`}
+            <g key={v.id} className={`ng-sezione${s.aperta ? ' aperta' : ''}${v.id === schermata ? ' qui' : ''}`}
               style={{ animationDelay: `${s.giro * 60}ms` }}
-              role="button" tabIndex={0} aria-label={s.voce.nome} aria-current={s.voce.id === schermata ? 'page' : undefined}
-              aria-expanded={s.voce.figli.length ? s.aperta : undefined}
+              role="button" tabIndex={0} aria-label={v.nome} aria-current={v.id === schermata ? 'page' : undefined}
+              aria-expanded={v.figli.length ? s.aperta : undefined}
               onClick={() => premi(s)} onKeyDown={(e) => tasto(e, s)}>
-              <title>{s.voce.figli.length ? `${s.voce.nome}: apre il sottogruppo` : s.voce.nome}</title>
+              <title>{v.figli.length ? `${v.nome}: apre il sottogruppo` : v.nome}</title>
               <path d={tracciato(s)} />
               {s.aperta
                 ? <text x={x} y={y}>
-                    {s.voce.icona && <tspan className="ng-sezione-icona" x={x} dy="-.25em">{s.voce.icona}</tspan>}
-                    <tspan className="ng-sezione-nome" x={x} dy={s.voce.icona ? '1.35em' : '.35em'}>{s.voce.nome}</tspan>
+                    {v.icona && <tspan className="ng-sezione-icona" x={x} dy="-.25em">{v.icona}</tspan>}
+                    <tspan className="ng-sezione-nome" x={x} dy={v.icona ? '1.35em' : '.35em'}>{v.nome}</tspan>
                   </text>
-                : <text className="ng-sezione-icona" x={x} y={y} dy=".35em">{s.voce.icona ?? s.voce.nome.slice(0, 1)}</text>}
-              {s.voce.figli.length > 0 && !s.aperta && <circle className="ng-sezione-sotto" cx={punto(s.r1 - 9, media).split(' ')[0]} cy={punto(s.r1 - 9, media).split(' ')[1]} r="2.6" />}
+                : <text className="ng-sezione-icona" x={x} y={y} dy=".35em">{v.icona || v.nome.slice(0, 1)}</text>}
+              {v.figli.length > 0 && !s.aperta && (() => { const [cx, cy] = punto(s.r1 - 8, media); return <circle className="ng-sezione-sotto" cx={cx} cy={cy} r="2.6" /> })()}
             </g>
           )
         })}
       </svg>}
       <button type="button" className="ng-cera" aria-expanded={aperto} title="Schermate"
-        onClick={() => aperto ? setAperto(false) : apri()}>
+        onClick={() => { if (plasma) return; if (aperto) setAperto(false); else apri() }}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <defs>
             <radialGradient id="ng-cera-luce" cx="38%" cy="32%" r="75%">
@@ -138,5 +211,39 @@ export function Sigillo({ albero, schermata, scegli, impostazioni, apriImpostazi
       <button type="button" className="ng-sigillo-centro" aria-pressed={impostazioni} title="Impostazioni" aria-label="Impostazioni"
         onClick={apriImpostazioni}>⚙</button>
     </nav>
+    {plasma && !nascondiPannello && <aside className="ng-ispettore ng-raggiere" aria-label="Plasma delle raggiere">
+      <header><b>Raggiere</b><button type="button" onClick={annulla} disabled={!nav || nav.versione < 1} title="Torna alla versione di prima">↶ Annulla</button></header>
+      {scelta && <>
+        <h4>Voce scelta · giro {giroScelta + 1}</h4>
+        <label>Nome <input value={scelta.nome} maxLength={30} onChange={(e) => cambiaVoce(scelta.id, { nome: e.target.value })} /></label>
+        <label>Simbolo <input value={scelta.icona ?? ''} maxLength={8} onChange={(e) => cambiaVoce(scelta.id, { icona: e.target.value })} /></label>
+        <div className="ng-riga">
+          <button type="button" onClick={() => sposta(scelta.id, -1)} title="Sposta verso l'alto del giro">◀</button>
+          <button type="button" onClick={() => sposta(scelta.id, 1)} title="Sposta verso il basso del giro">▶</button>
+          <button type="button" onClick={() => aggiungiAccanto(scelta.id)}>+ Accanto</button>
+          <button type="button" disabled={giroScelta >= forma.spessori.length - 1} onClick={() => aggiungiSotto(scelta.id, giroScelta + 1)}>+ Sottovoce</button>
+        </div>
+        <button type="button" className="ng-togli" disabled={giroScelta === 0 && ['storia', 'officina', 'tavolo'].includes(scelta.id)}
+          onClick={() => { if (confirm(`Togliere «${scelta.nome}»${scelta.figli.length ? ' e il suo sottogruppo' : ''} dal sigillo? (Si torna indietro con Annulla)`)) togli(scelta.id) }}>Togli la voce</button>
+      </>}
+      {!scelta && <p className="ng-tenue">Scegli una sezione del cerchio per cambiarla o darle un sottogruppo.</p>}
+      <h4>Forma</h4>
+      {forma.spessori.map((sp, i) => <label key={i}>Giro {i + 1}: spessore {sp} px
+        <input type="range" min={28} max={120} value={sp} onChange={(e) => ritocca({ forma: { ...forma, spessori: forma.spessori.map((x, j) => j === i ? Number(e.target.value) : x) } })} />
+      </label>)}
+      <label>Sezione aperta: {forma.pesoAperta.toFixed(1)} volte una chiusa
+        <input type="range" min={1} max={5} step={0.1} value={forma.pesoAperta} onChange={(e) => ritocca({ forma: { ...forma, pesoAperta: Number(e.target.value) } })} /></label>
+      <label>Arco: da {forma.da}° a {forma.a}°
+        <span className="ng-riga"><input type="range" min={-30} max={60} value={forma.da} onChange={(e) => { const da = Number(e.target.value); ritocca({ forma: { ...forma, da, a: Math.max(forma.a, da + 30) } }) }} />
+        <input type="range" min={0} max={120} value={forma.a} onChange={(e) => ritocca({ forma: { ...forma, a: Math.max(Number(e.target.value), forma.da + 30) } })} /></span></label>
+      <label>Stacco fra i giri: {forma.stacco} px
+        <input type="range" min={0} max={12} value={forma.stacco} onChange={(e) => ritocca({ forma: { ...forma, stacco: Number(e.target.value) } })} /></label>
+    </aside>}
+    </>
   )
+}
+
+function findVoce(albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined {
+  for (const v of albero) { if (v.id === id) return v; const f = findVoce(v.figli, id); if (f) return f }
+  return undefined
 }

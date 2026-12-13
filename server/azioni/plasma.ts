@@ -9,7 +9,7 @@ import type { Disposizione, Nota, Schermata, Tassello, TipoTassello } from '../.
 
 const TIPI: TipoTassello[] = ['bottone', 'icona', 'testo', 'pannello', 'figura']
 
-const schermata = schermataValida
+const schermata = schermataValida // (db, x)
 const numero = (x: unknown) => { const n = Number(x); if (!Number.isFinite(n)) throw new Errore('Numero non valido'); return Math.max(0, Math.min(100, Math.round(n * 100) / 100)) }
 const testo = (x: unknown, max = 2000) => typeof x === 'string' ? x.slice(0, max) : undefined
 
@@ -31,7 +31,7 @@ export function tasselloValido(x: unknown): Tassello {
 registraAzione({
   nome: 'plasma.leggi', area: 'Plasma', descrizione: 'La disposizione di una schermata (l\'ultima versione)',
   esegui: ({ db }, d) => {
-    const s = schermata((d as { schermata?: unknown })?.schermata)
+    const s = schermata(db, (d as { schermata?: unknown })?.schermata)
     const r = db.prepare('SELECT versione, tasselli FROM disposizioni WHERE schermata = ? ORDER BY versione DESC LIMIT 1').get(s) as { versione: number; tasselli: string } | undefined
     return { schermata: s, versione: r?.versione ?? 0, tasselli: r ? JSON.parse(r.tasselli) : [] } satisfies Disposizione
   },
@@ -41,7 +41,7 @@ registraAzione({
   nome: 'plasma.salva', area: 'Plasma', descrizione: 'Salva la disposizione di una schermata come versione nuova',
   esegui: ({ db }, d) => {
     const x = (d ?? {}) as { schermata?: unknown; tasselli?: unknown }
-    const s = schermata(x.schermata)
+    const s = schermata(db, x.schermata)
     if (!Array.isArray(x.tasselli) || x.tasselli.length > 500) throw new Errore('Tasselli non validi')
     const tasselli = x.tasselli.map(tasselloValido)
     if (new Set(tasselli.map((t) => t.id)).size !== tasselli.length) throw new Errore('Due tasselli con lo stesso id')
@@ -54,7 +54,7 @@ registraAzione({
 registraAzione({
   nome: 'plasma.annulla', area: 'Plasma', descrizione: 'Torna alla versione di prima della disposizione (la rimette come versione nuova)',
   esegui: ({ db }, d) => {
-    const s = schermata((d as { schermata?: unknown })?.schermata)
+    const s = schermata(db, (d as { schermata?: unknown })?.schermata)
     const r = db.prepare('SELECT versione, tasselli FROM disposizioni WHERE schermata = ? ORDER BY versione DESC LIMIT 2').all(s) as { versione: number; tasselli: string }[]
     if (r.length < 2) throw new Errore('Non c\'è una versione di prima')
     const v = r[0].versione + 1
@@ -69,7 +69,7 @@ registraAzione({
   nome: 'nota.lascia', area: 'Note e chat', descrizione: 'Lascia una nota, un messaggio o una richiesta su un tassello',
   esegui: ({ db, dati }, d) => {
     const x = (d ?? {}) as Record<string, unknown>
-    const s = schermata(x.schermata), t = testo(x.testo)?.trim()
+    const s = schermata(db, x.schermata), t = testo(x.testo)?.trim()
     if (!t) throw new Errore('La nota è vuota')
     const tipo = ['nota', 'chat', 'richiesta'].includes(x.tipo as string) ? x.tipo as Nota['tipo'] : 'nota'
     const da = x.da === 'claude' ? 'claude' : 'nico'
@@ -84,7 +84,7 @@ registraAzione({
   nome: 'nota.elenco', area: 'Note e chat', descrizione: 'Le note di una schermata (o di un suo tassello)',
   esegui: ({ db }, d) => {
     const x = (d ?? {}) as Record<string, unknown>
-    const s = schermata(x.schermata), t = testo(x.tassello, 40)
+    const s = schermata(db, x.schermata), t = testo(x.tassello, 40)
     const r = (t ? db.prepare('SELECT * FROM note WHERE schermata = ? AND tassello = ? ORDER BY id').all(s, t) : db.prepare('SELECT * FROM note WHERE schermata = ? ORDER BY id').all(s)) as Record<string, unknown>[]
     return r.map(riga)
   },
