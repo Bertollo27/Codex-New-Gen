@@ -27,3 +27,7 @@ Deciso da Nico il 13/12/2026.
 1. Cornice con Plasma, note e chat.
 2. Nico plasma Officina e Tavolo con tasselli segnaposto.
 3. Tassello per tassello si decide l'azione; il pezzo giusto del Codex di prima entra nel back, ripulito.
+
+## Francobolli (Nico 13/12/2026)
+
+In Plasma, «✉ Francobolli» apre l'album degli editor e delle pagine già fatti per il Codex di prima, divisi per area. Ogni francobollo ha un'anteprima della demo vera. Nico lo piazza dove vuole quella funzione e ci scrive sopra, nelle note, cosa pensava di farci: così si decide come riprendere ogni pezzo. Fuori da Plasma un francobollo apre la sua demo. L'elenco sta in `server/francobolli/elenco.json` (azioni `francobollo.elenco` e `francobollo.leggi`), le foto in `client/public/francobolli/<id>.webp`. Un francobollo senza foto mostra «senza anteprima».
