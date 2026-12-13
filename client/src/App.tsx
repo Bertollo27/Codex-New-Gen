@@ -1,0 +1,150 @@
+// La cornice del programma: Officina e Tavolo, l'interruttore del MODO PLASMA, le note.
+// In Plasma i tasselli si spostano, si ridimensionano, si aggiungono e si legano a un'azione del catalogo;
+// fuori da Plasma un tassello premuto chiede la sua azione al server (o, se non ce l'ha, manda la richiesta a Claude).
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { azione, leggiCatalogo } from './server.ts'
+import type { Disposizione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo } from '../../condiviso/tipi.ts'
+
+const NOMI: Record<Schermata, string> = { officina: 'Officina', tavolo: 'Tavolo' }
+const TAVOLOZZA: { tipo: TipoTassello; nome: string; w: number; h: number; testo?: string; icona?: string }[] = [
+  { tipo: 'bottone', nome: 'Bottone', w: 12, h: 6, testo: 'Bottone' },
+  { tipo: 'icona', nome: 'Icona', w: 5, h: 7, icona: '◆' },
+  { tipo: 'testo', nome: 'Testo', w: 18, h: 5, testo: 'Testo' },
+  { tipo: 'pannello', nome: 'Pannello', w: 25, h: 35, testo: 'Pannello' },
+  { tipo: 'figura', nome: 'Figura', w: 14, h: 18, testo: 'Figura' },
+]
+const nuovoId = () => 't' + Math.random().toString(36).slice(2, 9)
+
+export function App() {
+  const [schermata, setSchermata] = useState<Schermata>(() => (localStorage.getItem('ng.schermata') as Schermata) || 'officina')
+  const [plasma, setPlasma] = useState(false)
+  const [disp, setDisp] = useState<Disposizione | null>(null)
+  const [catalogo, setCatalogo] = useState<VoceCatalogo[]>([])
+  const [scelto, setScelto] = useState<string | null>(null)
+  const [note, setNote] = useState<Nota[]>([])
+  const [avviso, setAvviso] = useState<string | null>(null)
+  const tela = useRef<HTMLDivElement>(null)
+
+  const avvisa = useCallback((t: string) => { setAvviso(t); setTimeout(() => setAvviso((x) => x === t ? null : x), 3500) }, [])
+  const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
+  useEffect(() => { localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [schermata, avvisa, ricaricaNote])
+  useEffect(() => { leggiCatalogo().then(setCatalogo, () => {}) }, [])
+
+  // ogni modifica in Plasma si salva subito come versione nuova (il server controlla e corregge)
+  const salva = (tasselli: Tassello[]) => {
+    setDisp((d) => d && { ...d, tasselli })
+    azione<Disposizione>('plasma.salva', { schermata, tasselli }).then(setDisp, (e) => avvisa(e.message))
+  }
+  const annulla = () => azione<Disposizione>('plasma.annulla', { schermata }).then(setDisp, (e) => avvisa(e.message))
+  const aggiungi = (v: typeof TAVOLOZZA[number]) => {
+    const t: Tassello = { id: nuovoId(), tipo: v.tipo, x: 40, y: 40, w: v.w, h: v.h, ...(v.testo ? { testo: v.testo } : {}), ...(v.icona ? { icona: v.icona } : {}) }
+    salva([...(disp?.tasselli ?? []), t]); setScelto(t.id)
+  }
+  const cambia = (id: string, x: Partial<Tassello>) => salva((disp?.tasselli ?? []).map((t) => t.id === id ? { ...t, ...x } : t))
+  const togli = (id: string) => { salva((disp?.tasselli ?? []).filter((t) => t.id !== id)); setScelto(null) }
+
+  // trascinare e ridimensionare (solo in Plasma): misure in percentuale della tela
+  const presa = useRef<{ id: string; modo: 'sposta' | 'misura'; x: number; y: number; t: Tassello } | null>(null)
+  const [anteprima, setAnteprima] = useState<Tassello | null>(null)
+  useEffect(() => {
+    const muovi = (e: PointerEvent) => {
+      const p = presa.current, b = tela.current?.getBoundingClientRect()
+      if (!p || !b) return
+      const dx = (e.clientX - p.x) / b.width * 100, dy = (e.clientY - p.y) / b.height * 100
+      setAnteprima(p.modo === 'sposta' ? { ...p.t, x: p.t.x + dx, y: p.t.y + dy } : { ...p.t, w: Math.max(2, p.t.w + dx), h: Math.max(2, p.t.h + dy) })
+    }
+    const lascia = () => {
+      const p = presa.current
+      presa.current = null
+      setAnteprima((a) => { if (p && a) cambia(p.id, { x: a.x, y: a.y, w: a.w, h: a.h }); return null })
+    }
+    window.addEventListener('pointermove', muovi); window.addEventListener('pointerup', lascia)
+    return () => { window.removeEventListener('pointermove', muovi); window.removeEventListener('pointerup', lascia) }
+  })
+
+  const premi = async (t: Tassello) => {
+    if (plasma) { setScelto(t.id); return }
+    if (!t.azione) {
+      await azione('nota.lascia', { schermata, tassello: t.id, tipo: 'richiesta', testo: `Premuto «${t.testo ?? t.icona ?? t.tipo}», che non ha ancora un'azione` }).catch(() => {})
+      avvisa('Da collegare: ho lasciato la richiesta a Claude'); ricaricaNote(); return
+    }
+    try { const r = await azione(t.azione); avvisa(typeof r === 'string' ? r : 'Fatto') } catch (e) { avvisa((e as Error).message) }
+  }
+
+  const tasselli = (disp?.tasselli ?? []).map((t) => anteprima?.id === t.id ? anteprima : t)
+  const sel = tasselli.find((t) => t.id === scelto) ?? null
+  const aperte = note.filter((n) => !n.fatta).length
+
+  return (
+    <div className={`ng ${schermata}${plasma ? ' plasma' : ''}`}>
+      <header className="ng-testa">
+        <b className="ng-nome">Codex <span>New Gen</span></b>
+        <nav className="ng-schermate" aria-label="Schermata">
+          {(Object.keys(NOMI) as Schermata[]).map((s) => <button key={s} type="button" aria-pressed={schermata === s} onClick={() => setSchermata(s)}>{NOMI[s]}</button>)}
+        </nav>
+        <span className="ng-spazio" />
+        {plasma && <>
+          <span className="ng-tavolozza" aria-label="Aggiungi un tassello">{TAVOLOZZA.map((v) => <button key={v.tipo} type="button" onClick={() => aggiungi(v)}>+ {v.nome}</button>)}</span>
+          <button type="button" onClick={annulla} disabled={!disp || disp.versione < 2} title="Torna alla disposizione di prima">↶ Annulla</button>
+        </>}
+        <button type="button" className="ng-plasma" aria-pressed={plasma} onClick={() => { setPlasma(!plasma); setScelto(null) }} title="Disponi i tasselli della schermata">✎ Plasma</button>
+      </header>
+      <main ref={tela} className="ng-tela" onPointerDown={(e) => { if (e.target === e.currentTarget) setScelto(null) }}>
+        {tasselli.map((t) => (
+          <div key={t.id} className={`ng-t ${t.tipo}${t.azione ? '' : ' slegato'}${t.id === scelto ? ' scelto' : ''}`}
+            style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` }}
+            role={t.tipo === 'bottone' || t.tipo === 'icona' ? 'button' : undefined} tabIndex={0}
+            title={plasma ? `${t.tipo}${t.azione ? ` · ${t.azione}` : ' · da collegare'}` : t.azione ? undefined : 'Da collegare'}
+            onClick={() => premi(t)}
+            onPointerDown={(e) => { if (!plasma) return; e.stopPropagation(); setScelto(t.id); presa.current = { id: t.id, modo: 'sposta', x: e.clientX, y: e.clientY, t } }}>
+            {t.icona && <span className="ng-icona">{t.icona}</span>}
+            {t.testo && <span className="ng-testo">{t.testo}</span>}
+            {note.some((n) => n.tassello === t.id && !n.fatta) && <i className="ng-segno-nota" title="Ci sono note aperte" />}
+            {plasma && <span className="ng-maniglia" aria-label="Ridimensiona" onPointerDown={(e) => { e.stopPropagation(); presa.current = { id: t.id, modo: 'misura', x: e.clientX, y: e.clientY, t } }} />}
+          </div>
+        ))}
+        {!tasselli.length && <p className="ng-vuoto">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : `${NOMI[schermata]} è vuota. Accendi ✎ Plasma per disporre i tasselli.`}</p>}
+      </main>
+      {plasma && sel && <Ispettore t={sel} catalogo={catalogo} note={note.filter((n) => n.tassello === sel.id)} cambia={(x) => cambia(sel.id, x)} togli={() => togli(sel.id)}
+        manda={(testo, tipo) => azione('nota.lascia', { schermata, tassello: sel.id, testo, tipo }).then(ricaricaNote, (e) => avvisa(e.message))}
+        fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} chiudi={() => setScelto(null)} />}
+      {aperte > 0 && <span className="ng-conto-note" title="Note e richieste aperte su questa schermata">{aperte} note aperte</span>}
+      {avviso && <div className="ng-avviso" role="status">{avviso}</div>}
+    </div>
+  )
+}
+
+function Ispettore({ t, catalogo, note, cambia, togli, manda, fatta, chiudi }: {
+  t: Tassello; catalogo: VoceCatalogo[]; note: Nota[]
+  cambia: (x: Partial<Tassello>) => void; togli: () => void
+  manda: (testo: string, tipo: 'nota' | 'chat') => void; fatta: (id: number, f: boolean) => void; chiudi: () => void
+}) {
+  const [scritto, setScritto] = useState('')
+  return (
+    <aside className="ng-ispettore" aria-label="Tassello scelto">
+      <header><b>{t.tipo}</b><button type="button" onClick={chiudi} aria-label="Chiudi">×</button></header>
+      <label>Testo <input value={t.testo ?? ''} onChange={(e) => cambia({ testo: e.target.value })} /></label>
+      <label>Icona <input value={t.icona ?? ''} maxLength={8} onChange={(e) => cambia({ icona: e.target.value })} /></label>
+      <label>Azione <select value={t.azione ?? ''} onChange={(e) => cambia({ azione: e.target.value || undefined })}>
+        <option value="">— da collegare —</option>
+        {catalogo.map((a) => <option key={a.nome} value={a.nome}>{a.area} · {a.descrizione}</option>)}
+      </select></label>
+      <button type="button" className="ng-togli" onClick={() => { if (confirm('Togliere questo tassello?')) togli() }}>Togli il tassello</button>
+      <h4>Note e chat con Claude</h4>
+      <ul className="ng-note">
+        {note.map((n) => <li key={n.id} className={`${n.da} ${n.tipo}${n.fatta ? ' fatta' : ''}`}>
+          <small>{n.da === 'claude' ? 'Claude' : 'Tu'} · {n.tipo} · {new Date(n.quando).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}</small>
+          <p>{n.testo}</p>
+          <button type="button" onClick={() => fatta(n.id, !n.fatta)}>{n.fatta ? 'Riapri' : 'Fatta'}</button>
+        </li>)}
+        {!note.length && <li className="ng-tenue">Ancora niente su questo tassello.</li>}
+      </ul>
+      <textarea value={scritto} onChange={(e) => setScritto(e.target.value)} placeholder="Scrivi una nota o un messaggio per Claude" rows={3} />
+      <div className="ng-riga">
+        <button type="button" disabled={!scritto.trim()} onClick={() => { manda(scritto, 'nota'); setScritto('') }}>Lascia nota</button>
+        <button type="button" disabled={!scritto.trim()} onClick={() => { manda(scritto, 'chat'); setScritto('') }}>Chiedi a Claude</button>
+      </div>
+    </aside>
+  )
+}

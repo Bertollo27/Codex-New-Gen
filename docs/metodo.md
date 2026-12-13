@@ -1,0 +1,27 @@
+# Metodo: si plasma il front, si lega il back
+
+Deciso da Nico il 13/12/2026.
+
+## Modo Plasma
+- Interruttore visibile solo al proprietario. Acceso: ogni tassello si trascina, si ridimensiona, si aggiunge da una tavolozza, si toglie.
+- La disposizione è un DATO (schermata → tasselli con posto, misura, tipo, azione), salvato dal server con versioni e Annulla. Il codice del front sa solo disegnare i tipi di tassello.
+
+## Note e chat sui tasselli
+- Su ogni tassello: una nota o una chat con Claude. Ogni messaggio porta schermata, tassello, posizione e (se vuoi) una foto.
+
+## Catalogo delle azioni
+- Ogni azione del server ha un nome (`luogo.crea`), cosa riceve, cosa restituisce, chi può usarla.
+- Un bottone porta solo il nome dell'azione. Azione mancante = tassello «da collegare»: premuto, manda la richiesta a Claude.
+
+## Com'è fatto adesso (13/12/2026)
+- Server: `server/avvio.ts` (porta 4500), una sola porta per le azioni `POST /api/azione {nome, dati}` e il catalogo `GET /api/catalogo`.
+- Catalogo: `server/azioni/catalogo.ts` (`registraAzione`). Prime azioni: `plasma.leggi|salva|annulla`, `nota.lascia|elenco|fatta`.
+- Database: `server/db/database.ts`, migrazioni numerate (1 disposizioni, 2 note).
+- Interfaccia: `client/src/App.tsx` (cornice, Plasma, ispettore con note e chat); parla col server solo da `client/src/server.ts`.
+- Note e chat: nel database e in `dati/note.jsonl`, che Claude legge dal PC. Le risposte di Claude entrano con `nota.lascia` e `da: "claude"`. Prossimo passo: farle viaggiare dalla casella online, così arrivano anche col PC lontano.
+- Prove: `test/front-senza-logica.test.ts` (il front non importa il server, da condiviso/ solo tipi, niente fetch fuori da server.ts), `test/plasma.test.ts`.
+
+## Ordine
+1. Cornice con Plasma, note e chat.
+2. Nico plasma Officina e Tavolo con tasselli segnaposto.
+3. Tassello per tassello si decide l'azione; il pezzo giusto del Codex di prima entra nel back, ripulito.
