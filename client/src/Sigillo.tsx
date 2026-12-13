@@ -4,6 +4,10 @@
 // aperta si prende più spazio e scrive il nome. Il giro dopo compare solo se la sezione aperta ha un sottogruppo.
 // In MODO PLASMA il cerchio resta aperto, mostra tutti i 5 giri previsti e si plasma: voci (nome, simbolo, ordine,
 // sottovoci) e forma delle fasce. Albero e forma sono dati del server: qui si disegnano e si mandano, niente altro.
+// Col mouse il cerchio segue il percorso del cursore: entrando nell'«area di apertura» (più grande della cera) il
+// sigillo si apre, la sezione sotto il cursore si allarga e apre il suo giro; uscendo dal bordo esterno di una
+// sezione si entra direttamente fra i suoi figli. Uscendo dall'area e dal ventaglio il sigillo si richiude.
+// Il clic sceglie la schermata. Sul telefono (niente passaggio) si apre e si sceglie a tocchi.
 
 import { useEffect, useRef, useState, type KeyboardEvent as TastoReact, type PointerEvent as PuntatoreReact } from 'react'
 import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
@@ -128,8 +132,34 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
   const presa = useRef<{ x: number; y: number; cx: number; cy: number; mosso: boolean } | null>(null)
   const navRef = useRef<HTMLElement>(null)
 
+  // il percorso del cursore: un ascoltatore sulla finestra, che legge lo stato più recente da qui
+  const ultimo = useRef<{ sg?: FormaRaggiere['sigillo']; sezioni: Sezione[]; aperto: boolean; plasma: boolean; percorso: Schermata[]; apri: () => void }>({ sezioni: [], aperto: false, plasma: false, percorso: [], apri: () => {} })
+  const cambiato = useRef(0)
+  useEffect(() => {
+    const muove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const u = ultimo.current, sg = u.sg
+      if (!sg || u.plasma) return
+      const dx = e.clientX - sg.x, dy = e.clientY - sg.y, d = Math.hypot(dx, dy)
+      if (!u.aperto) { if (d <= sg.attivazione) u.apri(); return }
+      const limite = Math.max(sg.attivazione, ...u.sezioni.map((s) => s.r1 + 6))
+      if (d > limite) { chiudiPresto(); return }
+      clearTimeout(chiusura.current)
+      // la sezione sotto il cursore si apre (con una breve pausa fra un cambio e l'altro, per non tremolare)
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI
+      const sotto = u.sezioni.find((s) => s.voce && d >= s.r0 && d <= s.r1 && ang >= s.a0 && ang <= s.a1)
+      if (!sotto?.voce || u.percorso[sotto.giro] === sotto.voce.id) return
+      if (performance.now() - cambiato.current < 90) return
+      cambiato.current = performance.now()
+      const id = sotto.voce.id
+      setPercorso((x) => [...x.slice(0, sotto.giro), id])
+    }
+    window.addEventListener('pointermove', muove)
+    return () => window.removeEventListener('pointermove', muove)
+  }, [])
+
   const apri = () => { clearTimeout(chiusura.current); if (!aperto) { setPercorso(strada(albero, schermata)); setAperto(true) } }
-  const chiudiPresto = () => { if (plasma) return; clearTimeout(chiusura.current); chiusura.current = window.setTimeout(() => setAperto(false), 450) }
+  const chiudiPresto = () => { if (ultimo.current.plasma) return; clearTimeout(chiusura.current); chiusura.current = window.setTimeout(() => setAperto(false), 350) }
   useEffect(() => { if (plasma) { setPercorso(strada(albero, schermata)); setAperto(true) } else setAperto(false) }, [plasma])
   useEffect(() => {
     if (!aperto || plasma) return
@@ -204,13 +234,13 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
   }
   const lascia = () => { presa.current = null }
   const sezioni = aperto ? fasce(albero, percorso, forma, plasma) : []
+  ultimo.current = { sg, sezioni, aperto, plasma, percorso, apri }
   const lato = Math.max(1, Math.max(sg.x, sg.y) + Math.max(sg.raggio, ...sezioni.map((s) => s.r1)) + 4)
   const giroScelta = percorso.length - 1
   return (
     <>
     <nav ref={navRef} className={`ng-sigillo${aperto ? ' aperto' : ''}`} aria-label="Navigazione"
-      onPointerEnter={(e) => { if (e.pointerType === 'mouse') apri() }}
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') chiudiPresto() }}>
+>
       {aperto && <svg className="ng-fasce" width={lato} height={lato} viewBox={`0 0 ${lato} ${lato}`}>
         <defs>
           <radialGradient id="ng-fascia-cera" gradientUnits="userSpaceOnUse" cx={sg.x} cy={sg.y} r={lato}>
@@ -247,6 +277,7 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
           )
         })}
       </svg>}
+      {plasma && <i className="ng-area-apertura" aria-hidden="true" style={{ left: sg.x - sg.attivazione, top: sg.y - sg.attivazione, width: sg.attivazione * 2, height: sg.attivazione * 2 }} />}
       <button type="button" className={`ng-cera${plasma ? ' plasmabile' : ''}`} aria-expanded={aperto} title={plasma ? 'Trascina per spostare il sigillo' : 'Schermate'}
         style={{ left: sg.x - sg.raggio * 100 / 92, top: sg.y - sg.raggio * 100 / 92, width: sg.raggio * 200 / 92, height: sg.raggio * 200 / 92 }}
         onPointerDown={tieni} onPointerMove={muovi} onPointerUp={lascia} onPointerCancel={lascia}
@@ -284,12 +315,14 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
       {!scelta && <p className="ng-tenue">Scegli una sezione del cerchio per cambiarla o darle un sottogruppo.</p>}
       <h4>Sigillo</h4>
       <label>Grandezza: raggio {sg.raggio} px
-        <input type="range" min={30} max={260} value={sg.raggio} onChange={(e) => { const raggio = Number(e.target.value); ritocca({ forma: { ...forma, sigillo: { raggio, x: Math.max(sg.x, 30 - raggio), y: Math.max(sg.y, 30 - raggio) } } }) }} /></label>
+        <input type="range" min={30} max={260} value={sg.raggio} onChange={(e) => { const raggio = Number(e.target.value); ritocca({ forma: { ...forma, sigillo: { raggio, x: Math.max(sg.x, 30 - raggio), y: Math.max(sg.y, 30 - raggio), attivazione: Math.max(sg.attivazione, raggio) } } }) }} /></label>
+      <label>Area di apertura al passaggio: raggio {sg.attivazione} px
+        <input type="range" min={sg.raggio} max={sg.raggio + 400} value={sg.attivazione} onChange={(e) => ritocca({ forma: { ...forma, sigillo: { ...sg, attivazione: Number(e.target.value) } } })} /></label>
       <label>Centro da sinistra: {sg.x} px
         <input type="range" min={30 - sg.raggio} max={200} value={sg.x} onChange={(e) => ritocca({ forma: { ...forma, sigillo: { ...sg, x: Number(e.target.value) } } })} /></label>
       <label>Centro dall'alto: {sg.y} px
         <input type="range" min={30 - sg.raggio} max={200} value={sg.y} onChange={(e) => ritocca({ forma: { ...forma, sigillo: { ...sg, y: Number(e.target.value) } } })} /></label>
-      <p className="ng-tenue">Puoi anche trascinare il sigillo; sotto zero il centro esce dallo schermo.</p>
+      <p className="ng-tenue">Puoi anche trascinare il sigillo; sotto zero il centro esce dallo schermo. Il cerchio tratteggiato è l'area che apre il sigillo al passaggio del mouse.</p>
       <h4>Raggiere</h4>
       {forma.spessori.map((sp, i) => <label key={i}>Giro {i + 1}: spessore {sp} px
         <input type="range" min={28} max={120} value={sp} onChange={(e) => ritocca({ forma: { ...forma, spessori: forma.spessori.map((x, j) => j === i ? Number(e.target.value) : x) } })} />

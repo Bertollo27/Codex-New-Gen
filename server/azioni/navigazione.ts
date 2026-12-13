@@ -18,7 +18,7 @@ export const ALBERO_BASE: VoceNavigazione[] = [
   { id: 'tavolo', nome: 'Tavolo', icona: '⚄', figli: [] },
 ]
 // compatta fino a 5 giri: le fasce si assottigliano andando in fuori
-export const FORMA_BASE: FormaRaggiere = { sigillo: { raggio: 42, x: 46, y: 46 }, spessori: [56, 50, 46, 42, 40], pesoAperta: 2.4, da: -4, a: 94, stacco: 2 }
+export const FORMA_BASE: FormaRaggiere = { sigillo: { raggio: 42, x: 46, y: 46, attivazione: 72 }, spessori: [56, 50, 46, 42, 40], pesoAperta: 2.4, da: -4, a: 94, stacco: 2 }
 
 const tra = (x: unknown, min: number, max: number, base: number, passo = 1) => {
   const n = Number(x)
@@ -77,7 +77,9 @@ export function formaValida(x: unknown): FormaRaggiere {
   const sg = (o.sigillo ?? {}) as Record<string, unknown>, raggio = tra(sg.raggio, 30, 260, FORMA_BASE.sigillo.raggio)
   return {
     // il centro può uscire dallo schermo, ma almeno 30 px di cera restano visibili in ogni direzione
-    sigillo: { raggio, x: tra(sg.x, 30 - raggio, 200, FORMA_BASE.sigillo.x), y: tra(sg.y, 30 - raggio, 200, FORMA_BASE.sigillo.y) },
+    sigillo: { raggio, x: tra(sg.x, 30 - raggio, 200, FORMA_BASE.sigillo.x), y: tra(sg.y, 30 - raggio, 200, FORMA_BASE.sigillo.y),
+      // l'area di apertura al passaggio del mouse: mai più piccola del sigillo
+      attivazione: tra(sg.attivazione, raggio, raggio + 400, raggio + 30) },
     spessori: Array.from({ length: GIRI }, (_, i) => tra(sp[i], 28, 120, FORMA_BASE.spessori[i])),
     pesoAperta: tra(o.pesoAperta, 1, 5, FORMA_BASE.pesoAperta, 0.1),
     da, a: tra(o.a, da + 30, 120, Math.max(da + 30, FORMA_BASE.a)),

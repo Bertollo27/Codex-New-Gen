@@ -115,3 +115,5 @@ button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 700px) { .ng-album { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
 .ng-cera.plasmabile { cursor: grab; touch-action: none; }
 .ng-cera.plasmabile:active { cursor: grabbing; }
+/* in Plasma: l'area che apre il sigillo al passaggio del mouse */
+.ng-area-apertura { position: absolute; border-radius: 50%; border: 2px dashed #b8903f; background: rgba(184, 144, 63, .06); pointer-events: none; }
