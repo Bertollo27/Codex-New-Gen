@@ -12,8 +12,6 @@ button:disabled { opacity: .45; cursor: default; }
 .ng.tavolo { --fondo: #171b26; --pannello: #222838; --linea: #3a4257; --inchiostro: #ece6d8; --tenue: #9aa0b0; --accento: #c9a24a; --su-accento: #171b26; }
 
 .ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
-.ng-nome { font-size: 17px; letter-spacing: .02em; }
-.ng-nome span { color: var(--accento); }
 .ng-tavolozza { display: flex; gap: 4px; flex-wrap: wrap; }
 .ng-spazio { flex: 1; }
 .ng-plasma[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 35%, transparent); }
@@ -56,8 +54,6 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* Storia: pergamena calda */
 .ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
-.ng-dove { color: var(--tenue); font-size: 14px; }
-.ng-dove::before { content: "· "; }
 
 /* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
 .ng-testa { padding-left: var(--ng-sigillo-largo, 98px); min-height: 48px; }

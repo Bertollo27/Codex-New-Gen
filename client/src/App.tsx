@@ -93,8 +93,6 @@ export function App() {
   return (
     <div className={`ng ${schermata}${plasma ? ' plasma' : ''}`}>
       <header className="ng-testa">
-        <b className="ng-nome">Codex <span>New Gen</span></b>
-        {nomeSchermata && <span className="ng-dove">{nomeSchermata}</span>}
         <span className="ng-spazio" />
         {plasma && <>
           <span className="ng-tavolozza" aria-label="Aggiungi un tassello">{TAVOLOZZA.map((v) => <button key={v.tipo} type="button" onClick={() => aggiungi(v)}>+ {v.nome}</button>)}</span>
