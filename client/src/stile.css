@@ -60,7 +60,7 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-dove::before { content: "· "; }
 
 /* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
-.ng-testa { padding-left: 98px; min-height: 48px; }
+.ng-testa { padding-left: var(--ng-sigillo-largo, 98px); min-height: 48px; }
 .ng-sigillo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 15; }
 .ng-cera { position: absolute; left: 4px; top: 4px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: none; min-height: 0;
   filter: drop-shadow(1px 3px 3px rgba(40, 8, 6, .45)); transition: transform .18s ease; }
@@ -98,3 +98,5 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-sezione.vuota.nuova:hover path { fill: rgba(184, 144, 63, .18); filter: none; }
 .ng-raggiere input[type="range"] { padding: 0; width: 100%; }
 .ng-raggiere .ng-riga input[type="range"] { flex: 1; width: auto; }
+.ng-cera.plasmabile { cursor: grab; touch-action: none; }
+.ng-cera.plasmabile:active { cursor: grabbing; }
