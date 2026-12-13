@@ -80,8 +80,10 @@ button:disabled { opacity: .45; cursor: default; }
 @keyframes ng-fascia-esce { from { opacity: 0; transform: scale(.55); } }
 @media (prefers-reduced-motion: reduce) { .ng-sezione { animation: none; } .ng-cera { transition: none; } }
 
-.ng-impostazioni { position: absolute; left: 10px; top: 96px; width: min(320px, calc(100% - 20px)); background: var(--pannello); border: 1px solid var(--linea);
-  border-radius: 8px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 14; }
+/* le impostazioni: pannello a centro schermo sopra un velo (clic fuori o Esc per chiudere) */
+.ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(20, 12, 8, .35); }
+.ng-impostazioni { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto; background: var(--pannello); border: 1px solid var(--linea);
+  border-radius: 10px; padding: 14px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
 .ng-impostazioni header { display: flex; justify-content: space-between; align-items: center; }
 .ng-impostazioni p { margin: 8px 0 2px; }
 

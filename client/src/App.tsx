@@ -140,10 +140,13 @@ export function App() {
         fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} chiudi={() => setScelto(null)} />}
       <Sigillo nav={nav} schermata={schermata} scegli={setSchermata} impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)}
         plasma={plasma} nascondiPannello={!!sel} salva={salvaNav} annulla={annullaNav} />
-      {impostazioni && <aside className="ng-impostazioni" aria-label="Impostazioni">
-        <header><b>Impostazioni</b><button type="button" onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
-        <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
-      </aside>}
+      {impostazioni && <div className="ng-velo" onPointerDown={(e) => { if (e.target === e.currentTarget) setImpostazioni(false) }}
+        onKeyDown={(e) => { if (e.key === 'Escape') setImpostazioni(false) }}>
+        <aside className="ng-impostazioni" role="dialog" aria-modal="true" aria-label="Impostazioni">
+          <header><b>Impostazioni</b><button type="button" autoFocus onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
+          <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
+        </aside>
+      </div>}
       {aperte > 0 && <span className="ng-conto-note" title="Note e richieste aperte su questa schermata">{aperte} note aperte</span>}
       {avviso && <div className="ng-avviso" role="status">{avviso}</div>}
     </div>
