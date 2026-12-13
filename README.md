@@ -14,6 +14,6 @@ npm run build
 npm start
 ```
 
-Poi apri http://127.0.0.1:4500. I dati stanno nella cartella `dati` (o in quella indicata da `CODEX_DATI`); note e chat lasciate sui tasselli finiscono anche in `dati/note.jsonl`.
+Poi apri http://127.0.0.1:4500. I dati stanno nella cartella `dati` (o in quella indicata da `CODEX_DATI`); note e chat lasciate sui tasselli stanno in `dati/banco/note.json`.
 
 Per lavorare all'interfaccia con l'aggiornamento al volo: `npm run dev` e poi http://127.0.0.1:5500.

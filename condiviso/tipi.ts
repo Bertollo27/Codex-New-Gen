@@ -48,7 +48,7 @@ export interface GruppoFrancobolli { area: string; francobolli: Francobollo[] }
 export interface Disposizione { schermata: Schermata; versione: number; tasselli: Tassello[] }
 
 /** Un'azione del catalogo, come la vede l'interfaccia. */
-export interface VoceCatalogo { nome: string; descrizione: string; area: string }
+export interface VoceCatalogo { nome: string; descrizione: string; area: string; simulata?: boolean }
 
 /** Una nota o un messaggio di chat lasciato su un tassello. */
 export interface Nota {

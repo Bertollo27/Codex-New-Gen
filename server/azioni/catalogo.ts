@@ -1,11 +1,11 @@
-// Il CATALOGO DELLE AZIONI: l'unica porta fra interfaccia e programma. Ogni cosa che il programma sa fare è
-// un'azione con un nome («luogo.crea»), una descrizione e la sua esecuzione qui nel server. L'interfaccia non calcola:
-// manda il nome dell'azione e i dati, e mostra quello che torna.
+// Il CATALOGO DELLE AZIONI VERE: qui entrano SOLO i processi definitivi, riscritti quando Nico approva la pagina
+// che li usa (metodo del 13/12/2026, docs/metodo.md). Ogni azione ha un nome («luogo.crea»), una descrizione e la sua
+// esecuzione nel server. Quando un'azione arriva qui, la sua simulazione in client/src/simulazioni/ si cancella.
+// Per ora nessuna pagina è approvata: il catalogo è vuoto.
 
-import type { DatabaseSync } from 'node:sqlite'
 import type { VoceCatalogo } from '../../condiviso/tipi.ts'
 
-export interface Contesto { db: DatabaseSync; dati: string }
+export interface Contesto { dati: string }
 export interface Azione extends VoceCatalogo { esegui(ctx: Contesto, dati: unknown): unknown }
 
 export class Errore extends Error {}

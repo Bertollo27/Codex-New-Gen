@@ -180,7 +180,7 @@ function Ispettore({ t, bollo, catalogo, note, cambia, togli, manda, fatta, chiu
       <label>Icona <input value={t.icona ?? ''} maxLength={8} onChange={(e) => cambia({ icona: e.target.value })} /></label>
       <label>Azione <select value={t.azione ?? ''} onChange={(e) => cambia({ azione: e.target.value || undefined })}>
         <option value="">— da collegare —</option>
-        {catalogo.map((a) => <option key={a.nome} value={a.nome}>{a.area} · {a.descrizione}</option>)}
+        {catalogo.map((a) => <option key={a.nome} value={a.nome}>{a.area} · {a.descrizione}{a.simulata ? " (simulata)" : ""}</option>)}
       </select></label>
       </>}
       <button type="button" className="ng-togli" onClick={() => { if (confirm('Togliere questo tassello?')) togli() }}>Togli il tassello</button>

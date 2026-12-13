@@ -1,11 +1,10 @@
 // Il PANNELLO DI NAVIGAZIONE a sigillo: l'albero delle schermate e la forma delle raggiere (Nico, 13/12/2026).
 // Primo giro: Storia, Officina, Tavolo (restano sempre). Ogni voce può portarsi dietro un sottogruppo nel giro dopo,
-// fino a 5 giri. Albero e forma si plasmano dal programma (modo Plasma) e si salvano qui con versioni e Annulla;
-// l'interfaccia li disegna così come sono.
+// fino a 5 giri. Albero e forma si plasmano dal programma (modo Plasma) e si salvano con versioni e Annulla;
+// la pagina li disegna così come sono. SIMULAZIONE: va nel back quando Nico approva il sigillo.
 
-import type { DatabaseSync } from 'node:sqlite'
-import { registraAzione, Errore } from './catalogo.ts'
-import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
+import { simula, Errore, type Banco } from './catalogo.ts'
+import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../../condiviso/tipi.ts'
 
 export const GIRI = 5
 const VOCI_PER_GIRO = 12
@@ -25,10 +24,13 @@ const tra = (x: unknown, min: number, max: number, base: number, passo = 1) => {
   return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n / passo) * passo)) : base
 }
 
+type Versione = { albero: VoceNavigazione[]; forma: FormaRaggiere }
+const versioni = async (banco: Banco) => ((await banco.leggi('navigazione')) as Versione[] | null) ?? []
+
 /** Il pannello com'è adesso: l'ultima versione salvata, o quello di base. */
-export function leggiNavigazione(db: DatabaseSync): Navigazione {
-  const r = db.prepare('SELECT versione, albero, forma FROM navigazione ORDER BY versione DESC LIMIT 1').get() as { versione: number; albero: string; forma: string } | undefined
-  return r ? { versione: r.versione, albero: JSON.parse(r.albero), forma: formaValida(JSON.parse(r.forma)) } : { versione: 0, albero: ALBERO_BASE, forma: FORMA_BASE }
+export async function leggiNavigazione(banco: Banco): Promise<Navigazione> {
+  const v = await versioni(banco), u = v.at(-1)
+  return u ? { versione: v.length, albero: u.albero, forma: formaValida(u.forma) } : { versione: 0, albero: ALBERO_BASE, forma: FORMA_BASE }
 }
 
 /** Tutti gli id dell'albero, a ogni giro. */
@@ -37,8 +39,8 @@ export function idSchermate(albero: VoceNavigazione[]): Schermata[] {
 }
 
 /** Il controllo di una schermata che arriva dall'interfaccia: deve stare nell'albero. */
-export function schermataValida(db: DatabaseSync, x: unknown): Schermata {
-  if (typeof x !== 'string' || !idSchermate(leggiNavigazione(db).albero).includes(x)) throw new Errore('Schermata sconosciuta')
+export async function schermataValida(banco: Banco, x: unknown): Promise<Schermata> {
+  if (typeof x !== 'string' || !idSchermate((await leggiNavigazione(banco)).albero).includes(x)) throw new Errore('Schermata sconosciuta')
   return x
 }
 
@@ -87,33 +89,33 @@ export function formaValida(x: unknown): FormaRaggiere {
   }
 }
 
-function scrivi(db: DatabaseSync, albero: VoceNavigazione[], forma: FormaRaggiere): Navigazione {
-  const v = leggiNavigazione(db).versione + 1
-  db.prepare('INSERT INTO navigazione (versione, albero, forma, quando) VALUES (?, ?, ?, ?)').run(v, JSON.stringify(albero), JSON.stringify(forma), new Date().toISOString())
-  return { versione: v, albero, forma }
+async function scrivi(banco: Banco, albero: VoceNavigazione[], forma: FormaRaggiere): Promise<Navigazione> {
+  const v = [...await versioni(banco), { albero, forma }]
+  await banco.scrivi('navigazione', v)
+  return { versione: v.length, albero, forma }
 }
 
-registraAzione({
+simula({
   nome: 'navigazione.leggi', area: 'Navigazione', descrizione: 'Il pannello a sigillo: albero delle schermate e forma delle raggiere',
-  esegui: ({ db }) => leggiNavigazione(db),
+  esegui: (banco) => leggiNavigazione(banco),
 })
 
-registraAzione({
+simula({
   nome: 'navigazione.salva', area: 'Navigazione', descrizione: 'Salva albero e/o forma delle raggiere come versione nuova',
-  esegui: ({ db }, d) => {
+  esegui: async (banco, d) => {
     const x = (d ?? {}) as { albero?: unknown; forma?: unknown }
-    const ora = leggiNavigazione(db)
-    return scrivi(db, x.albero === undefined ? ora.albero : alberoValido(x.albero), x.forma === undefined ? ora.forma : formaValida(x.forma))
+    const ora = await leggiNavigazione(banco)
+    return scrivi(banco, x.albero === undefined ? ora.albero : alberoValido(x.albero), x.forma === undefined ? ora.forma : formaValida(x.forma))
   },
 })
 
-registraAzione({
+simula({
   nome: 'navigazione.annulla', area: 'Navigazione', descrizione: 'Torna alla versione di prima del pannello a sigillo (la rimette come versione nuova)',
-  esegui: ({ db }) => {
-    const r = db.prepare('SELECT albero, forma FROM navigazione ORDER BY versione DESC LIMIT 2').all() as { albero: string; forma: string }[]
-    if (!r.length) throw new Errore('Non c\'è una versione di prima')
+  esegui: async (banco) => {
+    const v = await versioni(banco)
+    if (!v.length) throw new Errore('Non c\'è una versione di prima')
     // dalla prima versione salvata si torna a quella di base
-    const prima = r[1] ? { albero: JSON.parse(r[1].albero), forma: JSON.parse(r[1].forma) } : { albero: ALBERO_BASE, forma: FORMA_BASE }
-    return scrivi(db, prima.albero, prima.forma)
+    const prima = v.at(-2) ?? { albero: ALBERO_BASE, forma: FORMA_BASE }
+    return scrivi(banco, prima.albero, prima.forma)
   },
 })

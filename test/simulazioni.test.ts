@@ -1,0 +1,117 @@
+// Le simulazioni di oggi (sigillo, Plasma, note, francobolli), provate con un banco in memoria.
+// Quando un'azione passa al back, la sua prova passa con lei.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { bancoInMemoria, eseguiSimulata, catalogoSimulato, type Banco } from '../client/src/simulazioni/catalogo.ts'
+import '../client/src/simulazioni/indice.ts'
+import { idSchermate, ALBERO_BASE } from '../client/src/simulazioni/navigazione.ts'
+import type { Disposizione, Navigazione, Nota, VoceNavigazione } from '../condiviso/tipi.ts'
+
+const nuovo = (): Banco => bancoInMemoria()
+const esegui = (b: Banco, nome: string, dati: unknown) => eseguiSimulata(b, nome, dati)
+const voce = (nome: string, figli: VoceNavigazione[] = [], id?: string): VoceNavigazione => ({ ...(id ? { id } : {}), nome, figli } as VoceNavigazione)
+
+test('il primo giro è Storia, Officina, Tavolo, e le raggiere prevedono 5 giri', async () => {
+  const n = await esegui(nuovo(), 'navigazione.leggi', null) as Navigazione
+  assert.deepEqual(n.albero.map((v) => v.nome), ['Storia', 'Officina', 'Tavolo'])
+  assert.equal(n.forma.spessori.length, 5)
+  assert.equal(n.versione, 0)
+})
+
+test('gli id delle schermate di base sono unici', async () => {
+  const id = idSchermate(ALBERO_BASE)
+  assert.equal(new Set(id).size, id.length)
+})
+
+test('Storia è una schermata vera, vuota per ora', async () => {
+  const c = nuovo()
+  assert.equal((await esegui(c, 'plasma.leggi', { schermata: 'storia' }) as Disposizione).tasselli.length, 0)
+  await assert.rejects(() => esegui(c, 'plasma.leggi', { schermata: 'cantina' }), /Schermata/)
+})
+
+test('una sottovoce plasmata diventa una schermata; annulla la toglie', async () => {
+  const c = nuovo()
+  const albero = ALBERO_BASE.map((v) => v.id === 'officina' ? { ...v, figli: [voce('Atlante', [], 'v-abc'), voce('Bestiàrio'), voce('Atlante')] } : v)
+  const n = await esegui(c, 'navigazione.salva', { albero }) as Navigazione
+  const figli = n.albero.find((v) => v.id === 'officina')!.figli
+  assert.deepEqual(figli.map((v) => v.id), ['v-abc', 'bestiario', 'atlante'])
+  assert.equal((await esegui(c, 'plasma.leggi', { schermata: 'bestiario' }) as Disposizione).versione, 0)
+  await esegui(c, 'navigazione.annulla', null)
+  await assert.rejects(() => esegui(c, 'plasma.leggi', { schermata: 'bestiario' }), /Schermata/)
+})
+
+test('al massimo 5 giri, e Storia, Officina, Tavolo non si tolgono', async () => {
+  const c = nuovo()
+  const profondo = (n: number): VoceNavigazione[] => n ? [voce(`G${n}`, profondo(n - 1))] : []
+  const cinque = ALBERO_BASE.map((v) => v.id === 'tavolo' ? { ...v, figli: profondo(4) } : v)
+  await esegui(c, 'navigazione.salva', { albero: cinque })
+  const sei = ALBERO_BASE.map((v) => v.id === 'tavolo' ? { ...v, figli: profondo(5) } : v)
+  await assert.rejects(() => esegui(c, 'navigazione.salva', { albero: sei }), /5 giri/)
+  await assert.rejects(() => esegui(c, 'navigazione.salva', { albero: ALBERO_BASE.slice(1) }), /restano/)
+})
+
+test('il sigillo può uscire dallo schermo, ma non sparire', async () => {
+  const n = await esegui(nuovo(), 'navigazione.salva', { forma: { sigillo: { raggio: 200, x: -120, y: -500 } } }) as Navigazione
+  assert.deepEqual(n.forma.sigillo, { raggio: 200, x: -120, y: -170, attivazione: 230 })
+})
+
+test("l'area di apertura del sigillo non è mai più piccola del sigillo e si plasma", async () => {
+  const c = nuovo()
+  assert.equal((await esegui(c, 'navigazione.salva', { forma: { sigillo: { raggio: 100, x: 40, y: 40, attivazione: 20 } } }) as Navigazione).forma.sigillo.attivazione, 100)
+  assert.equal((await esegui(c, 'navigazione.salva', { forma: { sigillo: { raggio: 100, x: 40, y: 40, attivazione: 260 } } }) as Navigazione).forma.sigillo.attivazione, 260)
+  assert.equal((await esegui(c, 'navigazione.salva', { forma: { sigillo: { raggio: 100, x: 40, y: 40, attivazione: 9999 } } }) as Navigazione).forma.sigillo.attivazione, 500)
+})
+
+test('la forma si tiene dentro i limiti', async () => {
+  const n = await esegui(nuovo(), 'navigazione.salva', { forma: { spessori: [10, 500, 'x'], pesoAperta: 9, da: -90, a: 0, stacco: 3 } }) as Navigazione
+  assert.deepEqual(n.forma, { sigillo: { raggio: 42, x: 46, y: 46, attivazione: 72 }, spessori: [28, 120, 46, 42, 40], pesoAperta: 5, da: -30, a: 0, stacco: 3 })
+})
+
+test('una schermata nuova è vuota', async () => {
+  const d = await esegui(nuovo(), 'plasma.leggi', { schermata: 'officina' }) as Disposizione
+  assert.equal(d.versione, 0); assert.deepEqual(d.tasselli, [])
+})
+
+test('salvare fa una versione nuova, il server tiene i tasselli dentro la tela, annulla torna indietro', async () => {
+  const c = nuovo()
+  await esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'a', tipo: 'bottone', x: 10, y: 10, w: 10, h: 5, testo: 'Crea' }] })
+  const d = await esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'a', tipo: 'bottone', x: 98, y: -5, w: 10, h: 5, testo: 'Crea', di_troppo: 1 }] }) as Disposizione
+  assert.equal(d.versione, 2)
+  assert.deepEqual(d.tasselli[0], { id: 'a', tipo: 'bottone', x: 90, y: 0, w: 10, h: 5, testo: 'Crea' })
+  const u = await esegui(c, 'plasma.annulla', { schermata: 'officina' }) as Disposizione
+  assert.equal(u.versione, 3); assert.equal(u.tasselli[0].x, 10)
+  assert.equal((await esegui(c, 'plasma.leggi', { schermata: 'tavolo' }) as Disposizione).versione, 0)
+})
+
+test('tasselli sbagliati e azioni sconosciute si rifiutano', async () => {
+  const c = nuovo()
+  await assert.rejects(() => esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'a', tipo: 'bomba', x: 0, y: 0, w: 1, h: 1 }] }), /Tipo di tassello/)
+  await assert.rejects(() => esegui(c, 'plasma.salva', { schermata: 'cantina', tasselli: [] }), /Schermata/)
+  await assert.rejects(() => esegui(c, 'niente.qui', {}), /sconosciuta/)
+})
+
+test('note e richieste sui tasselli', async () => {
+  const c = nuovo()
+  await esegui(c, 'nota.lascia', { schermata: 'tavolo', tassello: 'a', testo: 'Più grande', tipo: 'nota' })
+  const r = await esegui(c, 'nota.lascia', { schermata: 'tavolo', tassello: 'b', testo: 'Premuto', tipo: 'richiesta' }) as Nota
+  await esegui(c, 'nota.fatta', { id: r.id })
+  const tutte = await esegui(c, 'nota.elenco', { schermata: 'tavolo' }) as Nota[]
+  assert.equal(tutte.length, 2); assert.equal(tutte[1].fatta, true)
+  assert.equal((await esegui(c, 'nota.elenco', { schermata: 'tavolo', tassello: 'a' }) as Nota[]).length, 1)
+  await assert.rejects(() => esegui(c, 'nota.lascia', { schermata: 'tavolo', testo: '  ' }), /vuota/)
+})
+
+test('il catalogo elenca le azioni con area e descrizione', async () => {
+  const nomi = catalogoSimulato().map((a) => a.nome)
+  for (const n of ['plasma.leggi', 'plasma.salva', 'plasma.annulla', 'nota.lascia', 'nota.elenco', 'nota.fatta']) assert.ok(nomi.includes(n), n)
+})
+
+test('i francobolli: elenco per area e tassello che punta a un pezzo vero', async () => {
+    const c = nuovo()
+  const g = await esegui(c, 'francobollo.elenco', {}) as { area: string; francobolli: { id: string; link: string }[] }[]
+  assert.ok(g.length > 3 && g.every((x) => x.francobolli.length && x.francobolli.every((f) => f.link.startsWith('https://'))))
+  const id = g[0].francobolli[0].id
+  const d = await esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'f1', tipo: 'francobollo', francobollo: id, x: 10, y: 10, w: 16, h: 20 }] }) as Disposizione
+  assert.equal(d.tasselli[0].francobollo, id)
+  await assert.rejects(() => esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'f2', tipo: 'francobollo', francobollo: 'non-esiste', x: 1, y: 1, w: 5, h: 5 }] }))
+})
