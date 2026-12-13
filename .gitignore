@@ -1,0 +1,4 @@
+node_modules/
+client/dist/
+dati/
+*.log
