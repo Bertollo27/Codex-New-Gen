@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione, leggiCatalogo } from './server.ts'
 import { Sigillo } from './Sigillo.tsx'
-import type { Disposizione, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
+import type { Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
   albero.reduce<VoceNavigazione | undefined>((t, v) => t ?? (v.id === id ? v : cercaVoce(v.figli, id)), undefined)
@@ -30,12 +30,18 @@ export function App() {
   const [scelto, setScelto] = useState<string | null>(null)
   const [note, setNote] = useState<Nota[]>([])
   const [avviso, setAvviso] = useState<string | null>(null)
+  const [bolli, setBolli] = useState<GruppoFrancobolli[]>([])
+  const [album, setAlbum] = useState(false)
   const tela = useRef<HTMLDivElement>(null)
 
   const avvisa = useCallback((t: string) => { setAvviso(t); setTimeout(() => setAvviso((x) => x === t ? null : x), 3500) }, [])
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
-  useEffect(() => { localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [schermata, avvisa, ricaricaNote])
+  // si legge la schermata solo quando l'albero dice che esiste (una ricordata da prima può non esserci più)
+  const esiste = !!nav && !!cercaVoce(nav.albero, schermata)
+  useEffect(() => { if (!esiste) return; localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [esiste, schermata, avvisa, ricaricaNote])
   useEffect(() => { leggiCatalogo().then(setCatalogo, () => {}) }, [])
+  useEffect(() => { azione<GruppoFrancobolli[]>('francobollo.elenco').then(setBolli, () => {}) }, [])
+  const bollo = (id?: string) => bolli.flatMap((g) => g.francobolli).find((f) => f.id === id)
   useEffect(() => { azione<Navigazione>('navigazione.leggi').then(setNav, (e) => avvisa(e.message)) }, [avvisa])
   const salvaNav = (parte: { albero?: VoceNavigazione[]; forma?: FormaRaggiere }) => azione<Navigazione>('navigazione.salva', parte).then(setNav, (e) => avvisa(e.message))
   const annullaNav = () => azione<Navigazione>('navigazione.annulla').then(setNav, (e) => avvisa(e.message))
@@ -52,6 +58,11 @@ export function App() {
   const aggiungi = (v: typeof TAVOLOZZA[number]) => {
     const t: Tassello = { id: nuovoId(), tipo: v.tipo, x: 40, y: 40, w: v.w, h: v.h, ...(v.testo ? { testo: v.testo } : {}), ...(v.icona ? { icona: v.icona } : {}) }
     salva([...(disp?.tasselli ?? []), t]); setScelto(t.id)
+  }
+  const incolla = (f: Francobollo) => {
+    const n = disp?.tasselli.length ?? 0 // ogni francobollo nuovo un po' più in là, così non si coprono
+    const t: Tassello = { id: nuovoId(), tipo: 'francobollo', francobollo: f.id, x: 30 + (n % 6) * 5, y: 25 + (n % 6) * 4, w: 16, h: 20 }
+    salva([...(disp?.tasselli ?? []), t]); setScelto(t.id); setAlbum(false)
   }
   const cambia = (id: string, x: Partial<Tassello>) => salva((disp?.tasselli ?? []).map((t) => t.id === id ? { ...t, ...x } : t))
   const togli = (id: string) => { salva((disp?.tasselli ?? []).filter((t) => t.id !== id)); setScelto(null) }
@@ -77,6 +88,7 @@ export function App() {
 
   const premi = async (t: Tassello) => {
     if (plasma) { setScelto(t.id); return }
+    if (t.tipo === 'francobollo') { const f = bollo(t.francobollo); if (f) window.open(f.link, '_blank', 'noopener'); return }
     if (!t.azione) {
       await azione('nota.lascia', { schermata, tassello: t.id, tipo: 'richiesta', testo: `Premuto «${t.testo ?? t.icona ?? t.tipo}», che non ha ancora un'azione` }).catch(() => {})
       avvisa('Da collegare: ho lasciato la richiesta a Claude'); ricaricaNote(); return
@@ -91,23 +103,23 @@ export function App() {
   return (
     <div className={`ng ${schermata}${plasma ? ' plasma' : ''}`}>
       <header className="ng-testa">
-        <b className="ng-nome">Codex <span>New Gen</span></b>
-        {nomeSchermata && <span className="ng-dove">{nomeSchermata}</span>}
         <span className="ng-spazio" />
         {plasma && <>
-          <span className="ng-tavolozza" aria-label="Aggiungi un tassello">{TAVOLOZZA.map((v) => <button key={v.tipo} type="button" onClick={() => aggiungi(v)}>+ {v.nome}</button>)}</span>
+          <span className="ng-tavolozza" aria-label="Aggiungi un tassello">{TAVOLOZZA.map((v) => <button key={v.tipo} type="button" onClick={() => aggiungi(v)}>+ {v.nome}</button>)}
+            <button type="button" aria-pressed={album} onClick={() => setAlbum(!album)} title="Gli editor e le pagine già fatti, da piazzare">✉ Francobolli</button></span>
           <button type="button" onClick={annulla} disabled={!disp || disp.versione < 2} title="Torna alla disposizione di prima">↶ Annulla</button>
         </>}
         <button type="button" className="ng-plasma" aria-pressed={plasma} onClick={() => { setPlasma(!plasma); setScelto(null) }} title="Disponi i tasselli della schermata">✎ Plasma</button>
       </header>
       <main ref={tela} className="ng-tela" onPointerDown={(e) => { if (e.target === e.currentTarget) setScelto(null) }}>
         {tasselli.map((t) => (
-          <div key={t.id} className={`ng-t ${t.tipo}${t.azione ? '' : ' slegato'}${t.id === scelto ? ' scelto' : ''}`}
+          <div key={t.id} className={`ng-t ${t.tipo}${t.azione || t.tipo === 'francobollo' ? '' : ' slegato'}${t.id === scelto ? ' scelto' : ''}`}
             style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` }}
             role={t.tipo === 'bottone' || t.tipo === 'icona' ? 'button' : undefined} tabIndex={0}
-            title={plasma ? `${t.tipo}${t.azione ? ` · ${t.azione}` : ' · da collegare'}` : t.azione ? undefined : 'Da collegare'}
+            title={t.tipo === 'francobollo' ? `${bollo(t.francobollo)?.nome ?? ''}${plasma ? '' : ' · apri la demo'}` : plasma ? `${t.tipo}${t.azione ? ` · ${t.azione}` : ' · da collegare'}` : t.azione ? undefined : 'Da collegare'}
             onClick={() => premi(t)}
             onPointerDown={(e) => { if (!plasma) return; e.stopPropagation(); setScelto(t.id); presa.current = { id: t.id, modo: 'sposta', x: e.clientX, y: e.clientY, t } }}>
+            {t.tipo === 'francobollo' && <FacciaFrancobollo f={bollo(t.francobollo)} />}
             {t.icona && <span className="ng-icona">{t.icona}</span>}
             {t.testo && <span className="ng-testo">{t.testo}</span>}
             {note.some((n) => n.tassello === t.id && !n.fatta) && <i className="ng-segno-nota" title="Ci sono note aperte" />}
@@ -116,36 +128,61 @@ export function App() {
         ))}
         {!tasselli.length && <p className="ng-vuoto">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : `${nomeSchermata || 'La schermata'} è vuota. Accendi ✎ Plasma per disporre i tasselli.`}</p>}
       </main>
-      {plasma && sel && <Ispettore t={sel} catalogo={catalogo} note={note.filter((n) => n.tassello === sel.id)} cambia={(x) => cambia(sel.id, x)} togli={() => togli(sel.id)}
+      {plasma && album && <aside className="ng-album" aria-label="Francobolli">
+        <header><b>Francobolli</b><button type="button" onClick={() => setAlbum(false)} aria-label="Chiudi">×</button></header>
+        <p className="ng-tenue">Editor e pagine già fatti. Tocca un francobollo per metterlo sulla schermata, poi scrivici sopra cosa vuoi farne.</p>
+        {bolli.map((g) => <section key={g.area}><h4>{g.area}</h4><div className="ng-album-griglia">
+          {g.francobolli.map((f) => <button key={f.id} type="button" className="ng-album-voce" title={f.cosa} onClick={() => incolla(f)}><FacciaFrancobollo f={f} /></button>)}
+        </div></section>)}
+      </aside>}
+      {plasma && sel && <Ispettore t={sel} bollo={bollo(sel.francobollo)} catalogo={catalogo} note={note.filter((n) => n.tassello === sel.id)} cambia={(x) => cambia(sel.id, x)} togli={() => togli(sel.id)}
         manda={(testo, tipo) => azione('nota.lascia', { schermata, tassello: sel.id, testo, tipo }).then(ricaricaNote, (e) => avvisa(e.message))}
         fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} chiudi={() => setScelto(null)} />}
       <Sigillo nav={nav} schermata={schermata} scegli={setSchermata} impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)}
         plasma={plasma} nascondiPannello={!!sel} salva={salvaNav} annulla={annullaNav} />
-      {impostazioni && <aside className="ng-impostazioni" aria-label="Impostazioni">
-        <header><b>Impostazioni</b><button type="button" onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
-        <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
-      </aside>}
+      {impostazioni && <div className="ng-velo" onPointerDown={(e) => { if (e.target === e.currentTarget) setImpostazioni(false) }}
+        onKeyDown={(e) => { if (e.key === 'Escape') setImpostazioni(false) }}>
+        <aside className="ng-impostazioni" role="dialog" aria-modal="true" aria-label="Impostazioni">
+          <header><b>Impostazioni</b><button type="button" autoFocus onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
+          <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
+        </aside>
+      </div>}
       {aperte > 0 && <span className="ng-conto-note" title="Note e richieste aperte su questa schermata">{aperte} note aperte</span>}
       {avviso && <div className="ng-avviso" role="status">{avviso}</div>}
     </div>
   )
 }
 
-function Ispettore({ t, catalogo, note, cambia, togli, manda, fatta, chiudi }: {
-  t: Tassello; catalogo: VoceCatalogo[]; note: Nota[]
+function FacciaFrancobollo({ f }: { f?: Francobollo }) {
+  if (!f) return <span className="ng-bollo-nome">Francobollo perso</span>
+  return <span className="ng-bollo">
+    {f.immagine ? <img src={f.immagine} alt="" draggable={false} /> : <span className="ng-bollo-vuoto">senza anteprima</span>}
+    <span className="ng-bollo-nome">{f.nome}</span>
+    <small className="ng-bollo-area">{f.area}</small>
+  </span>
+}
+
+function Ispettore({ t, bollo, catalogo, note, cambia, togli, manda, fatta, chiudi }: {
+  t: Tassello; bollo?: Francobollo; catalogo: VoceCatalogo[]; note: Nota[]
   cambia: (x: Partial<Tassello>) => void; togli: () => void
   manda: (testo: string, tipo: 'nota' | 'chat') => void; fatta: (id: number, f: boolean) => void; chiudi: () => void
 }) {
   const [scritto, setScritto] = useState('')
   return (
     <aside className="ng-ispettore" aria-label="Tassello scelto">
-      <header><b>{t.tipo}</b><button type="button" onClick={chiudi} aria-label="Chiudi">×</button></header>
+      <header><b>{bollo ? bollo.nome : t.tipo}</b><button type="button" onClick={chiudi} aria-label="Chiudi">×</button></header>
+      {bollo ? <>
+        <p>{bollo.cosa}</p>
+        <p className="ng-tenue">Francobollo · {bollo.area}</p>
+        <a href={bollo.link} target="_blank" rel="noopener">Apri la demo ↗</a>
+      </> : <>
       <label>Testo <input value={t.testo ?? ''} onChange={(e) => cambia({ testo: e.target.value })} /></label>
       <label>Icona <input value={t.icona ?? ''} maxLength={8} onChange={(e) => cambia({ icona: e.target.value })} /></label>
       <label>Azione <select value={t.azione ?? ''} onChange={(e) => cambia({ azione: e.target.value || undefined })}>
         <option value="">— da collegare —</option>
         {catalogo.map((a) => <option key={a.nome} value={a.nome}>{a.area} · {a.descrizione}</option>)}
       </select></label>
+      </>}
       <button type="button" className="ng-togli" onClick={() => { if (confirm('Togliere questo tassello?')) togli() }}>Togli il tassello</button>
       <h4>Note e chat con Claude</h4>
       <ul className="ng-note">
@@ -156,7 +193,7 @@ function Ispettore({ t, catalogo, note, cambia, togli, manda, fatta, chiudi }: {
         </li>)}
         {!note.length && <li className="ng-tenue">Ancora niente su questo tassello.</li>}
       </ul>
-      <textarea value={scritto} onChange={(e) => setScritto(e.target.value)} placeholder="Scrivi una nota o un messaggio per Claude" rows={3} />
+      <textarea value={scritto} onChange={(e) => setScritto(e.target.value)} placeholder={bollo ? 'Cosa pensavi di farci? Cosa vuoi ottenere?' : 'Scrivi una nota o un messaggio per Claude'} rows={3} />
       <div className="ng-riga">
         <button type="button" disabled={!scritto.trim()} onClick={() => { manda(scritto, 'nota'); setScritto('') }}>Lascia nota</button>
         <button type="button" disabled={!scritto.trim()} onClick={() => { manda(scritto, 'chat'); setScritto('') }}>Chiedi a Claude</button>

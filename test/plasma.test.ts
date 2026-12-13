@@ -46,3 +46,14 @@ test('il catalogo elenca le azioni con area e descrizione', () => {
   const nomi = catalogo().map((a) => a.nome)
   for (const n of ['plasma.leggi', 'plasma.salva', 'plasma.annulla', 'nota.lascia', 'nota.elenco', 'nota.fatta']) assert.ok(nomi.includes(n), n)
 })
+
+test('i francobolli: elenco per area e tassello che punta a un pezzo vero', async () => {
+  await import('../server/azioni/francobolli.ts')
+  const c = nuovo()
+  const g = esegui(c, 'francobollo.elenco', {}) as { area: string; francobolli: { id: string; link: string }[] }[]
+  assert.ok(g.length > 3 && g.every((x) => x.francobolli.length && x.francobolli.every((f) => f.link.startsWith('https://'))))
+  const id = g[0].francobolli[0].id
+  const d = esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'f1', tipo: 'francobollo', francobollo: id, x: 10, y: 10, w: 16, h: 20 }] }) as Disposizione
+  assert.equal(d.tasselli[0].francobollo, id)
+  assert.throws(() => esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'f2', tipo: 'francobollo', francobollo: 'non-esiste', x: 1, y: 1, w: 5, h: 5 }] }))
+})

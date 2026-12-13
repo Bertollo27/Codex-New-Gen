@@ -12,16 +12,20 @@ export interface VoceNavigazione {
   figli: VoceNavigazione[]
 }
 
-/** La forma delle raggiere del sigillo, plasmabile: lo spessore di ogni giro (in pixel, uno per giro: tanti giri
+/** Il sigillo di cera: raggio e posizione del centro in pixel dall'angolo in alto a sinistra della finestra
+ *  (il centro può stare fuori schermo: si vede solo la parte di cera che resta dentro). */
+export interface FormaSigillo { raggio: number; x: number; y: number }
+
+/** La forma delle raggiere del sigillo, plasmabile: il sigillo stesso, lo spessore di ogni giro (in pixel, uno per giro: tanti giri
  *  quanti sono gli spessori), quanto spazio in più prende la sezione aperta, l'arco coperto (gradi, 0 = verso destra,
  *  90 = verso il basso) e lo stacco fra due giri. */
-export interface FormaRaggiere { spessori: number[]; pesoAperta: number; da: number; a: number; stacco: number }
+export interface FormaRaggiere { sigillo: FormaSigillo; spessori: number[]; pesoAperta: number; da: number; a: number; stacco: number }
 
 /** Il pannello di navigazione com'è salvato: albero delle schermate e forma delle raggiere, con la versione. */
 export interface Navigazione { versione: number; albero: VoceNavigazione[]; forma: FormaRaggiere }
 
 /** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
-export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura'
+export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura' | 'francobollo'
 
 /** Un tassello della disposizione: posto e misura in percentuale della tela, così vale su PC e telefono. */
 export interface Tassello {
@@ -31,7 +35,14 @@ export interface Tassello {
   testo?: string
   icona?: string // un carattere o un emoji, per ora
   azione?: string // il nome di un'azione del catalogo; senza = «da collegare»
+  francobollo?: string // solo per il tipo francobollo: l'id del pezzo del Codex di prima che rappresenta
 }
+
+/** Un pezzo del Codex di prima (editor, pagina, demo) con la sua anteprima, da piazzare in Plasma. */
+export interface Francobollo { id: string; nome: string; area: string; cosa: string; link: string; immagine?: string }
+
+/** I francobolli raggruppati per area, come li dà il server. */
+export interface GruppoFrancobolli { area: string; francobolli: Francobollo[] }
 
 /** La disposizione di una schermata, con la sua versione (ogni salvataggio ne fa una nuova, si torna indietro). */
 export interface Disposizione { schermata: Schermata; versione: number; tasselli: Tassello[] }

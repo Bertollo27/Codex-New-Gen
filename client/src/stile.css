@@ -12,8 +12,6 @@ button:disabled { opacity: .45; cursor: default; }
 .ng.tavolo { --fondo: #171b26; --pannello: #222838; --linea: #3a4257; --inchiostro: #ece6d8; --tenue: #9aa0b0; --accento: #c9a24a; --su-accento: #171b26; }
 
 .ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
-.ng-nome { font-size: 17px; letter-spacing: .02em; }
-.ng-nome span { color: var(--accento); }
 .ng-tavolozza { display: flex; gap: 4px; flex-wrap: wrap; }
 .ng-spazio { flex: 1; }
 .ng-plasma[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 35%, transparent); }
@@ -56,11 +54,9 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* Storia: pergamena calda */
 .ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
-.ng-dove { color: var(--tenue); font-size: 14px; }
-.ng-dove::before { content: "· "; }
 
 /* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
-.ng-testa { padding-left: 98px; min-height: 48px; }
+.ng-testa { padding-left: var(--ng-sigillo-largo, 98px); min-height: 48px; }
 .ng-sigillo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 15; }
 .ng-cera { position: absolute; left: 4px; top: 4px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: none; min-height: 0;
   filter: drop-shadow(1px 3px 3px rgba(40, 8, 6, .45)); transition: transform .18s ease; }
@@ -84,8 +80,10 @@ button:disabled { opacity: .45; cursor: default; }
 @keyframes ng-fascia-esce { from { opacity: 0; transform: scale(.55); } }
 @media (prefers-reduced-motion: reduce) { .ng-sezione { animation: none; } .ng-cera { transition: none; } }
 
-.ng-impostazioni { position: absolute; left: 10px; top: 96px; width: min(320px, calc(100% - 20px)); background: var(--pannello); border: 1px solid var(--linea);
-  border-radius: 8px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 14; }
+/* le impostazioni: pannello a centro schermo sopra un velo (clic fuori o Esc per chiudere) */
+.ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(20, 12, 8, .35); }
+.ng-impostazioni { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto; background: var(--pannello); border: 1px solid var(--linea);
+  border-radius: 10px; padding: 14px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
 .ng-impostazioni header { display: flex; justify-content: space-between; align-items: center; }
 .ng-impostazioni p { margin: 8px 0 2px; }
 
@@ -98,3 +96,22 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-sezione.vuota.nuova:hover path { fill: rgba(184, 144, 63, .18); filter: none; }
 .ng-raggiere input[type="range"] { padding: 0; width: 100%; }
 .ng-raggiere .ng-riga input[type="range"] { flex: 1; width: auto; }
+/* FRANCOBOLLI: anteprima di un pezzo del Codex di prima, con il bordo dentellato */
+.ng-t.francobollo { padding: 6px; cursor: pointer; border-radius: 0; filter: drop-shadow(0 2px 3px #0003);
+  background: radial-gradient(circle at 5px 5px, #0000 3px, #fffdf6 3.5px) -5px -5px / 10px 10px; }
+.ng-t.francobollo .ng-bollo { background: #fffdf6; padding: 3px; }
+.ng-bollo { display: flex; flex-direction: column; width: 100%; height: 100%; gap: 3px; min-height: 0; }
+.ng-bollo img, .ng-bollo-vuoto { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; border: 1px solid #0002; background: #ece6d6; }
+.ng-bollo-vuoto { display: flex; align-items: center; justify-content: center; font-size: 11px; color: #8a8270; font-style: italic; }
+.ng-bollo-nome { font-size: 12px; font-weight: 700; line-height: 1.15; color: #2b2418; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-bollo-area { font-size: 10px; color: #8a8270; text-transform: uppercase; letter-spacing: .04em; }
+.ng-album { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(380px, calc(100% - 20px)); overflow: auto; background: var(--pannello);
+  border: 1px solid var(--linea); border-radius: 10px; padding: 10px 12px; z-index: 12; box-shadow: 0 6px 24px #0003; }
+.ng-album header { display: flex; justify-content: space-between; align-items: center; }
+.ng-album h4 { margin: 12px 0 6px; }
+.ng-album-griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.ng-album-voce { height: 128px; padding: 5px; background: #fffdf6; border: 1px solid var(--linea); border-radius: 4px; cursor: pointer; text-align: left; }
+.ng-album-voce:hover { outline: 2px solid var(--accento); }
+@media (max-width: 700px) { .ng-album { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
+.ng-cera.plasmabile { cursor: grab; touch-action: none; }
+.ng-cera.plasmabile:active { cursor: grabbing; }

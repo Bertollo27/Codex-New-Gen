@@ -18,7 +18,7 @@ export const ALBERO_BASE: VoceNavigazione[] = [
   { id: 'tavolo', nome: 'Tavolo', icona: '⚄', figli: [] },
 ]
 // compatta fino a 5 giri: le fasce si assottigliano andando in fuori
-export const FORMA_BASE: FormaRaggiere = { spessori: [56, 50, 46, 42, 40], pesoAperta: 2.4, da: -4, a: 94, stacco: 2 }
+export const FORMA_BASE: FormaRaggiere = { sigillo: { raggio: 42, x: 46, y: 46 }, spessori: [56, 50, 46, 42, 40], pesoAperta: 2.4, da: -4, a: 94, stacco: 2 }
 
 const tra = (x: unknown, min: number, max: number, base: number, passo = 1) => {
   const n = Number(x)
@@ -28,7 +28,7 @@ const tra = (x: unknown, min: number, max: number, base: number, passo = 1) => {
 /** Il pannello com'è adesso: l'ultima versione salvata, o quello di base. */
 export function leggiNavigazione(db: DatabaseSync): Navigazione {
   const r = db.prepare('SELECT versione, albero, forma FROM navigazione ORDER BY versione DESC LIMIT 1').get() as { versione: number; albero: string; forma: string } | undefined
-  return r ? { versione: r.versione, albero: JSON.parse(r.albero), forma: JSON.parse(r.forma) } : { versione: 0, albero: ALBERO_BASE, forma: FORMA_BASE }
+  return r ? { versione: r.versione, albero: JSON.parse(r.albero), forma: formaValida(JSON.parse(r.forma)) } : { versione: 0, albero: ALBERO_BASE, forma: FORMA_BASE }
 }
 
 /** Tutti gli id dell'albero, a ogni giro. */
@@ -68,12 +68,16 @@ export function alberoValido(x: unknown): VoceNavigazione[] {
   return albero
 }
 
-/** Il controllo della forma: misure tenute dentro limiti sensati, sempre 5 giri. */
+/** Il controllo della forma: misure tenute dentro limiti sensati, sempre 5 giri (le forme salvate prima del
+ *  sigillo plasmabile prendono quello di base). */
 export function formaValida(x: unknown): FormaRaggiere {
   const o = (x ?? {}) as Record<string, unknown>
   const sp = Array.isArray(o.spessori) ? o.spessori : []
   const da = tra(o.da, -30, 60, FORMA_BASE.da)
+  const sg = (o.sigillo ?? {}) as Record<string, unknown>, raggio = tra(sg.raggio, 30, 260, FORMA_BASE.sigillo.raggio)
   return {
+    // il centro può uscire dallo schermo, ma almeno 30 px di cera restano visibili in ogni direzione
+    sigillo: { raggio, x: tra(sg.x, 30 - raggio, 200, FORMA_BASE.sigillo.x), y: tra(sg.y, 30 - raggio, 200, FORMA_BASE.sigillo.y) },
     spessori: Array.from({ length: GIRI }, (_, i) => tra(sp[i], 28, 120, FORMA_BASE.spessori[i])),
     pesoAperta: tra(o.pesoAperta, 1, 5, FORMA_BASE.pesoAperta, 0.1),
     da, a: tra(o.a, da + 30, 120, Math.max(da + 30, FORMA_BASE.a)),

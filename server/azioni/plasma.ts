@@ -5,9 +5,10 @@ import { appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { registraAzione, Errore } from './catalogo.ts'
 import { schermataValida } from './navigazione.ts'
+import { francobolloEsiste } from './francobolli.ts'
 import type { Disposizione, Nota, Schermata, Tassello, TipoTassello } from '../../condiviso/tipi.ts'
 
-const TIPI: TipoTassello[] = ['bottone', 'icona', 'testo', 'pannello', 'figura']
+const TIPI: TipoTassello[] = ['bottone', 'icona', 'testo', 'pannello', 'figura', 'francobollo']
 
 const schermata = schermataValida // (db, x)
 const numero = (x: unknown) => { const n = Number(x); if (!Number.isFinite(n)) throw new Errore('Numero non valido'); return Math.max(0, Math.min(100, Math.round(n * 100) / 100)) }
@@ -18,6 +19,7 @@ export function tasselloValido(x: unknown): Tassello {
   const t = (x ?? {}) as Record<string, unknown>
   if (typeof t.id !== 'string' || !t.id) throw new Errore('Tassello senza id')
   if (!TIPI.includes(t.tipo as TipoTassello)) throw new Errore(`Tipo di tassello sconosciuto: ${String(t.tipo)}`)
+  if (t.tipo === 'francobollo' && !francobolloEsiste(String(t.francobollo ?? ''))) throw new Errore(`Francobollo sconosciuto: ${String(t.francobollo)}`)
   const w = Math.max(1, numero(t.w)), h = Math.max(1, numero(t.h))
   return {
     id: t.id.slice(0, 40), tipo: t.tipo as TipoTassello,
@@ -25,6 +27,7 @@ export function tasselloValido(x: unknown): Tassello {
     ...(testo(t.testo, 200) ? { testo: testo(t.testo, 200) } : {}),
     ...(testo(t.icona, 8) ? { icona: testo(t.icona, 8) } : {}),
     ...(testo(t.azione, 80) ? { azione: testo(t.azione, 80) } : {}),
+    ...(t.tipo === 'francobollo' ? { francobollo: String(t.francobollo) } : {}),
   }
 }
 

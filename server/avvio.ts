@@ -8,6 +8,7 @@ import { apriDatabase } from './db/database.ts'
 import { catalogo, esegui, Errore, type Contesto } from './azioni/catalogo.ts'
 import './azioni/navigazione.ts'
 import './azioni/plasma.ts'
+import './azioni/francobolli.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
