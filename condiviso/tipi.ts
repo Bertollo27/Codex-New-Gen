@@ -14,7 +14,7 @@ export interface VoceNavigazione {
 
 /** Il sigillo di cera: raggio e posizione del centro in pixel dall'angolo in alto a sinistra della finestra
  *  (il centro può stare fuori schermo: si vede solo la parte di cera che resta dentro). */
-export interface FormaSigillo { raggio: number; x: number; y: number }
+export interface FormaSigillo { raggio: number; x: number; y: number; attivazione: number } // attivazione: raggio dell'area che apre il sigillo al passaggio del mouse
 
 /** La forma delle raggiere del sigillo, plasmabile: il sigillo stesso, lo spessore di ogni giro (in pixel, uno per giro: tanti giri
  *  quanti sono gli spessori), quanto spazio in più prende la sezione aperta, l'arco coperto (gradi, 0 = verso destra,

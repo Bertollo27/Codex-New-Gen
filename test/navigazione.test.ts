@@ -52,10 +52,17 @@ test('al massimo 5 giri, e Storia, Officina, Tavolo non si tolgono', () => {
 
 test('il sigillo può uscire dallo schermo, ma non sparire', () => {
   const n = esegui(nuovo(), 'navigazione.salva', { forma: { sigillo: { raggio: 200, x: -120, y: -500 } } }) as Navigazione
-  assert.deepEqual(n.forma.sigillo, { raggio: 200, x: -120, y: -170 })
+  assert.deepEqual(n.forma.sigillo, { raggio: 200, x: -120, y: -170, attivazione: 230 })
+})
+
+test("l'area di apertura del sigillo non è mai più piccola del sigillo e si plasma", () => {
+  const c = nuovo()
+  assert.equal((esegui(c, 'navigazione.salva', { forma: { sigillo: { raggio: 100, x: 40, y: 40, attivazione: 20 } } }) as Navigazione).forma.sigillo.attivazione, 100)
+  assert.equal((esegui(c, 'navigazione.salva', { forma: { sigillo: { raggio: 100, x: 40, y: 40, attivazione: 260 } } }) as Navigazione).forma.sigillo.attivazione, 260)
+  assert.equal((esegui(c, 'navigazione.salva', { forma: { sigillo: { raggio: 100, x: 40, y: 40, attivazione: 9999 } } }) as Navigazione).forma.sigillo.attivazione, 500)
 })
 
 test('la forma si tiene dentro i limiti', () => {
   const n = esegui(nuovo(), 'navigazione.salva', { forma: { spessori: [10, 500, 'x'], pesoAperta: 9, da: -90, a: 0, stacco: 3 } }) as Navigazione
-  assert.deepEqual(n.forma, { sigillo: { raggio: 42, x: 46, y: 46 }, spessori: [28, 120, 46, 42, 40], pesoAperta: 5, da: -30, a: 0, stacco: 3 })
+  assert.deepEqual(n.forma, { sigillo: { raggio: 42, x: 46, y: 46, attivazione: 72 }, spessori: [28, 120, 46, 42, 40], pesoAperta: 5, da: -30, a: 0, stacco: 3 })
 })
