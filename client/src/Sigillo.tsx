@@ -5,20 +5,29 @@
 // In MODO PLASMA il cerchio resta aperto, mostra tutti i 5 giri previsti e si plasma: voci (nome, simbolo, ordine,
 // sottovoci) e forma delle fasce. Albero e forma sono dati del server: qui si disegnano e si mandano, niente altro.
 
-import { useEffect, useRef, useState, type KeyboardEvent as TastoReact } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent as TastoReact, type PointerEvent as PuntatoreReact } from 'react'
 import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
-// misure fisse del disegno, in pixel; il resto viene dalla forma salvata
-const CENTRO = 46 // centro del sigillo, dal bordo in alto e da sinistra
-const RAGGIO_SIGILLO = 44 // dove finisce la cera del sigillo
+// misure fisse del disegno; il resto (sigillo compreso) viene dalla forma salvata
 const FESSURA = 0.8 // gradi di cera spaccata fra due sezioni
 
 interface Sezione { voce: VoceNavigazione | null; giro: number; a0: number; a1: number; r0: number; r1: number; aperta: boolean; nuova?: boolean }
 
 const raggi = (forma: FormaRaggiere, giro: number) => {
-  let r0 = RAGGIO_SIGILLO + forma.stacco
+  let r0 = forma.sigillo.raggio + 2 + forma.stacco
   for (let i = 0; i < giro; i++) r0 += forma.spessori[i] + forma.stacco
   return [r0, r0 + forma.spessori[giro]]
+}
+
+/** L'arco utile di un giro: quello della forma, stretto alla parte che cade dentro la finestra quando il centro
+ *  del sigillo sta fuori schermo (così le fasce riempiono l'angolo invece di finire oltre il bordo). */
+function arco(forma: FormaRaggiere, r0: number, r1: number): [number, number] {
+  const rm = (r0 + r1) / 2, margine = (r1 - r0) * 0.35
+  const { x, y } = forma.sigillo
+  const da = y < margine ? Math.asin(Math.min(1, (margine - y) / rm)) * 180 / Math.PI : -90
+  const a = x < margine ? Math.acos(Math.min(1, (margine - x) / rm)) * 180 / Math.PI : 180
+  const da2 = Math.max(forma.da, da), a2 = Math.min(forma.a, a)
+  return a2 - da2 >= 10 ? [da2, a2] : [forma.da, forma.a]
 }
 
 /** Le fasce: il primo giro con le voci dell'albero, ogni giro dopo col sottogruppo della sezione aperta.
@@ -27,31 +36,43 @@ function fasce(albero: VoceNavigazione[], percorso: Schermata[], forma: FormaRag
   const fuori: Sezione[] = []
   let voci: VoceNavigazione[] | null = albero
   for (let giro = 0; giro < forma.spessori.length; giro++) {
-    const [r0, r1] = raggi(forma, giro)
+    const [r0, r1] = raggi(forma, giro), [da, a] = arco(forma, r0, r1)
     if (!voci?.length) {
       if (!plasma) break
-      fuori.push({ voce: null, giro, a0: forma.da, a1: forma.a, r0, r1, aperta: false, nuova: voci !== null })
+      fuori.push({ voce: null, giro, a0: da, a1: a, r0, r1, aperta: false, nuova: voci !== null })
       voci = null
       continue
     }
     const pesi = voci.map((v) => v.id === percorso[giro] ? forma.pesoAperta : 1)
-    const unità = (forma.a - forma.da) / pesi.reduce((a, b) => a + b, 0)
-    let a = forma.da
+    const unità = (a - da) / pesi.reduce((x, y) => x + y, 0)
+    let a0 = da
     for (const [i, voce] of voci.entries()) {
-      const a1 = a + pesi[i] * unità
-      fuori.push({ voce, giro, a0: a, a1, r0, r1, aperta: voce.id === percorso[giro] })
-      a = a1
+      const a1 = a0 + pesi[i] * unità
+      fuori.push({ voce, giro, a0, a1, r0, r1, aperta: voce.id === percorso[giro] })
+      a0 = a1
     }
     voci = voci.find((v) => v.id === percorso[giro])?.figli ?? null
   }
   return fuori
 }
 
+// il centro del sigillo, in pixel dall'angolo della finestra (può stare fuori schermo)
+let CX = 46, CY = 46
 const punto = (r: number, gradi: number): [number, number] => {
   const rad = gradi * Math.PI / 180
-  return [CENTRO + r * Math.cos(rad), CENTRO + r * Math.sin(rad)]
+  return [CX + r * Math.cos(rad), CY + r * Math.sin(rad)]
 }
 const p = (r: number, g: number) => punto(r, g).map((n) => n.toFixed(2)).join(' ')
+
+/** Il centro della parte di cera che resta dentro la finestra (lì va il bottone delle impostazioni). */
+function centroVisibile(cx: number, cy: number, r: number): [number, number] {
+  let sx = 0, sy = 0, n = 0
+  const passo = r / 24
+  for (let x = Math.max(0, cx - r); x <= cx + r; x += passo)
+    for (let y = Math.max(0, cy - r); y <= cy + r; y += passo)
+      if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r) { sx += x; sy += y; n++ }
+  return n ? [sx / n, sy / n] : [Math.max(cx, 20), Math.max(cy, 20)]
+}
 
 /** Il disegno di una sezione di fascia (corona circolare fra due angoli). */
 function tracciato(s: Sezione) {
@@ -103,6 +124,10 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
     invio.current = window.setTimeout(() => { salva(nuova); setBozza({}) }, 450)
   }
 
+  // in Plasma il sigillo si trascina per spostarlo (anche fuori schermo)
+  const presa = useRef<{ x: number; y: number; cx: number; cy: number; mosso: boolean } | null>(null)
+  const navRef = useRef<HTMLElement>(null)
+
   const apri = () => { clearTimeout(chiusura.current); if (!aperto) { setPercorso(strada(albero, schermata)); setAperto(true) } }
   const chiudiPresto = () => { if (plasma) return; clearTimeout(chiusura.current); chiusura.current = window.setTimeout(() => setAperto(false), 450) }
   useEffect(() => { if (plasma) { setPercorso(strada(albero, schermata)); setAperto(true) } else setAperto(false) }, [plasma])
@@ -150,25 +175,52 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
     if (resto.length) scegli(resto[resto.length - 1])
   }
 
-  if (!forma) return null
+  // la testata lascia posto alla cera che sporge dentro la finestra
+  const sg = forma?.sigillo
+  useEffect(() => {
+    const cornice = navRef.current?.parentElement
+    if (!cornice || !sg) return
+    const dy = Math.min(Math.abs(24 - sg.y), sg.raggio)
+    cornice.style.setProperty('--ng-sigillo-largo', `${Math.max(12, Math.round(sg.x + Math.sqrt(sg.raggio ** 2 - dy ** 2) + 12))}px`)
+  }, [sg?.x, sg?.y, sg?.raggio])
+
+  if (!forma || !sg) return null
+  CX = sg.x; CY = sg.y
+  const [bx, by] = centroVisibile(sg.x, sg.y, sg.raggio)
+  const lBottone = Math.round(Math.max(30, Math.min(64, sg.raggio * 0.55)))
+  const tieni = (e: PuntatoreReact) => {
+    if (!plasma) return
+    e.preventDefault()
+    presa.current = { x: e.clientX, y: e.clientY, cx: sg.x, cy: sg.y, mosso: false }
+    ;(e.currentTarget as Element).setPointerCapture(e.pointerId)
+  }
+  const muovi = (e: PuntatoreReact) => {
+    const t = presa.current
+    if (!t) return
+    const dx = e.clientX - t.x, dy = e.clientY - t.y
+    if (!t.mosso && Math.hypot(dx, dy) < 3) return
+    t.mosso = true
+    ritocca({ forma: { ...forma, sigillo: { ...sg, x: Math.round(t.cx + dx), y: Math.round(t.cy + dy) } } })
+  }
+  const lascia = () => { presa.current = null }
   const sezioni = aperto ? fasce(albero, percorso, forma, plasma) : []
-  const lato = CENTRO + Math.max(0, ...sezioni.map((s) => s.r1)) + 4
+  const lato = Math.max(1, Math.max(sg.x, sg.y) + Math.max(sg.raggio, ...sezioni.map((s) => s.r1)) + 4)
   const giroScelta = percorso.length - 1
   return (
     <>
-    <nav className={`ng-sigillo${aperto ? ' aperto' : ''}`} aria-label="Navigazione"
+    <nav ref={navRef} className={`ng-sigillo${aperto ? ' aperto' : ''}`} aria-label="Navigazione"
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') apri() }}
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') chiudiPresto() }}>
       {aperto && <svg className="ng-fasce" width={lato} height={lato} viewBox={`0 0 ${lato} ${lato}`}>
         <defs>
-          <radialGradient id="ng-fascia-cera" gradientUnits="userSpaceOnUse" cx={CENTRO} cy={CENTRO} r={lato}>
+          <radialGradient id="ng-fascia-cera" gradientUnits="userSpaceOnUse" cx={sg.x} cy={sg.y} r={lato}>
             <stop offset="0" stopColor="#9c241e" /><stop offset=".6" stopColor="#7c1915" /><stop offset="1" stopColor="#5a100d" />
           </radialGradient>
         </defs>
         {sezioni.map((s) => {
           const media = (s.a0 + s.a1) / 2, [x, y] = punto((s.r0 + s.r1) / 2, media)
           if (!s.voce) return (
-            <g key={`vuoto-${s.giro}`} className={`ng-sezione vuota${s.nuova ? ' nuova' : ''}`} style={{ animationDelay: `${s.giro * 60}ms` }}
+            <g key={`vuoto-${s.giro}`} className={`ng-sezione vuota${s.nuova ? ' nuova' : ''}`} style={{ animationDelay: `${s.giro * 60}ms`, transformOrigin: `${sg.x}px ${sg.y}px` }}
               {...(s.nuova ? { role: 'button', tabIndex: 0, 'aria-label': `Aggiungi una voce al giro ${s.giro + 1}`, onClick: () => premi(s), onKeyDown: (e: TastoReact) => tasto(e, s) } : { 'aria-hidden': true })}>
               <title>{s.nuova ? `Giro ${s.giro + 1}: aggiungi una voce` : `Giro ${s.giro + 1}`}</title>
               <path d={tracciato(s)} />
@@ -178,7 +230,7 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
           const v = s.voce
           return (
             <g key={v.id} className={`ng-sezione${s.aperta ? ' aperta' : ''}${v.id === schermata ? ' qui' : ''}`}
-              style={{ animationDelay: `${s.giro * 60}ms` }}
+              style={{ animationDelay: `${s.giro * 60}ms`, transformOrigin: `${sg.x}px ${sg.y}px` }}
               role="button" tabIndex={0} aria-label={v.nome} aria-current={v.id === schermata ? 'page' : undefined}
               aria-expanded={v.figli.length ? s.aperta : undefined}
               onClick={() => premi(s)} onKeyDown={(e) => tasto(e, s)}>
@@ -195,7 +247,9 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
           )
         })}
       </svg>}
-      <button type="button" className="ng-cera" aria-expanded={aperto} title="Schermate"
+      <button type="button" className={`ng-cera${plasma ? ' plasmabile' : ''}`} aria-expanded={aperto} title={plasma ? 'Trascina per spostare il sigillo' : 'Schermate'}
+        style={{ left: sg.x - sg.raggio * 100 / 92, top: sg.y - sg.raggio * 100 / 92, width: sg.raggio * 200 / 92, height: sg.raggio * 200 / 92 }}
+        onPointerDown={tieni} onPointerMove={muovi} onPointerUp={lascia} onPointerCancel={lascia}
         onClick={() => { if (plasma) return; if (aperto) setAperto(false); else apri() }}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <defs>
@@ -209,6 +263,7 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
         </svg>
       </button>
       <button type="button" className="ng-sigillo-centro" aria-pressed={impostazioni} title="Impostazioni" aria-label="Impostazioni"
+        style={{ left: bx - lBottone / 2, top: by - lBottone / 2, width: lBottone, height: lBottone, lineHeight: `${lBottone}px`, fontSize: Math.round(lBottone * 0.52) }}
         onClick={apriImpostazioni}>⚙</button>
     </nav>
     {plasma && !nascondiPannello && <aside className="ng-ispettore ng-raggiere" aria-label="Plasma delle raggiere">
@@ -227,7 +282,15 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
           onClick={() => { if (confirm(`Togliere «${scelta.nome}»${scelta.figli.length ? ' e il suo sottogruppo' : ''} dal sigillo? (Si torna indietro con Annulla)`)) togli(scelta.id) }}>Togli la voce</button>
       </>}
       {!scelta && <p className="ng-tenue">Scegli una sezione del cerchio per cambiarla o darle un sottogruppo.</p>}
-      <h4>Forma</h4>
+      <h4>Sigillo</h4>
+      <label>Grandezza: raggio {sg.raggio} px
+        <input type="range" min={30} max={260} value={sg.raggio} onChange={(e) => { const raggio = Number(e.target.value); ritocca({ forma: { ...forma, sigillo: { raggio, x: Math.max(sg.x, 30 - raggio), y: Math.max(sg.y, 30 - raggio) } } }) }} /></label>
+      <label>Centro da sinistra: {sg.x} px
+        <input type="range" min={30 - sg.raggio} max={200} value={sg.x} onChange={(e) => ritocca({ forma: { ...forma, sigillo: { ...sg, x: Number(e.target.value) } } })} /></label>
+      <label>Centro dall'alto: {sg.y} px
+        <input type="range" min={30 - sg.raggio} max={200} value={sg.y} onChange={(e) => ritocca({ forma: { ...forma, sigillo: { ...sg, y: Number(e.target.value) } } })} /></label>
+      <p className="ng-tenue">Puoi anche trascinare il sigillo; sotto zero il centro esce dallo schermo.</p>
+      <h4>Raggiere</h4>
       {forma.spessori.map((sp, i) => <label key={i}>Giro {i + 1}: spessore {sp} px
         <input type="range" min={28} max={120} value={sp} onChange={(e) => ritocca({ forma: { ...forma, spessori: forma.spessori.map((x, j) => j === i ? Number(e.target.value) : x) } })} />
       </label>)}

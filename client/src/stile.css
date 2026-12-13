@@ -12,8 +12,6 @@ button:disabled { opacity: .45; cursor: default; }
 .ng.tavolo { --fondo: #171b26; --pannello: #222838; --linea: #3a4257; --inchiostro: #ece6d8; --tenue: #9aa0b0; --accento: #c9a24a; --su-accento: #171b26; }
 
 .ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
-.ng-nome { font-size: 17px; letter-spacing: .02em; }
-.ng-nome span { color: var(--accento); }
 .ng-tavolozza { display: flex; gap: 4px; flex-wrap: wrap; }
 .ng-spazio { flex: 1; }
 .ng-plasma[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 35%, transparent); }
@@ -56,11 +54,9 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* Storia: pergamena calda */
 .ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
-.ng-dove { color: var(--tenue); font-size: 14px; }
-.ng-dove::before { content: "· "; }
 
 /* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
-.ng-testa { padding-left: 98px; min-height: 48px; }
+.ng-testa { padding-left: var(--ng-sigillo-largo, 98px); min-height: 48px; }
 .ng-sigillo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 15; }
 .ng-cera { position: absolute; left: 4px; top: 4px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: none; min-height: 0;
   filter: drop-shadow(1px 3px 3px rgba(40, 8, 6, .45)); transition: transform .18s ease; }
@@ -115,3 +111,5 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-album-voce { height: 128px; padding: 5px; background: #fffdf6; border: 1px solid var(--linea); border-radius: 4px; cursor: pointer; text-align: left; }
 .ng-album-voce:hover { outline: 2px solid var(--accento); }
 @media (max-width: 700px) { .ng-album { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
+.ng-cera.plasmabile { cursor: grab; touch-action: none; }
+.ng-cera.plasmabile:active { cursor: grabbing; }

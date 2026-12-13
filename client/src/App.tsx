@@ -36,7 +36,9 @@ export function App() {
 
   const avvisa = useCallback((t: string) => { setAvviso(t); setTimeout(() => setAvviso((x) => x === t ? null : x), 3500) }, [])
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
-  useEffect(() => { localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [schermata, avvisa, ricaricaNote])
+  // si legge la schermata solo quando l'albero dice che esiste (una ricordata da prima può non esserci più)
+  const esiste = !!nav && !!cercaVoce(nav.albero, schermata)
+  useEffect(() => { if (!esiste) return; localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [esiste, schermata, avvisa, ricaricaNote])
   useEffect(() => { leggiCatalogo().then(setCatalogo, () => {}) }, [])
   useEffect(() => { azione<GruppoFrancobolli[]>('francobollo.elenco').then(setBolli, () => {}) }, [])
   const bollo = (id?: string) => bolli.flatMap((g) => g.francobolli).find((f) => f.id === id)
