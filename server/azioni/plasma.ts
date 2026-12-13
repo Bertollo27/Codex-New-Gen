@@ -4,12 +4,12 @@
 import { appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { registraAzione, Errore } from './catalogo.ts'
+import { schermataValida } from './navigazione.ts'
 import type { Disposizione, Nota, Schermata, Tassello, TipoTassello } from '../../condiviso/tipi.ts'
 
-const SCHERMATE: Schermata[] = ['officina', 'tavolo']
 const TIPI: TipoTassello[] = ['bottone', 'icona', 'testo', 'pannello', 'figura']
 
-const schermata = (x: unknown): Schermata => { if (!SCHERMATE.includes(x as Schermata)) throw new Errore('Schermata sconosciuta'); return x as Schermata }
+const schermata = schermataValida
 const numero = (x: unknown) => { const n = Number(x); if (!Number.isFinite(n)) throw new Errore('Numero non valido'); return Math.max(0, Math.min(100, Math.round(n * 100) / 100)) }
 const testo = (x: unknown, max = 2000) => typeof x === 'string' ? x.slice(0, max) : undefined
 

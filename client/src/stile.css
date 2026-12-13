@@ -14,7 +14,7 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
 .ng-nome { font-size: 17px; letter-spacing: .02em; }
 .ng-nome span { color: var(--accento); }
-.ng-schermate, .ng-tavolozza { display: flex; gap: 4px; flex-wrap: wrap; }
+.ng-tavolozza { display: flex; gap: 4px; flex-wrap: wrap; }
 .ng-spazio { flex: 1; }
 .ng-plasma[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 35%, transparent); }
 
@@ -53,3 +53,39 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-avviso { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--inchiostro); color: var(--fondo); padding: 8px 16px; border-radius: 999px; z-index: 20; max-width: calc(100% - 24px); }
 /* telefono: l'ispettore diventa un foglio dal basso, la testata resta libera */
 @media (max-width: 700px) { .ng-ispettore { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
+
+/* Storia: pergamena calda */
+.ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
+.ng-dove { color: var(--tenue); font-size: 14px; }
+.ng-dove::before { content: "· "; }
+
+/* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
+.ng-testa { padding-left: 98px; min-height: 48px; }
+.ng-sigillo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 15; }
+.ng-raggi { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; overflow: visible; pointer-events: none; }
+.ng-raggi line { stroke: #b8903f; stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .7; }
+.ng-cera { position: absolute; left: 4px; top: 4px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: none; min-height: 0;
+  filter: drop-shadow(1px 3px 3px rgba(40, 8, 6, .45)); transition: transform .18s ease; }
+.ng-cera svg { width: 100%; height: 100%; display: block; }
+.ng-cera:hover, .ng-sigillo.aperto .ng-cera { transform: rotate(-8deg) scale(1.04); }
+.ng-sigillo-centro { position: absolute; left: 25px; top: 25px; width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 50%;
+  border: 0; background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; font-size: 22px; line-height: 42px;
+  text-shadow: 0 1px 0 #4a0c0a, 0 -1px 0 rgba(255, 190, 160, .35); box-shadow: inset 1px 2px 3px rgba(0,0,0,.45), inset -1px -1px 2px rgba(255,140,120,.25); }
+.ng-sigillo-centro:hover, .ng-sigillo-centro[aria-pressed="true"] { color: #ffe4b8; background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); }
+.ng-voce { position: absolute; width: 70px; height: 70px; min-height: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 2px solid #5a100d; background: radial-gradient(circle at 38% 32%, #b8382f, #861d18 60%, #5e120e); color: #f3d7b4;
+  box-shadow: 1px 3px 6px rgba(40, 8, 6, .4), inset 0 0 0 4px rgba(0,0,0,.12); animation: ng-voce-esce .22s ease-out both; }
+.ng-voce:hover { color: #fff1d6; filter: brightness(1.08); }
+.ng-voce.accesa { border-color: #d8b25a; box-shadow: 0 0 0 3px rgba(216, 178, 90, .45), 1px 3px 6px rgba(40, 8, 6, .4); }
+.ng-voce.qui .ng-voce-nome { text-decoration: underline; text-underline-offset: 3px; }
+.ng-voce-icona { font-size: 20px; line-height: 1; }
+.ng-voce-nome { font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.ng-voce-sotto { position: absolute; right: 6px; bottom: 9px; width: 6px; height: 6px; border-radius: 50%; background: #d8b25a; }
+@keyframes ng-voce-esce { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } }
+@media (prefers-reduced-motion: reduce) { .ng-voce { animation: none; } .ng-cera { transition: none; } }
+
+.ng-impostazioni { position: absolute; left: 10px; top: 96px; width: min(320px, calc(100% - 20px)); background: var(--pannello); border: 1px solid var(--linea);
+  border-radius: 8px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 14; }
+.ng-impostazioni header { display: flex; justify-content: space-between; align-items: center; }
+.ng-impostazioni p { margin: 8px 0 2px; }

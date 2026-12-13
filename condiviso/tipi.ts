@@ -1,8 +1,16 @@
 // I TIPI che server e interfaccia si scambiano. Qui solo forme di dati, mai logica: il front li importa con
 // `import type` (lo controlla test/front-senza-logica.test.ts).
 
-/** Le schermate del programma. */
-export type Schermata = 'officina' | 'tavolo'
+/** Una schermata del programma: l'id di una voce dell'albero di navigazione (lo decide il server). */
+export type Schermata = string
+
+/** Una voce del pannello di navigazione a sigillo: una schermata con il suo sottogruppo (il giro dopo). */
+export interface VoceNavigazione {
+  id: Schermata
+  nome: string
+  icona?: string
+  figli: VoceNavigazione[]
+}
 
 /** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
 export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura'
