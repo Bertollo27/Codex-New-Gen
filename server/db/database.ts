@@ -10,6 +10,8 @@ const MIGRAZIONI: string[] = [
   `CREATE TABLE disposizioni (schermata TEXT NOT NULL, versione INTEGER NOT NULL, tasselli TEXT NOT NULL, quando TEXT NOT NULL, PRIMARY KEY (schermata, versione))`,
   // 2: note e chat sui tasselli
   `CREATE TABLE note (id INTEGER PRIMARY KEY AUTOINCREMENT, schermata TEXT NOT NULL, tassello TEXT, testo TEXT NOT NULL, tipo TEXT NOT NULL, da TEXT NOT NULL, quando TEXT NOT NULL, fatta INTEGER NOT NULL DEFAULT 0)`,
+  // 3: il pannello di navigazione a sigillo (albero delle schermate e forma delle raggiere), una riga per versione
+  `CREATE TABLE navigazione (versione INTEGER PRIMARY KEY, albero TEXT NOT NULL, forma TEXT NOT NULL, quando TEXT NOT NULL)`,
 ]
 
 export function apriDatabase(file: string): DatabaseSync {

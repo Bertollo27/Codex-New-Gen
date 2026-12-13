@@ -88,3 +88,13 @@ button:disabled { opacity: .45; cursor: default; }
   border-radius: 8px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 14; }
 .ng-impostazioni header { display: flex; justify-content: space-between; align-items: center; }
 .ng-impostazioni p { margin: 8px 0 2px; }
+
+/* Plasma delle raggiere: giri vuoti tratteggiati, il primo vuoto aggiunge una voce */
+.ng-sezione.vuota path { fill: rgba(140, 40, 32, .08); stroke: #b8903f; stroke-dasharray: 4 4; stroke-width: 1; }
+.ng-sezione.vuota text { fill: #b8903f; font-size: 13px; }
+.ng-sezione.vuota { pointer-events: none; }
+.ng-sezione.vuota.nuova { pointer-events: auto; }
+.ng-sezione.vuota.nuova text { font-size: 22px; }
+.ng-sezione.vuota.nuova:hover path { fill: rgba(184, 144, 63, .18); filter: none; }
+.ng-raggiere input[type="range"] { padding: 0; width: 100%; }
+.ng-raggiere .ng-riga input[type="range"] { flex: 1; width: auto; }

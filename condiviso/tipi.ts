@@ -12,6 +12,14 @@ export interface VoceNavigazione {
   figli: VoceNavigazione[]
 }
 
+/** La forma delle raggiere del sigillo, plasmabile: lo spessore di ogni giro (in pixel, uno per giro: tanti giri
+ *  quanti sono gli spessori), quanto spazio in più prende la sezione aperta, l'arco coperto (gradi, 0 = verso destra,
+ *  90 = verso il basso) e lo stacco fra due giri. */
+export interface FormaRaggiere { spessori: number[]; pesoAperta: number; da: number; a: number; stacco: number }
+
+/** Il pannello di navigazione com'è salvato: albero delle schermate e forma delle raggiere, con la versione. */
+export interface Navigazione { versione: number; albero: VoceNavigazione[]; forma: FormaRaggiere }
+
 /** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
 export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura'
 

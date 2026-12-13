@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione, leggiCatalogo } from './server.ts'
 import { Sigillo } from './Sigillo.tsx'
-import type { Disposizione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
+import type { Disposizione, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
   albero.reduce<VoceNavigazione | undefined>((t, v) => t ?? (v.id === id ? v : cercaVoce(v.figli, id)), undefined)
@@ -21,7 +21,8 @@ const nuovoId = () => 't' + Math.random().toString(36).slice(2, 9)
 
 export function App() {
   const [schermata, setSchermata] = useState<Schermata>(() => localStorage.getItem('ng.schermata') || 'officina')
-  const [albero, setAlbero] = useState<VoceNavigazione[]>([])
+  const [nav, setNav] = useState<Navigazione | null>(null)
+  const albero = nav?.albero ?? []
   const [impostazioni, setImpostazioni] = useState(false)
   const [plasma, setPlasma] = useState(false)
   const [disp, setDisp] = useState<Disposizione | null>(null)
@@ -35,7 +36,9 @@ export function App() {
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
   useEffect(() => { localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [schermata, avvisa, ricaricaNote])
   useEffect(() => { leggiCatalogo().then(setCatalogo, () => {}) }, [])
-  useEffect(() => { azione<VoceNavigazione[]>('navigazione.albero').then(setAlbero, (e) => avvisa(e.message)) }, [avvisa])
+  useEffect(() => { azione<Navigazione>('navigazione.leggi').then(setNav, (e) => avvisa(e.message)) }, [avvisa])
+  const salvaNav = (parte: { albero?: VoceNavigazione[]; forma?: FormaRaggiere }) => azione<Navigazione>('navigazione.salva', parte).then(setNav, (e) => avvisa(e.message))
+  const annullaNav = () => azione<Navigazione>('navigazione.annulla').then(setNav, (e) => avvisa(e.message))
   // una schermata ricordata che non c'è più nell'albero: si torna alla prima
   useEffect(() => { if (albero.length && !cercaVoce(albero, schermata)) setSchermata(albero[0].id) }, [albero, schermata])
   const nomeSchermata = cercaVoce(albero, schermata)?.nome ?? ''
@@ -116,7 +119,8 @@ export function App() {
       {plasma && sel && <Ispettore t={sel} catalogo={catalogo} note={note.filter((n) => n.tassello === sel.id)} cambia={(x) => cambia(sel.id, x)} togli={() => togli(sel.id)}
         manda={(testo, tipo) => azione('nota.lascia', { schermata, tassello: sel.id, testo, tipo }).then(ricaricaNote, (e) => avvisa(e.message))}
         fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} chiudi={() => setScelto(null)} />}
-      <Sigillo albero={albero} schermata={schermata} scegli={setSchermata} impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)} />
+      <Sigillo nav={nav} schermata={schermata} scegli={setSchermata} impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)}
+        plasma={plasma} nascondiPannello={!!sel} salva={salvaNav} annulla={annullaNav} />
       {impostazioni && <aside className="ng-impostazioni" aria-label="Impostazioni">
         <header><b>Impostazioni</b><button type="button" onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
         <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
