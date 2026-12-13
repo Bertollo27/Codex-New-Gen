@@ -4,10 +4,12 @@ Programma nuovo, nato il 13/12/2026, slegato dal Codex di prima (Bertollo27/code
 
 - Il proprietario, Nico, scrive in italiano: risposte, commenti nel codice, messaggi di commit e testi dell'interfaccia in italiano. Misure sempre in metri e chilometri.
 - Quando Nico deve lanciare un comando su Windows, dargli il comando PowerShell completo, con percorsi assoluti.
-- **Tutti i processi stanno nel back.** Il server è l'unico giudice: regole, calcoli, motori, salvataggi. Il front mostra e manda azioni, niente altro. `test/front-senza-logica.test.ts` lo controlla.
-- **Si parte dal front (metodo Plasma, `docs/metodo.md`).** Nico dispone tasselli (icone, figure, bottoni, pannelli) nel programma stesso; la disposizione è un dato salvato dal server. Ogni bottone porta il nome di un'azione del catalogo (`server/azioni/`); senza azione è «da collegare».
+- **Metodo (Nico 13/12/2026, `docs/metodo.md`): prima la pagina, poi il processo vero.** Le pagine si fanno e si approvano nel front (`client/src/`), plasmate da Nico nel programma stesso (modo Plasma). I processi provvisori che le fanno funzionare stanno SOLO in `client/src/simulazioni/` e rispondono alle stesse azioni, con gli stessi nomi, del back vero. Quando Nico approva una pagina, il processo si riscrive nel back (`server/azioni/`) riusando i pezzi del Codex di prima e la sua simulazione si cancella; la pagina non si tocca.
+- **Il back è l'unica sede dei processi definitivi** e contiene solo ciò che è approvato. Niente logica nelle pagine: parlano solo da `client/src/server.ts`. `test/pagine-senza-logica.test.ts` lo controlla (e vieta che un'azione esista sia vera sia simulata).
+- **Niente righe superflue.** Nel codice entra solo ciò che serve adesso: niente lavori lasciati a metà, segnaposto o codice «per dopo». Quello che si toglie resta nella storia di git (stato prima del metodo: ramo `archivio/back-13-12`).
+- Ogni bottone porta il nome di un'azione del catalogo (vera o simulata); senza azione è «da collegare».
 - **Motori vergini e universali.** Ogni motore si iscrive al nucleo comune (profili a matrioska, ritocchi veloci e permanenti, registro con Annulla); il motore non conosce nessun gioco: quello che dipende da un gioco sta nel suo pacchetto.
-- Migrazioni del database numerate e consecutive; contenuto del mondo separato dallo stato di gioco.
+- Database: nasce con il primo processo approvato che deve salvare; migrazioni numerate e consecutive; contenuto del mondo separato dallo stato di gioco.
 - Mai nel repository mappe o immagini ufficiali (Wizards of the Coast, Mike Schley, AideDD).
 - PR: quando le prove passano il thread unisce da solo; chiedere prima solo se cancella dati o cambia una regola decisa.
 - Pezzi ripresi dal Codex di prima: elencati in `docs/pezzi.md` con da dove vengono e cosa è cambiato.
