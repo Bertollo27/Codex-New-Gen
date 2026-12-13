@@ -1,0 +1,55 @@
+/* Codex New Gen: Officina chiara, Tavolo di notte. Solo aspetto: niente logica qui. */
+* { box-sizing: border-box; }
+html, body, #radice { margin: 0; height: 100%; }
+body { font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linea); background: var(--pannello); color: var(--inchiostro); }
+button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento); }
+button:disabled { opacity: .45; cursor: default; }
+
+.ng { --fondo: #f4f1ea; --pannello: #fffdf8; --linea: #cfc5b0; --inchiostro: #2a2620; --tenue: #7a7264; --accento: #8b2a22; --su-accento: #fff;
+  height: 100%; display: flex; flex-direction: column; background: var(--fondo); color: var(--inchiostro); position: relative; }
+.ng.tavolo { --fondo: #171b26; --pannello: #222838; --linea: #3a4257; --inchiostro: #ece6d8; --tenue: #9aa0b0; --accento: #c9a24a; --su-accento: #171b26; }
+
+.ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
+.ng-nome { font-size: 17px; letter-spacing: .02em; }
+.ng-nome span { color: var(--accento); }
+.ng-schermate, .ng-tavolozza { display: flex; gap: 4px; flex-wrap: wrap; }
+.ng-spazio { flex: 1; }
+.ng-plasma[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 35%, transparent); }
+
+.ng-tela { flex: 1; position: relative; overflow: hidden; }
+.ng.plasma .ng-tela { background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px); background-size: 5% 5%; background-position: -1px -1px; }
+.ng-vuoto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); margin: 0; pointer-events: none; }
+
+.ng-t { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px; border-radius: 8px; overflow: hidden; user-select: none; }
+.ng-t.bottone { background: var(--accento); color: var(--su-accento); font-weight: 700; cursor: pointer; }
+.ng-t.icona { font-size: 26px; cursor: pointer; }
+.ng-t.testo { justify-content: flex-start; }
+.ng-t.pannello { align-items: flex-start; justify-content: flex-start; background: var(--pannello); border: 1px solid var(--linea); padding: 8px 10px; font-weight: 700; color: var(--tenue); }
+.ng-t.figura { background: color-mix(in srgb, var(--tenue) 18%, transparent); border: 1px dashed var(--linea); color: var(--tenue); }
+.ng-t.slegato.bottone { background: transparent; color: var(--accento); border: 2px dashed var(--accento); }
+.ng.plasma .ng-t { cursor: move; outline: 1px dashed color-mix(in srgb, var(--accento) 60%, transparent); }
+.ng.plasma .ng-t.scelto { outline: 2px solid var(--accento); outline-offset: 2px; }
+.ng-maniglia { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; background: var(--accento); border-radius: 3px 0 6px 0; cursor: nwse-resize; }
+.ng-segno-nota { position: absolute; top: 3px; right: 3px; width: 10px; height: 10px; border-radius: 50%; background: #d08a1a; box-shadow: 0 0 0 2px var(--pannello); }
+
+.ng-ispettore { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(320px, calc(100% - 20px)); overflow: auto; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 10; }
+.ng-ispettore header { display: flex; justify-content: space-between; align-items: center; text-transform: capitalize; }
+.ng-ispettore label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--tenue); }
+.ng-ispettore input, .ng-ispettore select, .ng-ispettore textarea { font: inherit; color: var(--inchiostro); background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 7px; }
+.ng-ispettore h4 { margin: 6px 0 0; }
+.ng-togli { color: #b3402f; }
+.ng-note { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ng-note li { border-left: 3px solid var(--linea); padding: 2px 0 2px 8px; }
+.ng-note li.claude { border-color: var(--accento); }
+.ng-note li.richiesta { border-color: #d08a1a; }
+.ng-note li.fatta { opacity: .5; }
+.ng-note p { margin: 2px 0; white-space: pre-wrap; }
+.ng-note small, .ng-tenue { color: var(--tenue); font-size: 12px; }
+.ng-note button { min-height: 26px; font-size: 12px; padding: 0 8px; }
+.ng-riga { display: flex; gap: 6px; flex-wrap: wrap; }
+.ng-conto-note { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: var(--tenue); background: var(--pannello); border: 1px solid var(--linea); border-radius: 999px; padding: 3px 10px; }
+.ng-avviso { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--inchiostro); color: var(--fondo); padding: 8px 16px; border-radius: 999px; z-index: 20; max-width: calc(100% - 24px); }
+/* telefono: l'ispettore diventa un foglio dal basso, la testata resta libera */
+@media (max-width: 700px) { .ng-ispettore { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
