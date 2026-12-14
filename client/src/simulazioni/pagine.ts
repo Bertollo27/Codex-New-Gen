@@ -9,7 +9,7 @@ import { leggiNavigazione } from './navigazione.ts'
 import type { Pagina, Tool, VoceNavigazione } from '../../../condiviso/tipi.ts'
 
 /** Cosa sarà ogni pagina: il codice del nodo nella mappa di progetto e una riga presa dallo scheletro. */
-const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?: string }> = {
+const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?: string; bacheca?: string }> = {
   storia: { nodo: 'pStoria', cosa: "L'ambiente della trama: dalla lore alle quest e alle schede, dal breve al generico." },
   'storia-trama': { nodo: 'pTrama', cosa: 'Dalla lore alle quest e alle schede, dal breve al generico. Da discutere.' },
   'storia-quest': { nodo: 'pQuest', cosa: 'La quest a foglie: nodi, esiti e foglie attorno (dialoghi, testi, PNG).' },
@@ -28,9 +28,9 @@ const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?:
   'officina-scontri': { nodo: 'pScontriOff', cosa: 'Lo scontro di massima, da tarare poi al Tavolo.' },
   'officina-giocatori': { nodo: 'pGiocOff', cosa: 'Preparazione dei PG: storia, quest personali, legami, segreti, progressione.' },
   tavolo: { nodo: 'pTavolo', cosa: 'Pagina-mappa coi flussi di gioco, su un tavolo di guerra.' },
-  'tavolo-mappa': { nodo: 'pMappaTav', cosa: 'La scena: le bolle al loro posto vero, i petali come icone, il fuoco comune col Glifo.', tool: 'bolle-mappa', tab: 'tavolo-glifo' },
-  'tavolo-glifo': { nodo: 'pGlifoTav', cosa: 'Le interconnessioni: bolle e petali nei loro luoghi, legami, fuoco comune con la Mappa.', tool: 'bolle-glifo', tab: 'tavolo-mappa' },
-  'tavolo-bacheca': { nodo: 'pBachecaTav', cosa: 'La Bacheca della partita: le schede intere aperte dal fuoco.' },
+  'tavolo-mappa': { nodo: 'pMappaTav', cosa: 'La scena: le bolle al loro posto vero, i petali come icone, il fuoco comune col Glifo.', tool: 'bolle-mappa', tab: 'tavolo-glifo', bacheca: 'tavolo-bacheca' },
+  'tavolo-glifo': { nodo: 'pGlifoTav', cosa: 'Le interconnessioni: bolle e petali nei loro luoghi, legami, fuoco comune con la Mappa.', tool: 'bolle-glifo', tab: 'tavolo-bacheca', bacheca: 'tavolo-bacheca' },
+  'tavolo-bacheca': { nodo: 'pBachecaTav', cosa: 'La Bacheca della partita: tiene pronta la scheda del fuoco, la apre quando la chiedi e riordina da sola il registro.', tool: 'bacheca', tab: 'tavolo-mappa' },
   'tavolo-scena': { nodo: 'pScenaTav', cosa: 'Condurre la scena: testi, dialoghi, «✓ detto».' },
   'tavolo-scontri': { nodo: 'pScontriTav', cosa: 'Tarare lo scontro in pochi clic, iniziativa e turni.' },
   'tavolo-giocatori': { nodo: 'pGiocTav', cosa: 'Una riga essenziale per giocatore: da lì si apre la scheda e si agisce.' },
@@ -56,7 +56,7 @@ simula({
     return {
       schermata: voce.id, nome: voce.nome, percorso: s.map((x) => x.nome), ambiente: s[0].id,
       stato: sch?.tool ? 'in-prova' : 'da-progettare', cosa: sch?.cosa ?? 'Pagina nuova messa nel sigillo: da progettare.',
-      ...(sch ? { nodo: sch.nodo } : {}), ...(sch?.tool ? { tool: sch.tool } : {}), ...(sch?.tab ? { tab: sch.tab } : {}),
+      ...(sch ? { nodo: sch.nodo } : {}), ...(sch?.tool ? { tool: sch.tool } : {}), ...(sch?.tab ? { tab: sch.tab } : {}), ...(sch?.bacheca ? { bacheca: sch.bacheca } : {}),
     } satisfies Pagina
   },
 })

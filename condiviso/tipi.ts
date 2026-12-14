@@ -26,9 +26,9 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
 
 /** Cosa mostra una schermata: il suo nome e la strada dal primo giro, l'ambiente (storia, officina, tavolo: dà l'aspetto),
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
-export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata } // tab: dove porta il tasto Tab (l'altra vista dello stesso tool)
+export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dello stesso ambiente
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
@@ -57,11 +57,33 @@ export interface Petalo {
   id: string; nome: string; k: string; icona: string; colore: string; testo: string; figli: Petalo[]
   voci?: VocePetalo[]; conta?: Record<StatoVoce, number>; stato?: StatoVoce
 }
+/** Una foglia della scheda intera: un petalo, anche se nel contesto non nasce, con la regola che dice quando nasce. */
+export interface Foglia extends Petalo { nasce: boolean; quando: string }
 /** Il fuoco comune: la bolla in focus, la catena dei petali aperti, chi le è vicino e il carattere del suo tipo. */
 export interface Fuoco { id: string | null; aperti: string[]; vicini: string[]; carattere?: string }
 
 /** Una campagna nell'ingresso «Le mie campagne»: il gioco su cui poggia e il ruolo di chi la apre. */
 export interface Campagna { id: string; nome: string; gioco: string; ruolo: 'master' | 'giocatore'; descrizione: string }
+
+// ---------- Bacheca ----------
+export type Fascia = 'tenute' | 'adesso' | 'recenti' | 'dormienti'
+export type ProfiloPulizia = 'spento' | 'leggero' | 'ordinato' | 'stretto'
+/** Una carta del registro: la scheda in breve e cosa ci hai fatto. riapre = la sezione dove l'avevi lasciata. */
+export interface CartaBacheca { id: string; nome: string; f: FamigliaBolla; tipo: string; stato: string; pin: boolean; scritta: boolean; passaggio: boolean; fa: string; riapre?: string }
+/** La Bacheca come la disegna la pagina: tutto già deciso dal server. */
+export interface Bacheca {
+  pronta: { id: string; nome: string; f: FamigliaBolla; giaDentro: boolean } | null
+  scena: string; ora: string; profilo: ProfiloPulizia; profili: { id: ProfiloPulizia; nome: string }[]
+  fissati: { id: string; f: FamigliaBolla; nome: string }[]
+  tenute: CartaBacheca[]; adesso: CartaBacheca[]; recenti: CartaBacheca[]; dormienti: { filo: string; carte: CartaBacheca[] }[]
+  uscite: { id: string; nome: string; ora: string }[]; mosse: string[]; annullabile: boolean; attesa: string | null
+  aperta: string | null; sezione: string | null; pila: number
+}
+/** La scheda intera aperta sopra la Bacheca. */
+export interface Scheda {
+  id: string; nome: string; f: FamigliaBolla; tipo: string; stato: string; tenuta: boolean; sezione: string | null; indietro: boolean
+  foglie: Foglia[]; fissati: string[]; collegati: { id: string; nome: string; f: FamigliaBolla }[]
+}
 
 /** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
 export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura' | 'francobollo'

@@ -209,3 +209,83 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-filtri .tl { display: inline-block; width: 12px; height: 3px; background: var(--l); margin-right: 4px; vertical-align: middle; border-radius: 2px; }
 .ng-carattere { position: absolute; left: 10px; bottom: 10px; margin: 0; max-width: min(420px, calc(100% - 20px)); font-size: 12px; color: var(--soft); background: var(--carta); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; z-index: 12; }
 @media (max-width: 700px) { .ng-bolle .vuoto { top: auto; bottom: 64px; max-width: calc(100% - 20px); } }
+
+/* Bacheca (Tavolo): fasce del registro a sinistra della tela, scheda intera in sovrapposizione */
+.ng-bacheca { --carta: var(--pannello); --ink: var(--inchiostro); --line: var(--linea); --bg: var(--fondo); --soft: var(--tenue); --oro: #b88a2c;
+  position: absolute; inset: 0; overflow: auto; color: var(--ink); background: var(--bg); }
+.ng.plasma .ng-bacheca { pointer-events: none; opacity: .6; }
+.ng-bacheca .fasce { width: min(760px, 100%); margin: 0 auto; padding: 72px 12px 84px; }
+.ng-bacheca button { font: inherit; color: var(--ink); }
+.ng-bacheca .ch, .ng-bacheca .seg button { min-height: 30px; font-size: 12px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--carta); cursor: pointer; }
+.ng-bacheca .seg { display: inline-flex; gap: 2px; }
+.ng-bacheca .seg button[aria-pressed="true"] { background: var(--ink); color: var(--carta); }
+.ng-bacheca .testa { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ng-bacheca .testa b { font-size: 18px; margin-right: auto; }
+.ng-bacheca .testa span { font-size: 13px; color: var(--soft); }
+.ng-bacheca .sim { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; font-size: 12px; }
+.ng-bacheca .pr { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; color: var(--soft); }
+.ng-bacheca .pr small { display: block; width: 100%; font-size: 11.5px; }
+.ng-bacheca .nome { font-weight: 700; font-size: 14px; background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.ng-bacheca .pr .nome { border-left: 4px solid var(--c); padding-left: 8px; }
+.ng-bacheca .attesa { font-size: 12px; background: color-mix(in srgb, var(--oro) 18%, var(--carta)); border-radius: 8px; padding: 4px 8px; margin: 6px 0; }
+.ng-bacheca .fa { margin: 10px 0; }
+.ng-bacheca .fa h3 { font-size: 15px; margin: 0 0 6px; }
+.ng-bacheca .fa h3 small, .ng-bacheca .fa summary small { font-weight: 400; font-size: 12px; color: var(--soft); }
+.ng-bacheca .fa summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; }
+.ng-bacheca .fa .n { margin: 4px 0; font-size: 13px; color: var(--soft); }
+.ng-bacheca .ca { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 6px; padding: 6px 6px 6px 10px; margin: 4px 0; background: var(--carta); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 10px; cursor: pointer; animation: ng-entra .3s; }
+.ng-bacheca .ca small { grid-column: 1; font-size: 12px; color: var(--soft); }
+.ng-bacheca .ca .pin { grid-row: 1 / 3; grid-column: 2; min-width: 36px; min-height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; opacity: .5; }
+.ng-bacheca .ca .pin[aria-pressed="true"] { opacity: 1; border-color: var(--oro); }
+.ng-bacheca .ca .mo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.ng-bacheca .ca .mo span { font-size: 11px; border-radius: 8px; padding: 0 6px; background: var(--bg); color: var(--soft); }
+.ng-bacheca .ca .mo .s { background: color-mix(in srgb, var(--oro) 25%, var(--carta)); color: var(--ink); }
+.ng-bacheca .ca.sonno { opacity: .75; margin-left: 14px; }
+.ng-bacheca .mz { display: block; width: 100%; text-align: left; cursor: pointer; font-size: 13px; padding: 6px 8px; margin: 6px 0; border-radius: 10px; background: var(--carta); border: 1px solid var(--line); border-left: 5px solid var(--c); box-shadow: 3px 3px 0 -1px var(--carta), 3px 3px 0 0 var(--line); }
+.ng-bacheca .mz small { color: var(--soft); }
+.ng-bacheca .fis { display: block; width: 100%; text-align: left; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; background: var(--carta); padding: 7px 10px; margin: 4px 0; cursor: pointer; font-size: 13px; }
+.ng-bacheca .log p { margin: 2px 0; font-size: 12px; color: var(--soft); }
+.ng-bacheca .log .ch { margin-top: 4px; }
+@keyframes ng-entra { from { transform: translateY(10px); opacity: 0; } }
+.ng-bacheca .velo { position: absolute; inset: 0; overflow: auto; padding: 72px 10px 10px; background: color-mix(in srgb, var(--bg) 70%, transparent); z-index: 5; }
+.ng-bacheca .carta { width: min(760px, 100%); margin: 0 auto; background: var(--carta); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 50px -20px #0008; padding: 14px 18px; animation: ng-entra .25s; }
+.ng-bacheca .carta header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 3px solid var(--c); margin-bottom: 8px; }
+.ng-bacheca .carta h2 { font-size: 24px; line-height: 1.1; margin: 0 auto 0 0; }
+.ng-bacheca .carta header span { font-size: 13px; color: var(--soft); }
+.ng-bacheca .carta .x { min-height: 40px; min-width: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 18px; cursor: pointer; }
+.ng-bacheca .carta section { padding: 8px 10px; border-radius: 10px; margin: 6px 0; border-left: 6px solid var(--k); }
+.ng-bacheca .carta h4 { margin: 0 0 4px; font-size: 16px; }
+.ng-bacheca .carta h4 small { font-weight: 400; font-size: 12px; color: var(--soft); margin-left: 6px; }
+.ng-bacheca .carta [contenteditable] { border-radius: 6px; padding: 2px 4px; margin: 0 -4px; font-size: 15px; min-height: 1.4em; outline: 1px dashed transparent; }
+.ng-bacheca .carta [contenteditable]:focus { outline-color: var(--line); }
+.ng-bacheca .carta ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
+.ng-bacheca .carta li.qui { background: color-mix(in srgb, var(--oro) 28%, transparent); border-radius: 6px; }
+.ng-bacheca .foglieB { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
+.ng-bacheca .fB { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 2px solid var(--k); border-radius: 18px 18px 18px 4px; background: color-mix(in srgb, var(--k) 7%, var(--carta)); padding: 9px 11px; cursor: pointer; min-height: 44px; }
+.ng-bacheca .fB b { font-size: 15px; }
+.ng-bacheca .fB span { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ng-bacheca .fB small { font-size: 11px; color: var(--soft); }
+.ng-bacheca .fB.spenta, .ng-bacheca .giro .spenta { opacity: .5; }
+.ng-bacheca .giro { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 8px; }
+.ng-bacheca .giro button { display: flex; align-items: center; gap: 4px; min-height: 34px; border: 2px solid var(--k, var(--line)); border-radius: 17px; background: var(--carta); padding: 0 9px 0 5px; cursor: pointer; font-size: 12px; }
+.ng-bacheca .giro button svg { width: 16px; height: 16px; stroke: var(--k); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ng-bacheca .giro button.qui { background: var(--k); color: #fff; }
+.ng-bacheca .giro button.qui svg { stroke: #fff; }
+.ng-bacheca .giro .g0 { padding: 0 10px; }
+.ng-bacheca .pinv { float: right; border: 1px solid var(--line); background: var(--bg); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; opacity: .45; font-size: 13px; }
+.ng-bacheca .pinv[aria-pressed="true"] { opacity: 1; border-color: var(--oro); box-shadow: 0 0 0 2px var(--oro); }
+.ng-bacheca .voce .pinv { float: none; width: 26px; height: 26px; margin-left: 4px; }
+.ng-bacheca .coll { display: flex; gap: 6px; flex-wrap: wrap; }
+.ng-bacheca .coll button { font-weight: 600; font-size: 13px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); border-left: 4px solid var(--c); background: var(--bg); cursor: pointer; }
+.ng-bacheca .voci { list-style: none; padding: 0; }
+.ng-bacheca .voci .amb > i { display: block; font-size: 12px; color: var(--soft); margin: 6px 0 2px; }
+.ng-bacheca .voci ul { list-style: none; padding: 0; margin: 0; }
+.ng-bacheca .voce { padding: 3px 6px; border-radius: 6px; margin: 2px 0; }
+.ng-bacheca .voce .st { display: inline-block; font-size: 11px; border-radius: 8px; padding: 0 6px; margin-right: 6px; background: #2f7d4f; color: #fff; }
+.ng-bacheca .voce.vicina { opacity: .8; }
+.ng-bacheca .voce.vicina .st { background: var(--oro); }
+.ng-bacheca .voce.riserva { opacity: .6; }
+.ng-bacheca .voce.riserva .st { background: #8b7f70; }
+.ng-bacheca .voce.qui { background: color-mix(in srgb, var(--oro) 22%, transparent); opacity: 1; }
+.ng-bacheca .voce em { font-size: 11px; color: #a8322b; }
+.ng-bacheca .carta .perche { font-size: 12px; color: var(--soft); margin: 6px 0 0; }
