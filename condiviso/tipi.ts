@@ -26,9 +26,9 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
 
 /** Cosa mostra una schermata: il suo nome e la strada dal primo giro, l'ambiente (storia, officina, tavolo: dà l'aspetto),
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
-export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dello stesso ambiente
+export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dove portano i gesti (per la preparazione in Officina, quella del Tavolo)
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
@@ -81,8 +81,16 @@ export interface Bacheca {
 }
 /** La scheda intera aperta sopra la Bacheca. */
 export interface Scheda {
-  id: string; nome: string; f: FamigliaBolla; tipo: string; stato: string; tenuta: boolean; sezione: string | null; indietro: boolean
+  id: string; nome: string; f: FamigliaBolla; tipo: string; stato: string; tenuta: boolean | null; sezione: string | null; indietro: boolean // tenuta null: in Officina non si tiene
   foglie: Foglia[]; fissati: string[]; collegati: { id: string; nome: string; f: FamigliaBolla }[]
+}
+
+/** Officina: una scheda della scaletta e le sue sezioni ancora vuote. */
+export interface CartaPrep { id: string; nome: string; f: FamigliaBolla; tipo: string; stato: string; manca: { sezione: string; nome: string }[] }
+/** Officina: la preparazione della prossima sessione, già decisa dal server. */
+export interface Preparazione {
+  gruppi: { id: string; nome: string; spiega: string; carte: CartaPrep[] }[]; pronte: number; totale: number
+  fuori: { id: string; nome: string; f: FamigliaBolla }[]; aperta: string | null; sezione: string | null; pila: number
 }
 
 /** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */

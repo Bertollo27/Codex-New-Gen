@@ -7,14 +7,16 @@
 // SIMULAZIONE: va nel back quando Nico approva la pagina.
 
 import { simula, Errore, type Banco } from './catalogo.ts'
-import { foglieDi, LEGAMI, PER_ID, PERCORSI } from './bolle.ts'
-import type { Bacheca, CartaBacheca, FamigliaBolla, Fascia, ProfiloPulizia, Scheda } from '../../../condiviso/tipi.ts'
+import { foglieDi, LEGAMI, PER_ID, PERCORSI, mondoBolle } from './bolle.ts'
+import type { Bacheca, CartaBacheca, CartaPrep, FamigliaBolla, Fascia, Preparazione, ProfiloPulizia, Scheda } from '../../../condiviso/tipi.ts'
 
 type Carta = { id: string; tocco: number; int: number; pin: boolean; scritto: boolean; sez: string | null; f?: Fascia }
-type Stato = {
+// la scheda aperta sopra la Bacheca: quella del Tavolo sta nello Stato, quella dell'Officina in «off»
+type Aperta = { aperta: string | null; sez: string | null; pila: string[] }
+type Stato = Aperta & {
   carte: Record<string, Carta>; ora: number; scena: number; prof: ProfiloPulizia; uscite: { id: string; ora: number }[]
-  mosse: string[]; storia: string[]; aperta: string | null; sez: string | null; pila: string[]; fissati: string[]
-  guardo: boolean; attesa: string | null
+  mosse: string[]; storia: string[]; fissati: string[]; guardo: boolean; attesa: string | null
+  off: Aperta; prep: { tolte: string[]; aggiunte: string[] } // Officina: la scheda aperta e i ritocchi alla scaletta
 }
 // soglie in minuti: Di recente, Dormiente, massimo di dormienti (matrioska: stesse regole, soglie diverse)
 const PROFILI: Record<ProfiloPulizia, { nome: string; rec: number; dorm: number; max: number }> = {
@@ -30,9 +32,10 @@ const AVVIO: [string, number, number, boolean][] = [['l-a2', -5, 2, false], ['pg
 function nuovo(): Stato {
   const carte: Record<string, Carta> = {}
   for (const [id, tocco, int, scritto] of AVVIO) carte[id] = { id, tocco, int, pin: id === 'q-1', scritto, sez: null }
-  return { carte, ora: 0, scena: 0, prof: 'ordinato', uscite: [], mosse: [], storia: [], aperta: null, sez: null, pila: [], fissati: [], guardo: false, attesa: null }
+  return { carte, ora: 0, scena: 0, prof: 'ordinato', uscite: [], mosse: [], storia: [], aperta: null, sez: null, pila: [], fissati: [], guardo: false, attesa: null,
+    off: { aperta: null, sez: null, pila: [] }, prep: { tolte: [], aggiunte: [] } }
 }
-const leggi = async (b: Banco) => ((await b.leggi('bacheca')) as Stato | null) ?? nuovo()
+const leggi = async (b: Banco): Promise<Stato> => ({ ...nuovo(), ...((await b.leggi('bacheca')) as Stato | null) })
 const fuocoDi = async (b: Banco) => ((await b.leggi('fuoco')) as { id: string | null } | null)?.id ?? null
 
 const qui = (s: Stato) => SCENE[s.scena]
@@ -122,6 +125,8 @@ async function vista(b: Banco, s: Stato): Promise<Bacheca> {
 
 const idValido = (x: unknown) => { const id = String(x ?? ''); if (!PER_ID.has(id)) throw new Errore('Scheda sconosciuta'); return id }
 const ambiente = (x: unknown) => ((x ?? {}) as Record<string, unknown>).ambiente === 'officina' ? 'officina' as const : 'tavolo' as const
+/** La scheda aperta dell'ambiente: in Officina si prepara e basta (niente registro, niente pulizia). */
+const apertaDi = (s: Stato, d: unknown): [Aperta, boolean] => ambiente(d) === 'officina' ? [s.off, true] : [s, false]
 
 simula({ nome: 'bacheca.leggi', area: 'Bacheca', descrizione: 'La Bacheca: la scheda pronta, le fasce, i fissati, le uscite e il registro delle mosse',
   esegui: async (b) => { const s = await leggi(b); pulisci(s, await fuocoDi(b), 'il focus è cambiato'); return vista(b, s) } })
@@ -129,11 +134,10 @@ simula({ nome: 'bacheca.leggi', area: 'Bacheca', descrizione: 'La Bacheca: la sc
 simula({
   nome: 'bacheca.apri', area: 'Bacheca', descrizione: 'Apre una scheda sopra la Bacheca (alla sua sezione, se data); da un collegato la precedente si ritrova con ←',
   esegui: async (b, d) => {
-    const o = (d ?? {}) as Record<string, unknown>, id = idValido(o.id), s = await leggi(b)
-    if (o.collegato === true && s.aperta) s.pila.push(s.aperta); else if (o.collegato !== true) s.pila = []
-    if (s.aperta && s.carte[s.aperta]) s.carte[s.aperta].sez = s.sez
-    tocca(s, id, false)
-    s.aperta = id; s.sez = typeof o.sezione === 'string' && o.sezione.startsWith(id + '.') ? o.sezione : null
+    const o = (d ?? {}) as Record<string, unknown>, id = idValido(o.id), s = await leggi(b), [a, off] = apertaDi(s, d)
+    if (o.collegato === true && a.aperta) a.pila.push(a.aperta); else if (o.collegato !== true) a.pila = []
+    if (!off) { if (s.aperta && s.carte[s.aperta]) s.carte[s.aperta].sez = s.sez; tocca(s, id, false) }
+    a.aperta = id; a.sez = typeof o.sezione === 'string' && o.sezione.startsWith(id + '.') ? o.sezione : null
     return vista(b, s)
   },
 })
@@ -141,30 +145,31 @@ simula({
 simula({
   nome: 'bacheca.sezione', area: 'Bacheca', descrizione: 'Nella scheda aperta passa a una sezione (vuota = la pagina generale)',
   esegui: async (b, d) => {
-    const s = await leggi(b), z = String((d as Record<string, unknown>)?.sezione ?? '')
-    if (!s.aperta) throw new Errore('Nessuna scheda aperta')
-    s.sez = z && z.startsWith(s.aperta + '.') ? z : null
-    s.carte[s.aperta].int++
+    const s = await leggi(b), [a, off] = apertaDi(s, d), z = String((d as Record<string, unknown>)?.sezione ?? '')
+    if (!a.aperta) throw new Errore('Nessuna scheda aperta')
+    a.sez = z && z.startsWith(a.aperta + '.') ? z : null
+    if (!off && s.carte[a.aperta]) s.carte[a.aperta].int++
     return vista(b, s)
   },
 })
 
 simula({
   nome: 'bacheca.chiudi', area: 'Bacheca', descrizione: 'Chiude la scheda aperta: la carta si posa nel registro',
-  esegui: async (b) => {
-    const s = await leggi(b)
-    if (s.aperta && s.carte[s.aperta]) s.carte[s.aperta].sez = s.sez
-    s.aperta = null; s.sez = null; s.pila = []
-    pulisci(s, await fuocoDi(b), 'scheda chiusa')
+  esegui: async (b, d) => {
+    const s = await leggi(b), [a, off] = apertaDi(s, d)
+    if (!off && s.aperta && s.carte[s.aperta]) s.carte[s.aperta].sez = s.sez
+    a.aperta = null; a.sez = null; a.pila = []
+    if (!off) pulisci(s, await fuocoDi(b), 'scheda chiusa')
     return vista(b, s)
   },
 })
 
 simula({
   nome: 'bacheca.indietro', area: 'Bacheca', descrizione: 'Torna alla scheda di prima nella catena dei collegati (o la chiude)',
-  esegui: async (b) => {
-    const s = await leggi(b)
-    if (!s.pila.length) { s.aperta = null; s.sez = null; pulisci(s, await fuocoDi(b), 'scheda chiusa') }
+  esegui: async (b, d) => {
+    const s = await leggi(b), [a, off] = apertaDi(s, d)
+    if (off) { a.aperta = a.pila.pop() ?? null; a.sez = null }
+    else if (!s.pila.length) { s.aperta = null; s.sez = null; pulisci(s, await fuocoDi(b), 'scheda chiusa') }
     else { if (s.aperta && s.carte[s.aperta]) s.carte[s.aperta].sez = s.sez; s.aperta = s.pila.pop()!; s.sez = s.carte[s.aperta]?.sez ?? null }
     return vista(b, s)
   },
@@ -193,8 +198,12 @@ simula({
 })
 
 simula({
-  nome: 'bacheca.scritto', area: 'Bacheca', descrizione: 'Segna che nella scheda hai scritto: non esce mai da sola',
-  esegui: async (b, d) => { const id = idValido((d as Record<string, unknown>)?.id), s = await leggi(b); tocca(s, id, true); s.carte[id].scritto = true; return vista(b, s) },
+  nome: 'bacheca.scritto', area: 'Bacheca', descrizione: 'Segna che nella scheda hai scritto: al Tavolo non esce mai da sola',
+  esegui: async (b, d) => {
+    const id = idValido((d as Record<string, unknown>)?.id), s = await leggi(b)
+    if (!apertaDi(s, d)[1]) { tocca(s, id, true); s.carte[id].scritto = true } // in Officina il registro non si tocca
+    return vista(b, s)
+  },
 })
 
 simula({
@@ -269,11 +278,90 @@ simula({
 simula({
   nome: 'bacheca.scheda', area: 'Bacheca', descrizione: 'La scheda intera aperta: tutte le foglie (anche quelle che adesso non sono petali) e i collegati',
   esegui: async (b, d) => {
-    const s = await leggi(b)
-    if (!s.aperta) return null
-    const e = PER_ID.get(s.aperta)!
+    const s = await leggi(b), [a, off] = apertaDi(s, d)
+    if (!a.aperta) return null
+    const e = PER_ID.get(a.aperta)!
     const foglie = (await foglieDi(b, e.id, { ambiente: ambiente(d), momento: 'esplorazione', schermata: 'bacheca' })).sort((a, c) => a.nasce === c.nasce ? 0 : a.nasce ? -1 : 1)
-    return { id: e.id, nome: e.nome, f: e.f, tipo: TIPO[e.f], stato: e.stato ?? '', tenuta: !!s.carte[e.id]?.pin, sezione: s.sez, indietro: s.pila.length > 0,
+    return { id: e.id, nome: e.nome, f: e.f, tipo: TIPO[e.f], stato: e.stato ?? '', tenuta: off ? null : !!s.carte[e.id]?.pin, sezione: a.sez, indietro: a.pila.length > 0,
       foglie, fissati: s.fissati, collegati: legati(e.id).map((x) => ({ id: x, nome: nome(x), f: PER_ID.get(x)!.f })) } satisfies Scheda
+  },
+})
+
+// ---------- Officina: la Bacheca prepara la prossima sessione (la scaletta) ----------
+// La scaletta nasce da dove sono i PG, dalle quest accese e dal calendario; il master toglie, aggiunge e completa.
+// In preparazione la pulizia è ferma: niente dorme e niente esce. «Porta al tavolo» precarica la Bacheca del Tavolo.
+
+const NOMI_GRUPPI = {
+  apertura: ['Apertura', 'dove sono i PG adesso e chi c\'è'], probabili: ['Probabili', 'i prossimi passi delle quest accese e i loro posti'],
+  arrivo: ['In arrivo', 'gli eventi che cadono nel tempo della sessione'], riserva: ['Di riserva', 'aggiunte da te, per sicurezza'],
+} as const
+type Gruppo = keyof typeof NOMI_GRUPPI
+
+function scaletta(s: Stato): Record<Gruppo, string[]> {
+  const bolle = mondoBolle().bolle, visti = new Set<string>(), via = new Set(s.prep.tolte)
+  const prendi = (ids: string[]) => ids.filter((id) => !via.has(id) && PER_ID.get(id)!.f !== 'pg' && !visti.has(id) && visti.add(id))
+  const luoghi = [...new Set(bolle.filter((x) => x.f === 'pg' && x.dentro).map((x) => x.dentro!))]
+  const apertura = prendi([...luoghi, ...bolle.filter((x) => luoghi.includes(x.dentro ?? '') && x.f !== 'quest').map((x) => x.id)])
+  const accese = bolle.filter((x) => x.f === 'quest' && x.stato?.startsWith('accesa')).map((x) => x.id)
+  const probabili = prendi(accese.flatMap((q) => [q, ...legati(q), ...(PERCORSI[q] ?? [])]))
+  return { apertura, probabili, arrivo: [], riserva: prendi(s.prep.aggiunte) }
+}
+
+async function cartaPrep(b: Banco, id: string): Promise<CartaPrep> {
+  const e = PER_ID.get(id)!
+  const foglie = await foglieDi(b, id, { ambiente: 'officina', momento: 'esplorazione', schermata: 'bacheca' })
+  return { id, nome: e.nome, f: e.f, tipo: TIPO[e.f], stato: e.stato ?? '',
+    manca: foglie.filter((f) => !f.voci && !f.testo.trim()).map((f) => ({ sezione: f.id, nome: f.nome })) }
+}
+
+async function preparazione(b: Banco, s: Stato): Promise<Preparazione> {
+  await b.scrivi('bacheca', s)
+  const g = scaletta(s), dentro = new Set(Object.values(g).flat())
+  const gruppi = await Promise.all((Object.keys(NOMI_GRUPPI) as Gruppo[]).map(async (k) =>
+    ({ id: k, nome: NOMI_GRUPPI[k][0], spiega: NOMI_GRUPPI[k][1], carte: await Promise.all(g[k].map((id) => cartaPrep(b, id))) })))
+  const carte = gruppi.flatMap((x) => x.carte)
+  return {
+    gruppi, totale: carte.length, pronte: carte.filter((c) => !c.manca.length).length,
+    fuori: mondoBolle().bolle.filter((x) => x.f !== 'pg' && !dentro.has(x.id)).map((x) => ({ id: x.id, nome: x.nome, f: x.f })),
+    aperta: s.off.aperta, sezione: s.off.sez, pila: s.off.pila.length,
+  }
+}
+
+simula({ nome: 'preparazione.leggi', area: 'Bacheca', descrizione: 'Officina: la scaletta della prossima sessione (Apertura, Probabili, In arrivo, Di riserva) con cosa manca a ogni scheda',
+  esegui: async (b) => preparazione(b, await leggi(b)) })
+
+simula({
+  nome: 'preparazione.togli', area: 'Bacheca', descrizione: 'Officina: toglie una scheda dalla scaletta',
+  esegui: async (b, d) => {
+    const id = idValido((d as Record<string, unknown>)?.id), s = await leggi(b)
+    s.prep.aggiunte = s.prep.aggiunte.filter((x) => x !== id); if (!s.prep.tolte.includes(id)) s.prep.tolte.push(id)
+    return preparazione(b, s)
+  },
+})
+
+simula({
+  nome: 'preparazione.aggiungi', area: 'Bacheca', descrizione: 'Officina: aggiunge una scheda alla scaletta, Di riserva',
+  esegui: async (b, d) => {
+    const id = idValido((d as Record<string, unknown>)?.id), s = await leggi(b)
+    if (PER_ID.get(id)!.f === 'pg') throw new Errore('I PG ci sono sempre: non si aggiungono alla scaletta')
+    s.prep.tolte = s.prep.tolte.filter((x) => x !== id); if (!s.prep.aggiunte.includes(id)) s.prep.aggiunte.push(id)
+    return preparazione(b, s)
+  },
+})
+
+simula({
+  nome: 'preparazione.porta', area: 'Bacheca', descrizione: 'Porta al tavolo: la Bacheca del Tavolo riparte dalla scaletta, già precaricata (Probabili tenute, Apertura in Adesso)',
+  esegui: async (b) => {
+    const s = await leggi(b), f = await fuocoDi(b), g = scaletta(s), prima = istantanea(s)
+    const qui = SCENE.indexOf(g.apertura.find((id) => PER_ID.get(id)!.f === 'luogo') ?? '')
+    if (qui >= 0) s.scena = qui
+    for (const [k, ids] of Object.entries(g) as [Gruppo, string[]][]) for (const id of ids) {
+      tocca(s, id, false); const c = s.carte[id]; c.int = Math.max(c.int, 1)
+      if (k === 'probabili') c.pin = true
+    }
+    for (const c of Object.values(s.carte)) { const fa = fascia(s, f, c); c.f = fa === 'uscita' ? 'dormienti' : fa }
+    s.storia.push(prima)
+    s.mosse.unshift(`${orario(s.ora)} · portata al tavolo la scaletta: le Probabili diventano Tenute, l'Apertura va in Adesso, tutte già precaricate`)
+    return vista(b, s)
   },
 })

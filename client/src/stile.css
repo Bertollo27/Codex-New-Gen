@@ -289,3 +289,12 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-bacheca .voce.qui { background: color-mix(in srgb, var(--oro) 22%, transparent); opacity: 1; }
 .ng-bacheca .voce em { font-size: 11px; color: #a8322b; }
 .ng-bacheca .carta .perche { font-size: 12px; color: var(--soft); margin: 6px 0 0; }
+.ng-bacheca .carta [contenteditable]:empty::before { content: attr(data-vuota); color: var(--soft); font-style: italic; }
+/* Officina: la preparazione (scaletta, cosa manca, Porta al tavolo) */
+.ng-bacheca.prep { background: color-mix(in srgb, var(--oro) 5%, var(--bg)); }
+.ng-bacheca .pr.prep { border-style: solid; border-color: var(--oro); color: var(--ink); }
+.ng-bacheca .porta { margin-left: auto; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #2f7d4f; color: #fff; font-weight: 700; cursor: pointer; }
+.ng-bacheca.prep .ca .pin { font-size: 18px; opacity: .6; }
+.ng-bacheca .ca .mo .manca { font-size: 11px; min-height: 24px; border-radius: 8px; padding: 0 8px; border: 1px solid #d9a39b; background: transparent; color: #c0473d; cursor: pointer; }
+.ng-bacheca .ca .mo .ok { color: #2f7d4f; background: transparent; border: 1px solid #8fbf9f; }
+.ng-bacheca .agg { display: flex; flex-wrap: wrap; gap: 5px; }

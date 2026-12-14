@@ -9,6 +9,7 @@ import { Sigillo } from './Sigillo.tsx'
 import { Ingresso } from './Ingresso.tsx'
 import { ToolBolle } from './bolle/ToolBolle.tsx'
 import { Bacheca } from './bolle/Bacheca.tsx'
+import { Preparazione } from './bolle/Preparazione.tsx'
 import type { Campagna, Pagina, Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
@@ -133,6 +134,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
         {(pagina?.tool === 'bolle-mappa' || pagina?.tool === 'bolle-glifo') && <ToolBolle key={pagina.schermata} vista={pagina.tool === 'bolle-mappa' ? 'mappa' : 'glifo'}
           ambiente={pagina.ambiente} tab={pagina.tab} bacheca={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
         {pagina?.tool === 'bacheca' && <Bacheca key={pagina.schermata} ambiente={pagina.ambiente} tab={pagina.tab} vai={setSchermata} avvisa={avvisa} />}
+        {pagina?.tool === 'preparazione' && pagina.bacheca && <Preparazione tavolo={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
         {tasselli.map((t) => (
           <div key={t.id} className={`ng-t ${t.tipo}${t.azione || t.tipo === 'francobollo' ? '' : ' slegato'}${t.id === scelto ? ' scelto' : ''}`}
             style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` }}
