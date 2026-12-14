@@ -1,4 +1,4 @@
-// La LEGENDA DELLE ICONE (approvata da Nico il 14/12/2026, regole in docs/metodo.md): le 48 icone trasversali assolute,
+// La LEGENDA DELLE ICONE (approvata da Nico il 14/12/2026, regole in docs/metodo.md): le icone trasversali assolute,
 // ognuna col suo codice fisso gi-XXXX. È un dato unico nel server: le pagine la leggono, non se ne fanno una propria.
 // Un'icona nuova entra solo passando dalla legenda (thread della libreria di base). Disegni di game-icons.net, CC BY 3.0.
 
