@@ -9,6 +9,8 @@ import { Sigillo } from './Sigillo.tsx'
 import { Ingresso } from './Ingresso.tsx'
 import { ToolBolle } from './bolle/ToolBolle.tsx'
 import { Bacheca } from './bolle/Bacheca.tsx'
+import { Icona } from './Icona.tsx'
+import { caricaLegenda } from './icone.ts'
 import { Preparazione } from './bolle/Preparazione.tsx'
 import type { Campagna, Pagina, Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
@@ -28,9 +30,10 @@ export function App() {
   const [cercata, setCercata] = useState(false)
   // la campagna aperta l'ultima volta si riapre da sola (se c'è ancora)
   useEffect(() => {
+    // prima la legenda delle icone (un dato del server, letto una volta), poi la campagna
     const id = localStorage.getItem('ng.campagna')
-    if (!id) { setCercata(true); return }
-    azione<Campagna>('campagna.leggi', { id }).then(setCampagna, () => localStorage.removeItem('ng.campagna')).finally(() => setCercata(true))
+    caricaLegenda().catch(() => {}).then(() => id ? azione<Campagna>('campagna.leggi', { id }).then(setCampagna, () => localStorage.removeItem('ng.campagna')) : undefined)
+      .finally(() => setCercata(true))
   }, [])
   const apri = (c: Campagna | null) => { if (c) localStorage.setItem('ng.campagna', c.id); else localStorage.removeItem('ng.campagna'); setCampagna(c) }
   if (!cercata) return null
@@ -126,7 +129,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
         {plasma && <>
           <span className="ng-tavolozza" aria-label="Aggiungi un tassello">{TAVOLOZZA.map((v) => <button key={v.tipo} type="button" onClick={() => aggiungi(v)}>+ {v.nome}</button>)}
             <button type="button" aria-pressed={album} onClick={() => setAlbum(!album)} title="Gli editor e le pagine già fatti, da piazzare">✉ Francobolli</button></span>
-          <button type="button" onClick={annulla} disabled={!disp || disp.versione < 2} title="Torna alla disposizione di prima">↶ Annulla</button>
+          <button type="button" onClick={annulla} disabled={!disp || disp.versione < 2} title="Torna alla disposizione di prima"><Icona codice="gi-2941" /> Annulla</button>
         </>}
         <button type="button" className="ng-plasma" aria-pressed={plasma} onClick={() => { setPlasma(!plasma); setScelto(null) }} title="Disponi i tasselli della schermata">✎ Plasma</button>
       </header>

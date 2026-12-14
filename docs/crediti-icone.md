@@ -14,4 +14,4 @@ Le modifiche (colore, ritaglio, combinazioni) vanno indicate come «modificate»
 
 ## In Codex New Gen
 
-Le icone usate stanno in `client/src/icone.ts`, chiamate col codice fisso della legenda delle icone di NG (approvata da Nico il 14/12/2026). Sono ricolorate col colore del testo (modificate solo nel colore). Il credito compare anche nelle Impostazioni del programma.
+Le icone usate sono quelle della legenda delle icone trasversali assolute (approvata da Nico il 14/12/2026), in `server/legenda/icone.json`, chiamate col codice fisso gi-XXXX. Sono ricolorate col colore del testo e messe in un cerchio (modificate solo nel colore e nella cornice). Il credito compare anche nelle Impostazioni del programma.

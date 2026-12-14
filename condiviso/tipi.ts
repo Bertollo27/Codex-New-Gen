@@ -8,7 +8,7 @@ export type Schermata = string
 export interface VoceNavigazione {
   id: Schermata
   nome: string
-  icona?: string // il codice della legenda (gi-XXXX), oppure un simbolo scritto a mano in Plasma
+  icona?: string // un simbolo scritto a mano in Plasma (le pagine del sigillo non hanno icone della legenda)
   figli: VoceNavigazione[]
 }
 
@@ -52,7 +52,7 @@ export interface ContestoPetali { ambiente: 'officina' | 'tavolo'; momento: 'esp
 export type StatoVoce = 'attiva' | 'vicina' | 'riserva'
 /** Una voce di una foglia (un dialogo, una descrizione per ambito): lo stato lo decide la situazione. */
 export interface VocePetalo { id: string; nome: string; testo: string; stato: StatoVoce; ambito: string; colore?: string; fondamentale?: boolean }
-/** Un petalo: un campo della scheda che nasce dalla ricetta del tipo. icona = il codice fisso della sua icona nella legenda (gi-XXXX). */
+/** Un petalo: un campo della scheda che nasce dalla ricetta del tipo. icona = il codice fisso della sua icona nella legenda (gi-XXXX), vuoto se non ne ha. */
 export interface Petalo {
   id: string; nome: string; k: string; icona: string; colore: string; testo: string; figli: Petalo[]
   voci?: VocePetalo[]; conta?: Record<StatoVoce, number>; stato?: StatoVoce
@@ -117,6 +117,11 @@ export interface GruppoFrancobolli { area: string; francobolli: Francobollo[] }
 export interface Disposizione { schermata: Schermata; versione: number; tasselli: Tassello[] }
 
 /** Un'azione del catalogo, come la vede l'interfaccia. */
+/** Un'icona della legenda: codice fisso, a che gruppo appartiene e se il suo perimetro prende il colore della matrioska. */
+export interface IconaLegenda { id: string; nome: string; gruppo: string; matrioska: boolean; codice: string; svg: string }
+/** Il livello della matrioska da cui viene un valore: colora il perimetro delle icone che lo rappresentano. */
+export type LivelloMatrioska = 'gioco' | 'campagna' | 'scheda' | 'permanente' | 'veloce'
+
 export interface VoceCatalogo { nome: string; descrizione: string; area: string; simulata?: boolean }
 
 /** Una nota o un messaggio di chat lasciato su un tassello. */

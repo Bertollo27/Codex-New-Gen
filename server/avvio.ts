@@ -7,7 +7,7 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
-import { catalogo, esegui, Errore, type Contesto } from './azioni/catalogo.ts'
+import { catalogo, esegui, Errore, type Contesto } from './azioni/indice.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
