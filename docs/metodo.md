@@ -16,6 +16,11 @@ Deciso da Nico il 13/12/2026 (la prima versione, «tutto nel back da subito», �
 
 Niente righe superflue: niente lavori a metà né codice «per dopo». Quello che si toglie resta nella storia di git.
 
+## Penpot, demo e codice (Nico 14/12/2026)
+- **Penpot = scheletro.** Lì si mette solo ciò che viene facile: riquadri, disposizione, testi, colori base. Quello che è difficile da disegnare (comportamenti, raggiere, editor) è una forma semplice nel posto giusto con una nota breve che rimanda alla bolla della mappa glifo. Niente disegni elaborati, niente ragionamenti lunghi, niente immagini.
+- **Demo = pagine per capire.** Quando serve far vedere un'idea, Claude fa una pagina (artifact) da mostrare a Nico. Le demo non entrano in Penpot né nel repository.
+- **Codice solo dopo l'ok.** Una pagina entra nel programma (front + simulazioni, poi back) solo quando Nico l'ha approvata.
+
 ## Modo Plasma, note e chat
 - Interruttore ✎ Plasma. Acceso: ogni tassello si trascina, si ridimensiona, si aggiunge da una tavolozza, si toglie, si lega a un'azione (vera o «simulata»). Senza azione è «da collegare»: premuto, manda la richiesta a Claude.
 - La disposizione è un dato (schermata → tasselli), con versioni e Annulla.
