@@ -103,6 +103,12 @@ const ORDINE: Record<StatoVoce, number> = { attiva: 0, vicina: 1, riserva: 2 }
 // ---------- la ricetta dei petali: una regola per tipo, il contesto decide se il petalo nasce e quanto pesa ----------
 // k = il genere del petalo, che ne dà il colore: q quest, nar narrativo, sap sapere, reg regole, seg segreto, not note, ogg oggetto, fare da preparare, luo luogo
 const COLORI: Record<string, string> = { q: '#a8322b', nar: '#b88a2c', sap: '#2d7d8a', reg: '#5d6b7a', seg: '#2a2a2a', not: '#8b7f70', ogg: '#6b4a8f', fare: '#c06a1a', nuovo: '#a8322b', luo: '#41556b' }
+// l'icona di ogni petalo: il codice fisso della legenda delle icone di NG (un concetto = un'icona, la stessa ovunque)
+const ICONA: Record<string, string> = {
+  leggi: 'gi-3097', dial: 'gi-3622', quest: 'gi-0950', sa: 'gi-0554', stat: 'gi-2561', scheda: 'gi-2561', reg: 'gi-2561', cond: 'gi-2103',
+  seg: 'gi-3111', fare: 'gi-1817', note: 'gi-2519', obi: 'gi-0230', tappa: 'gi-1585', nodi: 'gi-1424', ind: 'gi-2182', prove: 'gi-2989',
+  ric: 'gi-2566', descr: 'gi-2921', chi: 'gi-2352', atm: 'gi-0681', dove: 'gi-2815',
+}
 type Regola = { chiave: string; nome: string; k: string; testo: string; peso: number; quando: string; nasce: boolean; figli: [string, string, string][] }
 
 /** Tutte le regole del tipo, anche quelle che nel contesto non nascono (servono a spiegare la ricetta). */
@@ -167,7 +173,7 @@ export async function foglieDi(banco: Banco, id: string, cx: ContestoPetali): Pr
   const n = (pid: string, base: string) => s.testi[pid + ':n'] ?? base, t = (pid: string, base: string) => s.testi[pid + ':t'] ?? base
   return ricetta(id, cx).map((r) => {
     const pid = `${id}.${r.chiave}`, colore = COLORI[r.k] ?? COLORI.nuovo
-    const p: Foglia = { id: pid, nome: n(pid, r.nome), k: r.k, icona: r.chiave, colore, testo: t(pid, VUOTE.has(pid) ? '' : r.testo), figli: [], nasce: r.nasce, quando: r.quando }
+    const p: Foglia = { id: pid, nome: n(pid, r.nome), k: r.k, icona: ICONA[r.chiave], colore, testo: t(pid, VUOTE.has(pid) ? '' : r.testo), figli: [], nasce: r.nasce, quando: r.quando }
     if (VOCI[pid]) {
       const voci: VocePetalo[] = VOCI[pid].map((v, i) => ({ v, i, st: statoVoce(v, cx.momento) }))
         .sort((a, b) => (ORDINE[a.st] - ORDINE[b.st]) || ((b.v.fondamentale ? 1 : 0) - (a.v.fondamentale ? 1 : 0)) || a.i - b.i)
@@ -178,11 +184,11 @@ export async function foglieDi(banco: Banco, id: string, cx: ContestoPetali): Pr
       const conta = { attiva: 0, vicina: 0, riserva: 0 }
       voci.forEach((v) => conta[v.stato]++)
       return { ...p, nome: `${p.nome} · ${conta.attiva}`, testo: voci[0]?.testo ?? '', voci, conta,
-        figli: voci.map((v) => ({ id: v.id, nome: v.nome, k: r.k, icona: r.chiave, colore: v.colore ?? colore, testo: v.testo, figli: [], stato: v.stato })) }
+        figli: voci.map((v) => ({ id: v.id, nome: v.nome, k: r.k, icona: ICONA[r.chiave], colore: v.colore ?? colore, testo: v.testo, figli: [], stato: v.stato })) }
     }
     p.figli = [
-      ...r.figli.map(([fn, fk, ft], i) => { const fid = `${pid}.${i}`; return { id: fid, nome: n(fid, fn), k: fk, icona: r.chiave, colore: COLORI[fk] ?? colore, testo: t(fid, ft), figli: [] } }),
-      ...(s.aggiunti[pid] ?? []).map((a) => ({ id: a.id, nome: n(a.id, a.nome), k: 'nuovo', icona: 'note', colore: COLORI.nuovo, testo: t(a.id, a.testo), figli: [] })),
+      ...r.figli.map(([fn, fk, ft], i) => { const fid = `${pid}.${i}`; return { id: fid, nome: n(fid, fn), k: fk, icona: ICONA[r.chiave], colore: COLORI[fk] ?? colore, testo: t(fid, ft), figli: [] } }),
+      ...(s.aggiunti[pid] ?? []).map((a) => ({ id: a.id, nome: n(a.id, a.nome), k: 'nuovo', icona: ICONA.note, colore: COLORI.nuovo, testo: t(a.id, a.testo), figli: [] })),
     ]
     return p
   })

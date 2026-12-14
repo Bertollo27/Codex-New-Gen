@@ -8,7 +8,7 @@ export type Schermata = string
 export interface VoceNavigazione {
   id: Schermata
   nome: string
-  icona?: string
+  icona?: string // il codice della legenda (gi-XXXX), oppure un simbolo scritto a mano in Plasma
   figli: VoceNavigazione[]
 }
 
@@ -52,7 +52,7 @@ export interface ContestoPetali { ambiente: 'officina' | 'tavolo'; momento: 'esp
 export type StatoVoce = 'attiva' | 'vicina' | 'riserva'
 /** Una voce di una foglia (un dialogo, una descrizione per ambito): lo stato lo decide la situazione. */
 export interface VocePetalo { id: string; nome: string; testo: string; stato: StatoVoce; ambito: string; colore?: string; fondamentale?: boolean }
-/** Un petalo: un campo della scheda che nasce dalla ricetta del tipo. icona = il nome della sua icona. */
+/** Un petalo: un campo della scheda che nasce dalla ricetta del tipo. icona = il codice fisso della sua icona nella legenda (gi-XXXX). */
 export interface Petalo {
   id: string; nome: string; k: string; icona: string; colore: string; testo: string; figli: Petalo[]
   voci?: VocePetalo[]; conta?: Record<StatoVoce, number>; stato?: StatoVoce

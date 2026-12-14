@@ -38,3 +38,5 @@ Niente righe superflue: niente lavori a metà né codice «per dopo». Quello ch
 - Storia: l'ambiente dove nasce la trama, dal breve al generico. Vuoto, in road map.
 - Francobolli: in Plasma «✉ Francobolli» apre l'album degli editor e delle pagine del Codex di prima (`client/src/simulazioni/francobolli.json`, foto in `client/public/francobolli/`). Nico li piazza dove vuole quella funzione e scrive nelle note cosa farne; fuori da Plasma aprono la demo.
 - Prove: `test/pagine-senza-logica.test.ts`, `test/simulazioni.test.ts`.
+
+- Icone (14/12/2026): solo quelle della legenda delle icone di NG, chiamate col codice fisso gi-XXXX (`client/src/icone.ts`). Un concetto = un'icona, la stessa ovunque (petali, sigillo, Bacheca). Un concetto nuovo si chiede al thread della legenda prima di usarlo. Crediti in `docs/crediti-icone.md`.

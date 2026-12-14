@@ -10,6 +10,7 @@
 // Il clic sceglie la schermata. Sul telefono (niente passaggio) si apre e si sceglie a tocchi.
 
 import { useEffect, useRef, useState, type KeyboardEvent as TastoReact, type PointerEvent as PuntatoreReact } from 'react'
+import { ICONE } from './icone.ts'
 import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 // misure fisse del disegno; il resto (sigillo compreso) viene dalla forma salvata
@@ -267,10 +268,10 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
               <title>{v.figli.length ? `${v.nome}: apre il sottogruppo` : v.nome}</title>
               <path d={tracciato(s)} />
               {s.aperta
-                ? <text x={x} y={y}>
-                    {v.icona && <tspan className="ng-sezione-icona" x={x} dy="-.25em">{v.icona}</tspan>}
-                    <tspan className="ng-sezione-nome" x={x} dy={v.icona ? '1.35em' : '.35em'}>{v.nome}</tspan>
-                  </text>
+                ? <>{ICONE[v.icona ?? ''] ? <Simbolo codice={v.icona!} x={x} y={y - 9} lato={18} />
+                    : <text x={x} y={y}>{v.icona && <tspan className="ng-sezione-icona" x={x} dy="-.25em">{v.icona}</tspan>}</text>}
+                    <text x={x} y={y}><tspan className="ng-sezione-nome" x={x} dy={v.icona ? '1.1em' : '.35em'}>{v.nome}</tspan></text></>
+                : ICONE[v.icona ?? ''] ? <Simbolo codice={v.icona!} x={x} y={y} lato={22} />
                 : <text className="ng-sezione-icona" x={x} y={y} dy=".35em">{v.icona || v.nome.slice(0, 1)}</text>}
               {v.figli.length > 0 && !s.aperta && (() => { const [cx, cy] = punto(s.r1 - 8, media); return <circle className="ng-sezione-sotto" cx={cx} cy={cy} r="2.6" /> })()}
             </g>
@@ -342,4 +343,10 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
 function findVoce(albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined {
   for (const v of albero) { if (v.id === id) return v; const f = findVoce(v.figli, id); if (f) return f }
   return undefined
+}
+
+/** Un'icona della legenda dentro una fascia del sigillo, centrata nel punto (x, y). */
+function Simbolo({ codice, x, y, lato }: { codice: string; x: number; y: number; lato: number }) {
+  return <svg className="ng-sezione-simbolo" x={x - lato / 2} y={y - lato / 2} width={lato} height={lato} viewBox="0 0 512 512" fill="currentColor"
+    aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONE[codice] }} />
 }

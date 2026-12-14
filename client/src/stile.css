@@ -74,6 +74,9 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-sezione text { fill: #f0cfa8; text-anchor: middle; font-weight: 700; pointer-events: none; }
 .ng-sezione:hover text { fill: #fff1d6; }
 .ng-sezione-icona { font-size: 19px; }
+.ng-sezione-simbolo { color: #f0cfa8; pointer-events: none; }
+.ng-sezione .ng-sezione-simbolo path { fill: currentColor; stroke: none; filter: none; }
+.ng-sezione:hover .ng-sezione-simbolo { color: #fff1d6; }
 .ng-sezione-nome { font-size: 13px; letter-spacing: .03em; }
 .ng-sezione.qui .ng-sezione-nome { text-decoration: underline; }
 .ng-sezione-sotto { fill: #d8b25a; }
@@ -164,9 +167,9 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-bolle .pet.nar { background: color-mix(in srgb, var(--oro) 18%, var(--carta)); }
 .ng-bolle .pet.dot .t { font-size: 0; }
 .ng-bolle .pet.ico .t { display: grid; place-items: center; padding: 0; }
-.ng-bolle .pet.ico svg { width: 60%; height: 60%; stroke: var(--c); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ng-bolle .pet.ico svg { width: 62%; height: 62%; color: var(--c); }
 .ng-bolle .pet.ico.acceso { background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
-.ng-bolle .pet.ico.acceso svg { stroke: #fff; }
+.ng-bolle .pet.ico.acceso svg { color: #fff; }
 .ng-bolle .pet.ico.sotto { opacity: .3; }
 .ng-bolle .pet.ico.sotto.acceso { opacity: .55; }
 .ng-bolle .pet:not(.aperta):hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent); }
@@ -268,9 +271,9 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-bacheca .fB.spenta, .ng-bacheca .giro .spenta { opacity: .5; }
 .ng-bacheca .giro { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 8px; }
 .ng-bacheca .giro button { display: flex; align-items: center; gap: 4px; min-height: 34px; border: 2px solid var(--k, var(--line)); border-radius: 17px; background: var(--carta); padding: 0 9px 0 5px; cursor: pointer; font-size: 12px; }
-.ng-bacheca .giro button svg { width: 16px; height: 16px; stroke: var(--k); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ng-bacheca .giro button svg { width: 16px; height: 16px; color: var(--k); }
 .ng-bacheca .giro button.qui { background: var(--k); color: #fff; }
-.ng-bacheca .giro button.qui svg { stroke: #fff; }
+.ng-bacheca .giro button.qui svg { color: #fff; }
 .ng-bacheca .giro .g0 { padding: 0 10px; }
 .ng-bacheca .pinv { float: right; border: 1px solid var(--line); background: var(--bg); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; opacity: .45; font-size: 13px; }
 .ng-bacheca .pinv[aria-pressed="true"] { opacity: 1; border-color: var(--oro); box-shadow: 0 0 0 2px var(--oro); }
@@ -298,3 +301,11 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-bacheca .ca .mo .manca { font-size: 11px; min-height: 24px; border-radius: 8px; padding: 0 8px; border: 1px solid #d9a39b; background: transparent; color: #c0473d; cursor: pointer; }
 .ng-bacheca .ca .mo .ok { color: #2f7d4f; background: transparent; border: 1px solid #8fbf9f; }
 .ng-bacheca .agg { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Icone della legenda (codici gi-XXXX): prendono il colore del testo */
+.ng-icona { width: 1.1em; height: 1.1em; vertical-align: -.18em; flex: none; }
+.ng-bacheca .pin .ng-icona, .ng-bacheca .pinv .ng-icona { width: 18px; height: 18px; }
+.ng-bacheca .pinv .ng-icona { width: 15px; height: 15px; }
+.ng-bacheca .pin, .ng-bacheca .pinv { display: inline-grid; place-items: center; }
+.ng-bacheca .ca .pin[aria-pressed="true"], .ng-bacheca .pinv[aria-pressed="true"] { color: var(--oro); }
+.ng-crediti { font-size: 11px; margin-top: auto; }
