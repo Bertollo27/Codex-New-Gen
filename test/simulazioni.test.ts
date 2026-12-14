@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { bancoInMemoria, eseguiSimulata, catalogoSimulato, type Banco } from '../client/src/simulazioni/catalogo.ts'
 import '../client/src/simulazioni/indice.ts'
 import { idSchermate, ALBERO_BASE } from '../client/src/simulazioni/navigazione.ts'
-import type { Campagna, Disposizione, Fuoco, MondoBolle, Navigazione, Nota, Pagina, Petalo, VoceNavigazione } from '../condiviso/tipi.ts'
+import type { Bacheca, Scheda, Campagna, Disposizione, Fuoco, MondoBolle, Navigazione, Nota, Pagina, Petalo, VoceNavigazione } from '../condiviso/tipi.ts'
 
 const nuovo = (): Banco => bancoInMemoria()
 const esegui = (b: Banco, nome: string, dati: unknown) => eseguiSimulata(b, nome, dati)
@@ -206,5 +206,71 @@ test('Mappa e Glifo del Tavolo mostrano il tool a bolle e Tab passa dall\'una al
   const m = await esegui(c, 'pagina.leggi', { schermata: 'tavolo-mappa' }) as Pagina
   const g = await esegui(c, 'pagina.leggi', { schermata: 'tavolo-glifo' }) as Pagina
   assert.deepEqual([m.tool, m.tab, m.stato], ['bolle-mappa', 'tavolo-glifo', 'in-prova'])
-  assert.deepEqual([g.tool, g.tab], ['bolle-glifo', 'tavolo-mappa'])
+  assert.deepEqual([g.tool, g.tab, g.bacheca], ['bolle-glifo', 'tavolo-bacheca', 'tavolo-bacheca'])
+  const b = await esegui(c, 'pagina.leggi', { schermata: 'tavolo-bacheca' }) as Pagina
+  assert.deepEqual([b.tool, b.tab, b.stato], ['bacheca', 'tavolo-mappa', 'in-prova'])
+})
+
+const tutte = (b: Bacheca) => [...b.tenute, ...b.adesso, ...b.recenti, ...b.dormienti.flatMap((m) => m.carte)].map((c) => c.id)
+
+test('la Bacheca tiene pronta la scheda del fuoco, apre sopra di sé e ricorda la catena dei collegati', async () => {
+  const c = nuovo()
+  let b = await esegui(c, 'bacheca.leggi', null) as Bacheca
+  assert.equal(b.pronta, null)
+  assert.deepEqual(b.tenute.map((x) => x.id), ['q-1'])
+  await esegui(c, 'fuoco.metti', { id: 'png-1' })
+  b = await esegui(c, 'bacheca.leggi', null) as Bacheca
+  assert.deepEqual([b.pronta?.id, b.pronta?.giaDentro], ['png-1', false], 'pronta in silenzio: non entra nel registro')
+  assert.ok(!tutte(b).includes('png-1'))
+  b = await esegui(c, 'bacheca.apri', { id: 'png-1', sezione: 'png-1.dial' }) as Bacheca
+  assert.deepEqual([b.aperta, b.sezione], ['png-1', 'png-1.dial'])
+  b = await esegui(c, 'bacheca.apri', { id: 'l-a2', collegato: true }) as Bacheca
+  assert.deepEqual([b.aperta, b.pila], ['l-a2', 1])
+  b = await esegui(c, 'bacheca.indietro', null) as Bacheca
+  assert.deepEqual([b.aperta, b.pila], ['png-1', 0])
+  b = await esegui(c, 'bacheca.chiudi', null) as Bacheca
+  assert.equal(b.aperta, null)
+  const png = [...b.adesso, ...b.recenti].find((x) => x.id === 'png-1')
+  assert.equal(png?.riapre, 'png-1.dial', 'la carta riapre dove l\'avevi lasciata')
+  await assert.rejects(() => esegui(c, 'bacheca.apri', { id: 'nessuno' }), /sconosciuta/)
+})
+
+test('la scheda intera ha tutte le foglie e i collegati; tieni e fissa', async () => {
+  const c = nuovo()
+  await esegui(c, 'bacheca.apri', { id: 'png-1' })
+  const s = await esegui(c, 'bacheca.scheda', { ambiente: 'tavolo' }) as Scheda
+  assert.ok(s.foglie.length > 0)
+  assert.ok(s.foglie.some((f) => f.nasce) && s.foglie.every((f, i, a) => i === 0 || a[i - 1].nasce || !f.nasce), 'prima i petali di adesso, poi le altre foglie')
+  assert.ok(s.collegati.length > 0)
+  let b = await esegui(c, 'bacheca.tieni', { id: 'png-1' }) as Bacheca
+  assert.ok(b.tenute.some((x) => x.id === 'png-1'))
+  b = await esegui(c, 'bacheca.fissa', { voce: s.foglie[0].id }) as Bacheca
+  assert.deepEqual(b.fissati.map((x) => x.id), [s.foglie[0].id])
+  b = await esegui(c, 'bacheca.fissa', { voce: s.foglie[0].id }) as Bacheca
+  assert.deepEqual(b.fissati, [])
+  await assert.rejects(() => esegui(c, 'bacheca.fissa', { voce: 'png-1' }), /sconosciuta/)
+})
+
+test('la pulizia sposta e fa uscire le schede, lascia una riga e si annulla; non riordina mentre guardi', async () => {
+  const c = nuovo()
+  let b = await esegui(c, 'bacheca.leggi', null) as Bacheca
+  const prima = tutte(b)
+  await esegui(c, 'bacheca.guardo', { si: true })
+  for (let i = 0; i < 6; i++) b = await esegui(c, 'bacheca.tempo', null) as Bacheca
+  assert.ok(b.attesa, 'mentre guardi la pulizia aspetta')
+  assert.deepEqual(tutte(b).sort(), [...prima].sort())
+  b = await esegui(c, 'bacheca.guardo', { si: false }) as Bacheca
+  assert.equal(b.attesa, null)
+  assert.ok(b.uscite.length > 0 && b.mosse.length > 0 && b.annullabile)
+  assert.ok(tutte(b).includes('q-1') && tutte(b).includes('o-1'), 'le tenute e le scritte non escono')
+  b = await esegui(c, 'bacheca.annulla', null) as Bacheca
+  assert.deepEqual(tutte(b).sort(), [...prima].sort())
+  b = await esegui(c, 'bacheca.pulizia', { profilo: 'spento' }) as Bacheca
+  assert.equal(b.profilo, 'spento')
+  await assert.rejects(() => esegui(c, 'bacheca.pulizia', { profilo: 'boh' }), /sconosciuto/)
+  const u = (await esegui(c, 'bacheca.fine', null) as Bacheca)
+  assert.ok(u.uscite.some((x) => x.id === 'png-3'), 'a fine sessione escono quelle di passaggio')
+  b = await esegui(c, 'bacheca.rimetti', { id: 'png-3' }) as Bacheca
+  assert.equal(b.aperta, 'png-3')
+  assert.ok(!b.uscite.some((x) => x.id === 'png-3'))
 })

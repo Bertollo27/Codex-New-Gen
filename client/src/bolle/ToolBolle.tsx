@@ -15,7 +15,7 @@ const SOGLIE: [1 | 2 | 3, string][] = [[1, 'tutti'], [2, 'utili'], [3, 'importan
 const accendi = (spente: string[], k: string) => spente.includes(k) ? spente.filter((x) => x !== k) : [...spente, k]
 const solo = (spente: string[], k: string, tutte: string[]) => { const altre = tutte.filter((x) => x !== k); return altre.every((x) => spente.includes(x)) && !spente.includes(k) ? [] : altre }
 
-export function ToolBolle({ vista, ambiente, tab, vai, avvisa }: { vista: Vista; ambiente: string; tab?: Schermata; vai: (s: Schermata) => void; avvisa: (t: string) => void }) {
+export function ToolBolle({ vista, ambiente, tab, bacheca, vai, avvisa }: { vista: Vista; ambiente: string; tab?: Schermata; bacheca?: Schermata; vai: (s: Schermata) => void; avvisa: (t: string) => void }) {
   const tela = useRef<HTMLDivElement>(null), vuoto = useRef<HTMLSpanElement>(null)
   const scena = useRef<ReturnType<typeof creaScena> | null>(null)
   const [mondo, setMondo] = useState<MondoBolle | null>(null)
@@ -39,12 +39,13 @@ export function ToolBolle({ vista, ambiente, tab, vai, avvisa }: { vista: Vista;
     apri: (petalo, giro, chiudi) => azione<Fuoco>('fuoco.apri', { petalo, giro, chiudi }).then(setFuoco, errore),
     indietro: () => azione<Fuoco>('fuoco.indietro').then(setFuoco, errore),
     scrivi: (petalo, campo, testo) => azione('bolle.scrivi', { petalo, campo, testo }).then(() => caricaPetali(fuoco?.id ?? null), errore),
+    scheda: (id, sezione) => { if (bacheca) azione('bacheca.apri', { id, sezione }).then(() => vai(bacheca), errore) },
     aggiungi: (petalo) => azione<string>('bolle.aggiungi', { petalo }).then(async (id) => { caricaPetali(fuoco?.id ?? null); const giro = petalo.split('.').length - 1; setFuoco(await azione<Fuoco>('fuoco.apri', { petalo: id, giro })) }, errore),
   }
   useEffect(() => {
     const s = creaScena(tela.current!, vista, {
       metti: (id) => gesti.current.metti(id), apri: (p, g, c) => gesti.current.apri(p, g, c), indietro: () => gesti.current.indietro(),
-      scrivi: (p, c, t) => gesti.current.scrivi(p, c, t), aggiungi: (p) => gesti.current.aggiungi(p),
+      scrivi: (p, c, t) => gesti.current.scrivi(p, c, t), aggiungi: (p) => gesti.current.aggiungi(p), scheda: (i, z) => gesti.current.scheda(i, z),
     }, vuoto.current!)
     scena.current = s
     return () => { s.chiudi(); scena.current = null }

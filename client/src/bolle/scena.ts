@@ -21,6 +21,7 @@ export interface Gesti {
   indietro(): void
   scrivi(petalo: string, campo: 'n' | 't', testo: string): void
   aggiungi(petalo: string): void
+  scheda(id: string, sezione?: string): void // doppio clic: apre la scheda in Bacheca (alla sezione, se data)
 }
 
 const M = 10 // la Mappa è in metri: 10 punti della tela per metro
@@ -244,6 +245,10 @@ export function creaScena(el: HTMLElement, vista: Vista, gesti: Gesti, avviso: H
       e.preventDefault(); const dd = dim[cartinaDi.p.id] ?? { w: 230, h: 118 }; tiraC = { x: e.clientX, y: e.clientY, w: dd.w, h: dd.h }; ct.setPointerCapture(e.pointerId)
     }
   })
+  ct.addEventListener('dblclick', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-sez]')
+    if (li && d?.fuoco.id) gesti.scheda(d.fuoco.id, li.dataset.sez)
+  })
   ct.addEventListener('pointerup', (e) => {
     e.stopPropagation()
     if (tiraC) { tiraC = null; return }
@@ -326,6 +331,16 @@ export function creaScena(el: HTMLElement, vista: Vista, gesti: Gesti, avviso: H
     const a = (e.target as HTMLElement).closest<HTMLElement>('[data-a=figlio]')
     if (a) gesti.aggiungi(a.closest<HTMLElement>('.b')!.dataset.id!)
   }
+  // doppio clic = la versione decisa: su una bolla fuoco e scheda aperta in Bacheca, su un petalo la scheda a quella parte
+  const doppio = (e: MouseEvent) => {
+    const tg = e.target as HTMLElement
+    if (tg.closest('.corpo') || tg.closest('.cartina')) return
+    const id = tg.closest<HTMLElement>('.b')?.dataset.id
+    if (!id) return
+    if (tutti.has(id)) { gesti.metti(id); gesti.scheda(id); return }
+    if (d?.fuoco.id) gesti.scheda(d.fuoco.id, id)
+  }
+  el.addEventListener('dblclick', doppio)
   el.addEventListener('pointermove', suMossa); el.addEventListener('pointerleave', fuori)
   el.addEventListener('pointerdown', giuP); el.addEventListener('pointerup', suP); el.addEventListener('click', clic)
 
@@ -335,6 +350,7 @@ export function creaScena(el: HTMLElement, vista: Vista, gesti: Gesti, avviso: H
     chiudi() {
       cancelAnimationFrame(giro); ro.disconnect()
       el.removeEventListener('pointermove', suMossa); el.removeEventListener('pointerleave', fuori)
+      el.removeEventListener('dblclick', doppio)
       el.removeEventListener('pointerdown', giuP); el.removeEventListener('pointerup', suP); el.removeEventListener('click', clic)
       svg.remove(); ct.remove(); for (const b of corpi.values()) b.el.remove()
     },

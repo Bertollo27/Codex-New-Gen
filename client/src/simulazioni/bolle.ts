@@ -6,7 +6,7 @@
 // SIMULAZIONE: va nel back quando Nico approva la pagina.
 
 import { simula, Errore, type Banco } from './catalogo.ts'
-import type { Bolla, ContestoPetali, FamigliaBolla, Fuoco, LegameBolle, MondoBolle, Petalo, StatoVoce, VocePetalo } from '../../../condiviso/tipi.ts'
+import type { Bolla, ContestoPetali, FamigliaBolla, Foglia, Fuoco, LegameBolle, MondoBolle, Petalo, StatoVoce, VocePetalo } from '../../../condiviso/tipi.ts'
 
 // ---------- il mondo neutro: un luogo grande con tre luoghi dentro, due PG, quattro PNG, due quest, due oggetti ----------
 // mappa: posizioni e aree in METRI su una scena di 100 × 70 m; glifo: posto nella tela delle bolle (1000 × 700)
@@ -30,7 +30,7 @@ const TIPI_LEGAME = [
   { id: 'ostilita', nome: 'Ostilità', colore: '#111111' },
 ]
 // grado d'importanza: 1 minore · 2 utile · 3 importante (sulla Mappa passano solo sopra la soglia o coi filtri)
-const LEGAMI: LegameBolle[] = [
+export const LEGAMI: LegameBolle[] = [
   { a: 'png-1', b: 'q-1', grado: 3, tipo: 'quest' }, { a: 'png-2', b: 'q-1', grado: 3, tipo: 'quest' }, { a: 'png-1', b: 'png-2', grado: 2, tipo: 'lavoro' },
   { a: 'pg-1', b: 'pg-2', grado: 1, tipo: 'alleanza' }, { a: 'q-1', b: 'o-1', grado: 3, tipo: 'quest' }, { a: 'png-3', b: 'png-1', grado: 1, tipo: 'famiglia' },
   { a: 'png-4', b: 'o-1', grado: 2, tipo: 'lavoro' }, { a: 'pg-1', b: 'png-1', grado: 2, tipo: 'ostilita' },
@@ -47,8 +47,8 @@ const CARATTERE: Record<FamigliaBolla, string> = {
   ogg: 'Sta dove sta, o segue chi lo porta.',
   luogo: 'Contiene altre bolle e altri luoghi; «Chi c\'è» nasce da solo da quello che contiene.',
 }
-const PERCORSI: Record<string, string[]> = { 'q-1': ['l-a1', 'l-a2', 'l-a3'] }
-const PER_ID = new Map(BOLLE.map((b) => [b.id, b]))
+export const PERCORSI: Record<string, string[]> = { 'q-1': ['l-a1', 'l-a2', 'l-a3'] }
+export const PER_ID = new Map(BOLLE.map((b) => [b.id, b]))
 
 export function mondoBolle(): MondoBolle {
   return { bolle: BOLLE, legami: LEGAMI, tipiLegame: TIPI_LEGAME, categorie: CATEGORIE, percorsi: PERCORSI, carattere: CARATTERE }
@@ -157,13 +157,14 @@ export function ricetta(id: string, cx: ContestoPetali): Regola[] {
 type Scritti = { testi: Record<string, string>; aggiunti: Record<string, { id: string; nome: string; testo: string }[]> }
 const scritti = async (b: Banco) => ((await b.leggi('bolle-scritti')) as Scritti | null) ?? { testi: {}, aggiunti: {} }
 
-/** I petali che nascono, con id fissi (lo stesso petalo ha lo stesso id in Mappa, Glifo e Bacheca) e i testi scritti a mano. */
-export async function petaliDi(banco: Banco, id: string, cx: ContestoPetali): Promise<Petalo[]> {
+/** Tutte le foglie della scheda (anche quelle che nel contesto non nascono come petalo), con id fissi
+ *  (lo stesso petalo ha lo stesso id in Mappa, Glifo e Bacheca) e i testi scritti a mano. */
+export async function foglieDi(banco: Banco, id: string, cx: ContestoPetali): Promise<Foglia[]> {
   const s = await scritti(banco)
   const n = (pid: string, base: string) => s.testi[pid + ':n'] ?? base, t = (pid: string, base: string) => s.testi[pid + ':t'] ?? base
-  return ricetta(id, cx).filter((r) => r.nasce).map((r) => {
+  return ricetta(id, cx).map((r) => {
     const pid = `${id}.${r.chiave}`, colore = COLORI[r.k] ?? COLORI.nuovo
-    const p: Petalo = { id: pid, nome: n(pid, r.nome), k: r.k, icona: r.chiave, colore, testo: t(pid, r.testo), figli: [] }
+    const p: Foglia = { id: pid, nome: n(pid, r.nome), k: r.k, icona: r.chiave, colore, testo: t(pid, r.testo), figli: [], nasce: r.nasce, quando: r.quando }
     if (VOCI[pid]) {
       const voci: VocePetalo[] = VOCI[pid].map((v, i) => ({ v, i, st: statoVoce(v, cx.momento) }))
         .sort((a, b) => (ORDINE[a.st] - ORDINE[b.st]) || ((b.v.fondamentale ? 1 : 0) - (a.v.fondamentale ? 1 : 0)) || a.i - b.i)
@@ -182,6 +183,11 @@ export async function petaliDi(banco: Banco, id: string, cx: ContestoPetali): Pr
     ]
     return p
   })
+}
+
+/** I petali: le foglie che nel contesto nascono, già in ordine di peso. */
+export async function petaliDi(banco: Banco, id: string, cx: ContestoPetali): Promise<Petalo[]> {
+  return (await foglieDi(banco, id, cx)).filter((f) => f.nasce).map(({ nasce: _n, quando: _q, ...p }) => p)
 }
 
 const contesto = (x: unknown): ContestoPetali => {
