@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { bancoInMemoria, eseguiSimulata, catalogoSimulato, type Banco } from '../client/src/simulazioni/catalogo.ts'
 import '../client/src/simulazioni/indice.ts'
 import { idSchermate, ALBERO_BASE } from '../client/src/simulazioni/navigazione.ts'
-import type { Campagna, Disposizione, Navigazione, Nota, Pagina, VoceNavigazione } from '../condiviso/tipi.ts'
+import type { Campagna, Disposizione, Fuoco, MondoBolle, Navigazione, Nota, Pagina, Petalo, VoceNavigazione } from '../condiviso/tipi.ts'
 
 const nuovo = (): Banco => bancoInMemoria()
 const esegui = (b: Banco, nome: string, dati: unknown) => eseguiSimulata(b, nome, dati)
@@ -143,4 +143,68 @@ test("l'ingresso elenca le campagne e apre quella di prova", async () => {
   assert.ok(tutte.some((x) => x.id === 'prova' && x.ruolo === 'master'))
   assert.equal((await esegui(c, 'campagna.leggi', { id: 'prova' }) as Campagna).nome, 'Campagna di prova')
   await assert.rejects(() => esegui(c, 'campagna.leggi', { id: 'nessuna' }), /sconosciuta/)
+})
+
+const cx = (ambiente: 'tavolo' | 'officina', schermata: 'mappa' | 'glifo' = 'glifo') => ({ ambiente, momento: 'esplorazione', schermata })
+const ids = (p: Petalo[]) => p.map((x) => x.id.split('.')[1])
+
+test('bolle: il mondo neutro sta in piedi (luoghi che esistono, legami fra bolle vere, tappe che sono luoghi)', async () => {
+  const m = await esegui(nuovo(), 'bolle.mondo', null) as MondoBolle
+  const id = new Map(m.bolle.map((b) => [b.id, b]))
+  for (const b of m.bolle) if (b.dentro) assert.equal(id.get(b.dentro)?.f, 'luogo', b.id)
+  for (const l of m.legami) assert.ok(id.has(l.a) && id.has(l.b) && m.tipiLegame.some((t) => t.id === l.tipo))
+  for (const [q, tappe] of Object.entries(m.percorsi)) { assert.equal(id.get(q)?.f, 'quest'); for (const t of tappe) assert.equal(id.get(t)?.f, 'luogo') }
+})
+
+test('bolle: la ricetta dei petali cambia col contesto', async () => {
+  const c = nuovo()
+  const tav = await esegui(c, 'bolle.petali', { id: 'png-1', contesto: cx('tavolo') }) as Petalo[]
+  const off = await esegui(c, 'bolle.petali', { id: 'png-1', contesto: cx('officina') }) as Petalo[]
+  assert.ok(!ids(tav).includes('fare') && ids(off).includes('fare'), 'Da preparare nasce solo in Officina')
+  assert.ok(ids(tav).includes('dove') && !ids(await esegui(c, 'bolle.petali', { id: 'png-1', contesto: cx('tavolo', 'mappa') }) as Petalo[]).includes('dove'), 'Dove sta solo nel Glifo')
+  const dial = tav.find((p) => p.id === 'png-1.dial')!
+  assert.ok(dial.voci!.length > 3 && dial.voci![0].stato === 'attiva', 'le voci attive vengono prima')
+  assert.equal(dial.figli.length, dial.voci!.length)
+  const luogo = await esegui(c, 'bolle.petali', { id: 'l-a1', contesto: cx('tavolo') }) as Petalo[]
+  assert.deepEqual(luogo.find((p) => p.id === 'l-a1.chi')!.figli.map((f) => f.nome).sort(), ['PG 1', 'PG 2', 'PNG 1', 'PNG 2', 'Quest 1'])
+})
+
+test('bolle: scrivere e aggiungere un petalo resta (vale per Mappa e Glifo)', async () => {
+  const c = nuovo()
+  await esegui(c, 'bolle.scrivi', { petalo: 'png-1.leggi', campo: 't', testo: 'Scritto a mano' })
+  const nuovo1 = await esegui(c, 'bolle.aggiungi', { petalo: 'png-1.sa' }) as string
+  for (const schermata of ['mappa', 'glifo'] as const) {
+    const p = await esegui(c, 'bolle.petali', { id: 'png-1', contesto: cx('tavolo', schermata) }) as Petalo[]
+    assert.equal(p.find((x) => x.id === 'png-1.leggi')!.testo, 'Scritto a mano')
+    assert.ok(p.find((x) => x.id === 'png-1.sa')!.figli.some((f) => f.id === nuovo1))
+  }
+  await assert.rejects(() => esegui(c, 'bolle.scrivi', { petalo: 'nessuno.leggi', testo: 'x' }), /sconosciuto/)
+})
+
+test('fuoco: uno solo, ricorda i petali aperti di ogni bolla, Esc torna indietro', async () => {
+  const c = nuovo()
+  let f = await esegui(c, 'fuoco.metti', { id: 'png-1' }) as Fuoco
+  assert.ok(f.vicini.includes('q-1') && !f.vicini.includes('png-4'), 'vicini: i legati')
+  f = await esegui(c, 'fuoco.apri', { petalo: 'png-1.dial', giro: 0 }) as Fuoco
+  f = await esegui(c, 'fuoco.apri', { petalo: 'png-1.dial.v2', giro: 1 }) as Fuoco
+  assert.deepEqual(f.aperti, ['png-1.dial', 'png-1.dial.v2'])
+  f = await esegui(c, 'fuoco.apri', { petalo: 'png-1.dial', giro: 0 }) as Fuoco
+  assert.deepEqual(f.aperti, ['png-1.dial'], 'toccare di nuovo il genitore chiude i figli')
+  await esegui(c, 'fuoco.metti', { id: 'pg-1' })
+  f = await esegui(c, 'fuoco.metti', { id: 'png-1' }) as Fuoco
+  assert.deepEqual(f.aperti, ['png-1.dial'], 'riaprendo la bolla ritrovi il petalo')
+  assert.deepEqual((await esegui(c, 'fuoco.leggi', null) as Fuoco).id, 'png-1', 'il fuoco è comune: lo legge ogni pagina')
+  f = await esegui(c, 'fuoco.indietro', null) as Fuoco
+  assert.deepEqual(f.aperti, [])
+  f = await esegui(c, 'fuoco.indietro', null) as Fuoco
+  assert.equal(f.id, null)
+  await assert.rejects(() => esegui(c, 'fuoco.apri', { petalo: 'pg-1.note', giro: 0 }), /focus/)
+})
+
+test('Mappa e Glifo del Tavolo mostrano il tool a bolle e Tab passa dall\'una all\'altra', async () => {
+  const c = nuovo()
+  const m = await esegui(c, 'pagina.leggi', { schermata: 'tavolo-mappa' }) as Pagina
+  const g = await esegui(c, 'pagina.leggi', { schermata: 'tavolo-glifo' }) as Pagina
+  assert.deepEqual([m.tool, m.tab, m.stato], ['bolle-mappa', 'tavolo-glifo', 'in-prova'])
+  assert.deepEqual([g.tool, g.tab], ['bolle-glifo', 'tavolo-mappa'])
 })

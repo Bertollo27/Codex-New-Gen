@@ -26,7 +26,39 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
 
 /** Cosa mostra una schermata: il suo nome e la strada dal primo giro, l'ambiente (storia, officina, tavolo: dà l'aspetto),
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
-export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare'; cosa: string; nodo?: string }
+export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata } // tab: dove porta il tasto Tab (l'altra vista dello stesso tool)
+/** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
+export type Tool = 'bolle-mappa' | 'bolle-glifo'
+
+// ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
+export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
+/** Una bolla: sulla Mappa un punto (o l'area, se è un luogo) in metri, oppure null se non ha un posto (una quest);
+ *  nel Glifo il suo posto nella tela delle bolle (un luogo è un cerchio che contiene). */
+export interface Bolla {
+  id: string; nome: string; f: FamigliaBolla; dentro: string | null; stato?: string
+  mappa: { x: number; y: number; w?: number; h?: number } | null
+  glifo: { x: number; y: number; r?: number }
+}
+export interface LegameBolle { a: string; b: string; grado: 1 | 2 | 3; tipo: string }
+export interface MondoBolle {
+  bolle: Bolla[]; legami: LegameBolle[]
+  tipiLegame: { id: string; nome: string; colore: string }[]
+  categorie: { id: FamigliaBolla; nome: string; colore: string }[]
+  percorsi: Record<string, string[]> // le tappe di una quest, in ordine
+  carattere: Record<FamigliaBolla, string>
+}
+/** Il contesto che decide quali petali nascono. */
+export interface ContestoPetali { ambiente: 'officina' | 'tavolo'; momento: 'esplorazione' | 'combattimento'; schermata: 'mappa' | 'glifo' | 'bacheca' }
+export type StatoVoce = 'attiva' | 'vicina' | 'riserva'
+/** Una voce di una foglia (un dialogo, una descrizione per ambito): lo stato lo decide la situazione. */
+export interface VocePetalo { id: string; nome: string; testo: string; stato: StatoVoce; ambito: string; colore?: string; fondamentale?: boolean }
+/** Un petalo: un campo della scheda che nasce dalla ricetta del tipo. icona = il nome della sua icona. */
+export interface Petalo {
+  id: string; nome: string; k: string; icona: string; colore: string; testo: string; figli: Petalo[]
+  voci?: VocePetalo[]; conta?: Record<StatoVoce, number>; stato?: StatoVoce
+}
+/** Il fuoco comune: la bolla in focus, la catena dei petali aperti, chi le è vicino e il carattere del suo tipo. */
+export interface Fuoco { id: string | null; aperti: string[]; vicini: string[]; carattere?: string }
 
 /** Una campagna nell'ingresso «Le mie campagne»: il gioco su cui poggia e il ruolo di chi la apre. */
 export interface Campagna { id: string; nome: string; gioco: string; ruolo: 'master' | 'giocatore'; descrizione: string }
