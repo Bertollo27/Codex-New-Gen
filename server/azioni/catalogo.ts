@@ -1,7 +1,7 @@
 // Il CATALOGO DELLE AZIONI VERE: qui entrano SOLO i processi definitivi, riscritti quando Nico approva la pagina
 // che li usa (metodo del 13/12/2026, docs/metodo.md). Ogni azione ha un nome («luogo.crea»), una descrizione e la sua
 // esecuzione nel server. Quando un'azione arriva qui, la sua simulazione in client/src/simulazioni/ si cancella.
-// Per ora nessuna pagina è approvata: il catalogo è vuoto.
+// Le azioni si registrano nei loro file, elencati in indice.ts. Prima azione vera: la legenda delle icone (14/12/2026).
 
 import type { VoceCatalogo } from '../../condiviso/tipi.ts'
 

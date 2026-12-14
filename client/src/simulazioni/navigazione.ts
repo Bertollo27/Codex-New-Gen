@@ -12,20 +12,20 @@ const FISSE = ['storia', 'officina', 'tavolo'] // decise da Nico: non si tolgono
 
 // L'albero dello scheletro su Penpot e della mappa di progetto (Nico, 14/12/2026): ogni voce ha un id fisso,
 // che non cambia se Nico la rinomina; cosa c'è in ogni pagina lo dice pagine.ts.
-const v = (id: string, nome: string, icona: string, figli: VoceNavigazione[] = []): VoceNavigazione => ({ id, nome, icona, figli })
+const v = (id: string, nome: string, figli: VoceNavigazione[] = []): VoceNavigazione => ({ id, nome, figli })
 export const ALBERO_BASE: VoceNavigazione[] = [
   // Storia: l'ambiente dove nasce la trama, dal breve al generico.
-  // le icone sono i codici della legenda delle icone di NG (14/12/2026)
-  v('storia', 'Storia', 'gi-0507', [v('storia-trama', 'Trama', 'gi-3361'), v('storia-quest', 'Quest', 'gi-0950')]),
-  v('officina', 'Officina', 'gi-3770', [
-    v('officina-mondo', 'Mappa del mondo', 'gi-1691', [v('officina-atlante', 'Atlante', 'gi-4080'), v('officina-zona', 'Zona', 'gi-3959'), v('officina-luogo', 'Luogo', 'gi-2815')]),
-    v('officina-editor', 'Editor', 'gi-2880', [v('officina-manichini', 'Manichini', 'gi-0485'), v('officina-suono', 'Suono', 'gi-3349'), v('officina-effetti', 'Effetti grafici', 'gi-3341')]),
-    v('officina-glifo', 'Glifo', 'gi-2423'), v('officina-bacheca', 'Bacheca', 'gi-0232'), v('officina-scena', 'Scena', 'gi-3708'),
-    v('officina-scontri', 'Scontri', 'gi-1040'), v('officina-giocatori', 'Giocatori', 'gi-3970'),
+  // niente icone: le pagine non sono nella legenda delle icone (14/12/2026); chiuso, il sigillo mostra l'iniziale
+  v('storia', 'Storia', [v('storia-trama', 'Trama'), v('storia-quest', 'Quest')]),
+  v('officina', 'Officina', [
+    v('officina-mondo', 'Mappa del mondo', [v('officina-atlante', 'Atlante'), v('officina-zona', 'Zona'), v('officina-luogo', 'Luogo')]),
+    v('officina-editor', 'Editor', [v('officina-manichini', 'Manichini'), v('officina-suono', 'Suono'), v('officina-effetti', 'Effetti grafici')]),
+    v('officina-glifo', 'Glifo'), v('officina-bacheca', 'Bacheca'), v('officina-scena', 'Scena'),
+    v('officina-scontri', 'Scontri'), v('officina-giocatori', 'Giocatori'),
   ]),
-  v('tavolo', 'Tavolo', 'gi-3012', [
-    v('tavolo-mappa', 'Mappa', 'gi-1691'), v('tavolo-glifo', 'Glifo', 'gi-2423'), v('tavolo-bacheca', 'Bacheca', 'gi-0232'),
-    v('tavolo-scena', 'Scena', 'gi-3708'), v('tavolo-scontri', 'Scontri', 'gi-1040'), v('tavolo-giocatori', 'Giocatori', 'gi-3970'),
+  v('tavolo', 'Tavolo', [
+    v('tavolo-mappa', 'Mappa'), v('tavolo-glifo', 'Glifo'), v('tavolo-bacheca', 'Bacheca'),
+    v('tavolo-scena', 'Scena'), v('tavolo-scontri', 'Scontri'), v('tavolo-giocatori', 'Giocatori'),
   ]),
 ]
 // compatta fino a 5 giri: le fasce si assottigliano andando in fuori

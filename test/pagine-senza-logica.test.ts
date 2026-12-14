@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, dirname, sep } from 'node:path'
-import { catalogo } from '../server/azioni/catalogo.ts'
+import { catalogo } from '../server/azioni/indice.ts'
 import { catalogoSimulato } from '../client/src/simulazioni/indice.ts'
 
 const RADICE = join(import.meta.dirname, '..', 'client', 'src')
@@ -57,4 +57,20 @@ test('si parla col server solo da client/src/server.ts', () => {
 test("un'azione passata al back non ha più la sua simulazione", () => {
   const vere = new Set(catalogo().map((a) => a.nome))
   assert.deepEqual(catalogoSimulato().filter((s) => vere.has(s.nome)).map((s) => s.nome), [])
+})
+
+test('la legenda delle icone è un dato unico del back: codici fissi, nessun doppione', async () => {
+  const { esegui } = await import('../server/azioni/indice.ts')
+  const l = esegui({ dati: '' }, 'legenda.leggi', null) as { id: string; codice: string; svg: string; matrioska: boolean }[]
+  assert.equal(l.length, 48)
+  assert.equal(new Set(l.map((i) => i.codice)).size, l.length, 'una cosa = un\'icona: niente codici doppi')
+  assert.equal(new Set(l.map((i) => i.id)).size, l.length)
+  assert.ok(l.every((i) => /^gi-\d{4}$/.test(i.codice) && i.svg.startsWith('<')))
+})
+
+test('le pagine e le simulazioni usano solo icone della legenda', async () => {
+  const { esegui } = await import('../server/azioni/indice.ts')
+  const codici = new Set((esegui({ dati: '' }, 'legenda.leggi', null) as { codice: string }[]).map((i) => i.codice))
+  const fuori = file(RADICE).flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/gi-\d{4}/g)].map((m) => m[0]).filter((c) => !codici.has(c)).map((c) => `${relative(RADICE, f)}: ${c}`))
+  assert.deepEqual(fuori, [])
 })

@@ -26,7 +26,6 @@ export interface Gesti {
 
 const M = 10 // la Mappa è in metri: 10 punti della tela per metro
 const SVG = 'http://www.w3.org/2000/svg'
-const icona = (k: string) => svgIcona(k) ?? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>'
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 interface Corpo {
@@ -63,7 +62,7 @@ export function creaScena(el: HTMLElement, vista: Vista, gesti: Gesti, avviso: H
   }
   function corpoPetalo(p: Petalo, da: { x: number; y: number }): Corpo {
     const b = corpo(p.id, 'pet' + (p.k === 'nar' && vista !== 'mappa' ? ' nar' : ''), p.nome, p.colore)
-    if (vista === 'mappa') { if (!b.el.dataset.ic) { b.el.dataset.ic = '1'; b.el.querySelector('.t')!.innerHTML = icona(p.icona); b.el.title = p.nome } return b }
+    if (vista === 'mappa') { if (!b.el.dataset.ic) { b.el.dataset.ic = '1'; const t = b.el.querySelector('.t')!; const s = svgIcona(p.icona); if (s) t.innerHTML = s; else { t.textContent = p.nome.slice(0, 1); b.el.classList.add('lettera') } b.el.title = p.nome } return b }
     if (b.x === W / 2 && b.y === H / 2) { b.x = da.x; b.y = da.y }
     if (!b.el.querySelector('.corpo')) {
       const c = document.createElement('div'); c.className = 'corpo'

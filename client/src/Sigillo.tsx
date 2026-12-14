@@ -10,7 +10,8 @@
 // Il clic sceglie la schermata. Sul telefono (niente passaggio) si apre e si sceglie a tocchi.
 
 import { useEffect, useRef, useState, type KeyboardEvent as TastoReact, type PointerEvent as PuntatoreReact } from 'react'
-import { ICONE } from './icone.ts'
+import { icona } from './icone.ts'
+import { Icona } from './Icona.tsx'
 import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 // misure fisse del disegno; il resto (sigillo compreso) viene dalla forma salvata
@@ -268,10 +269,10 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
               <title>{v.figli.length ? `${v.nome}: apre il sottogruppo` : v.nome}</title>
               <path d={tracciato(s)} />
               {s.aperta
-                ? <>{ICONE[v.icona ?? ''] ? <Simbolo codice={v.icona!} x={x} y={y - 9} lato={18} />
-                    : <text x={x} y={y}>{v.icona && <tspan className="ng-sezione-icona" x={x} dy="-.25em">{v.icona}</tspan>}</text>}
-                    <text x={x} y={y}><tspan className="ng-sezione-nome" x={x} dy={v.icona ? '1.1em' : '.35em'}>{v.nome}</tspan></text></>
-                : ICONE[v.icona ?? ''] ? <Simbolo codice={v.icona!} x={x} y={y} lato={22} />
+                ? <text x={x} y={y}>
+                    {v.icona && <tspan className="ng-sezione-icona" x={x} dy="-.25em">{v.icona}</tspan>}
+                    <tspan className="ng-sezione-nome" x={x} dy={v.icona ? '1.35em' : '.35em'}>{v.nome}</tspan>
+                  </text>
                 : <text className="ng-sezione-icona" x={x} y={y} dy=".35em">{v.icona || v.nome.slice(0, 1)}</text>}
               {v.figli.length > 0 && !s.aperta && (() => { const [cx, cy] = punto(s.r1 - 8, media); return <circle className="ng-sezione-sotto" cx={cx} cy={cy} r="2.6" /> })()}
             </g>
@@ -296,10 +297,10 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
       </button>
       <button type="button" className="ng-sigillo-centro" aria-pressed={impostazioni} title="Impostazioni" aria-label="Impostazioni"
         style={{ left: bx - lBottone / 2, top: by - lBottone / 2, width: lBottone, height: lBottone, lineHeight: `${lBottone}px`, fontSize: Math.round(lBottone * 0.52) }}
-        onClick={apriImpostazioni}>⚙</button>
+        onClick={apriImpostazioni}><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icona('gi-0929')?.svg ?? '' }} /></button>
     </nav>
     {plasma && !nascondiPannello && <aside className="ng-ispettore ng-raggiere" aria-label="Plasma delle raggiere">
-      <header><b>Raggiere</b><button type="button" onClick={annulla} disabled={!nav || nav.versione < 1} title="Torna alla versione di prima">↶ Annulla</button></header>
+      <header><b>Raggiere</b><button type="button" onClick={annulla} disabled={!nav || nav.versione < 1} title="Torna alla versione di prima"><Icona codice="gi-2941" /> Annulla</button></header>
       {scelta && <>
         <h4>Voce scelta · giro {giroScelta + 1}</h4>
         <label>Nome <input value={scelta.nome} maxLength={30} onChange={(e) => cambiaVoce(scelta.id, { nome: e.target.value })} /></label>
@@ -343,10 +344,4 @@ export function Sigillo({ nav, schermata, scegli, impostazioni, apriImpostazioni
 function findVoce(albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined {
   for (const v of albero) { if (v.id === id) return v; const f = findVoce(v.figli, id); if (f) return f }
   return undefined
-}
-
-/** Un'icona della legenda dentro una fascia del sigillo, centrata nel punto (x, y). */
-function Simbolo({ codice, x, y, lato }: { codice: string; x: number; y: number; lato: number }) {
-  return <svg className="ng-sezione-simbolo" x={x - lato / 2} y={y - lato / 2} width={lato} height={lato} viewBox="0 0 512 512" fill="currentColor"
-    aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONE[codice] }} />
 }

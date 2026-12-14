@@ -4,12 +4,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione } from '../server.ts'
-import { ICONE } from '../icone.ts'
+import { icona } from '../icone.ts'
+import { Icona } from '../Icona.tsx'
 import type { Bacheca as DatiBacheca, CartaBacheca, FamigliaBolla, Foglia, Fuoco, MondoBolle, Schermata, Scheda } from '../../../condiviso/tipi.ts'
 
-/** Un'icona della legenda di NG, dal suo codice fisso. */
-export const Ic = ({ k }: { k: string }) => <svg className="ng-icona" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONE[k] ?? '<circle cx="256" cy="256" r="80"/>' }} />
-const TIENI = 'gi-0906', FISSA = 'gi-2626'
+/** Il solo disegno di un'icona della legenda (dentro un bottone che fa già da cornice); niente se il codice non c'è. */
+const Ic = ({ k }: { k: string }) => { const i = icona(k); return i ? <svg className="ng-disegno" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: i.svg }} /> : null }
 const nomePulito = (n: string) => n.replace(/ · \d+$/, '')
 
 export function Bacheca({ ambiente, tab, vai, avvisa }: { ambiente: string; tab?: Schermata; vai: (s: Schermata) => void; avvisa: (t: string) => void }) {
@@ -52,7 +52,7 @@ export function Bacheca({ ambiente, tab, vai, avvisa }: { ambiente: string; tab?
       onKeyDown={(e) => { if (e.key === 'Enter') fai('bacheca.apri', { id: c.id, sezione: c.riapre }) }}>
       <b className="nome">{c.nome}</b>
       <button type="button" className="pin" aria-pressed={c.pin} title={c.pin ? 'Togli da Tenute' : 'Tieni: non dorme e non esce mai'}
-        onClick={(e) => { e.stopPropagation(); fai('bacheca.tieni', { id: c.id }) }}><Ic k={TIENI} /></button>
+        onClick={(e) => { e.stopPropagation(); fai('bacheca.tieni', { id: c.id }) }}>{c.pin ? 'Tenuta' : 'Tieni'}</button>
       <small>{c.tipo}{c.stato ? ` · ${c.stato}` : ''}</small>
       <div className="mo">{c.scritta && <span className="s">scritta</span>}{c.passaggio && <span>di passaggio</span>}{c.riapre && <span>riapre su una sezione</span>}<span>{c.fa}</span></div>
     </div>
@@ -67,7 +67,7 @@ export function Bacheca({ ambiente, tab, vai, avvisa }: { ambiente: string; tab?
         <div className="testa"><b>Bacheca</b><span>Tavolo · {b.scena} · {b.ora}</span></div>
         <div className="sim" aria-label="Prova del tempo (lo darà il motore del tempo)">
           <span className="ng-tenue">Prova:</span>
-          <button type="button" className="ch" onClick={() => fai('bacheca.tempo')}><Ic k="gi-3054" /> 20 min</button>
+          <button type="button" className="ch" onClick={() => fai('bacheca.tempo')}>+20 min</button>
           <button type="button" className="ch" onClick={() => fai('bacheca.scena')}>⇢ Cambia scena</button>
           <button type="button" className="ch" onClick={() => fai('bacheca.fine')}>Fine sessione</button>
           <span className="seg" title="Pulizia: stesse regole, soglie diverse">{b.profili.map((p) =>
@@ -97,7 +97,7 @@ export function Bacheca({ ambiente, tab, vai, avvisa }: { ambiente: string; tab?
         <section className="fa log"><h3>La bacheca ha fatto</h3>
           {b.mosse.map((m, i) => <p key={i}>{m}</p>)}
           {!b.mosse.length && <p className="n">Ancora niente: ogni mossa automatica lascia una riga.</p>}
-          <button type="button" className="ch" disabled={!b.annullabile} onClick={() => fai('bacheca.annulla')}>↶ Annulla</button>
+          <button type="button" className="ch" disabled={!b.annullabile} onClick={() => fai('bacheca.annulla')}><Icona codice="gi-2941" /> Annulla</button>
         </section>
       </div>
       {scheda && <div className="velo" onClick={(e) => { if (e.target === e.currentTarget) fai('bacheca.chiudi') }}>
@@ -112,7 +112,7 @@ export function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: Famig
   const foglia = s.foglie.find((f) => f.id === `${s.id}.${sez}`)
   const sezione = (z: string) => fai('bacheca.sezione', { sezione: z })
   const pin = (k: string, lab: string) => <button type="button" className="pinv" aria-pressed={s.fissati.includes(k)} title="Fissa: la riprendi al volo da Mappa e Glifo" aria-label={`Fissa ${lab}`}
-    onClick={() => fai('bacheca.fissa', { voce: k })}><Ic k={FISSA} /></button>
+    onClick={() => fai('bacheca.fissa', { voce: k })}>{s.fissati.includes(k) ? 'Fissata' : 'Fissa'}</button>
   const anteprima = (f: Foglia) => f.voci ? (f.voci[0] ? `${f.voci[0].nome}: ${f.voci[0].testo}` : '') : f.testo
   const conto = (f: Foglia) => f.voci ? `${f.voci.length} voci · ${f.conta!.attiva} attive` : f.figli.length ? `${f.figli.length} voci` : ''
   const scritto = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -126,7 +126,7 @@ export function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: Famig
       <header>
         {s.indietro && <button type="button" className="x" onClick={() => fai('bacheca.indietro')} aria-label="Torna alla scheda di prima">←</button>}
         <h2>{s.nome}</h2><span>{s.tipo}{s.stato ? ` · ${s.stato}` : ''}</span>
-        {s.tenuta !== null && <button type="button" className="ch" onClick={() => fai('bacheca.tieni', { id: s.id })}><Ic k={TIENI} /> {s.tenuta ? 'Tenuta' : 'Tieni'}</button>}
+        {s.tenuta !== null && <button type="button" className="ch" onClick={() => fai('bacheca.tieni', { id: s.id })}>{s.tenuta ? 'Tenuta' : 'Tieni'}</button>}
         <button type="button" className="x" onClick={() => fai('bacheca.chiudi')} aria-label="Chiudi la scheda">×</button>
       </header>
       {!sez ? <div className="foglieB">
@@ -138,7 +138,7 @@ export function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: Famig
           <button type="button" className="g0" onClick={() => sezione('')}>Generale</button>
           {s.foglie.map((f) => <button key={f.id} type="button" style={{ '--k': f.colore } as React.CSSProperties} className={`${sez === f.id.split('.')[1] ? 'qui' : ''}${f.nasce ? '' : ' spenta'}`} onClick={() => sezione(f.id)}>
             <Ic k={f.icona} /><span>{nomePulito(f.nome)}</span></button>)}
-          <button type="button" style={{ '--k': col('luogo') } as React.CSSProperties} className={collegati ? 'qui' : ''} onClick={() => sezione(`${s.id}.coll`)}><Ic k="gi-3135" /><span>Collegati</span></button>
+          <button type="button" style={{ '--k': col('luogo') } as React.CSSProperties} className={collegati ? 'qui' : ''} onClick={() => sezione(`${s.id}.coll`)}><span>Collegati</span></button>
         </nav>
         {collegati || !foglia ? <section className="intera" style={{ '--k': col('luogo') } as React.CSSProperties}><h4>Collegati</h4>
           <div className="coll">{s.collegati.map((c) => <button key={c.id} type="button" style={{ '--c': col(c.f) } as React.CSSProperties} onClick={() => fai('bacheca.apri', { id: c.id, collegato: true })}>{c.nome}</button>)}</div>
