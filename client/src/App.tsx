@@ -6,7 +6,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione, leggiCatalogo } from './server.ts'
 import { Sigillo } from './Sigillo.tsx'
-import type { Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
+import { Ingresso } from './Ingresso.tsx'
+import type { Campagna, Pagina, Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
   albero.reduce<VoceNavigazione | undefined>((t, v) => t ?? (v.id === id ? v : cercaVoce(v.figli, id)), undefined)
@@ -20,12 +21,28 @@ const TAVOLOZZA: { tipo: TipoTassello; nome: string; w: number; h: number; testo
 const nuovoId = () => 't' + Math.random().toString(36).slice(2, 9)
 
 export function App() {
+  const [campagna, setCampagna] = useState<Campagna | null>(null)
+  const [cercata, setCercata] = useState(false)
+  // la campagna aperta l'ultima volta si riapre da sola (se c'è ancora)
+  useEffect(() => {
+    const id = localStorage.getItem('ng.campagna')
+    if (!id) { setCercata(true); return }
+    azione<Campagna>('campagna.leggi', { id }).then(setCampagna, () => localStorage.removeItem('ng.campagna')).finally(() => setCercata(true))
+  }, [])
+  const apri = (c: Campagna | null) => { if (c) localStorage.setItem('ng.campagna', c.id); else localStorage.removeItem('ng.campagna'); setCampagna(c) }
+  if (!cercata) return null
+  if (!campagna) return <Ingresso apri={apri} />
+  return <Programma campagna={campagna} esci={() => apri(null)} />
+}
+
+function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void }) {
   const [schermata, setSchermata] = useState<Schermata>(() => localStorage.getItem('ng.schermata') || 'officina')
   const [nav, setNav] = useState<Navigazione | null>(null)
   const albero = nav?.albero ?? []
   const [impostazioni, setImpostazioni] = useState(false)
   const [plasma, setPlasma] = useState(false)
   const [disp, setDisp] = useState<Disposizione | null>(null)
+  const [pagina, setPagina] = useState<Pagina | null>(null)
   const [catalogo, setCatalogo] = useState<VoceCatalogo[]>([])
   const [scelto, setScelto] = useState<string | null>(null)
   const [note, setNote] = useState<Nota[]>([])
@@ -38,7 +55,7 @@ export function App() {
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
   // si legge la schermata solo quando l'albero dice che esiste (una ricordata da prima può non esserci più)
   const esiste = !!nav && !!cercaVoce(nav.albero, schermata)
-  useEffect(() => { if (!esiste) return; localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); ricaricaNote() }, [esiste, schermata, avvisa, ricaricaNote])
+  useEffect(() => { if (!esiste) return; localStorage.setItem('ng.schermata', schermata); setScelto(null); azione<Disposizione>('plasma.leggi', { schermata }).then(setDisp, (e) => avvisa(e.message)); azione<Pagina>('pagina.leggi', { schermata }).then(setPagina, (e) => avvisa(e.message)); ricaricaNote() }, [esiste, schermata, avvisa, ricaricaNote, nav])
   useEffect(() => { leggiCatalogo().then(setCatalogo, () => {}) }, [])
   useEffect(() => { azione<GruppoFrancobolli[]>('francobollo.elenco').then(setBolli, () => {}) }, [])
   const bollo = (id?: string) => bolli.flatMap((g) => g.francobolli).find((f) => f.id === id)
@@ -47,7 +64,6 @@ export function App() {
   const annullaNav = () => azione<Navigazione>('navigazione.annulla').then(setNav, (e) => avvisa(e.message))
   // una schermata ricordata che non c'è più nell'albero: si torna alla prima
   useEffect(() => { if (albero.length && !cercaVoce(albero, schermata)) setSchermata(albero[0].id) }, [albero, schermata])
-  const nomeSchermata = cercaVoce(albero, schermata)?.nome ?? ''
 
   // ogni modifica in Plasma si salva subito come versione nuova (il server controlla e corregge)
   const salva = (tasselli: Tassello[]) => {
@@ -101,7 +117,7 @@ export function App() {
   const aperte = note.filter((n) => !n.fatta).length
 
   return (
-    <div className={`ng ${schermata}${plasma ? ' plasma' : ''}`}>
+    <div className={`ng ${pagina?.ambiente ?? ''}${plasma ? ' plasma' : ''}`}>
       <header className="ng-testa">
         <span className="ng-spazio" />
         {plasma && <>
@@ -126,7 +142,15 @@ export function App() {
             {plasma && <span className="ng-maniglia" aria-label="Ridimensiona" onPointerDown={(e) => { e.stopPropagation(); presa.current = { id: t.id, modo: 'misura', x: e.clientX, y: e.clientY, t } }} />}
           </div>
         ))}
-        {!tasselli.length && <p className="ng-vuoto">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : `${nomeSchermata || 'La schermata'} è vuota. Accendi ✎ Plasma per disporre i tasselli.`}</p>}
+        {pagina && !tasselli.length && <div className="ng-da-progettare">
+          <small>{pagina.percorso.join(' › ')}</small>
+          <h2>{pagina.nome}</h2>
+          <b className="ng-stato">Da progettare</b>
+          <p>{pagina.cosa}</p>
+          {pagina.nodo && <small title="Il nodo di questa pagina nella mappa di progetto">📎 {pagina.nodo}</small>}
+          <p className="ng-tenue">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : 'Accendi ✎ Plasma per disporre i tasselli e lasciare note.'}</p>
+        </div>}
+        {pagina && tasselli.length > 0 && <span className="ng-segno-pagina" title={pagina.cosa}>Da progettare{pagina.nodo ? ` · 📎 ${pagina.nodo}` : ''}</span>}
       </main>
       {plasma && album && <aside className="ng-album" aria-label="Francobolli">
         <header><b>Francobolli</b><button type="button" onClick={() => setAlbum(false)} aria-label="Chiudi">×</button></header>
@@ -144,7 +168,9 @@ export function App() {
         onKeyDown={(e) => { if (e.key === 'Escape') setImpostazioni(false) }}>
         <aside className="ng-impostazioni" role="dialog" aria-modal="true" aria-label="Impostazioni">
           <header><b>Impostazioni</b><button type="button" autoFocus onClick={() => setImpostazioni(false)} aria-label="Chiudi">×</button></header>
-          <p className="ng-tenue">Ancora vuoto: qui arriveranno le impostazioni della campagna, a blocchi annidati con i profili.</p>
+          <p>Campagna: <b>{campagna.nome}</b> <span className="ng-tenue">· {campagna.gioco}</span></p>
+          <button type="button" onClick={esci}>⟵ Le mie campagne</button>
+          <p className="ng-tenue">Le impostazioni della campagna, a blocchi annidati con i profili, sono da progettare.</p>
         </aside>
       </div>}
       {aperte > 0 && <span className="ng-conto-note" title="Note e richieste aperte su questa schermata">{aperte} note aperte</span>}

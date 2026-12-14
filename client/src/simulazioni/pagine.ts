@@ -1,0 +1,61 @@
+// Le PAGINE dell'albero: per ogni schermata cosa contiene, in che ambiente sta (Storia, Officina, Tavolo: dà l'aspetto)
+// e a quale nodo della mappa di progetto rimanda (📎). Le pagine non ancora progettate restano vuote con la nota
+// «da progettare» e una riga su cosa saranno (dallo scheletro su Penpot, Nico 14/12/2026).
+// Una voce nuova messa da Nico nel sigillo è una pagina da progettare finché non le si dà un contenuto.
+// SIMULAZIONE: va nel back quando Nico approva l'ossatura delle pagine.
+
+import { simula, Errore } from './catalogo.ts'
+import { leggiNavigazione } from './navigazione.ts'
+import type { Pagina, VoceNavigazione } from '../../../condiviso/tipi.ts'
+
+/** Cosa sarà ogni pagina: il codice del nodo nella mappa di progetto e una riga presa dallo scheletro. */
+const SCHELETRO: Record<string, { nodo: string; cosa: string }> = {
+  storia: { nodo: 'pStoria', cosa: "L'ambiente della trama: dalla lore alle quest e alle schede, dal breve al generico." },
+  'storia-trama': { nodo: 'pTrama', cosa: 'Dalla lore alle quest e alle schede, dal breve al generico. Da discutere.' },
+  'storia-quest': { nodo: 'pQuest', cosa: 'La quest a foglie: nodi, esiti e foglie attorno (dialoghi, testi, PNG).' },
+  officina: { nodo: 'pOfficina', cosa: 'Pagina-mappa coi diagrammi dei flussi di lavoro: ogni passo porta alla sua pagina.' },
+  'officina-mondo': { nodo: 'pMondo', cosa: 'Mappa unificata a zoom continuo: Mondo → Atlante → Zona → Luogo, con aree, biomi e stagioni.' },
+  'officina-atlante': { nodo: 'pAtlante', cosa: "Editor dell'Atlante: scala grandezza ↔ viaggio, maschere di taglia, aree per scopo, biomi e clima." },
+  'officina-zona': { nodo: 'pZona', cosa: 'Progetto unificato di una zona: le BM unificate e i dintorni presi dall\'Atlante.' },
+  'officina-luogo': { nodo: 'pLuogo', cosa: 'BM dettagliata di un luogo, trasportabile e agganciabile alla sua zona.' },
+  'officina-editor': { nodo: 'pEditor', cosa: 'Contenitore degli editor: Manichini, Suono, Effetti grafici.' },
+  'officina-manichini': { nodo: 'pManichini', cosa: 'Manichini per taglia e categoria, con il loro segnalino e le animazioni.' },
+  'officina-suono': { nodo: 'pSuono', cosa: 'Libreria musicale e compositore automatico.' },
+  'officina-effetti': { nodo: 'pEffetti', cosa: 'Libreria degli effetti e editor a strati con anteprima.' },
+  'officina-glifo': { nodo: 'pGlifoOff', cosa: 'Il Glifo in Officina: in bianco, da discutere.' },
+  'officina-bacheca': { nodo: 'pBachecaOff', cosa: 'La Bacheca di preparazione: le schede intere da preparare, fissare e riordinare.' },
+  'officina-scena': { nodo: 'pScenaOff', cosa: 'Raccoglie le informazioni narrative: descrizioni, testi da leggere, sensi, dialoghi preparati.' },
+  'officina-scontri': { nodo: 'pScontriOff', cosa: 'Lo scontro di massima, da tarare poi al Tavolo.' },
+  'officina-giocatori': { nodo: 'pGiocOff', cosa: 'Preparazione dei PG: storia, quest personali, legami, segreti, progressione.' },
+  tavolo: { nodo: 'pTavolo', cosa: 'Pagina-mappa coi flussi di gioco, su un tavolo di guerra.' },
+  'tavolo-mappa': { nodo: 'pMappaTav', cosa: 'La mappa come ambiente principale del gioco, con le bolle e il fuoco comune.' },
+  'tavolo-glifo': { nodo: 'pGlifoTav', cosa: 'Interfaccia narrativa del master: bolle e petali, legami, tracce.' },
+  'tavolo-bacheca': { nodo: 'pBachecaTav', cosa: 'La Bacheca della partita: le schede intere aperte dal fuoco.' },
+  'tavolo-scena': { nodo: 'pScenaTav', cosa: 'Condurre la scena: testi, dialoghi, «✓ detto».' },
+  'tavolo-scontri': { nodo: 'pScontriTav', cosa: 'Tarare lo scontro in pochi clic, iniziativa e turni.' },
+  'tavolo-giocatori': { nodo: 'pGiocTav', cosa: 'Una riga essenziale per giocatore: da lì si apre la scheda e si agisce.' },
+}
+
+/** La strada fino alla schermata (dal primo giro), o null se non è nell'albero. */
+function strada(albero: VoceNavigazione[], id: string): VoceNavigazione[] | null {
+  for (const v of albero) {
+    if (v.id === id) return [v]
+    const sotto = strada(v.figli, id)
+    if (sotto) return [v, ...sotto]
+  }
+  return null
+}
+
+simula({
+  nome: 'pagina.leggi', area: 'Pagine', descrizione: 'Cosa contiene una pagina, il suo ambiente e il nodo della mappa di progetto',
+  esegui: async (banco, d) => {
+    const id = (d as { schermata?: unknown })?.schermata
+    const s = typeof id === 'string' ? strada((await leggiNavigazione(banco)).albero, id) : null
+    if (!s) throw new Errore('Schermata sconosciuta')
+    const voce = s.at(-1)!, sch = SCHELETRO[voce.id]
+    return {
+      schermata: voce.id, nome: voce.nome, percorso: s.map((x) => x.nome), ambiente: s[0].id,
+      stato: 'da-progettare', cosa: sch?.cosa ?? 'Pagina nuova messa nel sigillo: da progettare.', ...(sch ? { nodo: sch.nodo } : {}),
+    } satisfies Pagina
+  },
+})

@@ -10,11 +10,22 @@ export const GIRI = 5
 const VOCI_PER_GIRO = 12
 const FISSE = ['storia', 'officina', 'tavolo'] // decise da Nico: non si tolgono
 
+// L'albero dello scheletro su Penpot e della mappa di progetto (Nico, 14/12/2026): ogni voce ha un id fisso,
+// che non cambia se Nico la rinomina; cosa c'è in ogni pagina lo dice pagine.ts.
+const v = (id: string, nome: string, icona: string, figli: VoceNavigazione[] = []): VoceNavigazione => ({ id, nome, icona, figli })
 export const ALBERO_BASE: VoceNavigazione[] = [
-  // Storia: l'ambiente dove nasce la trama, dal breve al generico. Per ora vuoto (in road map).
-  { id: 'storia', nome: 'Storia', icona: '✒', figli: [] },
-  { id: 'officina', nome: 'Officina', icona: '⚒', figli: [] },
-  { id: 'tavolo', nome: 'Tavolo', icona: '⚄', figli: [] },
+  // Storia: l'ambiente dove nasce la trama, dal breve al generico.
+  v('storia', 'Storia', '✒', [v('storia-trama', 'Trama', '✎'), v('storia-quest', 'Quest', '✦')]),
+  v('officina', 'Officina', '⚒', [
+    v('officina-mondo', 'Mappa del mondo', '◍', [v('officina-atlante', 'Atlante', '▦'), v('officina-zona', 'Zona', '▣'), v('officina-luogo', 'Luogo', '▢')]),
+    v('officina-editor', 'Editor', '◇', [v('officina-manichini', 'Manichini', '♙'), v('officina-suono', 'Suono', '♪'), v('officina-effetti', 'Effetti grafici', '✧')]),
+    v('officina-glifo', 'Glifo', '✺'), v('officina-bacheca', 'Bacheca', '▤'), v('officina-scena', 'Scena', '☰'),
+    v('officina-scontri', 'Scontri', '⚔'), v('officina-giocatori', 'Giocatori', '☺'),
+  ]),
+  v('tavolo', 'Tavolo', '⚄', [
+    v('tavolo-mappa', 'Mappa', '◍'), v('tavolo-glifo', 'Glifo', '✺'), v('tavolo-bacheca', 'Bacheca', '▤'),
+    v('tavolo-scena', 'Scena', '☰'), v('tavolo-scontri', 'Scontri', '⚔'), v('tavolo-giocatori', 'Giocatori', '☺'),
+  ]),
 ]
 // compatta fino a 5 giri: le fasce si assottigliano andando in fuori
 export const FORMA_BASE: FormaRaggiere = { sigillo: { raggio: 42, x: 46, y: 46, attivazione: 72 }, spessori: [56, 50, 46, 42, 40], pesoAperta: 2.4, da: -4, a: 94, stacco: 2 }

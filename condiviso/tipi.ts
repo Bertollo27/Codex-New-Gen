@@ -24,6 +24,13 @@ export interface FormaRaggiere { sigillo: FormaSigillo; spessori: number[]; peso
 /** Il pannello di navigazione com'è salvato: albero delle schermate e forma delle raggiere, con la versione. */
 export interface Navigazione { versione: number; albero: VoceNavigazione[]; forma: FormaRaggiere }
 
+/** Cosa mostra una schermata: il suo nome e la strada dal primo giro, l'ambiente (storia, officina, tavolo: dà l'aspetto),
+ *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
+export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare'; cosa: string; nodo?: string }
+
+/** Una campagna nell'ingresso «Le mie campagne»: il gioco su cui poggia e il ruolo di chi la apre. */
+export interface Campagna { id: string; nome: string; gioco: string; ruolo: 'master' | 'giocatore'; descrizione: string }
+
 /** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
 export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura' | 'francobollo'
 
