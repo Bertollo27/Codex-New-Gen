@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione, leggiCatalogo } from './server.ts'
 import { Sigillo } from './Sigillo.tsx'
 import { Ingresso } from './Ingresso.tsx'
+import { ToolBolle } from './bolle/ToolBolle.tsx'
 import type { Campagna, Pagina, Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
@@ -128,6 +129,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
         <button type="button" className="ng-plasma" aria-pressed={plasma} onClick={() => { setPlasma(!plasma); setScelto(null) }} title="Disponi i tasselli della schermata">✎ Plasma</button>
       </header>
       <main ref={tela} className="ng-tela" onPointerDown={(e) => { if (e.target === e.currentTarget) setScelto(null) }}>
+        {pagina?.tool && <ToolBolle key={pagina.schermata} vista={pagina.tool === 'bolle-mappa' ? 'mappa' : 'glifo'} ambiente={pagina.ambiente} tab={pagina.tab} vai={setSchermata} avvisa={avvisa} />}
         {tasselli.map((t) => (
           <div key={t.id} className={`ng-t ${t.tipo}${t.azione || t.tipo === 'francobollo' ? '' : ' slegato'}${t.id === scelto ? ' scelto' : ''}`}
             style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` }}
@@ -142,7 +144,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
             {plasma && <span className="ng-maniglia" aria-label="Ridimensiona" onPointerDown={(e) => { e.stopPropagation(); presa.current = { id: t.id, modo: 'misura', x: e.clientX, y: e.clientY, t } }} />}
           </div>
         ))}
-        {pagina && !tasselli.length && <div className="ng-da-progettare">
+        {pagina && !pagina.tool && !tasselli.length && <div className="ng-da-progettare">
           <small>{pagina.percorso.join(' › ')}</small>
           <h2>{pagina.nome}</h2>
           <b className="ng-stato">Da progettare</b>
@@ -150,7 +152,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
           {pagina.nodo && <small title="Il nodo di questa pagina nella mappa di progetto">📎 {pagina.nodo}</small>}
           <p className="ng-tenue">{plasma ? 'Aggiungi i primi tasselli dalla barra in alto.' : 'Accendi ✎ Plasma per disporre i tasselli e lasciare note.'}</p>
         </div>}
-        {pagina && tasselli.length > 0 && <span className="ng-segno-pagina" title={pagina.cosa}>Da progettare{pagina.nodo ? ` · 📎 ${pagina.nodo}` : ''}</span>}
+        {pagina && !pagina.tool && tasselli.length > 0 && <span className="ng-segno-pagina" title={pagina.cosa}>Da progettare{pagina.nodo ? ` · 📎 ${pagina.nodo}` : ''}</span>}
       </main>
       {plasma && album && <aside className="ng-album" aria-label="Francobolli">
         <header><b>Francobolli</b><button type="button" onClick={() => setAlbum(false)} aria-label="Chiudi">×</button></header>

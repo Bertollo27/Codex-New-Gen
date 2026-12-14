@@ -134,3 +134,78 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-campagna { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; min-height: 110px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 10px; }
 .ng-campagna small { color: var(--tenue); }
 .ng-campagna.da-progettare { border-style: dashed; color: var(--tenue); justify-content: center; }
+
+/* Tool a bolle (Mappa e Glifo): la scena riempie la tela, i tasselli di Plasma restano sopra */
+.ng-bolle { --carta: var(--pannello); --ink: var(--inchiostro); --line: var(--linea); --bg: var(--fondo); --soft: var(--tenue); --oro: #b88a2c; --acc: #8a2e2a;
+  position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.ng.plasma .ng-bolle { pointer-events: none; opacity: .6; }
+.ng-bolle-tela { position: absolute; inset: 0; }
+.ng-bolle.mappa { --carta: #fffdf8; --ink: #2a2620; --line: #cfc5b0; --bg: #f4f1ea; --soft: #7a7264; }
+.ng-bolle.mappa .ng-bolle-tela { background: #d9d3c2; }
+.ng-bolle svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ng-bolle .terreno { fill: #d9d3c2; }
+.ng-bolle .area { fill: #c4bba5; stroke: #8f8571; stroke-width: 3; }
+.ng-bolle .area.fuoco { stroke: #8a2e2a; stroke-width: 6; }
+.ng-bolle .zona { fill: color-mix(in srgb, var(--z) 12%, transparent); stroke: color-mix(in srgb, var(--z) 60%, transparent); stroke-width: 1.5; stroke-dasharray: 4 6; transition: opacity .3s; }
+.ng-bolle .zona.dim { opacity: .35; }
+.ng-bolle .filo { stroke: var(--l, #7a7f78); stroke-width: 1.6; fill: none; opacity: .45; }
+.ng-bolle .filo.on { opacity: .95; stroke-width: 2.4; }
+.ng-bolle .filo.off { opacity: .12; }
+.ng-bolle .stelo { stroke-width: 2; opacity: .55; }
+.ng-bolle .b { position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none; will-change: transform;
+  color: #fff; font-weight: 700; line-height: 1.05; border: 2px solid #fff; box-shadow: 0 4px 14px -6px #0007; background: var(--c); z-index: 3; }
+.ng-bolle .b .t { padding: 0 4px; overflow: hidden; font-size: 12px; }
+.ng-bolle .ent.fuoco { outline: 3px solid var(--c); outline-offset: 4px; }
+.ng-bolle .b.lont { opacity: .4; }
+.ng-bolle .luogo { border-radius: 10px; background: var(--carta); color: var(--ink); border: 2px solid var(--c); font-size: 12px; }
+.ng-bolle .luogo.fuoco { outline: 3px solid var(--c); outline-offset: 3px; }
+.ng-bolle.mappa .ent { border-width: 3px; }
+.ng-bolle .pet { background: var(--carta); color: var(--ink); border: 2px solid var(--c); z-index: 5; }
+.ng-bolle .pet.nar { background: color-mix(in srgb, var(--oro) 18%, var(--carta)); }
+.ng-bolle .pet.dot .t { font-size: 0; }
+.ng-bolle .pet.ico .t { display: grid; place-items: center; padding: 0; }
+.ng-bolle .pet.ico svg { width: 60%; height: 60%; stroke: var(--c); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ng-bolle .pet.ico.acceso { background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent); }
+.ng-bolle .pet.ico.acceso svg { stroke: #fff; }
+.ng-bolle .pet.ico.sotto { opacity: .3; }
+.ng-bolle .pet.ico.sotto.acceso { opacity: .55; }
+.ng-bolle .pet:not(.aperta):hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent); }
+.ng-bolle .pet.aperta { cursor: default; display: flex; justify-content: center; align-items: center; padding: 0; font-weight: 400; z-index: 9; }
+.ng-bolle .pet.aperta .t { display: none; }
+.ng-bolle .pet.vicina { opacity: .62; }
+.ng-bolle .pet.riserva { border-style: dashed; opacity: .5; }
+.ng-bolle .corpo { display: none; text-align: left; overflow: auto; width: 74%; max-height: 72%; }
+.ng-bolle .pet.aperta .corpo { display: block; }
+.ng-bolle .corpo h3 { font-size: 15px; margin: 0 0 4px; border-radius: 6px; padding: 0 4px; }
+.ng-bolle .corpo [data-f=t] { font-size: 14px; line-height: 1.4; border-radius: 6px; padding: 2px 4px; margin: 0 -4px; }
+.ng-bolle .mini { display: flex; gap: 6px; margin-top: 6px; }
+.ng-bolle .mini button { min-height: 30px; font-size: 13px; border-radius: 999px; background: var(--bg); }
+.ng-bolle [contenteditable]:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.ng-bolle .cartina { user-select: none; position: absolute; left: 0; top: 0; z-index: 14; width: 210px; background: var(--carta); color: var(--ink); border: 2px solid var(--c); border-radius: 12px;
+  padding: 8px 10px; box-shadow: 0 8px 20px -10px #0007; font-size: 13px; line-height: 1.3; }
+.ng-bolle .cartina h5 { margin: 0 0 4px; font-size: 14px; color: var(--c); }
+.ng-bolle .cartina small { color: var(--soft); }
+.ng-bolle .cartina .lista { list-style: none; margin: 2px 0 4px; padding: 0; overflow: auto; overscroll-behavior: contain; }
+.ng-bolle .cartina .lista li { padding: 4px 6px; border-radius: 6px; border-left: 3px solid var(--q, var(--c)); margin: 2px 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ng-bolle .cartina .lista li.vicina { opacity: .65; }
+.ng-bolle .cartina .lista li:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
+.ng-bolle .cartina .lista li.scelta { background: color-mix(in srgb, var(--c) 18%, transparent); font-weight: 600; }
+.ng-bolle .cartina.larga .lista li { white-space: normal; }
+.ng-bolle .cartina.vela { opacity: .55; }
+.ng-bolle .cartina:hover { opacity: 1; }
+.ng-bolle .cartina .maniglia { position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--c) 50%); border-radius: 0 0 9px 0; opacity: .7; touch-action: none; }
+.ng-bolle .vuoto { position: absolute; left: 50%; top: 10px; max-width: calc(100% - 300px); transform: translateX(-50%); z-index: 12; font-size: 14px; background: var(--carta); color: var(--ink); border: 1px solid var(--line);
+  padding: 6px 12px; border-radius: 10px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
+.ng-bolle .vuoto.on { opacity: 1; }
+.ng-filtri { position: absolute; right: 8px; top: 8px; z-index: 12; font-size: 12px; background: var(--carta); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px; max-width: min(520px, calc(100% - 110px)); }
+.ng-filtri summary { cursor: pointer; list-style: none; min-height: 28px; display: flex; align-items: center; gap: 4px; }
+.ng-filtri summary::-webkit-details-marker { display: none; }
+.ng-filtri .fin { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 4px 0 2px; }
+.ng-filtri .fin > span:not(.seg) { color: var(--soft); margin-left: 2px; }
+.ng-filtri .ch, .ng-filtri .seg button { min-height: 28px; font-size: 12px; padding: 0 8px; border-radius: 999px; }
+.ng-filtri .ch[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+.ng-filtri .ch small { color: var(--soft); font-size: 10.5px; }
+.ng-filtri .seg { display: flex; gap: 2px; }
+.ng-filtri .tl { display: inline-block; width: 12px; height: 3px; background: var(--l); margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+.ng-carattere { position: absolute; left: 10px; bottom: 10px; margin: 0; max-width: min(420px, calc(100% - 20px)); font-size: 12px; color: var(--soft); background: var(--carta); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; z-index: 12; }
+@media (max-width: 700px) { .ng-bolle .vuoto { top: auto; bottom: 64px; max-width: calc(100% - 20px); } }
