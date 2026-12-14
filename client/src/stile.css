@@ -117,3 +117,20 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-cera.plasmabile:active { cursor: grabbing; }
 /* in Plasma: l'area che apre il sigillo al passaggio del mouse */
 .ng-area-apertura { position: absolute; border-radius: 50%; border: 2px dashed #b8903f; background: rgba(184, 144, 63, .06); pointer-events: none; }
+
+/* Pagine da progettare: il nome, la strada e cosa sarà, al centro della tela */
+.ng-da-progettare { position: absolute; inset: 0; margin: auto; width: min(460px, calc(100% - 40px)); height: fit-content; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; color: var(--inchiostro); pointer-events: none; }
+.ng-da-progettare h2 { margin: 0; font-size: 26px; }
+.ng-da-progettare p { margin: 0; }
+.ng-da-progettare small { color: var(--tenue); }
+.ng-stato { border: 1px dashed var(--accento); color: var(--accento); border-radius: 999px; padding: 2px 12px; font-size: 13px; }
+.ng-segno-pagina { position: absolute; right: 10px; bottom: 10px; font-size: 12px; color: var(--accento); background: var(--pannello); border: 1px dashed var(--accento); border-radius: 999px; padding: 3px 10px; }
+
+/* Ingresso «Le mie campagne» */
+.ng-ingresso { overflow: auto; padding: 24px clamp(16px, 5vw, 64px); gap: 18px; }
+.ng-ingresso h1 { margin: 0; font-size: 28px; }
+.ng-ingresso h2 { margin: 0 0 8px; font-size: 17px; color: var(--tenue); }
+.ng-campagne { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ng-campagna { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; min-height: 110px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 10px; }
+.ng-campagna small { color: var(--tenue); }
+.ng-campagna.da-progettare { border-style: dashed; color: var(--tenue); justify-content: center; }

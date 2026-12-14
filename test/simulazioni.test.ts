@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { bancoInMemoria, eseguiSimulata, catalogoSimulato, type Banco } from '../client/src/simulazioni/catalogo.ts'
 import '../client/src/simulazioni/indice.ts'
 import { idSchermate, ALBERO_BASE } from '../client/src/simulazioni/navigazione.ts'
-import type { Disposizione, Navigazione, Nota, VoceNavigazione } from '../condiviso/tipi.ts'
+import type { Campagna, Disposizione, Navigazione, Nota, Pagina, VoceNavigazione } from '../condiviso/tipi.ts'
 
 const nuovo = (): Banco => bancoInMemoria()
 const esegui = (b: Banco, nome: string, dati: unknown) => eseguiSimulata(b, nome, dati)
@@ -114,4 +114,33 @@ test('i francobolli: elenco per area e tassello che punta a un pezzo vero', asyn
   const d = await esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'f1', tipo: 'francobollo', francobollo: id, x: 10, y: 10, w: 16, h: 20 }] }) as Disposizione
   assert.equal(d.tasselli[0].francobollo, id)
   await assert.rejects(() => esegui(c, 'plasma.salva', { schermata: 'officina', tasselli: [{ id: 'f2', tipo: 'francobollo', francobollo: 'non-esiste', x: 1, y: 1, w: 5, h: 5 }] }))
+})
+
+test("l'albero di base segue lo scheletro: Storia, Officina, Tavolo con le loro pagine", async () => {
+  const n = await esegui(nuovo(), 'navigazione.leggi', null) as Navigazione
+  const figli = (id: string) => n.albero.find((v) => v.id === id)!.figli.map((v) => v.nome)
+  assert.deepEqual(figli('storia'), ['Trama', 'Quest'])
+  assert.deepEqual(figli('tavolo'), ['Mappa', 'Glifo', 'Bacheca', 'Scena', 'Scontri', 'Giocatori'])
+  assert.ok(figli('officina').includes('Bacheca') && figli('officina').includes('Mappa del mondo'))
+})
+
+test('ogni pagina dice ambiente, strada e nodo; quelle non progettate lo dicono', async () => {
+  const c = nuovo()
+  const p = await esegui(c, 'pagina.leggi', { schermata: 'officina-atlante' }) as Pagina
+  assert.deepEqual(p.percorso, ['Officina', 'Mappa del mondo', 'Atlante'])
+  assert.equal(p.ambiente, 'officina'); assert.equal(p.nodo, 'pAtlante'); assert.equal(p.stato, 'da-progettare')
+  for (const id of idSchermate(ALBERO_BASE)) assert.ok((await esegui(c, 'pagina.leggi', { schermata: id }) as Pagina).nodo, id)
+  // una voce nuova messa da Nico è una pagina da progettare, senza nodo
+  await esegui(c, 'navigazione.salva', { albero: ALBERO_BASE.map((v) => v.id === 'tavolo' ? { ...v, figli: [...v.figli, voce('Dadi', [], 'dadi')] } : v) })
+  const nuova = await esegui(c, 'pagina.leggi', { schermata: 'dadi' }) as Pagina
+  assert.equal(nuova.ambiente, 'tavolo'); assert.equal(nuova.nodo, undefined)
+  await assert.rejects(() => esegui(c, 'pagina.leggi', { schermata: 'cantina' }), /Schermata/)
+})
+
+test("l'ingresso elenca le campagne e apre quella di prova", async () => {
+  const c = nuovo()
+  const tutte = await esegui(c, 'campagna.elenco', null) as Campagna[]
+  assert.ok(tutte.some((x) => x.id === 'prova' && x.ruolo === 'master'))
+  assert.equal((await esegui(c, 'campagna.leggi', { id: 'prova' }) as Campagna).nome, 'Campagna di prova')
+  await assert.rejects(() => esegui(c, 'campagna.leggi', { id: 'nessuna' }), /sconosciuta/)
 })

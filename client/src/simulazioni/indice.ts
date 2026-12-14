@@ -2,4 +2,6 @@
 import './navigazione.ts'
 import './plasma.ts'
 import './francobolli.ts'
+import './pagine.ts'
+import './campagne.ts'
 export { catalogoSimulato, eseguiSimulata, simulata, type Banco } from './catalogo.ts'
