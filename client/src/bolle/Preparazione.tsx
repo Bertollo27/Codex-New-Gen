@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { azione } from '../server.ts'
-import { CartaScheda } from './Bacheca.tsx'
+import { CartaScheda, Ic } from './Bacheca.tsx'
 import type { CartaPrep, FamigliaBolla, MondoBolle, Preparazione as DatiPrep, Schermata, Scheda } from '../../../condiviso/tipi.ts'
 
 export function Preparazione({ tavolo, vai, avvisa }: { tavolo: Schermata; vai: (s: Schermata) => void; avvisa: (t: string) => void }) {
@@ -43,7 +43,7 @@ export function Preparazione({ tavolo, vai, avvisa }: { tavolo: Schermata; vai: 
       <small>{c.tipo}{c.stato ? ` · ${c.stato}` : ''}</small>
       <div className="mo">{c.manca.length ? c.manca.map((m) =>
         <button key={m.sezione} type="button" className="manca" title="Si apre alla sezione vuota: scrivi lì"
-          onClick={(e) => { e.stopPropagation(); apri(c.id, m.sezione) }}>○ {m.nome}</button>) : <span className="ok">✓ pronta</span>}</div>
+          onClick={(e) => { e.stopPropagation(); apri(c.id, m.sezione) }}><Ic k="gi-1817" /> {m.nome}</button>) : <span className="ok"><Ic k="gi-0958" /> pronta</span>}</div>
     </div>
   )
 

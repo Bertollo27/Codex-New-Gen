@@ -4,7 +4,7 @@
 // i gesti diventano azioni attraverso le funzioni che riceve.
 // Ripresa dalla demo «Bolle e petali in Mappa e Glifo» approvata da Nico il 14/12/2026.
 
-import { ICONE_PETALI } from './icone.ts'
+import { svgIcona } from '../icone.ts'
 import type { Bolla, Fuoco, LegameBolle, MondoBolle, Petalo } from '../../../condiviso/tipi.ts'
 
 export type Vista = 'mappa' | 'glifo'
@@ -26,7 +26,7 @@ export interface Gesti {
 
 const M = 10 // la Mappa è in metri: 10 punti della tela per metro
 const SVG = 'http://www.w3.org/2000/svg'
-const icona = (k: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE_PETALI[k] ?? 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8'}"/></svg>`
+const icona = (k: string) => svgIcona(k) ?? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>'
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 interface Corpo {
