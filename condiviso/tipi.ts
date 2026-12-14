@@ -163,3 +163,9 @@ export interface RisultatoRicerca {
 export interface EsitoRicerca { risultati: RisultatoRicerca[]; fonti: { connessione: string; nome: string; esito: 'ok' | 'errore'; quanti: number; messaggio?: string }[] }
 /** Una riga del registro del centralino: mai valori di chiavi. */
 export interface VoceRegistro { quando: string; operazione: string; connessione: string | null; esito: string }
+
+// ---------- anagrafe delle entità (15/12/2026, specs/002-codici-indici-database) ----------
+/** I tipi delle entità del mondo: le stesse famiglie delle bolle. */
+export type TipoEntita = FamigliaBolla
+/** Un'entità del mondo: codice fisso (tipo-àncora, non cambia mai), nome, contenitore nella matrioska dei luoghi. */
+export interface Entita { codice: string; tipo: TipoEntita; nome: string; dentro: string | null; creata: string; cambiata: string }
