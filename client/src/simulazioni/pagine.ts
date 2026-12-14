@@ -23,7 +23,7 @@ const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?:
   'officina-suono': { nodo: 'pSuono', cosa: 'Libreria musicale e compositore automatico.' },
   'officina-effetti': { nodo: 'pEffetti', cosa: 'Libreria degli effetti e editor a strati con anteprima.' },
   'officina-glifo': { nodo: 'pGlifoOff', cosa: 'Il Glifo in Officina: in bianco, da discutere.' },
-  'officina-bacheca': { nodo: 'pBachecaOff', cosa: 'La Bacheca di preparazione: le schede intere da preparare, fissare e riordinare.' },
+  'officina-bacheca': { nodo: 'pBachecaOff', cosa: 'La Bacheca di preparazione: la scaletta della prossima sessione, cosa manca a ogni scheda, e «Porta al tavolo».', tool: 'preparazione', bacheca: 'tavolo-bacheca' },
   'officina-scena': { nodo: 'pScenaOff', cosa: 'Raccoglie le informazioni narrative: descrizioni, testi da leggere, sensi, dialoghi preparati.' },
   'officina-scontri': { nodo: 'pScontriOff', cosa: 'Lo scontro di massima, da tarare poi al Tavolo.' },
   'officina-giocatori': { nodo: 'pGiocOff', cosa: 'Preparazione dei PG: storia, quest personali, legami, segreti, progressione.' },

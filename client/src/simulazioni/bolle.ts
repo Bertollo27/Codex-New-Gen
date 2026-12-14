@@ -154,6 +154,9 @@ export function ricetta(id: string, cx: ContestoPetali): Regola[] {
   return R.sort((a, b) => b.peso - a.peso)
 }
 
+// le sezioni ancora da scrivere nel mondo di prova: la preparazione in Officina le mostra come «manca»
+const VUOTE = new Set(['png-2.leggi', 'png-2.seg', 'png-3.sa', 'png-4.stat', 'l-a2.leggi', 'l-a3.leggi', 'q-1.ric', 'o-1.descr'])
+
 type Scritti = { testi: Record<string, string>; aggiunti: Record<string, { id: string; nome: string; testo: string }[]> }
 const scritti = async (b: Banco) => ((await b.leggi('bolle-scritti')) as Scritti | null) ?? { testi: {}, aggiunti: {} }
 
@@ -164,7 +167,7 @@ export async function foglieDi(banco: Banco, id: string, cx: ContestoPetali): Pr
   const n = (pid: string, base: string) => s.testi[pid + ':n'] ?? base, t = (pid: string, base: string) => s.testi[pid + ':t'] ?? base
   return ricetta(id, cx).map((r) => {
     const pid = `${id}.${r.chiave}`, colore = COLORI[r.k] ?? COLORI.nuovo
-    const p: Foglia = { id: pid, nome: n(pid, r.nome), k: r.k, icona: r.chiave, colore, testo: t(pid, r.testo), figli: [], nasce: r.nasce, quando: r.quando }
+    const p: Foglia = { id: pid, nome: n(pid, r.nome), k: r.k, icona: r.chiave, colore, testo: t(pid, VUOTE.has(pid) ? '' : r.testo), figli: [], nasce: r.nasce, quando: r.quando }
     if (VOCI[pid]) {
       const voci: VocePetalo[] = VOCI[pid].map((v, i) => ({ v, i, st: statoVoce(v, cx.momento) }))
         .sort((a, b) => (ORDINE[a.st] - ORDINE[b.st]) || ((b.v.fondamentale ? 1 : 0) - (a.v.fondamentale ? 1 : 0)) || a.i - b.i)

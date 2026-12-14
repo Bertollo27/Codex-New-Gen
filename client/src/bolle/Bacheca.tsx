@@ -105,7 +105,7 @@ export function Bacheca({ ambiente, tab, vai, avvisa }: { ambiente: string; tab?
   )
 }
 
-function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: FamigliaBolla) => string; fai: (n: string, d?: unknown) => void; errore: (e: Error) => void }) {
+export function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: FamigliaBolla) => string; fai: (n: string, d?: unknown) => void; errore: (e: Error) => void }) {
   const parti = s.sezione?.split('.') ?? [], sez = parti[1]
   const foglia = s.foglie.find((f) => f.id === `${s.id}.${sez}`)
   const sezione = (z: string) => fai('bacheca.sezione', { sezione: z })
@@ -124,7 +124,7 @@ function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: FamigliaBoll
       <header>
         {s.indietro && <button type="button" className="x" onClick={() => fai('bacheca.indietro')} aria-label="Torna alla scheda di prima">←</button>}
         <h2>{s.nome}</h2><span>{s.tipo}{s.stato ? ` · ${s.stato}` : ''}</span>
-        <button type="button" className="ch" onClick={() => fai('bacheca.tieni', { id: s.id })}>{s.tenuta ? '📌 Tenuta' : '📌 Tieni'}</button>
+        {s.tenuta !== null && <button type="button" className="ch" onClick={() => fai('bacheca.tieni', { id: s.id })}>{s.tenuta ? '📌 Tenuta' : '📌 Tieni'}</button>}
         <button type="button" className="x" onClick={() => fai('bacheca.chiudi')} aria-label="Chiudi la scheda">×</button>
       </header>
       {!sez ? <div className="foglieB">
@@ -148,7 +148,7 @@ function CartaScheda({ s, col, fai, errore }: { s: Scheda; col: (f: FamigliaBoll
           </ul></li>)}</ul>
         </section> : <section className="intera" style={{ '--k': foglia.colore } as React.CSSProperties}>
           <h4>{nomePulito(foglia.nome)}{!foglia.nasce && <small>non è un petalo adesso</small>}{pin(foglia.id, foglia.nome)}</h4>
-          <div contentEditable spellCheck={false} onInput={(e) => scrivi(foglia.id, e.currentTarget.textContent ?? '')}
+          <div contentEditable spellCheck={false} data-vuota="Ancora vuota: scrivi qui" onInput={(e) => scrivi(foglia.id, e.currentTarget.textContent ?? '')}
             ref={(el) => { if (el && document.activeElement !== el && el.textContent !== foglia.testo) el.textContent = foglia.testo }} />
           {foglia.figli.length > 0 && <ul>{foglia.figli.map((f) => <li key={f.id} className={s.sezione === f.id ? 'qui' : ''}><b>{f.nome}</b>: {f.testo}</li>)}</ul>}
           <p className="perche">Quando nasce come petalo: {foglia.quando}</p>

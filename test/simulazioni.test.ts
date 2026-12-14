@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { bancoInMemoria, eseguiSimulata, catalogoSimulato, type Banco } from '../client/src/simulazioni/catalogo.ts'
 import '../client/src/simulazioni/indice.ts'
 import { idSchermate, ALBERO_BASE } from '../client/src/simulazioni/navigazione.ts'
-import type { Bacheca, Scheda, Campagna, Disposizione, Fuoco, MondoBolle, Navigazione, Nota, Pagina, Petalo, VoceNavigazione } from '../condiviso/tipi.ts'
+import type { Bacheca, Preparazione, Scheda, Campagna, Disposizione, Fuoco, MondoBolle, Navigazione, Nota, Pagina, Petalo, VoceNavigazione } from '../condiviso/tipi.ts'
 
 const nuovo = (): Banco => bancoInMemoria()
 const esegui = (b: Banco, nome: string, dati: unknown) => eseguiSimulata(b, nome, dati)
@@ -273,4 +273,45 @@ test('la pulizia sposta e fa uscire le schede, lascia una riga e si annulla; non
   b = await esegui(c, 'bacheca.rimetti', { id: 'png-3' }) as Bacheca
   assert.equal(b.aperta, 'png-3')
   assert.ok(!b.uscite.some((x) => x.id === 'png-3'))
+})
+
+test('in Officina la Bacheca prepara la scaletta: cosa manca, togli, aggiungi, porta al tavolo', async () => {
+  const c = nuovo()
+  const pg = await esegui(c, 'pagina.leggi', { schermata: 'officina-bacheca' }) as Pagina
+  assert.deepEqual([pg.tool, pg.bacheca, pg.stato], ['preparazione', 'tavolo-bacheca', 'in-prova'])
+  let p = await esegui(c, 'preparazione.leggi', null) as Preparazione
+  const ids = (k: string) => p.gruppi.find((g) => g.id === k)!.carte.map((x) => x.id)
+  assert.deepEqual(p.gruppi.map((g) => g.nome), ['Apertura', 'Probabili', 'In arrivo', 'Di riserva'])
+  assert.deepEqual(ids('apertura'), ['l-a1', 'png-1', 'png-2'], 'dove sono i PG e chi c\'è (i PG no)')
+  assert.ok(ids('probabili').includes('q-1') && ids('probabili').includes('l-a2'))
+  const png2 = p.gruppi[0].carte.find((x) => x.id === 'png-2')!
+  assert.deepEqual(png2.manca.map((m) => m.sezione), ['png-2.leggi', 'png-2.seg'])
+  assert.ok(p.pronte < p.totale)
+  // completare una sezione vuota la toglie da «manca»
+  await esegui(c, 'bolle.scrivi', { petalo: 'png-2.leggi', campo: 't', testo: 'Scritto in preparazione.' })
+  p = await esegui(c, 'preparazione.leggi', null) as Preparazione
+  assert.deepEqual(p.gruppi[0].carte.find((x) => x.id === 'png-2')!.manca.map((m) => m.sezione), ['png-2.seg'])
+  // la scheda si apre in Officina senza entrare nel registro del Tavolo
+  const prima = tutte(await esegui(c, 'bacheca.leggi', null) as Bacheca)
+  await esegui(c, 'bacheca.apri', { id: 'png-3', sezione: 'png-3.sa', ambiente: 'officina' })
+  p = await esegui(c, 'preparazione.leggi', null) as Preparazione
+  assert.deepEqual([p.aperta, p.sezione], ['png-3', 'png-3.sa'])
+  const s = await esegui(c, 'bacheca.scheda', { ambiente: 'officina' }) as Scheda
+  assert.equal(s.tenuta, null)
+  assert.ok(s.foglie.find((f) => f.id === 'png-3.fare')?.nasce, 'in Officina nasce «Da preparare»')
+  let b = await esegui(c, 'bacheca.leggi', null) as Bacheca
+  assert.equal(b.aperta, null)
+  assert.deepEqual(tutte(b), prima)
+  await esegui(c, 'bacheca.chiudi', { ambiente: 'officina' })
+  // togli e aggiungi
+  p = await esegui(c, 'preparazione.togli', { id: 'png-2' }) as Preparazione
+  assert.ok(!ids('apertura').includes('png-2') && p.fuori.some((x) => x.id === 'png-2'))
+  p = await esegui(c, 'preparazione.aggiungi', { id: 'png-3' }) as Preparazione
+  assert.deepEqual(ids('riserva'), ['png-3'])
+  await assert.rejects(() => esegui(c, 'preparazione.aggiungi', { id: 'pg-1' }), /PG/)
+  // porta al tavolo: Probabili tenute, Apertura in Adesso, tutto annullabile
+  b = await esegui(c, 'preparazione.porta', null) as Bacheca
+  assert.ok(ids('probabili').every((id) => b.tenute.some((x) => x.id === id)))
+  assert.ok(b.adesso.some((x) => x.id === 'png-1'))
+  assert.ok(b.annullabile && /scaletta/.test(b.mosse[0]))
 })
