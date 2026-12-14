@@ -31,7 +31,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/catalogo' && req.method === 'GET') return json(200, catalogo())
     if (url.pathname === '/api/azione' && req.method === 'POST') {
       const r = JSON.parse(await corpo(req) || '{}') as { nome?: unknown; dati?: unknown }
-      return json(200, { ok: true, esito: esegui(ctx, String(r.nome ?? ''), r.dati) } satisfies Risposta)
+      return json(200, { ok: true, esito: await esegui(ctx, String(r.nome ?? ''), r.dati) } satisfies Risposta)
     }
     const b = /^\/api\/banco\/([a-z0-9-]{1,60})$/.exec(url.pathname)
     if (b) {

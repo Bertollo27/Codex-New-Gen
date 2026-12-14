@@ -2,10 +2,13 @@
 // che li usa (metodo del 13/12/2026, docs/metodo.md). Ogni azione ha un nome («luogo.crea»), una descrizione e la sua
 // esecuzione nel server. Quando un'azione arriva qui, la sua simulazione in client/src/simulazioni/ si cancella.
 // Le azioni si registrano nei loro file, elencati in indice.ts. Prima azione vera: la legenda delle icone (14/12/2026).
+// Un'azione può rispondere subito o con una promessa (il centralino aspetta i servizi): il server attende in ogni caso.
 
 import type { VoceCatalogo } from '../../condiviso/tipi.ts'
+import type { LuogoCentralino } from '../centralino/centralino.ts'
 
-export interface Contesto { dati: string }
+/** Dove lavorano le azioni: la cartella dei dati (più, solo nelle prove, la chiave della cassaforte e i servizi finti del centralino). */
+export type Contesto = LuogoCentralino
 export interface Azione extends VoceCatalogo { esegui(ctx: Contesto, dati: unknown): unknown }
 
 export class Errore extends Error {}

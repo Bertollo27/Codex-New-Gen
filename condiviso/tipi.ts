@@ -139,3 +139,27 @@ export interface Nota {
 /** Cosa si manda al server per eseguire un'azione, e cosa torna. */
 export interface Richiesta { nome: string; dati?: unknown }
 export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: string }
+
+// ---------- nucleo: cassaforte e centralino (15/12/2026, specs/001-cassaforte-centralino) ----------
+/** Le spine del centralino: una per tipo di asset, non una per servizio. */
+export type Spina = 'suoni' | 'immagini' | 'modelli-3d'
+/** Le licenze ammesse (B12): tutto il resto il server lo scarta. */
+export type Licenza = 'CC0' | 'Pubblico dominio' | 'CC BY 3.0' | 'CC BY 4.0'
+/** Un servizio che il centralino sa chiamare: online (in rete) o locale (un programma sul PC, es. Forge). */
+export interface Servizio { id: string; nome: string; tipo: 'online' | 'locale'; spine: Spina[]; chiedeChiave: boolean; indirizzo?: string; cerca: boolean }
+/** Una chiave custodita nella cassaforte, come la vede chi sta fuori dal server: mai il valore. */
+export interface ChiaveCustodita { codice: string; nome: string; cambiata: string; leggibile: boolean; connessione: string | null }
+/** Una connessione del registro: chi chiamare, per quali spine (i permessi), con quale chiave, e com'è andata l'ultima volta. */
+export interface Connessione {
+  codice: string; servizio: string; nome: string; spine: Spina[]; chiave: string | null; indirizzo: string | null
+  accesa: boolean; creata: string; ultimoUso: string | null; ultimoEsito: string | null
+}
+/** Un asset trovato da una spina, con licenza ammessa e credito già scritto. */
+export interface RisultatoRicerca {
+  id: string; titolo: string; autore: string; licenza: Licenza; urlLicenza: string; fonte: string
+  anteprima: string | null; tag: string[]; credito: string; connessione: string; servizio: string
+}
+/** Quello che risponde una ricerca: i risultati e, per ogni connessione interrogata, com'è andata. */
+export interface EsitoRicerca { risultati: RisultatoRicerca[]; fonti: { connessione: string; nome: string; esito: 'ok' | 'errore'; quanti: number; messaggio?: string }[] }
+/** Una riga del registro del centralino: mai valori di chiavi. */
+export interface VoceRegistro { quando: string; operazione: string; connessione: string | null; esito: string }
