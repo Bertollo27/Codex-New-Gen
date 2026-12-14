@@ -62,7 +62,7 @@ test("un'azione passata al back non ha più la sua simulazione", () => {
 test('la legenda delle icone è un dato unico del back: codici fissi, nessun doppione', async () => {
   const { esegui } = await import('../server/azioni/indice.ts')
   const l = esegui({ dati: '' }, 'legenda.leggi', null) as { id: string; codice: string; svg: string; matrioska: boolean }[]
-  assert.equal(l.length, 48)
+  assert.equal(l.length, 50)
   assert.equal(new Set(l.map((i) => i.codice)).size, l.length, 'una cosa = un\'icona: niente codici doppi')
   assert.equal(new Set(l.map((i) => i.id)).size, l.length)
   assert.ok(l.every((i) => /^gi-\d{4}$/.test(i.codice) && i.svg.startsWith('<')))
