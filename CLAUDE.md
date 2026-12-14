@@ -13,4 +13,5 @@ Programma nuovo, nato il 13/12/2026, slegato dal Codex di prima (Bertollo27/code
 - Database: nasce con il primo processo approvato che deve salvare; migrazioni numerate e consecutive; contenuto del mondo separato dallo stato di gioco.
 - Mai nel repository mappe o immagini ufficiali (Wizards of the Coast, Mike Schley, AideDD).
 - PR: quando le prove passano il thread unisce da solo; chiedere prima solo se cancella dati o cambia una regola decisa.
+- **Spec Kit (Nico 14/12/2026, `docs/spec-kit.md`).** Comandi `/speckit-*` per portare un lavoro approvato da specifica a piano, compiti e codice; specifiche in `specs/`. Le regole del progetto per Spec Kit stanno in `.specify/memory/constitution.md`: quando cambia una regola qui o in `docs/metodo.md`, si aggiorna anche lì nella stessa PR.
 - Pezzi ripresi dal Codex di prima: elencati in `docs/pezzi.md` con da dove vengono e cosa è cambiato.

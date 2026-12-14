@@ -1,0 +1,77 @@
+<!--
+Rapporto di allineamento
+- Versione: modello vuoto → 1.0.0 (prima stesura, 14/12/2026)
+- Principi: ripresi da CLAUDE.md e docs/metodo.md, nessuna regola nuova.
+- Modelli da tenere allineati: .specify/templates/plan-template.md (Constitution Check),
+  spec-template.md, tasks-template.md: leggono questo file, nessuna modifica necessaria.
+-->
+
+# Costituzione di Codex New Gen
+
+Questa costituzione NON inventa regole: riassume quelle già decise da Nico in `CLAUDE.md` e
+`docs/metodo.md`, perché i comandi di Spec Kit (`/speckit-*`) le controllino a ogni specifica,
+piano e lista di compiti. Se le due fonti cambiano, questo file si aggiorna nella stessa PR.
+In caso di dubbio vince `CLAUDE.md`.
+
+## Principi
+
+### I. Italiano e misure metriche
+Specifiche, piani, compiti, commenti nel codice, messaggi di commit e testi dell'interfaccia
+si scrivono in italiano. Misure sempre in metri e chilometri, mai miglia o piedi. Quando Nico
+deve lanciare un comando su Windows gli si dà il comando PowerShell completo, con percorsi
+assoluti.
+
+### II. Prima la pagina, poi il processo vero (NON NEGOZIABILE)
+Le pagine si fanno e si approvano nel front (`client/src/`), plasmate da Nico. I processi
+provvisori stanno SOLO in `client/src/simulazioni/` e rispondono alle stesse azioni, con gli
+stessi nomi, del back vero. Approvata una pagina, il processo si riscrive nel back
+(`server/azioni/`) riusando i pezzi del Codex di prima e la simulazione si cancella nella stessa
+PR; la pagina non si tocca. Codice vero solo dopo l'ok di Nico: una specifica senza la sua
+approvazione resta una proposta.
+
+### III. Il back è l'unico giudice (NON NEGOZIABILE)
+Regole, calcoli, motori e salvataggi stanno nel back. Le pagine mostrano e mandano azioni per
+nome, parlando solo da `client/src/server.ts`; ogni bottone porta il nome di un'azione del
+catalogo (vera o simulata), senza azione è «da collegare». `test/pagine-senza-logica.test.ts`
+lo controlla e vieta che un'azione esista sia vera sia simulata.
+
+### IV. Niente righe superflue
+Nel codice entra solo ciò che serve adesso: niente lavori a metà, segnaposto o codice «per
+dopo». Quello che si toglie resta nella storia di git. Un compito di `/speckit-tasks` che
+prepara qualcosa «per il futuro» non va fatto.
+
+### V. Motori vergini e universali
+Ogni motore si iscrive al nucleo comune (profili a matrioska, ritocchi veloci e permanenti,
+registro con Annulla) e non conosce nessun gioco: quello che dipende da un gioco sta nel suo
+pacchetto. Il master vede e può tutto.
+
+### VI. Pezzi ripresi ripuliti, uno alla volta
+I pezzi del Codex di prima (Bertollo27/codex-mundi) si copiano ripuliti quando servono, mai
+trascinandosi dietro il vecchio, e si elencano in `docs/pezzi.md` con da dove vengono e cosa è
+cambiato.
+
+## Dati, asset e chiamate
+
+- Il database nasce con il primo processo approvato che deve salvare; migrazioni numerate e
+  consecutive; contenuto del mondo separato dallo stato di gioco.
+- Chiamate a dati e asset ottimizzate: percorsi diretti e prevedibili, codici fissi che non
+  cambiano se un asset si rinomina o si sposta, niente ricerche inutili.
+- Mai nel repository mappe o immagini ufficiali (Wizards of the Coast, Mike Schley, AideDD).
+
+## Flusso di lavoro
+
+- Penpot è solo lo scheletro di pianificazione; le demo per Nico sono pagine (artifact) fuori
+  dal repository. Le specifiche di Spec Kit (`specs/`) descrivono solo ciò che Nico ha già
+  approvato o sta per approvare.
+- Ogni PR fa passare `npm test` e `npm run typecheck`. Quando le prove passano il thread unisce
+  da solo; si chiede prima solo se la PR cancella dati o cambia una regola decisa.
+
+## Governo
+
+La costituzione segue `CLAUDE.md` e `docs/metodo.md` e non li sostituisce. Si modifica solo
+quando cambia una regola decisa da Nico, nella stessa PR che cambia quelle fonti, alzando la
+versione (maggiore: principio tolto o ribaltato; minore: principio o sezione aggiunti;
+correzione: parole più chiare). I comandi `/speckit-plan` e `/speckit-analyze` controllano ogni
+piano contro questi principi; una violazione va giustificata nel piano o il piano si cambia.
+
+**Versione**: 1.0.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-14
