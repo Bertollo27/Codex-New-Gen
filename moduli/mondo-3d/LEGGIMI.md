@@ -88,6 +88,8 @@ sono «materiali vivi», famiglia a parte che si fa con le creature).
 «Terreni» (`ms-0012`, `terreni`: terra battuta, fango, sabbia, ghiaia, erba, erba secca, sottobosco con foglie, neve;
 calpestato, solchi di ruote e buche, cenere; pozzanghere; foglie cadute e neve leggera come strati sopra). Va su
 `terreno`, `strada` e sui pavimenti di terra; con mare, fiume, lago e palude sono superfici del luogo (coordinate del mondo).
+«Acque» (`ms-0013`, `acque`: limpida, palude, mare, ghiaccio; calma, increspata, mossa con le creste, ghiaccio rotto;
+alghe e ninfee, schiuma, neve sul ghiaccio). Va su mare, fiume, lago e palude con materiale acqua o ghiaccio.
 La «Pietra» copre anche marmo (bianco e verde, venato, solo ceto ricco) e ardesia (a fogli). Le ricette lavorano in metri sulla faccia. Sulle **superfici del luogo** (pavimento, muro,
 tetto, scala) le coordinate sono del mondo, così il disegno continua da una forma all'altra: sui pavimenti e sui
 tetti (x, y), sui muri (lungo il muro, altezza). Sugli **oggetti** (ogni altro tipo) il disegno segue il pezzo e

@@ -1,0 +1,281 @@
+{
+ "codice": "ms-0013",
+ "nome": "Acque",
+ "ricetta": "acque",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "orizzontale",
+  "venatura": "onde lungo il nord",
+  "ripetibile": true,
+  "note": "mare, fiumi, laghi, paludi e ghiaccio; coordinate del mondo"
+ },
+ "dove": {
+  "tipo": [
+   "mare",
+   "fiume",
+   "lago",
+   "palude"
+  ],
+  "materiale": [
+   "acqua",
+   "ghiaccio"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "acqua",
+   "valori": [
+    {
+     "codice": "mv-0183",
+     "nome": "limpida",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tipo": [
+       "fiume",
+       "lago"
+      ],
+      "materiale": [
+       "acqua"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0184",
+     "nome": "palude",
+     "cambia": [
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "tipo": [
+       "palude",
+       "lago"
+      ],
+      "materiale": [
+       "acqua"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0185",
+     "nome": "mare",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "mare"
+      ],
+      "materiale": [
+       "acqua"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0186",
+     "nome": "ghiaccio",
+     "cambia": [
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "materiale": [
+       "ghiaccio"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0187",
+     "nome": "calma",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tipo": [
+       "fiume",
+       "lago",
+       "palude",
+       "mare"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0188",
+     "nome": "increspata",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "fiume",
+       "lago",
+       "mare"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0189",
+     "nome": "mossa",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "mare",
+       "fiume"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0190",
+     "nome": "rotta",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "fiume",
+       "lago",
+       "palude",
+       "mare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "copertura",
+   "valori": [
+    {
+     "codice": "mv-0191",
+     "nome": "nessuna",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0192",
+     "nome": "alghe e ninfee",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "tipo": [
+       "palude",
+       "lago"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0193",
+     "nome": "schiuma",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "tipo": [
+       "mare",
+       "fiume"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0194",
+     "nome": "neve",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "ghiaccio"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "rilievo": [
+     "rotta"
+    ]
+   },
+   "con": {
+    "acqua": [
+     "limpida",
+     "palude",
+     "mare"
+    ]
+   },
+   "perche": "si spacca solo il ghiaccio"
+  },
+  {
+   "se": {
+    "rilievo": [
+     "increspata",
+     "mossa"
+    ]
+   },
+   "con": {
+    "acqua": [
+     "ghiaccio"
+    ]
+   },
+   "perche": "il ghiaccio non fa onde"
+  },
+  {
+   "se": {
+    "copertura": [
+     "alghe e ninfee",
+     "schiuma"
+    ]
+   },
+   "con": {
+    "acqua": [
+     "ghiaccio"
+    ]
+   },
+   "perche": "sotto il ghiaccio non si vedono"
+  },
+  {
+   "se": {
+    "copertura": [
+     "alghe e ninfee"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "mossa"
+    ]
+   },
+   "perche": "ninfee e alghe stanno nell'acqua ferma"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "calma",
+   "increspata",
+   "mossa",
+   "rotta"
+  ]
+ }
+}

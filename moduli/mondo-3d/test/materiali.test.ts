@@ -19,7 +19,7 @@ const ASSI = 'ms-0001'
 test('ogni scheda della libreria passa la prova: niente errori, niente Da fare, codici dei valori unici in tutta la libreria', () => {
   const ctx = nuovo()
   const elenco = az<{ codice: string }[]>(ctx, 'mondo3d.materiali.elenco')
-  assert.deepEqual(elenco.map((m) => m.codice).sort(), ['ms-0001', 'ms-0002', 'ms-0003', 'ms-0004', 'ms-0005', 'ms-0006', 'ms-0007', 'ms-0008', 'ms-0009', 'ms-0010', 'ms-0011', 'ms-0012'])
+  assert.deepEqual(elenco.map((m) => m.codice).sort(), ['ms-0001', 'ms-0002', 'ms-0003', 'ms-0004', 'ms-0005', 'ms-0006', 'ms-0007', 'ms-0008', 'ms-0009', 'ms-0010', 'ms-0011', 'ms-0012', 'ms-0013'])
   const codici: string[] = []
   for (const m of elenco) {
     const l = az<Libreria>(ctx, 'mondo3d.materiale.leggi', { materiale: m.codice })
