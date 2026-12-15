@@ -335,8 +335,8 @@ export interface VoceIngresso {
   durata: number | null; lufs: number | null; proposta: 'brano' | 'effetto'; analisi: RigaAnalisi[]; scrematura: string | null
   decisione: { come: 'brano' | 'effetto' | 'scarta'; codice: string | null; motivo: string; quando: string } | null
 }
-export type VoceIngressoPagina = Omit<VoceIngresso, 'file'>
-export interface IngressoAudio { daAscoltare: VoceIngressoPagina[]; decise: VoceIngressoPagina[]; scremate: VoceIngressoPagina[]; perMotivo: Record<string, number>; categorie: Record<'brano' | 'effetto', string[]> }
+export type VoceIngressoPagina = Omit<VoceIngresso, 'file'> & { tagProposti: Record<'brano' | 'effetto', { tag: string; sicurezza: number }[]> }
+export interface IngressoAudio { daAscoltare: VoceIngressoPagina[]; decise: VoceIngressoPagina[]; scremate: VoceIngressoPagina[]; perMotivo: Record<string, number>; faccette: Record<'brano' | 'effetto', Record<string, readonly string[]>> }
 export interface VoceCensimentoLibreria { numero: number; libreria: string; scheda: string | null; fonte: string; nome: string; motivo: string; quando: string }
 export interface RiepilogoCensimento { voci: VoceCensimentoLibreria[]; perMotivo: Record<string, number>; perScheda: Record<string, number>; entrati: number }
 

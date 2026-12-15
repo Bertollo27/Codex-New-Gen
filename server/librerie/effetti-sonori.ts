@@ -25,13 +25,22 @@ const MASSIMO = 30_000_000
 const ESTENSIONI = ['.mp3', '.ogg', '.oga', '.wav', '.flac', '.opus', '.m4a']
 
 /** Le categorie (prima cartella del nome). */
-export const CATEGORIE = ['porte', 'passi', 'fuoco', 'pioggia', 'vento', 'folla', 'taverna', 'spade', 'magia', 'animali', 'acqua', 'campane', 'varie'] as const
-/** La LISTA CHIUSA dei tag degli effetti: il passo 3 sceglie solo da qui. */
-export const LISTA_TAG = [
-  ...CATEGORIE.filter((c) => c !== 'varie'),
-  'interno', 'esterno', 'notte', 'giorno', 'legno', 'pietra', 'metallo', 'vetro', 'cigolio', 'colpo', 'lontano', 'vicino',
-  'ciclo', 'evento singolo', 'tuono', 'mare', 'fiume', 'cavalli', 'cani', 'uccelli', 'battaglia', 'voci', 'risata', 'mercato',
-] as const
+/** La LISTA CHIUSA dei tag degli effetti, a FACCETTE (Nico 15/12: le scelte erano troppo strette). Il passo 3 sceglie
+ *  solo da qui; la prima faccetta («cosa») dà anche la cartella. Ogni tag sta in una faccetta sola. */
+export const FACCETTE_EFFETTI: Record<string, readonly string[]> = {
+  cosa: ['porte', 'passi', 'fuoco', 'pioggia', 'vento', 'folla', 'taverna', 'spade', 'armi', 'magia', 'animali', 'mostri', 'acqua', 'campane', 'meccanismi', 'oggetti', 'ambiente'],
+  luogo: ['interno', 'esterno', 'città', 'villaggio', 'mercato', 'porto', 'castello', 'tempio', 'bosco', 'montagna', 'grotta', 'dungeon', 'mare', 'fiume', 'palude', 'deserto', 'campagna'],
+  materiale: ['legno', 'pietra', 'metallo', 'vetro', 'stoffa', 'cuoio', 'terra', 'ghiaccio', 'ossa', 'carta'],
+  gesto: ['cigolio', 'colpo', 'apre', 'chiude', 'rompe', 'cade', 'trascina', 'gocciola', 'crepita', 'esplode', 'lancio', 'battaglia'],
+  creature: ['cavalli', 'cani', 'lupi', 'gatti', 'uccelli', 'gabbiani', 'corvi', 'insetti', 'rane', 'draghi', 'non morti'],
+  voci: ['voci', 'risata', 'grido', 'sussurro', 'coro', 'bambini'],
+  tempo: ['tuono', 'temporale', 'neve', 'notte', 'giorno', 'alba'],
+  distanza: ['lontano', 'vicino'],
+  forma: ['ciclo', 'evento singolo'],
+  umore: ['calmo', 'allegro', 'inquietante', 'teso', 'solenne'],
+}
+export const CATEGORIE = [...FACCETTE_EFFETTI.cosa, 'varie']
+export const LISTA_TAG = Object.values(FACCETTE_EFFETTI).flat()
 
 /** Il DIZIONARIO DEI SINONIMI (passo 1): parole della fonte (inglese o italiano) → tag della lista chiusa. */
 const SINONIMI: Record<string, string> = {
@@ -47,34 +56,56 @@ const SINONIMI: Record<string, string> = {
   animal: 'animali', animals: 'animali', horse: 'cavalli', horses: 'cavalli', dog: 'cani', dogs: 'cani', bird: 'uccelli', birds: 'uccelli', birdsong: 'uccelli',
   water: 'acqua', acqua: 'acqua', sea: 'mare', ocean: 'mare', waves: 'mare', river: 'fiume', stream: 'fiume', creek: 'fiume',
   bell: 'campane', bells: 'campane', church: 'campane', campana: 'campane',
-  indoor: 'interno', interior: 'interno', room: 'interno', outdoor: 'esterno', outside: 'esterno', exterior: 'esterno',
+  indoor: 'interno', interior: 'interno', room: 'interno', outdoor: 'esterno', outside: 'esterno', exterior: 'esterno', closeup: 'vicino',
   night: 'notte', notte: 'notte', day: 'giorno', morning: 'giorno',
   wood: 'legno', wooden: 'legno', legno: 'legno', stone: 'pietra', pietra: 'pietra', metal: 'metallo', metallic: 'metallo', iron: 'metallo', glass: 'vetro',
-  hit: 'colpo', impact: 'colpo', knock: 'colpo', slam: 'colpo', distant: 'lontano', far: 'lontano', close: 'vicino', closeup: 'vicino',
-  loop: 'ciclo', loopable: 'ciclo', seamless: 'ciclo', ambience: 'ciclo', ambient: 'ciclo',
+  hit: 'colpo', impact: 'colpo', knock: 'colpo', slam: 'colpo', distant: 'lontano', far: 'lontano',
+  loop: 'ciclo', loopable: 'ciclo', seamless: 'ciclo', ambience: 'ambiente', ambient: 'ambiente', atmosphere: 'ambiente', background: 'ambiente', sottofondo: 'ambiente', sottofondi: 'ambiente',
+  arrow: 'armi', bow: 'armi', axe: 'armi', shield: 'armi', monster: 'mostri', growl: 'mostri', roar: 'mostri', creature: 'mostri',
+  mechanism: 'meccanismi', gear: 'meccanismi', chain: 'meccanismi', chains: 'meccanismi', lever: 'meccanismi', trap: 'meccanismi', mill: 'meccanismi',
+  coins: 'oggetti', coin: 'oggetti', book: 'oggetti', pages: 'carta', paper: 'carta', bottle: 'vetro', cloth: 'stoffa', leather: 'cuoio', dirt: 'terra', mud: 'terra', ice: 'ghiaccio', bone: 'ossa', bones: 'ossa',
+  city: 'città', town: 'città', village: 'villaggio', harbour: 'porto', harbor: 'porto', port: 'porto', docks: 'porto', castle: 'castello', temple: 'tempio',
+  forest: 'bosco', woods: 'bosco', mountain: 'montagna', cave: 'grotta', dungeon: 'dungeon', swamp: 'palude', marsh: 'palude', desert: 'deserto', countryside: 'campagna', farm: 'campagna',
+  open: 'apre', opening: 'apre', close: 'chiude', closing: 'chiude', break: 'rompe', breaking: 'rompe', shatter: 'rompe', fall: 'cade', falling: 'cade', drag: 'trascina', drip: 'gocciola', dripping: 'gocciola',
+  crackle: 'crepita', explosion: 'esplode', explode: 'esplode', throw: 'lancio', wolf: 'lupi', wolves: 'lupi', howl: 'lupi', cat: 'gatti', seagull: 'gabbiani', seagulls: 'gabbiani', gulls: 'gabbiani', gabbiani: 'gabbiani',
+  crow: 'corvi', crows: 'corvi', raven: 'corvi', insects: 'insetti', crickets: 'insetti', frogs: 'rane', frog: 'rane', dragon: 'draghi', zombie: 'non morti', ghost: 'non morti', undead: 'non morti',
+  scream: 'grido', shout: 'grido', whisper: 'sussurro', choir: 'coro', children: 'bambini', kids: 'bambini',
+  snow: 'neve', thunderstorm: 'temporale', dawn: 'alba', calm: 'calmo', peaceful: 'calmo', happy: 'allegro', eerie: 'inquietante', creepy: 'inquietante', scary: 'inquietante', tense: 'teso', solemn: 'solenne',
 }
 
 /** I BRANI (musica registrata per i momenti clou, Nico 15/12): categorie per umore, lista chiusa, sinonimi. */
-export const CATEGORIE_BRANI = ['battaglia', 'taverna', 'mistero', 'festa', 'sacro', 'viaggio', 'tensione', 'calmo', 'triste', 'varie'] as const
-export const LISTA_TAG_BRANI = [...CATEGORIE_BRANI.filter((c) => c !== 'varie'), 'medievale', 'epico', 'orchestra', 'coro', 'liuto', 'flauto', 'percussioni', 'lento', 'veloce', 'ciclo', 'notte', 'dungeon', 'bosco', 'città'] as const
+export const FACCETTE_BRANI: Record<string, readonly string[]> = {
+  umore: ['battaglia', 'taverna', 'mistero', 'festa', 'sacro', 'viaggio', 'tensione', 'calmo', 'triste', 'epico', 'orrore', 'vittoria', 'solenne', 'romantico'],
+  luogo: ['dungeon', 'bosco', 'città', 'villaggio', 'castello', 'corte', 'mare', 'montagna', 'deserto', 'campagna'],
+  strumenti: ['orchestra', 'coro', 'voce', 'liuto', 'arpa', 'flauto', 'violino', 'ghironda', 'cornamusa', 'organo', 'percussioni'],
+  stile: ['medievale', 'celtico', 'rinascimentale', 'orientale', 'folk', 'cinematografico', 'atmosferico'],
+  tempo: ['lento', 'medio', 'veloce'],
+  forma: ['ciclo', 'notte'],
+}
+export const CATEGORIE_BRANI = [...FACCETTE_BRANI.umore, 'varie']
+export const LISTA_TAG_BRANI = Object.values(FACCETTE_BRANI).flat()
 const SINONIMI_BRANI: Record<string, string> = {
   battle: 'battaglia', combat: 'battaglia', fight: 'battaglia', war: 'battaglia', action: 'battaglia', boss: 'battaglia',
   tavern: 'taverna', pub: 'taverna', inn: 'taverna', drinking: 'taverna', taverna: 'taverna',
-  mystery: 'mistero', mysterious: 'mistero', dark: 'mistero', eerie: 'mistero', creepy: 'mistero', horror: 'mistero', mistero: 'mistero',
+  mystery: 'mistero', mysterious: 'mistero', dark: 'mistero', eerie: 'mistero', creepy: 'mistero', mistero: 'mistero',
   happy: 'festa', festive: 'festa', celebration: 'festa', dance: 'festa', feast: 'festa', festival: 'festa', jig: 'festa',
   sacred: 'sacro', church: 'sacro', choir: 'coro', chant: 'sacro', hymn: 'sacro', temple: 'sacro', monastery: 'sacro',
   adventure: 'viaggio', exploration: 'viaggio', travel: 'viaggio', journey: 'viaggio', overworld: 'viaggio',
   tension: 'tensione', suspense: 'tensione', tense: 'tensione', danger: 'tensione', chase: 'tensione',
-  calm: 'calmo', peaceful: 'calmo', relaxing: 'calmo', gentle: 'calmo', ambient: 'calmo', ambience: 'calmo',
+  calm: 'calmo', peaceful: 'calmo', relaxing: 'calmo', gentle: 'calmo', ambient: 'atmosferico', ambience: 'atmosferico',
   sad: 'triste', melancholy: 'triste', melancholic: 'triste', sorrow: 'triste', lament: 'triste', funeral: 'triste',
-  medieval: 'medievale', renaissance: 'medievale', celtic: 'medievale', epic: 'epico', heroic: 'epico', orchestral: 'orchestra', orchestra: 'orchestra',
-  lute: 'liuto', flute: 'flauto', drums: 'percussioni', percussion: 'percussioni', slow: 'lento', fast: 'veloce', loop: 'ciclo', night: 'notte',
-  dungeon: 'dungeon', cave: 'dungeon', forest: 'bosco', woods: 'bosco', city: 'città', town: 'città', village: 'città',
+  medieval: 'medievale', renaissance: 'rinascimentale', celtic: 'celtico', epic: 'epico', heroic: 'epico', orchestral: 'orchestra', orchestra: 'orchestra',
+  lute: 'liuto', flute: 'flauto', drums: 'percussioni', percussion: 'percussioni', slow: 'lento', moderate: 'medio', fast: 'veloce', loop: 'ciclo', night: 'notte',
+  dungeon: 'dungeon', cave: 'dungeon', forest: 'bosco', woods: 'bosco', city: 'città', town: 'città', village: 'villaggio',
+  castle: 'castello', court: 'corte', royal: 'corte', sea: 'mare', pirate: 'mare', mountain: 'montagna', desert: 'deserto', countryside: 'campagna', pastoral: 'campagna',
+  harp: 'arpa', violin: 'violino', fiddle: 'violino', 'hurdy': 'ghironda', bagpipe: 'cornamusa', bagpipes: 'cornamusa', organ: 'organo', vocal: 'voce', voice: 'voce',
+  oriental: 'orientale', arabic: 'orientale', folk: 'folk', cinematic: 'cinematografico', film: 'cinematografico', atmospheric: 'atmosferico',
+  horror: 'orrore', victory: 'vittoria', triumph: 'vittoria', fanfare: 'vittoria', solemn: 'solenne', majestic: 'solenne', love: 'romantico', romantic: 'romantico',
 }
-interface TipoAudio { libreria: string; nome: string; categorie: readonly string[]; listaTag: readonly string[]; sinonimi: Record<string, string> }
+interface TipoAudio { libreria: string; nome: string; faccette: Record<string, readonly string[]>; categorie: readonly string[]; listaTag: readonly string[]; sinonimi: Record<string, string> }
 export const TIPI_AUDIO: Record<'effetto' | 'brano', TipoAudio> = {
-  effetto: { libreria: 'effetti-sonori', nome: 'effetto', categorie: CATEGORIE, listaTag: LISTA_TAG, sinonimi: SINONIMI },
-  brano: { libreria: 'brani', nome: 'brano', categorie: CATEGORIE_BRANI, listaTag: LISTA_TAG_BRANI, sinonimi: SINONIMI_BRANI },
+  effetto: { libreria: 'effetti-sonori', nome: 'effetto', faccette: FACCETTE_EFFETTI, categorie: CATEGORIE, listaTag: LISTA_TAG, sinonimi: SINONIMI },
+  brano: { libreria: 'brani', nome: 'brano', faccette: FACCETTE_BRANI, categorie: CATEGORIE_BRANI, listaTag: LISTA_TAG_BRANI, sinonimi: SINONIMI_BRANI },
 }
 const parole = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(Boolean)
 const SEGNO: Record<EsitoPasso, string> = { ok: '✓', dubbio: '?', no: '✗' }
@@ -87,8 +118,10 @@ function passoFonte(r: { titolo: string; autore: string; licenza: string; fonte:
   const trovati = new Map<string, { sicurezza: number; da: string }>()
   const metti = (t: string, p: number, da: string) => { if ((trovati.get(t)?.sicurezza ?? 0) < p) trovati.set(t, { sicurezza: p, da }) }
   // un tag della fonte che il dizionario conosce è sicuro; una parola del titolo un po' meno
-  for (const t of r.tag) for (const w of parole(t)) if (SINONIMI[w]) metti(SINONIMI[w], parole(t).length === 1 ? 90 : 80, `tag «${t}»`)
-  for (const w of parole(r.titolo)) if (SINONIMI[w]) metti(SINONIMI[w], 75, `titolo «${w}»`)
+  // la parola è già un tag della lista (titoli in italiano) o il dizionario la conosce; hasOwn: niente «constructor» & co.
+  const tagDi = (w: string) => tipo.listaTag.includes(w) ? w : Object.hasOwn(SINONIMI, w) ? SINONIMI[w] : null
+  for (const t of r.tag) for (const w of parole(t)) { const g = tagDi(w); if (g) metti(g, parole(t).length === 1 ? 90 : 80, `tag «${t}»`) }
+  for (const w of parole(r.titolo)) { const g = tagDi(w); if (g) metti(g, 75, `titolo «${w}»`) }
   const righe = [`${servizio}: «${r.titolo}» di ${r.autore || 'anonimo'}, licenza ${r.licenza} ricontrollata alla fonte`]
   righe.push(...[...trovati].map(([t, x]) => `${x.da} → ${t}`))
   if (!trovati.size) righe.push('nessuna parola della fonte è nel dizionario dei sinonimi')
@@ -113,16 +146,34 @@ function analisiDellaFonte(t: Tecnica, perche: string): RigaPasso {
   return { passo: 'analisi', esito: peggiore(r.map((x) => x[0])), righe: r.map((x) => x[1]) }
 }
 
+/** I tag che la filiera automatica dà dalla fonte, con la sicurezza: la pagina di revisione li mostra per fascia. */
+export function tagAutomatici(tipoNome: 'effetto' | 'brano', r: { titolo: string; tag: string[] }, t: Tecnica = {}): { tag: string; sicurezza: number }[] {
+  const tipo = TIPI_AUDIO[tipoNome]
+  const f = passoFonte({ ...r, autore: '', licenza: '', fonte: '' }, '', tipo)
+  return passoTag(f.trovati, laCategoria(null, f.trovati, tipo), t, tipo).ordinati
+}
+
+/** La revisione dei tag (Nico 15/12): la filiera gira sempre da sola; quello che Nico sceglie dopo è un passaggio di
+ *  revisione sopra il suo esito, solo dalla lista chiusa, e resta scritto nel passo dei tag (confermati, tolti, aggiunti). */
+function rivedi(auto: { tag: string; sicurezza: number }[], scelti: unknown, tipo: TipoAudio): { tag: string[]; righe: string[] } | null {
+  if (!Array.isArray(scelti)) return null
+  const fuori = scelti.filter((x) => !tipo.listaTag.includes(String(x)))
+  if (fuori.length) throw new Errore(`Tag fuori dalla lista dei ${tipo.nome === 'brano' ? 'brani' : 'effetti'}: ${fuori.join(', ')}`)
+  const finali = [...new Set(scelti.map(String))], prima = auto.map((x) => x.tag)
+  const confermati = prima.filter((k) => finali.includes(k)), tolti = prima.filter((k) => !finali.includes(k)), aggiunti = finali.filter((k) => !prima.includes(k))
+  return { tag: [...confermati, ...aggiunti], righe: [`revisione: ${confermati.length ? `confermati ${confermati.join(', ')}` : 'nessuno confermato'}${tolti.length ? ` · tolti ${tolti.join(', ')}` : ''}${aggiunti.length ? ` · aggiunti ${aggiunti.join(', ')}` : ''}`] }
+}
+
 function passoTag(trovati: Map<string, { sicurezza: number }>, categoria: string, t: Tecnica, tipo: TipoAudio) {
   const tag = new Map([...trovati].map(([k, v]) => [k as string, v.sicurezza]))
-  if (categoria !== 'varie') tag.set(categoria, 100) // la categoria l'ha scelta chi aggiunge
+  if (categoria !== 'varie') tag.set(categoria, Math.max(tag.get(categoria) ?? 0, trovati.has(categoria) ? 0 : 100)) // scelta da chi aggiunge, o trovata dalla fonte
   if (tipo.listaTag.includes('evento singolo') && (t.single_event === true || t.single_event === 1)) tag.set('evento singolo', 85)
   if (t.loopable === true) tag.set('ciclo', Math.max(tag.get('ciclo') ?? 0, 85))
   const ordinati = [...tag].map(([n, s]) => ({ tag: n, sicurezza: s })).sort((x, y) => y.sicurezza - x.sicurezza)
   const dubbi = ordinati.filter((x) => x.sicurezza < 70)
   return {
-    tag: ordinati.map((x) => x.tag),
-    riga: { passo: 'tag', esito: !ordinati.length || dubbi.length ? 'dubbio' : 'ok', righe: [ordinati.map((x) => `${x.tag} ${x.sicurezza}%`).join(' · ') || 'nessun tag della lista chiusa', ...dubbi.map((x) => `${x.tag}: poco sicuro`)] } satisfies RigaPasso,
+    ordinati, tag: ordinati.map((x) => x.tag),
+    riga: { passo: 'tag', esito: !ordinati.length || dubbi.length ? 'dubbio' : 'ok', righe: [ordinati.map((x) => `${x.tag} ${x.sicurezza}%`).join(' · ') || 'nessun tag della lista chiusa', ...dubbi.map((x) => `${x.tag}: poco sicuro`)] } as RigaPasso,
   }
 }
 
@@ -145,7 +196,7 @@ async function scarica(l: LuogoCentralino, file: string): Promise<Uint8Array> {
   return b
 }
 
-export interface VoceAudio { fonte: string; servizio: string; risultato: { id: string; titolo: string; autore: string; licenza: Licenza; urlLicenza: string; fonte: string; tag: string[] }; byte: Uint8Array; estensione: string; tecnica: Tecnica; categoria?: unknown }
+export interface VoceAudio { fonte: string; servizio: string; risultato: { id: string; titolo: string; autore: string; licenza: Licenza; urlLicenza: string; fonte: string; tag: string[] }; byte: Uint8Array; estensione: string; tecnica: Tecnica; categoria?: unknown; tag?: unknown }
 
 /** I 5 passi per un audio (effetto o brano) già richiesto alla fonte: lo stesso suono non entra due volte. */
 export async function accogliAudio(dati: string, tipoNome: 'effetto' | 'brano', v: VoceAudio): Promise<{ asset: Asset; passi: RigaPasso[] }> {
@@ -156,8 +207,11 @@ export async function accogliAudio(dati: string, tipoNome: 'effetto' | 'brano', 
   const estensione = v.estensione.toLowerCase().replace('.oga', '.ogg')
   if (!ESTENSIONI.includes(estensione)) throw new Errore(`Non è un file audio che conosciamo: ${estensione}`)
   const f = passoFonte(r, v.servizio, tipo)
-  const categoria = laCategoria(v.categoria, f.trovati, tipo)
-  const t = passoTag(f.trovati, categoria, v.tecnica, tipo)
+  // prima la filiera automatica, sempre; poi, se c'è, la revisione di Nico sopra il suo esito
+  const t = passoTag(f.trovati, laCategoria(v.categoria, f.trovati, tipo), v.tecnica, tipo)
+  const r_ = rivedi(t.ordinati, v.tag, tipo)
+  if (r_) { t.tag = r_.tag; t.riga = { passo: 'tag', esito: 'ok', righe: [...t.riga.righe, ...r_.righe] } }
+  const categoria = r_ ? laCategoria(v.categoria, new Map(r_.tag.map((k) => [k, 100])), tipo) : laCategoria(v.categoria, f.trovati, tipo)
   const dati_ = {
     libreria: tipo.libreria, estensione: estensione.slice(1), origine: 'esterno', fonte: v.fonte, tag: t.tag,
     credito: { autore: r.autore || 'anonimo', titolo: r.titolo, fonte: r.fonte, licenza: r.licenza, urlLicenza: r.urlLicenza, servizio: v.servizio, id: r.id },

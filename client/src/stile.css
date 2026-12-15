@@ -494,3 +494,4 @@ kbd { font-size: .75em; padding: 0 .3em; border: 1px solid currentColor; border-
 .su-finestra-testa b { flex: 0 1 auto; } .su-finestra-testa small { flex: 1; }
 .su-finestra-corpo { overflow: auto; padding: .6rem .8rem; }
 .su-finestra .su-partitura { margin-top: 0; }
+.su-tag-ingresso { margin: 8px 0; } .su-tag-ingresso .su-chip { margin: 2px 0; } .su-tag-ingresso .su-chip > small { min-width: 6em; }
