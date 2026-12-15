@@ -1,5 +1,5 @@
-// L'ARCHIVIO DEGLI SPARTITI (Nico 15/12/2026): i brani liberi presi dalle raccolte scaricate, uno alla volta. La
-// ricerca chiede al centralino (spina «spartiti»); «Archivia» copia il brano nella libreria e lo registra in revisione,
+// L'ARCHIVIO DEGLI SPARTITI (Nico 15/12/2026): i brani liberi, presi uno alla volta. La
+// ricerca chiede al centralino (spina «spartiti»: Wikimedia Commons online e l'archivio scaricato); «Scarica» salva il brano nella libreria e lo registra in revisione,
 // col credito. Qui si vedono quelli già archiviati e si scaricano.
 
 import { useEffect, useState } from 'react'
@@ -17,7 +17,7 @@ export function ArchivioSpartiti({ avvisa }: { avvisa: (t: string) => void }) {
   const leggi = () => azione<Asset[]>('asset.elenco', { libreria: 'spartiti' }).then(setArchivio, (e: Error) => avvisa(e.message))
   useEffect(() => { leggi() }, [])
   return <div className="su-archivio">
-    <h3>Archivio dei brani liberi <Nota n={3} titolo="L'archivio dei brani liberi">Brani di pubblico dominio o CC presi dalle raccolte scaricate (Mutopia, OpenScore…), in MIDI o MusicXML. «Cerca spartiti» li trova per parole o per genere; «Archivia» li mette nella libreria, in revisione e col credito. Da qui il direttore ne prenderà le melodie.</Nota></h3>
+    <h3>Archivio dei brani liberi <Nota n={3} titolo="L'archivio dei brani liberi">Brani di pubblico dominio, CC0 o CC BY, in MIDI o MusicXML. «Cerca spartiti» li trova online (Wikimedia Commons, con l'ascolto) e nell'archivio scaricato, per parole o per genere; «Scarica» li mette nella libreria, in revisione e col credito. Le fonti si accendono da «Connessioni» nella ricerca. Da qui il direttore ne prenderà le melodie.</Nota></h3>
     <button type="button" onClick={() => setCerca(true)}><Icona codice="gi-2289" /> Cerca spartiti</button>
     <ul className="su-risultati">
       {archivio.map((x) => <li key={x.codice}>
@@ -26,7 +26,7 @@ export function ArchivioSpartiti({ avvisa }: { avvisa: (t: string) => void }) {
       </li>)}
       {!archivio.length && <li className="ng-tenue">Ancora nessun brano archiviato.</li>}
     </ul>
-    {cerca && <Cerca spina="spartiti" titolo="Cerca spartiti liberi" parole="" categorie={CATEGORIE} etichetta="Archivia" avvisa={avvisa} chiudi={() => setCerca(false)}
+    {cerca && <Cerca spina="spartiti" titolo="Cerca spartiti liberi" parole="" categorie={CATEGORIE} etichetta="Scarica" avvisa={avvisa} chiudi={() => setCerca(false)}
       aggiungi={(r) => azione<Asset>('spartito.archivia', { id: r.id, connessione: r.connessione }).then(() => { leggi(); return true }, (e: Error) => { avvisa(e.message); return false })} />}
   </div>
 }

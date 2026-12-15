@@ -6,7 +6,7 @@ import { Errore } from '../azioni/catalogo.ts'
 import type { Servizio, Spina } from '../../condiviso/tipi.ts'
 import { emailValida, parla, serverDi, type Mail } from './smtp.ts'
 import { librerie } from './librerie.ts'
-import { archivioSpartiti } from './spartiti.ts'
+import { archivioSpartiti, tagDa } from './spartiti.ts'
 
 export interface Chiamata { parole: string; spina: Spina; chiave: string | null; indirizzo: string | null; fetch: typeof fetch; segnale: AbortSignal }
 /** Un risultato come lo scrive il servizio, prima del filtro delle licenze. */
@@ -17,6 +17,8 @@ export interface DefServizio extends Omit<Servizio, 'cerca'> {
   prova(c: Chiamata): Promise<string>
   /** Per i servizi con un indirizzo speciale (la posta: l'email del master; le librerie: una cartella): lo controlla e lo rende pulito. */
   leggiIndirizzo?(x: unknown): string
+  /** Un risultato rifatto dal servizio stesso (il server non si fida della pagina), con il file da scaricare: indirizzo web o percorso locale. */
+  dettagli?(c: Chiamata, id: string): Promise<RisultatoGrezzo & { file: string }>
   /** La spina della posta: spedisce una mail. */
   invia?(c: Chiamata, mail: Mail): Promise<string>
 }
@@ -84,6 +86,46 @@ const polyhaven: DefServizio = {
   },
 }
 
+// Wikimedia Commons: spartiti in MIDI con licenze libere, senza chiave. Commons ne fa anche un audio (mp3), che è
+// l'ascolto dell'anteprima. Le licenze ShareAlike, che lì sono molte, il centralino le scarta.
+interface WmPagina { title: string; imageinfo?: { url: string; descriptionurl: string; extmetadata?: Record<string, { value?: string }> }[]; videoinfo?: { derivatives?: { src: string; type?: string }[] }[] }
+const testo = (h: string | undefined) => (h ?? '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+/** L'audio che Commons ricava dal MIDI: dai derivati, se li dà, se no dal percorso «transcoded». */
+function ascoltoCommons(p: WmPagina): string | null {
+  const d = p.videoinfo?.[0]?.derivatives?.find((x) => /audio\/(mpeg|ogg)/.test(x.type ?? '') || /\.(mp3|ogg)$/.test(x.src))
+  if (d) return d.src
+  const u = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/(\w\/\w\w)\/([^/]+)$/.exec(p.imageinfo?.[0]?.url ?? '')
+  return u ? `${u[1]}/transcoded/${u[2]}/${u[3]}/${u[3]}.mp3` : null
+}
+function dalCommons(p: WmPagina): RisultatoGrezzo & { file: string } {
+  const i = p.imageinfo?.[0], m = i?.extmetadata ?? {}
+  const titolo = testo(m.ObjectName?.value) || p.title.replace(/^File:/, '').replace(/\.midi?$/i, '').replace(/_/g, ' ')
+  const lic = m.LicenseShortName?.value ?? ''
+  return {
+    id: p.title, titolo, autore: testo(m.Artist?.value), licenza: lic.toLowerCase().startsWith('public domain') ? 'public domain' : lic, fonte: i?.descriptionurl ?? '',
+    anteprima: ascoltoCommons(p), tag: tagDa(titolo, testo(m.ImageDescription?.value)), file: i?.url ?? '',
+  }
+}
+async function commons(c: Chiamata, per: Record<string, string>): Promise<WmPagina[]> {
+  const q = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo|videoinfo', iiprop: 'url|extmetadata', iiextmetadatafilter: 'LicenseShortName|Artist|ObjectName|ImageDescription', viprop: 'derivatives', ...per })
+  const r = await json(c, `https://commons.wikimedia.org/w/api.php?${q}`) as { query?: { pages?: WmPagina[] } }
+  return r.query?.pages ?? []
+}
+const wikimedia: DefServizio = {
+  id: 'wikimedia', nome: 'Wikimedia Commons', tipo: 'online', spine: ['spartiti'], chiedeChiave: false,
+  async cerca(c) { return (await commons(c, { generator: 'search', gsrsearch: `filemime:audio/midi ${c.parole}`, gsrnamespace: '6', gsrlimit: '40' })).map(dalCommons) },
+  async dettagli(c, id) {
+    const p = (await commons(c, { titles: id }))[0]
+    if (!p?.imageinfo?.length) throw new Error(`${id} non c'è più su Commons`)
+    return dalCommons(p)
+  },
+  async prova(c) {
+    const q = new URLSearchParams({ action: 'query', format: 'json', list: 'search', srsearch: 'filemime:audio/midi dance', srnamespace: '6', srlimit: '1' })
+    const r = await json(c, `https://commons.wikimedia.org/w/api.php?${q}`) as { query?: { searchinfo?: { totalhits?: number } } }
+    return `risponde (${r.query?.searchinfo?.totalhits ?? 0} spartiti MIDI per «dance»)`
+  },
+}
+
 // Forge: il programma locale che dipinge le immagini. Per ora il centralino sa solo se risponde all'indirizzo registrato.
 const forge: DefServizio = {
   id: 'forge', nome: 'Forge', tipo: 'locale', spine: ['immagini'], chiedeChiave: false, indirizzo: 'http://127.0.0.1:7860',
@@ -111,4 +153,4 @@ const posta: DefServizio = {
   invia: (c, mail) => parla(serverDellaPosta(c), (c.indirizzo ?? '').split(/\s+/)[0], c.chiave ?? '', mail),
 }
 
-export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta, librerie, archivioSpartiti].map((s) => [s.id, s]))
+export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta, librerie, archivioSpartiti, wikimedia].map((s) => [s.id, s]))

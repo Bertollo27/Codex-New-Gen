@@ -173,6 +173,20 @@ export async function prova(l: LuogoCentralino, codice: unknown): Promise<Connes
   return trovaConnessione(leggiConnessioni(l), c.codice)
 }
 
+/** Un risultato rifatto dal suo servizio, con la licenza ricontrollata e il file da scaricare (per archiviarlo). */
+export async function dettagli(l: LuogoCentralino, codice: unknown, id: string): Promise<{ servizio: DefServizio; risultato: RisultatoRicerca; file: string }> {
+  const c = trovaConnessione(leggiConnessioni(l), codice)
+  const s = trovaServizio(l, c.servizio)
+  if (!c.accesa) throw new Errore(`${c.nome} è spenta`)
+  if (!s.dettagli) throw new Errore(`${s.nome} non sa dare i file`)
+  const g = await conTempo(l, (segnale) => s.dettagli!(chiamata(l, c, '', c.spine[0], segnale), id))
+  const licenza = licenzaAmmessa(g.licenza, g.versione)
+  if (!licenza) throw new Errore(`Licenza non ammessa: ${g.licenza}`)
+  const base = { id: g.id, titolo: g.titolo, autore: g.autore, licenza, urlLicenza: URL_LICENZA[licenza], fonte: g.fonte, anteprima: g.anteprima, tag: g.tag.map((t) => t.toLowerCase()) }
+  annota(l, 'dettagli', c.codice, g.id)
+  return { servizio: s, risultato: { ...base, credito: credito(base, s.nome), connessione: c.codice, servizio: s.id }, file: g.file }
+}
+
 /** La ricerca comune di una spina: tutte le connessioni accese che la servono, insieme; solo licenze ammesse, crediti scritti. */
 export async function cerca(l: LuogoCentralino, d: { spina?: unknown; parole?: unknown; tag?: unknown }): Promise<EsitoRicerca> {
   const spina = d.spina as Spina

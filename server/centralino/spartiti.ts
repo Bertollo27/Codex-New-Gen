@@ -6,6 +6,7 @@
 
 import { existsSync } from 'node:fs'
 import { extname, resolve, sep } from 'node:path'
+import { Errore } from '../azioni/catalogo.ts'
 import { cartellaValida, leggiIndice } from './librerie.ts'
 import type { DefServizio, RisultatoGrezzo } from './servizi.ts'
 
@@ -19,6 +20,27 @@ export const FORMATI: Record<string, { formato: VoceSpartito['formato']; tipo: s
   '.mid': { formato: 'midi', tipo: 'audio/midi' }, '.midi': { formato: 'midi', tipo: 'audio/midi' },
   '.musicxml': { formato: 'musicxml', tipo: 'application/vnd.recordare.musicxml+xml' }, '.xml': { formato: 'musicxml', tipo: 'application/vnd.recordare.musicxml+xml' },
   '.mxl': { formato: 'musicxml', tipo: 'application/vnd.recordare.musicxml' },
+}
+
+// ---------- tag ----------
+/** Le parole delle fonti (stile, titolo, tag) tradotte nei tag della libreria: epoca, genere, forma. */
+const PAROLE: [RegExp, string[]][] = [
+  [/\bmedi(a)?eval\b|medioev/i, ['medievale']], [/renaissance|rinasc/i, ['rinascimentale']], [/baroque|barocc/i, ['barocco']],
+  [/\bfolk\b|traditional|tradizional|popolar/i, ['popolare']],
+  [/estampie|istampitta|saltarell|pavan|galliard|gagliard|bran(s)?le|basse ?danse|allemand|courant|corrente|volta\b|gavott|bourr[ée]e|minuet|minuett|jig\b|giga\b|reel\b|hornpipe|dance|danza|danse|tanz|ronde\b|tourdion|morisc/i, ['danza']],
+  [/\bsong\b|\bsongs\b|\blied\b|lieder|chanson|canzon|canto|ballad|ballata|carol\b|villancico|frottol|madrigal/i, ['canto']],
+  [/hymn|inno\b|chant|psalm|salmo|mass\b|messa\b|motet|mottett|kyrie|gloria\b|sacred|sacro|cantiga/i, ['sacro']],
+  [/\bmarch\b|marcia|marche\b/i, ['marcia']],
+]
+export function tagDa(...testi: (string | undefined)[]): string[] {
+  const t = testi.filter(Boolean).join(' ')
+  return [...new Set(PAROLE.flatMap(([re, tag]) => (re.test(t) ? tag : [])))]
+}
+
+/** Il metro come tag (i tag non tengono la barra): «3/4» → «3 quarti», «6/8» → «6 ottavi». */
+export function metroTag(m: string): string {
+  const [n, d] = m.split('/')
+  return `${n} ${({ '1': 'interi', '2': 'mezzi', '4': 'quarti', '8': 'ottavi', '16': 'sedicesimi' } as Record<string, string>)[d] ?? `su ${d}`}`
 }
 
 // ---------- letture dei file ----------
@@ -85,6 +107,12 @@ export const archivioSpartiti: DefServizio = {
   id: 'archivio-spartiti', nome: 'Spartiti scaricati', tipo: 'locale', spine: ['spartiti'], chiedeChiave: false,
   leggiIndirizzo: (x) => cartellaValida(x, 'degli spartiti'),
   async cerca(c) { return cercaSpartiti(leggiIndice<VoceSpartito>(c.indirizzo ?? '', FILE_INDICE_SPARTITI), c.parole) },
+  async dettagli(c, id) {
+    const v = leggiIndice<VoceSpartito>(c.indirizzo ?? '', FILE_INDICE_SPARTITI).find((x) => x.id === id)
+    const file = v && fileSpartito(c.indirizzo ?? '', v.id)
+    if (!v || !file) throw new Errore(`Brano non trovato nell'archivio: ${id}`)
+    return { id: v.id, titolo: v.titolo, autore: v.autore, licenza: v.licenza, fonte: v.fonte, anteprima: null, tag: [...v.tag, v.raccolta], file }
+  },
   async prova(c) {
     const v = leggiIndice<VoceSpartito>(c.indirizzo ?? '', FILE_INDICE_SPARTITI)
     return `risponde (${v.length} brani in ${new Set(v.map((x) => x.raccolta)).size} raccolte)`
