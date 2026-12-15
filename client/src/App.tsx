@@ -12,6 +12,7 @@ import { Bacheca } from './bolle/Bacheca.tsx'
 import { Icona } from './Icona.tsx'
 import { caricaLegenda } from './icone.ts'
 import { Preparazione } from './bolle/Preparazione.tsx'
+import { EditorSuono } from './suono/EditorSuono.tsx'
 import type { Campagna, Pagina, Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
@@ -138,6 +139,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
           ambiente={pagina.ambiente} tab={pagina.tab} bacheca={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
         {pagina?.tool === 'bacheca' && <Bacheca key={pagina.schermata} ambiente={pagina.ambiente} tab={pagina.tab} vai={setSchermata} avvisa={avvisa} />}
         {pagina?.tool === 'preparazione' && pagina.bacheca && <Preparazione tavolo={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
+        {pagina?.tool === 'suono' && <EditorSuono avvisa={avvisa} />}
         {tasselli.map((t) => (
           <div key={t.id} className={`ng-t ${t.tipo}${t.azione || t.tipo === 'francobollo' ? '' : ' slegato'}${t.id === scelto ? ' scelto' : ''}`}
             style={{ left: `${t.x}%`, top: `${t.y}%`, width: `${t.w}%`, height: `${t.h}%` }}

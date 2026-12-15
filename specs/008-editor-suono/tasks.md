@@ -1,0 +1,8 @@
+# Compiti: Editor del suono
+
+- [x] T001 Tipi condivisi e tool `suono` sulla pagina dell'Officina
+- [x] T002 Simulazione: strumenti e copertura, spartiti, direttore, effetti e carte, brani e momenti col passaggio, mixer, revisione, crediti
+- [x] T003 Pagina: zone, tastiera, editor degli spartiti, carattere e prova del direttore, carte, momenti e grafico del passaggio, crediti, mixer
+- [x] T004 Ricerca dal centralino con anteprima, Aggiungi, Scarta, Scarta per sempre
+- [x] T005 Prove (`test/suono.test.ts`) e prova a schermo su PC e telefono
+- [ ] T006 Approvazione di Nico, poi i processi nel back e via le simulazioni
