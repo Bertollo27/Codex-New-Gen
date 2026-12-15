@@ -154,6 +154,25 @@ test('i servizi veri: Freesound legge la risposta e scarta le non commerciali, F
   } finally { t.chiudi() }
 })
 
+test('un asset scartato per sempre non torna nelle ricerche finché non si riprende', async () => {
+  const a = finto('a', async () => [grezzo('1', 'cc0'), grezzo('2', 'cc0')])
+  const b = finto('b', async () => [grezzo('1', 'cc0')])
+  const t = luogo([a, b])
+  try {
+    await t.fai('centralino.collega', { servizio: 'a' })
+    await t.fai('centralino.collega', { servizio: 'b' })
+    await t.fai('centralino.scarta', { servizio: 'a', id: '1', titolo: 'Suono 1' })
+    await t.fai('centralino.scarta', { servizio: 'a', id: '1' })
+    assert.equal((await t.fai<unknown[]>('centralino.scarti')).length, 1, 'niente doppioni')
+    const r = await t.fai<EsitoRicerca>('centralino.cerca', { spina: 'suoni', parole: 'x' })
+    assert.deepEqual(r.risultati.map((x) => `${x.servizio}:${x.id}`), ['a:2', 'b:1'], 'lo stesso codice di un altro servizio resta')
+    await t.fai('centralino.riprendi', { servizio: 'a', id: '1' })
+    assert.equal((await t.fai<EsitoRicerca>('centralino.cerca', { spina: 'suoni', parole: 'x' })).risultati.length, 3)
+    await assert.rejects(t.fai('centralino.riprendi', { servizio: 'a', id: '1' }), /non era scartato/)
+    await assert.rejects(t.fai('centralino.scarta', { servizio: 'a', id: ' ' }), /Manca il codice/)
+  } finally { t.chiudi() }
+})
+
 test('i dati (cassaforte, connessioni, registro) restano fuori dal repository', () => {
   assert.match(readFileSync(join(import.meta.dirname, '..', '.gitignore'), 'utf8'), /^dati\/$/m)
 })

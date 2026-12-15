@@ -25,3 +25,4 @@
 ## Fase 5 · Chiusura
 - [x] T013 `docs/metodo.md` (com'è fatto adesso), `docs/pezzi.md`, `CLAUDE.md`.
 - [x] T014 `npm test` e `npm run typecheck` verdi.
+- [x] T015 Scarti permanenti (Nico 15/12/2026): `centralino.scarta|scarti|riprendi`, la ricerca li salta; prova in `test/centralino.test.ts`.
