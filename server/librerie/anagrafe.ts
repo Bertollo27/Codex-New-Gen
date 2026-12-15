@@ -20,6 +20,7 @@ export const LIBRERIE: Readonly<Record<string, { nome: string; prefisso: string 
   spartiti: { nome: 'Spartiti', prefisso: 'sp' },
   'effetti-sonori': { nome: 'Effetti sonori', prefisso: 'es' },
   campioni: { nome: 'Campioni degli strumenti', prefisso: 'ca' },
+  brani: { nome: 'Brani', prefisso: 'br' },
 }
 const LICENZE: Licenza[] = ['CC0', 'Pubblico dominio', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0']
 const MIGRAZIONI = leggiMigrazioni(new URL('../db/migrazioni-librerie/', import.meta.url))

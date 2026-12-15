@@ -18,7 +18,7 @@ import type { Tecnica } from '../centralino/servizi.ts'
 import * as a from './anagrafe.ts'
 import { analizzaAudio } from './analisi-audio.ts'
 import { fileAsset } from './spartiti.ts'
-import type { Asset, EsitoPasso, RigaPasso } from '../../condiviso/tipi.ts'
+import type { Asset, EsitoPasso, Licenza, RigaPasso } from '../../condiviso/tipi.ts'
 
 const LIBRERIA = 'effetti-sonori'
 const MASSIMO = 30_000_000
@@ -32,10 +32,9 @@ export const LISTA_TAG = [
   'interno', 'esterno', 'notte', 'giorno', 'legno', 'pietra', 'metallo', 'vetro', 'cigolio', 'colpo', 'lontano', 'vicino',
   'ciclo', 'evento singolo', 'tuono', 'mare', 'fiume', 'cavalli', 'cani', 'uccelli', 'battaglia', 'voci', 'risata', 'mercato',
 ] as const
-type Tag = typeof LISTA_TAG[number]
 
 /** Il DIZIONARIO DEI SINONIMI (passo 1): parole della fonte (inglese o italiano) → tag della lista chiusa. */
-const SINONIMI: Record<string, Tag> = {
+const SINONIMI: Record<string, string> = {
   door: 'porte', doors: 'porte', porta: 'porte', gate: 'porte', creak: 'cigolio', creaking: 'cigolio', squeak: 'cigolio', cigolio: 'cigolio',
   footstep: 'passi', footsteps: 'passi', steps: 'passi', walking: 'passi', walk: 'passi', passi: 'passi',
   fire: 'fuoco', fireplace: 'fuoco', campfire: 'fuoco', crackling: 'fuoco', flame: 'fuoco', torch: 'fuoco', fuoco: 'fuoco',
@@ -54,15 +53,39 @@ const SINONIMI: Record<string, Tag> = {
   hit: 'colpo', impact: 'colpo', knock: 'colpo', slam: 'colpo', distant: 'lontano', far: 'lontano', close: 'vicino', closeup: 'vicino',
   loop: 'ciclo', loopable: 'ciclo', seamless: 'ciclo', ambience: 'ciclo', ambient: 'ciclo',
 }
+
+/** I BRANI (musica registrata per i momenti clou, Nico 15/12): categorie per umore, lista chiusa, sinonimi. */
+export const CATEGORIE_BRANI = ['battaglia', 'taverna', 'mistero', 'festa', 'sacro', 'viaggio', 'tensione', 'calmo', 'triste', 'varie'] as const
+export const LISTA_TAG_BRANI = [...CATEGORIE_BRANI.filter((c) => c !== 'varie'), 'medievale', 'epico', 'orchestra', 'coro', 'liuto', 'flauto', 'percussioni', 'lento', 'veloce', 'ciclo', 'notte', 'dungeon', 'bosco', 'città'] as const
+const SINONIMI_BRANI: Record<string, string> = {
+  battle: 'battaglia', combat: 'battaglia', fight: 'battaglia', war: 'battaglia', action: 'battaglia', boss: 'battaglia',
+  tavern: 'taverna', pub: 'taverna', inn: 'taverna', drinking: 'taverna', taverna: 'taverna',
+  mystery: 'mistero', mysterious: 'mistero', dark: 'mistero', eerie: 'mistero', creepy: 'mistero', horror: 'mistero', mistero: 'mistero',
+  happy: 'festa', festive: 'festa', celebration: 'festa', dance: 'festa', feast: 'festa', festival: 'festa', jig: 'festa',
+  sacred: 'sacro', church: 'sacro', choir: 'coro', chant: 'sacro', hymn: 'sacro', temple: 'sacro', monastery: 'sacro',
+  adventure: 'viaggio', exploration: 'viaggio', travel: 'viaggio', journey: 'viaggio', overworld: 'viaggio',
+  tension: 'tensione', suspense: 'tensione', tense: 'tensione', danger: 'tensione', chase: 'tensione',
+  calm: 'calmo', peaceful: 'calmo', relaxing: 'calmo', gentle: 'calmo', ambient: 'calmo', ambience: 'calmo',
+  sad: 'triste', melancholy: 'triste', melancholic: 'triste', sorrow: 'triste', lament: 'triste', funeral: 'triste',
+  medieval: 'medievale', renaissance: 'medievale', celtic: 'medievale', epic: 'epico', heroic: 'epico', orchestral: 'orchestra', orchestra: 'orchestra',
+  lute: 'liuto', flute: 'flauto', drums: 'percussioni', percussion: 'percussioni', slow: 'lento', fast: 'veloce', loop: 'ciclo', night: 'notte',
+  dungeon: 'dungeon', cave: 'dungeon', forest: 'bosco', woods: 'bosco', city: 'città', town: 'città', village: 'città',
+}
+interface TipoAudio { libreria: string; nome: string; categorie: readonly string[]; listaTag: readonly string[]; sinonimi: Record<string, string> }
+export const TIPI_AUDIO: Record<'effetto' | 'brano', TipoAudio> = {
+  effetto: { libreria: 'effetti-sonori', nome: 'effetto', categorie: CATEGORIE, listaTag: LISTA_TAG, sinonimi: SINONIMI },
+  brano: { libreria: 'brani', nome: 'brano', categorie: CATEGORIE_BRANI, listaTag: LISTA_TAG_BRANI, sinonimi: SINONIMI_BRANI },
+}
 const parole = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(Boolean)
 const SEGNO: Record<EsitoPasso, string> = { ok: '✓', dubbio: '?', no: '✗' }
 const peggiore = (e: EsitoPasso[]): EsitoPasso => e.includes('no') ? 'no' : e.includes('dubbio') ? 'dubbio' : 'ok'
 const num = (t: Tecnica, k: string) => typeof t[k] === 'number' ? t[k] as number : null
 
 // ---------- i passi ----------
-function passoFonte(r: { titolo: string; autore: string; licenza: string; fonte: string; tag: string[] }, servizio: string) {
-  const trovati = new Map<Tag, { sicurezza: number; da: string }>()
-  const metti = (t: Tag, p: number, da: string) => { if ((trovati.get(t)?.sicurezza ?? 0) < p) trovati.set(t, { sicurezza: p, da }) }
+function passoFonte(r: { titolo: string; autore: string; licenza: string; fonte: string; tag: string[] }, servizio: string, tipo: TipoAudio) {
+  const SINONIMI = tipo.sinonimi
+  const trovati = new Map<string, { sicurezza: number; da: string }>()
+  const metti = (t: string, p: number, da: string) => { if ((trovati.get(t)?.sicurezza ?? 0) < p) trovati.set(t, { sicurezza: p, da }) }
   // un tag della fonte che il dizionario conosce è sicuro; una parola del titolo un po' meno
   for (const t of r.tag) for (const w of parole(t)) if (SINONIMI[w]) metti(SINONIMI[w], parole(t).length === 1 ? 90 : 80, `tag «${t}»`)
   for (const w of parole(r.titolo)) if (SINONIMI[w]) metti(SINONIMI[w], 75, `titolo «${w}»`)
@@ -90,10 +113,10 @@ function analisiDellaFonte(t: Tecnica, perche: string): RigaPasso {
   return { passo: 'analisi', esito: peggiore(r.map((x) => x[0])), righe: r.map((x) => x[1]) }
 }
 
-function passoTag(trovati: Map<Tag, { sicurezza: number }>, categoria: string, t: Tecnica) {
+function passoTag(trovati: Map<string, { sicurezza: number }>, categoria: string, t: Tecnica, tipo: TipoAudio) {
   const tag = new Map([...trovati].map(([k, v]) => [k as string, v.sicurezza]))
   if (categoria !== 'varie') tag.set(categoria, 100) // la categoria l'ha scelta chi aggiunge
-  if (t.single_event === true || t.single_event === 1) tag.set('evento singolo', 85)
+  if (tipo.listaTag.includes('evento singolo') && (t.single_event === true || t.single_event === 1)) tag.set('evento singolo', 85)
   if (t.loopable === true) tag.set('ciclo', Math.max(tag.get('ciclo') ?? 0, 85))
   const ordinati = [...tag].map(([n, s]) => ({ tag: n, sicurezza: s })).sort((x, y) => y.sicurezza - x.sicurezza)
   const dubbi = ordinati.filter((x) => x.sicurezza < 70)
@@ -104,12 +127,12 @@ function passoTag(trovati: Map<Tag, { sicurezza: number }>, categoria: string, t
 }
 
 /** La categoria: quella scelta, o la prima della lista chiusa trovata dalla fonte, o «varie». */
-function laCategoria(scelta: unknown, trovati: Map<Tag, unknown>): string {
+function laCategoria(scelta: unknown, trovati: Map<string, unknown>, tipo: TipoAudio): string {
   if (typeof scelta === 'string' && scelta && scelta !== 'varie') {
-    if (!(CATEGORIE as readonly string[]).includes(scelta)) throw new Errore(`Categoria sconosciuta: ${scelta}`)
+    if (!tipo.categorie.includes(scelta)) throw new Errore(`Categoria sconosciuta: ${scelta}`)
     return scelta
   }
-  return CATEGORIE.find((c) => trovati.has(c as Tag)) ?? 'varie'
+  return tipo.categorie.find((c) => trovati.has(c)) ?? 'varie'
 }
 
 async function scarica(l: LuogoCentralino, file: string): Promise<Uint8Array> {
@@ -122,46 +145,57 @@ async function scarica(l: LuogoCentralino, file: string): Promise<Uint8Array> {
   return b
 }
 
-/** Fa entrare un effetto sonoro trovato con la ricerca, passo per passo. Lo stesso suono non entra due volte. */
-export async function archiviaEffetto(l: LuogoCentralino, d: Record<string, unknown>): Promise<{ asset: Asset; passi: RigaPasso[] }> {
-  const codice = d.connessione
-  if (!connessioni(l).find((x) => x.codice === codice)?.spine.includes('suoni')) throw new Errore('Questa connessione non serve i suoni')
-  const { servizio, risultato: r, file, tecnica } = await dettagli(l, codice, String(d.id ?? ''), 'suoni')
-  const lib = a.librerie(l.dati), fonte = `${servizio.id}:${r.id}`
-  const gia = [...a.elenco(lib, { libreria: LIBRERIA }), ...a.elenco(lib, { libreria: LIBRERIA, stato: 'bocciato' })].find((x) => x.fonte === fonte)
-  if (gia) throw new Errore(`Questo suono è già nella libreria (${gia.codice}${gia.revisione.stato === 'bocciato' ? ', bocciato' : ''})`)
-  const estensione = (extname(file.replace(/[?#].*$/, '')).toLowerCase() || `.${String(tecnica.type ?? '')}`).replace('.oga', '.ogg')
-  if (!ESTENSIONI.includes(estensione)) throw new Errore(`Non è un file audio che conosciamo: ${file}`)
+export interface VoceAudio { fonte: string; servizio: string; risultato: { id: string; titolo: string; autore: string; licenza: Licenza; urlLicenza: string; fonte: string; tag: string[] }; byte: Uint8Array; estensione: string; tecnica: Tecnica; categoria?: unknown }
 
-  const f = passoFonte(r, servizio.nome)
-  const categoria = laCategoria(d.categoria, f.trovati)
-  const t = passoTag(f.trovati, categoria, tecnica)
-  const byte = await scarica(l, file)
-  const dati = {
-    libreria: LIBRERIA, estensione: estensione.slice(1), origine: 'esterno', fonte, tag: t.tag,
-    credito: { autore: r.autore || 'anonimo', titolo: r.titolo, fonte: r.fonte, licenza: r.licenza, urlLicenza: r.urlLicenza, servizio: servizio.nome, id: r.id },
+/** I 5 passi per un audio (effetto o brano) già richiesto alla fonte: lo stesso suono non entra due volte. */
+export async function accogliAudio(dati: string, tipoNome: 'effetto' | 'brano', v: VoceAudio): Promise<{ asset: Asset; passi: RigaPasso[] }> {
+  const tipo = TIPI_AUDIO[tipoNome], r = v.risultato
+  const lib = a.librerie(dati)
+  const gia = [...a.elenco(lib, { libreria: tipo.libreria }), ...a.elenco(lib, { libreria: tipo.libreria, stato: 'bocciato' })].find((x) => x.fonte === v.fonte)
+  if (gia) throw new Errore(`Questo suono è già nella libreria (${gia.codice}${gia.revisione.stato === 'bocciato' ? ', bocciato' : ''})`)
+  const estensione = v.estensione.toLowerCase().replace('.oga', '.ogg')
+  if (!ESTENSIONI.includes(estensione)) throw new Errore(`Non è un file audio che conosciamo: ${estensione}`)
+  const f = passoFonte(r, v.servizio, tipo)
+  const categoria = laCategoria(v.categoria, f.trovati, tipo)
+  const t = passoTag(f.trovati, categoria, v.tecnica, tipo)
+  const dati_ = {
+    libreria: tipo.libreria, estensione: estensione.slice(1), origine: 'esterno', fonte: v.fonte, tag: t.tag,
+    credito: { autore: r.autore || 'anonimo', titolo: r.titolo, fonte: r.fonte, licenza: r.licenza, urlLicenza: r.urlLicenza, servizio: v.servizio, id: r.id },
   }
   // nome NG: categoria e titolo ripulito; se c'è già, l'autore, poi un numero
   const base = `${categoria}/${r.titolo.replace(/\.(wav|mp3|ogg|flac|aiff?)$/i, '') || 'senza titolo'}`
   let x: Asset | null = null
   for (const nome of [base, `${base} ${r.autore}`, ...[2, 3, 4, 5].map((n) => `${base} ${n}`)]) {
-    try { x = a.registra(lib, { ...dati, nome }); break } catch (e) { if (!String((e as Error).message).startsWith('C\'è già')) throw e }
+    try { x = a.registra(lib, { ...dati_, nome }); break } catch (e) { if (!String((e as Error).message).startsWith('C\'è già')) throw e }
   }
-  if (!x) throw new Errore(`Troppi effetti con il nome «${r.titolo}»`)
-  const dove = join(l.dati, 'librerie', x.cartella, `${x.nome}.${x.estensione}`)
+  if (!x) throw new Errore(`Troppi asset con il nome «${r.titolo}»`)
+  const dove = join(dati, 'librerie', x.cartella, `${x.nome}.${x.estensione}`)
   mkdirSync(dirname(dove), { recursive: true })
-  writeFileSync(dove, byte)
+  writeFileSync(dove, v.byte)
   let analisi: RigaPasso
   try {
-    const m = await analizzaAudio(dove, { ciclo: tecnica.loopable === true || t.tag.includes('ciclo') })
-    analisi = { passo: 'analisi', esito: m.esito, righe: m.righe.map((x) => `${SEGNO[x.esito]} ${x.testo}`) }
-  } catch (e) { analisi = analisiDellaFonte(tecnica, (e as Error).message) }
+    const m = await analizzaAudio(dove, { ciclo: v.tecnica.loopable === true || t.tag.includes('ciclo') })
+    analisi = { passo: 'analisi', esito: m.esito, righe: m.righe.map((y) => `${SEGNO[y.esito]} ${y.testo}`) }
+  } catch (e) { analisi = analisiDellaFonte(v.tecnica, (e as Error).message) }
   const passi: RigaPasso[] = [f.riga, analisi, t.riga,
     { passo: 'nome', esito: 'ok', righe: [`${x.cartella}/${x.nome}.${x.estensione}`, `codice fisso ${x.codice}: non cambia se lo rinomini o lo sposti`] }]
   const dubbi = passi.filter((p) => p.esito !== 'ok').length
   passi.push({ passo: 'revisione', esito: dubbi ? 'dubbio' : 'ok', righe: [`entra in revisione, usabile subito${dubbi ? `: ${dubbi} passi da guardare` : ''}`] })
   writeFileSync(join(dirname(dove), `${x.nome}.filiera.json`), JSON.stringify(passi, null, 1))
   return { asset: x, passi }
+}
+
+/** Fa entrare un effetto sonoro trovato con la ricerca, passo per passo. */
+export async function archiviaEffetto(l: LuogoCentralino, d: Record<string, unknown>): Promise<{ asset: Asset; passi: RigaPasso[] }> {
+  const codice = d.connessione
+  if (!connessioni(l).find((x) => x.codice === codice)?.spine.includes('suoni')) throw new Errore('Questa connessione non serve i suoni')
+  const { servizio, risultato: r, file, tecnica } = await dettagli(l, codice, String(d.id ?? ''), 'suoni')
+  const fonte = `${servizio.id}:${r.id}`
+  const gia = a.elenco(a.librerie(l.dati), { libreria: LIBRERIA }).find((x) => x.fonte === fonte)
+  if (gia) throw new Errore(`Questo suono è già nella libreria (${gia.codice})`)
+  const estensione = extname(file.replace(/[?#].*$/, '')).toLowerCase() || `.${String(tecnica.type ?? '')}`
+  if (!ESTENSIONI.includes(estensione.replace('.oga', '.ogg'))) throw new Errore(`Non è un file audio che conosciamo: ${file}`)
+  return accogliAudio(l.dati, 'effetto', { fonte, servizio: servizio.nome, risultato: r, byte: await scarica(l, file), estensione, tecnica, categoria: d.categoria })
 }
 
 /** I passi della filiera di un asset, come sono stati scritti quando è entrato (vuoto se non ne ha). */

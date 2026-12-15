@@ -5,6 +5,7 @@ import { registraAzione } from './catalogo.ts'
 import * as a from '../librerie/anagrafe.ts'
 import { archivia } from '../librerie/spartiti.ts'
 import { archiviaEffetto, filiera } from '../librerie/effetti-sonori.ts'
+import * as ingresso from '../librerie/ingresso-audio.ts'
 
 type Dati = Record<string, unknown>
 const d = (x: unknown): Dati => (x && typeof x === 'object' ? x as Dati : {})
@@ -29,3 +30,5 @@ registraAzione({ nome: 'asset.filiera', area, descrizione: 'I passi della filier
 registraAzione({ nome: 'asset.commenti', area, descrizione: 'Le note di chi ascolta e valuta un asset, prima quelle all\'asset intero poi per punto: { codice }', esegui: (c, x) => a.commenti(a.librerie(c.dati), d(x)) })
 registraAzione({ nome: 'asset.commenta', area, descrizione: 'Una nota all\'asset intero o a un punto (secondi dell\'audio o battuta della partitura): { codice, testo, secondi? | battuta?, autore? }', esegui: (c, x) => a.commenta(a.librerie(c.dati), d(x)) })
 registraAzione({ nome: 'asset.commento.togli', area, descrizione: 'Toglie una nota: { numero }', esegui: (c, x) => a.togliCommento(a.librerie(c.dati), d(x)) })
+registraAzione({ nome: 'ingresso.leggi', area, descrizione: 'L\'Ingresso audio: gli audio da ascoltare, quelli decisi e quelli scremati in automatico, col conto per motivo' , esegui: (c) => ingresso.leggi(c.dati) })
+registraAzione({ nome: 'ingresso.decidi', area, descrizione: 'Decide un audio dell\'ingresso: tieni come brano o come effetto (passa dalla filiera), scarta (censimento col motivo) o rimetti in ascolto: { id, come: brano|effetto|scarta|rimetti, categoria?, motivo? }', esegui: (c, x) => ingresso.decidi(c, d(x)) })
