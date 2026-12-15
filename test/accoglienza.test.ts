@@ -23,7 +23,7 @@ after(async () => { await esegui(ctx, 'sessione.termina', {}); chiudiCampagne();
 
 const master = async <T>(nome: string, dati: Record<string, unknown> = {}) => await esegui(ctx, nome, dati) as T
 async function giocatore<T>(st: StatoAccoglienza, nome: string, dati: Record<string, unknown> = {}, gettone?: string): Promise<T> {
-  const r = await fetch(`${st.indirizzi.casa.length ? `http://127.0.0.1:${new URL(st.indirizzi.casa[0]).port}` : ''}/api/giocatore`, {
+  const r = await fetch(`http://127.0.0.1:${st.porta}/api/giocatore`, {
     method: 'POST', headers: { 'content-type': 'application/json', ...(gettone ? { authorization: `Bearer ${gettone}` } : {}) }, body: JSON.stringify({ nome, dati }),
   })
   const j = await r.json() as { ok: boolean; esito?: T; errore?: string }
@@ -45,12 +45,12 @@ test('invito una volta, poi il dispositivo entra al tavolo come il suo PG a ogni
   await assert.rejects(giocatore(st, 'giocatore.siedi', { pg: altro.codice }, e.gettone), /non è tuo/)
   // nuova sessione: stesso gettone, nessun abbinamento
   await master('sessione.termina')
-  await assert.rejects(fetch(`http://127.0.0.1:${new URL(st.indirizzi.casa[0] ?? 'http://x:1').port}/api/catalogo`))
+  await assert.rejects(fetch(`http://127.0.0.1:${st.porta}/api/catalogo`))
   st = await master<StatoAccoglienza>('sessione.avvia', { campagna: 'tavolo' })
   assert.equal((await giocatore<Entita>(st, 'giocatore.siedi', { pg: pg.codice }, e.gettone)).nome, 'Aria')
   assert.equal((await master<StatoAccoglienza>('sessione.stato')).seduti, 1)
   // dalla porta dei giocatori non passa nessuna azione del master
-  const porta = new URL(st.indirizzi.casa[0]).port
+  const porta = st.porta
   assert.equal((await fetch(`http://127.0.0.1:${porta}/api/azione`, { method: 'POST', body: '{"nome":"accoglienza.profili"}' })).status, 404)
   await assert.rejects(giocatore(st, 'accoglienza.profili', {}, e.gettone), /Azione sconosciuta/)
   // il file della rubrica non contiene né parole né gettoni
@@ -83,7 +83,7 @@ test('dispositivo nuovo: senza email entra con nome e parola, con email aspetta 
   assert.equal(mail.a, 'luca@esempio.it')
   const link = /http:\/\/\S+\/conferma\/\S+/.exec(mail.testo)![0]
   assert.ok(!JSON.stringify(pc).includes(link.split('/conferma/')[1]), 'il codice della mail non torna al dispositivo')
-  const r = await fetch(`http://127.0.0.1:${new URL(st.indirizzi.casa[0]).port}/conferma/${link.split('/conferma/')[1]}`)
+  const r = await fetch(`http://127.0.0.1:${st.porta}/conferma/${link.split('/conferma/')[1]}`)
   assert.equal(r.status, 200)
   assert.equal((await giocatore<{ pg: Entita[] }>(st, 'giocatore.tavolo', {}, pc.gettone)).pg[0].nome, 'Kel')
   // invito spedito per mail con il link al tavolo

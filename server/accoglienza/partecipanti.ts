@@ -4,6 +4,8 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { Errore } from '../azioni/catalogo.ts'
 import * as anagrafe from '../nucleo/anagrafe.ts'
+import { campagna } from '../db/campagna.ts'
+import * as rubrica from './rubrica.ts'
 import type { Entita, Partecipante } from '../../condiviso/tipi.ts'
 
 function pgValido(db: DatabaseSync, pg: unknown): string | null {
@@ -16,7 +18,8 @@ function pgValido(db: DatabaseSync, pg: unknown): string | null {
 export const elenco = (db: DatabaseSync): Partecipante[] => db.prepare('SELECT profilo, pg, creato FROM gioco_partecipanti ORDER BY creato, profilo').all() as unknown as Partecipante[]
 
 /** Lega un profilo a un PG (o alla campagna, PG ancora da fare). Un PG ha un solo profilo; il legame «senza PG» lascia il posto al PG. */
-export function lega(db: DatabaseSync, profilo: string, pg: unknown): Partecipante[] {
+export function lega(l: rubrica.LuogoRubrica, id: string, profilo: string, pg: unknown): Partecipante[] {
+  const db = campagna(l.dati, id)
   const codice = pgValido(db, pg)
   const di = db.prepare('SELECT profilo FROM gioco_partecipanti WHERE pg = ?').get(codice) as { profilo: string } | undefined
   if (codice && di && di.profilo !== profilo) throw new Errore('Questo PG è già di un altro giocatore')
@@ -24,16 +27,21 @@ export function lega(db: DatabaseSync, profilo: string, pg: unknown): Partecipan
   try {
     if (codice) db.prepare('DELETE FROM gioco_partecipanti WHERE profilo = ? AND pg IS NULL').run(profilo)
     else if ((db.prepare('SELECT 1 FROM gioco_partecipanti WHERE profilo = ?').get(profilo))) { db.exec('COMMIT'); return elenco(db) }
-    db.prepare('INSERT OR IGNORE INTO gioco_partecipanti (profilo, pg, creato) VALUES (?, ?, ?)').run(profilo, codice, new Date().toISOString())
+    const nuovo = db.prepare('INSERT OR IGNORE INTO gioco_partecipanti (profilo, pg, creato) VALUES (?, ?, ?)').run(profilo, codice, new Date().toISOString()).changes
     db.exec('COMMIT')
-  } catch (e) { db.exec('ROLLBACK'); throw e }
+    rubrica.segnaPartita(l, profilo, id, true)
+    if (nuovo) rubrica.annota(l, profilo, codice ? `Nella campagna ${id} come ${anagrafe.leggi(db, codice).nome}` : `Nella campagna ${id}`)
+  } catch (e) { if (db.isTransaction) db.exec('ROLLBACK'); throw e }
   return elenco(db)
 }
 
 /** Toglie un legame (pg null = il legame «senza PG»). */
-export function slega(db: DatabaseSync, profilo: unknown, pg: unknown): Partecipante[] {
+export function slega(l: rubrica.LuogoRubrica, id: string, profilo: unknown, pg: unknown): Partecipante[] {
+  const db = campagna(l.dati, id)
   const r = pg ? db.prepare('DELETE FROM gioco_partecipanti WHERE profilo = ? AND pg = ?').run(String(profilo), String(pg)) : db.prepare('DELETE FROM gioco_partecipanti WHERE profilo = ? AND pg IS NULL').run(String(profilo))
   if (!r.changes) throw new Errore('Questo legame non c\'è')
+  if (!partecipa(db, String(profilo))) rubrica.segnaPartita(l, String(profilo), id, false)
+  rubrica.annota(l, String(profilo), `Tolto dalla campagna ${id}${pg ? ' (un PG)' : ''}`)
   return elenco(db)
 }
 
