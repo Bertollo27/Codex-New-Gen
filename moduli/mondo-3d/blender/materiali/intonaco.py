@@ -31,6 +31,9 @@ def crea(nome, valori, seme=0):
         du = mat('FRACT', mat('DIVIDE', U, 1.2)); dv = mat('FRACT', mat('DIVIDE', V, 1.2))
         diagonale = mat('LESS_THAN', mat('ABSOLUTE', mat('SUBTRACT', du, dv)), 0.065)
         trave = mat('MINIMUM', mat('ADD', mat('ADD', montante, traverso), diagonale), 1.0)
+        # la cima del muro (quella che si vede dall'alto) è tutta trave: il disegno della faccia lì non ha senso
+        geo = n('ShaderNodeNewGeometry'); q = n('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], q.inputs[0])
+        trave = mat('MAXIMUM', trave, mat('GREATER_THAN', mat('ABSOLUTE', q.outputs[2]), 0.5))
         alt = mat('MULTIPLY_ADD', trave, 0.8, alt)
 
     # ---- RILIEVO ----
