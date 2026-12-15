@@ -6,6 +6,6 @@
 | Editor dell'Atlante | banco pc2, client/src/nuovo/EditorAtlante.tsx | da portare |
 | Lezione sulle chiavi (cassaforte e centralino, 15/12/2026) | Codex di prima: chiavi nei segreti dell'ambiente e mai nel repo; Freesound già usato per la libreria audio | ripresa solo la lezione, nessun codice: cassaforte cifrata e centralino scritti da zero (R7) |
 | Lezione sui file di campagna (database, 15/12/2026) | Codex di prima: un file SQLite .codex per mondo, migrazioni numerate | ripresa solo la lezione; database, anagrafe e indice scritti da zero (R7), con SQLite di Node invece di una libreria esterna |
-| Nucleo dei motori | server/mondo/nucleo.ts, condiviso/nucleo.ts | da portare |
+| Nucleo dei motori (15/12/2026) | server/mondo/nucleo.ts, condiviso/nucleo.ts (PR 475, 478) | ripreso: matrioska, profili, due ritocchi. Cambiato: tabelle invece dell'info JSON, scadenze iscritte dai motori invece di leggere scena/sessione, registro con Annulla del nucleo, memoria per motore. Lasciato: le «impostazioni vecchie» (in NG non ce ne sono) |
 
 I pezzi ancora da riprendere sono anche nell'album dei francobolli (`server/francobolli/elenco.json`): quando un pezzo entra davvero nel New Gen, va scritto qui e il suo francobollo si può togliere.
