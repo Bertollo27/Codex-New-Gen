@@ -1,0 +1,374 @@
+{
+ "codice": "ms-0012",
+ "nome": "Terreni",
+ "ricetta": "terreni",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "orizzontale",
+  "venatura": "nessuna (i solchi corrono lungo il nord)",
+  "ripetibile": true,
+  "note": "il suolo all'aperto e i pavimenti di terra; coordinate del mondo, continua da una forma all'altra"
+ },
+ "dove": {
+  "tipo": [
+   "terreno",
+   "pavimento",
+   "strada"
+  ],
+  "materiale": [
+   "terra battuta",
+   "fango",
+   "sabbia",
+   "ghiaia",
+   "erba",
+   "erba secca",
+   "sottobosco",
+   "neve"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "suolo",
+   "valori": [
+    {
+     "codice": "mv-0166",
+     "nome": "terra battuta",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "materiale": [
+       "terra battuta"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0167",
+     "nome": "fango",
+     "cambia": [
+      "colore",
+      "rilievo suo",
+      "lucido"
+     ],
+     "dove": {
+      "materiale": [
+       "fango"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0168",
+     "nome": "sabbia",
+     "cambia": [
+      "colore",
+      "rilievo suo"
+     ],
+     "dove": {
+      "materiale": [
+       "sabbia"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0169",
+     "nome": "ghiaia",
+     "cambia": [
+      "colore",
+      "rilievo suo"
+     ],
+     "dove": {
+      "materiale": [
+       "ghiaia"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0170",
+     "nome": "erba",
+     "cambia": [
+      "colore",
+      "rilievo suo"
+     ],
+     "dove": {
+      "materiale": [
+       "erba"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0171",
+     "nome": "erba secca",
+     "cambia": [
+      "colore",
+      "rilievo suo"
+     ],
+     "dove": {
+      "materiale": [
+       "erba secca"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0172",
+     "nome": "sottobosco con foglie",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "sottobosco"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0173",
+     "nome": "neve",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "neve"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0174",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato",
+       "in ricostruzione"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0175",
+     "nome": "consumato",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0176",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0177",
+     "nome": "bruciato",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "umidita",
+   "valori": [
+    {
+     "codice": "mv-0178",
+     "nome": "asciutto",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0179",
+     "nome": "bagnato",
+     "cambia": [
+      "colore",
+      "lucido",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "copertura",
+   "valori": [
+    {
+     "codice": "mv-0180",
+     "nome": "nessuna",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0181",
+     "nome": "foglie cadute",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0182",
+     "nome": "neve leggera",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "copertura": [
+     "foglie cadute"
+    ]
+   },
+   "con": {
+    "suolo": [
+     "sottobosco con foglie"
+    ]
+   },
+   "perche": "il sottobosco è già coperto di foglie"
+  },
+  {
+   "se": {
+    "copertura": [
+     "neve leggera"
+    ]
+   },
+   "con": {
+    "suolo": [
+     "neve"
+    ]
+   },
+   "perche": "neve sulla neve non cambia nulla"
+  },
+  {
+   "se": {
+    "copertura": [
+     "neve leggera"
+    ]
+   },
+   "con": {
+    "umidita": [
+     "bagnato"
+    ]
+   },
+   "perche": "dove ci sono pozzanghere la neve si è sciolta"
+  },
+  {
+   "se": {
+    "umidita": [
+     "bagnato"
+    ]
+   },
+   "con": {
+    "suolo": [
+     "neve",
+     "sabbia"
+    ]
+   },
+   "perche": "sulla neve e sulla sabbia l'acqua non fa pozzanghere"
+  },
+  {
+   "se": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "con": {
+    "suolo": [
+     "neve",
+     "fango"
+    ]
+   },
+   "perche": "neve e fango non bruciano"
+  }
+ ],
+ "sa_fare": {
+  "suolo": [
+   "fango",
+   "sabbia",
+   "ghiaia",
+   "erba",
+   "erba secca"
+  ],
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}

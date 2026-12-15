@@ -65,7 +65,7 @@ export function stato(ctx: Contesto, d: { progetto?: unknown }): Cottura {
 const inclinazioneDi = (ctx: Contesto, l: Livello) => camera(ctx).livelli.find((x) => x.livello === l)!.inclinazione
 
 // le superfici del luogo: il disegno segue il mondo e continua da una forma all'altra; tutto il resto è un oggetto e il disegno segue il pezzo
-const LUOGO = ['pavimento', 'muro', 'tetto', 'scala']
+const LUOGO = ['pavimento', 'muro', 'tetto', 'scala', 'terreno', 'strada', 'mare', 'fiume', 'lago', 'palude']
 
 /** Il lavoro per Blender: le forme con colore e strato, la camera del livello, la misura dell'immagine. */
 export function lavoro(ctx: Contesto, codice: string, uscita: string) {
