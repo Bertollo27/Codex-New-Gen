@@ -38,9 +38,26 @@ def maglia(primitiva):
     elif primitiva == 'sfera': bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=0.5)
     else: raise ValueError(primitiva)
     unitaria(bm)
-    me = bpy.data.meshes.new(primitiva)
+    return chiudi_maglia(bm, primitiva, primitiva in ('sfera', 'cilindro', 'cono'))
+
+def curvo(angolo, ri):
+    """Il muro curvo: tratto di anello attorno al centro (raggio esterno 0,5, interno ri), da 0 ad «angolo» gradi."""
+    bm = bmesh.new()
+    S, A = max(2, math.ceil(angolo / 7.5)), math.radians(angolo)
+    giro = S if angolo < 360 else S - 1
+    anelli = [[bm.verts.new((math.cos(A * i / S) * r, math.sin(A * i / S) * r, z)) for r, z in ((0.5, -0.5), (0.5, 0.5), (ri, 0.5), (ri, -0.5))] for i in range(giro + 1)]
+    for i in range(S):
+        a, b = anelli[i], anelli[(i + 1) % len(anelli)]
+        for k in range(4): bm.faces.new((a[k], b[k], b[(k + 1) % 4], a[(k + 1) % 4]))
+    if angolo < 360:
+        bm.faces.new(anelli[0]); bm.faces.new(list(reversed(anelli[-1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return chiudi_maglia(bm, f'curvo {angolo} {ri}', False)
+
+def chiudi_maglia(bm, nome, liscia):
+    me = bpy.data.meshes.new(nome)
     bm.to_mesh(me); bm.free()
-    for p in me.polygons: p.use_smooth = primitiva in ('sfera', 'cilindro', 'cono')
+    for p in me.polygons: p.use_smooth = liscia
     return me
 
 MAGLIE, COLORI = {}, {}
@@ -65,8 +82,10 @@ def dalla_libreria(m):
 
 OGGETTI = []   # (oggetto, forma)
 for f in LAVORO['forme']:
-    me = MAGLIE.get(f['primitiva']) or MAGLIE.setdefault(f['primitiva'], maglia(f['primitiva']))
-    o = bpy.data.objects.new(f['codice'], me)
+    c = f.get('curva')
+    k = ('curvo', c['angolo'], round(0.5 - c['spessore'] / f['dim'][0], 4)) if c else f['primitiva']
+    if k not in MAGLIE: MAGLIE[k] = curvo(*k[1:]) if c else maglia(k)
+    o = bpy.data.objects.new(f['codice'], MAGLIE[k])
     sc.collection.objects.link(o)
     o.location = f['pos']
     o.rotation_mode = 'XYZ'
@@ -75,6 +94,8 @@ for f in LAVORO['forme']:
     if f.get('taglio') and not f['rot'][0] and not f['rot'][1]:   # muro tagliato a 2,2 m dal piede: resta il piede
         o.scale[2] = f['taglio']; o.location[2] = f['pos'][2] - f['dim'][2] / 2 + f['taglio'] / 2
         o['ng_taglio'], o['ng_dim'] = 1.0, [float(f['dim'][0]), float(f['dim'][1]), float(f['taglio'])]
+    if c:   # il muro curvo: misure e spessore in metri per le coordinate lungo la curva e per la sezione
+        o['ng_curvo'], o['ng_dim'] = float(c['spessore']), [float(f['dim'][0]), float(f['dim'][1]), float(f.get('taglio') or f['dim'][2])]
     OGGETTI.append((o, f))
 # ogni oggetto il suo materiale (la maglia è condivisa): il materiale va sull'oggetto, non sulla maglia
 for o, f in OGGETTI:

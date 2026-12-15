@@ -9,7 +9,7 @@ import type { Camera, Cottura, Livello, Primitiva, ProgettoVista, Proprieta, Ter
 
 const FORME: { p: Primitiva; nome: string; segno: string }[] = [
   { p: 'blocco', nome: 'Blocco', segno: '■' }, { p: 'cilindro', nome: 'Cilindro', segno: '▮' }, { p: 'piano', nome: 'Piano', segno: '▱' },
-  { p: 'sfera', nome: 'Sfera', segno: '●' }, { p: 'cono', nome: 'Cono', segno: '▲' },
+  { p: 'sfera', nome: 'Sfera', segno: '●' }, { p: 'cono', nome: 'Cono', segno: '▲' }, { p: 'curvo', nome: 'Muro curvo', segno: '◜' },
 ]
 const MODI: { m: Modo; nome: string; tasto: string }[] = [{ m: 'translate', nome: 'Sposta', tasto: 'w' }, { m: 'rotate', nome: 'Gira', tasto: 'e' }, { m: 'scale', nome: 'Misura', tasto: 'r' }]
 const LIVELLI: { l: Livello; nome: string }[] = [{ l: 'luogo', nome: 'Luogo' }, { l: 'zona', nome: 'Zona' }, { l: 'atlante', nome: 'Atlante' }]
@@ -232,7 +232,19 @@ function SchedaForma({ f, cambia }: { f: ProgettoVista['forme'][number]; cambia:
     <Terne nome="Posizione" unita="m" v={f.pos} cambia={(pos) => cambia({ pos })} />
     <Terne nome="Rotazione" unita="°" v={f.rot} cambia={(rot) => cambia({ rot })} />
     <Terne nome="Misure" unita="m" v={f.dim} cambia={(dim) => cambia({ dim })} />
+    {f.curva && <Curva c={f.curva} cambia={(curva) => cambia({ curva })} />}
   </>
+}
+
+/** Angolo e spessore del muro curvo (il diametro esterno sta nelle misure x e y). */
+function Curva({ c, cambia }: { c: { angolo: number; spessore: number }; cambia: (c: { angolo: number; spessore: number }) => void }) {
+  const [t, setT] = useState([String(c.angolo), String(c.spessore)])
+  useEffect(() => setT([String(c.angolo), String(c.spessore)]), [c.angolo, c.spessore])
+  const manda = () => { const [angolo, spessore] = t.map(Number); if (angolo !== c.angolo || spessore !== c.spessore) cambia({ angolo, spessore }) }
+  return <div className="m3-terna"><span>Curva</span>
+    {([['angolo', '°'], ['spessore', 'm']] as const).map(([a, u], i) => <label key={a}>{a} <em>{u}</em><input inputMode="decimal" value={t[i]} onChange={(e) => setT(t.map((y, k) => k === i ? e.target.value : y))}
+      onBlur={manda} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} /></label>)}
+  </div>
 }
 
 function Terne({ nome, unita, v, cambia }: { nome: string; unita: string; v: Terna; cambia: (t: Terna) => void }) {

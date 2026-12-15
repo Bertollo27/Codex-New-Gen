@@ -3,7 +3,7 @@
 // Rotazioni in gradi, nell'ordine di Blender (prima x, poi y, poi z).
 
 export type Livello = 'luogo' | 'zona' | 'atlante'
-export type Primitiva = 'blocco' | 'cilindro' | 'piano' | 'sfera' | 'cono'
+export type Primitiva = 'blocco' | 'cilindro' | 'piano' | 'sfera' | 'cono' | 'curvo'
 export type Terna = [number, number, number]
 
 /** Una proprietà che il motore sa leggere sulle forme. Le chiavi sono fisse; i valori stanno nel vocabolario. */
@@ -15,7 +15,10 @@ export interface Vocabolario { proprieta: Proprieta[]; valori: Valore[] }
 /** Sulla forma una proprietà tiene il codice di un valore (pv-…) o un numero. */
 export type ValoriForma = Record<string, string | number>
 
-export interface Forma { codice: string; nome: string; primitiva: Primitiva; pos: Terna; rot: Terna; dim: Terna; proprieta: ValoriForma }
+/** Il muro curvo: un tratto di anello attorno al centro (pos). dim = diametro esterno in x e y, altezza in z;
+ *  angolo in gradi (360 = torre), da est verso nord prima della rotazione; spessore in metri. */
+export interface Curva { angolo: number; spessore: number }
+export interface Forma { codice: string; nome: string; primitiva: Primitiva; pos: Terna; rot: Terna; dim: Terna; curva?: Curva; proprieta: ValoriForma }
 export interface Progetto { codice: string; nome: string; livello: Livello; versione: number; prossima: number; forme: Forma[] }
 
 /** Quello che le pagine ricevono: la forma col colore già deciso dal back (tinta, se no materiale, se no grigio). */

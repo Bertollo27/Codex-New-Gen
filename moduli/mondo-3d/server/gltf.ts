@@ -79,7 +79,33 @@ function sfera(): Geometria {
   return g
 }
 
-const GEOMETRIE: Record<Primitiva, () => Geometria> = { blocco, cilindro, piano, sfera, cono }
+/** Il muro curvo: tratto di anello di raggio esterno 0,5 e interno ri attorno al centro, da 0 ad «angolo» gradi. */
+function curvo(angolo: number, ri: number): Geometria {
+  const g: Geometria = { pos: [], nor: [], idx: [] }, S = Math.max(2, Math.ceil(angolo / 7.5)), A = (angolo * Math.PI) / 180
+  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[] | ((p: number[]) => number[])) => {
+    const k = g.pos.length / 3
+    for (const p of [a, b, c, d]) { g.pos.push(...p); g.nor.push(...(typeof n === 'function' ? n(p) : n)) }
+    g.idx.push(k, k + 1, k + 2, k, k + 2, k + 3)
+  }
+  const p = (r: number, i: number, z: number) => [Math.cos((A * i) / S) * r, Math.sin((A * i) / S) * r, z]
+  const radiale = (v: number[]) => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l, 0] }
+  for (let i = 0; i < S; i++) {
+    quad(p(0.5, i, -0.5), p(0.5, i + 1, -0.5), p(0.5, i + 1, 0.5), p(0.5, i, 0.5), radiale)                         // fuori
+    quad(p(ri, i + 1, -0.5), p(ri, i, -0.5), p(ri, i, 0.5), p(ri, i + 1, 0.5), (v) => radiale(v).map((x) => -x))   // dentro
+    quad(p(ri, i, 0.5), p(0.5, i, 0.5), p(0.5, i + 1, 0.5), p(ri, i + 1, 0.5), [0, 0, 1])                           // cima
+    quad(p(ri, i + 1, -0.5), p(0.5, i + 1, -0.5), p(0.5, i, -0.5), p(ri, i, -0.5), [0, 0, -1])                      // fondo
+  }
+  if (angolo < 360) { // le due teste
+    quad(p(ri, 0, -0.5), p(0.5, 0, -0.5), p(0.5, 0, 0.5), p(ri, 0, 0.5), [0, -1, 0])
+    quad(p(0.5, S, -0.5), p(ri, S, -0.5), p(ri, S, 0.5), p(0.5, S, 0.5), [-Math.sin(A), Math.cos(A), 0])
+  }
+  return g
+}
+
+const GEOMETRIE: Record<Exclude<Primitiva, 'curvo'>, () => Geometria> = { blocco, cilindro, piano, sfera, cono }
+/** La forma base di una forma: per il muro curvo dipende da angolo e spessore (la maglia si condivide fra uguali). */
+const base = (f: Forma) => f.primitiva === 'curvo' && f.curva ? `curvo ${f.curva.angolo} ${(0.5 - f.curva.spessore / f.dim[0]).toFixed(4)}` : f.primitiva
+const geometria = (k: string) => { const [pr, a, ri] = k.split(' '); return pr === 'curvo' ? curvo(Number(a), Number(ri)) : GEOMETRIE[pr as Exclude<Primitiva, 'curvo'>]() }
 
 /** Gradi nell'ordine di Blender (x, poi y, poi z) → quaternione [x, y, z, w]. */
 export function quaternione(r: Terna): [number, number, number, number] {
@@ -99,7 +125,7 @@ function extras(ctx: Contesto, f: Forma) {
     if (v === undefined) continue
     proprieta[p.chiave] = typeof v === 'number' ? v : { codice: v, nome: valore(ctx, v)?.nome ?? '?' }
   }
-  return { codice: f.codice, nome: f.nome, primitiva: f.primitiva, dim: f.dim, proprieta }
+  return { codice: f.codice, nome: f.nome, primitiva: f.primitiva, dim: f.dim, ...(f.curva ? { curva: f.curva } : {}), proprieta }
 }
 
 export function gltf(ctx: Contesto, codice: unknown, colore: (f: Forma) => string) {
@@ -115,10 +141,10 @@ export function gltf(ctx: Contesto, codice: unknown, colore: (f: Forma) => strin
     scarto += lungo + pad
     return bufferViews.length - 1
   }
-  const usate = [...new Set(p.forme.map((f) => f.primitiva))]
-  const acc = new Map<Primitiva, { pos: number; nor: number; idx: number }>()
+  const usate = [...new Set(p.forme.map(base))]
+  const acc = new Map<string, { pos: number; nor: number; idx: number }>()
   for (const pr of usate) {
-    const g = GEOMETRIE[pr](), n = g.pos.length / 3
+    const g = geometria(pr), n = g.pos.length / 3
     const min = [0, 1, 2].map((i) => Math.min(...g.pos.filter((_, k) => k % 3 === i))), max = [0, 1, 2].map((i) => Math.max(...g.pos.filter((_, k) => k % 3 === i)))
     accessors.push({ bufferView: vista(new Uint8Array(new Float32Array(g.pos).buffer), 34962), componentType: 5126, count: n, type: 'VEC3', min, max })
     accessors.push({ bufferView: vista(new Uint8Array(new Float32Array(g.nor).buffer), 34962), componentType: 5126, count: n, type: 'VEC3' })
@@ -129,9 +155,9 @@ export function gltf(ctx: Contesto, codice: unknown, colore: (f: Forma) => strin
   const materiali = new Map<string, number>(), mesh = new Map<string, number>()
   const materials: object[] = [], meshes: object[] = []
   const meshDi = (f: Forma) => {
-    const c = colore(f), k = `${f.primitiva} ${c}`
+    const c = colore(f), b = base(f), k = `${b} ${c}`
     if (!materiali.has(c)) { materials.push({ name: `grezzo ${c}`, pbrMetallicRoughness: { baseColorFactor: [...rgb(c), 1], metallicFactor: 0, roughnessFactor: 0.9 }, doubleSided: true }); materiali.set(c, materials.length - 1) }
-    if (!mesh.has(k)) { const a = acc.get(f.primitiva)!; meshes.push({ name: k, primitives: [{ attributes: { POSITION: a.pos, NORMAL: a.nor }, indices: a.idx, material: materiali.get(c) }] }); mesh.set(k, meshes.length - 1) }
+    if (!mesh.has(k)) { const a = acc.get(b)!; meshes.push({ name: k, primitives: [{ attributes: { POSITION: a.pos, NORMAL: a.nor }, indices: a.idx, material: materiali.get(c) }] }); mesh.set(k, meshes.length - 1) }
     return mesh.get(k)!
   }
   const nodes: object[] = [{ name: p.nome, rotation: [-Math.SQRT1_2, 0, 0, Math.SQRT1_2], children: p.forme.map((_, i) => i + 1) }]
