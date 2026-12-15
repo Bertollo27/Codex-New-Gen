@@ -39,7 +39,8 @@ def crea(nome, valori, seme=0):
         caso, fuga = mat('ADD', rumore(pos, 0.4, 1), 0), None
 
     # ---- la venatura lungo u: anelli stirati, fibra fine; ogni pezzo spostato del suo caso ----
-    spost = n('ShaderNodeCombineXYZ'); k = mat('MULTIPLY', caso, 23.0 + seme); L(k, spost.inputs[0]); L(k, spost.inputs[1])
+    # nel massello il pezzo è uno solo: spostamento fisso, se no gli anelli si piegano a occhi lungo il pezzo
+    spost = n('ShaderNodeCombineXYZ'); k = mat('MULTIPLY', caso if fuga else 0.5, 23.0 + seme); L(k, spost.inputs[0]); L(k, spost.inputs[1])
     vv = n('ShaderNodeVectorMath', operation='ADD'); L(vec('MULTIPLY', pos, (0.12, 1.6, 1.0)), vv.inputs[0]); L(spost.outputs[0], vv.inputs[1])
     onda = n('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Y', wave_profile='SAW'); L(vv.outputs[0], onda.inputs['Vector'])
     for kk, v in {'Scale': 4.0, 'Distortion': 3.0, 'Detail': 2, 'Detail Scale': 0.8}.items(): onda.inputs[kk].default_value = v
