@@ -11,8 +11,21 @@ import type { FormaVista, Primitiva, Terna } from '../../condiviso.ts'
 export type Modo = 'translate' | 'rotate' | 'scale'
 const GRADI = 180 / Math.PI
 
-function geometria(p: Primitiva): THREE.BufferGeometry {
+/** Il muro curvo: tratto di anello attorno al centro, raggio esterno 0,5 e interno ri, da 0 ad «angolo» gradi. */
+function curvo(angolo: number, ri: number): THREE.BufferGeometry {
+  const A = (angolo * Math.PI) / 180, s = new THREE.Shape()
+  if (angolo >= 360) { s.absarc(0, 0, 0.5, 0, Math.PI * 2, false); s.holes.push(new THREE.Path().absarc(0, 0, ri, 0, Math.PI * 2, true)) }
+  else { s.absarc(0, 0, 0.5, 0, A, false); s.absarc(0, 0, ri, A, 0, true); s.closePath() }
+  return new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: Math.max(2, Math.ceil(angolo / 7.5)) }).translate(0, 0, -0.5)
+}
+
+/** La forma base di una forma: per il muro curvo dipende da angolo e spessore (si condivide fra forme uguali). */
+const chiave = (f: FormaVista) => f.curva ? `curvo ${f.curva.angolo} ${(0.5 - f.curva.spessore / f.dim[0]).toFixed(4)}` : f.primitiva
+
+function geometria(k: string): THREE.BufferGeometry {
+  const [p, a, ri] = k.split(' ') as [Primitiva, string, string]
   switch (p) {
+    case 'curvo': return curvo(Number(a), Number(ri))
     case 'blocco': return new THREE.BoxGeometry(1, 1, 1)
     case 'cilindro': return new THREE.CylinderGeometry(0.5, 0.5, 1, 24).rotateX(Math.PI / 2)
     case 'piano': return new THREE.PlaneGeometry(1, 1)
@@ -34,7 +47,7 @@ export class Visore {
   private gizmo: TransformControls
   private oggetti = new Map<string, THREE.Mesh>()
   private contorni = new THREE.Group()
-  private geometrie = new Map<Primitiva, THREE.BufferGeometry>()
+  private geometrie = new Map<string, THREE.BufferGeometry>()
   private forme: FormaVista[] = []
   private scelte: string[] = []
   private osservatore: ResizeObserver
@@ -129,7 +142,7 @@ export class Visore {
 
   private disegna() { this.disegno.render(this.scena, this.camera) }
 
-  private geo(p: Primitiva) {
+  private geo(p: string) {
     let g = this.geometrie.get(p)
     if (!g) { g = geometria(p); this.geometrie.set(p, g) }
     return g
@@ -148,10 +161,10 @@ export class Visore {
     for (const [c, o] of this.oggetti) if (!vive.has(c)) { this.scena.remove(o); (o.material as THREE.Material).dispose(); this.oggetti.delete(c) }
     for (const f of forme) {
       let o = this.oggetti.get(f.codice)
-      if (!o || o.userData.primitiva !== f.primitiva) {
+      if (!o || o.userData.primitiva !== chiave(f)) {
         if (o) { this.scena.remove(o); (o.material as THREE.Material).dispose() }
-        o = new THREE.Mesh(this.geo(f.primitiva), new THREE.MeshStandardMaterial({ roughness: 0.9, side: THREE.DoubleSide }))
-        o.userData = { codice: f.codice, primitiva: f.primitiva }
+        o = new THREE.Mesh(this.geo(chiave(f)), new THREE.MeshStandardMaterial({ roughness: 0.9, side: THREE.DoubleSide }))
+        o.userData = { codice: f.codice, primitiva: chiave(f) }
         this.scena.add(o)
         this.oggetti.set(f.codice, o)
       }

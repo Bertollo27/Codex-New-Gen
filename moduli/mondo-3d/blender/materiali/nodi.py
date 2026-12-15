@@ -43,7 +43,8 @@ def coordinate(n, L, mat):
     Superfici del luogo (pavimenti, muri, tetti, scale): coordinate del MONDO, così il disegno continua da una forma
     all'altra. Oggetti (tavolo, botte, porta…): la cottura scrive sull'oggetto ng_oggetto = 1, ng_dim (misure in metri)
     e ng_tondo (1 per cilindri, coni, sfere); il disegno segue il PEZZO, ruotato con lui, e u corre lungo il suo lato
-    più lungo (la venatura lungo la gamba, le doghe intorno alla botte)."""
+    più lungo (la venatura lungo la gamba, le doghe intorno alla botte). Sul muro curvo (ng_curvo = spessore) u corre
+    lungo la curva, in metri sul filo esterno."""
     def tra(t, a, b): return mat('ADD', a, mat('MULTIPLY', mat('SUBTRACT', b, a), t))     # a se t = 0, b se t = 1
     geo = n('ShaderNodeNewGeometry')
     p = n('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], p.inputs[0])
@@ -72,6 +73,8 @@ def coordinate(n, L, mat):
     largo = tra(tondo, mat('ADD', mat('MULTIPLY', d.outputs[0], ny), mat('MULTIPLY', d.outputs[1], nx)), mat('MULTIPLY', raggio, 6.2832))
     g_lungo = mat('GREATER_THAN', largo, d.outputs[2])
     vu, vv = tra(g_lungo, lz, giro), tra(g_lungo, giro, lz)
+    curvo = mat('GREATER_THAN', att('ng_curvo').outputs[2], 0.0)
+    u = tra(mat('MULTIPLY', curvo, in_piedi), u, mat('MULTIPLY', mat('ARCTAN2', ly, lx), raggio))
     u = tra(oggetto, u, tra(l_piedi, hu, vu))
     v = tra(oggetto, v, tra(l_piedi, hv, vv))
     c = n('ShaderNodeCombineXYZ'); L(u, c.inputs[0]); L(v, c.inputs[1])
@@ -80,7 +83,8 @@ def coordinate(n, L, mat):
 def sezione(n, L, mat):
     """La cima di un muro tagliato a 2,2 m (la cottura scrive ng_taglio = 1 e ng_dim sul muro): vista dall'alto è una
     SEZIONE, non la faccia. Dà (taglio, bordo): taglio 1 sulla cima tagliata, 0 altrove; bordo = metri dalla faccia
-    più vicina del muro (0 sul filo esterno, metà spessore al centro), per disegnare intonaco, paramento e cuore."""
+    più vicina del muro (0 sul filo esterno, metà spessore al centro), per disegnare intonaco, paramento e cuore.
+    Sul muro curvo (ng_curvo = spessore) il bordo si misura dai due giri, esterno e interno."""
     att = lambda nome: (lambda x: (setattr(x, 'attribute_type', 'OBJECT'), setattr(x, 'attribute_name', nome), x)[2])(n('ShaderNodeAttribute'))
     geo = n('ShaderNodeNewGeometry'); q = n('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], q.inputs[0])
     taglio = mat('MULTIPLY', att('ng_taglio').outputs[2], mat('GREATER_THAN', q.outputs[2], 0.5))
@@ -90,6 +94,12 @@ def sezione(n, L, mat):
     spessore = mat('MINIMUM', d.outputs[0], d.outputs[1])
     rel = mat('ADD', mat('MULTIPLY', x_sottile, mat('ABSOLUTE', lp.outputs[0])), mat('MULTIPLY', mat('SUBTRACT', 1.0, x_sottile), mat('ABSOLUTE', lp.outputs[1])))
     bordo = mat('MULTIPLY', mat('SUBTRACT', 0.5, rel), spessore)
+    sp = att('ng_curvo').outputs[2]
+    fuori = mat('MULTIPLY', mat('ADD', d.outputs[0], d.outputs[1]), 0.25)
+    r = mat('SQRT', mat('ADD', mat('POWER', mat('MULTIPLY', lp.outputs[0], d.outputs[0]), 2.0), mat('POWER', mat('MULTIPLY', lp.outputs[1], d.outputs[1]), 2.0)))
+    b_curvo = mat('MINIMUM', mat('SUBTRACT', fuori, r), mat('SUBTRACT', r, mat('SUBTRACT', fuori, sp)))
+    curvo = mat('GREATER_THAN', sp, 0.0)
+    bordo = mat('ADD', mat('MULTIPLY', curvo, b_curvo), mat('MULTIPLY', mat('SUBTRACT', 1.0, curvo), bordo))
     return taglio, bordo
 
 def chiudi(n, L, colore, ruvido, alt, forza=0.6, distanza=0.004, metallo=None):

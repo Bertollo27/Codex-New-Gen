@@ -24,8 +24,8 @@ registraAzione({ nome: 'mondo3d.progetto.annulla', area, descrizione: 'Torna all
 registraAzione({ nome: 'mondo3d.progetto.gltf', area, descrizione: 'Il progetto come file glTF, con le proprietà di ogni forma per la cottura in Blender.',
   esegui: (ctx, x) => { const p = vista(ctx, grezzo(ctx, d(x).progetto)); const c = new Map(p.forme.map((f) => [f.codice, f.colore])); return gltf(ctx, p.codice, (f) => c.get(f.codice)!) } })
 
-registraAzione({ nome: 'mondo3d.forma.aggiungi', area, descrizione: 'Aggiunge una forma base (blocco, cilindro, piano, sfera, cono) appoggiata a terra.', esegui: (ctx, x) => aggiungiForma(ctx, d(x)) })
-registraAzione({ nome: 'mondo3d.forma.cambia', area, descrizione: 'Cambia nome, posizione, rotazione o misure di una forma (metri e gradi).', esegui: (ctx, x) => cambiaForma(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.forma.aggiungi', area, descrizione: 'Aggiunge una forma base (blocco, cilindro, piano, sfera, cono, muro curvo) appoggiata a terra.', esegui: (ctx, x) => aggiungiForma(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.forma.cambia', area, descrizione: 'Cambia nome, posizione, rotazione o misure di una forma (metri e gradi); sul muro curvo anche angolo e spessore.', esegui: (ctx, x) => cambiaForma(ctx, d(x)) })
 registraAzione({ nome: 'mondo3d.forma.proprieta', area, descrizione: 'Scrive o toglie (null) proprietà su una o più forme insieme.', esegui: (ctx, x) => proprieta(ctx, d(x)) })
 registraAzione({ nome: 'mondo3d.forma.duplica', area, descrizione: 'Copia una forma con tutte le sue proprietà, accanto alla prima.', esegui: (ctx, x) => duplicaForma(ctx, d(x)) })
 registraAzione({ nome: 'mondo3d.forma.togli', area, descrizione: 'Toglie una o più forme dal progetto.', esegui: (ctx, x) => togliForme(ctx, d(x)) })

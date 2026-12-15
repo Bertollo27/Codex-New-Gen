@@ -9,11 +9,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { join } from 'node:path'
 import { Errore, type Contesto } from './catalogo.ts'
 import { PROPRIETA, valore } from './vocabolario.ts'
-import type { Forma, FormaVista, Livello, Primitiva, Progetto, ProgettoVista, Terna, ValoriForma, VoceElenco } from '../condiviso.ts'
+import type { Curva, Forma, FormaVista, Livello, Primitiva, Progetto, ProgettoVista, Terna, ValoriForma, VoceElenco } from '../condiviso.ts'
 
 export const LIVELLI: Livello[] = ['luogo', 'zona', 'atlante']
-export const PRIMITIVE: Primitiva[] = ['blocco', 'cilindro', 'piano', 'sfera', 'cono']
-const NOME_PRIMITIVA: Record<Primitiva, string> = { blocco: 'Blocco', cilindro: 'Cilindro', piano: 'Piano', sfera: 'Sfera', cono: 'Cono' }
+export const PRIMITIVE: Primitiva[] = ['blocco', 'cilindro', 'piano', 'sfera', 'cono', 'curvo']
+const NOME_PRIMITIVA: Record<Primitiva, string> = { blocco: 'Blocco', cilindro: 'Cilindro', piano: 'Piano', sfera: 'Sfera', cono: 'Cono', curvo: 'Muro curvo' }
 const STORIA_MAX = 50
 const MISURA_MAX = 100_000 // 100 km: oltre, il pezzo va diviso in tasselli
 const GRIGIO = '#9a9a9a'
@@ -94,6 +94,14 @@ function terna(x: unknown, cosa: string, positiva = false): Terna {
   return [x[0], x[1], x[2]]
 }
 const arrotonda = (t: Terna, passo = 1000): Terna => t.map((n) => Math.round(n * passo) / passo) as Terna // al millimetro
+/** Il muro curvo: angolo da 10 a 360 gradi, spessore da 5 cm a metà del diametro più stretto. */
+function curva(x: unknown, dim: Terna): Curva {
+  const c = x as Partial<Curva> | null
+  if (!c || typeof c.angolo !== 'number' || typeof c.spessore !== 'number') throw new Errore('Muro curvo: servono angolo e spessore')
+  if (!(c.angolo >= 10 && c.angolo <= 360)) throw new Errore('Muro curvo: angolo fra 10 e 360 gradi')
+  if (!(c.spessore >= 0.05 && c.spessore <= Math.min(dim[0], dim[1]) / 2)) throw new Errore('Muro curvo: spessore fra 0,05 m e metà del diametro')
+  return { angolo: Math.round(c.angolo * 10) / 10, spessore: Math.round(c.spessore * 1000) / 1000 }
+}
 const angoli = (t: Terna): Terna => t.map((n) => { const a = ((n % 360) + 360) % 360; return Math.round((a > 180 ? a - 360 : a) * 100) / 100 }) as Terna
 
 function forma(p: Progetto, codice: unknown): Forma {
@@ -152,7 +160,7 @@ export function crea(ctx: Contesto, d: { nome?: unknown; livello?: unknown }): P
 
 /** Un progetto nuovo già con le sue forme, salvato in un colpo solo (le prove della camera). Ogni forma passa dagli
  *  stessi controlli di quelle aggiunte a mano. */
-export function creaConForme(ctx: Contesto, d: { nome: string; livello: Livello }, forme: { primitiva: Primitiva; nome: string; pos: Terna; dim: Terna; rot?: Terna; proprieta: ValoriForma }[]): ProgettoVista {
+export function creaConForme(ctx: Contesto, d: { nome: string; livello: Livello }, forme: { primitiva: Primitiva; nome: string; pos: Terna; dim: Terna; rot?: Terna; curva?: Curva; proprieta: ValoriForma }[]): ProgettoVista {
   if (!LIVELLI.includes(d.livello)) throw new Errore('Livello: luogo, zona o atlante')
   const a = archivio(ctx)
   const p: Progetto = { codice: codiceProgetto(a.prossimo), nome: nomePulito(d.nome, 'Nome del progetto'), livello: d.livello, versione: 1, prossima: 1, forme: [] }
@@ -160,8 +168,10 @@ export function creaConForme(ctx: Contesto, d: { nome: string; livello: Livello 
     if (!PRIMITIVE.includes(f.primitiva)) throw new Errore('Forma base sconosciuta')
     const proprieta: ValoriForma = {}
     for (const [k, v] of Object.entries(f.proprieta)) proprieta[k] = controllaProprieta(ctx, k, v)
+    const dim = arrotonda(terna(f.dim, 'Misure', true))
     p.forme.push({ codice: codiceForma(p.prossima++), nome: nomePulito(f.nome, 'Nome della forma'), primitiva: f.primitiva,
-      pos: arrotonda(terna(f.pos, 'Posizione')), rot: angoli(terna(f.rot ?? [0, 0, 0], 'Rotazione')), dim: arrotonda(terna(f.dim, 'Misure', true)), proprieta })
+      pos: arrotonda(terna(f.pos, 'Posizione')), rot: angoli(terna(f.rot ?? [0, 0, 0], 'Rotazione')), dim,
+      ...(f.primitiva === 'curvo' ? { curva: curva(f.curva, dim) } : {}), proprieta })
   }
   a.prossimo++
   salva(ctx, null, p)
@@ -196,7 +206,7 @@ export function annulla(ctx: Contesto, d: { progetto?: unknown }): ProgettoVista
 
 // ---------- forme ----------
 
-const MISURE_BASE: Record<Primitiva, Terna> = { blocco: [1, 1, 1], cilindro: [0.6, 0.6, 1], piano: [4, 4, 0.01], sfera: [1, 1, 1], cono: [1, 1, 1.5] }
+const MISURE_BASE: Record<Primitiva, Terna> = { blocco: [1, 1, 1], cilindro: [0.6, 0.6, 1], piano: [4, 4, 0.01], sfera: [1, 1, 1], cono: [1, 1, 1.5], curvo: [6, 6, 2.5] }
 
 export function aggiungiForma(ctx: Contesto, d: { progetto?: unknown; primitiva?: unknown; pos?: unknown; dim?: unknown; nome?: unknown }) {
   const primitiva = d.primitiva as Primitiva
@@ -208,18 +218,20 @@ export function aggiungiForma(ctx: Contesto, d: { progetto?: unknown; primitiva?
     const pos = d.pos === undefined ? [0, 0, primitiva === 'piano' ? 0 : dim[2] / 2] as Terna : arrotonda(terna(d.pos, 'Posizione'))
     codice = codiceForma(p.prossima++)
     p.forme.push({ codice, nome: d.nome === undefined ? `${NOME_PRIMITIVA[primitiva]} ${codice.slice(3).replace(/^0+/, '')}` : nomePulito(d.nome, 'Nome della forma'),
-      primitiva, pos, rot: [0, 0, 0], dim, proprieta: {} })
+      primitiva, pos, rot: [0, 0, 0], dim, ...(primitiva === 'curvo' ? { curva: curva({ angolo: 90, spessore: 0.5 }, dim) } : {}), proprieta: {} })
   })
   return { progetto: v, forma: codice }
 }
 
-export const cambiaForma = (ctx: Contesto, d: { progetto?: unknown; forma?: unknown; nome?: unknown; pos?: unknown; rot?: unknown; dim?: unknown }) =>
+export const cambiaForma = (ctx: Contesto, d: { progetto?: unknown; forma?: unknown; nome?: unknown; pos?: unknown; rot?: unknown; dim?: unknown; curva?: unknown }) =>
   modifica(ctx, d.progetto, (p) => {
     const f = forma(p, d.forma)
     if (d.nome !== undefined) f.nome = nomePulito(d.nome, 'Nome della forma')
     if (d.pos !== undefined) f.pos = arrotonda(terna(d.pos, 'Posizione'))
     if (d.rot !== undefined) f.rot = angoli(terna(d.rot, 'Rotazione'))
     if (d.dim !== undefined) f.dim = arrotonda(terna(d.dim, 'Misure', true))
+    if (f.curva) f.curva = curva(d.curva ?? f.curva, f.dim)
+    else if (d.curva !== undefined) throw new Errore('Angolo e spessore solo sul muro curvo')
   })
 
 /** Scrive o toglie (null) le proprietà di una o più forme insieme. */

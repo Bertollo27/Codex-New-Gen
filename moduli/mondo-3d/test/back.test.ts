@@ -117,6 +117,27 @@ test('il glTF porta forme in scala vera e proprietà negli extras', () => {
   assert.throws(() => az(ctx, 'mondo3d.progetto.gltf', { progetto: az<ProgettoVista>(ctx, 'mondo3d.progetto.crea', { nome: 'Vuoto' }).codice }), /vuoto/)
 })
 
+test('muro curvo: angolo e spessore controllati, maglia in glTF condivisa fra muri uguali', () => {
+  const ctx = nuovo()
+  const p = az<ProgettoVista>(ctx, 'mondo3d.progetto.crea', { nome: 'Torre' })
+  const { forma } = az<{ forma: string }>(ctx, 'mondo3d.forma.aggiungi', { progetto: p.codice, primitiva: 'curvo' })
+  let f = az<ProgettoVista>(ctx, 'mondo3d.progetto.leggi', { progetto: p.codice }).forme[0]
+  assert.deepEqual(f.curva, { angolo: 90, spessore: 0.5 })
+  assert.deepEqual(f.dim, [6, 6, 2.5])
+  f = az<ProgettoVista>(ctx, 'mondo3d.forma.cambia', { progetto: p.codice, forma, curva: { angolo: 360, spessore: 0.8 } }).forme[0]
+  assert.deepEqual(f.curva, { angolo: 360, spessore: 0.8 })
+  assert.throws(() => az(ctx, 'mondo3d.forma.cambia', { progetto: p.codice, forma, curva: { angolo: 5, spessore: 0.8 } }), /angolo/)
+  assert.throws(() => az(ctx, 'mondo3d.forma.cambia', { progetto: p.codice, forma, dim: [1, 1, 2] }), /spessore/, 'il diametro non scende sotto lo spessore')
+  const b = az<{ forma: string }>(ctx, 'mondo3d.forma.aggiungi', { progetto: p.codice, primitiva: 'blocco' }).forma
+  assert.throws(() => az(ctx, 'mondo3d.forma.cambia', { progetto: p.codice, forma: b, curva: { angolo: 90, spessore: 0.5 } }), /solo sul muro curvo/)
+  az(ctx, 'mondo3d.forma.duplica', { progetto: p.codice, forma })
+  const g = az<any>(ctx, 'mondo3d.progetto.gltf', { progetto: p.codice })
+  assert.equal(g.meshes.length, 2, 'i due muri curvi uguali condividono la maglia')
+  assert.deepEqual(g.nodes[1].extras.curva, { angolo: 360, spessore: 0.8 })
+  const pos = g.accessors[g.meshes[0].primitives[0].attributes.POSITION]
+  assert.deepEqual(pos.max.map((x: number) => Math.round(x * 1000) / 1000), [0.5, 0.5, 0.5])
+})
+
 test('rotazioni come in Blender: z di 90° gira x su y', () => {
   const [x, y, z, w] = quaternione([0, 0, 90])
   assert.ok(Math.abs(x) < 1e-9 && Math.abs(y) < 1e-9 && Math.abs(z - Math.SQRT1_2) < 1e-9 && Math.abs(w - Math.SQRT1_2) < 1e-9)

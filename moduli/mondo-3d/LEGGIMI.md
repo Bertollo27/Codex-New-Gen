@@ -16,7 +16,7 @@ procedura di `docs/core.md` (le azioni passano in `server/azioni/`, i tipi in `c
 ## Gradi
 
 1. **Progetto grezzo con proprietà** (fatto): vocabolario delle proprietà con codici fissi `pv-XXXX`, progetti
-   `p3-XXXX` con forme `fo-XXXX` (blocco, cilindro, piano, sfera, cono), Annulla fino a 50 passi, file glTF con le
+   `p3-XXXX` con forme `fo-XXXX` (blocco, cilindro, piano, sfera, cono, muro curvo), Annulla fino a 50 passi, file glTF con le
    proprietà negli «extras» di ogni forma (Blender le importa come proprietà dell'oggetto). Pagina: visore 3D,
    gesti Sposta/Gira/Misura, pannello delle proprietà anche su più forme insieme.
 2. Cottura con Blender (D:\NG-3D): forme sostituite dai modelli di libreria, materiali, luce, pittura e maschere,
@@ -62,7 +62,10 @@ Escono, in `cotture/p3-XXXX/ultima/` (la nuova cuoce in `nuova/` e prende il pos
 Pixel per metro: 100 (150 px per casella da 1,5 m), ridotti se il lato supera 4096 px (Zona e Atlante). Le formule
 sono le stesse della demo delle BM costruite in 3D: avanti = (0, cos e, −sin e), su = (0, sin e, cos e).
 Tempi nel cloud (4 nuclei, 48 campioni): osteria 1200×900 in 19 s, villaggio 4096² in 4,5 min, regione in 2,3 min.
-Non ancora: pittura (pennellata, inchiostro, carta), muri tagliati a 2,2 m, materiali veri al posto dei colori.
+Muri (tipo muro) più alti di 2,2 m: si cuociono tagliati a 2,2 m dal piede, e in cima si vede la sezione (intonaco,
+paramento, cuore). Il **muro curvo** è un tratto di anello: centro in «Posizione», diametro esterno in x e y, altezza
+in z, più angolo (10-360°, da est verso nord prima della rotazione; 360 = torre) e spessore in metri. Il disegno
+del materiale corre lungo la curva e la sezione si misura dai due giri. Non ancora: pittura (pennellata, inchiostro, carta).
 Manifesto di Blender: `installazione/SIS-0005.json` del modulo; passa in `installazione/` di NG quando il modulo
 entra nel core, e il lancio passa dal centralino.
 

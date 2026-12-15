@@ -92,7 +92,7 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   return {
     progetto: p.codice, versione: p.versione, inclinazione: inclinazioneDi(ctx, p.livello), pxm: PXM[p.livello], lato_max: LATO_MAX,
     campioni: CAMPIONI, uscita,
-    forme: p.forme.map((f, i) => ({ id: i + 1, codice: f.codice, nome: f.nome, primitiva: f.primitiva, pos: f.pos, rot: f.rot, dim: f.dim,
+    forme: p.forme.map((f, i) => ({ id: i + 1, codice: f.codice, nome: f.nome, primitiva: f.primitiva, pos: f.pos, rot: f.rot, dim: f.dim, ...(f.curva ? { curva: f.curva } : {}),
       colore: f.colore, strato: f.proprieta.tipo === tetto ? 'tetto' : 'base', materiale: materialeDi(f),
       ...(f.proprieta.tipo === muro && f.dim[2] > TAGLIO ? { taglio: TAGLIO } : {}) })),
   }
