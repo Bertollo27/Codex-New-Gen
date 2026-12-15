@@ -1,0 +1,226 @@
+{
+ "codice": "ms-0009",
+ "nome": "Coperture",
+ "ricetta": "coperture",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "orizzontale",
+  "venatura": "corsi lungo la gronda, pezzi che scendono lungo v",
+  "ripetibile": true,
+  "note": "coppo 20 cm con corso di 36 cm, scandola 16 × 22 cm, lastra d'ardesia 30 × 24 cm"
+ },
+ "dove": {
+  "tipo": [
+   "tetto"
+  ],
+  "materiale": [
+   "tegole",
+   "legno chiaro",
+   "legno scuro",
+   "ardesia"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "forma",
+   "valori": [
+    {
+     "codice": "mv-0121",
+     "nome": "coppi",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "materiale": [
+       "tegole"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0122",
+     "nome": "scandole",
+     "cambia": [
+      "misura",
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno chiaro",
+       "legno scuro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0123",
+     "nome": "lastre d'ardesia",
+     "cambia": [
+      "misura",
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "ardesia"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0124",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione",
+       "trascurato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0125",
+     "nome": "consumato",
+     "cambia": [
+      "rilievo leggero",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0126",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0127",
+     "nome": "bruciato",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0128",
+     "nome": "naturale",
+     "base": true,
+     "cambia": [
+      "colore"
+     ],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0129",
+     "nome": "scura",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0130",
+     "nome": "sbiadita",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "muschio",
+   "valori": [
+    {
+     "codice": "mv-0131",
+     "nome": "nessuno",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0132",
+     "nome": "muschio",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "muschio": [
+     "muschio"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "il muschio non cresce su un tetto bruciato"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}
