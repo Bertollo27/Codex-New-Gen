@@ -38,8 +38,8 @@ test('la situazione si eredita dall\'alto, con l\'origine; le forzature del tavo
   assert.deepEqual(s.meteo, { parola: 'neve', intensita: 80, origine: { da: 'contenitore', entita: regione.codice } })
   assert.deepEqual(s.folla.origine, { da: 'contenitore', entita: taverna.codice })
   assert.deepEqual(s.ordine, { parola: 'vissuto', intensita: null, origine: { da: 'base' } })
-  assert.deepEqual(s.ora.origine, { da: 'tempo' })
-  assert.equal(s.stagione, undefined, 'senza base e senza motore del tempo la stagione non c\'è ancora')
+  assert.deepEqual(s.ora, { parola: 'mattina', intensita: null, origine: { da: 'tempo' } })
+  assert.deepEqual(s.stagione, { parola: 'inverno', intensita: null, origine: { da: 'tempo' } })
   // la città dice altro: vince il contenitore più vicino
   await fai('situazione.scrivi', { entita: citta.codice, asse: 'meteo', parola: 'pioggia' }, c)
   assert.equal((await fai<SituazioneRisolta>('situazione.leggi', { entita: oste.codice }, c)).meteo.parola, 'pioggia')

@@ -221,3 +221,14 @@ export interface Asse { nome: string; parole: string[]; madri: Record<string, st
 export type OrigineSituazione = { da: 'qui' } | { da: 'contenitore'; entita: string } | { da: 'tavolo'; entita: string; forzatura: string } | { da: 'base' } | { da: 'tempo' }
 /** La situazione risolta di un'entità: per asse parola, intensità (0-100, null = media) e origine. */
 export type SituazioneRisolta = Record<string, { parola: string; intensita: number | null; origine: OrigineSituazione }>
+
+// ---------- motore del tempo (15/12/2026, specs/007-motore-tempo) ----------
+/** Un momento del mondo come data leggibile, ricavato dai minuti col calendario della campagna. */
+export interface DataGioco { minuti: number; anno: number; mese: number; nomeMese: string; giorno: number; ora: number; minuto: number; fascia: string; stagione: string }
+/** L'orologio di chi: «mondo» o un PG in differita (un PG senza orologio suo segue il mondo). */
+export interface Orologio { chi: string; data: DataGioco; segueMondo: boolean }
+/** L'anteprima di un passaggio di tempo: quello che succederà, prima di confermare. */
+export interface AnteprimaTempo {
+  chi: string[]; da: DataGioco; a: DataGioco; durata: number; testo: string; genere: string; chiedi: boolean
+  giorni: number; stagioni: string[]; fasce: { tutte: number; prime: { fascia: string; minuti: number }[] }; ganci: { nome: string; testo: string }[]
+}

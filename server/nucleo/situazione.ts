@@ -98,11 +98,20 @@ export function togliAsse(db: DatabaseSync, nome: unknown): Asse[] {
 }
 
 // ---------- situazione ----------
+// Stagione e ora le dà il motore del tempo (per un PG o per il mondo): si iscrive qui, così la scheda non lo conosce.
+let fonteTempo: ((db: DatabaseSync, per: string | null) => Record<string, string>) | null = null
+export function registraFonteTempo(fn: (db: DatabaseSync, per: string | null) => Record<string, string>) {
+  if (fonteTempo) throw new Error('Fonte del tempo già iscritta')
+  fonteTempo = fn
+}
 const valida = (db: DatabaseSync, f: Memoria['forzature'][number]) => riferimentoAttuale(db, f.fine) === f.rif
 
-/** La situazione risolta di un'entità: per ogni asse parola, intensità e origine. */
-export function leggi(db: DatabaseSync, codice: unknown): SituazioneRisolta {
+/** La situazione risolta di un'entità: per ogni asse parola, intensità e origine. Stagione e ora valgono per il PG «per»
+ *  (o per l'entità stessa se è un PG, o per il mondo). */
+export function leggi(db: DatabaseSync, codice: unknown, per?: unknown): SituazioneRisolta {
   const e = anagrafe.leggi(db, codice)
+  const chi = per ? anagrafe.leggi(db, per).codice : e.tipo === 'pg' ? e.codice : null
+  const dalTempo = fonteTempo ? fonteTempo(db, chi) : {}
   const m = memoria(db)
   const idx = anagrafe.indice(db)
   const catena: string[] = []
@@ -119,7 +128,8 @@ export function leggi(db: DatabaseSync, codice: unknown): SituazioneRisolta {
       const s = m.scritte.get(c)?.get(a.nome)
       if (s) { trovato = { ...s, origine: c === e.codice ? { da: 'qui' } : { da: 'contenitore', entita: c } }; break }
     }
-    if (!trovato && a.base) trovato = { parola: a.base, intensita: null, origine: { da: a.fonte ? 'tempo' : 'base' } }
+    if (!trovato && a.fonte && a.parole.includes(dalTempo[a.nome])) trovato = { parola: dalTempo[a.nome], intensita: null, origine: { da: 'tempo' } }
+    if (!trovato && a.base) trovato = { parola: a.base, intensita: null, origine: { da: 'base' } }
     if (trovato) out[a.nome] = trovato
   }
   return out
