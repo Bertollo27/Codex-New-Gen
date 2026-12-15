@@ -5,10 +5,10 @@
 // Un'azione può rispondere subito o con una promessa (il centralino aspetta i servizi): il server attende in ogni caso.
 
 import type { VoceCatalogo } from '../../condiviso/tipi.ts'
-import type { LuogoCentralino } from '../centralino/centralino.ts'
+import type { LuogoAccoglienza } from '../accoglienza/porta.ts'
 
-/** Dove lavorano le azioni: la cartella dei dati (più, solo nelle prove, la chiave della cassaforte e i servizi finti del centralino). */
-export type Contesto = LuogoCentralino
+/** Dove lavorano le azioni: la cartella dei dati (più, solo nelle prove, chiave della cassaforte, servizi finti del centralino, tunnel e porta dei giocatori finti). */
+export type Contesto = LuogoAccoglienza
 export interface Azione extends VoceCatalogo { esegui(ctx: Contesto, dati: unknown): unknown }
 
 export class Errore extends Error {}

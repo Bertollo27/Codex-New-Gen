@@ -142,7 +142,8 @@ export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: strin
 
 // ---------- nucleo: cassaforte e centralino (15/12/2026, specs/001-cassaforte-centralino) ----------
 /** Le spine del centralino: una per tipo di asset, non una per servizio. */
-export type Spina = 'suoni' | 'immagini' | 'modelli-3d'
+/** Le spine: i tipi di asset per la ricerca comune, più la posta (solo spedire). */
+export type Spina = 'suoni' | 'immagini' | 'modelli-3d' | 'posta'
 /** Le licenze ammesse (B12): tutto il resto il server lo scarta. */
 export type Licenza = 'CC0' | 'Pubblico dominio' | 'CC BY 3.0' | 'CC BY 4.0'
 /** Un servizio che il centralino sa chiamare: online (in rete) o locale (un programma sul PC, es. Forge). */
@@ -188,3 +189,18 @@ export interface RegoleMotore {
 }
 /** Un'azione del registro dei motori, annullabile. */
 export interface VoceRegistroMotori { numero: number; quando: string; motore: string; voce: string | null; descrizione: string; annullata: string | null }
+
+// ---------- accoglienza dei giocatori (15/12/2026, specs/004-telefoni-al-tavolo) ----------
+/** Il profilo di un giocatore, legato al PC del master: codice fisso pf-XXXX. */
+export interface ProfiloGiocatore { codice: string; nome: string; email: string | null; creato: string }
+/** Un dispositivo ricordato di un profilo: entra senza riabbinarsi finché nessuno lo toglie. */
+/** confermato false = acceduto da un dispositivo mai visto: aspetta il link della mail. */
+export interface Dispositivo { codice: string; profilo: string; nome: string; confermato: boolean; creato: string; visto: string }
+/** Un invito del master: codice breve, una volta sola, scade in 24 ore. pg null = il PG non c'è ancora. */
+export interface Invito { codice: string; campagna: string; pg: string | null; scade: string }
+/** Le due vie verso il PC del master: la rete di casa (subito) e il tunnel (se scelto). Il dispositivo prova prima casa. */
+export interface Indirizzi { casa: string[]; fuori: string | null }
+/** Lo stato della porta d'accoglienza, acceso e spento da Avvia e Termina sessione. */
+export interface StatoAccoglienza { aperta: boolean; campagna: string | null; indirizzi: Indirizzi; tunnel: { scelto: boolean; problema?: string; link?: string }; seduti: number }
+/** Un legame profilo → PG nella campagna. */
+export interface Partecipante { profilo: string; pg: string | null; creato: string }

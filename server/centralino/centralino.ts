@@ -14,8 +14,10 @@ import { nuovoCodice } from '../nucleo/codici.ts'
 import * as cassaforte from '../nucleo/cassaforte.ts'
 import { credito, licenzaAmmessa, URL_LICENZA } from './licenze.ts'
 import { SERVIZI, type Chiamata, type DefServizio } from './servizi.ts'
+import type { Mail } from './smtp.ts'
 import type { ChiaveCustodita, Connessione, EsitoRicerca, RisultatoRicerca, Scarto, Servizio, Spina, VoceRegistro } from '../../condiviso/tipi.ts'
 
+/** Le spine della ricerca comune (la posta spedisce soltanto). */
 export const SPINE: readonly Spina[] = ['suoni', 'immagini', 'modelli-3d']
 const TEMPO_MASSIMO = 8000
 
@@ -37,7 +39,7 @@ function scriviConnessioni(l: LuogoCentralino, voci: Connessione[]) {
   mkdirSync(dirname(f), { recursive: true })
   writeFileSync(f + '.tmp', JSON.stringify({ voci }, null, 1)); renameSync(f + '.tmp', f)
 }
-function annota(l: LuogoCentralino, operazione: string, connessione: string | null, esito: string) {
+export function annota(l: LuogoCentralino, operazione: string, connessione: string | null, esito: string) {
   const f = fileRegistro(l)
   mkdirSync(dirname(f), { recursive: true })
   appendFileSync(f, JSON.stringify({ quando: adesso(), operazione, connessione, esito } satisfies VoceRegistro) + '\n')
@@ -91,7 +93,7 @@ export function collega(l: LuogoCentralino, d: { servizio?: unknown; nome?: unkn
   const s = trovaServizio(l, d.servizio)
   const voci = leggiConnessioni(l)
   const spine = spineValide(s, d.spine)
-  const indirizzo = s.tipo === 'locale' ? indirizzoValido(d.indirizzo ?? s.indirizzo) : null
+  const indirizzo = s.tipo === 'locale' ? indirizzoValido(d.indirizzo ?? s.indirizzo) : s.leggiIndirizzo ? s.leggiIndirizzo(d.indirizzo) : null
   const valore = s.chiedeChiave ? testoChiave(d.chiave) : null
   const codice = nuovoCodice('cn', voci.map((v) => v.codice))
   const nome = String(d.nome ?? '').trim() || s.nome
@@ -111,8 +113,8 @@ export function cambia(l: LuogoCentralino, d: { codice?: unknown; nome?: unknown
   if (d.accesa !== undefined) { c.accesa = !!d.accesa; cosa.push(c.accesa ? 'accesa' : 'spenta') }
   if (d.spine !== undefined) { c.spine = spineValide(s, d.spine); cosa.push(`spine ${c.spine.join(', ')}`) }
   if (d.indirizzo !== undefined) {
-    if (s.tipo !== 'locale') throw new Errore(`${s.nome} non ha un indirizzo da cambiare`)
-    c.indirizzo = indirizzoValido(d.indirizzo); cosa.push('indirizzo')
+    if (s.tipo !== 'locale' && !s.leggiIndirizzo) throw new Errore(`${s.nome} non ha un indirizzo da cambiare`)
+    c.indirizzo = s.leggiIndirizzo ? s.leggiIndirizzo(d.indirizzo) : indirizzoValido(d.indirizzo); cosa.push('indirizzo')
   }
   if (d.chiave !== undefined) {
     if (!s.chiedeChiave) throw new Errore(`${s.nome} non usa chiavi`)
@@ -253,4 +255,24 @@ export function riprendi(l: LuogoCentralino, d: { servizio?: unknown; id?: unkno
   scriviScarti(l, resto)
   annota(l, 'riprendi', null, `${String(d.servizio)}: ${String(d.id)}`)
   return resto
+}
+
+// ---------- posta (Nico 15/12/2026, specs/004-telefoni-al-tavolo) ----------
+/** C'è una connessione accesa sulla spina della posta? */
+export const postaPronta = (l: LuogoCentralino) => leggiConnessioni(l).some((c) => c.accesa && c.spine.includes('posta') && servizi(l).get(c.servizio)?.invia)
+
+/** Spedisce una mail dalla prima connessione accesa della posta; il registro annota destinatario ed esito, mai il testo. */
+export async function spedisci(l: LuogoCentralino, mail: Mail): Promise<string> {
+  const c = leggiConnessioni(l).find((x) => x.accesa && x.spine.includes('posta') && servizi(l).get(x.servizio)?.invia)
+  if (!c) throw new Errore('Nessuna posta collegata: collegala dalle Connessioni')
+  const s = trovaServizio(l, c.servizio)
+  let chiave: string | null = null
+  let esito: string
+  try {
+    esito = await conTempo({ ...l, tempoMassimo: l.tempoMassimo ?? 20_000 }, (segnale) => { const ch = chiamata(l, c, '', 'posta', segnale); chiave = ch.chiave; return s.invia!(ch, mail) })
+  } catch (e) { esito = `errore: ${copri((e as Error).message, chiave)}` }
+  ricorda(l, c.codice, esito)
+  annota(l, 'spedisci', c.codice, esito)
+  if (esito.startsWith('errore: ')) throw new Errore(`La mail non è partita: ${esito.slice(8)}`)
+  return esito
 }
