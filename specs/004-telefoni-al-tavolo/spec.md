@@ -40,4 +40,5 @@ Quando il master apre il tavolo, i dispositivi dei profili legati lo vedono e ci
 - [DA CHIARIRE 2] Dove vivono i profili: in un servizio online comune già adesso, o per ora sul PC del master.
 - [DA CHIARIRE 3] Giocatori a distanza da subito, o per ora solo nella stessa rete di casa.
 - [DA CHIARIRE 4] Più PG dello stesso profilo nella stessa campagna; più dispositivi dello stesso profilo insieme.
+- [DA CHIARIRE 6] Strada fra telefoni e PC del master. Proposta: il server del master è il «server temporaneo» che si apre col tavolo; una rubrica online minima (profili, legami, indirizzo del tavolo aperto) fa trovare il tavolo; in casa collegamento diretto da subito; da fuori collegamento diretto WebRTC, con un ponte che inoltra solo quando il diretto non riesce. Il collo di bottiglia del Codex di prima erano i calcoli di presentazione sul PC, non la strada (A19-A28: il PC manda solo differenze, ogni dispositivo disegna da sé).
 - [DA CHIARIRE 5] Cosa resta sul telefono a tavolo chiuso e cosa si sincronizza quando si riapre.
