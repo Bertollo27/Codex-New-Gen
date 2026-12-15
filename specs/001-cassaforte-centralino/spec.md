@@ -7,7 +7,7 @@
 
 > A34: «Chiavi, accessi e sicurezza stanno solo nel cuore principale: è il centralino. Un ambiente protetto custodisce le informazioni sensibili. Un registro tiene connessioni, chiavi e permessi dei vari account. I collegamenti passano tutti dal centralino: servizi online e programmi locali (Forge e gli altri moduli). Ci sono spine per tipo di asset (per esempio suoni, modelli 3D, immagini), non una per servizio, con una ricerca comune a parole chiave e tag. Ogni editor usa la spina del suo tipo. Nessun editor tiene chiavi proprie, e le chiavi non escono mai verso front, telefoni o file del repository.»
 >
-> B12: licenze ammesse CC0, pubblico dominio e CC BY 3.0/4.0, con i crediti generati in automatico.
+> B12: licenze ammesse CC0, pubblico dominio e CC BY 2.5/3.0/4.0, con i crediti generati in automatico.
 
 ## Scenari d'uso
 

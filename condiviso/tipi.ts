@@ -145,7 +145,7 @@ export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: strin
 /** Le spine: i tipi di asset per la ricerca comune, più la posta (solo spedire). */
 export type Spina = 'suoni' | 'spartiti' | 'immagini' | 'modelli-3d' | 'posta'
 /** Le licenze ammesse (B12): tutto il resto il server lo scarta. */
-export type Licenza = 'CC0' | 'Pubblico dominio' | 'CC BY 3.0' | 'CC BY 4.0'
+export type Licenza = 'CC0' | 'Pubblico dominio' | 'CC BY 2.5' | 'CC BY 3.0' | 'CC BY 4.0'
 /** Un servizio che il centralino sa chiamare: online (in rete) o locale (un programma sul PC, es. Forge). */
 export interface Servizio { id: string; nome: string; tipo: 'online' | 'locale'; spine: Spina[]; chiedeChiave: boolean; indirizzo?: string; cerca: boolean }
 /** Una chiave custodita nella cassaforte, come la vede chi sta fuori dal server: mai il valore. */

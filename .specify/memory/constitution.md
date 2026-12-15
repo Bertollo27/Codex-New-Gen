@@ -1,5 +1,6 @@
 <!--
 Rapporto di allineamento
+- Versione: 1.1.0 → 1.1.1 (15/12/2026): ammessa anche la CC BY 2.5 (B12, scelta di Nico).
 - Versione: 1.0.0 → 1.1.0 (15/12/2026): aggiunta in «Dati, asset e chiamate» la regola del centralino (A34, B12).
 - Versione: modello vuoto → 1.0.0 (prima stesura, 14/12/2026)
 - Principi: ripresi da CLAUDE.md e docs/metodo.md, nessuna regola nuova.
@@ -60,7 +61,7 @@ cambiato.
 - Mai nel repository mappe o immagini ufficiali (Wizards of the Coast, Mike Schley, AideDD).
 - Chiavi e collegamenti solo dal centralino del nucleo: le chiavi stanno nella cassaforte e non escono
   mai verso pagine, telefoni, registro o file del repository; asset esterni solo CC0, pubblico dominio,
-  CC BY 3.0/4.0, con il credito (Nico 15/12/2026, regole A34 e B12).
+  CC BY 2.5/3.0/4.0, con il credito (Nico 15/12/2026, regole A34 e B12).
 
 ## Flusso di lavoro
 
@@ -78,4 +79,4 @@ versione (maggiore: principio tolto o ribaltato; minore: principio o sezione agg
 correzione: parole più chiare). I comandi `/speckit-plan` e `/speckit-analyze` controllano ogni
 piano contro questi principi; una violazione va giustificata nel piano o il piano si cambia.
 
-**Versione**: 1.1.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-15
+**Versione**: 1.1.1 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-15

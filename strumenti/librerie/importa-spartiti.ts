@@ -5,7 +5,7 @@
 // - le schede .rdf di Mutopia (titolo, compositore, stile, licenza, file MIDI);
 // - altrimenti ogni file MIDI o MusicXML, con la licenza della raccolta.
 // La licenza si controlla BRANO PER BRANO (quella del brano vince su quella della raccolta): fuori tutto ciò che non è
-// CC0, pubblico dominio o CC BY 3.0/4.0. Scrive indice-spartiti.json, che il centralino usa per «Spartiti scaricati».
+// CC0, pubblico dominio o CC BY 2.5/3.0/4.0. Scrive indice-spartiti.json, che il centralino usa per «Spartiti scaricati».
 // Non archivia niente: i brani entrano nella libreria uno alla volta, scelti dal master nella ricerca.
 
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs'
