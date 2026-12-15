@@ -9,7 +9,7 @@ import { Icona } from '../Icona.tsx'
 import { Guida, Nota } from '../Guida.tsx'
 import { Strumenti, Spartiti, Direttore } from './Orchestra.tsx'
 import { Effetti, Momenti } from './Strati.tsx'
-import type { Revisione, StratoSuono, Suono } from '../../../condiviso/tipi.ts'
+import type { NotaProva, Revisione, StratoSuono, Suono } from '../../../condiviso/tipi.ts'
 
 type Linguetta = 'strumenti' | 'spartiti' | 'direttore' | 'effetti' | 'momenti' | 'crediti'
 const ZONE: { nome: string; linguette: [Linguetta, string][] }[] = [
@@ -35,6 +35,27 @@ export function suona(url: string | null, semitoni = 0, fine?: () => void) {
   inCorso = a
 }
 export const ferma = () => inCorso?.pause()
+
+// il test dello strumento: suona le note del brano di prova all'ora giusta, ognuna col suo volume e il suo
+// spostamento, e la chiude con una sfumatura breve (niente schiocchi). «ogni» dice quale nota sta suonando.
+let prova: { timer: ReturnType<typeof setTimeout>[]; audio: HTMLAudioElement[] } | null = null
+export function fermaProva() { prova?.timer.forEach(clearTimeout); prova?.audio.forEach((a) => a.pause()); prova = null }
+export function suonaProva(note: NotaProva[], ogni: (n: NotaProva | null) => void) {
+  fermaProva()
+  const p: NonNullable<typeof prova> = { timer: [], audio: [] }
+  prova = p
+  for (const n of note) p.timer.push(setTimeout(() => {
+    ogni(n)
+    if (!n.anteprima) return
+    const a = new Audio(n.anteprima)
+    a.preservesPitch = false; a.playbackRate = 2 ** (n.semitoni / 12); a.volume = n.forza
+    a.play().catch(() => {})
+    p.audio.push(a)
+    for (let i = 1; i <= 4; i++) p.timer.push(setTimeout(() => { a.volume = n.forza * (1 - i / 4); if (i === 4) a.pause() }, n.durata * 1000 + i * 30))
+  }, n.inizio * 1000))
+  const ultima = note.at(-1)
+  p.timer.push(setTimeout(() => { ogni(null); if (prova === p) prova = null }, ((ultima?.inizio ?? 0) + (ultima?.durata ?? 0)) * 1000 + 300))
+}
 
 export function EditorSuono({ avvisa }: { avvisa: (t: string) => void }) {
   const [s, setS] = useState<Suono | null>(null)

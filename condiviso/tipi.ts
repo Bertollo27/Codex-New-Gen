@@ -244,6 +244,10 @@ export type FamigliaStrumento = 'archi' | 'legni' | 'ottoni' | 'percussioni' | '
 export interface PezzoStrumento { codice: string; nota: number; nome: string; anteprima: string | null; credito: Credito; revisione: Revisione }
 /** Per ogni nota dell'estensione: campione vero, trasportato da un vicino (al massimo 3 semitoni) o buco. */
 export interface NotaCoperta { nota: number; nome: string; stato: 'vero' | 'trasp' | 'buco'; pezzo: string | null; semitoni: number }
+/** Una nota del brano di prova: quando parte e quanto dura (secondi), quanto forte (0-1), da quale campione e con quanti semitoni di spostamento. */
+export interface NotaProva { nota: number; nome: string; inizio: number; durata: number; forza: number; anteprima: string | null; semitoni: number; parte: string }
+/** Il test dello strumento: lo stesso brano universale per tutti, trasportato nell'estensione dello strumento. */
+export interface ProvaStrumento { strumento: string; note: NotaProva[]; durata: number; buchi: number }
 export interface Strumento { codice: string; nome: string; parole: string; famiglia: FamigliaStrumento; estensione: [number, number]; pezzi: PezzoStrumento[]; copertura: NotaCoperta[] }
 export type ColoreMusica = 'rustico' | 'naturale' | 'sacro' | 'arcano' | 'marziale' | 'nobile' | 'cupo'
 export type RuoloSpartito = 'melodia' | 'accordi' | 'basso' | 'percussioni' | 'tappeto' | 'contrappunto'

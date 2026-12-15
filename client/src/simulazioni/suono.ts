@@ -8,7 +8,7 @@
 import { simula, Errore, type Banco } from './catalogo.ts'
 import type {
   Brano, CartaSonora, Clima, ColoreMusica, Credito, Direttore, EffettoSonoro, FamigliaStrumento, FasePassaggio, Licenza, Manopola,
-  MomentoClou, NotaCoperta, ProfiloDirettore, Revisione, RisultatoRicerca, RuoloSpartito, Specificita, Spartito, Strumento, StratoSuono, Suono, TagScena,
+  MomentoClou, NotaCoperta, NotaProva, ProfiloDirettore, ProvaStrumento, Revisione, RisultatoRicerca, RuoloSpartito, Specificita, Spartito, Strumento, StratoSuono, Suono, TagScena,
 } from '../../../condiviso/tipi.ts'
 
 type StatoSuono = Omit<Suono, 'crediti' | 'tagScena' | 'strumenti'> & { strumenti: Omit<Strumento, 'copertura'>[]; conta: Record<string, number> }
@@ -242,6 +242,55 @@ simula({
     st.pezzi.push({ codice: codice(s, 'p'), nota, nome: nomeNota(nota), anteprima, credito: c, revisione: nuovaRevisione() })
     st.pezzi.sort((a, b2) => a.nota - b2.nota)
     return fatto(b, s)
+  },
+})
+// IL TEST DELLO STRUMENTO (Nico 15/12): un brano universale, sempre uguale, trasportato nell'estensione di ogni
+// strumento: scala lenta, note lunghe piano e forte, staccato, frase cantabile, estremi. Le percussioni hanno la
+// variante a colpi. Si sentono subito i campioni stonati, troppo spostati o di volume diverso.
+// [semitoni sopra la tonica, in Do maggiore; durata in secondi; forza 0-1]
+const PARTI: [string, [number, number, number][]][] = [
+  ['Scala lenta', [0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0].map((g) => [g, 0.5, 0.6])],
+  ['Note lunghe piano e forte', [[0, 1.6, 0.25], [0, 1.6, 0.95], [7, 1.6, 0.25], [7, 1.6, 0.95], [12, 1.6, 0.25], [12, 1.6, 0.95]]],
+  ['Staccato', [0, 4, 7, 12, 7, 4, 0, 4, 7, 12, 7, 4, 0].map((g) => [g, 0.22, 0.8])],
+  ['Frase cantabile', [[4, 0.5, 0.55], [5, 0.5, 0.6], [7, 1, 0.7], [9, 0.5, 0.75], [7, 0.5, 0.7], [5, 0.5, 0.6], [4, 1, 0.55], [2, 1, 0.5], [4, 0.5, 0.55], [2, 0.5, 0.5], [0, 1, 0.5], [-1, 0.5, 0.45], [0, 1.6, 0.4]]],
+]
+const COLPI: [number, number][] = [[0.25, 0.95], [0.25, 0.35], [0.25, 0.6], [0.25, 0.35], [0.5, 0.95], [0.5, 0.5], [0.25, 0.3], [0.25, 0.3], [0.25, 0.6], [0.25, 0.9], [1, 0.95]]
+export function provaStrumento(st: Strumento): ProvaStrumento {
+  const [lo, hi] = st.estensione
+  const coperte = st.copertura.filter((n) => n.stato !== 'buco').map((n) => n.nota)
+  const note: NotaProva[] = []
+  let t = 0
+  const metti = (nota: number, durata: number, forza: number, parte: string) => {
+    const c = st.copertura.find((n) => n.nota === nota), p = c?.pezzo ? st.pezzi.find((x) => x.codice === c.pezzo) : undefined
+    note.push({ nota, nome: nomeNota(nota), inizio: Math.round(t * 100) / 100, durata, forza, anteprima: p?.anteprima ?? null, semitoni: p ? c!.semitoni : 0, parte })
+    t += durata
+  }
+  if (st.famiglia === 'percussioni') {
+    const altezze = coperte.length ? coperte : [lo]
+    COLPI.forEach(([d, f], i) => metti(altezze[i % altezze.length], d, f, 'Colpi'))
+    for (const n of altezze) metti(n, 0.6, 0.7, 'Ogni suono')
+  } else {
+    // la tonica: il Do che mette l'ottava di prova al centro dell'estensione; se l'estensione è più corta, la nota più bassa
+    const dentro = (n: number) => Math.min(hi, Math.max(lo, n))
+    const centro = (lo + hi) / 2 - 6
+    let tonica = lo
+    for (let n = lo + 1; n + 12 <= hi; n++) if (n % 12 === 0 && (tonica === lo || Math.abs(n - centro) < Math.abs(tonica - centro))) tonica = n
+    for (const [parte, frasi] of PARTI) for (const [g, d, f] of frasi) {
+      let n = tonica + g
+      while (n > hi) n -= 12
+      while (n < lo) n += 12
+      metti(dentro(n), d, f, parte)
+    }
+    if (coperte.length) { metti(coperte[0], 1.2, 0.7, 'Estremi'); metti(coperte.at(-1)!, 1.2, 0.7, 'Estremi') }
+  }
+  return { strumento: st.codice, note, durata: Math.round(t * 100) / 100, buchi: note.filter((n) => !n.anteprima).length }
+}
+simula({
+  nome: 'suono.strumento.prova', area, descrizione: 'Il test dello strumento: lo stesso brano universale (scala, note lunghe piano e forte, staccato, frase cantabile, estremi; colpi per le percussioni) trasportato nella sua estensione: { strumento }',
+  esegui: async (b, d) => {
+    const st = vista(await leggi(b)).strumenti.find((x) => x.codice === oggetto(d).strumento)
+    if (!st) throw new Errore('Strumento sconosciuto')
+    return provaStrumento(st)
   },
 })
 simula({

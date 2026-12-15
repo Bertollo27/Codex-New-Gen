@@ -343,6 +343,8 @@ a.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline-flex
 .su-tastiera button.nero { height: 48px; min-width: 14px; filter: brightness(.7); }
 .su-tastiera .vero { background: var(--vero); } .su-tastiera .trasp { background: var(--trasp); } .su-tastiera .buco { background: var(--buco); }
 .su-tastiera button:disabled { opacity: 1; cursor: default; }
+.su-tastiera button.in-prova { outline: 3px solid var(--accento); outline-offset: -3px; filter: brightness(1.25); }
+.su-prova { align-items: center; margin: 6px 0; flex-wrap: wrap; }
 .su-tabella { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
 .su-tabella th, .su-tabella td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--linea); vertical-align: top; }
 .su-rev { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--rev); border: 1px solid var(--rev); border-radius: 10px; padding: 2px 4px 2px 8px; }
