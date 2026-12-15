@@ -14,7 +14,8 @@ const RADICE = join(import.meta.dirname, '..', 'client', 'src')
 const SIMULAZIONI = join(RADICE, 'simulazioni')
 const PONTE = join(RADICE, 'server.ts')
 const CONDIVISO = join(import.meta.dirname, '..', 'condiviso')
-const LIBRERIE_AMMESSE = new Set(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime'])
+// opensheetmusicdisplay (BSD-3): disegna le partiture MusicXML, un rigo per strumento (Nico 15/12: la partitura è la base dell'ambiente musicale)
+const LIBRERIE_AMMESSE = new Set(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'opensheetmusicdisplay'])
 
 function file(d: string): string[] {
   return readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? file(p) : /\.(ts|tsx)$/.test(n) ? [p] : [] })

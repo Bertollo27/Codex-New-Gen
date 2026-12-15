@@ -4,7 +4,9 @@
   "private": true,
   "description": "Codex New Gen: il programma per creare e condurre campagne, rifatto da zero.",
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "node --watch server/avvio.ts & vite --config client/vite.config.ts",
     "build": "vite build --config client/vite.config.ts",
@@ -13,6 +15,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "opensheetmusicdisplay": "^3.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
