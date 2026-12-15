@@ -153,7 +153,8 @@ function credito(r: unknown): { credito: Credito; anteprima: string | null; tito
     credito: { autore: String(x.autore ?? 'sconosciuto'), titolo: String(x.titolo), fonte: String(x.fonte ?? ''), licenza: x.licenza as Licenza, urlLicenza: String(x.urlLicenza ?? ''), servizio: String(x.servizio), id: String(x.id), modificato: false },
   }
 }
-const giaPreso = (s: StatoSuono, c: Credito) => [...s.strumenti.flatMap((st) => st.pezzi), ...s.effetti, ...s.brani].some((a) => a.credito.servizio === c.servizio && a.credito.id === c.id)
+// un bocciato è fuori dalla libreria: lo stesso file può rientrare altrove (es. il clavicembalo tolto dall'Arpa)
+const giaPreso = (s: StatoSuono, c: Credito) => [...s.strumenti.flatMap((st) => st.pezzi), ...s.effetti, ...s.brani].some((a) => a.revisione.stato !== 'bocciato' && a.credito.servizio === c.servizio && a.credito.id === c.id)
 const intensita = (x: unknown, base: number) => tondo(stretto(x, 0, 100, base))
 
 // ---------- il direttore ----------

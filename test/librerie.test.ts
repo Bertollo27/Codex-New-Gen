@@ -44,3 +44,39 @@ test('la ricerca nell\'indice premia chi ha più parole, e si serve solo audio d
   assert.match(await librerie.prova({ parole: '', spina: 'suoni', chiave: null, indirizzo: d, fetch, segnale: new AbortController().signal }), /2 note in 1 pacchetti/)
   assert.throws(() => librerie.leggiIndirizzo!('relativa/x'), /non trovata/)
 })
+
+test('l\'importatore mette l\'arpa nell\'Arpa e il clavicembalo nel Clavicembalo, e boccia i campioni che la regola ora esclude', async () => {
+  const { execFileSync } = await import('node:child_process')
+  const { readFileSync } = await import('node:fs')
+  const radice = mkdtempSync(join(tmpdir(), 'ng-importa-'))
+  const lib = join(radice, 'suoni'), dati = join(radice, 'dati')
+  const pacchetto = (nome: string, strumenti: Record<string, number[]>) => {
+    mkdirSync(join(lib, nome), { recursive: true })
+    writeFileSync(join(lib, nome, 'pacchetto.json'), JSON.stringify({ nome, autore: 'Ada', licenza: 'https://creativecommons.org/licenses/by/4.0/', fonte: 'https://x' }))
+    for (const [s, note] of Object.entries(strumenti)) {
+      writeFileSync(join(lib, nome, `${s}.sfz`), note.map((n) => `<region> sample=${s}-${n}.wav key=${n}`).join('\n'))
+      for (const n of note) writeFileSync(join(lib, nome, `${s}-${n}.wav`), '')
+    }
+  }
+  pacchetto('vcsl', { 'Harpsichord Sus': [48, 60, 72], 'Tubular Glockenspiel': [72, 84] })
+  pacchetto('ethereal', { 'Harp Sus': [48, 60, 72, 84] })
+  // un'Arpa composta col clavicembalo, come faceva la regola di prima
+  const { eseguiSimulata } = await import('../client/src/simulazioni/catalogo.ts')
+  await import('../client/src/simulazioni/indice.ts')
+  mkdirSync(join(dati, 'banco'), { recursive: true })
+  const f = (k: string) => join(dati, 'banco', `${k}.json`)
+  const banco = { leggi: async (k: string) => { try { return JSON.parse(readFileSync(f(k), 'utf8')) } catch { return null } }, scrivi: async (k: string, v: unknown) => writeFileSync(f(k), JSON.stringify(v)) }
+  let s = await eseguiSimulata(banco, 'suono.leggi', null) as { strumenti: { codice: string; nome: string; pezzi: { credito: { id: string }; revisione: { stato: string } }[] }[] }
+  const arpa = s.strumenti.find((x) => x.nome === 'Arpa')!
+  s = await eseguiSimulata(banco, 'suono.strumento.crea', { nome: 'Glockenspiel', famiglia: 'percussioni', da: 72, a: 108 }) as typeof s
+  const glock = s.strumenti.find((x) => x.nome === 'Glockenspiel')!
+  await eseguiSimulata(banco, 'suono.strumento.aggiungi', { strumento: glock.codice, nota: 84, risultato: { id: 'vcsl/Tubular Glockenspiel-84.wav', titolo: 'Tubular · Do6', autore: 'Ada', licenza: 'CC BY 4.0', urlLicenza: '', fonte: 'https://x', anteprima: null, tag: [], credito: '', connessione: '', servizio: 'librerie' } })
+  await eseguiSimulata(banco, 'suono.strumento.aggiungi', { strumento: arpa.codice, nota: 60, risultato: { id: 'vcsl/Harpsichord Sus-60.wav', titolo: 'Harpsichord · Do4', autore: 'Ada', licenza: 'CC BY 4.0', urlLicenza: '', fonte: 'https://x', anteprima: null, tag: [], credito: '', connessione: '', servizio: 'librerie' } })
+  const uscita = execFileSync(process.execPath, ['--no-warnings', 'strumenti/librerie/importa.ts', lib, dati], { encoding: 'utf8' })
+  assert.match(uscita, /Arpa: 4 note da «ethereal\/Harp Sus\.sfz», 1 bocciate perché ora escluse/)
+  assert.match(uscita, /Clavicembalo: 3 note da «vcsl\/Harpsichord Sus\.sfz»/)
+  assert.match(uscita, /Glockenspiel: nessun pacchetto \(1 note bocciate perché ora escluse\)/)
+  s = await eseguiSimulata(banco, 'suono.leggi', null) as typeof s
+  const pezzi = s.strumenti.find((x) => x.nome === 'Arpa')!.pezzi
+  assert.equal(pezzi.find((p) => p.credito.id.includes('Harpsichord'))!.revisione.stato, 'bocciato')
+})
