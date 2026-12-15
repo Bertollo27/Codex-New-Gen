@@ -212,3 +212,12 @@ export interface Amici { amici: ProfiloPubblico[]; ricevute: ProfiloPubblico[]; 
 export interface AttivitaProfilo { quando: string; cosa: string }
 /** La pagina del profilo personale: tutto quello che serve alla pagina, in una risposta. */
 export interface PaginaProfilo { profilo: ProfiloGiocatore; dispositivi: Dispositivo[]; partite: { campagna: string; pg: { codice: string; nome: string }[] }[]; amici: Amici; attivita: AttivitaProfilo[] }
+
+// ---------- scheda delle variabili (15/12/2026, specs/006-scheda-variabili) ----------
+/** Un asse del vocabolario: le sue parole, le madri delle parole figlie (temporale → pioggia), la parola di base.
+ *  fonte «tempo»: lo dà il motore del tempo (stagione, ora), non si scrive a mano. */
+export interface Asse { nome: string; parole: string[]; madri: Record<string, string>; base: string | null; fonte: 'tempo' | null }
+/** Da dove viene una parola della situazione. */
+export type OrigineSituazione = { da: 'qui' } | { da: 'contenitore'; entita: string } | { da: 'tavolo'; entita: string; forzatura: string } | { da: 'base' } | { da: 'tempo' }
+/** La situazione risolta di un'entità: per asse parola, intensità (0-100, null = media) e origine. */
+export type SituazioneRisolta = Record<string, { parola: string; intensita: number | null; origine: OrigineSituazione }>

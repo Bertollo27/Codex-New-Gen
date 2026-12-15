@@ -46,7 +46,8 @@ export function registraScadenza(fine: string, riferimento: (db: DatabaseSync) =
   SCADENZE.set(fine, riferimento)
 }
 export const scadenze = () => ['mano', ...SCADENZE.keys()]
-function riferimentoAttuale(db: DatabaseSync, fine: string): string | null {
+/** Il riferimento attuale di una scadenza ("" per «mano»), o null se adesso non c'è. */
+export function riferimentoAttuale(db: DatabaseSync, fine: string): string | null {
   if (fine === 'mano') return ''
   const f = SCADENZE.get(fine)
   return f ? f(db) : null
@@ -119,21 +120,30 @@ export function regola<T>(db: DatabaseSync, id: string, percorso: string, voce?:
 }
 
 // ---------- scritture, tutte nel registro ----------
-type Tabella = 'mondo_regole' | 'mondo_profili' | 'mondo_ritocchi' | 'gioco_ritocchi'
-const CHIAVI: Record<Tabella, string[]> = { mondo_regole: ['motore'], mondo_profili: ['codice'], mondo_ritocchi: ['motore', 'voce', 'percorso'], gioco_ritocchi: ['codice'] }
-type Riga = Record<string, string | number>
+// Le tabelle che passano dal registro: quelle del nucleo, più quelle che altri moduli iscrivono (registraTabella)
+// con le loro colonne chiave e, se tengono una memoria, come dimenticarla dopo un cambio.
+type Tabella = string
+const CHIAVI = new Map<Tabella, { chiavi: string[]; alCambio?: (db: DatabaseSync) => void }>([
+  ['mondo_regole', { chiavi: ['motore'] }], ['mondo_profili', { chiavi: ['codice'] }], ['mondo_ritocchi', { chiavi: ['motore', 'voce', 'percorso'] }], ['gioco_ritocchi', { chiavi: ['codice'] }],
+])
+export function registraTabella(nome: string, chiavi: string[], alCambio?: (db: DatabaseSync) => void) {
+  if (CHIAVI.has(nome)) throw new Error(`Tabella già iscritta: ${nome}`)
+  CHIAVI.set(nome, { chiavi, alCambio })
+}
+const chiaviDi = (t: Tabella) => CHIAVI.get(t)!.chiavi
+export type Riga = Record<string, string | number | null>
 interface Cambio { tabella: Tabella; chiave: (string | number)[]; prima: Riga | null; dopo: Riga | null }
 
 function leggiRiga(db: DatabaseSync, t: Tabella, chiave: (string | number)[]): Riga | null {
-  return (db.prepare(`SELECT * FROM ${t} WHERE ${CHIAVI[t].map((c) => `${c} = ?`).join(' AND ')}`).get(...chiave) as Riga | undefined) ?? null
+  return (db.prepare(`SELECT * FROM ${t} WHERE ${chiaviDi(t).map((c) => `${c} = ?`).join(' AND ')}`).get(...chiave) as Riga | undefined) ?? null
 }
 function scriviRiga(db: DatabaseSync, t: Tabella, chiave: (string | number)[], riga: Riga | null) {
-  db.prepare(`DELETE FROM ${t} WHERE ${CHIAVI[t].map((c) => `${c} = ?`).join(' AND ')}`).run(...chiave)
+  db.prepare(`DELETE FROM ${t} WHERE ${chiaviDi(t).map((c) => `${c} = ?`).join(' AND ')}`).run(...chiave)
   if (riga) db.prepare(`INSERT INTO ${t} (${Object.keys(riga).join(', ')}) VALUES (${Object.keys(riga).map(() => '?').join(', ')})`).run(...Object.values(riga))
 }
 
-/** Fa i cambi in una transazione e li annota come un'azione sola del registro. */
-function cambia(db: DatabaseSync, motoreId: string, voce: string | null, descrizione: string, righe: { tabella: Tabella; chiave: (string | number)[]; dopo: Riga | null }[]) {
+/** Fa i cambi in una transazione e li annota come un'azione sola del registro (motore = chi cambia: un motore o un modulo del nucleo). */
+export function cambia(db: DatabaseSync, motoreId: string, voce: string | null, descrizione: string, righe: { tabella: Tabella; chiave: (string | number)[]; dopo: Riga | null }[]) {
   db.exec('BEGIN')
   try {
     const cambi: Cambio[] = righe.map((r) => {
@@ -145,6 +155,7 @@ function cambia(db: DatabaseSync, motoreId: string, voce: string | null, descriz
     db.exec('COMMIT')
   } catch (e) { db.exec('ROLLBACK'); throw e }
   dimentica(db, motoreId)
+  for (const t of new Set(righe.map((r) => r.tabella))) CHIAVI.get(t)!.alCambio?.(db)
 }
 
 const rigaRegole = (id: string, scelte: Record<string, string>, ritocchi: Record<string, unknown>): Riga => ({ motore: id, scelte: JSON.stringify(scelte), ritocchi: JSON.stringify(ritocchi) })
@@ -253,7 +264,7 @@ export function ritoccoVeloce(db: DatabaseSync, d: { motore?: unknown; voce?: un
 export function togliVeloce(db: DatabaseSync, d: { codice?: unknown }) {
   const r = leggiRiga(db, 'gioco_ritocchi', [String(d.codice ?? '')])
   if (!r || r.tolto) throw new Errore(`Ritocco sconosciuto: ${String(d.codice)}`)
-  cambia(db, String(r.motore), String(r.voce) || null, `${r.percorso} torna al programma`, [{ tabella: 'gioco_ritocchi', chiave: [r.codice], dopo: { ...r, tolto: 1 } }])
+  cambia(db, String(r.motore), String(r.voce) || null, `${r.percorso} torna al programma`, [{ tabella: 'gioco_ritocchi', chiave: [String(r.codice)], dopo: { ...r, tolto: 1 } }])
   return regoleDi(db, r.motore, { voce: r.voce || undefined })
 }
 
@@ -279,5 +290,5 @@ export function annulla(db: DatabaseSync, d: { numero?: unknown }) {
   if (cambiate.length) throw new Errore('Dopo questa azione le stesse regole sono cambiate ancora: annulla prima i cambi più recenti')
   cambia(db, r.motore, r.voce || null, `Annulla: ${r.descrizione}`, [...cambi].reverse().map((c) => ({ tabella: c.tabella, chiave: c.chiave, dopo: c.prima })))
   db.prepare('UPDATE mondo_registro SET annullata = ? WHERE numero = ?').run(new Date().toISOString(), r.numero)
-  return regoleDi(db, r.motore, { voce: r.voce || undefined })
+  return MOTORI.has(r.motore) ? regoleDi(db, r.motore, { voce: r.voce || undefined }) : true
 }
