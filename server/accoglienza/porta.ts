@@ -13,7 +13,7 @@ import * as rubrica from './rubrica.ts'
 import * as partecipanti from './partecipanti.ts'
 import * as tunnel from '../centralino/tunnel.ts'
 import { postaPronta, spedisci } from '../centralino/centralino.ts'
-import type { Dispositivo, Indirizzi, StatoAccoglienza, VoceCatalogo } from '../../condiviso/tipi.ts'
+import type { Dispositivo, Indirizzi, PaginaProfilo, StatoAccoglienza, VoceCatalogo } from '../../condiviso/tipi.ts'
 
 /** Dove lavora l'accoglienza: i dati, il tunnel (finto nelle prove), la porta e la rete (nelle prove: porta 0, solo questo PC). */
 export interface LuogoAccoglienza extends tunnel.LuogoTunnel { portaGiocatori?: number; reteGiocatori?: string }
@@ -36,7 +36,7 @@ export function stato(l: LuogoAccoglienza): StatoAccoglienza {
   const t: StatoAccoglienza['tunnel'] = { scelto: rubrica.tunnelScelto(l) }
   if (sessione?.problema) t.problema = sessione.problema
   if (sessione?.link) t.link = sessione.link
-  return { aperta: !!sessione, campagna: sessione?.campagna ?? null, indirizzi: indirizzi(l), tunnel: t, seduti: sessione?.seduti.size ?? 0 }
+  return { aperta: !!sessione, campagna: sessione?.campagna ?? null, porta: sessione?.porta ?? null, indirizzi: indirizzi(l), tunnel: t, seduti: sessione?.seduti.size ?? 0 }
 }
 
 // ---------- le azioni dei giocatori (solo queste passano dalla porta d'accoglienza) ----------
@@ -47,12 +47,14 @@ const azione = (a: AzioneGiocatore) => AZIONI.set(a.nome, a)
 
 azione({ nome: 'giocatore.entra', area, conGettone: false, descrizione: 'Primo ingresso con un invito del master: { invito, nome, parola, email?, dispositivo? } → gettone del dispositivo, profilo, indirizzi', esegui(l, d) {
   const r = rubrica.usaInvito(l, d)
-  partecipanti.lega(campagna(l.dati, r.invito.campagna), r.profilo.codice, r.invito.pg)
+  rubrica.annota(l, r.profilo.codice, `Entrato con un invito dal dispositivo «${r.dispositivo.nome}»`)
+  partecipanti.lega(l, r.invito.campagna, r.profilo.codice, r.invito.pg)
   return { gettone: r.gettone, dispositivo: r.dispositivo, profilo: r.profilo, campagna: r.invito.campagna, indirizzi: indirizzi(l) }
 } })
 azione({ nome: 'giocatore.accedi', area, conGettone: false, descrizione: 'Accesso da un dispositivo nuovo col nome e la parola del profilo: { nome, parola, dispositivo? }; se il profilo ha un\'email il dispositivo aspetta il link della mail', async esegui(l, d) {
   const posta = postaPronta(l)
   const r = rubrica.accedi(l, d, posta)
+  rubrica.annota(l, r.profilo.codice, `Accesso da un dispositivo nuovo («${r.dispositivo.nome}»)${r.dispositivo.confermato ? '' : ', in attesa della mail'}`)
   if (r.conferma && r.profilo.email) {
     await spedisci(l, { a: r.profilo.email, oggetto: 'Conferma il nuovo dispositivo', testo: [
       `Ciao ${r.profilo.nome},`, '', `qualcuno è entrato nel tuo profilo da un dispositivo nuovo («${r.dispositivo.nome}»).`,
@@ -74,12 +76,40 @@ azione({ nome: 'giocatore.siedi', area, conGettone: true, descrizione: 'Entra al
   const pg = partecipanti.pgDi(db, chi!.profilo).find((e) => e.codice === d.pg)
   if (!pg) throw new Errore('Questo PG non è tuo')
   s.seduti.set(chi!.codice, pg.codice)
+  rubrica.annota(l, chi!.profilo, `Al tavolo di ${s.campagna} come ${pg.nome}`)
   return anagrafe.leggi(db, pg.codice)
 } })
 azione({ nome: 'giocatore.esci', area, conGettone: true, descrizione: 'Toglie questo dispositivo dal profilo: il suo gettone non apre più', esegui(l, _d, chi) {
   sessione?.seduti.delete(chi!.codice)
+  rubrica.annota(l, chi!.profilo, `Tolto il dispositivo «${chi!.nome}»`)
   return rubrica.dimentica(l, chi!.codice)
 } })
+
+// ---------- profilo e amici (Nico 15/12/2026, specs/005-profili-amici) ----------
+azione({ nome: 'giocatore.registra', area, conGettone: false, descrizione: 'Crea un profilo senza invito e ricorda il dispositivo: { nome, parola, email?, dispositivo? }', esegui(l, d) {
+  const r = rubrica.registra(l, d)
+  rubrica.annota(l, r.profilo.codice, `Profilo creato dal dispositivo «${r.dispositivo.nome}»`)
+  return { ...r, indirizzi: indirizzi(l) }
+} })
+azione({ nome: 'giocatore.profilo', area, conGettone: true, descrizione: 'La pagina del profilo personale: profilo, dispositivi, partite coi PG, amici e richieste, ultime attività', esegui(l, _d, chi) {
+  const codice = chi!.profilo
+  return {
+    profilo: rubrica.profilo(l, codice), dispositivi: rubrica.dispositiviDi(l, codice),
+    partite: rubrica.partiteDi(l, codice).map((c) => ({ campagna: c, pg: partecipanti.pgDi(campagna(l.dati, c), codice).map((e) => ({ codice: e.codice, nome: e.nome })) })),
+    amici: rubrica.amici(l, codice), attivita: rubrica.attivita(l, codice),
+  } satisfies PaginaProfilo
+} })
+azione({ nome: 'giocatore.modifica', area, conGettone: true, descrizione: 'Cambia il proprio profilo: { nome?, email?, presentazione?, parola? + vecchia }', esegui(l, d, chi) {
+  const p = rubrica.modifica(l, chi!.profilo, d)
+  rubrica.annota(l, chi!.profilo, `Profilo cambiato (${Object.keys(d).filter((k) => k !== 'vecchia').join(', ') || 'niente'})`)
+  return p
+} })
+azione({ nome: 'giocatore.amici', area, conGettone: true, descrizione: 'I miei amici e le richieste ricevute e mandate', esegui: (l, _d, chi) => rubrica.amici(l, chi!.profilo) })
+azione({ nome: 'giocatore.amici.proposti', area, conGettone: true, descrizione: 'I giocatori con cui condivido almeno una partita e non sono ancora amici', esegui: (l, _d, chi) => rubrica.proposti(l, chi!.profilo) })
+azione({ nome: 'giocatore.amici.cerca', area, conGettone: true, descrizione: 'Cerca i profili per nome: { testo }', esegui: (l, d, chi) => rubrica.cercaProfili(l, chi!.profilo, d.testo) })
+azione({ nome: 'giocatore.amici.chiedi', area, conGettone: true, descrizione: 'Chiede l\'amicizia a un profilo (se l\'aveva già chiesta lui, si diventa amici): { profilo }', esegui: (l, d, chi) => rubrica.chiediAmicizia(l, chi!.profilo, d.profilo) })
+azione({ nome: 'giocatore.amici.accetta', area, conGettone: true, descrizione: 'Accetta una richiesta d\'amicizia ricevuta: { profilo }', esegui: (l, d, chi) => rubrica.accettaAmicizia(l, chi!.profilo, d.profilo) })
+azione({ nome: 'giocatore.amici.togli', area, conGettone: true, descrizione: 'Rifiuta una richiesta, ritira la propria o toglie un amico: { profilo }', esegui: (l, d, chi) => rubrica.togliAmicizia(l, chi!.profilo, d.profilo) })
 
 export const catalogoGiocatore = (): VoceCatalogo[] => [...AZIONI.values()].map(({ nome, descrizione, area }) => ({ nome, descrizione, area }))
 
@@ -122,7 +152,7 @@ function apriServer(l: LuogoAccoglienza): Server {
     try {
       if (url.pathname === '/api/catalogo' && req.method === 'GET') return json(200, catalogoGiocatore())
       const c = /^\/conferma\/([\w-]{20,100})$/.exec(url.pathname)
-      if (c && req.method === 'GET') { rubrica.conferma(l, c[1]); return testo(200, 'Dispositivo confermato: torna al Codex, sei dentro.') }
+      if (c && req.method === 'GET') { const dv = rubrica.conferma(l, c[1]); rubrica.annota(l, dv.profilo, `Confermato dalla mail il dispositivo «${dv.nome}»`); return testo(200, 'Dispositivo confermato: torna al Codex, sei dentro.') }
       if (url.pathname === '/api/giocatore' && req.method === 'POST') {
         const r = JSON.parse(await corpo(req) || '{}') as { nome?: unknown; dati?: unknown }
         const gettone = /^Bearer (\S+)$/.exec(req.headers.authorization ?? '')?.[1] ?? null

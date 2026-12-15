@@ -192,7 +192,7 @@ export interface VoceRegistroMotori { numero: number; quando: string; motore: st
 
 // ---------- accoglienza dei giocatori (15/12/2026, specs/004-telefoni-al-tavolo) ----------
 /** Il profilo di un giocatore, legato al PC del master: codice fisso pf-XXXX. */
-export interface ProfiloGiocatore { codice: string; nome: string; email: string | null; creato: string }
+export interface ProfiloGiocatore { codice: string; nome: string; email: string | null; presentazione: string; creato: string }
 /** Un dispositivo ricordato di un profilo: entra senza riabbinarsi finché nessuno lo toglie. */
 /** confermato false = acceduto da un dispositivo mai visto: aspetta il link della mail. */
 export interface Dispositivo { codice: string; profilo: string; nome: string; confermato: boolean; creato: string; visto: string }
@@ -201,6 +201,14 @@ export interface Invito { codice: string; campagna: string; pg: string | null; s
 /** Le due vie verso il PC del master: la rete di casa (subito) e il tunnel (se scelto). Il dispositivo prova prima casa. */
 export interface Indirizzi { casa: string[]; fuori: string | null }
 /** Lo stato della porta d'accoglienza, acceso e spento da Avvia e Termina sessione. */
-export interface StatoAccoglienza { aperta: boolean; campagna: string | null; indirizzi: Indirizzi; tunnel: { scelto: boolean; problema?: string; link?: string }; seduti: number }
+export interface StatoAccoglienza { aperta: boolean; campagna: string | null; porta: number | null; indirizzi: Indirizzi; tunnel: { scelto: boolean; problema?: string; link?: string }; seduti: number }
 /** Un legame profilo → PG nella campagna. */
 export interface Partecipante { profilo: string; pg: string | null; creato: string }
+/** Un altro profilo come lo vede un giocatore: solo nome e presentazione. */
+export interface ProfiloPubblico { codice: string; nome: string; presentazione: string }
+/** Gli amici di un profilo e le richieste in sospeso. */
+export interface Amici { amici: ProfiloPubblico[]; ricevute: ProfiloPubblico[]; mandate: ProfiloPubblico[] }
+/** Una riga del registro delle attività di un profilo. */
+export interface AttivitaProfilo { quando: string; cosa: string }
+/** La pagina del profilo personale: tutto quello che serve alla pagina, in una risposta. */
+export interface PaginaProfilo { profilo: ProfiloGiocatore; dispositivi: Dispositivo[]; partite: { campagna: string; pg: { codice: string; nome: string }[] }[]; amici: Amici; attivita: AttivitaProfilo[] }
