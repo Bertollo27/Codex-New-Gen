@@ -10,7 +10,7 @@
 
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs'
 import { join, relative, basename, extname, resolve, sep, dirname } from 'node:path'
-import { FILE_INDICE_SPARTITI, FORMATI, leggiMidi, leggiMusicXml, leggiRdfMutopia, type VoceSpartito } from '../../server/centralino/spartiti.ts'
+import { FILE_INDICE_SPARTITI, FORMATI, leggiMidi, leggiMusicXml, leggiRdfMutopia, tagDa, type VoceSpartito } from '../../server/centralino/spartiti.ts'
 import { licenzaAmmessa } from '../../server/centralino/licenze.ts'
 
 const [cartellaArg] = process.argv.slice(2)
@@ -22,19 +22,6 @@ interface Brano { file: string; titolo?: string; autore?: string; licenza?: stri
 const tutti = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? tutti(p) : [p] })
 const rel = (f: string) => relative(CARTELLA, f).split(sep).join('/')
 
-/** Le parole delle fonti (stile, titolo, tag) tradotte nei tag della libreria: epoca, genere, forma. */
-const PAROLE: [RegExp, string[]][] = [
-  [/\bmedi(a)?eval\b|medioev/i, ['medievale']], [/renaissance|rinasc/i, ['rinascimentale']], [/baroque|barocc/i, ['barocco']],
-  [/\bfolk\b|traditional|tradizional|popolar/i, ['popolare']],
-  [/estampie|istampitta|saltarell|pavan|galliard|gagliard|bran(s)?le|basse ?danse|allemand|courant|corrente|volta\b|gavott|bourr[ée]e|minuet|minuett|jig\b|giga\b|reel\b|hornpipe|dance|danza|danse|tanz|ronde\b|tourdion|morisc/i, ['danza']],
-  [/\bsong\b|\bsongs\b|\blied\b|lieder|chanson|canzon|canto|ballad|ballata|carol\b|villancico|frottol|madrigal/i, ['canto']],
-  [/hymn|inno\b|chant|psalm|salmo|mass\b|messa\b|motet|mottett|kyrie|gloria\b|sacred|sacro|cantiga/i, ['sacro']],
-  [/\bmarch\b|marcia|marche\b/i, ['marcia']],
-]
-function tagDa(...testi: (string | undefined)[]): string[] {
-  const t = testi.filter(Boolean).join(' ')
-  return [...new Set(PAROLE.flatMap(([re, tag]) => (re.test(t) ? tag : [])))]
-}
 const titoloDalFile = (f: string) => basename(f, extname(f)).replace(/[_-]+/g, ' ').trim()
 function datiFile(f: string): Pick<VoceSpartito, 'metro' | 'tonalita'> & { titolo: string | null; autore: string | null } {
   const ext = extname(f).toLowerCase()

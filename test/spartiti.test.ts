@@ -79,11 +79,46 @@ test('l\'importatore indicizza le raccolte brano per brano, la ricerca li trova 
     assert.equal(x.libreria, 'spartiti'); assert.match(x.codice, /^sp-/)
     assert.equal(`${x.cartella}/${x.nome}.${x.estensione}`, 'spartiti/danze/branle-de-bourgogne.mid')
     assert.equal(x.revisione.stato, 'in revisione'); assert.equal(x.credito?.licenza, 'Pubblico dominio')
-    assert.ok(x.tag.includes('rinascimentale') && x.tag.includes('re minore'))
+    assert.ok(x.tag.includes('rinascimentale') && x.tag.includes('mutopia') && x.tag.includes('3 quarti') && x.tag.includes('re minore'))
     assert.ok(existsSync(join(dati, 'librerie', 'spartiti', 'danze', 'branle-de-bourgogne.mid')))
     assert.equal((await fai<Asset>('spartito.archivia', { id: r.risultati[0].id })).codice, x.codice)
     assert.equal((await fai<Asset[]>('asset.elenco', { libreria: 'spartiti' })).length, 1)
     await assert.rejects(fai('spartito.archivia', { id: 'pdmx/b.mid' }), /non trovato/)
     await assert.rejects(fai('spartito.archivia', { id: '../fuori.mid' }), /non trovato/)
+  } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
+})
+
+test('Wikimedia Commons: la ricerca online dà MIDI con l\'ascolto e scarta lo ShareAlike; «Scarica» ricontrolla la fonte e salva il file', async () => {
+  const radice = mkdtempSync(join(tmpdir(), 'ng-commons-'))
+  const pagina = (titolo: string, licenza: string) => ({
+    title: `File:${titolo}.mid`,
+    imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/${titolo}.mid`, descriptionurl: `https://commons.wikimedia.org/wiki/File:${titolo}.mid`,
+      extmetadata: { LicenseShortName: { value: licenza }, Artist: { value: '<a href="x">Anonimo</a> (XIV sec.)' }, ImageDescription: { value: 'Medieval dance from a manuscript' } } }],
+  })
+  const chiamate: string[] = []
+  const rete = (async (u: string | URL) => {
+    const url = String(u); chiamate.push(url)
+    if (url.startsWith('https://upload.wikimedia.org/')) return new Response(midi())
+    const q = new URL(url).searchParams
+    const pagine = q.get('titles') ? [pagina('Saltarello', 'Public domain')] : [pagina('Saltarello', 'Public domain'), pagina('Lamento', 'CC BY-SA 4.0'), pagina('Trotto', 'CC BY 4.0')]
+    return Response.json({ query: { pages: pagine } })
+  }) as typeof fetch
+  const ctx = { dati: join(radice, 'dati'), chiaveCassaforte: join(radice, 'fuori', 'chiave'), fetch: rete }
+  const fai = async <T>(nome: string, x: unknown = null) => await esegui(ctx, nome, x) as T
+  try {
+    const c = await fai<{ codice: string }>('centralino.collega', { servizio: 'wikimedia' })
+    const r = await fai<EsitoRicerca>('centralino.cerca', { spina: 'spartiti', parole: 'saltarello' })
+    assert.match(new URL(chiamate[0]).searchParams.get('gsrsearch')!, /^filemime:audio\/midi saltarello$/)
+    assert.deepEqual(r.risultati.map((x) => [x.titolo, x.licenza]), [['Saltarello', 'Pubblico dominio'], ['Trotto', 'CC BY 4.0']])
+    assert.equal(r.risultati[0].anteprima, 'https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Saltarello.mid/Saltarello.mid.mp3')
+    assert.equal(r.risultati[0].autore, 'Anonimo (XIV sec.)')
+    assert.deepEqual(r.risultati[0].tag, ['medievale', 'danza'])
+    const x = await fai<Asset>('spartito.archivia', { id: r.risultati[0].id, connessione: c.codice })
+    assert.equal(`${x.cartella}/${x.nome}.${x.estensione}`, 'spartiti/danze/saltarello.mid')
+    assert.equal(x.fonte, 'wikimedia:File:Saltarello.mid')
+    assert.equal(x.credito?.servizio, 'Wikimedia Commons')
+    assert.ok(x.tag.includes('3 quarti') && x.tag.includes('re minore'))
+    assert.ok(existsSync(join(ctx.dati, 'librerie', 'spartiti', 'danze', 'saltarello.mid')))
+    assert.equal((await fai<Asset>('spartito.archivia', { id: r.risultati[0].id, connessione: c.codice })).codice, x.codice)
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
 })
