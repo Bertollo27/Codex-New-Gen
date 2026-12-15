@@ -7,8 +7,9 @@ import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
 import { ArchivioSpartiti } from './ArchivioSpartiti.tsx'
 import { Nota, Freccia } from '../Guida.tsx'
-import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
-import type { ColoreMusica, FamigliaStrumento, Manopola, ProfiloDirettore, RuoloSpartito, Spartito, Strumento } from '../../../condiviso/tipi.ts'
+import { suona, suonaProva, fermaProva, TagRevisione, type Ponte } from './EditorSuono.tsx'
+import { azione } from '../server.ts'
+import type { ColoreMusica, FamigliaStrumento, NotaProva, ProvaStrumento, Manopola, ProfiloDirettore, RuoloSpartito, Spartito, Strumento } from '../../../condiviso/tipi.ts'
 
 const FAMIGLIE: [FamigliaStrumento, string][] = [['archi', 'Archi'], ['legni', 'Legni'], ['ottoni', 'Ottoni'], ['percussioni', 'Percussioni'], ['pizzico', 'A pizzico'], ['tastiere', 'Tastiere'], ['voci', 'Voci']]
 const STATO_NOTA = { vero: 'campione vero', trasp: 'trasportato', buco: 'buco' }
@@ -16,6 +17,16 @@ const STATO_NOTA = { vero: 'campione vero', trasp: 'trasportato', buco: 'buco' }
 export function Strumenti({ s, fai, avvisa }: Ponte) {
   const [scelto, setScelto] = useState(s.strumenti[0]?.codice ?? '')
   const [cerca, setCerca] = useState(false)
+  const [inProva, setInProva] = useState<NotaProva | null>(null)
+  const [buchi, setBuchi] = useState<number | null>(null)
+  useEffect(() => () => fermaProva(), [])
+  useEffect(() => { fermaProva(); setInProva(null); setBuchi(null) }, [scelto])
+  const provaLo = async (codice: string) => {
+    try {
+      const p = await azione<ProvaStrumento>('suono.strumento.prova', { strumento: codice })
+      setBuchi(p.buchi); suonaProva(p.note, setInProva)
+    } catch (e) { avvisa((e as Error).message) }
+  }
   const [nuovo, setNuovo] = useState<{ nome: string; famiglia: FamigliaStrumento; parole: string } | null>(null)
   const st = s.strumenti.find((x) => x.codice === scelto)
   const conta = (x: Strumento) => x.copertura.filter((n) => n.stato !== 'buco').length
@@ -38,17 +49,23 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
       <h2>{st.nome} <small className="ng-tenue">{st.codice} · {st.copertura[0]?.nome}–{st.copertura.at(-1)?.nome}</small></h2>
       <p className="ng-tenue">Ogni nota viene da un campione: verde = campione vero, giallo = trasportato da un vicino (fino a 3 semitoni), rosso = buco. Tocca un tasto per sentirlo.</p>
       <Nota n={3} titolo="La tastiera della copertura">Ogni tasto è una nota dell'estensione. Verde: c'è il campione di quella nota. Giallo: si usa il campione vicino, spostato fino a 3 semitoni. Rosso: buco, serve un campione. Tocca un tasto per sentirlo.</Nota>
+      <div className="ng-riga su-prova">
+        {inProva ? <button type="button" aria-pressed="true" onClick={() => { fermaProva(); setInProva(null) }}>■ Ferma la prova</button>
+          : <button type="button" onClick={() => provaLo(st.codice)}><Icona codice="gi-2766" /> Prova lo strumento</button>}
+        <span className="ng-tenue" aria-live="polite">{inProva ? `${inProva.parte} · ${inProva.nome}${inProva.anteprima ? '' : ' (buco: non suona)'}` : buchi ? `L'ultima prova ha trovato ${buchi} note senza campione.` : 'Lo stesso brano per ogni strumento: scala, note lunghe piano e forte, staccato, frase cantabile, estremi.'}</span>
+        <Nota n={4} titolo="Il test dello strumento">«Prova lo strumento» gli fa suonare un brano universale, sempre uguale, spostato nella sua estensione: scala lenta, note lunghe piano e forte, staccato, una frase cantabile e le note estreme (le percussioni fanno una serie di colpi). Il tasto che suona si accende: così si sente subito un campione stonato, spostato troppo o con un volume diverso dagli altri.</Nota>
+      </div>
       <div className="su-tastiera" role="group" aria-label={`Tastiera di ${st.nome}`}>
         {st.copertura.map((n) => {
           const p = st.pezzi.find((x) => x.codice === n.pezzo)
-          return <button key={n.nota} type="button" className={`${n.stato}${n.nome.includes('#') ? ' nero' : ''}`} title={`${n.nome}: ${STATO_NOTA[n.stato]}`} disabled={!p}
+          return <button key={n.nota} type="button" className={`${n.stato}${n.nome.includes('#') ? ' nero' : ''}${inProva?.nota === n.nota ? ' in-prova' : ''}`} title={`${n.nome}: ${STATO_NOTA[n.stato]}`} disabled={!p}
             onClick={() => p && suona(p.anteprima, n.semitoni)}><span>{n.nome.startsWith('Do') && !n.nome.includes('#') ? n.nome : ''}</span></button>
         })}
       </div>
       <div className="ng-riga"><button type="button" onClick={() => setCerca(true)}><Icona codice="gi-2289" /> Cerca campioni di {st.nome.toLowerCase()}</button>
-        <Nota n={4} titolo="Cercare e aggiungere campioni">La ricerca chiede alle connessioni accese (Freesound, Openverse) solo suoni con licenze ammesse. Prima ascolti, poi «Aggiungi»: il campione va su questo strumento, sulla nota letta dal titolo o su quella che scegli. Se nessuna connessione è accesa, si apre il riquadro Connessioni.</Nota>
+        <Nota n={5} titolo="Cercare e aggiungere campioni">La ricerca chiede alle connessioni accese (Freesound, Openverse) solo suoni con licenze ammesse. Prima ascolti, poi «Aggiungi»: il campione va su questo strumento, sulla nota letta dal titolo o su quella che scegli. Se nessuna connessione è accesa, si apre il riquadro Connessioni.</Nota>
         <Freccia testo="cerca" /><Freccia testo="ascolta" /><Freccia testo="aggiungi" /><Freccia testo="in revisione" /></div>
-      <Nota n={5} titolo="Revisione dei campioni">Ogni campione nuovo entra «in revisione» e si usa subito. Pollice su o giù (il giù chiede perché): al decimo voto decide la maggioranza; 5 a 5 è pareggio e la strada pulsa finché non decidi tu. «Approva» e «Boccia» decidono subito.</Nota>
+      <Nota n={6} titolo="Revisione dei campioni">Ogni campione nuovo entra «in revisione» e si usa subito. Pollice su o giù (il giù chiede perché): al decimo voto decide la maggioranza; 5 a 5 è pareggio e la strada pulsa finché non decidi tu. «Approva» e «Boccia» decidono subito.</Nota>
       <table className="su-tabella"><thead><tr><th>Nota</th><th>Campione</th><th>Licenza</th><th></th><th>Revisione</th></tr></thead><tbody>
         {st.pezzi.map((p) => <tr key={p.codice}><td>{p.nome}</td><td>{p.credito.titolo}<br /><small className="ng-tenue">{p.credito.autore} · {p.codice}</small></td><td>{p.credito.licenza}</td>
           <td><button type="button" className="mini" onClick={() => suona(p.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button></td>

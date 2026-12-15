@@ -105,3 +105,31 @@ test('spartiti: i ruoli vogliono strumenti della libreria', async () => {
   const n = s.spartiti.at(-1)!
   assert.equal(n.codice, 'sp_0006'); assert.deepEqual(n.clima.umore, [-40, 20]); assert.deepEqual(n.clima.colori, ['arcano'])
 })
+
+test('il test dello strumento è lo stesso brano per tutti, spostato nell\'estensione, coi buchi contati', async () => {
+  const b = bancoInMemoria()
+  let s = await fai(b, 'suono.leggi')
+  const violino = s.strumenti[0]
+  const prova = async (codice: string) => await eseguiSimulata(b, 'suono.strumento.prova', { strumento: codice }) as import('../condiviso/tipi.ts').ProvaStrumento
+  // senza campioni: tutte le note sono buchi, ma il brano c'è ed è dentro l'estensione
+  const vuoto = await prova(violino.codice)
+  assert.ok(vuoto.note.length > 40)
+  assert.equal(vuoto.buchi, vuoto.note.length)
+  assert.ok(vuoto.note.every((n) => n.nota >= violino.estensione[0] && n.nota <= violino.estensione[1]))
+  assert.deepEqual([...new Set(vuoto.note.map((n) => n.parte))], ['Scala lenta', 'Note lunghe piano e forte', 'Staccato', 'Frase cantabile'])
+  // un campione sul Do: la tonica suona, le note vicine spostate dal campione, le lontane restano buchi
+  const tonica = vuoto.note[0].nota
+  s = await fai(b, 'suono.strumento.aggiungi', { strumento: violino.codice, nota: tonica, risultato: risultato('do', 'violin C') })
+  const p = await prova(violino.codice)
+  assert.equal(p.note[0].anteprima, 'https://esempio/x.mp3'); assert.equal(p.note[0].semitoni, 0)
+  assert.equal(p.note[1].semitoni, 2)
+  assert.ok(p.buchi > 0 && p.buchi < p.note.length)
+  assert.deepEqual(p.note.slice(-2).map((n) => [n.parte, n.nota]), [['Estremi', tonica - 3], ['Estremi', tonica + 3]])
+  // forte e piano sulle note lunghe, tempi crescenti
+  const lunghe = p.note.filter((n) => n.parte === 'Note lunghe piano e forte')
+  assert.deepEqual(lunghe.map((n) => n.forza), [0.25, 0.95, 0.25, 0.95, 0.25, 0.95])
+  assert.ok(p.note.every((n, i) => i === 0 || n.inizio >= p.note[i - 1].inizio))
+  // le percussioni fanno i colpi
+  const timpani = s.strumenti.find((x) => x.famiglia === 'percussioni')!
+  assert.equal((await prova(timpani.codice)).note[0].parte, 'Colpi')
+})
