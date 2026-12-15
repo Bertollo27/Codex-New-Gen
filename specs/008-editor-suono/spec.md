@@ -30,6 +30,7 @@ La ricerca passa dal centralino (spina «suoni»): prima l'anteprima, poi Aggiun
 ## Aggiunta del 15/12: librerie scaricate
 - **RF-07** Servizio locale «Librerie scaricate» del centralino (spina suoni): una cartella del PC con un pacchetto per sottocartella (`pacchetto.json` con nome, autore, licenza, fonte); la ricerca legge `indice-suoni.json` e risponde una nota alla volta; l'ascolto passa da `/api/libreria`, che serve solo audio di quella cartella.
 - **RF-08** `strumenti/librerie/importa.ts`: legge gli SFZ dei pacchetti con licenza ammessa, scrive l'indice e compone gli strumenti dell'orchestra (suono tenuto, estensione più ampia, una nota per campione a velocità media), tutto in revisione.
+- **RF-09** Archivio degli spartiti (Nico 15/12): spina «spartiti» e servizio locale «Spartiti scaricati» (`indice-spartiti.json`); `strumenti/librerie/importa-spartiti.ts` legge le raccolte (brani.json, schede RDF di Mutopia o file MIDI/MusicXML) con la licenza controllata brano per brano, e ne ricava metro, tonalità e tag di epoca e genere. «Archivia» (`spartito.archivia`, azione vera) copia il brano in `dati/librerie/spartiti/<genere>/` e lo registra nell'anagrafe comune (libreria `spartiti`, codici `sp-`), in revisione e col credito; lo stesso brano non entra due volte. Si scarica da `/api/asset`. I tag del clima arrivano col vocabolario dei mood (DO7) quando Nico lo approva.
 
 ## Fuori da questa specifica
 - Analisi tecnica e accoglienza automatica dei campioni (RV8, ST8: in attesa di Nico).

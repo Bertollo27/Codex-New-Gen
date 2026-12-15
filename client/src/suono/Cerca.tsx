@@ -1,18 +1,19 @@
-// La RICERCA di asset sonori da dentro il programma (RV1): chiede al centralino (spina «suoni»), che interroga le
+// La RICERCA di asset sonori da dentro il programma (RV1): chiede al centralino (spina «suoni» o «spartiti»), che interroga le
 // connessioni accese e tiene solo le licenze ammesse. Prima si ascolta l'anteprima, poi Aggiungi (entra in revisione),
-// Scarta (solo per questa ricerca) o Scarta per sempre (non torna più in nessuna ricerca).
+// Scarta (solo per questa ricerca) o Scarta per sempre (non torna più in nessuna ricerca). Gli spartiti non hanno
+// ancora un ascolto (arriva quando li suona l'orchestra): si aggiungono senza.
 
 import { useEffect, useState } from 'react'
 import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { suona, ferma } from './EditorSuono.tsx'
 import { Connessioni } from '../Connessioni.tsx'
-import type { EsitoRicerca, RisultatoRicerca } from '../../../condiviso/tipi.ts'
+import type { EsitoRicerca, RisultatoRicerca, Spina } from '../../../condiviso/tipi.ts'
 
 export interface CampoScelta { etichetta: string; vuoto: string; opzioni: { valore: string; nome: string }[] }
 
-export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, avvisa, campo, etichetta = 'Aggiungi' }: {
-  titolo: string; parole: string; categorie?: string[]; etichetta?: string; campo?: CampoScelta
+export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, avvisa, campo, etichetta = 'Aggiungi', spina = 'suoni' }: {
+  titolo: string; spina?: Spina; parole: string; categorie?: string[]; etichetta?: string; campo?: CampoScelta
   aggiungi: (r: RisultatoRicerca, valore: string) => Promise<boolean>; chiudi: () => void; avvisa: (t: string) => void
 }) {
   const [parole, setParole] = useState(iniziali)
@@ -26,7 +27,7 @@ export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, a
   const cerca = async (testo = parole) => {
     if (!testo.trim()) return
     setCerco(true); setVia(new Set())
-    try { setEsito(await azione<EsitoRicerca>('centralino.cerca', { spina: 'suoni', parole: testo })) } catch (e) { avvisa((e as Error).message) }
+    try { setEsito(await azione<EsitoRicerca>('centralino.cerca', { spina, parole: testo })) } catch (e) { avvisa((e as Error).message) }
     setCerco(false)
   }
   const togli = (r: RisultatoRicerca) => setVia(new Set(via).add(chiave(r)))
@@ -45,17 +46,17 @@ export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, a
         <button type="submit" disabled={cerco}><Icona codice="gi-2289" /> {cerco ? 'Cerco…' : 'Cerca'}</button>
       </form>
       {categorie && <div className="su-chip">{categorie.map((c) => <button key={c} type="button" className="mini" onClick={() => { setParole(c); cerca(c) }}>{c}</button>)}</div>}
-      <p className="ng-tenue">Solo CC0, pubblico dominio e CC BY 3.0/4.0, col credito. Ascolta prima di aggiungere.</p>
+      <p className="ng-tenue">Solo CC0, pubblico dominio e CC BY 3.0/4.0, col credito.{spina === 'suoni' ? ' Ascolta prima di aggiungere.' : ''}</p>
       <p className="su-fonti">{esito?.fonti.map((f) => <span key={f.connessione} className={f.esito}>{f.nome}: {f.esito === 'ok' ? `${f.quanti}` : f.messaggio ?? 'errore'}</span>)}
-        {esito && !esito.fonti.length && <span className="errore">Nessuna connessione accesa per i suoni.</span>}
+        {esito && !esito.fonti.length && <span className="errore">Nessuna connessione accesa per {spina === 'suoni' ? 'i suoni' : 'gli spartiti'}.</span>}
         <button type="button" className="mini" aria-expanded={connessioni || (!!esito && !esito.fonti.length)} onClick={() => setConnessioni(!connessioni)}>Connessioni</button></p>
-      {(connessioni || (esito && !esito.fonti.length)) && <Connessioni spina="suoni" avvisa={avvisa} cambiate={() => cerca()} />}
+      {(connessioni || (esito && !esito.fonti.length)) && <Connessioni spina={spina} avvisa={avvisa} cambiate={() => cerca()} />}
       <ul className="su-risultati">
         {visibili.map((r) => {
-          const k = chiave(r), sentito = sentiti.has(k)
+          const k = chiave(r), sentito = sentiti.has(k) || spina !== 'suoni'
           return <li key={k}>
-            <button type="button" className="mini" disabled={!r.anteprima} onClick={() => { suona(r.anteprima); setSentiti(new Set(sentiti).add(k)) }} title="Ascolta l'anteprima"><Icona codice="gi-2766" /> Ascolta</button>
-            <span className="su-ris-testo"><b>{r.titolo}</b><small>{r.autore} · {r.licenza} · {r.servizio}</small></span>
+            {spina === 'suoni' && <button type="button" className="mini" disabled={!r.anteprima} onClick={() => { suona(r.anteprima); setSentiti(new Set(sentiti).add(k)) }} title="Ascolta l'anteprima"><Icona codice="gi-2766" /> Ascolta</button>}
+            <span className="su-ris-testo"><b>{r.titolo}</b><small>{r.autore} · {r.licenza} · {r.servizio}{spina === 'spartiti' && r.tag.length ? ` · ${r.tag.join(', ')}` : ''}</small></span>
             {campo && <label className="su-campo">{campo.etichetta}<select value={valori[k] ?? ''} onChange={(e) => setValori({ ...valori, [k]: e.target.value })}>
               <option value="">{campo.vuoto}</option>{campo.opzioni.map((o) => <option key={o.valore} value={o.valore}>{o.nome}</option>)}</select></label>}
             <button type="button" disabled={!sentito} title={sentito ? undefined : 'Prima ascolta l\'anteprima'} onClick={async () => { if (await aggiungi(r, valori[k] ?? '')) togli(r) }}>{etichetta}</button>

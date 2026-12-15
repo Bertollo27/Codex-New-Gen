@@ -70,13 +70,22 @@ export function leggiSfz(file: string, leggi: (f: string) => string = (f) => rea
 }
 
 // ---------- il servizio del centralino ----------
-let cache: { file: string; quando: number; voci: VoceIndice[] } | null = null
-export function leggiIndice(cartella: string): VoceIndice[] {
-  const file = join(cartella, FILE_INDICE)
-  if (!existsSync(file)) throw new Error(`nella cartella manca ${FILE_INDICE}: va importata`)
-  const quando = statSync(file).mtimeMs
-  if (cache?.file !== file || cache.quando !== quando) cache = { file, quando, voci: JSON.parse(readFileSync(file, 'utf8')) as VoceIndice[] }
-  return cache.voci
+const cache = new Map<string, { quando: number; voci: unknown[] }>()
+/** Le voci dell'indice di una cartella scaricata, rilette solo quando il file cambia (suoni e spartiti). */
+export function leggiIndice<T = VoceIndice>(cartella: string, nomeFile = FILE_INDICE): T[] {
+  const file = join(cartella, nomeFile)
+  if (!existsSync(file)) throw new Error(`nella cartella manca ${nomeFile}: va importata`)
+  const quando = statSync(file).mtimeMs, gia = cache.get(file)
+  if (gia?.quando === quando) return gia.voci as T[]
+  const voci = JSON.parse(readFileSync(file, 'utf8')) as T[]
+  cache.set(file, { quando, voci })
+  return voci
+}
+/** Una cartella assoluta che esiste: l'indirizzo dei servizi delle cartelle scaricate. */
+export function cartellaValida(x: unknown, cosa: string): string {
+  const cartella = String(x ?? '').trim()
+  if (!isAbsolute(cartella) || !existsSync(cartella) || !statSync(cartella).isDirectory()) throw new Errore(`Cartella ${cosa} non trovata: ${cartella || '(vuota)'}`)
+  return cartella
 }
 /** La ricerca nell'indice: vince chi ha più parole in comune (nome, strumento, pacchetto, tag); al massimo 80 note. */
 export function cercaNellIndice(voci: VoceIndice[], parole: string): RisultatoGrezzo[] {
@@ -95,11 +104,7 @@ export function fileDaServire(cartella: string, id: string): string | null {
 
 export const librerie: DefServizio = {
   id: 'librerie', nome: 'Librerie scaricate', tipo: 'locale', spine: ['suoni'], chiedeChiave: false,
-  leggiIndirizzo(x) {
-    const cartella = String(x ?? '').trim()
-    if (!isAbsolute(cartella) || !existsSync(cartella) || !statSync(cartella).isDirectory()) throw new Errore(`Cartella delle librerie non trovata: ${cartella || '(vuota)'}`)
-    return cartella
-  },
+  leggiIndirizzo: (x) => cartellaValida(x, 'delle librerie'),
   async cerca(c) { return cercaNellIndice(leggiIndice(c.indirizzo ?? ''), c.parole) },
   async prova(c) { const v = leggiIndice(c.indirizzo ?? ''); return `risponde (${v.length} note in ${new Set(v.map((x) => x.pacchetto)).size} pacchetti)` },
 }

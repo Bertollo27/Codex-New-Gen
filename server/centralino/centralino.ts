@@ -18,7 +18,7 @@ import type { Mail } from './smtp.ts'
 import type { ChiaveCustodita, Connessione, EsitoRicerca, RisultatoRicerca, Scarto, Servizio, Spina, VoceRegistro } from '../../condiviso/tipi.ts'
 
 /** Le spine della ricerca comune (la posta spedisce soltanto). */
-export const SPINE: readonly Spina[] = ['suoni', 'immagini', 'modelli-3d']
+export const SPINE: readonly Spina[] = ['suoni', 'spartiti', 'immagini', 'modelli-3d']
 const TEMPO_MASSIMO = 8000
 
 /** Dove lavora il centralino: la cartella dei dati e, solo nelle prove, servizi e rete finti. */
