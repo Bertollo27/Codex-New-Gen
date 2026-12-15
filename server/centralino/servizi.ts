@@ -2,7 +2,9 @@
 // se chiede una chiave, e come si cerca e si prova. Qui non si custodisce niente: la chiave arriva dal centralino
 // al momento della chiamata e non esce dal server. Un servizio nuovo = una voce in più in SERVIZI.
 
+import { Errore } from '../azioni/catalogo.ts'
 import type { Servizio, Spina } from '../../condiviso/tipi.ts'
+import { emailValida, parla, serverDi, type Mail } from './smtp.ts'
 
 export interface Chiamata { parole: string; spina: Spina; chiave: string | null; indirizzo: string | null; fetch: typeof fetch; segnale: AbortSignal }
 /** Un risultato come lo scrive il servizio, prima del filtro delle licenze. */
@@ -11,6 +13,10 @@ export interface DefServizio extends Omit<Servizio, 'cerca'> {
   cerca?(c: Chiamata): Promise<RisultatoGrezzo[]>
   /** Risponde con una riga su com'è andata, o lancia un errore. */
   prova(c: Chiamata): Promise<string>
+  /** Per i servizi online che vogliono un indirizzo (la posta: l'email del master): lo controlla e lo rende pulito. */
+  leggiIndirizzo?(x: unknown): string
+  /** La spina della posta: spedisce una mail. */
+  invia?(c: Chiamata, mail: Mail): Promise<string>
 }
 
 const AGENTE = { 'user-agent': 'CodexNewGen/0.0.1' }
@@ -85,4 +91,22 @@ const forge: DefServizio = {
   },
 }
 
-export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge].map((s) => [s.id, s]))
+// La posta del master (Nico 15/12/2026): l'indirizzo è la sua email (più il server, se il fornitore non è noto),
+// la chiave è la password per le app del suo account.
+function serverDellaPosta(c: Chiamata) {
+  const s = serverDi(c.indirizzo ?? '')
+  if (!s) throw new Error('server di posta sconosciuto: scrivi l\'indirizzo come «tu@dominio smtp.server:porta»')
+  return s
+}
+const posta: DefServizio = {
+  id: 'posta', nome: 'Posta del master', tipo: 'online', spine: ['posta'], chiedeChiave: true,
+  leggiIndirizzo(x) {
+    const testo = String(x ?? '').trim()
+    if (!emailValida(testo.split(/\s+/)[0]) || !serverDi(testo)) throw new Errore('Scrivi la tua email (per i fornitori poco noti: «tu@dominio smtp.server:porta»)')
+    return testo
+  },
+  prova: (c) => parla(serverDellaPosta(c), (c.indirizzo ?? '').split(/\s+/)[0], c.chiave ?? '', null),
+  invia: (c, mail) => parla(serverDellaPosta(c), (c.indirizzo ?? '').split(/\s+/)[0], c.chiave ?? '', mail),
+}
+
+export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta].map((s) => [s.id, s]))

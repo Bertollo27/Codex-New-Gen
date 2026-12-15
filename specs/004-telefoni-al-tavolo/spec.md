@@ -2,7 +2,7 @@
 
 **Cartella**: `specs/004-telefoni-al-tavolo`
 **Creata**: 15/12/2026
-**Stato**: bozza con le decisioni di Nico, un chiarimento aperto (M26)
+**Stato**: approvata da Nico (15/12/2026 02:25, «ok porta quanto discusso in back end»)
 **Origine**: richiesta di Nico 15/12/2026 01:44. Nel Codex di prima il master associava a mano l'email del giocatore e i telefoni si riabbinavano a ogni sessione. Regole C11 (ogni dispositivo ha la sua porta), A34 (chiavi e collegamenti solo dal centralino).
 
 ## Obiettivo di adesso
@@ -43,5 +43,18 @@ Quando il master apre il tavolo, i dispositivi dei profili legati lo vedono e ci
 - **RF-07** Un profilo può avere più PG nella stessa campagna (si sceglie all'ingresso) e più dispositivi insieme.
 - **RF-08** A sessione chiusa il dispositivo tiene la sua copia (scheda, diario) e si riallinea alla riapertura; il giudice resta il server del master.
 
-## Da chiarire
-- [DA CHIARIRE] Nella beta servono giocatori fuori casa? Senza servizio online serve un indirizzo fisso del PC del master (un tunnel installato solo sul suo PC, nulla sui telefoni); altrimenti solo rete di casa.
+## Decisioni di Nico (15/12/2026 02:19-02:24)
+- **Giocatori fuori casa già nella beta**: tunnel facoltativo, scelto nelle Impostazioni; se scelto si apre con Avvia sessione e si chiude con Termina, insieme alla via di casa.
+- **Due vie nella rubrica del dispositivo**: prova prima quella di casa, passa al tunnel come riserva, anche a metà partita, da solo.
+- **Profilo legato al PC sorgente**: se quel PC è in sessione, il giocatore entra da qualunque dispositivo col suo accesso.
+- **Dispositivo mai visto**: parte da sola una mail con un link che conferma il dispositivo e gli insegna gli indirizzi; il QR resta come alternativa. La posta è quella del **master** (spina «posta» del centralino, password per le app in cassaforte).
+
+## Requisiti aggiunti
+- **RF-09** Tunnel (Tailscale Funnel, programma locale dal centralino) solo verso la porta dei giocatori, mai verso quella del master.
+- **RF-10** Accesso con nome e parola da un dispositivo nuovo; se il profilo ha un'email e la posta è collegata, il dispositivo resta in attesa del link (un'ora); il codice del link non torna mai al dispositivo. Il master può confermare a mano.
+- **RF-11** Inviti anche per mail, col link al tavolo; il codice breve resta per il QR o a voce.
+- **RF-12** Dalla porta dei giocatori passano solo le azioni `giocatore.*`; il file della rubrica non contiene parole né gettoni (solo impronte).
+
+## Fuori da questa specifica
+- La pagina del giocatore (telefono e PC) che legge l'invito, tiene le due vie e sceglie da sola: è front, si progetta col metodo delle pagine.
+- Il programma del master con installer ed .exe.

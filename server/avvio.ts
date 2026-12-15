@@ -8,6 +8,7 @@ import { createServer, type IncomingMessage } from 'node:http'
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
 import { catalogo, esegui, Errore, type Contesto } from './azioni/indice.ts'
+import { termina } from './accoglienza/porta.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
@@ -55,3 +56,6 @@ const server = createServer(async (req, res) => {
 })
 
 server.listen(PORTA, '127.0.0.1', () => console.log(`Codex New Gen su http://127.0.0.1:${PORTA} (dati in ${DATI})`))
+
+// allo spegnimento la sessione si chiude: il tunnel non resta aperto su internet
+for (const segnale of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(segnale, () => { void termina(ctx).finally(() => process.exit(0)) })
