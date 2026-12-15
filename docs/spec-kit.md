@@ -11,12 +11,12 @@ Aggiunto il 14/12/2026 su richiesta di Nico. [Spec Kit](https://github.com/githu
 ## Dove entra nel metodo
 Spec Kit non cambia il metodo di Nico (`docs/metodo.md`): lo segue.
 1. Mappa, scheletro Penpot e demo restano come sono: le idee si discutono lì.
-2. Quando Nico approva una pagina o un pezzo, `/speckit-specify` scrive in `specs/` cosa è stato approvato (cosa fa e perché, niente tecnica).
+2. All'arrivo di una richiesta nuova di sviluppo (Nico 15/12, regola M26 del Doc Regole NG), già in progettazione accanto al nodo della Mappa di progetto, `/speckit-specify` scrive in `specs/` cosa chiede Nico e perché (niente tecnica) e `/speckit-clarify` raccoglie i dubbi in un blocco unico. Dopo l'approvazione della pagina la specifica si aggiorna con quello che è stato approvato; solo allora partono piano, compiti e codice.
 3. `/speckit-plan` decide come farlo nel programma (pagina + simulazione, oppure processo vero nel back coi pezzi del Codex di prima) e controlla la costituzione.
 4. `/speckit-tasks` divide il lavoro in compiti piccoli; `/speckit-implement` li esegue; `/speckit-converge` controlla cosa manca.
 5. La PR porta insieme la cartella `specs/` e il codice, con `npm test` e `npm run typecheck` verdi.
 
-`/speckit-clarify` (domande prima del piano) e `/speckit-analyze` (coerenza fra specifica, piano e compiti) sono facoltativi. Le domande a Nico seguono le regole di sempre: un blocco unico, in italiano.
+`/speckit-clarify` è obbligatorio per le richieste nuove (punto 2); `/speckit-analyze` (coerenza fra specifica, piano e compiti) resta facoltativo. Le domande a Nico seguono le regole di sempre: un blocco unico, in italiano.
 
 ## Requisiti e note
 - Gli script girano con `python3`. Nel cloud c'è già. Sul pc2, se `python3` non risponde, si usa il Python di Windows: le sessioni lo sostituiscono con `python` o `py -3`.
