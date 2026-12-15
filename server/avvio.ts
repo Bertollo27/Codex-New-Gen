@@ -55,7 +55,11 @@ const server = createServer(async (req, res) => {
   res.end(readFileSync(f))
 })
 
-server.listen(PORTA, '127.0.0.1', () => console.log(`Codex New Gen su http://127.0.0.1:${PORTA} (dati in ${DATI})`))
+server.listen(PORTA, '127.0.0.1', () => {
+  console.log(`Codex New Gen su http://127.0.0.1:${PORTA} (dati in ${DATI})`)
+  // il numero del processo, per l'icona del desktop che deve riavviarlo (strumenti/avvio/avvia.ps1)
+  writeFileSync(join(DATI, '.server-pid'), String(process.pid))
+})
 
 // allo spegnimento la sessione si chiude: il tunnel non resta aperto su internet
 for (const segnale of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(segnale, () => { void termina(ctx).finally(() => process.exit(0)) })
