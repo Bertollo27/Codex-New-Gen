@@ -1,0 +1,42 @@
+/* Modulo Mondo 3D: carta chiara come le tavole d'atlante del Codex. */
+* { box-sizing: border-box; }
+html, body, #radice { margin: 0; height: 100%; }
+body { font: 14px/1.4 system-ui, 'Segoe UI', sans-serif; color: #2b2722; background: #f4efe4; }
+button, select, input { font: inherit; color: inherit; }
+button { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover:not(:disabled) { background: #f3ead6; }
+button:disabled { opacity: .45; cursor: default; }
+button[aria-pressed='true'] { background: #2b2722; color: #fffdf8; border-color: #2b2722; }
+select, input { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6px; padding: 3px 6px; min-width: 0; }
+.m3 { display: grid; grid-template: 'testa testa testa' auto 'attrezzi visore pannello' 1fr / 120px 1fr 280px; height: 100%; }
+.m3-testa { grid-area: testa; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #d8cfbb; background: #fbf7ee; flex-wrap: wrap; }
+.m3-spazio { flex: 1; }
+.m3-quieto { color: #7a7060; font-size: 12px; }
+.m3-pericolo { color: #8b2e25; }
+.m3-attrezzi { grid-area: attrezzi; display: flex; flex-direction: column; gap: 6px; padding: 10px 8px; border-right: 1px solid #d8cfbb; background: #fbf7ee; }
+.m3-attrezzi button { text-align: left; display: flex; gap: 6px; align-items: center; }
+.m3-attrezzi button span { width: 14px; text-align: center; color: #6b5e48; }
+.m3-attrezzi .m3-quieto { margin-top: 6px; }
+.m3-visore { grid-area: visore; position: relative; overflow: hidden; min-height: 200px; }
+.m3-visore canvas { display: block; }
+.m3-vuoto { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #7a7060; pointer-events: none; }
+.m3-pannello { grid-area: pannello; overflow: auto; padding: 12px; border-left: 1px solid #d8cfbb; background: #fbf7ee; }
+.m3-pannello h3, .m3-pannello h4 { margin: 12px 0 6px; }
+.m3-nome { width: 100%; font-weight: 600; font-size: 15px; }
+.m3-terna { display: grid; grid-template-columns: 78px repeat(3, 1fr); gap: 4px; align-items: center; margin: 4px 0; }
+.m3-terna em { color: #7a7060; font-style: normal; font-size: 12px; }
+.m3-terna label { display: flex; gap: 3px; align-items: center; color: #7a7060; font-size: 12px; }
+.m3-terna input { width: 100%; }
+.m3-prop { display: grid; grid-template-columns: 96px 1fr; gap: 6px; align-items: center; margin: 4px 0; }
+.m3-prop span { display: flex; gap: 6px; align-items: center; }
+.m3-campione { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #0003; }
+.m3-nuovo { grid-column: 1 / -1; display: flex; gap: 4px; }
+.m3-nuovo input:not([type=color]) { flex: 1; }
+.m3-nuovo input[type=color] { width: 36px; padding: 0 2px; }
+.m3-azioni { display: flex; gap: 8px; margin-top: 14px; }
+.m3-avviso { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #2b2722; color: #fffdf8; padding: 8px 14px; border-radius: 8px; }
+@media (max-width: 760px) {
+  .m3 { grid-template: 'testa' auto 'visore' 1fr 'attrezzi' auto 'pannello' 40% / 1fr; }
+  .m3-attrezzi { flex-direction: row; flex-wrap: wrap; border: 0; border-top: 1px solid #d8cfbb; }
+  .m3-pannello { border: 0; border-top: 1px solid #d8cfbb; }
+}

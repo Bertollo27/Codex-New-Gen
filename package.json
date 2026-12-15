@@ -9,20 +9,25 @@
   },
   "scripts": {
     "dev": "node --watch server/avvio.ts & vite --config client/vite.config.ts",
-    "build": "vite build --config client/vite.config.ts",
+    "build": "vite build --config client/vite.config.ts && vite build --config moduli/mondo-3d/client/vite.config.ts",
     "start": "node --no-warnings server/avvio.ts",
     "test": "node --test test/*.test.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build:3d": "vite build --config moduli/mondo-3d/client/vite.config.ts",
+    "start:3d": "node --no-warnings moduli/mondo-3d/server/avvio.ts",
+    "test:3d": "node --test moduli/mondo-3d/test/*.test.ts"
   },
   "dependencies": {
     "opensheetmusicdisplay": "^3.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.181.2"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.181.0",
     "@vitejs/plugin-react": "^4.7.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"

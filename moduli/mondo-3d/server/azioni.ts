@@ -1,0 +1,30 @@
+// Le azioni del modulo Mondo 3D (grado 1: il progetto grezzo con le proprietà). Tutte cominciano con «mondo3d.».
+import { registraAzione } from './catalogo.ts'
+import { aggiungiValore, cambiaValore, vocabolario } from './vocabolario.ts'
+import { aggiungiForma, annulla, cambiaForma, crea, duplicaForma, elenco, grezzo, leggi, proprieta, rinomina, togli, togliForme, vista } from './progetti.ts'
+import { gltf } from './gltf.ts'
+
+type D = Record<string, unknown>
+const d = (x: unknown): D => (x && typeof x === 'object' ? x as D : {})
+const area = 'Mondo 3D'
+
+registraAzione({ nome: 'mondo3d.vocabolario.leggi', area, descrizione: 'Le proprietà che una forma può portare e i valori del vocabolario, ognuno col suo codice fisso.', esegui: (ctx) => vocabolario(ctx) })
+registraAzione({ nome: 'mondo3d.valore.aggiungi', area, descrizione: 'Aggiunge un valore al vocabolario (proprietà, nome, colore per materiale e tinta).', esegui: (ctx, x) => aggiungiValore(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.valore.cambia', area, descrizione: 'Rinomina un valore o ne cambia il colore: il codice resta, le forme che lo usano seguono.', esegui: (ctx, x) => cambiaValore(ctx, d(x)) })
+
+registraAzione({ nome: 'mondo3d.progetti.elenco', area, descrizione: 'I progetti grezzi, con livello e numero di forme.', esegui: (ctx) => elenco(ctx) })
+registraAzione({ nome: 'mondo3d.progetto.crea', area, descrizione: 'Un progetto grezzo nuovo e vuoto (luogo, zona o atlante).', esegui: (ctx, x) => crea(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.progetto.leggi', area, descrizione: 'Il progetto con le sue forme, già col colore del grezzo.', esegui: (ctx, x) => leggi(ctx, d(x).progetto) })
+registraAzione({ nome: 'mondo3d.progetto.rinomina', area, descrizione: 'Cambia il nome del progetto (il codice resta).', esegui: (ctx, x) => rinomina(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.progetto.togli', area, descrizione: 'Cancella un progetto e la sua storia.', esegui: (ctx, x) => togli(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.progetto.annulla', area, descrizione: 'Torna alla versione di prima del progetto (fino a 50 passi).', esegui: (ctx, x) => annulla(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.progetto.gltf', area, descrizione: 'Il progetto come file glTF, con le proprietà di ogni forma per la cottura in Blender.',
+  esegui: (ctx, x) => { const p = vista(ctx, grezzo(ctx, d(x).progetto)); const c = new Map(p.forme.map((f) => [f.codice, f.colore])); return gltf(ctx, p.codice, (f) => c.get(f.codice)!) } })
+
+registraAzione({ nome: 'mondo3d.forma.aggiungi', area, descrizione: 'Aggiunge una forma base (blocco, cilindro, piano, sfera, cono) appoggiata a terra.', esegui: (ctx, x) => aggiungiForma(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.forma.cambia', area, descrizione: 'Cambia nome, posizione, rotazione o misure di una forma (metri e gradi).', esegui: (ctx, x) => cambiaForma(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.forma.proprieta', area, descrizione: 'Scrive o toglie (null) proprietà su una o più forme insieme.', esegui: (ctx, x) => proprieta(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.forma.duplica', area, descrizione: 'Copia una forma con tutte le sue proprietà, accanto alla prima.', esegui: (ctx, x) => duplicaForma(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.forma.togli', area, descrizione: 'Toglie una o più forme dal progetto.', esegui: (ctx, x) => togliForme(ctx, d(x)) })
+
+export { catalogo, esegui, Errore, type Contesto } from './catalogo.ts'
