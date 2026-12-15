@@ -5,10 +5,12 @@
 // così resta fra un avvio e l'altro e Claude lo legge (le note di Nico sono in dati/banco/note.json). Non calcola niente.
 
 import { createServer, type IncomingMessage } from 'node:http'
-import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync, createReadStream } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
 import { catalogo, esegui, Errore, type Contesto } from './azioni/indice.ts'
 import { termina } from './accoglienza/porta.ts'
+import { connessioni } from './centralino/centralino.ts'
+import { fileDaServire, AUDIO } from './centralino/librerie.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
@@ -33,6 +35,14 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/azione' && req.method === 'POST') {
       const r = JSON.parse(await corpo(req) || '{}') as { nome?: unknown; dati?: unknown }
       return json(200, { ok: true, esito: await esegui(ctx, String(r.nome ?? ''), r.dati) } satisfies Risposta)
+    }
+    // l'ascolto dei campioni delle librerie scaricate: solo file audio dentro la cartella della connessione accesa
+    if (url.pathname === '/api/libreria' && req.method === 'GET') {
+      const c = connessioni(ctx).find((x) => x.servizio === 'librerie' && x.accesa && x.indirizzo)
+      const f = c ? fileDaServire(c.indirizzo!, url.searchParams.get('f') ?? '') : null
+      if (!f) { res.writeHead(404); res.end(); return }
+      res.writeHead(200, { 'content-type': AUDIO[extname(f).toLowerCase()], 'content-length': statSync(f).size, 'cache-control': 'max-age=86400' })
+      createReadStream(f).pipe(res); return
     }
     const b = /^\/api\/banco\/([a-z0-9-]{1,60})$/.exec(url.pathname)
     if (b) {
