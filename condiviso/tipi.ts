@@ -28,7 +28,7 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
 export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dove portano i gesti (per la preparazione in Officina, quella del Tavolo)
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
@@ -285,4 +285,32 @@ export interface Suono {
   strumenti: Strumento[]; spartiti: Spartito[]; direttore: Direttore; tagScena: TagScena[]
   effetti: EffettoSonoro[]; carte: CartaSonora[]; brani: Brano[]; momenti: MomentoClou[]
   mixer: Record<StratoSuono, number>; crediti: (Credito & { codice: string; nome: string })[]
+}
+
+// ---------- importa asset (Nico 15/12/2026, specs/009-importa-asset) ----------
+// Mattone comune a tutti gli editor di asset: stessa filiera, stesso censimento, stessi codici; i passi tecnici
+// (l'analisi) li dà ogni libreria. Si costruisce una SCHEDA DI VARIANTE alla volta.
+export type LibreriaImporto = 'superfici'
+export type PassoImporto = 'fonte' | 'analisi' | 'tag' | 'nome' | 'revisione'
+export type EsitoPasso = 'ok' | 'dubbio' | 'no'
+/** Quello che un passo ha trovato su un asset: esito e righe da leggere. */
+export interface RigaPasso { passo: PassoImporto; esito: EsitoPasso; righe: string[] }
+/** La correzione a mano, in percento (100 = com'era): l'originale resta. */
+export interface Correzione { luce: number; contrasto: number; saturazione: number }
+export interface TagProposto { tag: string; sicurezza: number }
+/** Un asset della libreria vecchia che passa dalla filiera dentro una scheda di variante. */
+export interface Candidato {
+  id: string; nomeVecchio: string; gruppo: string; anteprima: string; dati: Record<string, string | number>
+  valori: Record<string, string>; tag: TagProposto[]; nome: string; codice: string | null
+  passi: RigaPasso[]; correzione: Correzione; decisione: 'entra' | 'fuori' | null; motivo: string
+}
+export interface AsseScheda { nome: string; valori: string[] }
+/** La scheda di variante: la cosa (es. «Assi di legno»), i suoi assi e le varianti che entrano. */
+export interface SchedaVariante { codice: string; nome: string; cartella: string; assi: AsseScheda[]; candidati: Candidato[]; passiFatti: PassoImporto[]; chiusa: boolean }
+export interface VoceCensimento { id: string; nome: string; scheda: string; motivo: string }
+export interface Importo {
+  libreria: LibreriaImporto
+  passi: { passo: PassoImporto; nome: string; cosa: string; automatico: boolean }[]
+  schede: { codice: string | null; nome: string; candidati: number; stato: 'da fare' | 'in corso' | 'chiusa' }[]
+  scheda: SchedaVariante | null; listaTag: string[]; motiviFuori: string[]; censimento: VoceCensimento[]
 }

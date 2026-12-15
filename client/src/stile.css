@@ -407,3 +407,38 @@ button.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline
   background: var(--pannello); border: 1px solid var(--linea); border-left: 4px solid #a52c24; border-radius: 10px; padding: 10px 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
 .ng-aggiornato header { display: flex; justify-content: space-between; align-items: center; }
 .ng-aggiornato ul { margin: 6px 0 0; padding-left: 20px; }
+/* IMPORTA ASSET (specs/009): mattone comune degli editor di asset */
+.ng-importa { position: absolute; inset: 0; overflow: auto; --ok: #2f7d4f; --dubbio: #c08a12; --no: #b8433a; }
+.ng.plasma .ng-importa { pointer-events: none; opacity: .6; }
+.ia-foglio { width: min(1180px, 100%); margin: 0 auto; padding: 72px 14px 24px; }
+.ia-filiera { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+.ia-filiera button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 6px 10px; }
+.ia-filiera button b { font-size: 12px; color: var(--tenue); } .ia-filiera button small { color: var(--tenue); font-size: 12px; }
+.ia-filiera button.fatto { border-color: var(--ok); box-shadow: inset 0 -3px 0 var(--ok); }
+.ia-due { display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start; } .ia-due > * { min-width: 0; }
+.ia-lato h4 { margin: 12px 0 4px; font-size: 12px; color: var(--tenue); text-transform: uppercase; letter-spacing: .04em; }
+.ia-schede { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow: auto; }
+.ia-schede button { display: flex; justify-content: space-between; gap: 6px; padding: 2px 8px; }
+.ia-schede button small { color: var(--tenue); } .ia-schede .in-corso { border-color: var(--accento); font-weight: 700; } .ia-schede .chiusa { opacity: .7; }
+.ia-asse { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-bottom: 4px; } .ia-asse b { width: 100%; font-size: 13px; }
+.ia-valore { display: inline-flex; align-items: center; gap: 2px; padding: 0 2px 0 7px; border: 1px solid var(--linea); border-radius: 12px; font-size: 13px; background: var(--pannello); }
+.ia-asse input, .ia-scelta select, .ia-valori select { font: inherit; font-size: 13px; min-height: 26px; padding: 0 6px; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+.ia-asse input { width: 110px; }
+.ia-copertura { border-collapse: collapse; font-size: 12px; margin-top: 6px; } .ia-copertura th { font-weight: 400; color: var(--tenue); padding: 2px 4px; text-align: left; }
+.ia-copertura td { width: 30px; height: 22px; text-align: center; border: 1px solid var(--linea); }
+.ia-copertura td.pieno { background: color-mix(in srgb, var(--ok) 25%, transparent); font-weight: 700; } .ia-copertura td.buco { background: repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in srgb, var(--no) 18%, transparent) 4px 6px); }
+.ia-riepilogo .ok, .ia-fine.entra { color: var(--ok); } .ia-riepilogo .no, .ia-fine.fuori { color: var(--no); } .ia-riepilogo .dubbio { color: var(--dubbio); }
+.ia-gruppo h3 { margin: 14px 0 6px; font-size: 15px; }
+.ia-carte { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+.ia-carta { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 8px; border: 1px solid var(--linea); border-left: 5px solid var(--linea); border-radius: 8px; background: var(--pannello); }
+.ia-carta.ok { border-left-color: var(--ok); } .ia-carta.dubbio { border-left-color: var(--dubbio); } .ia-carta.no { border-left-color: var(--no); } .ia-carta.fuori { opacity: .6; }
+.ia-prova { width: 120px; height: 120px; padding: 0; border-radius: 6px; background-size: 100% 100%; cursor: zoom-in; } .ia-prova.ripetuta { background-size: 33.34% 33.34%; background-repeat: repeat; cursor: zoom-out; }
+.ia-testo { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; }
+.ia-esito summary { cursor: pointer; } .ia-esito ul { margin: 2px 0 4px; padding-left: 18px; color: var(--tenue); }
+.ia-esito.ok summary { color: var(--ok); } .ia-esito.dubbio summary { color: var(--dubbio); font-weight: 700; } .ia-esito.no summary { color: var(--no); font-weight: 700; }
+.ia-valori { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 6px; } .ia-valori label { display: flex; flex-direction: column; font-size: 11px; color: var(--tenue); }
+.ia-tag, .ia-decidi, .ia-motivi { display: flex; flex-wrap: wrap; gap: 3px; }
+.ia-tag button { opacity: .55; } .ia-tag button.su { opacity: 1; border-color: var(--ok); } .ia-tag button.incerto { border-color: var(--dubbio); border-style: dashed; }
+.ia-correggi { display: flex; flex-direction: column; gap: 2px; } .ia-correggi label { display: grid; grid-template-columns: 80px 1fr 44px; align-items: center; gap: 4px; font-size: 12px; }
+.ia-chiudi { margin-top: 14px; }
+@media (max-width: 760px) { .ia-due { grid-template-columns: 1fr; } .ia-filiera { grid-template-columns: repeat(2, 1fr); } }
