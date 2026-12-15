@@ -2,7 +2,7 @@
 # calce e graticcio (travi a vista con l'intonaco fra l'una e l'altra). Procedurale. Una combinazione = FORMA (liscio,
 # graticcio) × RILIEVO (integro, consumato = scrostato, rotto = caduto fino ai mattoni, bruciato) × TINTA × UMIDITÀ.
 # Sui muri v è l'altezza dal suolo: l'umidità sale dal basso.
-from nodi import chiudi, coordinate, lin, materiale
+from nodi import chiudi, coordinate, lin, materiale, sezione
 
 TINTE = {  # (scuro, chiaro) in sRGB 0-255
     'bianca': ((206, 200, 186), (238, 234, 222)), 'ocra': ((196, 154, 92), (226, 192, 132)),
@@ -73,5 +73,16 @@ def crea(nome, valori, seme=0):
         risale = soglia(mat('MULTIPLY_ADD', rumore(pos, 3, 4), 0.5, V), 0.55, 0.75)
         umido = mat('SUBTRACT', 1.0, risale)
         colore = misto(colore, misto(lin((96, 98, 74)), lin((70, 74, 60)), rumore(pos, 8, 3)), mat('MULTIPLY', umido, 0.75))
+    # la cima del muro tagliato: due fili d'intonaco di 3 cm e in mezzo il cuore di pietrame legato con la malta
+    # (sul graticcio la cima è già la trave)
+    taglio, bordo = sezione(n, L, mat)
+    if trave is None:
+        sv = n('ShaderNodeTexVoronoi', feature='F1'); L(pos, sv.inputs['Vector']); sv.inputs['Scale'].default_value = 9
+        se = n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); L(pos, se.inputs['Vector']); se.inputs['Scale'].default_value = 9
+        pietrame = misto(lin((70, 64, 56)), misto(lin((118, 110, 98)), lin((150, 140, 124)), mat('ADD', sv.outputs['Color'], 0)), soglia(se.outputs['Distance'], 0.04, 0.1))
+        cuore = mat('MULTIPLY', taglio, mat('GREATER_THAN', bordo, 0.03))
+        colore = misto(colore, pietrame, cuore)
+        alt = mat('MULTIPLY_ADD', cuore, mat('MULTIPLY', soglia(se.outputs['Distance'], 0.04, 0.1), 0.6), alt)
+    colore = misto(colore, lin((40, 34, 28)), mat('MULTIPLY', taglio, mat('LESS_THAN', bordo, 0.008)))   # il filo del muro
     chiudi(n, L, colore, ruvido, alt, 0.5, 0.01)
     return m

@@ -65,13 +65,16 @@ export function stato(ctx: Contesto, d: { progetto?: unknown }): Cottura {
 const inclinazioneDi = (ctx: Contesto, l: Livello) => camera(ctx).livelli.find((x) => x.livello === l)!.inclinazione
 
 // le superfici del luogo: il disegno segue il mondo e continua da una forma all'altra; tutto il resto è un oggetto e il disegno segue il pezzo
+/** I muri si cuociono tagliati a 2,2 m dal piede, come nelle piante: a 80° il muro intero copre quello che gli sta
+ *  davanti. La cima tagliata è una sezione (nodi.sezione). */
+const TAGLIO = 2.2
 const LUOGO = ['pavimento', 'muro', 'tetto', 'scala', 'terreno', 'strada', 'mare', 'fiume', 'lago', 'palude']
 
 /** Il lavoro per Blender: le forme con colore e strato, la camera del livello, la misura dell'immagine. */
 export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   const p = vista(ctx, grezzo(ctx, codice))
   if (!p.forme.length) throw new Errore('Il progetto è vuoto: niente da cuocere')
-  const tetto = codiceBase('tipo', 'tetto')
+  const tetto = codiceBase('tipo', 'tetto'), muro = codiceBase('tipo', 'muro')
   const tetti = p.forme.filter((f) => f.proprieta.tipo === tetto)
   // al chiuso se almeno metà della sua pianta sta sotto un tetto più alto (rettangoli in pianta, senza rotazione)
   const sotto = (f: FormaVista, t: FormaVista) => [0, 1].reduce((a, i) =>
@@ -90,7 +93,8 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
     progetto: p.codice, versione: p.versione, inclinazione: inclinazioneDi(ctx, p.livello), pxm: PXM[p.livello], lato_max: LATO_MAX,
     campioni: CAMPIONI, uscita,
     forme: p.forme.map((f, i) => ({ id: i + 1, codice: f.codice, nome: f.nome, primitiva: f.primitiva, pos: f.pos, rot: f.rot, dim: f.dim,
-      colore: f.colore, strato: f.proprieta.tipo === tetto ? 'tetto' : 'base', materiale: materialeDi(f) })),
+      colore: f.colore, strato: f.proprieta.tipo === tetto ? 'tetto' : 'base', materiale: materialeDi(f),
+      ...(f.proprieta.tipo === muro && f.dim[2] > TAGLIO ? { taglio: TAGLIO } : {}) })),
   }
 }
 

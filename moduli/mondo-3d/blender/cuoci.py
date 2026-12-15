@@ -72,6 +72,9 @@ for f in LAVORO['forme']:
     o.rotation_mode = 'XYZ'
     o.rotation_euler = [math.radians(a) for a in f['rot']]
     o.scale = (f['dim'][0], f['dim'][1], 1 if f['primitiva'] == 'piano' else f['dim'][2])
+    if f.get('taglio') and not f['rot'][0] and not f['rot'][1]:   # muro tagliato a 2,2 m dal piede: resta il piede
+        o.scale[2] = f['taglio']; o.location[2] = f['pos'][2] - f['dim'][2] / 2 + f['taglio'] / 2
+        o['ng_taglio'], o['ng_dim'] = 1.0, [float(f['dim'][0]), float(f['dim'][1]), float(f['taglio'])]
     OGGETTI.append((o, f))
 # ogni oggetto il suo materiale (la maglia è condivisa): il materiale va sull'oggetto, non sulla maglia
 for o, f in OGGETTI:

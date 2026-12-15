@@ -77,6 +77,21 @@ def coordinate(n, L, mat):
     c = n('ShaderNodeCombineXYZ'); L(u, c.inputs[0]); L(v, c.inputs[1])
     return c.outputs[0], u, v
 
+def sezione(n, L, mat):
+    """La cima di un muro tagliato a 2,2 m (la cottura scrive ng_taglio = 1 e ng_dim sul muro): vista dall'alto è una
+    SEZIONE, non la faccia. Dà (taglio, bordo): taglio 1 sulla cima tagliata, 0 altrove; bordo = metri dalla faccia
+    più vicina del muro (0 sul filo esterno, metà spessore al centro), per disegnare intonaco, paramento e cuore."""
+    att = lambda nome: (lambda x: (setattr(x, 'attribute_type', 'OBJECT'), setattr(x, 'attribute_name', nome), x)[2])(n('ShaderNodeAttribute'))
+    geo = n('ShaderNodeNewGeometry'); q = n('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], q.inputs[0])
+    taglio = mat('MULTIPLY', att('ng_taglio').outputs[2], mat('GREATER_THAN', q.outputs[2], 0.5))
+    d = n('ShaderNodeSeparateXYZ'); L(att('ng_dim').outputs['Vector'], d.inputs[0])
+    lp = n('ShaderNodeSeparateXYZ'); L(n('ShaderNodeTexCoord').outputs['Object'], lp.inputs[0])
+    x_sottile = mat('LESS_THAN', d.outputs[0], d.outputs[1])
+    spessore = mat('MINIMUM', d.outputs[0], d.outputs[1])
+    rel = mat('ADD', mat('MULTIPLY', x_sottile, mat('ABSOLUTE', lp.outputs[0])), mat('MULTIPLY', mat('SUBTRACT', 1.0, x_sottile), mat('ABSOLUTE', lp.outputs[1])))
+    bordo = mat('MULTIPLY', mat('SUBTRACT', 0.5, rel), spessore)
+    return taglio, bordo
+
 def chiudi(n, L, colore, ruvido, alt, forza=0.6, distanza=0.004, metallo=None):
     """Colore, ruvidezza e rilievo nel materiale; l'altezza esce anche come AOV «rilievo» per i campioni.
     metallo: quanto è metallo (0-1, un numero o un'uscita), per i metalli; dove la ruggine copre torna 0."""
