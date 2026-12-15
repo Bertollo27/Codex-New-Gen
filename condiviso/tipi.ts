@@ -171,3 +171,20 @@ export interface VoceRegistro { quando: string; operazione: string; connessione:
 export type TipoEntita = FamigliaBolla
 /** Un'entità del mondo: codice fisso (tipo-àncora, non cambia mai), nome, contenitore nella matrioska dei luoghi. */
 export interface Entita { codice: string; tipo: TipoEntita; nome: string; dentro: string | null; creata: string; cambiata: string }
+
+// ---------- nucleo comune dei motori (15/12/2026, specs/003-nucleo-motori) ----------
+export type FamigliaMotore = 'simulazione' | 'regole' | 'generazione' | 'resa'
+/** Un profilo di un blocco della matrioska: dà tutti i valori sotto il blocco (predefinito = del motore, se no della campagna). */
+export interface ProfiloRegole { codice: string; nome: string; blocco: string; valori: Record<string, unknown>; descrizione?: string; predefinito?: boolean }
+/** Da dove viene un valore: la base del motore, un profilo scelto, il ritocco della campagna, quello permanente della scheda, quello veloce del tavolo. */
+export type OrigineRegola = 'base' | `profilo:${string}` | 'campagna' | 'scheda' | 'tavolo'
+/** Un ritocco veloce del tavolo: vale finché il riferimento della sua scadenza non cambia (fine = scena, sessione, giorno…, o mano). */
+export interface RitoccoVeloce { codice: string; motore: string; voce: string | null; percorso: string; valore: unknown; fine: string; rif: string; motivo: string; creato: string }
+/** Le regole di un motore com'è adesso, con l'origine di ogni valore. */
+export interface RegoleMotore {
+  motore: string; nome: string; famiglia: FamigliaMotore; voce: string | null
+  albero: Record<string, unknown>; valori: Record<string, unknown>; origine: Record<string, OrigineRegola>; base: Record<string, unknown>; etichette: Record<string, string>
+  profili: ProfiloRegole[]; scelte: Record<string, string>; ritocchi: Record<string, unknown>; scheda: Record<string, unknown>; veloci: RitoccoVeloce[]
+}
+/** Un'azione del registro dei motori, annullabile. */
+export interface VoceRegistroMotori { numero: number; quando: string; motore: string; voce: string | null; descrizione: string; annullata: string | null }

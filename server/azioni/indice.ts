@@ -2,4 +2,5 @@
 import './legenda.ts'
 import './centralino.ts'
 import './entita.ts'
+import './nucleo.ts'
 export { catalogo, esegui, Errore, type Contesto } from './catalogo.ts'
