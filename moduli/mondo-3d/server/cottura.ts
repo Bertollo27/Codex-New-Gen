@@ -10,8 +10,9 @@ import { join, resolve } from 'node:path'
 import { Errore, type Contesto } from './catalogo.ts'
 import { grezzo, vista } from './progetti.ts'
 import { camera } from './camera.ts'
-import { codiceBase } from './vocabolario.ts'
-import type { Cottura, Livello } from '../condiviso.ts'
+import { codiceBase, SENZA, valore } from './vocabolario.ts'
+import { CAMPI, scegli, schedaPer } from './materiali.ts'
+import type { Cottura, FormaVista, Livello } from '../condiviso.ts'
 
 const SCRIPT = resolve(import.meta.dirname, '..', 'blender', 'cuoci.py')
 /** Pixel per metro: il Luogo come le BM (100 px/m, 150 px per casella da 1,5 m); gli altri livelli stanno nel lato massimo. */
@@ -68,11 +69,23 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   const p = vista(ctx, grezzo(ctx, codice))
   if (!p.forme.length) throw new Errore('Il progetto è vuoto: niente da cuocere')
   const tetto = codiceBase('tipo', 'tetto')
+  const tetti = p.forme.filter((f) => f.proprieta.tipo === tetto)
+  // sotto un tetto (in pianta, e più in basso) la forma è al chiuso
+  const interno = (f: FormaVista) => tetti.some((t) => [0, 1].every((i) => Math.abs(f.pos[i] - t.pos[i]) <= t.dim[i] / 2) && f.pos[2] < t.pos[2])
+  /** Il materiale della libreria per la forma: la scheda dal tipo e dal materiale, la combinazione dal luogo. */
+  const materialeDi = (f: FormaVista) => {
+    const nomi = Object.fromEntries(Object.entries(f.proprieta).map(([k, v]) => [k, typeof v === 'string' ? valore(ctx, v)?.nome : undefined]))
+    const ms = schedaPer(nomi.tipo, nomi.materiale)
+    if (!ms) return undefined
+    const luogo = { ...SENZA, tinta: 'nessuna', ...Object.fromEntries(CAMPI.filter((k) => nomi[k]).map((k) => [k, nomi[k]])), ambiente: interno(f) ? 'interno' : 'esterno' }
+    const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice })
+    return s ? { ricetta: ms.ricetta, combinazione: s.combinazione.codice, valori: s.combinazione.valori, seme: s.seme } : undefined
+  }
   return {
     progetto: p.codice, versione: p.versione, inclinazione: inclinazioneDi(ctx, p.livello), pxm: PXM[p.livello], lato_max: LATO_MAX,
     campioni: CAMPIONI, uscita,
     forme: p.forme.map((f, i) => ({ id: i + 1, codice: f.codice, nome: f.nome, primitiva: f.primitiva, pos: f.pos, rot: f.rot, dim: f.dim,
-      colore: f.colore, strato: f.proprieta.tipo === tetto ? 'tetto' : 'base' })),
+      colore: f.colore, strato: f.proprieta.tipo === tetto ? 'tetto' : 'base', materiale: materialeDi(f) })),
   }
 }
 
@@ -102,17 +115,21 @@ export function cuoci(ctx: Contesto, d: { progetto?: unknown }): Cottura {
     writeFileSync(join(base, 'stato.json'), JSON.stringify(s, null, 1))
     IN_CORSO.delete(chiave)
   }
-  const figlio = spawn(prog, ['-b', '--factory-startup', '-P', SCRIPT, '--', join(nuova, 'lavoro.json')], { windowsHide: true })
-  const righe = (x: Buffer) => { for (const r of x.toString().split(/\r?\n/)) if (r.trim()) { s.registro!.push(r.trim()); if (s.registro!.length > 40) s.registro!.shift() } }
+  lanciaBlender(prog, SCRIPT, join(nuova, 'lavoro.json'), s.registro!, (ok, errore) =>
+    finisci(ok && existsSync(join(nuova, 'dati.json')) ? { stato: 'fatta' } : { stato: 'errore', errore: errore ?? 'Blender non ha scritto dati.json' }))
+  return stato(ctx, { progetto: p.codice })
+}
+
+/** Lancia uno script di Blender sul suo lavoro, tiene le ultime 40 righe nel registro e chiama «fine» una volta sola. */
+export function lanciaBlender(prog: string, script: string, lavoro: string, registro: string[], fine: (ok: boolean, errore?: string) => void) {
+  let finito = false
+  const una = (ok: boolean, errore?: string) => { if (!finito) { finito = true; fine(ok, errore) } }
+  const figlio = spawn(prog, ['-b', '--factory-startup', '-P', script, '--', lavoro], { windowsHide: true })
+  const righe = (x: Buffer) => { for (const r of x.toString().split(/\r?\n/)) if (r.trim()) { registro.push(r.trim()); if (registro.length > 40) registro.shift() } }
   figlio.stdout.on('data', righe)
   figlio.stderr.on('data', righe)
-  figlio.on('error', (e) => finisci({ stato: 'errore', errore: `Blender non parte: ${e.message}` }))
-  figlio.on('close', (c) => {
-    if (!IN_CORSO.has(chiave)) return
-    const ok = c === 0 && existsSync(join(nuova, 'dati.json'))
-    finisci(ok ? { stato: 'fatta' } : { stato: 'errore', errore: `Blender si è fermato (codice ${c}): ${s.registro!.filter((r) => /^\w*(Error|Exception)\b.*:|Errore/.test(r)).at(-1) ?? 'vedi il registro'}` })
-  })
-  return stato(ctx, { progetto: p.codice })
+  figlio.on('error', (e) => una(false, `Blender non parte: ${e.message}`))
+  figlio.on('close', (c) => una(c === 0, c === 0 ? undefined : `Blender si è fermato (codice ${c}): ${registro.filter((r) => /^\w*(Error|Exception)\b.*:|Errore/.test(r)).at(-1) ?? 'vedi il registro'}`))
 }
 
 /** Un file dell'ultima cottura (per la pagina): solo i nomi che la cottura produce. */

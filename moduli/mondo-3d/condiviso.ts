@@ -41,3 +41,39 @@ export interface Cottura {
   /** l'ultima cottura riuscita; vecchia se il progetto o la camera sono cambiati dopo */
   ultima: { strati: string[]; larghezza: number; altezza: number; secondi: number; dispositivo: string; inclinazione: number; versione: number; vecchia: boolean } | null
 }
+
+// ---------- la libreria dei materiali (filiera nuova, Nico 15/12/2026) ----------
+
+/** Cosa cambia un valore rispetto alla base del suo asse (livello 1 del riconoscimento automatico). */
+export type Cambia = 'colore' | 'rilievo leggero' | 'rilievo suo' | 'ruvidezza' | 'lucido' | 'strato sopra' | 'misura'
+/** I campi del «dove»: le proprietà della forma e del luogo che decidono se una combinazione si può usare. */
+export type CampoDove = 'tipo' | 'materiale' | 'tinta' | 'ordine' | 'condizione' | 'ceto' | 'ambiente'
+export type Dove = Partial<Record<CampoDove, string[]>>
+export interface ValoreMateriale { codice: string; nome: string; base?: boolean; cambia: Cambia[]; dove: Dove }
+export interface AsseMateriale { nome: string; valori: ValoreMateriale[] }
+export interface Esclusione { se: Record<string, string[]>; con: Record<string, string[]>; perche: string }
+/** La scheda di un materiale: com'è (assi e valori), dove si usa, cosa non va insieme, cosa sa fare la ricetta. */
+export interface SchedaMateriale {
+  codice: string; nome: string; ricetta: string; origine: string
+  stile: { mondo: string[]; resa: string[] }
+  misura: { verso: string; venatura: string; ripetibile: boolean; note: string }
+  dove: Dove; assi: AsseMateriale[]; esclusioni: Esclusione[]
+  /** per asse, i valori che la ricetta sa già fare con un rilievo suo */
+  sa_fare: Record<string, string[]>
+}
+/** Una combinazione: un valore per asse. Codice fisso fatto dai codici dei valori; il campo d'uso è calcolato. */
+export interface Combinazione { codice: string; nome: string; valori: Record<string, string>; campo: Dove }
+export type EsitoRevisione = 'approvato' | 'rilievo suo' | 'fuori' | 'da rivedere'
+export interface Decisione { esito: EsitoRevisione; nota: string; quando: string }
+/** Il campione di un valore: la base con solo quel valore cambiato, e cosa ha misurato l'analisi. */
+export interface Campione { valore: string; asse: string; combinazione: string; file: string; rilievo?: number; colore?: number }
+export interface ProvaLibreria { errori: string[]; dafare: string[]; avvisi: string[] }
+export interface Libreria {
+  scheda: SchedaMateriale
+  combinazioni: { tutte: number; escluse: { nome: string; perche: string }[]; senza_uso: number; valide: number }
+  prova: ProvaLibreria
+  decisioni: Record<string, Decisione>
+  campioni: { stato: 'mai' | 'in corso' | 'fatti' | 'errore'; errore?: string; elenco: Campione[]; fine?: string }
+}
+export interface Copertura { righe: string; colonne: string; valori_righe: string[]; valori_colonne: string[]; conta: number[][]; celle: number; buchi: number }
+export interface Scelta { combinazione: Combinazione; versione: 'A' | 'B' | 'C'; seme: number; tra: number }

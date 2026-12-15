@@ -2,8 +2,8 @@
 
 Il metodo 3D di NG, prodotto a gradi (Nico 15/12/2026, studio di fattibilità
 https://claude.ai/artifact/L63Gv67qwZ29srJphJjEbk). Un **progetto grezzo** fatto di forme base in scala vera, senza
-texture né animazioni; su ogni forma sono scritte le sue **proprietà** (tipo, materiale, tinta, stato, uso,
-animazione, suono, dettaglio). Dal progetto grezzo la cottura ricava, per livelli, tutto il dettaglio: modelli della
+texture né animazioni; su ogni forma sono scritte le sue **proprietà** (tipo, materiale, tinta, ordine, condizione,
+ceto, uso, animazione, suono, dettaglio). Dal progetto grezzo la cottura ricava, per livelli, tutto il dettaglio: modelli della
 libreria, materiali, luce, pittura, maschere, figure animate.
 
 ## Dove vive e perché
@@ -28,7 +28,7 @@ procedura di `docs/core.md` (le azioni passano in `server/azioni/`, i tipi in `c
 - Avvio: `npm run start:3d` dalla radice (lo fa anche «Avvia Codex New Gen.bat»), poi http://127.0.0.1:4510
 - Pagina: `npm run build:3d` (compresa in `npm run build`).
 - Prove: `npm run test:3d`.
-- Dati: `dati/mondo-3d/` (vocabolario.json, camera.json, programmi.json, cotture/p3-XXXX/, progetti/p3-XXXX.json e la loro storia).
+- Dati: `dati/mondo-3d/` (vocabolario.json, camera.json, programmi.json, cotture/p3-XXXX/, progetti/p3-XXXX.json e la loro storia, materiali/ con revisioni e campioni).
 
 Assi come in Blender e sull'Atlante: x est, y nord, z alto; misure in metri, rotazioni in gradi (prima x, poi y,
 poi z). Tasti: W Sposta, E Gira, R Misura, F Inquadra, Canc Togli, Ctrl+Z Annulla, Maiusc+D Duplica, C Vista libera/Camera,
@@ -65,3 +65,40 @@ Tempi nel cloud (4 nuclei, 48 campioni): osteria 1200×900 in 19 s, villaggio 40
 Non ancora: pittura (pennellata, inchiostro, carta), muri tagliati a 2,2 m, materiali veri al posto dei colori.
 Manifesto di Blender: `installazione/SIS-0005.json` del modulo; passa in `installazione/` di NG quando il modulo
 entra nel core, e il lancio passa dal centralino.
+
+## Libreria dei materiali (filiera nuova, Nico 15/12/2026)
+
+Niente asset di prima: la libreria si rifà pulita, materiale per materiale. Un materiale è una **scheda**
+(`materiali/<nome>/scheda.json`, codice fisso `ms-XXXX`) più una **ricetta** procedurale di Blender
+(`blender/materiali/<ricetta>.py`, funzione `crea(nome, valori, seme)`), senza immagini di partenza. Il primo è
+«Assi di legno» (`ms-0001`, ricetta `assi`).
+
+- **Vocabolario unico.** I campi d'uso usano le parole del vocabolario della campagna: `ordine` e `condizione`
+  hanno le stesse parole degli assi della situazione di NG (`server/db/migrazioni/004-situazione.sql`, una prova lo
+  controlla) e prendono il posto della vecchia proprietà «stato» (stessi codici; vocabolari e forme di prima si
+  aggiornano da soli). `ceto` (povero, comune, ricco) è nuovo: va proposto alla base della situazione del core.
+- **Com'è / dove.** La scheda dice com'è il materiale con gli **assi** (rilievo, tinta, vernice, lusso, taglio) e i
+  loro **valori** (codice fisso `mv-XXXX`, uno di base per asse). Il «dove» sta nel **campo d'uso**: tipo e
+  materiale della forma, tinta, ordine, condizione, ceto e ambiente (interno se la forma sta sotto un tetto).
+- **Livello 1, cosa cambia.** Ogni valore dice cosa cambia rispetto alla base: colore, rilievo leggero, rilievo
+  suo, ruvidezza, lucido, strato sopra, misura. Un valore che vuole un rilievo suo e che la ricetta non sa fare
+  (`sa_fare`) va nel **Da fare**: mai inventato.
+- **Esclusioni** a coppie di valori, col perché (la vernice sul bruciato, la cera sul rotto…).
+- **Campo d'uso calcolato.** Per ogni combinazione (un valore per asse, codice = codici dei valori) il campo d'uso
+  è l'incrocio dei «dove» dei suoi valori e della scheda; un campo vuoto = combinazione senza uso, che non entra.
+- **Prova della libreria** (`mondo3d.materiale.leggi`): errori di catalogazione (valori senza cosa cambia, parole
+  fuori dal vocabolario, esclusioni su valori inesistenti, valori che nessuna combinazione valida usa, base non
+  valida), Da fare e avvisi. **Copertura per uso** (`mondo3d.materiale.copertura`): quante combinazioni servono
+  ogni incrocio di due campi; gli zeri sono i buchi.
+- **Livello 2, campioni** (`mondo3d.materiale.campioni`, `blender/campioni.py`): per ogni valore la combinazione
+  valida più vicina alla base, cotta a 80° su 3 m, e l'altezza del rilievo letta dall'uscita AOV «rilievo». Il
+  confronto con la base (rilievo in parti dell'escursione della base, colore 0-1) dà gli avvisi: la scheda non dice
+  che cambia il rilievo, dice rilievo suo ma è uguale alla base, il rilievo cambia tanto da chiedere un rilievo suo…
+- **Livello 3, revisione** (`mondo3d.materiale.decidi`): Va bene, Rilievo suo (la regola del valore cambia per
+  sempre), Fuori (il valore esce), Da rivedere. Le decisioni stanno in `dati/mondo-3d/materiali/ms-XXXX.json`.
+- **Scelta e alternanza** (`mondo3d.materiale.scegli`, e nella cottura): per una forma la scheda viene da tipo e
+  materiale, la combinazione dal luogo; è fissa per gruppo (stesso progetto e stesse proprietà: il pavimento della
+  stanza è tutto uguale) e la versione A/B/C (seme della ricetta) cambia da forma a forma.
+
+Pagina: pulsante «Materiali» in alto, con i campioni di ogni valore, le decisioni, la prova, le esclusioni e la
+copertura.

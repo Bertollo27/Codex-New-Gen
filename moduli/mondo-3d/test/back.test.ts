@@ -23,7 +23,7 @@ test('il catalogo ha solo azioni mondo3d.* con descrizione', () => {
 test('il vocabolario nasce con la base neutra e codici fissi; rinominare non cambia il codice', () => {
   const ctx = nuovo()
   const v = az<Vocabolario>(ctx, 'mondo3d.vocabolario.leggi')
-  assert.deepEqual(v.proprieta.map((p) => p.chiave), ['tipo', 'materiale', 'tinta', 'stato', 'uso', 'animazione', 'suono', 'dettaglio'])
+  assert.deepEqual(v.proprieta.map((p) => p.chiave), ['tipo', 'materiale', 'tinta', 'ordine', 'condizione', 'ceto', 'uso', 'animazione', 'suono', 'dettaglio'])
   assert.ok(v.valori.every((x) => /^pv-\d{4}$/.test(x.codice)))
   assert.ok(v.valori.filter((x) => x.proprieta === 'materiale').every((x) => /^#[0-9a-f]{6}$/.test(x.colore!)))
   const legno = v.valori.find((x) => x.nome === 'legno scuro')!

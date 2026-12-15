@@ -8,3 +8,6 @@ export async function azione<T>(nome: string, dati?: unknown): Promise<T> {
 
 /** L'indirizzo di un file dell'ultima cottura di un progetto (immagini e maschere); «fine» evita la copia vecchia. */
 export const fileCottura = (progetto: string, nome: string, fine = '') => `/cotture/${progetto}/${nome}?v=${encodeURIComponent(fine)}`
+
+/** L'indirizzo di un campione cotto di un materiale della libreria. */
+export const fileCampione = (materiale: string, nome: string, fine = '') => `/campioni/${materiale}/${nome}?v=${encodeURIComponent(fine)}`

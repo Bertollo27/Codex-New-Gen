@@ -2,6 +2,7 @@
 // scelte; ogni gesto diventa un'azione «mondo3d.*» e la pagina mostra quello che il back risponde.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Libreria } from './Libreria.tsx'
 import { azione, fileCottura } from './server.ts'
 import { Visore, type Modo } from './Visore.ts'
 import type { Camera, Cottura, Livello, Primitiva, ProgettoVista, Proprieta, Terna, Valore, VoceElenco, Vocabolario } from '../../condiviso.ts'
@@ -26,6 +27,7 @@ export function Editor() {
   /** il pannello di destra: le forme scelte, la camera o la cottura */
   const [pannello, setPannello] = useState<'forme' | 'camera' | 'cottura'>('forme')
   const [cottura, setCottura] = useState<Cottura | null>(null)
+  const [libreria, setLibreria] = useState(false)
   const scatola = useRef<HTMLDivElement>(null)
   const visore = useRef<Visore | null>(null)
 
@@ -137,7 +139,7 @@ export function Editor() {
   // tasti: W E R per il gizmo, Canc per togliere, Ctrl+Z per annullare, F per inquadrare
   useEffect(() => {
     const tasto = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, select, textarea')) return
+      if (libreria || (e.target as HTMLElement).closest('input, select, textarea')) return
       const m = MODI.find((x) => x.tasto === e.key.toLowerCase())
       if (m && !e.ctrlKey) setModo(m.m)
       else if (e.key === 'Delete' && scelte.length) { fai('mondo3d.forma.togli', { forme: scelte }); setScelte([]) }
@@ -164,6 +166,7 @@ export function Editor() {
         <button type="button" onClick={nuovo}>+ Nuovo</button>
         <button type="button" aria-pressed={pannello === 'camera'} onClick={() => setPannello((x) => x === 'camera' ? 'forme' : 'camera')} title="Gli angoli della camera di Atlante, Zona e Luogo">Camera{cam?.fissata ? ' 🔒' : ''}</button>
         <button type="button" aria-pressed={pannello === 'cottura'} onClick={() => setPannello((x) => x === 'cottura' ? 'forme' : 'cottura')} disabled={!prog} title="Cuoce il progetto con Blender e la camera del suo livello">Cottura{cottura?.stato === 'in corso' ? ' …' : ''}</button>
+        <button type="button" onClick={() => setLibreria(true)} title="I materiali della libreria: valori, campioni, prova, esclusioni e copertura per uso">Materiali</button>
         {prog && <>
           <button type="button" onClick={rinomina}>Rinomina</button>
           <select value={prog.livello} disabled title="Il livello del progetto (Atlante · Zona · Luogo)">{LIVELLI.map((l) => <option key={l.l} value={l.l}>{l.nome}</option>)}</select>
@@ -214,6 +217,7 @@ export function Editor() {
         </>}
         </>}
       </aside>
+      {libreria && <Libreria chiedi={prova} chiudi={() => setLibreria(false)} />}
       {avviso && <div className="m3-avviso" role="status">{avviso}</div>}
     </div>
   )

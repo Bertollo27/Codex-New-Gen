@@ -1,7 +1,7 @@
 // IL PONTE VERSO LA COTTURA: il progetto grezzo come file glTF 2.0 (lo standard aperto dei modelli 3D).
 // Ogni forma è un nodo con la sua forma base in scala vera e porta le sue proprietà negli «extras» del nodo:
 // Blender le importa come proprietà personalizzate dell'oggetto, così la cottura (grado 2) legge da lì codice, tipo,
-// materiale, stato, uso, animazione, suono e dettaglio. Il colore del grezzo è solo un aiuto per guardarlo.
+// materiale, ordine, condizione, ceto, uso, animazione, suono e dettaglio. Il colore del grezzo è solo un aiuto per guardarlo.
 // Assi: il progetto è in metri con z verso l'alto; glTF vuole y verso l'alto, quindi tutte le forme stanno sotto un
 // nodo radice girato di -90° attorno a x (Blender all'importazione lo rimette dritto).
 

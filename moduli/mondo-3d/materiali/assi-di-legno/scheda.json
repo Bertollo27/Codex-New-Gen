@@ -1,0 +1,47 @@
+{
+ "codice": "ms-0001",
+ "nome": "Assi di legno",
+ "ricetta": "assi",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": { "mondo": ["medievale"], "resa": ["disegno"] },
+ "misura": { "verso": "orizzontale", "venatura": "lungo x", "ripetibile": true, "note": "metri veri: la ricetta lavora sulle coordinate del mondo" },
+ "dove": { "tipo": ["pavimento", "muro", "scala"], "materiale": ["legno chiaro", "legno scuro"] },
+ "assi": [
+  { "nome": "rilievo", "valori": [
+   { "codice": "mv-0001", "nome": "integro", "base": true, "cambia": [], "dove": { "condizione": ["integro", "in ricostruzione"], "ordine": ["curato", "vissuto"] } },
+   { "codice": "mv-0002", "nome": "consumato", "cambia": ["rilievo leggero", "ruvidezza"], "dove": { "condizione": ["integro", "trascurato", "abbandonato"], "ordine": ["vissuto", "in disordine", "devastato"] } },
+   { "codice": "mv-0003", "nome": "rotto", "cambia": ["rilievo suo", "colore"], "dove": { "condizione": ["abbandonato", "in rovina"] } },
+   { "codice": "mv-0004", "nome": "bruciato", "cambia": ["rilievo suo", "colore", "ruvidezza"], "dove": { "condizione": ["bruciato"] } }
+  ] },
+  { "nome": "tinta", "valori": [
+   { "codice": "mv-0005", "nome": "miele", "base": true, "cambia": ["colore"], "dove": { "materiale": ["legno chiaro"] } },
+   { "codice": "mv-0006", "nome": "chiara", "cambia": ["colore"], "dove": { "materiale": ["legno chiaro"] } },
+   { "codice": "mv-0007", "nome": "grigia", "cambia": ["colore"], "dove": { "ceto": ["povero", "comune"] } },
+   { "codice": "mv-0008", "nome": "scura", "cambia": ["colore"], "dove": { "materiale": ["legno scuro"] } },
+   { "codice": "mv-0009", "nome": "rossiccia", "cambia": ["colore"], "dove": { "materiale": ["legno scuro"] } }
+  ] },
+  { "nome": "vernice", "valori": [
+   { "codice": "mv-0010", "nome": "nessuna", "base": true, "cambia": [], "dove": { "tinta": ["nessuna"] } },
+   { "codice": "mv-0011", "nome": "azzurra", "cambia": ["strato sopra"], "dove": { "tinta": ["blu"], "ceto": ["povero", "comune"] } },
+   { "codice": "mv-0012", "nome": "rossa", "cambia": ["strato sopra"], "dove": { "tinta": ["rosso"], "ceto": ["povero", "comune"] } },
+   { "codice": "mv-0013", "nome": "verde", "cambia": ["strato sopra"], "dove": { "tinta": ["verde"], "ceto": ["povero", "comune"] } }
+  ] },
+  { "nome": "lusso", "valori": [
+   { "codice": "mv-0014", "nome": "povero", "cambia": ["ruvidezza", "rilievo leggero"], "dove": { "ceto": ["povero"] } },
+   { "codice": "mv-0015", "nome": "comune", "base": true, "cambia": ["ruvidezza"], "dove": { "ceto": ["comune"] } },
+   { "codice": "mv-0016", "nome": "lussuoso", "cambia": ["lucido", "ruvidezza", "rilievo leggero"], "dove": { "ceto": ["ricco"], "ambiente": ["interno"] } }
+  ] },
+  { "nome": "taglio", "valori": [
+   { "codice": "mv-0017", "nome": "strette", "base": true, "cambia": ["misura"], "dove": { "tipo": ["pavimento", "muro", "scala"] } },
+   { "codice": "mv-0018", "nome": "larghe", "cambia": ["misura"], "dove": { "tipo": ["pavimento", "muro"], "ceto": ["povero", "comune"] } },
+   { "codice": "mv-0019", "nome": "ponte di nave", "cambia": ["misura"], "dove": { "tipo": ["pavimento"], "ambiente": ["esterno"] } }
+  ] }
+ ],
+ "esclusioni": [
+  { "se": { "vernice": ["azzurra", "rossa", "verde"] }, "con": { "rilievo": ["bruciato"] }, "perche": "la vernice brucia per prima: sul bruciato non resta" },
+  { "se": { "lusso": ["lussuoso"] }, "con": { "rilievo": ["rotto", "bruciato"] }, "perche": "la cera non sopravvive a crolli e fuoco" },
+  { "se": { "tinta": ["grigia"] }, "con": { "lusso": ["lussuoso"] }, "perche": "il legno ingrigito dal sole non è cerato" },
+  { "se": { "vernice": ["azzurra", "rossa", "verde"] }, "con": { "taglio": ["ponte di nave"] }, "perche": "il ponte di una nave non si vernicia" }
+ ],
+ "sa_fare": { "rilievo": ["integro", "consumato", "rotto", "bruciato"] }
+}

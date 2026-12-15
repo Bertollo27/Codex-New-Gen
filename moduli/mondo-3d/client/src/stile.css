@@ -34,7 +34,7 @@ select, input { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6
 .m3-nuovo input:not([type=color]) { flex: 1; }
 .m3-nuovo input[type=color] { width: 36px; padding: 0 2px; }
 .m3-azioni { display: flex; gap: 8px; margin-top: 14px; }
-.m3-avviso { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #2b2722; color: #fffdf8; padding: 8px 14px; border-radius: 8px; }
+.m3-avviso { z-index: 6; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #2b2722; color: #fffdf8; padding: 8px 14px; border-radius: 8px; }
 @media (max-width: 760px) {
   .m3 { grid-template: 'testa' auto 'visore' 1fr 'attrezzi' auto 'pannello' 40% / 1fr; }
   .m3-attrezzi { flex-direction: row; flex-wrap: wrap; border: 0; border-top: 1px solid #d8cfbb; }
@@ -56,3 +56,20 @@ select, input { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6
 .m3-collegamenti { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
 .m3-collegamenti a { color: #6b4a2f; }
 .m3-cottura code { font-size: 12px; }
+.m3-libreria { position: fixed; inset: 0; z-index: 5; overflow: auto; background: #f4efe4; }
+.m3-libreria .m3-testa { position: sticky; top: 0; z-index: 1; }
+.m3-lib-corpo { max-width: 1100px; margin: 0 auto; padding: 12px; }
+.m3-lib-corpo section { margin-top: 12px; padding: 10px 12px; background: #fbf7ee; border: 1px solid #d8cfbb; border-radius: 10px; }
+.m3-lib-corpo h3 { margin: 0 0 8px; }
+.m3-lib-corpo p { margin: 4px 0; }
+.m3-ok { color: #3f6a2b; }
+.m3-avviso-riga { color: #7a5a12; }
+.m3-valori { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.m3-valore { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.m3-valore img, .m3-senza { width: 100%; aspect-ratio: 1; border-radius: 6px; border: 1px solid #d8cfbb; display: block; object-fit: cover; }
+.m3-senza { display: grid; place-items: center; color: #7a7060; background: #f3ead6; }
+.m3-esiti { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.m3-esiti button { padding: 1px 6px; font-size: 12px; }
+.m3-copertura { border-collapse: collapse; margin-top: 8px; }
+.m3-copertura th, .m3-copertura td { padding: 3px 8px; border: 1px solid #eadfca; text-align: center; }
+.m3-buco { background: #f3d9d3; color: #8b2e25; font-weight: 600; }
