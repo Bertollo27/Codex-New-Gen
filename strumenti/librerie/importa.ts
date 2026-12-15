@@ -66,11 +66,11 @@ const STRUMENTI: [string, FamigliaStrumento, string, RegExp, RegExp?][] = [
   ['Flauto', 'legni', 'flute', /flute/, /alto flute|pan ?flute|bass flute/], ['Oboe', 'legni', 'oboe', /oboe/], ['Clarinetto', 'legni', 'clarinet', /clarinet/, /bass clar/],
   ['Fagotto', 'legni', 'bassoon', /bassoon/, /contra/], ['Corno', 'ottoni', 'french horn', /horn/, /english|cor ?anglais/], ['Tromba', 'ottoni', 'trumpet', /trumpet/],
   ['Trombone', 'ottoni', 'trombone', /trombone/], ['Timpani', 'percussioni', 'timpani', /timpan/], ['Tamburo', 'percussioni', 'snare drum', /snare/],
-  ['Arpa', 'pizzico', 'harp', /harp/, /folk|lever|celtic|ethereal|tagel|jaw/], ['Organo', 'tastiere', 'pipe organ', /organ/, /electric|hammond/],
-  ['Flauto dolce', 'legni', 'recorder', /recorder/], ['Cornamusa', 'legni', 'bagpipe', /bagpipe|squidpipe/], ['Arpa celtica', 'pizzico', 'folk harp', /folk.?harp|lever.?harp|ethereal/],
+  ['Arpa', 'pizzico', 'harp', /harp(?!sichord)/, /folk|lever|celtic|tagel|jaw|harpsichord/], ['Clavicembalo', 'tastiere', 'harpsichord', /harpsichord/], ['Organo', 'tastiere', 'pipe organ', /organ/, /electric|hammond/],
+  ['Flauto dolce', 'legni', 'recorder', /recorder/], ['Cornamusa', 'legni', 'bagpipe', /bagpipe|squidpipe/], ['Arpa celtica', 'pizzico', 'folk harp', /folk.?harp|lever.?harp|celtic.?harp/],
   ['Salterio', 'pizzico', 'psaltery', /psaltery/], ['Ocarina', 'legni', 'ocarina', /ocarina/], ['Tagelharpa', 'archi', 'tagelharpa', /tagelharpa|horse.?pulse/],
   ['Tamburello', 'percussioni', 'tambourine', /tambourine/], ['Darbuka', 'percussioni', 'darbuka', /darbuka|darabuka/], ['Tamburo a cornice', 'percussioni', 'frame drum', /frame.?drum/],
-  ['Campane tubolari', 'percussioni', 'tubular bells', /tubular.?bell/, /glock/], ['Glockenspiel', 'percussioni', 'glockenspiel', /glockenspiel/],
+  ['Campane tubolari', 'percussioni', 'tubular bells', /tubular.?bell/, /glock/], ['Glockenspiel', 'percussioni', 'glockenspiel', /glockenspiel/, /tubular/],
 ]
 const TENUTO = /sus|sustain|long|arco|ord|vib|legato|normal/
 const STACCATO = /pizz|stac|spic|trem|harm|trill|mute|flutter|release|\brel\b|marc|short|fx|noise|bend|gliss|swell|cresc/
@@ -99,7 +99,12 @@ let s = await eseguiSimulata(banco, 'suono.leggi', null) as Suono
 for (const [nome, famiglia, parole, cerca, evita] of STRUMENTI) {
   const pizzico = famiglia === 'pizzico' || famiglia === 'percussioni'
   const scelto = sfz.filter((x) => cerca.test(rel(x.file).toLowerCase())).sort((a, b) => punteggio(b, evita, pizzico) - punteggio(a, evita, pizzico))[0]
-  if (!scelto || punteggio(scelto, evita, pizzico) < 0) { console.log(`  ${nome}: nessun pacchetto`); continue }
+  // i campioni presi prima da un pacchetto che la regola ora esclude (es. il clavicembalo nell'Arpa) si bocciano
+  let bocciate = 0
+  for (const p of s.strumenti.find((x) => x.nome === nome)?.pezzi.filter((x) => x.revisione.stato !== 'bocciato' && evita?.test(x.credito.id.toLowerCase())) ?? []) {
+    s = await eseguiSimulata(banco, 'revisione.decidi', { codice: p.codice, esito: 'bocciato' }) as Suono; bocciate++
+  }
+  if (!scelto || punteggio(scelto, evita, pizzico) < 0) { console.log(`  ${nome}: nessun pacchetto${bocciate ? ` (${bocciate} note bocciate perché ora escluse)` : ''}`); continue }
   const note = notePerCampione(scelto.regioni)
   const chiavi = [...note.keys()].sort((a, b) => a - b)
   let st = s.strumenti.find((x) => x.nome === nome)
@@ -116,5 +121,5 @@ for (const [nome, famiglia, parole, cerca, evita] of STRUMENTI) {
     try { s = await eseguiSimulata(banco, 'suono.strumento.aggiungi', { strumento: st.codice, risultato, nota: n }) as Suono; messe++ } catch { saltate++ }
   }
   const finale = s.strumenti.find((x) => x.codice === st!.codice)!
-  console.log(`  ${nome}: ${messe} note da «${rel(scelto.file)}»${saltate ? ` (${saltate} saltate)` : ''} · copertura ${finale.copertura.filter((c) => c.stato !== 'buco').length}/${finale.copertura.length}`)
+  console.log(`  ${nome}: ${messe} note da «${rel(scelto.file)}»${saltate ? ` (${saltate} saltate)` : ''}${bocciate ? `, ${bocciate} bocciate perché ora escluse` : ''} · copertura ${finale.copertura.filter((c) => c.stato !== 'buco').length}/${finale.copertura.length}`)
 }
