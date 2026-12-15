@@ -43,6 +43,7 @@ test('la variante dipende dal luogo e resta fissa per la forma', () => {
     const v = sagomaPer('sedia', { ...comune, ceto: 'povero' }, `fo-${i}`)!.valori
     assert.notEqual(v.schienale, 'imbottito'); assert.notEqual(v.braccioli, 'con braccioli')
     assert.equal(sagomaPer('tavolo', { ...comune, ordine: 'devastato' }, `fo-${i}`)!.valori.stato, 'rovesciato')
+    assert.notEqual(sagomaPer('tavolo', { ...comune, ordine: 'in disordine' }, `fo-${i}`)!.valori.stato, 'rovesciato', 'in disordine non si rovescia')
     assert.equal(sagomaPer('tavolo', comune, `fo-${i}`, true)!.valori.piano, 'rotondo', 'la forma tonda prende il piano rotondo')
     assert.notEqual(sagomaPer('tavolo', comune, `fo-${i}`)!.valori.piano, 'rotondo')
   }
@@ -61,4 +62,9 @@ test('il lavoro di cottura porta la sagoma con i materiali dei suoi pezzi', () =
   assert.ok(f.sagoma && f.sagoma.ricetta === 'sedia')
   assert.ok(f.sagoma.parti.imbottitura.materiale?.ricetta === 'tessuti', 'i cuscini prendono la stoffa dalla libreria')
   assert.match(f.sagoma.parti.intreccio.colore, /^#[0-9a-f]{6}$/)
+  // ogni sagoma in legno prende il legno dalla libreria (lo sgabello era rimasto senza)
+  for (const s of sagome()) {
+    az('mondo3d.forma.proprieta', { progetto: p.codice, forme: [forma], proprieta: { tipo: c('tipo', s.tipo), materiale: c('materiale', 'legno chiaro') } })
+    assert.ok((lavoro(ctx, p.codice, ctx.dati).forme[0] as any).materiale, `${s.nome} senza materiale`)
+  }
 })
