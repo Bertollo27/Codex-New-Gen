@@ -2,7 +2,7 @@
 
 **Cartella**: `specs/006-scheda-variabili`
 **Creata**: 15/12/2026
-**Stato**: bozza, in attesa dei chiarimenti di Nico (M26)
+**Stato**: approvata da Nico (15/12/2026 03:40, «procedi con 1 e 2 in sequenza»); i 5 chiarimenti presi come proposti (tutti sì), da rivedere se Nico dice altro
 **Origine**: regole V3-V4 del Doc Regole NG (scheda delle variabili = vocabolario unico, base = Situazione del Codex di prima; ereditarietà dall'alto, mondo › … › stanza); punto 4 dell'elenco del lavoro solo back. Sostanza da `codex/condiviso/situazione.ts` del Codex di prima (assi, parole a matrioska, intensità).
 
 ## Obiettivo
@@ -25,9 +25,12 @@ Accanto alla parola, un numero 0-100 (leggera/media/forte) che dice quanto.
 - **RF-04** Indice in memoria per campagna, rifatto solo quando cambia qualcosa; risposta senza query per lettura.
 - **RF-05** Registro con Annulla del nucleo per i cambi di tabella e di situazione.
 
-## Da chiarire
-1. Tabella di base = gli 8 assi del Codex di prima, cambiabile dalla campagna?
-2. Chi eredita: solo i luoghi, o anche PNG, oggetti e quest dal luogo in cui stanno?
-3. L'intensità 0-100 resta?
-4. Forzature al tavolo con le scadenze del nucleo (mano, e poi scena, sessione, giorno)?
-5. Stagione e ora: le scrive il motore del tempo per ogni gruppo (non si scrivono a mano)?
+## Chiarimenti (proposte prese, 15/12/2026)
+1. Vocabolario di partenza = gli 8 assi del Codex di prima, cambiabile e allargabile dalla campagna.
+2. Eredita tutta la matrioska delle entità: luoghi, e PNG, oggetti e quest dal luogo in cui stanno.
+3. Intensità 0-100 accanto alla parola (null = media).
+4. Forzature con le scadenze del nucleo; vincono su tutto ciò che sta sotto, poi torna l'ereditato.
+5. Stagione e ora («fonte: tempo») non si scrivono a mano: le darà il motore del tempo per gruppo.
+
+## Fuori da questa specifica
+- La regola di scelta delle versioni delle voci di libreria (famiglia, aspetto, quando, disordine): arriva col pool delle librerie.
