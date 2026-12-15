@@ -8,6 +8,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { catalogo, esegui, Errore, type Contesto } from './azioni.ts'
 import { fileCottura } from './cottura.ts'
+import { fileCampione } from './materiali.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
 const PORTA = Number(process.env.PORTA_MONDO3D ?? 4510)
@@ -37,6 +38,14 @@ createServer(async (req, res) => {
       const f = fileCottura(ctx, c[1], c[2])
       if (!f) return json(404, { ok: false, errore: 'Cottura non trovata' })
       res.writeHead(200, { 'content-type': TIPI[extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-cache' })
+      return res.end(readFileSync(f))
+    }
+    // i campioni dei materiali: /campioni/<ms-XXXX>/<file>
+    const m = /^\/campioni\/([^/]+)\/([^/]+)$/.exec(url.pathname)
+    if (m) {
+      const f = fileCampione(ctx, m[1], m[2])
+      if (!f) return json(404, { ok: false, errore: 'Campione non trovato' })
+      res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-cache' })
       return res.end(readFileSync(f))
     }
     // la pagina: un file dentro client/dist, altrimenti index.html

@@ -32,6 +32,12 @@ function archivio(ctx: Contesto): Archivio {
   if (existsSync(c)) for (const n of readdirSync(c)) {
     if (!/^p3-\d{4,}\.json$/.test(n)) continue
     const p = JSON.parse(readFileSync(join(c, n), 'utf8')) as Progetto
+    // forme di prima: la vecchia proprietà «stato» passa alla chiave del suo valore (ordine o condizione)
+    for (const f of p.forme) if (typeof f.proprieta.stato === 'string') {
+      const chiave = valore(ctx, f.proprieta.stato)?.proprieta
+      if (chiave && chiave !== 'stato') f.proprieta[chiave] = f.proprieta.stato
+      delete f.proprieta.stato
+    }
     a.progetti.set(p.codice, p)
     a.prossimo = Math.max(a.prossimo, Number(p.codice.slice(3)) + 1)
   }

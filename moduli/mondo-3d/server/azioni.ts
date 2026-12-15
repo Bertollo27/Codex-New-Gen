@@ -5,6 +5,7 @@ import { aggiungiForma, annulla, cambiaForma, crea, duplicaForma, elenco, grezzo
 import { gltf } from './gltf.ts'
 import { camera, fissa, imposta, prova, sblocca } from './camera.ts'
 import { cuoci, impostaBlender, stato as statoCottura } from './cottura.ts'
+import { copertura, cuociCampioni, decidi, elencoCombinazioni, elencoMateriali, libreria, scegli } from './materiali.ts'
 
 type D = Record<string, unknown>
 const d = (x: unknown): D => (x && typeof x === 'object' ? x as D : {})
@@ -38,5 +39,14 @@ registraAzione({ nome: 'mondo3d.camera.prova', area, descrizione: "Apre l'ambien
 registraAzione({ nome: 'mondo3d.cottura.stato', area, descrizione: "Com'è la cottura di un progetto (mai fatta, in corso, fatta, errore) e dove sta Blender.", esegui: (ctx, x) => statoCottura(ctx, d(x)) })
 registraAzione({ nome: 'mondo3d.cottura.cuoci', area, descrizione: 'Cuoce il progetto con Blender e la camera del suo livello: immagine, strato dei tetti e maschere.', esegui: (ctx, x) => cuoci(ctx, d(x)) })
 registraAzione({ nome: 'mondo3d.cottura.blender', area, descrizione: 'Dice al modulo dove sta Blender (il percorso di blender.exe).', esegui: (ctx, x) => impostaBlender(ctx, d(x)) })
+
+const areaM = 'Mondo 3D · Materiali'
+registraAzione({ nome: 'mondo3d.materiali.elenco', area: areaM, descrizione: 'Le schede dei materiali della libreria, ognuna con la sua ricetta procedurale.', esegui: () => elencoMateriali() })
+registraAzione({ nome: 'mondo3d.materiale.leggi', area: areaM, descrizione: "La scheda di un materiale con la prova della libreria (errori, Da fare, avvisi), le combinazioni escluse, le decisioni e i campioni.", esegui: (ctx, x) => libreria(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.materiale.combinazioni', area: areaM, descrizione: "Le combinazioni valide di un materiale, ognuna col suo codice fisso e il campo d'uso calcolato.", esegui: (ctx, x) => elencoCombinazioni(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.materiale.copertura', area: areaM, descrizione: "Quante combinazioni servono ogni incrocio di due campi d'uso (di base ceto × condizione): gli zeri sono i buchi.", esegui: (ctx, x) => copertura(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.materiale.scegli', area: areaM, descrizione: 'Il materiale per un luogo: la combinazione fissa del gruppo di forme e la versione A/B/C della forma.', esegui: (ctx, x) => scegli(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.materiale.campioni', area: areaM, descrizione: 'Cuoce con Blender un campione per ogni valore e lo confronta con la base (rilievo e colore).', esegui: (ctx, x) => cuociCampioni(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.materiale.decidi', area: areaM, descrizione: 'La revisione di un valore: approvato, rilievo suo (cambia la regola per sempre), fuori, o di nuovo da rivedere.', esegui: (ctx, x) => decidi(ctx, d(x)) })
 
 export { catalogo, esegui, Errore, type Contesto } from './catalogo.ts'

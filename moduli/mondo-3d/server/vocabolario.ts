@@ -1,5 +1,5 @@
 // IL VOCABOLARIO DELLE PROPRIETÀ: cosa si può scrivere su una forma del progetto grezzo.
-// Le CHIAVI sono del motore e fisse (tipo, materiale, tinta, stato, uso, animazione, suono, dettaglio): la cottura
+// Le CHIAVI sono del motore e fisse (tipo, materiale, tinta, ordine, condizione, ceto, uso, animazione, suono, dettaglio): la cottura
 // sa cosa farne. I VALORI sono dati della campagna e crescono col lavoro: ognuno ha un codice fisso pv-XXXX che
 // non cambia se lo si rinomina, così le forme lo richiamano senza cercare. Il motore non conosce nessun gioco:
 // la base qui sotto è neutra (materiali e usi comuni), il resto lo aggiunge il master o il pacchetto del gioco.
@@ -13,7 +13,10 @@ export const PROPRIETA: Proprieta[] = [
   { chiave: 'tipo', nome: 'Tipo', spiegazione: 'Che cosa è la forma (tavolo, muro, albero): dice alla cottura quale modello della libreria metterci.', tipo: 'valori' },
   { chiave: 'materiale', nome: 'Materiale', spiegazione: 'Di che cosa è fatta: dà il colore del grezzo e il materiale dipinto.', tipo: 'valori', colore: true },
   { chiave: 'tinta', nome: 'Tinta', spiegazione: 'Un colore che cambia quello del materiale (stoffa rossa, legno sbiancato).', tipo: 'valori', colore: true },
-  { chiave: 'stato', nome: 'Stato', spiegazione: 'Come si trova: ordinato, in disordine, rotto. La cottura sceglie il contenuto giusto.', tipo: 'valori' },
+  // ordine e condizione hanno le stesse parole degli assi della situazione di NG (vocabolario unico, Nico 15/12/2026)
+  { chiave: 'ordine', nome: 'Ordine', spiegazione: 'Com\'è tenuto: curato, vissuto, in disordine, devastato. Senza: vissuto.', tipo: 'valori' },
+  { chiave: 'condizione', nome: 'Condizione', spiegazione: 'Come sta: integro, trascurato, abbandonato, in rovina, bruciato. Senza: integro.', tipo: 'valori' },
+  { chiave: 'ceto', nome: 'Ceto', spiegazione: 'Di chi è: povero, comune, ricco. Sceglie materiali e finiture. Senza: comune.', tipo: 'valori' },
   { chiave: 'uso', nome: 'Uso', spiegazione: 'Che cosa ci fanno le figure: sedersi, dormire, aprire. Diventa un posto d\'uso nelle maschere.', tipo: 'valori' },
   { chiave: 'animazione', nome: 'Animazione', spiegazione: 'Il movimento che la forma porta con sé (fiamma, acqua che scorre).', tipo: 'valori' },
   { chiave: 'suono', nome: 'Suono', spiegazione: 'La sorgente sonora attaccata alla forma (camino, fontana).', tipo: 'valori' },
@@ -28,11 +31,20 @@ const BASE: Omit<Valore, 'codice'>[] = [
   ...[['rosso', '#9b3b32'], ['verde', '#4d6e3b'], ['blu', '#3b5375'], ['nero', '#2b2a28'], ['bianco', '#ece6d8']].map(([nome, colore]) => ({ proprieta: 'tinta', nome, colore })),
   ...['muro', 'pavimento', 'tetto', 'porta', 'finestra', 'scala', 'tavolo', 'sedia', 'panca', 'letto', 'armadio', 'scaffale', 'cassa', 'botte', 'camino', 'albero', 'roccia']
     .map((nome) => ({ proprieta: 'tipo', nome })),
-  ...['ordinato', 'in disordine', 'rotto', 'abbandonato'].map((nome) => ({ proprieta: 'stato', nome })),
+  // qui c'era la vecchia proprietà «stato»: stessi posti, quindi stessi codici, passati a ordine e condizione
+  { proprieta: 'ordine', nome: 'curato' }, { proprieta: 'ordine', nome: 'in disordine' },
+  { proprieta: 'condizione', nome: 'in rovina' }, { proprieta: 'condizione', nome: 'abbandonato' },
   ...['sedersi', 'dormire', 'aprire', 'appoggiare', 'salire'].map((nome) => ({ proprieta: 'uso', nome })),
   ...['fiamma', 'acqua che scorre', 'fumo', 'foglie al vento'].map((nome) => ({ proprieta: 'animazione', nome })),
   ...['fuoco che scoppietta', 'acqua', 'vento'].map((nome) => ({ proprieta: 'suono', nome })),
+  ...['vissuto', 'devastato'].map((nome) => ({ proprieta: 'ordine', nome })),
+  ...['integro', 'trascurato', 'bruciato', 'in ricostruzione'].map((nome) => ({ proprieta: 'condizione', nome })),
+  ...['povero', 'comune', 'ricco'].map((nome) => ({ proprieta: 'ceto', nome })),
 ]
+/** La parola che vale quando la forma non ne scrive una (come la base degli assi della situazione). */
+export const SENZA: Record<string, string> = { ordine: 'vissuto', condizione: 'integro', ceto: 'comune' }
+/** I codici che erano della vecchia «stato» (posti 32-35 della base) e dove sono andati. */
+const VECCHIO_STATO: Record<string, string> = { ordinato: 'curato', 'in disordine': 'in disordine', rotto: 'in rovina', abbandonato: 'abbandonato' }
 
 interface FileVocabolario { prossimo: number; valori: Valore[] }
 const MEMORIA = new Map<string, FileVocabolario>()
@@ -50,9 +62,31 @@ function carica(ctx: Contesto): FileVocabolario {
   const f = percorso(ctx)
   const v: FileVocabolario = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8'))
     : { prossimo: BASE.length + 1, valori: BASE.map((b, i) => ({ codice: codiceValore(i + 1), ...b })) }
-  if (!existsSync(f)) scrivi(ctx, v)
+  if (!existsSync(f) || aggiorna(v)) scrivi(ctx, v)
   MEMORIA.set(ctx.dati, v)
   return v
+}
+
+/** Un vocabolario di prima: la vecchia «stato» passa a ordine e condizione, le parole nuove della base entrano
+ *  (col loro codice della base se è libero). Dice se ha cambiato qualcosa. */
+function aggiorna(v: FileVocabolario): boolean {
+  let cambiato = false
+  for (const x of v.valori) if (x.proprieta === 'stato') {
+    const nome = VECCHIO_STATO[x.nome] ?? x.nome
+    x.proprieta = ['curato', 'in disordine'].includes(nome) ? 'ordine' : 'condizione'
+    x.nome = nome
+    cambiato = true
+  }
+  BASE.forEach((b, i) => {
+    const suo = v.valori.find((x) => x.codice === codiceValore(i + 1))
+    if (suo?.proprieta === b.proprieta || v.valori.some((x) => x.proprieta === b.proprieta && x.nome.toLowerCase() === b.nome.toLowerCase())) return
+    const libero = !suo
+    v.valori.push({ codice: codiceValore(libero ? i + 1 : v.prossimo++), ...b })
+    cambiato = true
+  })
+  const alto = Math.max(...v.valori.map((x) => Number(x.codice.slice(3))))
+  if (v.prossimo <= alto) { v.prossimo = alto + 1; cambiato = true }
+  return cambiato
 }
 
 function scrivi(ctx: Contesto, v: FileVocabolario) {

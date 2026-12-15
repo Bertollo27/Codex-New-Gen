@@ -1,11 +1,11 @@
 # LA COTTURA del modulo Mondo 3D (grado 2): dal progetto grezzo a immagini precise, con la camera del livello.
 # La lancia il back del modulo: blender -b --factory-startup -P cuoci.py -- <lavoro.json>
-# Il lavoro (scritto dal back) porta forme, colori, strato di ognuna, inclinazione, pixel per metro e cartella d'uscita.
+# Il lavoro (scritto dal back) porta forme, colori, materiale della libreria, strato di ognuna, inclinazione, pixel per metro e cartella d'uscita.
 # Escono: colore.png (le forme sotto il tetto), tetto.png (lo strato dei tetti, se c'è), forme.png e profondita.png
 # (maschere a 16 bit: id della forma e profondità lungo lo sguardo) e dati.json (camera, legenda, formule).
 # Gira con Blender 4.5 LTS e 5.x. Camera come nelle BM costruite in 3D: ortografica, rivolta a nord, inclinata sul terreno.
 
-import bpy, bmesh, json, math, os, struct, sys, time, zlib
+import bpy, bmesh, importlib, json, math, os, struct, sys, time, zlib
 import numpy as np
 from mathutils import Matrix, Vector
 
@@ -55,6 +55,14 @@ def materiale(colore):
         COLORI[colore] = m
     return COLORI[colore]
 
+# i materiali della libreria: la ricetta procedurale della combinazione che il back ha scelto (una per combinazione e seme)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'materiali'))
+LIBRERIA = {}
+def dalla_libreria(m):
+    k = (m['combinazione'], m['seme'])
+    if k not in LIBRERIA: LIBRERIA[k] = importlib.import_module(m['ricetta']).crea(f"{m['combinazione']}/{m['seme']}", m['valori'], m['seme'])
+    return LIBRERIA[k]
+
 OGGETTI = []   # (oggetto, forma)
 for f in LAVORO['forme']:
     me = MAGLIE.get(f['primitiva']) or MAGLIE.setdefault(f['primitiva'], maglia(f['primitiva']))
@@ -69,7 +77,7 @@ for f in LAVORO['forme']:
 for o, f in OGGETTI:
     if not o.data.materials: o.data.materials.append(None)
     o.material_slots[0].link = 'OBJECT'
-    o.material_slots[0].material = materiale(f['colore'])
+    o.material_slots[0].material = dalla_libreria(f['materiale']) if f.get('materiale') else materiale(f['colore'])
 bpy.context.view_layer.update()
 
 # ---------- la camera del livello ----------
