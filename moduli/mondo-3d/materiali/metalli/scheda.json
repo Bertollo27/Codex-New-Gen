@@ -1,0 +1,334 @@
+{
+ "codice": "ms-0010",
+ "nome": "Metalli",
+ "ricetta": "metalli",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "nessuna",
+  "ripetibile": true,
+  "note": "colpi di martello di 3-4 cm; coordinate del pezzo"
+ },
+ "dove": {
+  "tipo": [
+   "porta",
+   "finestra",
+   "cassa",
+   "camino",
+   "grata",
+   "cancello",
+   "lanterna",
+   "pentola",
+   "statua",
+   "arma",
+   "scudo"
+  ],
+  "materiale": [
+   "ferro",
+   "bronzo",
+   "oro"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "metallo",
+   "valori": [
+    {
+     "codice": "mv-0133",
+     "nome": "ferro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "materiale": [
+       "ferro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0134",
+     "nome": "bronzo",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "bronzo"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0135",
+     "nome": "ottone",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "bronzo"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0136",
+     "nome": "oro",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "oro"
+      ],
+      "ceto": [
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "lavorazione",
+   "valori": [
+    {
+     "codice": "mv-0137",
+     "nome": "battuto",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tipo": [
+       "porta",
+       "finestra",
+       "cassa",
+       "camino",
+       "grata",
+       "cancello",
+       "lanterna",
+       "pentola",
+       "arma",
+       "scudo"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0138",
+     "nome": "fuso",
+     "cambia": [
+      "rilievo leggero",
+      "ruvidezza"
+     ],
+     "dove": {
+      "tipo": [
+       "pentola",
+       "statua",
+       "lanterna",
+       "camino"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0139",
+     "nome": "lucidato",
+     "cambia": [
+      "rilievo leggero",
+      "lucido",
+      "colore"
+     ],
+     "dove": {
+      "ceto": [
+       "ricco"
+      ],
+      "ordine": [
+       "curato",
+       "vissuto"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0140",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0141",
+     "nome": "graffiato",
+     "cambia": [
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ],
+      "ordine": [
+       "vissuto",
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0142",
+     "nome": "ammaccato",
+     "cambia": [
+      "rilievo suo"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0143",
+     "nome": "annerito",
+     "cambia": [
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "ossido",
+   "valori": [
+    {
+     "codice": "mv-0144",
+     "nome": "nessuno",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0145",
+     "nome": "ruggine",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0146",
+     "nome": "verderame",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "ossido": [
+     "ruggine"
+    ]
+   },
+   "con": {
+    "metallo": [
+     "bronzo",
+     "ottone",
+     "oro"
+    ]
+   },
+   "perche": "arrugginisce solo il ferro"
+  },
+  {
+   "se": {
+    "ossido": [
+     "verderame"
+    ]
+   },
+   "con": {
+    "metallo": [
+     "ferro",
+     "oro"
+    ]
+   },
+   "perche": "il verderame è del rame: bronzo e ottone"
+  },
+  {
+   "se": {
+    "lavorazione": [
+     "lucidato"
+    ]
+   },
+   "con": {
+    "ossido": [
+     "ruggine",
+     "verderame"
+    ]
+   },
+   "perche": "un metallo lucidato è tenuto: niente ossido"
+  },
+  {
+   "se": {
+    "lavorazione": [
+     "lucidato"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "ammaccato",
+     "annerito"
+    ]
+   },
+   "perche": "il lucido non resta su un pezzo rovinato"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "integro",
+   "graffiato",
+   "ammaccato",
+   "annerito"
+  ]
+ }
+}

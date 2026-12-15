@@ -79,6 +79,9 @@ tronco con corteccia), «Roccia» (`ms-0006`, `roccia`: masso, roccia a strati, 
 «Laterizi» (`ms-0007`, `laterizi`: mattoni a correre, a spina di pesce, cotto quadro) e «Intonaco» (`ms-0008`,
 `intonaco`: liscio o a graticcio, scrostato, caduto fino ai mattoni, umidità che sale dal piede del muro).
 «Coperture» (`ms-0009`, `coperture`: coppi, scandole di legno, lastre d'ardesia per i tetti che non sono di paglia).
+«Metalli» (`ms-0010`, `metalli`: ferro, bronzo, ottone, oro; battuto, fuso, lucidato; il rilievo è integro, graffiato,
+ammaccato o annerito, perché il metallo non brucia; ossido ruggine sul ferro, verderame su bronzo e ottone; `chiudi`
+prende `metallo`).
 La «Pietra» copre anche marmo (bianco e verde, venato, solo ceto ricco) e ardesia (a fogli). Le ricette lavorano in metri sulla faccia. Sulle **superfici del luogo** (pavimento, muro,
 tetto, scala) le coordinate sono del mondo, così il disegno continua da una forma all'altra: sui pavimenti e sui
 tetti (x, y), sui muri (lungo il muro, altezza). Sugli **oggetti** (ogni altro tipo) il disegno segue il pezzo e
