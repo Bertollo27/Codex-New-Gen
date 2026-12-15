@@ -148,7 +148,7 @@ export function prova(ctx: Contesto, s: SchedaMateriale, tutte = combinazioni(ct
     const chi = `${c.asse} «${c.valore}»`
     const dice = x.cambia.some((k) => k.startsWith('rilievo') || k === 'misura')   // la misura sposta le fughe: rilievo e colore
     if (!dice && c.rilievo > SOGLIA.rilievo) avvisi.push(`${chi}: il campione cambia il rilievo (${c.rilievo.toFixed(2)}) ma la scheda non lo dice`)
-    if (x.cambia.includes('rilievo suo') && c.rilievo < SOGLIA.rilievo) avvisi.push(`${chi}: la scheda dice rilievo suo ma il campione ha il rilievo della base`)
+    if (dice && !x.cambia.includes('misura') && c.rilievo < SOGLIA.rilievo) avvisi.push(`${chi}: la scheda dice che cambia il rilievo ma il campione ha il rilievo della base`)
     if (x.cambia.includes('rilievo leggero') && !x.cambia.includes('rilievo suo') && c.rilievo > SOGLIA.rilievo_suo) avvisi.push(`${chi}: il rilievo cambia molto (${c.rilievo.toFixed(2)}): chiede un rilievo suo?`)
     const colore = x.cambia.some((k) => k === 'colore' || k === 'strato sopra' || k === 'misura')
     if (!colore && c.colore > SOGLIA.colore) avvisi.push(`${chi}: il campione cambia il colore (${c.colore.toFixed(2)}) ma la scheda non lo dice`)

@@ -70,8 +70,10 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   if (!p.forme.length) throw new Errore('Il progetto è vuoto: niente da cuocere')
   const tetto = codiceBase('tipo', 'tetto')
   const tetti = p.forme.filter((f) => f.proprieta.tipo === tetto)
-  // sotto un tetto (in pianta, e più in basso) la forma è al chiuso
-  const interno = (f: FormaVista) => tetti.some((t) => [0, 1].every((i) => Math.abs(f.pos[i] - t.pos[i]) <= t.dim[i] / 2) && f.pos[2] < t.pos[2])
+  // al chiuso se almeno metà della sua pianta sta sotto un tetto più alto (rettangoli in pianta, senza rotazione)
+  const sotto = (f: FormaVista, t: FormaVista) => [0, 1].reduce((a, i) =>
+    a * Math.max(0, Math.min(f.pos[i] + f.dim[i] / 2, t.pos[i] + t.dim[i] / 2) - Math.max(f.pos[i] - f.dim[i] / 2, t.pos[i] - t.dim[i] / 2)), 1)
+  const interno = (f: FormaVista) => tetti.reduce((a, t) => a + (f.pos[2] < t.pos[2] ? sotto(f, t) : 0), 0) >= f.dim[0] * f.dim[1] / 2
   /** Il materiale della libreria per la forma: la scheda dal tipo e dal materiale, la combinazione dal luogo. */
   const materialeDi = (f: FormaVista) => {
     const nomi = Object.fromEntries(Object.entries(f.proprieta).map(([k, v]) => [k, typeof v === 'string' ? valore(ctx, v)?.nome : undefined]))

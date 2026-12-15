@@ -1,0 +1,35 @@
+{
+ "codice": "ms-0003",
+ "nome": "Paglia e fieno",
+ "ricetta": "paglia",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": { "mondo": ["medievale"], "resa": ["disegno"] },
+ "misura": { "verso": "orizzontale e falda", "venatura": "fili lungo v (sui tetti verso la gronda)", "ripetibile": true, "note": "metri veri: corsi del tetto ogni 22 cm, fieno a mucchietti di circa 60 cm" },
+ "dove": { "tipo": ["tetto", "pavimento"], "materiale": ["paglia"], "ceto": ["povero", "comune"] },
+ "assi": [
+  { "nome": "forma", "valori": [
+   { "codice": "mv-0037", "nome": "tetto di paglia", "base": true, "cambia": [], "dove": { "tipo": ["tetto"] } },
+   { "codice": "mv-0038", "nome": "fieno sparso", "cambia": ["rilievo suo", "colore"], "dove": { "tipo": ["pavimento"] } }
+  ] },
+  { "nome": "rilievo", "valori": [
+   { "codice": "mv-0039", "nome": "integro", "base": true, "cambia": [], "dove": { "condizione": ["integro", "trascurato", "in ricostruzione"] } },
+   { "codice": "mv-0040", "nome": "consumato", "cambia": ["rilievo leggero", "colore"], "dove": { "condizione": ["integro", "trascurato", "abbandonato"], "ordine": ["vissuto", "in disordine", "devastato"] } },
+   { "codice": "mv-0041", "nome": "rotto", "cambia": ["rilievo suo", "colore"], "dove": { "condizione": ["abbandonato", "in rovina"] } },
+   { "codice": "mv-0042", "nome": "bruciato", "cambia": ["rilievo suo", "colore"], "dove": { "condizione": ["bruciato"] } }
+  ] },
+  { "nome": "tinta", "valori": [
+   { "codice": "mv-0043", "nome": "dorata", "base": true, "cambia": ["colore"], "dove": { "condizione": ["integro", "trascurato", "in ricostruzione", "bruciato"] } },
+   { "codice": "mv-0044", "nome": "grigia", "cambia": ["colore"], "dove": {} },
+   { "codice": "mv-0045", "nome": "scura", "cambia": ["colore"], "dove": { "condizione": ["trascurato", "abbandonato", "in rovina"] } }
+  ] },
+  { "nome": "muschio", "valori": [
+   { "codice": "mv-0046", "nome": "nessuno", "base": true, "cambia": [], "dove": {} },
+   { "codice": "mv-0047", "nome": "muschio", "cambia": ["strato sopra", "rilievo leggero"], "dove": { "tipo": ["tetto"], "condizione": ["trascurato", "abbandonato", "in rovina"] } }
+  ] }
+ ],
+ "esclusioni": [
+  { "se": { "muschio": ["muschio"] }, "con": { "rilievo": ["bruciato"] }, "perche": "il fuoco secca e brucia il muschio" },
+  { "se": { "tinta": ["dorata"] }, "con": { "rilievo": ["rotto"] }, "perche": "un tetto sfondato non è di paglia nuova" }
+ ],
+ "sa_fare": { "forma": ["tetto di paglia", "fieno sparso"], "rilievo": ["integro", "consumato", "rotto", "bruciato"] }
+}
