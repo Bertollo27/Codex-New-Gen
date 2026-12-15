@@ -1,0 +1,157 @@
+// MUSICA DAL VIVO: gli STRUMENTI campionati (una nota alla volta, cercati fuori e messi in revisione, con la tastiera
+// che mostra cosa è coperto), gli SPARTITI (zona di clima, sezioni, ruoli con gli strumenti ammessi) e il DIRETTORE
+// (carattere a 4 manopole coi profili, prova con i tag di scena, registro col perché).
+
+import { useEffect, useState } from 'react'
+import { Icona } from '../Icona.tsx'
+import { Cerca } from './Cerca.tsx'
+import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
+import type { ColoreMusica, FamigliaStrumento, Manopola, ProfiloDirettore, RuoloSpartito, Spartito, Strumento } from '../../../condiviso/tipi.ts'
+
+const FAMIGLIE: [FamigliaStrumento, string][] = [['archi', 'Archi'], ['legni', 'Legni'], ['ottoni', 'Ottoni'], ['percussioni', 'Percussioni'], ['pizzico', 'A pizzico'], ['tastiere', 'Tastiere'], ['voci', 'Voci']]
+const STATO_NOTA = { vero: 'campione vero', trasp: 'trasportato', buco: 'buco' }
+
+export function Strumenti({ s, fai, avvisa }: Ponte) {
+  const [scelto, setScelto] = useState(s.strumenti[0]?.codice ?? '')
+  const [cerca, setCerca] = useState(false)
+  const [nuovo, setNuovo] = useState<{ nome: string; famiglia: FamigliaStrumento; parole: string } | null>(null)
+  const st = s.strumenti.find((x) => x.codice === scelto)
+  const conta = (x: Strumento) => x.copertura.filter((n) => n.stato !== 'buco').length
+  return <section className="su-vista su-due">
+    <aside className="su-elenco" aria-label="Strumenti per famiglia">
+      {FAMIGLIE.map(([f, nome]) => {
+        const qui = s.strumenti.filter((x) => x.famiglia === f)
+        return qui.length ? <div key={f}><h4>{nome}</h4>{qui.map((x) => <button key={x.codice} type="button" aria-pressed={x.codice === scelto} onClick={() => setScelto(x.codice)}
+          className={x.pezzi.some((p) => p.revisione.stato === 'pareggio') ? 'pulsa' : ''}>{x.nome} <small>{conta(x)}/{x.copertura.length}</small></button>)}</div> : null
+      })}
+      {nuovo ? <form className="su-nuovo" onSubmit={async (e) => { e.preventDefault(); if (await fai('suono.strumento.crea', nuovo)) setNuovo(null) }}>
+        <input value={nuovo.nome} onChange={(e) => setNuovo({ ...nuovo, nome: e.target.value })} placeholder="Nome" autoFocus />
+        <select value={nuovo.famiglia} onChange={(e) => setNuovo({ ...nuovo, famiglia: e.target.value as FamigliaStrumento })}>{FAMIGLIE.map(([f, n]) => <option key={f} value={f}>{n}</option>)}</select>
+        <input value={nuovo.parole} onChange={(e) => setNuovo({ ...nuovo, parole: e.target.value })} placeholder="Come cercarlo (in inglese)" />
+        <div className="ng-riga"><button type="submit">Crea</button><button type="button" onClick={() => setNuovo(null)}>Lascia</button></div>
+      </form> : <button type="button" onClick={() => setNuovo({ nome: '', famiglia: 'archi', parole: '' })}>＋ Strumento</button>}
+    </aside>
+    {st && <div className="su-dettaglio">
+      <h2>{st.nome} <small className="ng-tenue">{st.codice} · {st.copertura[0]?.nome}–{st.copertura.at(-1)?.nome}</small></h2>
+      <p className="ng-tenue">Ogni nota viene da un campione: verde = campione vero, giallo = trasportato da un vicino (fino a 3 semitoni), rosso = buco. Tocca un tasto per sentirlo.</p>
+      <div className="su-tastiera" role="group" aria-label={`Tastiera di ${st.nome}`}>
+        {st.copertura.map((n) => {
+          const p = st.pezzi.find((x) => x.codice === n.pezzo)
+          return <button key={n.nota} type="button" className={`${n.stato}${n.nome.includes('#') ? ' nero' : ''}`} title={`${n.nome}: ${STATO_NOTA[n.stato]}`} disabled={!p}
+            onClick={() => p && suona(p.anteprima, n.semitoni)}><span>{n.nome.startsWith('Do') && !n.nome.includes('#') ? n.nome : ''}</span></button>
+        })}
+      </div>
+      <div className="ng-riga"><button type="button" onClick={() => setCerca(true)}><Icona codice="gi-2289" /> Cerca campioni di {st.nome.toLowerCase()}</button></div>
+      <table className="su-tabella"><thead><tr><th>Nota</th><th>Campione</th><th>Licenza</th><th></th><th>Revisione</th></tr></thead><tbody>
+        {st.pezzi.map((p) => <tr key={p.codice}><td>{p.nome}</td><td>{p.credito.titolo}<br /><small className="ng-tenue">{p.credito.autore} · {p.codice}</small></td><td>{p.credito.licenza}</td>
+          <td><button type="button" className="mini" onClick={() => suona(p.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button></td>
+          <td><TagRevisione codice={p.codice} r={p.revisione} fai={fai} /></td></tr>)}
+        {!st.pezzi.length && <tr><td colSpan={5} className="ng-tenue">Ancora nessun campione: cercali e aggiungili uno alla volta.</td></tr>}
+      </tbody></table>
+      {cerca && <Cerca titolo={`Campioni per ${st.nome}`} parole={st.parole} avvisa={avvisa} chiudi={() => setCerca(false)} etichetta={`Aggiungi a ${st.nome}`}
+        campo={{ etichetta: 'Nota', vuoto: 'dal titolo', opzioni: st.copertura.map((n) => ({ valore: String(n.nota), nome: `${n.nome}${n.stato === 'buco' ? ' (buco)' : ''}` })) }}
+        aggiungi={(r, v) => fai('suono.strumento.aggiungi', { strumento: st.codice, risultato: r, ...(v ? { nota: Number(v) } : {}) })} />}
+    </div>}
+  </section>
+}
+
+const COLORI: ColoreMusica[] = ['rustico', 'naturale', 'sacro', 'arcano', 'marziale', 'nobile', 'cupo']
+const RUOLI: RuoloSpartito[] = ['melodia', 'accordi', 'basso', 'percussioni', 'tappeto', 'contrappunto']
+const CADENZE = ['perfetta', 'plagale', 'sospesa', 'd\'inganno']
+const vuoto = (): Spartito => ({ codice: '', nome: '', tonalita: 'Do maggiore', tempo: 90, metro: '4/4', clima: { umore: [-20, 40], tensione: [10, 50], colori: [] }, sezioni: [{ nome: 'A', battute: 8, cadenza: 'perfetta', energia: 50 }], ruoli: [] })
+
+export function Spartiti({ s, fai }: Ponte) {
+  const [b, setB] = useState<Spartito | null>(null)
+  const nomeSt = (c: string) => s.strumenti.find((x) => x.codice === c)?.nome ?? c
+  const num = (v: string) => Number(v)
+  if (!b) return <section className="su-vista">
+    <h2>Spartiti</h2>
+    <p className="ng-tenue">Ogni spartito dice in che clima sta bene, come è fatto (sezioni con cadenza ed energia) e quali strumenti possono suonare ogni ruolo. Il direttore sceglie fra questi.</p>
+    <div className="su-carte">{s.spartiti.map((x) => <button key={x.codice} type="button" className="su-carta" onClick={() => setB(structuredClone(x))}>
+      <b>{x.nome}</b><small>{x.tonalita} · {x.tempo} bpm · {x.metro}</small>
+      <small>umore {x.clima.umore.join('…')} · tensione {x.clima.tensione.join('…')}{x.clima.colori.length ? ` · ${x.clima.colori.join(', ')}` : ''}</small>
+      <small>{x.ruoli.map((r) => r.ruolo).join(' · ')}</small>
+    </button>)}</div>
+    <button type="button" onClick={() => setB(vuoto())}>＋ Spartito</button>
+  </section>
+  const metti = (x: Partial<Spartito>) => setB({ ...b, ...x })
+  const clima = (x: Partial<Spartito['clima']>) => metti({ clima: { ...b.clima, ...x } })
+  return <section className="su-vista">
+    <h2>{b.codice ? b.nome : 'Spartito nuovo'} <small className="ng-tenue">{b.codice}</small></h2>
+    <div className="su-modulo">
+      <label>Nome <input value={b.nome} onChange={(e) => metti({ nome: e.target.value })} /></label>
+      <label>Tonalità <input value={b.tonalita} onChange={(e) => metti({ tonalita: e.target.value })} /></label>
+      <label>Tempo (bpm) <input type="number" min={40} max={200} value={b.tempo} onChange={(e) => metti({ tempo: num(e.target.value) })} /></label>
+      <label>Metro <input value={b.metro} onChange={(e) => metti({ metro: e.target.value })} /></label>
+    </div>
+    <h3>Zona di clima</h3>
+    <div className="su-modulo">
+      <label>Umore da <input type="number" min={-100} max={100} value={b.clima.umore[0]} onChange={(e) => clima({ umore: [num(e.target.value), b.clima.umore[1]] })} /></label>
+      <label>a <input type="number" min={-100} max={100} value={b.clima.umore[1]} onChange={(e) => clima({ umore: [b.clima.umore[0], num(e.target.value)] })} /></label>
+      <label>Tensione da <input type="number" min={0} max={100} value={b.clima.tensione[0]} onChange={(e) => clima({ tensione: [num(e.target.value), b.clima.tensione[1]] })} /></label>
+      <label>a <input type="number" min={0} max={100} value={b.clima.tensione[1]} onChange={(e) => clima({ tensione: [b.clima.tensione[0], num(e.target.value)] })} /></label>
+    </div>
+    <div className="su-chip">Colori: {COLORI.map((c) => <button key={c} type="button" className="mini" aria-pressed={b.clima.colori.includes(c)}
+      onClick={() => clima({ colori: b.clima.colori.includes(c) ? b.clima.colori.filter((x) => x !== c) : [...b.clima.colori, c] })}>{c}</button>)}</div>
+    <h3>Sezioni</h3>
+    {b.sezioni.map((z, i) => <div key={i} className="su-modulo riga">
+      <input aria-label="Nome della sezione" value={z.nome} onChange={(e) => metti({ sezioni: b.sezioni.map((y, j) => j === i ? { ...y, nome: e.target.value } : y) })} />
+      <label>battute <input type="number" min={2} max={32} value={z.battute} onChange={(e) => metti({ sezioni: b.sezioni.map((y, j) => j === i ? { ...y, battute: num(e.target.value) } : y) })} /></label>
+      <label>cadenza <select value={z.cadenza} onChange={(e) => metti({ sezioni: b.sezioni.map((y, j) => j === i ? { ...y, cadenza: e.target.value } : y) })}>{CADENZE.map((c) => <option key={c}>{c}</option>)}</select></label>
+      <label>energia <input type="range" min={0} max={100} value={z.energia} onChange={(e) => metti({ sezioni: b.sezioni.map((y, j) => j === i ? { ...y, energia: num(e.target.value) } : y) })} /></label>
+      <button type="button" className="mini" onClick={() => metti({ sezioni: b.sezioni.filter((_, j) => j !== i) })} aria-label="Togli la sezione"><Icona codice="gi-3807" /></button>
+    </div>)}
+    <button type="button" className="mini" onClick={() => metti({ sezioni: [...b.sezioni, { nome: String.fromCharCode(65 + b.sezioni.length), battute: 8, cadenza: 'perfetta', energia: 50 }] })}>＋ Sezione</button>
+    <h3>Ruoli e strumenti ammessi</h3>
+    {b.ruoli.map((r, i) => <div key={i} className="su-ruolo">
+      <select value={r.ruolo} onChange={(e) => metti({ ruoli: b.ruoli.map((y, j) => j === i ? { ...y, ruolo: e.target.value as RuoloSpartito } : y) })}>{RUOLI.map((x) => <option key={x}>{x}</option>)}</select>
+      <label>entra da tensione <input type="number" min={0} max={100} value={r.soglia} onChange={(e) => metti({ ruoli: b.ruoli.map((y, j) => j === i ? { ...y, soglia: num(e.target.value) } : y) })} /></label>
+      <button type="button" className="mini" onClick={() => metti({ ruoli: b.ruoli.filter((_, j) => j !== i) })} aria-label="Togli il ruolo"><Icona codice="gi-3807" /></button>
+      <div className="su-chip">{s.strumenti.map((x) => <button key={x.codice} type="button" className="mini" aria-pressed={r.strumenti.includes(x.codice)}
+        onClick={() => metti({ ruoli: b.ruoli.map((y, j) => j === i ? { ...y, strumenti: y.strumenti.includes(x.codice) ? y.strumenti.filter((c) => c !== x.codice) : [...y.strumenti, x.codice] } : y) })}>{nomeSt(x.codice)}</button>)}</div>
+    </div>)}
+    <button type="button" className="mini" onClick={() => metti({ ruoli: [...b.ruoli, { ruolo: 'melodia', strumenti: [], soglia: 0 }] })}>＋ Ruolo</button>
+    <div className="ng-riga su-azioni"><button type="button" onClick={async () => { if (await fai('suono.spartito.salva', { spartito: b })) setB(null) }}>Salva</button><button type="button" onClick={() => setB(null)}>Lascia</button></div>
+  </section>
+}
+
+const PROFILI: [ProfiloDirettore, string, string][] = [['discreto', 'Discreto', 'cambia poco e con calma'], ['cinematografico', 'Cinematografico', 'segue la scena'], ['teatrale', 'Teatrale', 'sottolinea tutto']]
+const MANOPOLE: [Manopola, string, string][] = [['pazienza', 'Pazienza', 'quanto aspetta prima di cambiare'], ['sensibilita', 'Sensibilità', 'quanto ascolta i tag'], ['fantasia', 'Fantasia', 'quanto varia per non annoiare'], ['rispetto', 'Rispetto dei momenti', 'quanto prepara e chiude i brani']]
+
+export function Direttore({ s, fai }: Ponte) {
+  const d = s.direttore
+  const [man, setMan] = useState(d.manopole)
+  useEffect(() => setMan(d.manopole), [d.manopole]) // i cursori seguono quello che dice il server
+  const [tag, setTag] = useState<string[]>(d.tag)
+  const [battute, setBattute] = useState(8)
+  const [voci, setVoci] = useState(false)
+  const sp = s.spartiti.find((x) => x.codice === d.spartito)
+  const imposta = (dati: unknown) => fai('suono.direttore.imposta', dati).then(() => {})
+  return <section className="su-vista">
+    <h2>Direttore d'orchestra</h2>
+    <p className="ng-tenue">Ascolta i tag della scena, li traduce in un clima e decide con gusto: pochi cambi, al momento giusto, e scrive sempre il perché.</p>
+    <h3>Carattere</h3>
+    <div className="su-chip">{PROFILI.map(([id, nome, cosa]) => <button key={id} type="button" aria-pressed={d.profilo === id} title={cosa}
+      onClick={() => imposta({ profilo: id })}>{nome}</button>)}
+      {d.profilo === 'mio' && <span className="su-mio">profilo personale</span>}</div>
+    <div className="su-manopole">{MANOPOLE.map(([k, nome, cosa]) => <label key={k} title={cosa}>{nome}
+      <input type="range" min={0} max={100} value={man[k]} onChange={(e) => setMan({ ...man, [k]: Number(e.target.value) })}
+        onPointerUp={() => imposta({ manopole: { [k]: man[k] } })} onKeyUp={() => imposta({ manopole: { [k]: man[k] } })} /><output>{man[k]}</output></label>)}</div>
+    <button type="button" className="mini" aria-expanded={voci} onClick={() => setVoci(!voci)}><Icona codice="gi-0929" /> {voci ? 'Chiudi le voci' : 'Apri le voci'}</button>
+    {voci && <ul className="su-voci">{d.dettagli.map((v) => <li key={v.nome}>{v.nome}<b>{v.valore}</b></li>)}</ul>}
+    <h3>Prova con una scena</h3>
+    <div className="su-chip">{s.tagScena.map((t) => <button key={t.nome} type="button" className={`mini${t.strappo ? ' strappo' : ''}`} aria-pressed={tag.includes(t.nome)}
+      title={t.strappo ? 'strappo: cambia subito' : undefined} onClick={() => setTag(tag.includes(t.nome) ? tag.filter((x) => x !== t.nome) : [...tag, t.nome])}>{t.nome}</button>)}</div>
+    <div className="ng-riga">
+      <label>passano <select value={battute} onChange={(e) => setBattute(Number(e.target.value))}>{[1, 4, 8, 16, 32].map((n) => <option key={n} value={n}>{n} battute</option>)}</select></label>
+      <button type="button" onClick={() => fai('suono.direttore.ascolta', { tag, battute })}><Icona codice="gi-2766" /> Fai ascoltare</button>
+      <button type="button" onClick={async () => { await fai('suono.direttore.ricomincia'); setTag([]) }}><Icona codice="gi-2941" /> Ricomincia</button>
+    </div>
+    <div className="su-clima">
+      <span>Umore <b>{d.clima.umore}</b></span><span>Tensione <b>{d.clima.tensione}</b></span><span>Colore <b>{d.clima.colore ?? '—'}</b></span>
+      <span>Suona <b>{sp ? `${sp.nome}, sezione ${sp.sezioni[d.sezione]?.nome ?? ''}` : 'niente'}</b></span><span>Battuta <b>{d.battuta}</b></span>
+    </div>
+    <ol className="su-registro" reversed>{[...d.registro].reverse().map((r, i) => <li key={i} className={r.fatto ? '' : 'caduto'}>
+      <small>battuta {r.battuta}</small> <b>{r.cosa}</b> <span>{r.perche}</span>{!r.fatto && <em> lasciato cadere</em>}</li>)}</ol>
+  </section>
+}

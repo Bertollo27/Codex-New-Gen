@@ -28,7 +28,7 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
 export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dove portano i gesti (per la preparazione in Officina, quella del Tavolo)
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
@@ -231,4 +231,58 @@ export interface Orologio { chi: string; data: DataGioco; segueMondo: boolean }
 export interface AnteprimaTempo {
   chi: string[]; da: DataGioco; a: DataGioco; durata: number; testo: string; genere: string; chiedi: boolean
   giorni: number; stagioni: string[]; fasce: { tutte: number; prime: { fascia: string; minuti: number }[] }; ganci: { nome: string; testo: string }[]
+}
+
+// ---------- editor del suono (15/12/2026, specs/008-editor-suono) ----------
+/** La revisione di un asset nuovo (RV2-RV6): usabile subito, 10 voti e decide la maggioranza, 5 a 5 = pareggio. */
+export type StatoRevisione = 'in revisione' | 'pareggio' | 'approvato' | 'bocciato'
+export interface Revisione { stato: StatoRevisione; si: number; no: number; motivi: string[] }
+/** Il credito di un asset preso fuori (B12): autore, titolo, fonte e licenza; «modificato» se l'abbiamo ritoccato. */
+export interface Credito { autore: string; titolo: string; fonte: string; licenza: Licenza; urlLicenza: string; servizio: string; id: string; modificato: boolean }
+export type FamigliaStrumento = 'archi' | 'legni' | 'ottoni' | 'percussioni' | 'pizzico' | 'tastiere' | 'voci'
+/** Un campione di uno strumento: una nota (numero MIDI, 60 = Do centrale) presa da una libreria esterna. */
+export interface PezzoStrumento { codice: string; nota: number; nome: string; anteprima: string | null; credito: Credito; revisione: Revisione }
+/** Per ogni nota dell'estensione: campione vero, trasportato da un vicino (al massimo 3 semitoni) o buco. */
+export interface NotaCoperta { nota: number; nome: string; stato: 'vero' | 'trasp' | 'buco'; pezzo: string | null; semitoni: number }
+export interface Strumento { codice: string; nome: string; parole: string; famiglia: FamigliaStrumento; estensione: [number, number]; pezzi: PezzoStrumento[]; copertura: NotaCoperta[] }
+export type ColoreMusica = 'rustico' | 'naturale' | 'sacro' | 'arcano' | 'marziale' | 'nobile' | 'cupo'
+export type RuoloSpartito = 'melodia' | 'accordi' | 'basso' | 'percussioni' | 'tappeto' | 'contrappunto'
+/** Uno spartito (DO2): la sua zona di clima, le sezioni con cadenza ed energia, i ruoli con gli strumenti ammessi. */
+export interface Spartito {
+  codice: string; nome: string; tonalita: string; tempo: number; metro: string
+  clima: { umore: [number, number]; tensione: [number, number]; colori: ColoreMusica[] }
+  sezioni: { nome: string; battute: number; cadenza: string; energia: number }[]
+  ruoli: { ruolo: RuoloSpartito; strumenti: string[]; soglia: number }[]
+}
+/** Il clima che i tag votano (DO1): umore −100..100, tensione 0-100, un colore. */
+export interface Clima { umore: number; tensione: number; colore: ColoreMusica | null }
+export type Manopola = 'pazienza' | 'sensibilita' | 'fantasia' | 'rispetto'
+export type ProfiloDirettore = 'discreto' | 'cinematografico' | 'teatrale' | 'mio'
+/** Un tag di scena e il suo voto sul clima; «strappo» = cambia subito (inizio scontro, colpo di scena). */
+export interface TagScena { nome: string; umore: number; tensione: number; colore: ColoreMusica | null; peso: number; strappo: boolean }
+export interface RigaDirettore { battuta: number; cosa: string; perche: string; fatto: boolean }
+/** Il direttore d'orchestra: carattere (4 manopole e profilo), cosa ascolta, cosa suona, e il registro col perché. */
+export interface Direttore {
+  profilo: ProfiloDirettore; manopole: Record<Manopola, number>; dettagli: { nome: string; valore: string }[]
+  tag: string[]; clima: Clima; spartito: string | null; sezione: number; battuta: number; dalCambio: number; ripetizioni: number; registro: RigaDirettore[]
+}
+/** Quanto è precisa un'assegnazione: vince la più precisa (gioco › campagna › tipo › area › scheda › nodo di quest › Mano). */
+export type Specificita = 'gioco' | 'campagna' | 'tipo' | 'area' | 'scheda' | 'nodo' | 'mano'
+export interface EffettoSonoro { codice: string; nome: string; categoria: string; anteprima: string | null; credito: Credito; revisione: Revisione }
+/** Una carta sonora QUANDO · COSA · DOVE · COME, con la distanza in metri (base 6 m). */
+export interface CartaSonora { codice: string; quando: string; effetto: string; specificita: Specificita; a: string; volume: number; ciclo: boolean; distanza: number }
+/** Un brano registrato per i momenti clou, con attacco e coda per il passaggio graduale. */
+export interface Brano {
+  codice: string; nome: string; anteprima: string | null; credito: Credito; revisione: Revisione
+  tonalita: string; tempo: number; battute: number; attacco: { intensita: number; battute: number }; coda: { intensita: number; battute: number }
+}
+export interface MomentoClou { codice: string; nome: string; brano: string; specificita: Specificita; a: string; quando: string; subito: boolean }
+/** Una fase del passaggio orchestra → brano → orchestra, con l'intensità all'inizio e alla fine. */
+export interface FasePassaggio { fase: 'avvicinamento' | 'attacco' | 'brano' | 'rientro'; battute: number; da: number; a: number; spiega: string }
+export type StratoSuono = 'orchestra' | 'effetti' | 'momenti'
+/** Tutto quello che serve all'editor del suono, in una risposta. */
+export interface Suono {
+  strumenti: Strumento[]; spartiti: Spartito[]; direttore: Direttore; tagScena: TagScena[]
+  effetti: EffettoSonoro[]; carte: CartaSonora[]; brani: Brano[]; momenti: MomentoClou[]
+  mixer: Record<StratoSuono, number>; crediti: (Credito & { codice: string; nome: string })[]
 }

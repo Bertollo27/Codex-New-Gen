@@ -20,7 +20,7 @@ const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?:
   'officina-luogo': { nodo: 'pLuogo', cosa: 'BM dettagliata di un luogo, trasportabile e agganciabile alla sua zona.' },
   'officina-editor': { nodo: 'pEditor', cosa: 'Contenitore degli editor: Manichini, Suono, Effetti grafici.' },
   'officina-manichini': { nodo: 'pManichini', cosa: 'Manichini per taglia e categoria, con il loro segnalino e le animazioni.' },
-  'officina-suono': { nodo: 'pSuono', cosa: 'Libreria musicale e compositore automatico.' },
+  'officina-suono': { nodo: 'pSuono', cosa: "L'editor del suono: l'orchestra col direttore (strumenti, spartiti, carattere), gli effetti sonori sulle entità, i momenti clou coi brani e i crediti.", tool: 'suono' },
   'officina-effetti': { nodo: 'pEffetti', cosa: 'Libreria degli effetti e editor a strati con anteprima.' },
   'officina-glifo': { nodo: 'pGlifoOff', cosa: 'Il Glifo in Officina: in bianco, da discutere.' },
   'officina-bacheca': { nodo: 'pBachecaOff', cosa: 'La Bacheca di preparazione: la scaletta della prossima sessione, cosa manca a ogni scheda, e «Porta al tavolo».', tool: 'preparazione', bacheca: 'tavolo-bacheca' },
