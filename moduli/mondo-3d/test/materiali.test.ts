@@ -19,7 +19,7 @@ const ASSI = 'ms-0001'
 test('ogni scheda della libreria passa la prova: niente errori, niente Da fare, codici dei valori unici in tutta la libreria', () => {
   const ctx = nuovo()
   const elenco = az<{ codice: string }[]>(ctx, 'mondo3d.materiali.elenco')
-  assert.deepEqual(elenco.map((m) => m.codice).sort(), ['ms-0001', 'ms-0002', 'ms-0003'])
+  assert.deepEqual(elenco.map((m) => m.codice).sort(), ['ms-0001', 'ms-0002', 'ms-0003', 'ms-0004', 'ms-0005'])
   const codici: string[] = []
   for (const m of elenco) {
     const l = az<Libreria>(ctx, 'mondo3d.materiale.leggi', { materiale: m.codice })
@@ -121,6 +121,26 @@ test('la cottura sceglie la scheda da tipo e materiale: assi sul legno, pietra s
   assert.equal(tetto.materiale?.ricetta, 'paglia')
   assert.equal(tetto.materiale?.valori.forma, 'tetto di paglia')
   assert.equal(tappeto.materiale, undefined)
+})
+
+test('sugli oggetti il disegno segue il pezzo: legno lavorato su tavolo e botte, corteccia sull\'albero, il pavimento resta del mondo', () => {
+  const ctx = nuovo()
+  const voc = az<Vocabolario>(ctx, 'mondo3d.vocabolario.leggi').valori
+  const per = (p: Record<string, string>) => Object.fromEntries(Object.entries(p).map(([k, n]) => [k, voc.find((x) => x.proprieta === k && x.nome === n)!.codice]))
+  const p = creaConForme(ctx, { nome: 'Cortile', livello: 'luogo' }, [
+    { primitiva: 'blocco', nome: 'Pavimento', pos: [0, 0, 0], dim: [6, 6, 0.1], proprieta: per({ tipo: 'pavimento', materiale: 'legno chiaro' }) },
+    { primitiva: 'blocco', nome: 'Tavolo', pos: [0, 0, 0.4], dim: [2, 0.8, 0.8], proprieta: per({ tipo: 'tavolo', materiale: 'legno chiaro' }) },
+    { primitiva: 'cilindro', nome: 'Botte', pos: [2, 0, 0.5], dim: [0.7, 0.7, 1], proprieta: per({ tipo: 'botte', materiale: 'legno scuro' }) },
+    { primitiva: 'cilindro', nome: 'Albero', pos: [5, 5, 1.5], dim: [0.5, 0.5, 3], proprieta: per({ tipo: 'albero', materiale: 'legno scuro' }) },
+  ])
+  const [pav, tavolo, botte, albero] = lavoro(ctx, p.codice, '/x').forme
+  assert.equal(pav.materiale?.oggetto, false)
+  assert.equal(tavolo.materiale?.ricetta, 'legno')
+  assert.equal(tavolo.materiale?.valori.taglio, 'massello')
+  assert.equal(tavolo.materiale?.oggetto, true)
+  assert.equal(botte.materiale?.valori.taglio, 'doghe')
+  assert.equal(albero.materiale?.ricetta, 'tronchi')
+  assert.equal(albero.materiale?.valori.forma, 'tronco con corteccia')
 })
 
 test('vocabolario unico: ordine e condizione hanno le parole della situazione di NG; la vecchia «stato» passa lì', () => {

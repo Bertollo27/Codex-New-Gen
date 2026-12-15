@@ -64,6 +64,9 @@ export function stato(ctx: Contesto, d: { progetto?: unknown }): Cottura {
 
 const inclinazioneDi = (ctx: Contesto, l: Livello) => camera(ctx).livelli.find((x) => x.livello === l)!.inclinazione
 
+// le superfici del luogo: il disegno segue il mondo e continua da una forma all'altra; tutto il resto è un oggetto e il disegno segue il pezzo
+const LUOGO = ['pavimento', 'muro', 'tetto', 'scala']
+
 /** Il lavoro per Blender: le forme con colore e strato, la camera del livello, la misura dell'immagine. */
 export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   const p = vista(ctx, grezzo(ctx, codice))
@@ -81,7 +84,7 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
     if (!ms) return undefined
     const luogo = { ...SENZA, tinta: 'nessuna', ...Object.fromEntries(CAMPI.filter((k) => nomi[k]).map((k) => [k, nomi[k]])), ambiente: interno(f) ? 'interno' : 'esterno' }
     const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice })
-    return s ? { ricetta: ms.ricetta, combinazione: s.combinazione.codice, valori: s.combinazione.valori, seme: s.seme } : undefined
+    return s ? { ricetta: ms.ricetta, combinazione: s.combinazione.codice, valori: s.combinazione.valori, seme: s.seme, oggetto: !LUOGO.includes(nomi.tipo!) } : undefined
   }
   return {
     progetto: p.codice, versione: p.versione, inclinazione: inclinazioneDi(ctx, p.livello), pxm: PXM[p.livello], lato_max: LATO_MAX,

@@ -73,8 +73,15 @@ Niente asset di prima: la libreria si rifà pulita, materiale per materiale. Un 
 (`blender/materiali/<ricetta>.py`, funzione `crea(nome, valori, seme)`, attrezzi comuni in `nodi.py`), senza
 immagini di partenza. Ci sono «Assi di legno» (`ms-0001`, ricetta `assi`), «Pietra» (`ms-0002`, `pietra`: lastre,
 opera incerta, ciottoli, conci) e «Paglia e fieno» (`ms-0003`, `paglia`: tetto di paglia a corsi, fieno sparso a
-ciuffi). Le ricette lavorano in metri sulla faccia: sui pavimenti e sui tetti (x, y), sui muri (lungo il muro,
-altezza). I codici dei valori `mv-` sono unici in tutta la libreria.
+ciuffi), «Legno lavorato» (`ms-0004`, `legno`: massello, tavole, doghe, finitura e vernice per tavoli, sedie,
+armadi, casse, porte, botti) e «Travi e tronchi» (`ms-0005`, `tronchi`: trave squadrata con l'ascia, palo tondo,
+tronco con corteccia). Le ricette lavorano in metri sulla faccia. Sulle **superfici del luogo** (pavimento, muro,
+tetto, scala) le coordinate sono del mondo, così il disegno continua da una forma all'altra: sui pavimenti e sui
+tetti (x, y), sui muri (lungo il muro, altezza). Sugli **oggetti** (ogni altro tipo) il disegno segue il pezzo e
+gira con lui: la cottura scrive sull'oggetto `ng_oggetto`, `ng_dim` (misure) e `ng_tondo` (cilindri, coni,
+sfere) e `nodi.coordinate` mette u lungo il lato più lungo (la venatura lungo la gamba, le doghe intorno alla
+botte). I codici dei valori `mv-` sono unici in tutta la libreria; le parole nuove del vocabolario vanno in fondo
+alla base, così i codici di prima non cambiano.
 
 - **Vocabolario unico.** I campi d'uso usano le parole del vocabolario della campagna: `ordine` e `condizione`
   hanno le stesse parole degli assi della situazione di NG (`server/db/migrazioni/004-situazione.sql`, una prova lo

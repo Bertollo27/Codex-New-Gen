@@ -78,6 +78,9 @@ for o, f in OGGETTI:
     if not o.data.materials: o.data.materials.append(None)
     o.material_slots[0].link = 'OBJECT'
     o.material_slots[0].material = dalla_libreria(f['materiale']) if f.get('materiale') else materiale(f['colore'])
+    if f.get('materiale', {}).get('oggetto'):   # sugli oggetti il disegno segue il pezzo (nodi.coordinate)
+        o['ng_oggetto'], o['ng_dim'] = 1.0, [float(x) for x in f['dim']]
+        o['ng_tondo'] = 1.0 if f['primitiva'] in ('cilindro', 'cono', 'sfera') else 0.0
 bpy.context.view_layer.update()
 
 # ---------- la camera del livello ----------
