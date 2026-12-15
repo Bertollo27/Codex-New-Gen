@@ -1,0 +1,17 @@
+{
+  "codice": "SIS-0002",
+  "nome": "Git",
+  "gruppo": "Sistema",
+  "necessita": "obbligatorio",
+  "consegna": "scaricato",
+  "versione": ">=2.30",
+  "peso_mb": 350,
+  "licenza": { "nome": "GPL-2.0", "url": "https://git-scm.com/about/free-and-open-source", "ridistribuibile": true, "credito": "Contributori di Git" },
+  "fonte": "https://git-scm.com",
+  "dipende_da": [],
+  "installa": ["installa Git for Windows dal sito ufficiale"],
+  "configura": [],
+  "verifica": { "comando": "git --version", "esito_atteso": "git version 2.30 o più recente" },
+  "usato_da": ["programma.novita", "programma.aggiorna"],
+  "chiamato_da": ["server/sistema/aggiorna.ts"]
+}

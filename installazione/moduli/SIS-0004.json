@@ -1,0 +1,17 @@
+{
+  "codice": "SIS-0004",
+  "nome": "Tailscale",
+  "gruppo": "Giocatori fuori casa",
+  "necessita": "facoltativo",
+  "consegna": "a-cura-del-master",
+  "versione": ">=1.52",
+  "peso_mb": 80,
+  "licenza": { "nome": "BSD-3-Clause (client) e condizioni del servizio Tailscale", "url": "https://tailscale.com/terms", "ridistribuibile": false, "credito": "Tailscale Inc." },
+  "fonte": "https://tailscale.com/download",
+  "dipende_da": [],
+  "installa": ["il master installa Tailscale dal sito ufficiale"],
+  "configura": ["il master entra con il suo account Tailscale", "attiva Funnel nelle impostazioni del suo account"],
+  "verifica": { "comando": "tailscale version", "esito_atteso": "1.52 o più recente" },
+  "usato_da": ["accoglienza.tunnel", "sessione.avvia", "sessione.termina"],
+  "chiamato_da": ["server/centralino/tunnel.ts"]
+}

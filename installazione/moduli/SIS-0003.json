@@ -1,0 +1,17 @@
+{
+  "codice": "SIS-0003",
+  "nome": "FFmpeg",
+  "gruppo": "Suono",
+  "necessita": "facoltativo",
+  "consegna": "scaricato",
+  "versione": ">=6.0",
+  "peso_mb": 200,
+  "licenza": { "nome": "GPL-3.0 (build completa) o LGPL-2.1", "url": "https://ffmpeg.org/legal.html", "ridistribuibile": true, "credito": "Contributori di FFmpeg" },
+  "fonte": "https://ffmpeg.org",
+  "dipende_da": [],
+  "installa": ["scompatta ffmpeg e ffprobe nella cartella dei programmi", "aggiungi la cartella al PATH del programma"],
+  "configura": [],
+  "verifica": { "comando": "ffprobe -version", "esito_atteso": "ffprobe version 6 o più recente" },
+  "usato_da": ["ingresso.leggi", "ingresso.decidi", "effetto.archivia"],
+  "chiamato_da": ["server/centralino/ffmpeg.ts"]
+}

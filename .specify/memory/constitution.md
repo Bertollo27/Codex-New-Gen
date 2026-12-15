@@ -1,5 +1,6 @@
 <!--
 Rapporto di allineamento
+- Versione: 1.1.1 → 1.2.0 (15/12/2026): principio VII «Core protetto» e struttura per l'installer passo passo (A44-A46, M29).
 - Versione: 1.1.0 → 1.1.1 (15/12/2026): ammessa anche la CC BY 2.5 (B12, scelta di Nico).
 - Versione: 1.0.0 → 1.1.0 (15/12/2026): aggiunta in «Dati, asset e chiamate» la regola del centralino (A34, B12).
 - Versione: modello vuoto → 1.0.0 (prima stesura, 14/12/2026)
@@ -52,10 +53,22 @@ I pezzi del Codex di prima (Bertollo27/codex-mundi) si copiano ripuliti quando s
 trascinandosi dietro il vecchio, e si elencano in `docs/pezzi.md` con da dove vengono e cosa è
 cambiato.
 
+### VII. Core protetto (NON NEGOZIABILE)
+Il core è ciò che elenca `core.json` (il back approvato). Il codice in prova lo usa attraverso
+le azioni del catalogo ma non lo modifica. Una PR che tocca il core si unisce solo dopo il
+commento a mano di Nico «approvo il core», arrivato dopo l'ultimo cambiamento (Guardia del core,
+obbligatoria su `main`); mai insieme a modifiche alle simulazioni. Una richiesta di modifica al
+core segue `docs/core.md`: demo in prova, analisi (perché, cosa tocca, rischi, alternative), PR
+al core. Un piano o una lista di compiti che tocca il core lo dice in chiaro e separa quei
+compiti in una PR a sé.
+
 ## Dati, asset e chiamate
 
 - Il database nasce con il primo processo approvato che deve salvare; migrazioni numerate e
   consecutive; contenuto del mondo separato dallo stato di gioco.
+- Struttura per l'installer passo passo: ogni programma esterno che il back lancia ha il suo
+  manifesto in `installazione/moduli/`, nella stessa PR in cui il back comincia a usarlo
+  (`docs/moduli.md`, `test/installazione.test.ts`). L'installer vero si costruisce alla fine.
 - Chiamate a dati e asset ottimizzate: percorsi diretti e prevedibili, codici fissi che non
   cambiano se un asset si rinomina o si sposta, niente ricerche inutili.
 - Mai nel repository mappe o immagini ufficiali (Wizards of the Coast, Mike Schley, AideDD).
@@ -79,4 +92,4 @@ versione (maggiore: principio tolto o ribaltato; minore: principio o sezione agg
 correzione: parole più chiare). I comandi `/speckit-plan` e `/speckit-analyze` controllano ogni
 piano contro questi principi; una violazione va giustificata nel piano o il piano si cambia.
 
-**Versione**: 1.1.1 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-15
+**Versione**: 1.2.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-15

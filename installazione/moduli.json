@@ -1,0 +1,4 @@
+{
+  "spiegazione": "Elenco dei moduli che l'installer di NG leggerà (A40/A41, docs/moduli.md). Cresce insieme al programma: quando il back comincia a chiamare un programma esterno, il suo manifesto entra qui nella stessa PR. test/installazione.test.ts lo controlla.",
+  "moduli": ["SIS-0001", "SIS-0002", "SIS-0003", "SIS-0004"]
+}

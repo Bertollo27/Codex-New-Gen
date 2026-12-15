@@ -1,0 +1,6 @@
+{
+  "spiegazione": "Confini del core di NG (Nico 15/12/2026): il back approvato. Chi è in prova lo usa attraverso le azioni del catalogo ma non lo modifica. Una PR che tocca questi percorsi si unisce solo con il commento a mano del proprietario «approvo il core» (docs/core.md). La Guardia del core legge questo file dal ramo main, mai dalla PR.",
+  "core": ["server/", "condiviso/", "test/", ".github/", "core.json"],
+  "fuori_dal_core": ["test/importa.test.ts", "test/simulazioni.test.ts", "test/suono.test.ts"],
+  "prova": ["client/src/simulazioni/"]
+}
