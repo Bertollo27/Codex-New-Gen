@@ -36,11 +36,11 @@ test('il vocabolario nasce con la base neutra e codici fissi; rinominare non cam
 test('valori nuovi: codice successivo, niente doppioni, colore obbligatorio per materiale', () => {
   const ctx = nuovo()
   const a = az<Valore>(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'tipo', nome: 'altare' })
-  const b = az<Valore>(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'materiale', nome: 'marmo', colore: '#EEEEEE' })
+  const b = az<Valore>(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'materiale', nome: 'ossidiana', colore: '#EEEEEE' })
   assert.equal(Number(b.codice.slice(3)), Number(a.codice.slice(3)) + 1)
   assert.equal(b.colore, '#eeeeee')
   assert.throws(() => az(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'tipo', nome: 'Altare' }), /c'è già/)
-  assert.throws(() => az(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'materiale', nome: 'ossidiana' }), /colore/)
+  assert.throws(() => az(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'materiale', nome: 'giada' }), /colore/)
   assert.throws(() => az(ctx, 'mondo3d.valore.aggiungi', { proprieta: 'dettaglio', nome: 'molto' }), /senza valori/)
 })
 

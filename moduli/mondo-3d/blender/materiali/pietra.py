@@ -6,7 +6,10 @@ from nodi import chiudi, coordinate, lin, materiale
 TINTE = {  # (scuro, chiaro) in sRGB 0-255
     'grigia': ((96, 94, 90), (168, 164, 156)), 'chiara': ((170, 160, 138), (226, 218, 198)),
     'rossiccia': ((130, 82, 58), (196, 142, 104)), 'scura': ((46, 46, 48), (98, 98, 102)),
+    'marmo bianco': ((172, 168, 162), (232, 228, 220)), 'marmo verde': ((34, 66, 52), (104, 146, 116)),
+    'ardesia': ((38, 44, 52), (96, 104, 114)),
 }
+VENE = {'marmo bianco': (118, 112, 108), 'marmo verde': (222, 232, 220)}   # il colore delle vene del marmo
 FUGA = (58, 52, 44)                  # la malta e la terra tra le pietre
 LAVORAZIONE = {'rozza': (0.92, 1.0), 'squadrata': (0.8, 0.6), 'levigata': (0.35, 0.25)}   # ruvidezza, forza della grana
 # gli strati di ogni rilievo (grana, fughe e differenze valgono per tutti)
@@ -74,8 +77,20 @@ def crea(nome, valori, seme=0):
     rampa.color_ramp.elements[1].position = 0.9; rampa.color_ramp.elements[1].color = lin(chiaro)
     tono = mat('MULTIPLY_ADD', mat('SUBTRACT', caso, 0.5), 0.5, mat('MULTIPLY_ADD', grana, 0.5, 0.25))
     tono = mat('MULTIPLY_ADD', rumore(pos, 3, 5), 0.45, tono)
+    if tinta == 'ardesia':      # l'ardesia è a fogli: righe fitte e parallele dentro ogni lastra
+        fogli = n('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Y', wave_profile='SIN'); L(sposta, fogli.inputs['Vector'])
+        for k, v in {'Scale': 18.0, 'Distortion': 1.5, 'Detail': 3}.items(): fogli.inputs[k].default_value = v
+        tono = mat('MULTIPLY_ADD', fogli.outputs['Fac'], 0.25, tono)
+        alt = mat('MULTIPLY_ADD', fogli.outputs['Fac'], 0.22, alt)
     L(tono, rampa.inputs[0]); colore = rampa.outputs[0]
     ruvido = mat('ADD', ruv, 0)
+    if tinta in VENE:           # il marmo: vene sottili e storte che attraversano le lastre
+        giro = n('ShaderNodeTexNoise'); L(sposta, giro.inputs['Vector']); giro.inputs['Scale'].default_value = 0.7; giro.inputs['Detail'].default_value = 6
+        vv = n('ShaderNodeVectorMath', operation='ADD'); L(sposta, vv.inputs[0]); L(vec('MULTIPLY', giro.outputs['Color'], (2.5, 2.5, 0)), vv.inputs[1])
+        vena = n('ShaderNodeTexWave', wave_type='BANDS', bands_direction='X', wave_profile='SIN'); L(vv.outputs[0], vena.inputs['Vector'])
+        for k, v in {'Scale': 0.9, 'Distortion': 4.0, 'Detail': 8, 'Detail Scale': 2.0}.items(): vena.inputs[k].default_value = v
+        forza_vena = soglia(rumore(sposta, 0.8, 3), 0.35, 0.65)          # vene più marcate in alcune zone, quasi sparite in altre
+        colore = misto(colore, lin(VENE[tinta]), mat('MULTIPLY', mat('SUBTRACT', 1.0, soglia(vena.outputs['Fac'], 0.01, 0.05)), forza_vena))
     if smussate:
         colore = misto(colore, lin(chiaro), mat('MULTIPLY', smussate, 0.4))
         ruvido = mat('MINIMUM', ruvido, mat('SUBTRACT', 1.0, mat('MULTIPLY', smussate, 0.45)))
