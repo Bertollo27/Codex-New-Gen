@@ -314,3 +314,14 @@ export interface Importo {
   schede: { codice: string | null; nome: string; candidati: number; stato: 'da fare' | 'in corso' | 'chiusa' }[]
   scheda: SchedaVariante | null; listaTag: string[]; motiviFuori: string[]; censimento: VoceCensimento[]
 }
+
+// ---------- anagrafe comune degli asset (Nico 15/12/2026, specs/010-anagrafe-asset) ----------
+export interface SchedaLibreria { codice: string; libreria: string; nome: string; cartella: string; assi: AsseScheda[]; creata: string }
+/** Un asset di una libreria: codice fisso, dove sta (dal nome dell'export), valori sugli assi, tag, credito, revisione. */
+export interface Asset {
+  codice: string; libreria: string; scheda: string | null; cartella: string; nome: string; estensione: string
+  valori: Record<string, string>; tag: string[]; origine: 'nostro' | 'esterno' | 'vecchio'; fonte: string | null
+  credito: Credito | null; revisione: Revisione; creato: string; cambiato: string
+}
+export interface VoceCensimentoLibreria { numero: number; libreria: string; scheda: string | null; fonte: string; nome: string; motivo: string; quando: string }
+export interface RiepilogoCensimento { voci: VoceCensimentoLibreria[]; perMotivo: Record<string, number>; perScheda: Record<string, number>; entrati: number }

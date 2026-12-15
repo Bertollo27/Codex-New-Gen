@@ -10,12 +10,13 @@ import { Errore } from '../azioni/catalogo.ts'
 
 export interface Migrazione { numero: number; nome: string; sql: string }
 
-const CARTELLA = new URL('./migrazioni/', import.meta.url)
-
-/** Le migrazioni in ordine di numero, lette una volta. */
-export const MIGRAZIONI: readonly Migrazione[] = readdirSync(CARTELLA).filter((f) => /^\d{3}-[a-z0-9-]+\.sql$/.test(f)).sort().map((f) => ({
-  numero: Number(f.slice(0, 3)), nome: f.slice(4, -4), sql: readFileSync(new URL(f, CARTELLA), 'utf8'),
+/** Le migrazioni di una cartella in ordine di numero. */
+export const leggiMigrazioni = (cartella: URL): readonly Migrazione[] => readdirSync(cartella).filter((f) => /^\d{3}-[a-z0-9-]+\.sql$/.test(f)).sort().map((f) => ({
+  numero: Number(f.slice(0, 3)), nome: f.slice(4, -4), sql: readFileSync(new URL(f, cartella), 'utf8'),
 }))
+
+/** Le migrazioni delle campagne, lette una volta. */
+export const MIGRAZIONI = leggiMigrazioni(new URL('./migrazioni/', import.meta.url))
 
 const APERTE = new Map<string, DatabaseSync>()
 
@@ -40,7 +41,7 @@ export function campagna(dati: string, id: unknown): DatabaseSync {
 export function migra(db: DatabaseSync, elenco: readonly Migrazione[]) {
   const versione = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version
   const ultima = elenco.at(-1)?.numero ?? 0
-  if (versione > ultima) throw new Errore(`Questa campagna è di un programma più nuovo (versione ${versione}, qui ${ultima}): aggiorna il programma`)
+  if (versione > ultima) throw new Errore(`Questo file è di un programma più nuovo (versione ${versione}, qui ${ultima}): aggiorna il programma`)
   for (const m of elenco.filter((m) => m.numero > versione)) {
     db.exec('BEGIN')
     try {
