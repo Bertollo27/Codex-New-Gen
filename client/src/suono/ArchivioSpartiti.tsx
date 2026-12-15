@@ -8,6 +8,7 @@ import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { Nota } from '../Guida.tsx'
 import { Cerca } from './Cerca.tsx'
+import { AscoltaCommenta } from './AscoltaCommenta.tsx'
 import type { Asset } from '../../../condiviso/tipi.ts'
 
 // la libreria delle partiture è grande: si carica solo quando serve
@@ -40,6 +41,8 @@ export function ArchivioSpartiti({ avvisa }: { avvisa: (t: string) => void }) {
         {b.estensione === 'mid' || b.estensione === 'midi'
           ? <p className="ng-tenue">Questo brano è un MIDI: la partitura si vedrà quando sarà convertito in MusicXML.</p>
           : <Suspense fallback={<p className="ng-tenue">Preparo la partitura…</p>}><Partitura indirizzo={file} /></Suspense>}
+        <h4>Note di valutazione</h4>
+        <AscoltaCommenta codice={b.codice} battute avvisa={avvisa} />
       </div>}
     </div>
     {cerca && <Cerca spina="spartiti" titolo="Cerca spartiti liberi" parole="" categorie={CATEGORIE} etichetta="Scarica" avvisa={avvisa} chiudi={() => setCerca(false)}

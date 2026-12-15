@@ -47,3 +47,20 @@ test('un effetto sonoro passa dalla filiera: fonte coi sinonimi, analisi misurat
     await assert.rejects(() => fai('effetto.archivia', { id: ID, connessione: c.codice, categoria: 'astronavi' }), /già|Categoria/)
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
 })
+
+test('le note di valutazione: a tutto l\'asset o a un punto, in ordine, e si tolgono', async () => {
+  const { librerie: apri, registra, commenta, togliCommento, chiudiLibrerie: chiudi } = await import('../server/librerie/anagrafe.ts')
+  const radice = mkdtempSync(join(tmpdir(), 'ng-note-'))
+  try {
+    const l = apri(join(radice, 'dati'))
+    const x = registra(l, { libreria: 'spartiti', nome: 'danze/saltarello', estensione: 'musicxml' })
+    commenta(l, { codice: x.codice, testo: 'qui il flauto è troppo forte', secondi: 12.257 })
+    commenta(l, { codice: x.codice, testo: 'attacco della seconda parte', battuta: 9 })
+    let n = commenta(l, { codice: x.codice, testo: 'bello, ma lento' })
+    assert.deepEqual(n.map((c) => [c.testo, c.secondi, c.battuta]), [['bello, ma lento', null, null], ['attacco della seconda parte', null, 9], ['qui il flauto è troppo forte', 12.26, null]])
+    assert.throws(() => commenta(l, { codice: x.codice, testo: ' ' }), /Scrivi/)
+    assert.throws(() => commenta(l, { codice: x.codice, testo: 'x', battuta: 0 }), /battuta/)
+    n = togliCommento(l, { numero: n[0].numero })
+    assert.equal(n.length, 2)
+  } finally { chiudi(); rmSync(radice, { recursive: true, force: true }) }
+})
