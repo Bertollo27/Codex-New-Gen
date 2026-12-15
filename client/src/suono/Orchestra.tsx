@@ -2,10 +2,11 @@
 // che mostra cosa è coperto), gli SPARTITI (zona di clima, sezioni, ruoli con gli strumenti ammessi) e il DIRETTORE
 // (carattere a 4 manopole coi profili, prova con i tag di scena, registro col perché).
 
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
 import { ArchivioSpartiti } from './ArchivioSpartiti.tsx'
+import { Filiera } from './Filiera.tsx'
 import { Nota, Freccia } from '../Guida.tsx'
 import { suona, suonaProva, fermaProva, TagRevisione, type Ponte } from './EditorSuono.tsx'
 import { azione } from '../server.ts'
@@ -19,6 +20,8 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
   const [cerca, setCerca] = useState(false)
   const [inProva, setInProva] = useState<NotaProva | null>(null)
   const [buchi, setBuchi] = useState<number | null>(null)
+  const [passi, setPassi] = useState<string | null>(null)
+  const [soloDubbi, setSoloDubbi] = useState(false)
   useEffect(() => () => fermaProva(), [])
   useEffect(() => { fermaProva(); setInProva(null); setBuchi(null) }, [scelto])
   const provaLo = async (codice: string) => {
@@ -58,7 +61,7 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
       <div className="su-tastiera" role="group" aria-label={`Tastiera di ${st.nome}`}>
         {st.copertura.map((n) => {
           const p = st.pezzi.find((x) => x.codice === n.pezzo)
-          return <button key={n.nota} type="button" className={`${n.stato}${n.nome.includes('#') ? ' nero' : ''}${inProva?.nota === n.nota ? ' in-prova' : ''}`} title={`${n.nome}: ${STATO_NOTA[n.stato]}`} disabled={!p}
+          return <button key={n.nota} type="button" className={`${n.stato}${n.nome.includes('#') ? ' nero' : ''}${inProva?.nota === n.nota ? ' in-prova' : ''}${p?.filiera && p.filiera !== 'ok' && n.semitoni === 0 ? ` fil-${p.filiera}` : ''}`} title={`${n.nome}: ${STATO_NOTA[n.stato]}`} disabled={!p}
             onClick={() => p && suona(p.anteprima, n.semitoni)}><span>{n.nome.startsWith('Do') && !n.nome.includes('#') ? n.nome : ''}</span></button>
         })}
       </div>
@@ -66,11 +69,15 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
         <Nota n={5} titolo="Cercare e aggiungere campioni">La ricerca chiede alle connessioni accese (Freesound, Openverse) solo suoni con licenze ammesse. Prima ascolti, poi «Aggiungi»: il campione va su questo strumento, sulla nota letta dal titolo o su quella che scegli. Se nessuna connessione è accesa, si apre il riquadro Connessioni.</Nota>
         <Freccia testo="cerca" /><Freccia testo="ascolta" /><Freccia testo="aggiungi" /><Freccia testo="in revisione" /></div>
       <Nota n={6} titolo="Revisione dei campioni">Ogni campione nuovo entra «in revisione» e si usa subito. Pollice su o giù (il giù chiede perché): al decimo voto decide la maggioranza; 5 a 5 è pareggio e la strada pulsa finché non decidi tu. «Approva» e «Boccia» decidono subito.</Nota>
-      <table className="su-tabella"><thead><tr><th>Nota</th><th>Campione</th><th>Licenza</th><th></th><th>Revisione</th></tr></thead><tbody>
-        {st.pezzi.map((p) => <tr key={p.codice}><td>{p.nome}</td><td>{p.credito.titolo}<br /><small className="ng-tenue">{p.credito.autore} · {p.codice}</small></td><td>{p.credito.licenza}</td>
+      <Nota n={7} titolo="La filiera dei campioni">Ogni nota passa dai 5 passi di ogni asset: fonte (pacchetto e licenza), analisi (silenzi, distorsione, intonazione rispetto alla nota, volume rispetto alle altre note dello strumento), tag, nome NG e codice ca-, revisione. Un tasto col puntino giallo ha un dubbio, rosso è da scartare. «Passi» mostra il perché.</Nota>
+      <label className="ng-riga"><input type="checkbox" checked={soloDubbi} onChange={(e) => setSoloDubbi(e.target.checked)} /> solo le note da guardare ({st.pezzi.filter((p) => p.filiera && p.filiera !== 'ok' && p.revisione.stato !== 'bocciato').length})</label>
+      <table className="su-tabella"><thead><tr><th>Nota</th><th>Campione</th><th>Licenza</th><th></th><th>Filiera</th><th>Revisione</th></tr></thead><tbody>
+        {st.pezzi.filter((p) => !soloDubbi || (p.filiera && p.filiera !== 'ok' && p.revisione.stato !== 'bocciato')).map((p) => <Fragment key={p.codice}><tr><td>{p.nome}</td><td>{p.credito.titolo}<br /><small className="ng-tenue">{p.credito.autore} · {p.codice}</small></td><td>{p.credito.licenza}</td>
           <td><button type="button" className="mini" onClick={() => suona(p.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button></td>
-          <td><TagRevisione codice={p.codice} r={p.revisione} fai={fai} /></td></tr>)}
-        {!st.pezzi.length && <tr><td colSpan={5} className="ng-tenue">Ancora nessun campione: cercali e aggiungili uno alla volta.</td></tr>}
+          <td>{p.asset ? <button type="button" className={`mini fil-${p.filiera}`} aria-expanded={passi === p.codice} onClick={() => setPassi(passi === p.codice ? null : p.codice)}>{p.filiera === 'ok' ? '✓' : p.filiera === 'no' ? '✗' : '?'} Passi</button> : <small className="ng-tenue">da passare</small>}</td>
+          <td><TagRevisione codice={p.codice} r={p.revisione} fai={fai} /></td></tr>
+          {passi === p.codice && p.asset && <tr><td colSpan={6}><Filiera codice={p.asset} /></td></tr>}</Fragment>)}
+        {!st.pezzi.length && <tr><td colSpan={6} className="ng-tenue">Ancora nessun campione: cercali e aggiungili uno alla volta.</td></tr>}
       </tbody></table>
       {cerca && <Cerca titolo={`Campioni per ${st.nome}`} parole={st.parole} avvisa={avvisa} chiudi={() => setCerca(false)} etichetta={`Aggiungi a ${st.nome}`}
         campo={{ etichetta: 'Nota', vuoto: 'dal titolo', opzioni: st.copertura.map((n) => ({ valore: String(n.nota), nome: `${n.nome}${n.stato === 'buco' ? ' (buco)' : ''}` })) }}
