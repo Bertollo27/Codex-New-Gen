@@ -1,0 +1,283 @@
+{
+ "codice": "ms-0016",
+ "nome": "Ceramica, cera e osso",
+ "ricetta": "ceramica",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "giri del tornio lungo il pezzo",
+  "ripetibile": true,
+  "note": "vasi, piatti, bottiglie, candele, ossa e statuette; coordinate del pezzo"
+ },
+ "dove": {
+  "tipo": [
+   "vaso",
+   "piatto",
+   "bottiglia",
+   "pentola",
+   "candela",
+   "ossa",
+   "statua",
+   "arma"
+  ],
+  "materiale": [
+   "ceramica",
+   "cera",
+   "osso"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "materia",
+   "valori": [
+    {
+     "codice": "mv-0215",
+     "nome": "terracotta",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "materiale": [
+       "ceramica"
+      ],
+      "tipo": [
+       "vaso",
+       "piatto",
+       "bottiglia",
+       "statua",
+       "pentola"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0216",
+     "nome": "maiolica",
+     "cambia": [
+      "colore",
+      "lucido",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "ceramica"
+      ],
+      "tipo": [
+       "vaso",
+       "piatto",
+       "bottiglia",
+       "statua"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0217",
+     "nome": "cera",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "cera"
+      ],
+      "tipo": [
+       "candela",
+       "statua"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0218",
+     "nome": "osso",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "osso"
+      ],
+      "tipo": [
+       "ossa",
+       "statua",
+       "arma"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0219",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "in ricostruzione"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0220",
+     "nome": "consumato",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0221",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0222",
+     "nome": "bruciato",
+     "cambia": [
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0223",
+     "nome": "naturale",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tinta": [
+       "nessuna"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0224",
+     "nome": "bianca",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "bianco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0225",
+     "nome": "blu",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "blu"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0226",
+     "nome": "rossa",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "rosso"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "tinta": [
+     "blu",
+     "rossa"
+    ]
+   },
+   "con": {
+    "materia": [
+     "osso"
+    ]
+   },
+   "perche": "l'osso non si tinge"
+  },
+  {
+   "se": {
+    "tinta": [
+     "blu"
+    ]
+   },
+   "con": {
+    "materia": [
+     "cera"
+    ]
+   },
+   "perche": "cera blu non esiste nel medioevo: rossa è la ceralacca"
+  },
+  {
+   "se": {
+    "tinta": [
+     "bianca"
+    ]
+   },
+   "con": {
+    "materia": [
+     "maiolica",
+     "osso"
+    ]
+   },
+   "perche": "già bianchi di loro"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}

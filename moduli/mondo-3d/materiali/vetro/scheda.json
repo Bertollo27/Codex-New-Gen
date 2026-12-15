@@ -1,0 +1,212 @@
+{
+ "codice": "ms-0015",
+ "nome": "Vetro e cristallo",
+ "ricetta": "vetro",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "riflesso in diagonale",
+  "ripetibile": true,
+  "note": "finestre, bottiglie, lanterne, vetrate, cristalli; dall'alto si legge dal riflesso"
+ },
+ "dove": {
+  "tipo": [
+   "finestra",
+   "lanterna",
+   "bottiglia",
+   "vaso",
+   "statua"
+  ],
+  "materiale": [
+   "vetro",
+   "cristallo"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "vetro",
+   "valori": [
+    {
+     "codice": "mv-0205",
+     "nome": "chiaro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "materiale": [
+       "vetro"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0206",
+     "nome": "verdastro",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "vetro"
+      ],
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0207",
+     "nome": "piombato",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "vetro"
+      ],
+      "tipo": [
+       "finestra",
+       "lanterna"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0208",
+     "nome": "cristallo",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "cristallo"
+      ],
+      "ceto": [
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0213",
+     "nome": "vetrata a colori",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "vetro"
+      ],
+      "tipo": [
+       "finestra"
+      ],
+      "ceto": [
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0209",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "in ricostruzione"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0210",
+     "nome": "consumato",
+     "cambia": [
+      "colore",
+      "rilievo leggero",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0211",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0212",
+     "nome": "bruciato",
+     "cambia": [
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "vetro": [
+     "piombato",
+     "vetrata a colori"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "col fuoco il piombo cola e la vetrata è rotta, non affumicata"
+  }
+ ],
+ "sa_fare": {
+  "vetro": [
+   "piombato",
+   "cristallo",
+   "vetrata a colori"
+  ],
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}
