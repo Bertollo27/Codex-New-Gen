@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
+import { Nota } from '../Guida.tsx'
 import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
 import type { CartaSonora, FasePassaggio, MomentoClou, RisultatoRicerca, Specificita } from '../../../condiviso/tipi.ts'
 
@@ -22,7 +23,7 @@ export function Effetti({ s, fai, avvisa }: Ponte) {
   return <section className="su-vista">
     <h2>Effetti sonori</h2>
     <p className="ng-tenue">Le carte legano un suono a un'entità: QUANDO succede, COSA suona, DOVE (quanto è precisa: vince la più precisa), COME (volume, ciclo, distanza in metri).</p>
-    <h3>Carte sonore</h3>
+    <h3>Carte sonore <Nota n={2} titolo="Le carte sonore">QUANDO succede (sempre, entra, passo, apre…), COSA suona, DOVE (quanto è precisa: vince la più precisa, dal gioco intero fino alla Mano del master), COME (volume, ciclo, fin dove si sente in metri). Su una carta salvata, «Cerca un suono per questa carta» aggiunge l'effetto e glielo assegna.</Nota></h3>
     <div className="su-carte">{s.carte.map((k) => <button key={k.codice} type="button" className={`su-carta spec-${k.specificita}`} onClick={() => setC({ ...k })}>
       <small><Icona codice="gi-1935" /> {k.quando}</small><b>{nomeEf(k.effetto)}</b>
       <small><Icona codice="gi-2751" /> {nomeSpec(k.specificita)} › {k.a}</small><small>volume {k.volume} · {k.ciclo ? 'in ciclo' : 'una volta'} · {k.distanza} m</small>
@@ -45,7 +46,7 @@ export function Effetti({ s, fai, avvisa }: Ponte) {
         <button type="button" onClick={() => setC(null)}>Lascia</button>
       </div>
     </div>}
-    <h3>Libreria degli effetti</h3>
+    <h3>Libreria degli effetti <Nota n={3} titolo="La libreria degli effetti">I suoni presi fuori con la ricerca, ognuno col suo credito e in revisione finché non è approvato.</Nota></h3>
     <ul className="su-lista">{s.effetti.map((e) => <li key={e.codice} className={e.revisione.stato === 'pareggio' ? 'pulsa' : ''}>
       <button type="button" className="mini" onClick={() => suona(e.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button>
       <span><b>{e.nome}</b> <small className="ng-tenue">{e.categoria} · {e.credito.autore} · {e.credito.licenza} · {e.codice}</small></span>
@@ -72,7 +73,7 @@ export function Momenti({ s, fai, avvisa }: Ponte) {
   return <section className="su-vista">
     <h2>Momenti clou</h2>
     <p className="ng-tenue">Un brano scelto per un momento chiave, legato a un luogo, un oggetto, un'entità o un nodo di quest. Il direttore ci entra piano rispettando il climax e ne esce allo stesso modo.</p>
-    <h3>Momenti</h3>
+    <h3>Momenti <Nota n={2} titolo="I momenti clou">Un momento lega un brano a qualcosa (con la sua precisione) e a un «quando». «Subito» salta l'avvicinamento. «Passaggio» mostra come il direttore entra nel brano e ne esce: avvicinamento, attacco, brano, rientro.</Nota></h3>
     <ul className="su-lista">{s.momenti.map((k) => <li key={k.codice}>
       <span><b>{k.nome}</b> <small className="ng-tenue"><Icona codice="gi-1935" /> {k.quando}{k.subito ? ' · subito' : ''} · {nomeSpec(k.specificita)} › {k.a} · {nomeBr(k.brano)}</small></span>
       <button type="button" className="mini" onClick={() => passaggio(k.codice)}>Passaggio</button>
@@ -94,7 +95,7 @@ export function Momenti({ s, fai, avvisa }: Ponte) {
       </div>
     </div>}
     {fasi && <Passaggio nome={s.momenti.find((k) => k.codice === fasi.momento)?.nome ?? ''} fasi={fasi.fasi} chiudi={() => setFasi(null)} />}
-    <h3>Brani</h3>
+    <h3>Brani <Nota n={3} titolo="I brani">Si cercano fuori e si completano con tonalità, tempo, durata, attacco e coda: servono al direttore per il ponte senza strappi.</Nota></h3>
     <ul className="su-lista">{s.brani.map((b) => <li key={b.codice} className={b.revisione.stato === 'pareggio' ? 'pulsa' : ''}>
       <button type="button" className="mini" onClick={() => suona(b.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button>
       <span><b>{b.nome}</b> <small className="ng-tenue">{b.tonalita} · {b.tempo} bpm · {b.battute} battute · attacco {b.attacco.intensita} · coda {b.coda.intensita} · {b.credito.licenza} · {b.codice}</small></span>

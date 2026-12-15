@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
+import { Nota, Freccia } from '../Guida.tsx'
 import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
 import type { ColoreMusica, FamigliaStrumento, Manopola, ProfiloDirettore, RuoloSpartito, Spartito, Strumento } from '../../../condiviso/tipi.ts'
 
@@ -19,6 +20,7 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
   const conta = (x: Strumento) => x.copertura.filter((n) => n.stato !== 'buco').length
   return <section className="su-vista su-due">
     <aside className="su-elenco" aria-label="Strumenti per famiglia">
+      <Nota n={2} titolo="La libreria degli strumenti">Gli strumenti per famiglia; il numero dice quante note sono già suonabili sul totale. «＋ Strumento» ne aggiunge uno nuovo, con le parole (in inglese) per cercarlo.</Nota>
       {FAMIGLIE.map(([f, nome]) => {
         const qui = s.strumenti.filter((x) => x.famiglia === f)
         return qui.length ? <div key={f}><h4>{nome}</h4>{qui.map((x) => <button key={x.codice} type="button" aria-pressed={x.codice === scelto} onClick={() => setScelto(x.codice)}
@@ -34,6 +36,7 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
     {st && <div className="su-dettaglio">
       <h2>{st.nome} <small className="ng-tenue">{st.codice} · {st.copertura[0]?.nome}–{st.copertura.at(-1)?.nome}</small></h2>
       <p className="ng-tenue">Ogni nota viene da un campione: verde = campione vero, giallo = trasportato da un vicino (fino a 3 semitoni), rosso = buco. Tocca un tasto per sentirlo.</p>
+      <Nota n={3} titolo="La tastiera della copertura">Ogni tasto è una nota dell'estensione. Verde: c'è il campione di quella nota. Giallo: si usa il campione vicino, spostato fino a 3 semitoni. Rosso: buco, serve un campione. Tocca un tasto per sentirlo.</Nota>
       <div className="su-tastiera" role="group" aria-label={`Tastiera di ${st.nome}`}>
         {st.copertura.map((n) => {
           const p = st.pezzi.find((x) => x.codice === n.pezzo)
@@ -41,7 +44,10 @@ export function Strumenti({ s, fai, avvisa }: Ponte) {
             onClick={() => p && suona(p.anteprima, n.semitoni)}><span>{n.nome.startsWith('Do') && !n.nome.includes('#') ? n.nome : ''}</span></button>
         })}
       </div>
-      <div className="ng-riga"><button type="button" onClick={() => setCerca(true)}><Icona codice="gi-2289" /> Cerca campioni di {st.nome.toLowerCase()}</button></div>
+      <div className="ng-riga"><button type="button" onClick={() => setCerca(true)}><Icona codice="gi-2289" /> Cerca campioni di {st.nome.toLowerCase()}</button>
+        <Nota n={4} titolo="Cercare e aggiungere campioni">La ricerca chiede alle connessioni accese (Freesound, Openverse) solo suoni con licenze ammesse. Prima ascolti, poi «Aggiungi»: il campione va su questo strumento, sulla nota letta dal titolo o su quella che scegli. Se nessuna connessione è accesa, si apre il riquadro Connessioni.</Nota>
+        <Freccia testo="cerca" /><Freccia testo="ascolta" /><Freccia testo="aggiungi" /><Freccia testo="in revisione" /></div>
+      <Nota n={5} titolo="Revisione dei campioni">Ogni campione nuovo entra «in revisione» e si usa subito. Pollice su o giù (il giù chiede perché): al decimo voto decide la maggioranza; 5 a 5 è pareggio e la strada pulsa finché non decidi tu. «Approva» e «Boccia» decidono subito.</Nota>
       <table className="su-tabella"><thead><tr><th>Nota</th><th>Campione</th><th>Licenza</th><th></th><th>Revisione</th></tr></thead><tbody>
         {st.pezzi.map((p) => <tr key={p.codice}><td>{p.nome}</td><td>{p.credito.titolo}<br /><small className="ng-tenue">{p.credito.autore} · {p.codice}</small></td><td>{p.credito.licenza}</td>
           <td><button type="button" className="mini" onClick={() => suona(p.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button></td>
@@ -66,6 +72,7 @@ export function Spartiti({ s, fai }: Ponte) {
   const num = (v: string) => Number(v)
   if (!b) return <section className="su-vista">
     <h2>Spartiti</h2>
+    <Nota n={2} titolo="Gli spartiti">Il direttore sceglie fra questi. Ogni spartito ha una zona di clima (umore, tensione, colori), sezioni con cadenza ed energia, e per ogni ruolo gli strumenti che possono suonarlo e da che tensione entrano. Tocca una carta per cambiarla.</Nota>
     <p className="ng-tenue">Ogni spartito dice in che clima sta bene, come è fatto (sezioni con cadenza ed energia) e quali strumenti possono suonare ogni ruolo. Il direttore sceglie fra questi.</p>
     <div className="su-carte">{s.spartiti.map((x) => <button key={x.codice} type="button" className="su-carta" onClick={() => setB(structuredClone(x))}>
       <b>{x.nome}</b><small>{x.tonalita} · {x.tempo} bpm · {x.metro}</small>
@@ -130,7 +137,7 @@ export function Direttore({ s, fai }: Ponte) {
   return <section className="su-vista">
     <h2>Direttore d'orchestra</h2>
     <p className="ng-tenue">Ascolta i tag della scena, li traduce in un clima e decide con gusto: pochi cambi, al momento giusto, e scrive sempre il perché.</p>
-    <h3>Carattere</h3>
+    <h3>Carattere <Nota n={2} titolo="Il carattere del direttore">Tre profili pronti e quattro manopole. Pazienza: quanto aspetta prima di cambiare. Sensibilità: quanti tag ascolta e quanto basta per cambiare. Fantasia: quanto varia per non annoiare. Rispetto dei momenti: quanto prepara e chiude i brani. Toccare una manopola fa un profilo personale; «Apri le voci» mostra le soglie che ne vengono.</Nota></h3>
     <div className="su-chip">{PROFILI.map(([id, nome, cosa]) => <button key={id} type="button" aria-pressed={d.profilo === id} title={cosa}
       onClick={() => imposta({ profilo: id })}>{nome}</button>)}
       {d.profilo === 'mio' && <span className="su-mio">profilo personale</span>}</div>
@@ -139,7 +146,8 @@ export function Direttore({ s, fai }: Ponte) {
         onPointerUp={() => imposta({ manopole: { [k]: man[k] } })} onKeyUp={() => imposta({ manopole: { [k]: man[k] } })} /><output>{man[k]}</output></label>)}</div>
     <button type="button" className="mini" aria-expanded={voci} onClick={() => setVoci(!voci)}><Icona codice="gi-0929" /> {voci ? 'Chiudi le voci' : 'Apri le voci'}</button>
     {voci && <ul className="su-voci">{d.dettagli.map((v) => <li key={v.nome}>{v.nome}<b>{v.valore}</b></li>)}</ul>}
-    <h3>Prova con una scena</h3>
+    <h3>Prova con una scena <Nota n={3} titolo="Provarlo con una scena">Scegli i tag della scena e quante battute passano, poi «Fai ascoltare». Il direttore ricava il clima e decide; nel registro c'è il perché di ogni scelta, anche dei cambi lasciati cadere. I tag tratteggiati sono strappi: cambiano subito.</Nota></h3>
+    <div className="su-chip"><Freccia testo="tag di scena" /><Freccia testo="clima" /><Freccia testo="scelta con gusto" /><Freccia testo="registro" /></div>
     <div className="su-chip">{s.tagScena.map((t) => <button key={t.nome} type="button" className={`mini${t.strappo ? ' strappo' : ''}`} aria-pressed={tag.includes(t.nome)}
       title={t.strappo ? 'strappo: cambia subito' : undefined} onClick={() => setTag(tag.includes(t.nome) ? tag.filter((x) => x !== t.nome) : [...tag, t.nome])}>{t.nome}</button>)}</div>
     <div className="ng-riga">
