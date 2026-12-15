@@ -1,0 +1,216 @@
+{
+ "codice": "sg-0001",
+ "nome": "Tavolo",
+ "voce": "og-0001",
+ "tipo": "tavolo",
+ "ricetta": "tavolo",
+ "parti": {},
+ "assi": [
+  {
+   "nome": "piano",
+   "valori": [
+    {
+     "codice": "sf-0001",
+     "nome": "assi",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0002",
+     "nome": "spesso",
+     "cambia": [
+      "forma",
+      "misura"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0003",
+     "nome": "rotondo",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "gambe",
+   "valori": [
+    {
+     "codice": "sf-0004",
+     "nome": "dritte",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0005",
+     "nome": "tornite",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0006",
+     "nome": "a cavalletto",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0007",
+     "nome": "a X",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "traverse",
+   "valori": [
+    {
+     "codice": "sf-0008",
+     "nome": "nessuna",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0009",
+     "nome": "basse",
+     "cambia": [
+      "forma"
+     ]
+    },
+    {
+     "codice": "sf-0010",
+     "nome": "fascia",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0011",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0012",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0013",
+     "nome": "rovesciato",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "gambe": "a cavalletto"
+   },
+   "non": {
+    "piano": [
+     "rotondo"
+    ],
+    "traverse": [
+     "basse",
+     "fascia"
+    ]
+   }
+  },
+  {
+   "se": {
+    "gambe": "a X"
+   },
+   "non": {
+    "piano": [
+     "rotondo"
+    ],
+    "traverse": [
+     "fascia"
+    ]
+   }
+  },
+  {
+   "se": {
+    "piano": "rotondo"
+   },
+   "non": {
+    "traverse": [
+     "fascia"
+    ]
+   }
+  }
+ ],
+ "tondo": {
+  "piano": "rotondo"
+ }
+}

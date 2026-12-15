@@ -1,0 +1,112 @@
+{
+ "codice": "sg-0004",
+ "nome": "Panca",
+ "voce": "og-0004",
+ "tipo": "panca",
+ "ricetta": "panca",
+ "parti": {},
+ "assi": [
+  {
+   "nome": "struttura",
+   "valori": [
+    {
+     "codice": "sf-0036",
+     "nome": "a fianchi pieni",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0037",
+     "nome": "a quattro gambe",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0038",
+     "nome": "con schienale",
+     "cambia": [
+      "forma",
+      "misura"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "seduta",
+   "valori": [
+    {
+     "codice": "sf-0039",
+     "nome": "asse",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0040",
+     "nome": "due assi",
+     "cambia": [
+      "forma"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0041",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0042",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0043",
+     "nome": "rovesciato",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": []
+}

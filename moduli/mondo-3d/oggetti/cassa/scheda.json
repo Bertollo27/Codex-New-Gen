@@ -1,0 +1,115 @@
+{
+ "codice": "sg-0006",
+ "nome": "Cassa",
+ "voce": "og-0018",
+ "tipo": "cassa",
+ "ricetta": "cassa",
+ "parti": {
+  "ferri": "ferro",
+  "scuro": "#2a2420"
+ },
+ "assi": [
+  {
+   "nome": "fattura",
+   "valori": [
+    {
+     "codice": "sf-0053",
+     "nome": "chiusa",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0054",
+     "nome": "a tavole",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0055",
+     "nome": "con ferri",
+     "cambia": [
+      "forma",
+      "parti"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "coperchio",
+   "valori": [
+    {
+     "codice": "sf-0056",
+     "nome": "chiuso",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0057",
+     "nome": "aperto",
+     "cambia": [
+      "forma"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0058",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0059",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0060",
+     "nome": "rovesciato",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": []
+}

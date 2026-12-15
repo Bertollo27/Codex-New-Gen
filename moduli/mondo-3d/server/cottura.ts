@@ -10,8 +10,9 @@ import { join, resolve } from 'node:path'
 import { Errore, type Contesto } from './catalogo.ts'
 import { grezzo, vista } from './progetti.ts'
 import { camera } from './camera.ts'
-import { codiceBase, SENZA, valore } from './vocabolario.ts'
+import { codiceBase, SENZA, valore, vocabolario } from './vocabolario.ts'
 import { scegli, schedaPer } from './materiali.ts'
+import { sagomaPer, type Luogo } from './sagome.ts'
 import type { Cottura, FormaVista, Livello } from '../condiviso.ts'
 
 const SCRIPT = resolve(import.meta.dirname, '..', 'blender', 'cuoci.py')
@@ -80,21 +81,32 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   const sotto = (f: FormaVista, t: FormaVista) => [0, 1].reduce((a, i) =>
     a * Math.max(0, Math.min(f.pos[i] + f.dim[i] / 2, t.pos[i] + t.dim[i] / 2) - Math.max(f.pos[i] - f.dim[i] / 2, t.pos[i] - t.dim[i] / 2)), 1)
   const interno = (f: FormaVista) => tetti.reduce((a, t) => a + (f.pos[2] < t.pos[2] ? sotto(f, t) : 0), 0) >= f.dim[0] * f.dim[1] / 2
-  /** Il materiale della libreria per la forma: la scheda dal tipo e dal materiale, la combinazione dal luogo. */
-  const materialeDi = (f: FormaVista) => {
-    const nomi = Object.fromEntries(Object.entries(f.proprieta).map(([k, v]) => [k, typeof v === 'string' ? valore(ctx, v)?.nome : undefined]))
+  const nomiDi = (f: FormaVista): Record<string, string | undefined> => Object.fromEntries(Object.entries(f.proprieta).map(([k, v]) => [k, typeof v === 'string' ? valore(ctx, v)?.nome : undefined]))
+  /** Il materiale della libreria per la forma: la scheda dal tipo e dal materiale, la combinazione dal luogo. Per i pezzi
+   *  di una sagoma con un altro materiale (i cuscini di stoffa di una sedia di legno) il materiale si cambia per nome. */
+  const materialeDi = (f: FormaVista, altro?: string, ruolo = '') => {
+    const nomi: Record<string, string | undefined> = { ...nomiDi(f), ...(altro ? { materiale: altro } : {}) }
     const ms = schedaPer(ctx, nomi.tipo, nomi.materiale)
     if (!ms) return undefined
     const luogo = { ...SENZA, tinta: 'nessuna', ...Object.fromEntries(['tipo', 'materiale', 'tinta', 'ordine', 'condizione', 'ceto'].filter((k) => nomi[k]).map((k) => [k, nomi[k]])), ambiente: interno(f) ? 'interno' : 'esterno' }
-    const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice })
+    const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice + ruolo })
     return s ? { ricetta: ms.ricetta, combinazione: s.combinazione.codice, valori: s.combinazione.valori, seme: s.seme, oggetto: !LUOGO.includes(nomi.tipo!) } : undefined
+  }
+  const colori = vocabolario(ctx).valori.filter((v) => v.proprieta === 'materiale')
+  /** La sagoma dell'oggetto (server/sagome.ts), con il materiale (se no il colore) di ogni ruolo dei suoi pezzi. */
+  const sagomaDi = (f: FormaVista) => {
+    const nomi = nomiDi(f)
+    const s = sagomaPer(nomi.tipo, { ...SENZA, ...Object.fromEntries(['ordine', 'condizione', 'ceto'].filter((k) => nomi[k]).map((k) => [k, nomi[k]!])) } as Luogo, f.codice, f.primitiva === 'cilindro')
+    if (!s) return undefined
+    const parti = Object.fromEntries(Object.entries(s.parti).map(([ruolo, m]) => [ruolo, { materiale: materialeDi(f, m, ruolo), colore: colori.find((v) => v.nome === m)?.colore ?? (/^#[0-9a-f]{6}$/.test(m) ? m : f.colore) }]))
+    return { ricetta: s.ricetta, valori: s.valori, seme: s.seme, parti }
   }
   return {
     progetto: p.codice, versione: p.versione, inclinazione: inclinazioneDi(ctx, p.livello), pxm: PXM[p.livello], lato_max: LATO_MAX,
     campioni: CAMPIONI, uscita,
     forme: p.forme.map((f, i) => ({ id: i + 1, codice: f.codice, nome: f.nome, primitiva: f.primitiva, pos: f.pos, rot: f.rot, dim: f.dim, ...(f.curva ? { curva: f.curva } : {}),
       colore: f.colore, strato: f.proprieta.tipo === tetto ? 'tetto' : 'base', materiale: materialeDi(f),
-      ...(f.proprieta.tipo === muro && f.dim[2] > TAGLIO ? { taglio: TAGLIO } : {}) })),
+      ...(f.proprieta.tipo === muro && f.dim[2] > TAGLIO ? { taglio: TAGLIO } : {}), ...((s) => s ? { sagoma: s } : {})(sagomaDi(f)) })),
   }
 }
 
