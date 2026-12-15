@@ -1,0 +1,208 @@
+{
+ "codice": "ms-0014",
+ "nome": "Fogliame",
+ "ricetta": "fogliame",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "nessuna",
+  "ripetibile": true,
+  "note": "chiome di alberi, cespugli e siepi viste dall'alto; coordinate del pezzo"
+ },
+ "dove": {
+  "tipo": [
+   "albero",
+   "cespuglio",
+   "siepe"
+  ],
+  "materiale": [
+   "erba"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "foglia",
+   "valori": [
+    {
+     "codice": "mv-0195",
+     "nome": "latifoglia",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0196",
+     "nome": "aghi",
+     "cambia": [
+      "rilievo leggero",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "albero",
+       "siepe"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0197",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "in ricostruzione"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0198",
+     "nome": "consumato",
+     "cambia": [
+      "rilievo leggero",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0199",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0200",
+     "nome": "bruciato",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0201",
+     "nome": "verde",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tinta": [
+       "nessuna",
+       "verde"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0202",
+     "nome": "scura",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nessuna",
+       "verde",
+       "nero"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0203",
+     "nome": "chiara",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nessuna",
+       "verde"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0204",
+     "nome": "autunnale",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "rosso"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "tinta": [
+     "autunnale"
+    ]
+   },
+   "con": {
+    "foglia": [
+     "aghi"
+    ]
+   },
+   "perche": "gli aghi non cambiano colore in autunno"
+  },
+  {
+   "se": {
+    "tinta": [
+     "chiara"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "il fogliame bruciato non resta chiaro"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}
