@@ -4,8 +4,9 @@
 // in fondo il censimento di ciò che resta fuori. La pagina disegna e manda azioni; la prova ripetuta e la correzione
 // a colpo d'occhio sono solo presentazione (sfondo ripetuto e filtro).
 
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { azione } from '../server.ts'
+import { Guida, Nota, Freccia } from '../Guida.tsx'
 import type { Candidato, Importo, LibreriaImporto, SchedaVariante } from '../../../condiviso/tipi.ts'
 
 type Fai = (nome: string, dati?: Record<string, unknown>) => Promise<void>
@@ -18,19 +19,27 @@ export function ImportaAsset({ libreria, avvisa }: { libreria: LibreriaImporto; 
   if (!im) return <div className="ng-importa" />
   const sc = im.scheda, aperta = sc && !sc.chiusa
   return (
-    <div className="ng-importa"><div className="ia-foglio">
+    <div className="ng-importa"><div className="ia-foglio"><Guida chiave="importa">
+      <p className="ia-intro"><Nota n={0} titolo="A cosa serve questa pagina">Qui gli asset del Codex di prima entrano nella libreria nuova, già nel formato di NG.
+        Si lavora una scheda di variante alla volta, per esempio «Assi di legno». Ogni asset passa dalla filiera: i passi 1-4 li fa il programma quando premi il bottone, il 5 lo fai tu.
+        Quello che resta fuori va nel censimento, che ci servirà per il pacchetto base. Segui i numeri in ordine e le frecce.</Nota></p>
       <header className="ia-filiera" aria-label="La filiera">
+        <Nota n={1} titolo="La filiera">Sono i 5 passi che ogni asset attraversa. Premi i bottoni da 1 a 4 in ordine: il programma traduce i dati vecchi negli assi (1),
+          controlla misura, buchi, scala, luce e doppioni (2), propone i tag dalla lista chiusa con la sicurezza (3), compone nome NG e codice fisso (4).
+          Un passo fatto diventa verde. Se rifai un passo, quelli dopo vanno rifatti. Il 5, la revisione, lo fai tu sulle carte.</Nota>
         {im.passi.map((p, i) => {
           const fatto = !!sc?.passiFatti.includes(p.passo)
-          return <button key={p.passo} type="button" className={fatto ? 'fatto' : ''} title={p.cosa} disabled={!aperta || !p.automatico}
+          return <Fragment key={p.passo}>{i > 0 && <Freccia />}<button type="button" className={fatto ? 'fatto' : ''} title={p.cosa} disabled={!aperta || !p.automatico}
             onClick={() => fai('importa.passo', { passo: p.passo })}>
             <b>{i + 1}</b> {p.nome}<small>{fatto ? 'fatto' : p.automatico ? 'fai il passo' : 'tocca a te'}</small>
-          </button>
+          </button></Fragment>
         })}
       </header>
+      <div className="ia-flusso"><Freccia verso="giu" testo="poi guarda le carte una per una e decidi" /></div>
       <div className="ia-due">
         <aside className="ia-lato">
-          <h4>Schede di variante</h4>
+          <h4>Schede di variante <Nota n={2} titolo="Schede di variante">Ogni riga è una cosa della libreria (assi di legno, pietra, erba…) con quanti asset vecchi ha.
+            Si apre una scheda alla volta: finché è aperta, le altre restano ferme. Per ora nella prova c'è solo «Assi di legno».</Nota></h4>
           <div className="ia-schede">{im.schede.map((x) => <button key={x.nome} type="button" className={x.stato.replace(' ', '-')} disabled={x.stato !== 'da fare' || !!aperta}
             onClick={() => fai('importa.apri', { nome: x.nome })} title={x.stato === 'da fare' ? 'Apri questa scheda' : x.stato}>
             {x.nome}<small>{x.candidati} · {x.stato}</small></button>)}</div>
@@ -41,17 +50,21 @@ export function ImportaAsset({ libreria, avvisa }: { libreria: LibreriaImporto; 
           {sc && <>
             <h2>{sc.nome} <small className="ng-tenue">{sc.codice} · {sc.cartella}/{sc.chiusa ? ' · chiusa' : ''}</small></h2>
             <Riepilogo sc={sc} />
+            <Nota n={5} titolo="Le carte degli asset">Ogni carta è un asset vecchio. Il bordo dice com'è andata la filiera: verde tutto ok, giallo c'è un dubbio da guardare, rosso c'è un problema.
+              Le carte sono raggruppate per nome vecchio: le A, B, C dello stesso gruppo sono alternative della stessa variante, per non ripetere la tessera.</Nota>
             {gruppi(sc.candidati).map(([g, cs]) => <section key={g} className="ia-gruppo"><h3>{g} <small className="ng-tenue">nome vecchio</small></h3>
-              <div className="ia-carte">{cs.map((c) => <Carta key={c.id} c={c} sc={sc} im={im} fai={fai} />)}</div></section>)}
-            {aperta && <button type="button" className="ia-chiudi" disabled={!sc.passiFatti.includes('revisione')} onClick={() => fai('importa.chiudi')}>Chiudi la scheda</button>}
+              <div className="ia-carte">{cs.map((c) => <Carta key={c.id} c={c} sc={sc} im={im} fai={fai} prima={c.id === sc.candidati[0].id} />)}</div></section>)}
+            {aperta && <><Freccia verso="giu" testo="quando hai deciso tutte le carte" />
+              <p><button type="button" className="ia-chiudi" disabled={!sc.passiFatti.includes('revisione')} onClick={() => fai('importa.chiudi')}>Chiudi la scheda</button>
+              <Nota n={8} titolo="Chiudi la scheda">Si accende quando ogni carta ha la sua decisione. Chi entra resta nella scheda col suo codice; chi è fuori va nel censimento qui sotto, col motivo.</Nota></p></>}
           </>}
-          <h3>Censimento di ciò che resta fuori</h3>
+          <h3>Censimento di ciò che resta fuori <Nota n={9} titolo="Censimento">Qui finisce tutto quello che hai lasciato fuori, con il motivo. Da questo elenco capiremo come impostare il pacchetto base.</Nota></h3>
           {im.censimento.length ? <table className="su-tabella"><thead><tr><th>Asset vecchio</th><th>Scheda</th><th>Motivo</th></tr></thead><tbody>
             {im.censimento.map((v) => <tr key={v.id}><td>{v.nome}</td><td>{v.scheda}</td><td>{v.motivo}</td></tr>)}
           </tbody></table> : <p className="ng-tenue">Ancora vuoto: si riempie quando chiudi una scheda.</p>}
         </main>
       </div>
-    </div></div>
+    </Guida></div></div>
   )
 }
 
@@ -69,7 +82,8 @@ function Scheda({ sc, fai }: { sc: SchedaVariante; fai: Fai }) {
   const ax = sc.assi.find((a) => a.nome === x) ?? sc.assi[0], ay = sc.assi.find((a) => a.nome === y) ?? sc.assi[1] ?? sc.assi[0]
   const dentro = sc.candidati.filter((c) => c.decisione !== 'fuori')
   return <>
-    <h4>Assi della scheda</h4>
+    <h4>Assi della scheda <Nota n={3} titolo="Assi della scheda">Sono le domande che distinguono le varianti: tinta, stato, lusso, taglio, situazione. Ogni asse ha i suoi valori.
+      Togli un valore con ×, aggiungine uno scrivendo e premendo Invio, o crea un asse nuovo in fondo. Il nome NG di ogni asset si compone da questi valori.</Nota></h4>
     {sc.assi.map((a) => <div key={a.nome} className="ia-asse"><b>{a.nome}</b>
       {a.valori.map((v) => <span key={v} className="ia-valore">{v}{!sc.chiusa && <button type="button" className="mini" aria-label={`Togli ${v}`} onClick={() => fai('importa.asse', { nome: a.nome, valori: a.valori.filter((z) => z !== v) })}>×</button>}</span>)}
       {!sc.chiusa && <input aria-label={`Nuovo valore di ${a.nome}`} placeholder="+ valore" onKeyDown={(e) => {
@@ -80,7 +94,8 @@ function Scheda({ sc, fai }: { sc: SchedaVariante; fai: Fai }) {
     {!sc.chiusa && <div className="ia-asse"><input value={nuovo} placeholder="+ asse nuovo (es. cultura)" onChange={(e) => setNuovo(e.target.value)}
       onKeyDown={(e) => { if (e.key === 'Enter' && nuovo.trim()) { fai('importa.asse', { nome: nuovo, valori: ['da definire'] }); setNuovo('') } }} /></div>}
     {ax && ay && <>
-      <h4>Copertura</h4>
+      <h4>Copertura <Nota n={4} titolo="Copertura">Incrocia due assi a scelta e conta quanti asset ci sono in ogni casella. Le caselle rigate sono i buchi:
+        varianti che mancano, da disegnare o da prendere fuori.</Nota></h4>
       <div className="ia-scelta"><select value={ax.nome} onChange={(e) => setX(e.target.value)}>{sc.assi.map((a) => <option key={a.nome}>{a.nome}</option>)}</select> ×
         <select value={ay.nome} onChange={(e) => setY(e.target.value)}>{sc.assi.map((a) => <option key={a.nome}>{a.nome}</option>)}</select></div>
       <table className="ia-copertura"><thead><tr><th />{ay.valori.map((v) => <th key={v}>{v}</th>)}</tr></thead><tbody>
@@ -95,7 +110,7 @@ function Scheda({ sc, fai }: { sc: SchedaVariante; fai: Fai }) {
 }
 
 /** Un asset nella filiera: prova ripetuta, esiti dei passi, valori, tag, correzione, decisione. */
-function Carta({ c, sc, im, fai }: { c: Candidato; sc: SchedaVariante; im: Importo; fai: Fai }) {
+function Carta({ c, sc, im, fai, prima }: { c: Candidato; sc: SchedaVariante; im: Importo; fai: Fai; prima: boolean }) {
   const [ripetuta, setRipetuta] = useState(false), [correggi, setCorreggi] = useState(false), [fuori, setFuori] = useState(false)
   const k = c.correzione, filtro = `brightness(${k.luce}%) contrast(${k.contrasto}%) saturate(${k.saturazione}%)`
   const esito = c.passi.some((p) => p.esito === 'no') ? 'no' : c.passi.some((p) => p.esito === 'dubbio') ? 'dubbio' : c.passi.length ? 'ok' : ''
@@ -104,7 +119,8 @@ function Carta({ c, sc, im, fai }: { c: Candidato; sc: SchedaVariante; im: Impor
     <button type="button" className={`ia-prova${ripetuta ? ' ripetuta' : ''}`} title={ripetuta ? 'Torna alla tessera singola' : 'Prova ripetuta 3×3: guarda le giunture'}
       style={{ backgroundImage: `url(${c.anteprima})`, filter: filtro }} onClick={() => setRipetuta(!ripetuta)} />
     <div className="ia-testo">
-      <b>{c.nome || c.nomeVecchio}</b>
+      <b>{c.nome || c.nomeVecchio}{prima && <Nota n={6} titolo="Dentro la carta">Tocca l'immagine per la prova ripetuta 3×3: così vedi se le giunture si notano. Sotto ci sono gli esiti dei passi:
+        aprili per leggere cosa ha trovato il programma. Poi controlla i valori degli assi e i tag: un tag col bordo tratteggiato è poco sicuro, toccalo per toglierlo o aggiungerlo.</Nota>}</b>
       <small className="ng-tenue">{c.codice ? `${c.codice} · era «${c.nomeVecchio}»` : Object.entries(c.dati).filter(([n]) => n !== 'impronta').map(([n, v]) => `${n}: ${v}`).join(' · ')}</small>
       {c.passi.map((p) => <details key={p.passo} className={`ia-esito ${p.esito}`}><summary>{im.passi.find((x) => x.passo === p.passo)?.nome}: {p.esito === 'ok' ? 'ok' : p.esito === 'dubbio' ? 'dubbio' : 'no'}</summary>
         <ul>{p.righe.map((r, i) => <li key={i}>{r}</li>)}</ul></details>)}
@@ -118,6 +134,8 @@ function Carta({ c, sc, im, fai }: { c: Candidato; sc: SchedaVariante; im: Impor
           onClick={() => fai('importa.modifica', { id: c.id, tag: p ? c.tag.filter((x) => x.tag !== t).map((x) => x.tag) : [...c.tag.map((x) => x.tag), t] })}>{t}{p && p.sicurezza < 100 ? ` ${p.sicurezza}%` : ''}</button>
       })}</div>}
       {rivedibile && <div className="ia-decidi">
+        {prima && <Nota n={7} titolo="La tua decisione">Correggi apre luce, contrasto e saturazione (l'originale resta, «Com'era» torna indietro).
+          Entra fa entrare l'asset nella scheda; Fuori chiede il motivo. Puoi cambiare idea finché la scheda è aperta.</Nota>}
         <button type="button" className="mini" aria-pressed={correggi} onClick={() => setCorreggi(!correggi)}>Correggi</button>
         <button type="button" className="mini" aria-pressed={c.decisione === 'entra'} onClick={() => fai('importa.decidi', { id: c.id, decisione: c.decisione === 'entra' ? null : 'entra' })}>Entra</button>
         <button type="button" className="mini" aria-pressed={c.decisione === 'fuori' || fuori} onClick={() => c.decisione === 'fuori' ? fai('importa.decidi', { id: c.id, decisione: null }) : setFuori(!fuori)}>{c.decisione === 'fuori' ? `Fuori: ${c.motivo}` : 'Fuori'}</button>
