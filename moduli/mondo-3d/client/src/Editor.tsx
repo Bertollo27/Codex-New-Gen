@@ -2,9 +2,9 @@
 // scelte; ogni gesto diventa un'azione «mondo3d.*» e la pagina mostra quello che il back risponde.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { azione } from './server.ts'
+import { azione, fileCottura } from './server.ts'
 import { Visore, type Modo } from './Visore.ts'
-import type { Camera, Livello, Primitiva, ProgettoVista, Proprieta, Terna, Valore, VoceElenco, Vocabolario } from '../../condiviso.ts'
+import type { Camera, Cottura, Livello, Primitiva, ProgettoVista, Proprieta, Terna, Valore, VoceElenco, Vocabolario } from '../../condiviso.ts'
 
 const FORME: { p: Primitiva; nome: string; segno: string }[] = [
   { p: 'blocco', nome: 'Blocco', segno: '■' }, { p: 'cilindro', nome: 'Cilindro', segno: '▮' }, { p: 'piano', nome: 'Piano', segno: '▱' },
@@ -23,7 +23,9 @@ export function Editor() {
   const [avviso, setAvviso] = useState<string | null>(null)
   const [cam, setCam] = useState<Camera | null>(null)
   const [conCamera, setConCamera] = useState(false)
-  const [pannelloCamera, setPannelloCamera] = useState(false)
+  /** il pannello di destra: le forme scelte, la camera o la cottura */
+  const [pannello, setPannello] = useState<'forme' | 'camera' | 'cottura'>('forme')
+  const [cottura, setCottura] = useState<Cottura | null>(null)
   const scatola = useRef<HTMLDivElement>(null)
   const visore = useRef<Visore | null>(null)
 
@@ -113,6 +115,14 @@ export function Editor() {
     if (!confirm('Sbloccare la camera della campagna?\n\nSe poi cambi un angolo, tutto quello che è già cotto a quel livello (figure, manichini, luoghi) va ricotto.')) return
     const c = await prova<Camera>('mondo3d.camera.sblocca'); if (c) setCam(c)
   }
+  // la cottura del progetto aperto: si rilegge quando cambia progetto e, mentre cuoce, ogni due secondi
+  const leggiCottura = useCallback(() => { if (prog) prova<Cottura>('mondo3d.cottura.stato', { progetto: prog.codice }).then((c) => c && setCottura(c)) }, [prog, prova])
+  useEffect(() => { if (pannello === 'cottura') leggiCottura() }, [pannello, leggiCottura, cam])
+  useEffect(() => {
+    if (cottura?.stato !== 'in corso') return
+    const t = setTimeout(leggiCottura, 2000)
+    return () => clearTimeout(t)
+  }, [cottura, leggiCottura])
   const scarica = async () => {
     if (!prog) return
     const g = await prova<object>('mondo3d.progetto.gltf', { progetto: prog.codice })
@@ -152,7 +162,8 @@ export function Editor() {
           {elenco.map((p) => <option key={p.codice} value={p.codice}>{p.nome} · {p.forme} forme</option>)}
         </select>
         <button type="button" onClick={nuovo}>+ Nuovo</button>
-        <button type="button" aria-pressed={pannelloCamera} onClick={() => setPannelloCamera((x) => !x)} title="Gli angoli della camera di Atlante, Zona e Luogo">Camera{cam?.fissata ? ' 🔒' : ''}</button>
+        <button type="button" aria-pressed={pannello === 'camera'} onClick={() => setPannello((x) => x === 'camera' ? 'forme' : 'camera')} title="Gli angoli della camera di Atlante, Zona e Luogo">Camera{cam?.fissata ? ' 🔒' : ''}</button>
+        <button type="button" aria-pressed={pannello === 'cottura'} onClick={() => setPannello((x) => x === 'cottura' ? 'forme' : 'cottura')} disabled={!prog} title="Cuoce il progetto con Blender e la camera del suo livello">Cottura{cottura?.stato === 'in corso' ? ' …' : ''}</button>
         {prog && <>
           <button type="button" onClick={rinomina}>Rinomina</button>
           <select value={prog.livello} disabled title="Il livello del progetto (Atlante · Zona · Luogo)">{LIVELLI.map((l) => <option key={l.l} value={l.l}>{l.nome}</option>)}</select>
@@ -176,7 +187,10 @@ export function Editor() {
         {!prog && <div className="m3-vuoto">Crea un progetto grezzo con «+ Nuovo»: forme base in metri, a cui scrivi sopra le proprietà.</div>}
       </main>
       <aside className="m3-pannello">
-        {pannelloCamera && cam ? <PannelloCamera cam={cam} aperto={conCamera ? prog?.livello : undefined} chiudi={() => setPannelloCamera(false)}
+        {pannello === 'cottura' && prog && cottura ? <PannelloCottura c={cottura} chiudi={() => setPannello('forme')}
+          cuoci={async () => { const c = await prova<Cottura>('mondo3d.cottura.cuoci', { progetto: prog.codice }); if (c) setCottura(c) }}
+          blender={async (percorso) => { if (await prova('mondo3d.cottura.blender', { percorso })) leggiCottura() }} />
+        : pannello === 'camera' && cam ? <PannelloCamera cam={cam} aperto={conCamera ? prog?.livello : undefined} chiudi={() => setPannello('forme')}
           imposta={async (livello, inclinazione) => { const c = await prova<Camera>('mondo3d.camera.imposta', { livello, inclinazione }); if (c) setCam(c) }}
           prova={provaCamera} fissa={fissaCamera} sblocca={sbloccaCamera} /> : <>
         {!scelteForme.length && <p className="m3-quieto">Tocca una forma per vederne le proprietà. Maiusc+tocco ne sceglie più di una.</p>}
@@ -277,5 +291,43 @@ function PannelloCamera({ cam, aperto, chiudi, imposta, prova, fissa, sblocca }:
         <button type="button" className="m3-pericolo" onClick={sblocca}>Sblocca…</button></>
       : <><p className="m3-quieto">Quando gli angoli ti convincono, fissali: da lì in poi la cottura usa questi.</p>
         <button type="button" onClick={fissa}>Fissa per la campagna…</button></>}
+  </div>
+}
+
+/** La cottura del progetto aperto: avvio, stato, registro di Blender e anteprima dell'ultima riuscita. */
+function PannelloCottura({ c, chiudi, cuoci, blender }: { c: Cottura; chiudi: () => void; cuoci: () => void; blender: (percorso: string) => void }) {
+  const [percorso, setPercorso] = useState('')
+  const [tetti, setTetti] = useState(true)
+  const u = c.ultima
+  return <div className="m3-cottura">
+    <h3>Cottura <button type="button" className="m3-chiudi" onClick={chiudi} aria-label="Chiudi">×</button></h3>
+    {!c.blender ? <>
+      <p>Il modulo non trova Blender. Scrivi dove sta <code>blender.exe</code>:</p>
+      <form className="m3-nuovo" onSubmit={(e) => { e.preventDefault(); blender(percorso) }}>
+        <input value={percorso} onChange={(e) => setPercorso(e.target.value)} placeholder="D:\…\blender.exe" aria-label="Percorso di Blender" />
+        <button type="submit" disabled={!percorso.trim()}>Salva</button>
+      </form>
+    </> : <>
+      <p className="m3-quieto">Blender cuoce il progetto con la camera del suo livello: l'immagine, lo strato dei tetti e le maschere (forme e profondità) per figure e luci.</p>
+      <button type="button" onClick={cuoci} disabled={c.stato === 'in corso'}>{c.stato === 'in corso' ? 'Sta cuocendo…' : u ? 'Ricuoci' : 'Cuoci'}</button>
+      {c.stato === 'in corso' && <p className="m3-quieto">{c.registro?.filter((r) => r.startsWith('[cottura]')).at(-1)?.slice(10) ?? 'Blender si avvia…'}</p>}
+      {c.stato === 'errore' && <p className="m3-pericolo">{c.errore}</p>}
+    </>}
+    {u && <>
+      {u.vecchia && <p className="m3-fissata">Il progetto o la camera sono cambiati dopo questa cottura: ricuoci per aggiornarla.</p>}
+      <div className="m3-anteprima">
+        <img src={fileCottura(c.progetto, 'colore.png', c.fine)} alt="L'ultima cottura" />
+        {tetti && u.strati.includes('tetto') && <img src={fileCottura(c.progetto, 'tetto.png', c.fine)} alt="" />}
+      </div>
+      {u.strati.includes('tetto') && <label className="m3-spunta"><input type="checkbox" checked={tetti} onChange={(e) => setTetti(e.target.checked)} /> Mostra i tetti</label>}
+      <p className="m3-quieto">{u.larghezza}×{u.altezza} px · camera {u.inclinazione}° · {u.secondi} s su {u.dispositivo}</p>
+      <p className="m3-collegamenti">
+        <a href={fileCottura(c.progetto, 'colore.png', c.fine)} target="_blank" rel="noreferrer">Immagine</a>
+        {u.strati.includes('tetto') && <a href={fileCottura(c.progetto, 'tetto.png', c.fine)} target="_blank" rel="noreferrer">Tetti</a>}
+        <a href={fileCottura(c.progetto, 'forme.png', c.fine)} target="_blank" rel="noreferrer">Maschera forme</a>
+        <a href={fileCottura(c.progetto, 'profondita.png', c.fine)} target="_blank" rel="noreferrer">Profondità</a>
+        <a href={fileCottura(c.progetto, 'dati.json', c.fine)} target="_blank" rel="noreferrer">Dati</a>
+      </p>
+    </>}
   </div>
 }

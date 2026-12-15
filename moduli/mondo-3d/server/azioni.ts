@@ -4,6 +4,7 @@ import { aggiungiValore, cambiaValore, vocabolario } from './vocabolario.ts'
 import { aggiungiForma, annulla, cambiaForma, crea, duplicaForma, elenco, grezzo, leggi, proprieta, rinomina, togli, togliForme, vista } from './progetti.ts'
 import { gltf } from './gltf.ts'
 import { camera, fissa, imposta, prova, sblocca } from './camera.ts'
+import { cuoci, impostaBlender, stato as statoCottura } from './cottura.ts'
 
 type D = Record<string, unknown>
 const d = (x: unknown): D => (x && typeof x === 'object' ? x as D : {})
@@ -33,5 +34,9 @@ registraAzione({ nome: 'mondo3d.camera.imposta', area, descrizione: "Cambia l'in
 registraAzione({ nome: 'mondo3d.camera.fissa', area, descrizione: 'Fissa la camera per la campagna: figure e luoghi si cuociono a quegli angoli.', esegui: (ctx) => fissa(ctx) })
 registraAzione({ nome: 'mondo3d.camera.sblocca', area, descrizione: 'Sblocca la camera fissata (dopo un cambio va ricotto tutto).', esegui: (ctx) => sblocca(ctx) })
 registraAzione({ nome: 'mondo3d.camera.prova', area, descrizione: "Apre l'ambiente d'esempio di un livello per provare la camera (lo crea la prima volta).", esegui: (ctx, x) => prova(ctx, d(x)) })
+
+registraAzione({ nome: 'mondo3d.cottura.stato', area, descrizione: "Com'è la cottura di un progetto (mai fatta, in corso, fatta, errore) e dove sta Blender.", esegui: (ctx, x) => statoCottura(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.cottura.cuoci', area, descrizione: 'Cuoce il progetto con Blender e la camera del suo livello: immagine, strato dei tetti e maschere.', esegui: (ctx, x) => cuoci(ctx, d(x)) })
+registraAzione({ nome: 'mondo3d.cottura.blender', area, descrizione: 'Dice al modulo dove sta Blender (il percorso di blender.exe).', esegui: (ctx, x) => impostaBlender(ctx, d(x)) })
 
 export { catalogo, esegui, Errore, type Contesto } from './catalogo.ts'

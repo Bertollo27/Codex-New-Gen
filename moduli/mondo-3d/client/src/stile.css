@@ -6,7 +6,7 @@ button, select, input { font: inherit; color: inherit; }
 button { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 button:hover:not(:disabled) { background: #f3ead6; }
 button:disabled { opacity: .45; cursor: default; }
-button[aria-pressed='true'] { background: #2b2722; color: #fffdf8; border-color: #2b2722; }
+button[aria-pressed='true'], button[aria-pressed='true']:hover:not(:disabled) { background: #2b2722; color: #fffdf8; border-color: #2b2722; }
 select, input { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6px; padding: 3px 6px; min-width: 0; }
 .m3 { display: grid; grid-template: 'testa testa testa' auto 'attrezzi visore pannello' 1fr / 120px 1fr 280px; height: 100%; }
 .m3-testa { grid-area: testa; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #d8cfbb; background: #fbf7ee; flex-wrap: wrap; }
@@ -48,3 +48,11 @@ select, input { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6
 .m3-riga { display: flex; gap: 8px; align-items: center; }
 .m3-gradi { font-variant-numeric: tabular-nums; font-weight: 600; }
 .m3-fissata { color: #6b4a2f; font-weight: 600; }
+.m3-cottura h3 { display: flex; align-items: center; justify-content: space-between; margin-top: 0; }
+.m3-anteprima { position: relative; margin-top: 10px; border: 1px solid #d8cfbb; border-radius: 6px; overflow: hidden; background: repeating-conic-gradient(#eee6d4 0 25%, #f8f3e8 0 50%) 0 0 / 16px 16px; }
+.m3-anteprima img { display: block; width: 100%; }
+.m3-anteprima img + img { position: absolute; inset: 0; }
+.m3-spunta { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.m3-collegamenti { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.m3-collegamenti a { color: #6b4a2f; }
+.m3-cottura code { font-size: 12px; }

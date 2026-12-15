@@ -7,6 +7,7 @@ import { createServer, type IncomingMessage } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { catalogo, esegui, Errore, type Contesto } from './azioni.ts'
+import { fileCottura } from './cottura.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
 const PORTA = Number(process.env.PORTA_MONDO3D ?? 4510)
@@ -30,6 +31,14 @@ createServer(async (req, res) => {
       return json(200, { ok: true, esito: await esegui(ctx, String(r.nome ?? ''), r.dati) })
     }
     if (req.method !== 'GET') return json(405, { ok: false, errore: 'Metodo non ammesso' })
+    // le immagini dell'ultima cottura: /cotture/<progetto>/<file>
+    const c = /^\/cotture\/([^/]+)\/([^/]+)$/.exec(url.pathname)
+    if (c) {
+      const f = fileCottura(ctx, c[1], c[2])
+      if (!f) return json(404, { ok: false, errore: 'Cottura non trovata' })
+      res.writeHead(200, { 'content-type': TIPI[extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-cache' })
+      return res.end(readFileSync(f))
+    }
     // la pagina: un file dentro client/dist, altrimenti index.html
     let f = resolve(PAGINA, '.' + decodeURIComponent(url.pathname))
     if (!f.startsWith(PAGINA + sep) || !existsSync(f) || statSync(f).isDirectory()) f = join(PAGINA, 'index.html')
