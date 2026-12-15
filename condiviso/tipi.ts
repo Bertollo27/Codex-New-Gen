@@ -327,6 +327,8 @@ export interface Asset {
   valori: Record<string, string>; tag: string[]; origine: 'nostro' | 'esterno' | 'vecchio'; fonte: string | null
   credito: Credito | null; revisione: Revisione; creato: string; cambiato: string
 }
+/** Una nota di chi ascolta e valuta un asset: all'asset intero, o a un punto (secondi dell'audio, battuta della partitura). */
+export interface CommentoAsset { numero: number; asset: string; secondi: number | null; battuta: number | null; testo: string; autore: string; quando: string }
 export interface VoceCensimentoLibreria { numero: number; libreria: string; scheda: string | null; fonte: string; nome: string; motivo: string; quando: string }
 export interface RiepilogoCensimento { voci: VoceCensimentoLibreria[]; perMotivo: Record<string, number>; perScheda: Record<string, number>; entrati: number }
 

@@ -7,6 +7,7 @@ import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
 import { Filiera } from './Filiera.tsx'
+import { AscoltaCommenta } from './AscoltaCommenta.tsx'
 import { Nota } from '../Guida.tsx'
 import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
 import type { Asset, CartaSonora, FasePassaggio, RigaPasso, MomentoClou, RisultatoRicerca, Specificita } from '../../../condiviso/tipi.ts'
@@ -62,7 +63,7 @@ export function Effetti({ s, fai, avvisa }: Ponte) {
       <span><b>{e.nome}</b> <small className="ng-tenue">{categoria(e)} · {e.tag.join(', ')} · {e.credito?.autore} · {e.credito?.licenza} · {e.codice}</small></span>
       <button type="button" className="mini" aria-expanded={aperto === e.codice} onClick={() => setAperto(aperto === e.codice ? null : e.codice)}>Passi</button>
       <TagRevisione codice={e.codice} r={e.revisione} fai={voto} />
-      {aperto === e.codice && <Filiera codice={e.codice} />}
+      {aperto === e.codice && <div className="su-aperto"><Filiera codice={e.codice} /><AscoltaCommenta codice={e.codice} audio={`/api/asset?c=${e.codice}`} avvisa={avvisa} /></div>}
     </li>)}{!effetti.length && <li className="ng-tenue">Ancora nessun effetto: cercali e aggiungili.</li>}</ul>
     <button type="button" onClick={() => setCerca({})}><Icona codice="gi-2289" /> Cerca effetti</button>
     {cerca && <Cerca titolo={cerca.carta ? 'Un suono per la carta' : 'Cerca effetti sonori'} parole="" categorie={CATEGORIE} avvisa={avvisa} chiudi={() => setCerca(null)}

@@ -66,7 +66,7 @@ test('l\'importatore mette l\'arpa nell\'Arpa e il clavicembalo nel Clavicembalo
   mkdirSync(join(dati, 'banco'), { recursive: true })
   const f = (k: string) => join(dati, 'banco', `${k}.json`)
   const banco = { leggi: async (k: string) => { try { return JSON.parse(readFileSync(f(k), 'utf8')) } catch { return null } }, scrivi: async (k: string, v: unknown) => writeFileSync(f(k), JSON.stringify(v)) }
-  let s = await eseguiSimulata(banco, 'suono.leggi', null) as { strumenti: { codice: string; nome: string; pezzi: { credito: { id: string }; revisione: { stato: string } }[] }[] }
+  let s = await eseguiSimulata(banco, 'suono.leggi', null) as { strumenti: { codice: string; nome: string; pezzi: { credito: { id: string }; revisione: { stato: string }; asset?: string; filiera?: string }[] }[] }
   const arpa = s.strumenti.find((x) => x.nome === 'Arpa')!
   s = await eseguiSimulata(banco, 'suono.strumento.crea', { nome: 'Glockenspiel', famiglia: 'percussioni', da: 72, a: 108 }) as typeof s
   const glock = s.strumenti.find((x) => x.nome === 'Glockenspiel')!

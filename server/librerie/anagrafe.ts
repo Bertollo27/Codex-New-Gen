@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { Errore } from '../azioni/catalogo.ts'
 import { leggiMigrazioni, migra } from '../db/campagna.ts'
 import { nuovoCodice } from '../nucleo/codici.ts'
-import type { Asset, AsseScheda, Credito, Licenza, RiepilogoCensimento, SchedaLibreria, StatoRevisione, VoceCensimentoLibreria } from '../../condiviso/tipi.ts'
+import type { Asset, AsseScheda, CommentoAsset, Credito, Licenza, RiepilogoCensimento, SchedaLibreria, StatoRevisione, VoceCensimentoLibreria } from '../../condiviso/tipi.ts'
 
 /** Le librerie del programma e il prefisso dei loro codici. Una libreria nuova si aggiunge qui. */
 export const LIBRERIE: Readonly<Record<string, { nome: string; prefisso: string }>> = {
@@ -225,6 +225,29 @@ export function decidi(l: Aperta, d: Record<string, unknown>): Asset {
 export const crediti = (l: Aperta, d: Record<string, unknown>) => [...l.i.perCodice.values()]
   .filter((a) => a.credito && a.revisione.stato !== 'bocciato' && (d.libreria === undefined || a.libreria === libreria(d.libreria)))
   .map((a) => ({ codice: a.codice, nome: percorso(a), ...a.credito! }))
+
+// ---------- commenti ----------
+const commento = (r: Riga): CommentoAsset => ({ numero: Number(r.numero), asset: String(r.asset), secondi: r.secondi === null ? null : Number(r.secondi), battuta: r.battuta === null ? null : Number(r.battuta), testo: String(r.testo), autore: String(r.autore), quando: String(r.quando) })
+/** Le note di un asset, in ordine: prima quelle all'asset intero, poi per punto. */
+export const commenti = (l: Aperta, d: Record<string, unknown>): CommentoAsset[] => (l.db.prepare('SELECT * FROM commenti WHERE asset = ? ORDER BY secondi IS NOT NULL OR battuta IS NOT NULL, battuta IS NULL, battuta, secondi, numero').all(trova(l, d.codice).codice) as Riga[]).map(commento)
+/** Una nota all'asset intero, o a un punto: { codice, testo, secondi? | battuta?, autore? }. */
+export function commenta(l: Aperta, d: Record<string, unknown>): CommentoAsset[] {
+  const a = trova(l, d.codice), testo = String(d.testo ?? '').trim().slice(0, 2000)
+  if (!testo) throw new Errore('Scrivi la nota')
+  const secondi = d.secondi === undefined || d.secondi === null ? null : Number(d.secondi)
+  const battuta = d.battuta === undefined || d.battuta === null ? null : Number(d.battuta)
+  if (secondi !== null && !(secondi >= 0 && secondi < 86400)) throw new Errore('Il punto va in secondi, da 0 in su')
+  if (battuta !== null && !(Number.isInteger(battuta) && battuta >= 1)) throw new Errore('La battuta è un numero da 1 in su')
+  const autore = String(d.autore ?? 'master').trim().slice(0, 60) || 'master'
+  l.db.prepare('INSERT INTO commenti (asset, secondi, battuta, testo, autore, quando) VALUES (?, ?, ?, ?, ?, ?)').run(a.codice, secondi === null ? null : Math.round(secondi * 100) / 100, battuta, testo, autore, adesso())
+  return commenti(l, { codice: a.codice })
+}
+export function togliCommento(l: Aperta, d: Record<string, unknown>): CommentoAsset[] {
+  const r = l.db.prepare('SELECT asset FROM commenti WHERE numero = ?').get(Number(d.numero)) as Riga | undefined
+  if (!r) throw new Errore('Nota sconosciuta')
+  l.db.prepare('DELETE FROM commenti WHERE numero = ?').run(Number(d.numero))
+  return commenti(l, { codice: r.asset })
+}
 
 // ---------- censimento ----------
 const voce = (r: Riga): VoceCensimentoLibreria => ({ numero: Number(r.numero), libreria: String(r.libreria), scheda: r.scheda === null ? null : String(r.scheda), fonte: String(r.fonte), nome: String(r.nome), motivo: String(r.motivo), quando: String(r.quando) })
