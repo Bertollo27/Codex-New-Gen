@@ -1,4 +1,4 @@
-// LICENZE AMMESSE E CREDITI (regola B12): passano solo CC0, pubblico dominio, CC BY 3.0 e CC BY 4.0, perché il
+// LICENZE AMMESSE E CREDITI (regola B12): passano solo CC0, pubblico dominio, CC BY 2.5, 3.0 e 4.0 (la 2.5 ammessa da Nico il 15/12/2026), perché il
 // programma si deve poter vendere. Ogni servizio scrive la licenza a modo suo (indirizzo, sigla, nome): qui si
 // riconosce una volta sola, e ciò che non si riconosce si scarta. Il credito si scrive qui, uguale per tutti.
 
@@ -7,6 +7,7 @@ import type { Licenza } from '../../condiviso/tipi.ts'
 export const URL_LICENZA: Record<Licenza, string> = {
   'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/',
   'Pubblico dominio': 'https://creativecommons.org/publicdomain/mark/1.0/',
+  'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/',
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
 }
@@ -30,7 +31,7 @@ export function licenzaAmmessa(scritta: string, versione = ''): Licenza | null {
   return null
 }
 
-const perVersione = (v: string): Licenza | null => v.startsWith('4') ? 'CC BY 4.0' : v.startsWith('3') ? 'CC BY 3.0' : null
+const perVersione = (v: string): Licenza | null => v.startsWith('4') ? 'CC BY 4.0' : v.startsWith('3') ? 'CC BY 3.0' : v === '2.5' ? 'CC BY 2.5' : null
 
 /** Il credito, pronto da mettere nei crediti del programma o accanto all'asset. */
 export function credito(r: { titolo: string; autore: string; licenza: Licenza; fonte: string }, servizio: string): string {

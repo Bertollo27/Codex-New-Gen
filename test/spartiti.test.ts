@@ -36,7 +36,8 @@ test('le licenze scritte per esteso passano solo se sono CC0, pubblico dominio o
   assert.equal(licenzaAmmessa('CC0 1.0 Universal'), 'CC0')
   assert.equal(licenzaAmmessa('Creative Commons Attribution-ShareAlike 3.0'), null)
   assert.equal(licenzaAmmessa('CC BY-NC 4.0'), null)
-  assert.equal(licenzaAmmessa('Creative Commons Attribution 2.5'), null)
+  assert.equal(licenzaAmmessa('Creative Commons Attribution 2.5'), 'CC BY 2.5')
+  assert.equal(licenzaAmmessa('Creative Commons Attribution 2.0'), null)
 })
 
 test('l\'importatore indicizza le raccolte brano per brano, la ricerca li trova e «Archivia» li mette nella libreria una volta sola', async () => {

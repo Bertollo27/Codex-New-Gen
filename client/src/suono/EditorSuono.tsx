@@ -99,7 +99,7 @@ export function TagRevisione({ codice, r, fai }: { codice: string; r: Revisione;
 function Crediti({ s }: { s: Suono }) {
   return <section className="su-vista">
     <h2>Crediti</h2>
-    <p className="ng-tenue">Si scrivono da soli dalle schede degli asset presi fuori (CC0, pubblico dominio, CC BY 3.0 e 4.0). Un asset bocciato esce da qui.</p>
+    <p className="ng-tenue">Si scrivono da soli dalle schede degli asset presi fuori (CC0, pubblico dominio, CC BY 2.5, 3.0 e 4.0). Un asset bocciato esce da qui.</p>
     {s.crediti.length ? <table className="su-tabella"><thead><tr><th>Asset</th><th>Titolo</th><th>Autore</th><th>Licenza</th><th>Fonte</th></tr></thead><tbody>
       {s.crediti.map((c) => <tr key={c.codice}><td>{c.nome} <small className="ng-tenue">{c.codice}</small></td><td>{c.titolo}{c.modificato ? ' (modificato)' : ''}</td><td>{c.autore}</td>
         <td>{c.urlLicenza ? <a href={c.urlLicenza} target="_blank" rel="noopener">{c.licenza}</a> : c.licenza}</td><td>{c.fonte ? <a href={c.fonte} target="_blank" rel="noopener">{c.servizio}</a> : c.servizio}</td></tr>)}

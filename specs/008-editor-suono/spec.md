@@ -23,7 +23,7 @@ La ricerca passa dal centralino (spina «suoni»): prima l'anteprima, poi Aggiun
 - **RF-01** Una pagina, tool `suono` su `officina-suono`: zone Musica dal vivo (Strumenti · Spartiti · Direttore), Effetti, Momenti clou, più Crediti; mixer dei tre strati sempre in fondo, fuori dall'area che scorre.
 - **RF-02** Azioni simulate (`client/src/simulazioni/suono.ts`): `suono.leggi`, `suono.strumento.aggiungi|crea`, `suono.spartito.salva`, `suono.direttore.imposta|ascolta|ricomincia`, `suono.effetto.aggiungi`, `suono.carta.salva|togli`, `suono.brano.aggiungi`, `suono.momento.salva|togli|passaggio`, `suono.mixer.imposta`, `revisione.vota|decidi`.
 - **RF-03** Azioni vere usate così come sono: `centralino.cerca` (spina suoni) e `centralino.scarta`.
-- **RF-04** Solo licenze CC0, pubblico dominio, CC BY 3.0 e 4.0 (B12), controllate anche all'aggiunta; un asset già preso non si prende due volte.
+- **RF-04** Solo licenze CC0, pubblico dominio, CC BY 2.5, 3.0 e 4.0 (B12), controllate anche all'aggiunta; un asset già preso non si prende due volte.
 - **RF-05** Codici fissi: `st_` strumenti, `p_` campioni, `sp_` spartiti, `s_` effetti, `c_` carte, `b_` brani, `m_` momenti.
 - **RF-06** Icone solo dalla legenda (cerca, prova, elimina, annulla, impostazioni, quando, area, pollici).
 

@@ -46,7 +46,7 @@ export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, a
         <button type="submit" disabled={cerco}><Icona codice="gi-2289" /> {cerco ? 'Cerco…' : 'Cerca'}</button>
       </form>
       {categorie && <div className="su-chip">{categorie.map((c) => <button key={c} type="button" className="mini" onClick={() => { setParole(c); cerca(c) }}>{c}</button>)}</div>}
-      <p className="ng-tenue">Solo CC0, pubblico dominio e CC BY 3.0/4.0, col credito. Ascolta prima di aggiungere, quando c'è l'ascolto.</p>
+      <p className="ng-tenue">Solo CC0, pubblico dominio e CC BY 2.5/3.0/4.0, col credito. Ascolta prima di aggiungere, quando c'è l'ascolto.</p>
       <p className="su-fonti">{esito?.fonti.map((f) => <span key={f.connessione} className={f.esito}>{f.nome}: {f.esito === 'ok' ? `${f.quanti}` : f.messaggio ?? 'errore'}</span>)}
         {esito && !esito.fonti.length && <span className="errore">Nessuna connessione accesa per {spina === 'suoni' ? 'i suoni' : 'gli spartiti'}.</span>}
         <button type="button" className="mini" aria-expanded={connessioni || (!!esito && !esito.fonti.length)} onClick={() => setConnessioni(!connessioni)}>Connessioni</button></p>

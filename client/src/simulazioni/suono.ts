@@ -13,7 +13,7 @@ import type {
 
 type StatoSuono = Omit<Suono, 'crediti' | 'tagScena' | 'strumenti'> & { strumenti: Omit<Strumento, 'copertura'>[]; conta: Record<string, number> }
 
-const LICENZE: Licenza[] = ['CC0', 'Pubblico dominio', 'CC BY 3.0', 'CC BY 4.0']
+const LICENZE: Licenza[] = ['CC0', 'Pubblico dominio', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0']
 const FAMIGLIE: FamigliaStrumento[] = ['archi', 'legni', 'ottoni', 'percussioni', 'pizzico', 'tastiere', 'voci']
 const COLORI: ColoreMusica[] = ['rustico', 'naturale', 'sacro', 'arcano', 'marziale', 'nobile', 'cupo']
 const RUOLI: RuoloSpartito[] = ['melodia', 'accordi', 'basso', 'percussioni', 'tappeto', 'contrappunto']
@@ -147,7 +147,7 @@ const testo = (x: unknown, cosa: string) => { if (typeof x !== 'string' || !x.tr
 function credito(r: unknown): { credito: Credito; anteprima: string | null; titolo: string } {
   const x = oggetto(r) as Partial<RisultatoRicerca>
   if (!x.id || !x.servizio || !x.titolo) throw new Errore('Manca il risultato della ricerca')
-  if (!LICENZE.includes(x.licenza as Licenza)) throw new Errore(`Licenza non ammessa: ${x.licenza ?? 'nessuna'} (solo CC0, pubblico dominio, CC BY 3.0 e 4.0)`)
+  if (!LICENZE.includes(x.licenza as Licenza)) throw new Errore(`Licenza non ammessa: ${x.licenza ?? 'nessuna'} (solo CC0, pubblico dominio, CC BY 2.5, 3.0 e 4.0)`)
   return {
     titolo: String(x.titolo), anteprima: typeof x.anteprima === 'string' ? x.anteprima : null,
     credito: { autore: String(x.autore ?? 'sconosciuto'), titolo: String(x.titolo), fonte: String(x.fonte ?? ''), licenza: x.licenza as Licenza, urlLicenza: String(x.urlLicenza ?? ''), servizio: String(x.servizio), id: String(x.id), modificato: false },
