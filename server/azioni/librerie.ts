@@ -4,6 +4,7 @@
 import { registraAzione } from './catalogo.ts'
 import * as a from '../librerie/anagrafe.ts'
 import { archivia } from '../librerie/spartiti.ts'
+import { archiviaEffetto, filiera } from '../librerie/effetti-sonori.ts'
 
 type Dati = Record<string, unknown>
 const d = (x: unknown): Dati => (x && typeof x === 'object' ? x as Dati : {})
@@ -23,3 +24,5 @@ registraAzione({ nome: 'asset.crediti', area, descrizione: 'I crediti degli asse
 registraAzione({ nome: 'asset.escludi', area, descrizione: 'Mette nel censimento un asset rimasto fuori, col motivo: { libreria, fonte, nome, motivo, scheda? }', esegui: (c, x) => a.escludi(a.librerie(c.dati), d(x)) })
 registraAzione({ nome: 'asset.censimento', area, descrizione: 'Il censimento di ciò che è rimasto fuori, con il riepilogo per motivo e per scheda: { libreria? }', esegui: (c, x) => a.censimento(a.librerie(c.dati), d(x)) })
 registraAzione({ nome: 'spartito.archivia', area, descrizione: 'Scarica e archivia come asset uno spartito trovato con la ricerca (online o nell\'archivio scaricato): il server lo richiede alla fonte, ricontrolla la licenza, salva il file nella libreria «spartiti» e lo registra in revisione, col credito; lo stesso brano non entra due volte: { id, connessione? }', esegui: (c, x) => archivia(c, d(x)) })
+registraAzione({ nome: 'effetto.archivia', area, descrizione: 'Fa entrare un effetto sonoro trovato con la ricerca dalla filiera dei 5 passi (RV8): fonte coi sinonimi e licenza ricontrollata, analisi tecnica, tag dalla lista chiusa con la sicurezza, nome NG e codice fisso, revisione; il file va nella libreria «effetti-sonori»: { id, connessione, categoria? }', esegui: (c, x) => archiviaEffetto(c, d(x)) })
+registraAzione({ nome: 'asset.filiera', area, descrizione: 'I passi della filiera con cui un asset è entrato, con gli esiti (ok, dubbio, no): { codice }', esegui: (c, x) => filiera(c.dati, a.leggi(a.librerie(c.dati), d(x).codice)) })

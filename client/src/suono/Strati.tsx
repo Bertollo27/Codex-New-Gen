@@ -2,23 +2,43 @@
 // precisa) e i MOMENTI CLOU (brani registrati con attacco e coda, assegnati con più o meno precisione, e il passaggio
 // graduale orchestra → brano → orchestra disegnato fase per fase).
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
 import { Nota } from '../Guida.tsx'
 import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
-import type { CartaSonora, FasePassaggio, MomentoClou, RisultatoRicerca, Specificita } from '../../../condiviso/tipi.ts'
+import type { Asset, CartaSonora, FasePassaggio, RigaPasso, MomentoClou, RisultatoRicerca, Specificita } from '../../../condiviso/tipi.ts'
 
 const SPECIFICITA: [Specificita, string][] = [['gioco', 'Gioco'], ['campagna', 'Campagna'], ['tipo', 'Tipo'], ['area', 'Area'], ['scheda', 'Scheda'], ['nodo', 'Nodo di quest'], ['mano', 'Mano del master']]
 const nomeSpec = (x: Specificita) => SPECIFICITA.find(([k]) => k === x)?.[1] ?? x
 const CATEGORIE = ['porte', 'passi', 'fuoco', 'pioggia', 'vento', 'folla', 'taverna', 'spade', 'magia', 'animali', 'acqua', 'campane']
+const NOMI_PASSI: Record<string, string> = { fonte: '1 Fonte', analisi: '2 Analisi tecnica', tag: '3 Tag', nome: '4 Nome e codice', revisione: '5 Revisione' }
+const SEGNO: Record<string, string> = { ok: '✓', dubbio: '?', no: '✗' }
+
+/** I passi della filiera con cui un effetto è entrato (letti dal back, scritti al suo ingresso). */
+function Filiera({ codice }: { codice: string }) {
+  const [p, setP] = useState<RigaPasso[] | null>(null)
+  useEffect(() => { azione<RigaPasso[]>('asset.filiera', { codice }).then(setP, () => setP([])) }, [codice])
+  if (!p) return <p className="ng-tenue">…</p>
+  if (!p.length) return <p className="ng-tenue">Entrato senza filiera.</p>
+  return <ol className="su-filiera">{p.map((x) => <li key={x.passo} className={`esito-${x.esito}`}><b>{SEGNO[x.esito]} {NOMI_PASSI[x.passo] ?? x.passo}</b>{x.righe.map((r, i) => <small key={i}>{r}</small>)}</li>)}</ol>
+}
 const QUANDO = ['sempre', 'entra', 'esce', 'passo', 'colpo', 'apre', 'chiude', 'beve', 'versa', 'caduta', 'lancio']
 
 export function Effetti({ s, fai, avvisa }: Ponte) {
   const [cerca, setCerca] = useState<{ carta?: string } | null>(null)
   const [c, setC] = useState<CartaSonora | null>(null)
-  const nomeEf = (k: string) => s.effetti.find((e) => e.codice === k)?.nome ?? 'nessun suono'
+  // la libreria vera degli effetti sonori (anagrafe comune): ogni suono è entrato dalla filiera dei 5 passi
+  const [effetti, setEffetti] = useState<Asset[]>([])
+  const [aperto, setAperto] = useState<string | null>(null)
+  const carica = () => Promise.all([azione<Asset[]>('asset.elenco', { libreria: 'effetti-sonori' }), azione<Asset[]>('asset.elenco', { libreria: 'effetti-sonori', stato: 'bocciato' })])
+    .then(([v, b]) => setEffetti([...v, ...b]), (e: Error) => avvisa(e.message))
+  useEffect(() => { carica() }, [])
+  const voto: Ponte['fai'] = (nome, dati) => azione(nome.replace('revisione.', 'asset.'), dati).then(() => { carica(); return true }, (e: Error) => { avvisa(e.message); return false })
+  const vivi = effetti.filter((e) => e.revisione.stato !== 'bocciato')
+  const nomeEf = (k: string) => effetti.find((e) => e.codice === k)?.nome ?? 'nessun suono'
+  const categoria = (e: Asset) => e.cartella.split('/')[1] ?? 'varie'
   const salva = async (x: CartaSonora) => { if (await fai('suono.carta.salva', { carta: x })) setC(null) }
   return <section className="su-vista">
     <h2>Effetti sonori</h2>
@@ -28,12 +48,12 @@ export function Effetti({ s, fai, avvisa }: Ponte) {
       <small><Icona codice="gi-1935" /> {k.quando}</small><b>{nomeEf(k.effetto)}</b>
       <small><Icona codice="gi-2751" /> {nomeSpec(k.specificita)} › {k.a}</small><small>volume {k.volume} · {k.ciclo ? 'in ciclo' : 'una volta'} · {k.distanza} m</small>
     </button>)}</div>
-    <button type="button" onClick={() => setC({ codice: '', quando: 'sempre', effetto: s.effetti[0]?.codice ?? '', specificita: 'scheda', a: '', volume: 70, ciclo: false, distanza: 6 })}>＋ Carta</button>
+    <button type="button" onClick={() => setC({ codice: '', quando: 'sempre', effetto: vivi[0]?.codice ?? '', specificita: 'scheda', a: '', volume: 70, ciclo: false, distanza: 6 })}>＋ Carta</button>
     {c && <div className="su-modulo carta">
       <label>Quando <input list="su-quando" value={c.quando} onChange={(e) => setC({ ...c, quando: e.target.value })} /></label>
       <datalist id="su-quando">{QUANDO.map((q) => <option key={q} value={q} />)}</datalist>
       <label>Cosa <select value={c.effetto} onChange={(e) => setC({ ...c, effetto: e.target.value })}><option value="">— nessun suono —</option>
-        {s.effetti.filter((e) => e.revisione.stato !== 'bocciato').map((e) => <option key={e.codice} value={e.codice}>{e.nome}</option>)}</select></label>
+        {vivi.map((e) => <option key={e.codice} value={e.codice}>{e.nome}</option>)}</select></label>
       <label>Dove <select value={c.specificita} onChange={(e) => setC({ ...c, specificita: e.target.value as Specificita })}>{SPECIFICITA.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
       {c.specificita !== 'gioco' && <label>a <input value={c.a} onChange={(e) => setC({ ...c, a: e.target.value })} placeholder="es. Taverna dei Lupi di Mare" /></label>}
       <label>Volume <input type="range" min={0} max={100} value={c.volume} onChange={(e) => setC({ ...c, volume: Number(e.target.value) })} /></label>
@@ -46,16 +66,25 @@ export function Effetti({ s, fai, avvisa }: Ponte) {
         <button type="button" onClick={() => setC(null)}>Lascia</button>
       </div>
     </div>}
-    <h3>Libreria degli effetti <Nota n={3} titolo="La libreria degli effetti">I suoni presi fuori con la ricerca, ognuno col suo credito e in revisione finché non è approvato.</Nota></h3>
-    <ul className="su-lista">{s.effetti.map((e) => <li key={e.codice} className={e.revisione.stato === 'pareggio' ? 'pulsa' : ''}>
-      <button type="button" className="mini" onClick={() => suona(e.anteprima)} title="Ascolta"><Icona codice="gi-2766" /></button>
-      <span><b>{e.nome}</b> <small className="ng-tenue">{e.categoria} · {e.credito.autore} · {e.credito.licenza} · {e.codice}</small></span>
-      <TagRevisione codice={e.codice} r={e.revisione} fai={fai} />
-    </li>)}{!s.effetti.length && <li className="ng-tenue">Ancora nessun effetto: cercali e aggiungili.</li>}</ul>
+    <h3>Libreria degli effetti <Nota n={3} titolo="La libreria degli effetti">Ogni suono preso fuori entra dalla filiera comune degli asset: 1 fonte (licenza ricontrollata, parole tradotte col dizionario), 2 analisi tecnica (i dati che la fonte ha misurato; il resto è scritto «non misurato» finché non c'è l'analizzatore), 3 tag dalla lista chiusa con la sicurezza, 4 nome NG e codice fisso, 5 revisione. «Passi» mostra com'è andato ogni passo.</Nota></h3>
+    <ul className="su-lista">{effetti.map((e) => <li key={e.codice} className={e.revisione.stato === 'pareggio' ? 'pulsa' : ''}>
+      <button type="button" className="mini" onClick={() => suona(`/api/asset?c=${e.codice}`)} title="Ascolta"><Icona codice="gi-2766" /></button>
+      <span><b>{e.nome}</b> <small className="ng-tenue">{categoria(e)} · {e.tag.join(', ')} · {e.credito?.autore} · {e.credito?.licenza} · {e.codice}</small></span>
+      <button type="button" className="mini" aria-expanded={aperto === e.codice} onClick={() => setAperto(aperto === e.codice ? null : e.codice)}>Passi</button>
+      <TagRevisione codice={e.codice} r={e.revisione} fai={voto} />
+      {aperto === e.codice && <Filiera codice={e.codice} />}
+    </li>)}{!effetti.length && <li className="ng-tenue">Ancora nessun effetto: cercali e aggiungili.</li>}</ul>
     <button type="button" onClick={() => setCerca({})}><Icona codice="gi-2289" /> Cerca effetti</button>
     {cerca && <Cerca titolo={cerca.carta ? 'Un suono per la carta' : 'Cerca effetti sonori'} parole="" categorie={CATEGORIE} avvisa={avvisa} chiudi={() => setCerca(null)}
       campo={{ etichetta: 'Categoria', vuoto: 'varie', opzioni: CATEGORIE.map((k) => ({ valore: k, nome: k })) }}
-      aggiungi={async (r, cat) => { const ok = await fai('suono.effetto.aggiungi', { risultato: r, categoria: cat, ...(cerca.carta ? { carta: cerca.carta } : {}) }); if (ok && cerca.carta) { setCerca(null); setC(null) } return ok }} />}
+      aggiungi={async (r, cat) => {
+        try {
+          const x = await azione<{ asset: Asset; passi: RigaPasso[] }>('effetto.archivia', { id: r.id, connessione: r.connessione, categoria: cat })
+          await carica(); setAperto(x.asset.codice)
+          if (cerca.carta) { const k = s.carte.find((y) => y.codice === cerca.carta); if (k) await fai('suono.carta.salva', { carta: { ...k, effetto: x.asset.codice } }); setCerca(null); setC(null) }
+          return true
+        } catch (e) { avvisa((e as Error).message); return false }
+      }} />}
   </section>
 }
 

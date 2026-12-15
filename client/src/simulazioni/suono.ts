@@ -7,7 +7,7 @@
 
 import { simula, Errore, type Banco } from './catalogo.ts'
 import type {
-  Brano, CartaSonora, Clima, ColoreMusica, Credito, Direttore, EffettoSonoro, FamigliaStrumento, FasePassaggio, Licenza, Manopola,
+  Brano, CartaSonora, Clima, ColoreMusica, Credito, Direttore, FamigliaStrumento, FasePassaggio, Licenza, Manopola,
   MomentoClou, NotaCoperta, NotaProva, ProfiloDirettore, ProvaStrumento, Revisione, RisultatoRicerca, RuoloSpartito, Specificita, Spartito, Strumento, StratoSuono, Suono, TagScena,
 } from '../../../condiviso/tipi.ts'
 
@@ -102,11 +102,15 @@ function iniziale(): StatoSuono {
     strumenti: STRUMENTI_BASE.map(([nome, parole, famiglia, da, a], i) => ({ codice: `st_${String(i + 1).padStart(4, '0')}`, nome, parole: `${parole} note`, famiglia, estensione: [da, a] as [number, number], pezzi: [] })),
     spartiti: SPARTITI_BASE,
     direttore: { profilo: 'discreto', manopole: { ...m }, dettagli: dettagli(m), tag: [], clima: { umore: 0, tensione: 20, colore: null }, spartito: null, sezione: 0, battuta: 0, dalCambio: 0, ripetizioni: 0, registro: [] },
-    effetti: [], carte: [], brani: [], momenti: [], mixer: { orchestra: 70, effetti: 80, momenti: 90 },
+    carte: [], brani: [], momenti: [], mixer: { orchestra: 70, effetti: 80, momenti: 90 },
     conta: { st: STRUMENTI_BASE.length, p: 0, s: 0, b: 0, c: 0, m: 0, sp: SPARTITI_BASE.length },
   }
 }
-async function leggi(banco: Banco): Promise<StatoSuono> { return (await banco.leggi('suono') as StatoSuono | null) ?? iniziale() }
+async function leggi(banco: Banco): Promise<StatoSuono> {
+  const s: StatoSuono & { effetti?: unknown } = (await banco.leggi('suono') as StatoSuono | null) ?? iniziale()
+  const { effetti: _, ...resto } = s // gli effetti sonori stanno nella libreria vera (effetto.archivia), non più qui
+  return resto
+}
 const codice = (s: StatoSuono, pre: string) => `${pre}_${String(s.conta[pre] = (s.conta[pre] ?? 0) + 1).padStart(4, '0')}`
 
 // ---------- quello che vede la pagina ----------
@@ -123,7 +127,7 @@ function vista(s: StatoSuono): Suono {
   const strumenti = s.strumenti.map((st) => ({ ...st, copertura: copertura(st) }))
   const asset = [
     ...strumenti.flatMap((st) => st.pezzi.map((p) => ({ codice: p.codice, nome: `${st.nome} ${p.nome}`, credito: p.credito, revisione: p.revisione }))),
-    ...s.effetti, ...s.brani,
+    ...s.brani,
   ]
   const crediti = asset.filter((a) => a.revisione.stato !== 'bocciato').map((a) => ({ ...a.credito, codice: a.codice, nome: a.nome }))
   const { conta: _, ...resto } = s
@@ -154,7 +158,7 @@ function credito(r: unknown): { credito: Credito; anteprima: string | null; tito
   }
 }
 // un bocciato è fuori dalla libreria: lo stesso file può rientrare altrove (es. il clavicembalo tolto dall'Arpa)
-const giaPreso = (s: StatoSuono, c: Credito) => [...s.strumenti.flatMap((st) => st.pezzi), ...s.effetti, ...s.brani].some((a) => a.revisione.stato !== 'bocciato' && a.credito.servizio === c.servizio && a.credito.id === c.id)
+const giaPreso = (s: StatoSuono, c: Credito) => [...s.strumenti.flatMap((st) => st.pezzi), ...s.brani].some((a) => a.revisione.stato !== 'bocciato' && a.credito.servizio === c.servizio && a.credito.id === c.id)
 const intensita = (x: unknown, base: number) => tondo(stretto(x, 0, 100, base))
 
 // ---------- il direttore ----------
@@ -359,23 +363,11 @@ simula({
 })
 
 simula({
-  nome: 'suono.effetto.aggiungi', area, descrizione: 'Aggiunge alla libreria un effetto sonoro trovato con la ricerca, in revisione; se c\'è la carta, glielo assegna: { risultato, categoria, carta? }',
-  esegui: async (b, d) => {
-    const x = oggetto(d), s = await leggi(b)
-    const { credito: c, anteprima, titolo } = credito(x.risultato)
-    if (giaPreso(s, c)) throw new Errore('Questo suono è già nella libreria')
-    const e: EffettoSonoro = { codice: codice(s, 's'), nome: titolo.slice(0, 80), categoria: typeof x.categoria === 'string' && x.categoria ? x.categoria : 'varie', anteprima, credito: c, revisione: nuovaRevisione() }
-    s.effetti.push(e)
-    const carta = s.carte.find((k) => k.codice === x.carta)
-    if (carta) carta.effetto = e.codice
-    return fatto(b, s)
-  },
-})
-simula({
   nome: 'suono.carta.salva', area, descrizione: 'Crea o cambia una carta sonora QUANDO · COSA · DOVE · COME (distanza in metri): { carta }',
   esegui: async (b, d) => {
     const s = await leggi(b), x = oggetto(oggetto(d).carta)
-    if (x.effetto && !s.effetti.some((e) => e.codice === x.effetto)) throw new Errore('Effetto sconosciuto')
+    // l'effetto è un asset della libreria «effetti-sonori» (codice fisso es-XXXX)
+    if (x.effetto && !/^es-[0-9A-Z]{4}$/.test(String(x.effetto))) throw new Errore('Effetto sconosciuto')
     if (!SPECIFICITA.includes(x.specificita as Specificita)) throw new Errore('Dove: scegli quanto è precisa la carta')
     const carta: CartaSonora = {
       codice: typeof x.codice === 'string' && s.carte.some((k) => k.codice === x.codice) ? x.codice : codice(s, 'c'),
@@ -447,7 +439,7 @@ simula({
 
 // ---------- revisione degli asset del suono (RV2-RV6) ----------
 function trovaAsset(s: StatoSuono, c: unknown) {
-  const a = [...s.strumenti.flatMap((st) => st.pezzi), ...s.effetti, ...s.brani].find((x) => x.codice === c)
+  const a = [...s.strumenti.flatMap((st) => st.pezzi), ...s.brani].find((x) => x.codice === c)
   if (!a) throw new Errore('Asset sconosciuto')
   return a
 }

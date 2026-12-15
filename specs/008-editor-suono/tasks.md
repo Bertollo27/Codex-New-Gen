@@ -8,5 +8,6 @@
 - [x] T007 Librerie scaricate: servizio locale del centralino, ascolto dal server, importatore degli SFZ che compone gli strumenti
 - [x] T008 Archivio degli spartiti: spina e servizio locale, importatore con licenza brano per brano, «Archivia» nell'anagrafe comune
 - [x] T010 Vista Spartiti in forma di partitura (opensheetmusicdisplay), clima e ruoli del direttore sotto
+- [x] T011 Effetti sonori dalla filiera comune: effetto.archivia, asset.filiera, libreria «effetti-sonori», pagina coi passi
 - [x] T009 Ricerca online degli spartiti (Wikimedia Commons) con ascolto, Fonte e «Scarica» che ricontrolla licenza e file
 - [ ] T006 Approvazione di Nico, poi i processi nel back e via le simulazioni

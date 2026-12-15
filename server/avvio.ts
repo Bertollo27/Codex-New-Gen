@@ -16,6 +16,7 @@ import { librerie, leggi } from './librerie/anagrafe.ts'
 import { fileAsset } from './librerie/spartiti.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
+
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
 const BANCO = join(DATI, 'banco')
 const PORTA = Number(process.env.PORTA ?? 4500)
@@ -49,9 +50,9 @@ const server = createServer(async (req, res) => {
     }
     // il file di uno spartito archiviato, da scaricare o aprire con un programma di musica
     if (url.pathname === '/api/asset' && req.method === 'GET') {
-      const x = leggi(librerie(DATI), url.searchParams.get('c') ?? ''), f = x.libreria === 'spartiti' ? fileAsset(DATI, x) : null
+      const x = leggi(librerie(DATI), url.searchParams.get('c') ?? ''), f = x.libreria === 'spartiti' || x.libreria === 'effetti-sonori' ? fileAsset(DATI, x) : null
       if (!f) { res.writeHead(404); res.end(); return }
-      res.writeHead(200, { 'content-type': FORMATI[extname(f).toLowerCase()]?.tipo ?? 'application/octet-stream', 'content-length': statSync(f).size, 'content-disposition': `attachment; filename="${x.nome}.${x.estensione}"` })
+      res.writeHead(200, { 'content-type': FORMATI[extname(f).toLowerCase()]?.tipo ?? AUDIO[extname(f).toLowerCase()] ?? 'application/octet-stream', 'content-length': statSync(f).size, 'content-disposition': `attachment; filename="${x.nome}.${x.estensione}"` })
       createReadStream(f).pipe(res); return
     }
     const b = /^\/api\/banco\/([a-z0-9-]{1,60})$/.exec(url.pathname)

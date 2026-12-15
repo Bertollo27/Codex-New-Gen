@@ -42,15 +42,15 @@ test('licenze fuori dalla regola e note che non si capiscono vengono rifiutate',
 
 test('revisione: al decimo voto decide la maggioranza, 5 a 5 è pareggio e decide il master', async () => {
   const b = bancoInMemoria()
-  await fai(b, 'suono.effetto.aggiungi', { risultato: risultato('9', 'porta che cigola'), categoria: 'porte' })
-  for (let i = 0; i < 5; i++) await fai(b, 'revisione.vota', { codice: 's_0001', voto: 'si' })
-  for (let i = 0; i < 4; i++) await fai(b, 'revisione.vota', { codice: 's_0001', voto: 'no', motivo: 'troppo forte' })
-  let s = await fai(b, 'revisione.vota', { codice: 's_0001', voto: 'no', motivo: 'timbro sbagliato' })
-  assert.equal(s.effetti[0].revisione.stato, 'pareggio')
-  assert.equal(s.effetti[0].revisione.motivi.length, 5)
-  await assert.rejects(() => fai(b, 'revisione.vota', { codice: 's_0001', voto: 'si' }), /Pareggio/)
-  s = await fai(b, 'revisione.decidi', { codice: 's_0001', esito: 'bocciato' })
-  assert.equal(s.effetti[0].revisione.stato, 'bocciato')
+  await fai(b, 'suono.strumento.aggiungi', { strumento: 'st_0001', risultato: risultato('9', 'violino lungo'), nota: 69 })
+  for (let i = 0; i < 5; i++) await fai(b, 'revisione.vota', { codice: 'p_0001', voto: 'si' })
+  for (let i = 0; i < 4; i++) await fai(b, 'revisione.vota', { codice: 'p_0001', voto: 'no', motivo: 'troppo forte' })
+  let s = await fai(b, 'revisione.vota', { codice: 'p_0001', voto: 'no', motivo: 'timbro sbagliato' })
+  assert.equal(s.strumenti[0].pezzi[0].revisione.stato, 'pareggio')
+  assert.equal(s.strumenti[0].pezzi[0].revisione.motivi.length, 5)
+  await assert.rejects(() => fai(b, 'revisione.vota', { codice: 'p_0001', voto: 'si' }), /Pareggio/)
+  s = await fai(b, 'revisione.decidi', { codice: 'p_0001', esito: 'bocciato' })
+  assert.equal(s.strumenti[0].pezzi[0].revisione.stato, 'bocciato')
   assert.equal(s.crediti.length, 0, 'un asset bocciato esce dai crediti')
 })
 
@@ -90,9 +90,9 @@ test('un momento clou con il suo brano dà le quattro fasi del passaggio', async
 
 test('carte sonore: la più generale prima, distanza in metri con la base di 6 m', async () => {
   const b = bancoInMemoria()
-  await fai(b, 'suono.effetto.aggiungi', { risultato: risultato('e1', 'passi su legno'), categoria: 'passi' })
-  await fai(b, 'suono.carta.salva', { carta: { quando: 'passo', effetto: 's_0001', specificita: 'scheda', a: 'Taverna', volume: 60 } })
-  const s = await fai(b, 'suono.carta.salva', { carta: { quando: 'passo', effetto: 's_0001', specificita: 'gioco' } })
+  // l'effetto è un asset della libreria vera «effetti-sonori»
+  await fai(b, 'suono.carta.salva', { carta: { quando: 'passo', effetto: 'es-AB12', specificita: 'scheda', a: 'Taverna', volume: 60 } })
+  const s = await fai(b, 'suono.carta.salva', { carta: { quando: 'passo', effetto: 'es-AB12', specificita: 'gioco' } })
   assert.deepEqual(s.carte.map((c) => c.specificita), ['gioco', 'scheda'])
   assert.equal(s.carte[1].distanza, 6)
   await assert.rejects(() => fai(b, 'suono.carta.salva', { carta: { quando: 'passo', effetto: 's_0099', specificita: 'gioco' } }), /Effetto/)
