@@ -13,6 +13,7 @@ import { Icona } from './Icona.tsx'
 import { caricaLegenda } from './icone.ts'
 import { Preparazione } from './bolle/Preparazione.tsx'
 import { EditorSuono } from './suono/EditorSuono.tsx'
+import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import type { Campagna, Pagina, Disposizione, Francobollo, GruppoFrancobolli, FormaRaggiere, Navigazione, Nota, Schermata, Tassello, TipoTassello, VoceCatalogo, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
@@ -183,11 +184,13 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
           <p>Campagna: <b>{campagna.nome}</b> <span className="ng-tenue">· {campagna.gioco}</span></p>
           <button type="button" onClick={esci}>⟵ Le mie campagne</button>
           <p className="ng-tenue">Le impostazioni della campagna, a blocchi annidati con i profili, sono da progettare.</p>
+          <AggiornaNG />
           <p className="ng-tenue ng-crediti">Icone di game-icons.net (Lorc, Delapouite e altri), licenza CC BY 3.0.</p>
         </aside>
       </div>}
       {aperte > 0 && <span className="ng-conto-note" title="Note e richieste aperte su questa schermata">{aperte} note aperte</span>}
       {avviso && <div className="ng-avviso" role="status">{avviso}</div>}
+      <AvvisoAggiornato />
     </div>
   )
 }

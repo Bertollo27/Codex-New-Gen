@@ -29,3 +29,14 @@ export async function azione<T>(nome: string, dati?: unknown): Promise<T> {
 export async function leggiCatalogo(): Promise<VoceCatalogo[]> {
   return [...await catalogoVero(), ...catalogoSimulato()]
 }
+
+/** Dopo un riavvio del server (Aggiorna NG): aspetta che si spenga e risponda di nuovo, poi la pagina si ricarica. */
+export async function aspettaRiavvio(massimo = 120_000): Promise<boolean> {
+  const fine = Date.now() + massimo
+  await new Promise((r) => setTimeout(r, 2500))
+  while (Date.now() < fine) {
+    try { if ((await fetch('/api/catalogo', { cache: 'no-store' })).ok) return true } catch { /* ancora spento */ }
+    await new Promise((r) => setTimeout(r, 1000))
+  }
+  return false
+}
