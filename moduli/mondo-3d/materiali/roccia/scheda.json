@@ -1,0 +1,36 @@
+{
+ "codice": "ms-0006",
+ "nome": "Roccia",
+ "ricetta": "roccia",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": { "mondo": ["medievale"], "resa": ["disegno"] },
+ "misura": { "verso": "tutti", "venatura": "strati lungo il lato più lungo", "ripetibile": true, "note": "la pietra della natura: massi, rupi, affioramenti; coordinate del pezzo" },
+ "dove": { "tipo": ["roccia"], "materiale": ["pietra", "ardesia", "marmo"] },
+ "assi": [
+  { "nome": "forma", "valori": [
+   { "codice": "mv-0083", "nome": "masso", "base": true, "cambia": [], "dove": {} },
+   { "codice": "mv-0084", "nome": "roccia a strati", "cambia": ["rilievo leggero", "colore"], "dove": {} }
+  ] },
+  { "nome": "rilievo", "valori": [
+   { "codice": "mv-0085", "nome": "integro", "base": true, "cambia": [], "dove": { "condizione": ["integro", "trascurato", "abbandonato", "in ricostruzione"] } },
+   { "codice": "mv-0086", "nome": "consumato", "cambia": ["rilievo leggero", "colore"], "dove": { "condizione": ["integro", "trascurato", "abbandonato"] } },
+   { "codice": "mv-0087", "nome": "rotto", "cambia": ["rilievo suo", "colore"], "dove": { "condizione": ["in rovina"] } },
+   { "codice": "mv-0088", "nome": "bruciato", "cambia": ["colore"], "dove": { "condizione": ["bruciato"] } }
+  ] },
+  { "nome": "tinta", "valori": [
+   { "codice": "mv-0089", "nome": "grigia", "base": true, "cambia": ["colore"], "dove": { "materiale": ["pietra"] } },
+   { "codice": "mv-0090", "nome": "chiara", "cambia": ["colore"], "dove": { "materiale": ["pietra", "marmo"] } },
+   { "codice": "mv-0091", "nome": "rossiccia", "cambia": ["colore"], "dove": { "materiale": ["pietra"] } },
+   { "codice": "mv-0092", "nome": "scura", "cambia": ["colore"], "dove": { "materiale": ["pietra", "ardesia"] } }
+  ] },
+  { "nome": "copertura", "valori": [
+   { "codice": "mv-0093", "nome": "nessuna", "base": true, "cambia": [], "dove": {} },
+   { "codice": "mv-0094", "nome": "muschio", "cambia": ["strato sopra", "rilievo leggero"], "dove": { "ambiente": ["esterno"] } },
+   { "codice": "mv-0095", "nome": "licheni", "cambia": ["strato sopra"], "dove": { "ambiente": ["esterno"] } }
+  ] }
+ ],
+ "esclusioni": [
+  { "se": { "copertura": ["muschio", "licheni"] }, "con": { "rilievo": ["bruciato"] }, "perche": "muschio e licheni non crescono sulla roccia annerita dal fuoco" }
+ ],
+ "sa_fare": { "rilievo": ["integro", "consumato", "rotto", "bruciato"] }
+}
