@@ -78,6 +78,7 @@ armadi, casse, porte, botti) e «Travi e tronchi» (`ms-0005`, `tronchi`: trave 
 tronco con corteccia), «Roccia» (`ms-0006`, `roccia`: masso, roccia a strati, muschio e licheni; per i tipi roccia).
 «Laterizi» (`ms-0007`, `laterizi`: mattoni a correre, a spina di pesce, cotto quadro) e «Intonaco» (`ms-0008`,
 `intonaco`: liscio o a graticcio, scrostato, caduto fino ai mattoni, umidità che sale dal piede del muro).
+«Coperture» (`ms-0009`, `coperture`: coppi, scandole di legno, lastre d'ardesia per i tetti che non sono di paglia).
 La «Pietra» copre anche marmo (bianco e verde, venato, solo ceto ricco) e ardesia (a fogli). Le ricette lavorano in metri sulla faccia. Sulle **superfici del luogo** (pavimento, muro,
 tetto, scala) le coordinate sono del mondo, così il disegno continua da una forma all'altra: sui pavimenti e sui
 tetti (x, y), sui muri (lungo il muro, altezza). Sugli **oggetti** (ogni altro tipo) il disegno segue il pezzo e
