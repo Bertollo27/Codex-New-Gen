@@ -106,10 +106,18 @@ function dalCommons(p: WmPagina): RisultatoGrezzo & { file: string } {
     anteprima: ascoltoCommons(p), tag: tagDa(titolo, testo(m.ImageDescription?.value)), file: i?.url ?? '',
   }
 }
+/** Commons, quando la ricerca è carica, risponde 200 con un errore dentro («too busy»): si riprova una volta, poi è un errore vero. */
+async function commonsJson(c: Chiamata, url: string): Promise<unknown> {
+  for (let giro = 0; ; giro++) {
+    const r = await json(c, url) as { error?: { code?: string; info?: string } }
+    if (!r.error) return r
+    if (giro === 0 && /too-busy|ratelimit|maxlag/.test(r.error.code ?? '')) { await new Promise((ok) => setTimeout(ok, 800)); continue }
+    throw new Error(r.error.code?.includes('too-busy') ? 'Commons è troppo carico in questo momento: riprova fra poco' : `Commons risponde: ${r.error.info ?? r.error.code}`)
+  }
+}
 async function commons(c: Chiamata, per: Record<string, string>): Promise<WmPagina[]> {
   const q = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo|videoinfo', iiprop: 'url|extmetadata', iiextmetadatafilter: 'LicenseShortName|Artist|ObjectName|ImageDescription', viprop: 'derivatives', ...per })
-  const r = await json(c, `https://commons.wikimedia.org/w/api.php?${q}`) as { query?: { pages?: WmPagina[] } }
-  return r.query?.pages ?? []
+  return ((await commonsJson(c, `https://commons.wikimedia.org/w/api.php?${q}`)) as { query?: { pages?: WmPagina[] } }).query?.pages ?? []
 }
 const wikimedia: DefServizio = {
   id: 'wikimedia', nome: 'Wikimedia Commons', tipo: 'online', spine: ['spartiti'], chiedeChiave: false,
@@ -121,7 +129,7 @@ const wikimedia: DefServizio = {
   },
   async prova(c) {
     const q = new URLSearchParams({ action: 'query', format: 'json', list: 'search', srsearch: 'filemime:audio/midi dance', srnamespace: '6', srlimit: '1' })
-    const r = await json(c, `https://commons.wikimedia.org/w/api.php?${q}`) as { query?: { searchinfo?: { totalhits?: number } } }
+    const r = await commonsJson(c, `https://commons.wikimedia.org/w/api.php?${q}`) as { query?: { searchinfo?: { totalhits?: number } } }
     return `risponde (${r.query?.searchinfo?.totalhits ?? 0} spartiti MIDI per «dance»)`
   },
 }
