@@ -157,5 +157,6 @@ partenza: ricette parametriche in Blender, pezzi in metri (tavole, gambe tornite
 - La cottura (`server/sagome.ts` → `cottura.ts` → `cuoci.py`) sceglie per ogni forma con tipo una variante fissa fra
   quelle ammesse nel suo luogo, monta i pezzi nell'ingombro della forma e chiede alla libreria il materiale di ogni ruolo.
 
-Fatte: tavolo (108 combinazioni), sedia (216), sgabello (12), panca (18). Quando Nico approva, la filiera delle
+Fatte: tavolo (108 combinazioni), sedia (216), sgabello (12), panca (18), botte (24; coricata se più larga che
+alta), cassa (18), letto (36). Quando Nico approva, la filiera delle
 sagome passa nel core accanto a quella dei materiali.

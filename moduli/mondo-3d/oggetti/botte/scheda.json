@@ -1,0 +1,120 @@
+{
+ "codice": "sg-0005",
+ "nome": "Botte",
+ "voce": "og-0017",
+ "tipo": "botte",
+ "ricetta": "botte",
+ "parti": {
+  "cerchi": "ferro",
+  "scuro": "#2a1c16"
+ },
+ "assi": [
+  {
+   "nome": "forma",
+   "valori": [
+    {
+     "codice": "sf-0044",
+     "nome": "panciuta",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0045",
+     "nome": "dritta",
+     "cambia": [
+      "forma"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "cerchi",
+   "valori": [
+    {
+     "codice": "sf-0046",
+     "nome": "di ferro",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0047",
+     "nome": "di legno",
+     "cambia": [
+      "forma",
+      "parti"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "coperchio",
+   "valori": [
+    {
+     "codice": "sf-0048",
+     "nome": "chiuso",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0049",
+     "nome": "aperto",
+     "cambia": [
+      "forma"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0050",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0051",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0052",
+     "nome": "rovesciato",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": []
+}

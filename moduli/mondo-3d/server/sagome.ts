@@ -16,7 +16,8 @@ export type Luogo = Record<'ceto' | 'ordine' | 'condizione', string>
 export interface ValoreSagoma { codice: string; nome: string; base?: boolean; cambia: string[]; dove?: Partial<Record<keyof Luogo, string[]>> }
 export interface Sagoma {
   codice: string; nome: string; voce: string; tipo: string; ricetta: string
-  /** ruolo dei pezzi → materiale (nome del vocabolario); «principale» è sempre il materiale della forma */
+  /** ruolo dei pezzi → materiale (nome del vocabolario) o colore (#rrggbb, l'ombra dentro una botte aperta);
+   *  «principale» è sempre il materiale della forma */
   parti: Record<string, string>
   assi: { nome: string; valori: ValoreSagoma[] }[]
   esclusioni: { se: Record<string, string>; non: Record<string, string[]> }[]

@@ -1,0 +1,155 @@
+{
+ "codice": "sg-0007",
+ "nome": "Letto",
+ "voce": "og-0005",
+ "tipo": "letto",
+ "ricetta": "letto",
+ "parti": {
+  "imbottitura": "stoffa",
+  "coperta": "stoffa"
+ },
+ "assi": [
+  {
+   "nome": "telaio",
+   "valori": [
+    {
+     "codice": "sf-0061",
+     "nome": "a cassone",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0062",
+     "nome": "a colonne",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0063",
+     "nome": "pagliericcio",
+     "cambia": [
+      "forma",
+      "misura"
+     ],
+     "dove": {
+      "ceto": [
+       "povero"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "coperta",
+   "valori": [
+    {
+     "codice": "sf-0064",
+     "nome": "tirata",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0065",
+     "nome": "disfatta",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "vissuto",
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0066",
+     "nome": "nuda",
+     "cambia": [
+      "forma",
+      "parti"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "cuscini",
+   "valori": [
+    {
+     "codice": "sf-0067",
+     "nome": "uno",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0068",
+     "nome": "due",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0069",
+     "nome": "integro",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0070",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "telaio": "pagliericcio"
+   },
+   "non": {
+    "cuscini": [
+     "due"
+    ]
+   }
+  }
+ ]
+}

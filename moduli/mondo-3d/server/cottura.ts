@@ -84,12 +84,12 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   const nomiDi = (f: FormaVista): Record<string, string | undefined> => Object.fromEntries(Object.entries(f.proprieta).map(([k, v]) => [k, typeof v === 'string' ? valore(ctx, v)?.nome : undefined]))
   /** Il materiale della libreria per la forma: la scheda dal tipo e dal materiale, la combinazione dal luogo. Per i pezzi
    *  di una sagoma con un altro materiale (i cuscini di stoffa di una sedia di legno) il materiale si cambia per nome. */
-  const materialeDi = (f: FormaVista, altro?: string) => {
+  const materialeDi = (f: FormaVista, altro?: string, ruolo = '') => {
     const nomi: Record<string, string | undefined> = { ...nomiDi(f), ...(altro ? { materiale: altro } : {}) }
     const ms = schedaPer(ctx, nomi.tipo, nomi.materiale)
     if (!ms) return undefined
     const luogo = { ...SENZA, tinta: 'nessuna', ...Object.fromEntries(['tipo', 'materiale', 'tinta', 'ordine', 'condizione', 'ceto'].filter((k) => nomi[k]).map((k) => [k, nomi[k]])), ambiente: interno(f) ? 'interno' : 'esterno' }
-    const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice + (altro ?? '') })
+    const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice + ruolo })
     return s ? { ricetta: ms.ricetta, combinazione: s.combinazione.codice, valori: s.combinazione.valori, seme: s.seme, oggetto: !LUOGO.includes(nomi.tipo!) } : undefined
   }
   const colori = vocabolario(ctx).valori.filter((v) => v.proprieta === 'materiale')
@@ -98,7 +98,7 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
     const nomi = nomiDi(f)
     const s = sagomaPer(nomi.tipo, { ...SENZA, ...Object.fromEntries(['ordine', 'condizione', 'ceto'].filter((k) => nomi[k]).map((k) => [k, nomi[k]!])) } as Luogo, f.codice, f.primitiva === 'cilindro')
     if (!s) return undefined
-    const parti = Object.fromEntries(Object.entries(s.parti).map(([ruolo, m]) => [ruolo, { materiale: materialeDi(f, m), colore: colori.find((v) => v.nome === m)?.colore ?? f.colore }]))
+    const parti = Object.fromEntries(Object.entries(s.parti).map(([ruolo, m]) => [ruolo, { materiale: materialeDi(f, m, ruolo), colore: colori.find((v) => v.nome === m)?.colore ?? (/^#[0-9a-f]{6}$/.test(m) ? m : f.colore) }]))
     return { ricetta: s.ricetta, valori: s.valori, seme: s.seme, parti }
   }
   return {

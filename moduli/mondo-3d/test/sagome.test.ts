@@ -16,12 +16,12 @@ test('il catalogo: 128 voci con codice fisso og- e misure in metri', () => {
   assert.equal(c.length, 128)
   assert.equal(new Set(c.map((v) => v.codice)).size, 128)
   assert.ok(c.every((v, i) => v.codice === `og-${String(i + 1).padStart(4, '0')}` && v.misura.length === 3 && v.misura.every((x) => x > 0)))
-  assert.deepEqual(c.filter((v) => v.verificata).map((v) => v.nome), ['tavolo', 'sedia', 'sgabello', 'panca'])
+  assert.deepEqual(c.filter((v) => v.verificata).map((v) => v.nome), ['tavolo', 'sedia', 'sgabello', 'panca', 'letto', 'botte', 'cassa'])
 })
 
 test('le schede delle sagome sono in regola e ognuna ha combinazioni', () => {
   const s = sagome()
-  assert.deepEqual(s.map((x) => x.tipo), ['tavolo', 'sedia', 'sgabello', 'panca'])
+  assert.deepEqual(s.map((x) => x.tipo), ['tavolo', 'sedia', 'sgabello', 'panca', 'botte', 'cassa', 'letto'])
   for (const x of s) assert.ok(combinazioni(x).length > 1, x.nome)
   const rotta = structuredClone(s[0])
   rotta.codice = 'sg-0099'   // una scheda nuova che ricopia i codici del tavolo
@@ -46,7 +46,7 @@ test('la variante dipende dal luogo e resta fissa per la forma', () => {
     assert.equal(sagomaPer('tavolo', comune, `fo-${i}`, true)!.valori.piano, 'rotondo', 'la forma tonda prende il piano rotondo')
     assert.notEqual(sagomaPer('tavolo', comune, `fo-${i}`)!.valori.piano, 'rotondo')
   }
-  assert.equal(sagomaPer('botte', comune, 'fo-1'), null)
+  assert.equal(sagomaPer('armadio', comune, 'fo-1'), null)
 })
 
 test('il lavoro di cottura porta la sagoma con i materiali dei suoi pezzi', () => {
