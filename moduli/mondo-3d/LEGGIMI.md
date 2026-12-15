@@ -68,6 +68,12 @@ entra nel core, e il lancio passa dal centralino.
 
 ## Libreria dei materiali (filiera nuova, Nico 15/12/2026)
 
+**Il calcolo sta nel core** (PR 61, `server/librerie/materiali.ts`, azioni `materiale.*`, file comune
+`dati/librerie.codex`): schede, combinazioni, prova, copertura, scelta, revisione e campioni misurati. Il modulo li usa
+dal catalogo senza toccarli (`server/materiali.ts`): al primo uso carica nel core le sue schede con `materiale.salva`
+e le parole nuove del vocabolario con `materiale.parola`; la cottura dei campioni resta qui e il risultato va nel core
+con `materiale.campioni.registra`. Le azioni `mondo3d.materiale.*` della pagina girano al core.
+
 Niente asset di prima: la libreria si rifà pulita, materiale per materiale. Un materiale è una **scheda**
 (`materiali/<nome>/scheda.json`, codice fisso `ms-XXXX`) più una **ricetta** procedurale di Blender
 (`blender/materiali/<ricetta>.py`, funzione `crea(nome, valori, seme)`, attrezzi comuni in `nodi.py`), senza
@@ -125,7 +131,7 @@ alla base, così i codici di prima non cambiano.
   confronto con la base (rilievo in parti dell'escursione della base, colore 0-1) dà gli avvisi: la scheda non dice
   che cambia il rilievo, dice rilievo suo ma è uguale alla base, il rilievo cambia tanto da chiedere un rilievo suo…
 - **Livello 3, revisione** (`mondo3d.materiale.decidi`): Va bene, Rilievo suo (la regola del valore cambia per
-  sempre), Fuori (il valore esce), Da rivedere. Le decisioni stanno in `dati/mondo-3d/materiali/ms-XXXX.json`.
+  sempre), Fuori (il valore esce), Da rivedere. Le decisioni stanno nel core (`materiale.decidi`).
 - **Scelta e alternanza** (`mondo3d.materiale.scegli`, e nella cottura): per una forma la scheda viene da tipo e
   materiale, la combinazione dal luogo (al chiuso se almeno metà della sua pianta sta sotto un tetto); è fissa per gruppo (stesso progetto e stesse proprietà: il pavimento della
   stanza è tutto uguale) e la versione A/B/C (seme della ricetta) cambia da forma a forma.

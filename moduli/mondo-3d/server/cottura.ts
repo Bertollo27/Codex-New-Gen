@@ -11,7 +11,7 @@ import { Errore, type Contesto } from './catalogo.ts'
 import { grezzo, vista } from './progetti.ts'
 import { camera } from './camera.ts'
 import { codiceBase, SENZA, valore } from './vocabolario.ts'
-import { CAMPI, scegli, schedaPer } from './materiali.ts'
+import { scegli, schedaPer } from './materiali.ts'
 import type { Cottura, FormaVista, Livello } from '../condiviso.ts'
 
 const SCRIPT = resolve(import.meta.dirname, '..', 'blender', 'cuoci.py')
@@ -80,9 +80,9 @@ export function lavoro(ctx: Contesto, codice: string, uscita: string) {
   /** Il materiale della libreria per la forma: la scheda dal tipo e dal materiale, la combinazione dal luogo. */
   const materialeDi = (f: FormaVista) => {
     const nomi = Object.fromEntries(Object.entries(f.proprieta).map(([k, v]) => [k, typeof v === 'string' ? valore(ctx, v)?.nome : undefined]))
-    const ms = schedaPer(nomi.tipo, nomi.materiale)
+    const ms = schedaPer(ctx, nomi.tipo, nomi.materiale)
     if (!ms) return undefined
-    const luogo = { ...SENZA, tinta: 'nessuna', ...Object.fromEntries(CAMPI.filter((k) => nomi[k]).map((k) => [k, nomi[k]])), ambiente: interno(f) ? 'interno' : 'esterno' }
+    const luogo = { ...SENZA, tinta: 'nessuna', ...Object.fromEntries(['tipo', 'materiale', 'tinta', 'ordine', 'condizione', 'ceto'].filter((k) => nomi[k]).map((k) => [k, nomi[k]])), ambiente: interno(f) ? 'interno' : 'esterno' }
     const s = scegli(ctx, { materiale: ms.codice, luogo, gruppo: p.codice + JSON.stringify(luogo), forma: f.codice })
     return s ? { ricetta: ms.ricetta, combinazione: s.combinazione.codice, valori: s.combinazione.valori, seme: s.seme, oggetto: !LUOGO.includes(nomi.tipo!) } : undefined
   }
