@@ -1,0 +1,259 @@
+{
+ "codice": "ms-0007",
+ "nome": "Laterizi",
+ "ricetta": "laterizi",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "file di mattoni lungo il muro",
+  "ripetibile": true,
+  "note": "mattone 25 × 6,5 cm, cotto 30 × 30 cm"
+ },
+ "dove": {
+  "tipo": [
+   "muro",
+   "pavimento",
+   "camino",
+   "scala"
+  ],
+  "materiale": [
+   "mattoni",
+   "cotto"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "posa",
+   "valori": [
+    {
+     "codice": "mv-0096",
+     "nome": "a correre",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tipo": [
+       "muro",
+       "camino",
+       "scala"
+      ],
+      "materiale": [
+       "mattoni"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0097",
+     "nome": "a spina di pesce",
+     "cambia": [
+      "misura"
+     ],
+     "dove": {
+      "tipo": [
+       "pavimento"
+      ],
+      "materiale": [
+       "mattoni"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0098",
+     "nome": "cotto quadro",
+     "cambia": [
+      "misura"
+     ],
+     "dove": {
+      "tipo": [
+       "pavimento",
+       "scala"
+      ],
+      "materiale": [
+       "cotto"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0099",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione",
+       "trascurato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0100",
+     "nome": "consumato",
+     "cambia": [
+      "rilievo leggero",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ],
+      "ordine": [
+       "vissuto",
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0101",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0102",
+     "nome": "bruciato",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0103",
+     "nome": "rossa",
+     "base": true,
+     "cambia": [
+      "colore"
+     ],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0104",
+     "nome": "arancio",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0105",
+     "nome": "scura",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0106",
+     "nome": "gialla",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "muschio",
+   "valori": [
+    {
+     "codice": "mv-0107",
+     "nome": "nessuno",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0108",
+     "nome": "muschio",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "ambiente": [
+       "esterno"
+      ],
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "muschio": [
+     "muschio"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "il muschio non cresce sui mattoni anneriti dal fuoco"
+  },
+  {
+   "se": {
+    "muschio": [
+     "muschio"
+    ]
+   },
+   "con": {
+    "posa": [
+     "cotto quadro"
+    ]
+   },
+   "perche": "il cotto sta al coperto"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}

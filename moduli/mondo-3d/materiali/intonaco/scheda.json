@@ -1,0 +1,246 @@
+{
+ "codice": "ms-0008",
+ "nome": "Intonaco",
+ "ricetta": "intonaco",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "verticale",
+  "venatura": "nessuna; nel graticcio montanti ogni 1,2 m",
+  "ripetibile": true,
+  "note": "v è l'altezza dal suolo: l'umidità sale dal piede del muro"
+ },
+ "dove": {
+  "tipo": [
+   "muro",
+   "camino"
+  ],
+  "materiale": [
+   "intonaco"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "forma",
+   "valori": [
+    {
+     "codice": "mv-0109",
+     "nome": "liscio",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0110",
+     "nome": "graticcio",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "muro"
+      ],
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0111",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione",
+       "trascurato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0112",
+     "nome": "consumato",
+     "cambia": [
+      "rilievo leggero",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ],
+      "ordine": [
+       "vissuto",
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0113",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0114",
+     "nome": "bruciato",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0115",
+     "nome": "bianca",
+     "base": true,
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nessuna",
+       "bianco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0116",
+     "nome": "ocra",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nessuna"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0117",
+     "nome": "rosa",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nessuna",
+       "rosso"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0118",
+     "nome": "grigia",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nessuna"
+      ],
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "umidita",
+   "valori": [
+    {
+     "codice": "mv-0119",
+     "nome": "asciutto",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0120",
+     "nome": "umidità",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "umidita": [
+     "umidità"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "il fuoco asciuga il muro: la macchia d'umido sparisce sotto la fuliggine"
+  }
+ ],
+ "sa_fare": {
+  "forma": [
+   "graticcio"
+  ],
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}
