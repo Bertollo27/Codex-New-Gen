@@ -14,6 +14,7 @@ import { fileDaServire, AUDIO } from './centralino/librerie.ts'
 import { FORMATI } from './centralino/spartiti.ts'
 import { librerie, leggi } from './librerie/anagrafe.ts'
 import { fileAsset } from './librerie/spartiti.ts'
+import { fileVoce } from './librerie/ingresso-audio.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
 
@@ -48,9 +49,16 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': AUDIO[extname(f).toLowerCase()], 'content-length': statSync(f).size, 'cache-control': 'max-age=86400' })
       createReadStream(f).pipe(res); return
     }
+    // l'ascolto di un audio dell'Ingresso audio, prima che Nico decida
+    if (url.pathname === '/api/ingresso' && req.method === 'GET') {
+      const f = fileVoce(DATI, url.searchParams.get('id') ?? '')
+      if (!f || !AUDIO[extname(f).toLowerCase()]) { res.writeHead(404); res.end(); return }
+      res.writeHead(200, { 'content-type': AUDIO[extname(f).toLowerCase()], 'content-length': statSync(f).size })
+      createReadStream(f).pipe(res); return
+    }
     // il file di uno spartito archiviato, da scaricare o aprire con un programma di musica
     if (url.pathname === '/api/asset' && req.method === 'GET') {
-      const x = leggi(librerie(DATI), url.searchParams.get('c') ?? ''), f = x.libreria === 'spartiti' || x.libreria === 'effetti-sonori' ? fileAsset(DATI, x) : null
+      const x = leggi(librerie(DATI), url.searchParams.get('c') ?? ''), f = ['spartiti', 'effetti-sonori', 'brani', 'campioni'].includes(x.libreria) ? fileAsset(DATI, x) : null
       if (!f) { res.writeHead(404); res.end(); return }
       res.writeHead(200, { 'content-type': FORMATI[extname(f).toLowerCase()]?.tipo ?? AUDIO[extname(f).toLowerCase()] ?? 'application/octet-stream', 'content-length': statSync(f).size, 'content-disposition': `attachment; filename="${x.nome}.${x.estensione}"` })
       createReadStream(f).pipe(res); return

@@ -9,9 +9,10 @@ import { Icona } from '../Icona.tsx'
 import { Guida, Nota } from '../Guida.tsx'
 import { Strumenti, Spartiti, Direttore } from './Orchestra.tsx'
 import { Effetti, Momenti } from './Strati.tsx'
+import { IngressoAudio } from './IngressoAudio.tsx'
 import type { NotaProva, Revisione, StratoSuono, Suono } from '../../../condiviso/tipi.ts'
 
-type Linguetta = 'strumenti' | 'spartiti' | 'direttore' | 'effetti' | 'momenti' | 'crediti'
+type Linguetta = 'strumenti' | 'spartiti' | 'direttore' | 'effetti' | 'momenti' | 'ingresso' | 'crediti'
 const ZONE: { nome: string; linguette: [Linguetta, string][] }[] = [
   { nome: 'Musica dal vivo', linguette: [['strumenti', 'Strumenti'], ['spartiti', 'Spartiti'], ['direttore', 'Direttore']] },
   { nome: 'Effetti', linguette: [['effetti', 'Effetti sonori']] },
@@ -79,13 +80,14 @@ export function EditorSuono({ avvisa }: { avvisa: (t: string) => void }) {
           {ZONE.map((z) => <div key={z.nome} className="su-zona"><small>{z.nome}</small><div>
             {z.linguette.map(([id, nome]) => <button key={id} type="button" aria-pressed={vista === id} className={pulsa[id] ? 'pulsa' : ''} onClick={() => setVista(id)}>{nome}</button>)}
           </div></div>)}
-          <div className="su-zona"><small>&nbsp;</small><div><button type="button" aria-pressed={vista === 'crediti'} onClick={() => setVista('crediti')}>Crediti</button></div></div>
+          <div className="su-zona"><small>&nbsp;</small><div><button type="button" aria-pressed={vista === 'ingresso'} onClick={() => setVista('ingresso')}>Ingresso audio</button><button type="button" aria-pressed={vista === 'crediti'} onClick={() => setVista('crediti')}>Crediti</button></div></div>
         </nav>
         {vista === 'strumenti' && <Strumenti {...p} />}
         {vista === 'spartiti' && <Spartiti {...p} />}
         {vista === 'direttore' && <Direttore {...p} />}
         {vista === 'effetti' && <Effetti {...p} />}
         {vista === 'momenti' && <Momenti {...p} />}
+        {vista === 'ingresso' && <IngressoAudio avvisa={p.avvisa} />}
         {vista === 'crediti' && <Crediti s={s} />}
       </Guida></div></div>
       <footer className="su-mixer" aria-label="Mixer dei tre strati">

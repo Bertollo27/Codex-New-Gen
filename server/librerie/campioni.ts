@@ -26,6 +26,11 @@ const peggiore = (e: EsitoPasso[]): EsitoPasso => e.includes('no') ? 'no' : e.in
 export const SOGLIE_CAMPIONI = { centOk: 25, centNo: 50, volumeDubbio: 6, volumeNo: 12, attacco: 0.08, coda: 1.5 }
 /** Strumenti dal suono non armonico (o che suonano in un'altra ottava): l'altezza non si misura. */
 const SENZA_ALTEZZA = /timpan|campan|glock|tamb|darbuka|cornice/i
+/** Colpi diversi (centro, bordo, schiocco), non note: il volume fra colpi vicini non si confronta. */
+const COLPI = /tamb|darbuka|cornice/i
+/** Strumenti che risuonano: la coda che si spegne non è silenzio da tagliare. */
+const RISUONANO: FamigliaStrumento[] = ['pizzico', 'percussioni', 'tastiere']
+const LARGHI = /cornamusa|bagpipe/i
 /** La LISTA CHIUSA dei tag dei campioni. */
 export const LISTA_TAG = ['archi', 'legni', 'ottoni', 'percussioni', 'pizzico', 'tastiere', 'tenuto', 'pizzicato', 'staccato', 'tremolo', 'vibrato', 'piano', 'mezzo forte', 'forte'] as const
 const ARTICOLAZIONI: [RegExp, string][] = [[/pizz/, 'pizzicato'], [/stac|spic|short/, 'staccato'], [/trem/, 'tremolo'], [/vib/, 'vibrato'], [/sus|sustain|long|arco|legato|ord/, 'tenuto']]
@@ -47,7 +52,9 @@ export function fondamentale(x: Float32Array, sr: number): number | null {
   const fine = tau + (p - r) / (2 * (p - 2 * q + r) || 1)
   return sr / fine
 }
-async function intonazione(file: string, nota: number, dopo: number): Promise<[EsitoPasso, string]> {
+async function intonazione(file: string, nota: number, dopo: number, largo = false): Promise<[EsitoPasso, string]> {
+  // gli strumenti intonati a modo loro (la cornamusa) hanno una tolleranza più larga
+  const ok = largo ? 40 : SOGLIE_CAMPIONI.centOk, no = largo ? 70 : SOGLIE_CAMPIONI.centNo
   const sr = 22050
   const { uscita } = await lancia('ffmpeg', ['-hide_banner', '-nostdin', '-v', 'error', '-ss', String(Math.max(0, dopo) + 0.08), '-t', '0.35', '-i', file, '-ac', '1', '-ar', String(sr), '-f', 'f32le', '-'])
   const x = new Float32Array(uscita.buffer, uscita.byteOffset, Math.floor(uscita.byteLength / 4))
@@ -58,8 +65,8 @@ async function intonazione(file: string, nota: number, dopo: number): Promise<[E
   const ottave = Math.round(cent / 1200), resto = cent - ottave * 1200
   // un'ottava sopra o sotto è quasi sempre la misura che prende un armonico (succede nelle note basse): conta il resto
   const ottava = ottave !== 0 ? ', misurata all\'ottava' : ''
-  if (Math.abs(resto) > SOGLIE_CAMPIONI.centNo) return ['no', `stonata: ${Math.round(hz)} Hz, ${cent > 0 ? '+' : ''}${cent} centesimi da ${nomeNota(nota)}`]
-  return Math.abs(resto) > SOGLIE_CAMPIONI.centOk ? ['dubbio', `intonazione ${resto > 0 ? '+' : ''}${resto} centesimi: un po' ${resto > 0 ? 'crescente' : 'calante'}${ottava}`] : ['ok', `intonata (${resto > 0 ? '+' : ''}${resto} centesimi${ottava})`]
+  if (Math.abs(resto) > no) return ['no', `stonata: ${Math.round(hz)} Hz, ${cent > 0 ? '+' : ''}${cent} centesimi da ${nomeNota(nota)}`]
+  return Math.abs(resto) > ok ? ['dubbio', `intonazione ${resto > 0 ? '+' : ''}${resto} centesimi: un po' ${resto > 0 ? 'crescente' : 'calante'}${ottava}`] : ['ok', `intonata (${resto > 0 ? '+' : ''}${resto} centesimi${ottava})`]
 }
 
 // ---------- la filiera di uno strumento ----------
@@ -86,7 +93,7 @@ export async function accogliStrumento(dati: string, strumento: { nome: string; 
     if (n.bocciata) { misure.push({ n, gia, m: null, errore: '', tono: null }); continue }
     try {
       const m = await analizzaAudio(n.file)
-      misure.push({ n, gia, m, errore: '', tono: altezza ? await intonazione(n.file, n.nota, m.silenzioInizio) : null })
+      misure.push({ n, gia, m, errore: '', tono: altezza ? await intonazione(n.file, n.nota, m.silenzioInizio, LARGHI.test(strumento.nome)) : null })
     } catch (e) { misure.push({ n, gia, m: null, errore: (e as Error).message, tono: null }) }
   }
   // il volume di riferimento di una nota: la mediana delle note vicine (due sotto e due sopra), perché le note gravi e
@@ -108,9 +115,9 @@ export async function accogliStrumento(dati: string, strumento: { nome: string; 
       for (const y of m.righe) if (!/LUFS|alla fine/.test(y.testo)) r.push([y.esito, y.testo])
       if (m.silenzioInizio > SOGLIE_CAMPIONI.attacco && m.silenzioInizio <= 0.3) r.push(['dubbio', `attacco in ritardo: ${m.silenzioInizio} s di silenzio prima della nota`])
       // la coda che si spegne è normale in un campione: è un dubbio solo se il silenzio dopo è lungo
-      if (m.silenzioFine > SOGLIE_CAMPIONI.coda) r.push(['dubbio', `${m.silenzioFine} s di silenzio alla fine: da tagliare`])
+      if (!RISUONANO.includes(strumento.famiglia) && m.silenzioFine > SOGLIE_CAMPIONI.coda) r.push(['dubbio', `${m.silenzioFine} s di silenzio alla fine: da tagliare`])
       const rif = riferimento(x)
-      if (m.lufs !== null && m.lufs > -70 && rif !== null) {
+      if (m.lufs !== null && m.lufs > -70 && rif !== null && !COLPI.test(strumento.nome)) {
         const scarto = Math.round((m.lufs - rif) * 10) / 10, testo = `volume ${m.lufs} LUFS: ${scarto > 0 ? '+' : ''}${scarto} dB rispetto alle note vicine`
         r.push(Math.abs(scarto) > SOGLIE_CAMPIONI.volumeNo ? ['no', testo] : Math.abs(scarto) > SOGLIE_CAMPIONI.volumeDubbio ? ['dubbio', testo] : ['ok', `volume ${m.lufs} LUFS, in linea con le note vicine`])
       }

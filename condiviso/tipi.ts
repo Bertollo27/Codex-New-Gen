@@ -329,6 +329,14 @@ export interface Asset {
 }
 /** Una nota di chi ascolta e valuta un asset: all'asset intero, o a un punto (secondi dell'audio, battuta della partitura). */
 export interface CommentoAsset { numero: number; asset: string; secondi: number | null; battuta: number | null; testo: string; autore: string; quando: string }
+/** Un audio da smistare nell'Ingresso audio (brano o effetto), con la scrematura automatica e la decisione di Nico. */
+export interface VoceIngresso {
+  id: string; idFonte: string; file: string; servizio: string; titolo: string; autore: string; licenza: string; fonte: string; tag: string[]; categoria: string | null
+  durata: number | null; lufs: number | null; proposta: 'brano' | 'effetto'; analisi: RigaAnalisi[]; scrematura: string | null
+  decisione: { come: 'brano' | 'effetto' | 'scarta'; codice: string | null; motivo: string; quando: string } | null
+}
+export type VoceIngressoPagina = Omit<VoceIngresso, 'file'>
+export interface IngressoAudio { daAscoltare: VoceIngressoPagina[]; decise: VoceIngressoPagina[]; scremate: VoceIngressoPagina[]; perMotivo: Record<string, number>; categorie: Record<'brano' | 'effetto', string[]> }
 export interface VoceCensimentoLibreria { numero: number; libreria: string; scheda: string | null; fonte: string; nome: string; motivo: string; quando: string }
 export interface RiepilogoCensimento { voci: VoceCensimentoLibreria[]; perMotivo: Record<string, number>; perScheda: Record<string, number>; entrati: number }
 

@@ -484,3 +484,7 @@ a.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline-flex
 .su-note li { display: flex; gap: .5rem; align-items: baseline; }
 .su-note li span { flex: 1; }
 .su-aperto { flex-basis: 100%; }
+/* ingresso audio: un audio alla volta, grande, con le tre scelte */
+.su-ingresso { display: grid; gap: .5rem; padding: .6rem; border: 1px solid var(--bordo, #555); border-radius: 8px; margin: .5rem 0; }
+.su-ingresso audio { width: 100%; }
+kbd { font-size: .75em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
