@@ -46,8 +46,22 @@ test('ingresso audio: scrematura, ascolto, tieni come brano o effetto, scarta co
     assert.ok(c.voci.some((v) => v.nome === 'Porta che cigola' && v.motivo === 'qualità bassa'))
     // rimessa in ascolto e tenuta come effetto
     x = await fai<IngressoAudio>('ingresso.decidi', { id: porta, come: 'rimetti' })
-    x = await fai<IngressoAudio>('ingresso.decidi', { id: porta, come: 'effetto' })
-    assert.match(x.decise.find((v) => v.id === porta)!.decisione!.codice!, /^es-/)
+    // i tag proposti dalla filiera arrivano alla pagina; quelli scelti da Nico (solo dalla lista chiusa) sostituiscono la proposta
+    assert.deepEqual(x.daAscoltare[0].tagProposti.effetto, [{ tag: 'porte', sicurezza: 90 }, { tag: 'cigolio', sicurezza: 90 }])
+    assert.ok(x.faccette.effetto.luogo.includes('porto'))
+    await assert.rejects(() => fai('ingresso.decidi', { id: porta, come: 'effetto', tag: ['porte', 'astronave'] }), /fuori dalla lista/)
+    x = await fai<IngressoAudio>('ingresso.decidi', { id: porta, come: 'effetto', tag: ['porte', 'legno', 'castello'] })
+    const es = x.decise.find((v) => v.id === porta)!.decisione!.codice!
+    assert.match(es, /^es-/)
+    const el = await fai<{ codice: string; tag: string[]; cartella: string }[]>('asset.elenco', { libreria: 'effetti-sonori' })
+    const asset = el.find((y) => y.codice === es)!
+    assert.deepEqual(asset.tag.slice().sort(), ['castello', 'legno', 'porte'])
+    assert.match(asset.cartella, /porte/)
+    // la filiera automatica ha girato lo stesso: la revisione sta scritta sopra il suo esito
+    const passi = await fai<{ passo: string; righe: string[] }[]>('asset.filiera', { codice: es })
+    const righe = passi.find((p) => p.passo === 'tag')!.righe.join(' | ')
+    assert.match(righe, /porte 90%/)
+    assert.match(righe, /revisione: confermati porte · tolti cigolio · aggiunti legno, castello/)
     await assert.rejects(() => fai('ingresso.decidi', { id: porta, come: 'brano' }), /già stato deciso/)
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
 })

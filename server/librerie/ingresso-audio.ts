@@ -8,10 +8,10 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { Errore } from '../azioni/catalogo.ts'
 import { licenzaAmmessa, URL_LICENZA } from '../centralino/licenze.ts'
-import { accogliAudio, TIPI_AUDIO } from './effetti-sonori.ts'
+import { accogliAudio, tagAutomatici, TIPI_AUDIO } from './effetti-sonori.ts'
 import { connessioni, dettagli, type LuogoCentralino } from '../centralino/centralino.ts'
 import * as a from './anagrafe.ts'
-import type { AnalisiAudio, IngressoAudio, Licenza, VoceIngresso } from '../../condiviso/tipi.ts'
+import type { AnalisiAudio, IngressoAudio, Licenza, VoceIngresso, VoceIngressoPagina } from '../../condiviso/tipi.ts'
 
 export const FILE_INGRESSO = join('ingresso-audio', 'indice.json')
 /** Una CC BY scritta senza versione (né SA, NC, ND): ammessa solo dopo averla ricontrollata alla fonte. */
@@ -50,7 +50,13 @@ function scriviIndice(dati: string, v: VoceIngresso[]) {
   const f = join(dati, FILE_INGRESSO)
   writeFileSync(f + '.tmp', JSON.stringify(v, null, 1)); renameSync(f + '.tmp', f)
 }
-const pubblica = (v: VoceIngresso): Omit<VoceIngresso, 'file'> => { const { file: _, ...resto } = v; return resto }
+// la categoria della fonte (es. «ambiente» del Codex di prima) conta come un suo tag
+const conCategoria = (v: VoceIngresso) => ({ titolo: v.titolo, tag: v.categoria ? [...v.tag, v.categoria] : v.tag })
+// alla pagina va tutto tranne il percorso del file, più i tag che la filiera automatica dà (con la sicurezza) per brano e per effetto
+const pubblica = (v: VoceIngresso): VoceIngressoPagina => {
+  const { file: _, ...resto } = v
+  return { ...resto, tagProposti: { brano: tagAutomatici('brano', conCategoria(v)), effetto: tagAutomatici('effetto', conCategoria(v)) } }
+}
 
 /** Quello che vede la pagina: prima le voci da ascoltare, poi le decise; le scremate a parte, contate per motivo. */
 export function leggi(dati: string): IngressoAudio {
@@ -62,7 +68,7 @@ export function leggi(dati: string): IngressoAudio {
     daAscoltare: tutte.filter((v) => !v.scrematura && !v.decisione).map(pubblica),
     decise: tutte.filter((v) => v.decisione).map(pubblica),
     scremate: scremate.map(pubblica), perMotivo,
-    categorie: { brano: [...TIPI_AUDIO.brano.categorie], effetto: [...TIPI_AUDIO.effetto.categorie] },
+    faccette: { brano: { ...TIPI_AUDIO.brano.faccette }, effetto: { ...TIPI_AUDIO.effetto.faccette } },
   }
 }
 
@@ -100,7 +106,7 @@ export async function decidi(l: LuogoCentralino, d: Record<string, unknown>): Pr
     if (!existsSync(v.file)) throw new Errore('Il file non c\'è più')
     const x = await accogliAudio(dati, d.come, {
       fonte: `ingresso:${v.servizio}:${v.idFonte}`, servizio: v.servizio, estensione: extname(v.file), byte: readFileSync(v.file), tecnica: v.durata === null ? {} : { duration: v.durata },
-      risultato: { id: v.idFonte, titolo: v.titolo, autore: v.autore || 'anonimo', licenza, urlLicenza: URL_LICENZA[licenza], fonte: v.fonte || v.servizio, tag: v.tag }, categoria: d.categoria,
+      risultato: { id: v.idFonte, titolo: v.titolo, autore: v.autore || 'anonimo', licenza, urlLicenza: URL_LICENZA[licenza], fonte: v.fonte || v.servizio, tag: conCategoria(v).tag }, categoria: d.categoria, tag: d.tag,
     })
     v.decisione = { come: d.come, codice: x.asset.codice, motivo: '', quando }
   } else throw new Errore('Scegli: brano, effetto, scarta o rimetti')
