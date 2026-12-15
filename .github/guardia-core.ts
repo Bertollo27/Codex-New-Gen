@@ -1,19 +1,18 @@
-// GUARDIA DEL CORE (Nico 15/12/2026, docs/core.md). Gira su GitHub Actions a ogni PR e a ogni commento.
+// GUARDIA DEL CORE (Nico 15/12/2026, regola A44, docs/core.md). Gira a ogni PR e a ogni modifica della sua descrizione.
 // Legge i confini del core da core.json del ramo main (mai dalla PR: chi è in prova non può spostarli) e scrive lo
-// stato «Guardia del core» sull'ultimo commit della PR. La regola del ramo main rende quello stato obbligatorio.
-// Una PR che tocca il core passa solo con un commento del proprietario «approvo il core» scritto A MANO su GitHub
-// (sito o app): i commenti dei thread di Claude portano il segno della loro app e non contano. Il sì vale solo se
-// arriva dopo l'ultimo cambiamento della PR.
+// stato «Guardia del core» sull'ultimo commit della PR. Una PR che tocca il core passa solo se la sua descrizione ha il
+// riquadro «Approvazione del core» completo: demo, analisi (perché, cosa tocca, rischi, alternative), il riferimento
+// alla conferma di Nico in chat e la versione esatta che ha approvato. Un commit arrivato dopo la conferma cambia la
+// versione e la PR torna bloccata finché Nico non riconferma.
 
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export const CONTESTO = 'Guardia del core'
-const PAROLE = /approvo\s+il\s+core/i
+export const VOCI = ['Demo', 'Perché', 'Cosa tocca', 'Rischi', 'Alternative', 'Conferma', 'Versione'] as const
 
 export interface Confini { core: string[]; fuori_dal_core?: string[]; prova?: string[] }
 export interface FilePR { filename: string; status: string; previous_filename?: string }
-export interface Commento { user?: { login?: string }; body?: string; created_at: string; performed_via_github_app?: unknown }
 
 const dentro = (percorso: string, elenco: string[]) => elenco.some((p) => (p.endsWith('/') ? percorso.startsWith(p) : percorso === p))
 
@@ -22,22 +21,33 @@ export function eCore(percorso: string, confini: Confini) {
   return dentro(percorso, confini.core) && !dentro(percorso, confini.fuori_dal_core ?? [])
 }
 
-/**
- * Il giudizio, senza rete: file della PR, commenti, proprietario e ora dell'ultimo cambiamento.
- * file: [{ filename, status, previous_filename? }]; commenti: [{ user: { login }, body, created_at, performed_via_github_app }]
- */
-export function giudica({ confini, file, commenti, proprietario, ultimoCambiamento }: { confini: Confini; file: FilePR[]; commenti: Commento[]; proprietario: string; ultimoCambiamento: string }) {
+/** Le voci del riquadro «## Approvazione del core» nella descrizione della PR (righe «- Voce: testo»). */
+export function leggiApprovazione(descrizione: string): Record<string, string> | null {
+  const m = /^##\s*Approvazione del core\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/im.exec(descrizione ?? '')
+  if (!m) return null
+  const voci: Record<string, string> = {}
+  for (const riga of m[1].split('\n')) {
+    const r = /^\s*[-*]\s*\**([^:*]+?)\**\s*:\s*(.+?)\s*$/.exec(riga)
+    if (r) voci[r[1].trim().toLowerCase()] = r[2]
+  }
+  return voci
+}
+
+/** Il giudizio, senza rete: file della PR, descrizione e commit in cima. */
+export function giudica({ confini, file, descrizione, versione }: { confini: Confini; file: FilePR[]; descrizione: string; versione: string }) {
   const percorsi = file.flatMap((f) => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]))
   const core = percorsi.filter((p) => eCore(p, confini))
   if (!core.length) return { stato: 'success', descrizione: 'Il core non è toccato.', core }
   // Mai mescolare: una PR al core non cambia le simulazioni, può solo cancellarle (il processo entra nel back).
   const prova = file.filter((f) => [f.filename, f.previous_filename].some((p) => p && dentro(p, confini.prova ?? [])) && f.status !== 'removed')
   if (prova.length) return { stato: 'failure', descrizione: `PR mista: tocca il core e cambia ${prova.length} file in prova. Separale (docs/core.md).`, core }
-  const si = commenti.filter((c) => c.user?.login?.toLowerCase() === proprietario.toLowerCase()
-    && !c.performed_via_github_app && PAROLE.test(c.body ?? '')
-    && Date.parse(c.created_at) > Date.parse(ultimoCambiamento))
-  if (si.length) return { stato: 'success', descrizione: `Core approvato da ${proprietario} a mano.`, core }
-  return { stato: 'failure', descrizione: `Tocca il core (${core.length} file): serve il commento a mano di ${proprietario} «approvo il core».`, core }
+  const voci = leggiApprovazione(descrizione)
+  if (!voci) return { stato: 'failure', descrizione: `Tocca il core (${core.length} file): manca il riquadro «Approvazione del core» (docs/core.md).`, core }
+  const mancano = VOCI.filter((v) => !(voci[v.toLowerCase()] ?? '').replace(/[`_*\s….-]/g, ''))
+  if (mancano.length) return { stato: 'failure', descrizione: `Approvazione del core incompleta: manca ${mancano.join(', ')}.`, core }
+  const sha = /\b([0-9a-f]{7,40})\b/i.exec(voci.versione)?.[1]?.toLowerCase()
+  if (!sha || !versione.toLowerCase().startsWith(sha)) return { stato: 'failure', descrizione: `La versione approvata non è l'ultima (${versione.slice(0, 7)}): serve una nuova conferma di Nico.`, core }
+  return { stato: 'success', descrizione: `Modifica al core approvata da Nico (${sha.slice(0, 7)}).`, core }
 }
 
 async function gh(percorso: string, opzioni: RequestInit = {}): Promise<any> {
@@ -58,33 +68,17 @@ async function tutte(percorso: string) {
   }
 }
 
-/** Quando è arrivato l'ultimo commit sul ramo della PR: l'ora della spinta, non la data scritta nel commit. */
-async function oraDellaSpinta(repo: string, pr: any): Promise<string> {
-  if (pr.head.repo?.full_name === repo) {
-    const attivita = await gh(`/repos/${repo}/activity?ref=${encodeURIComponent(`refs/heads/${pr.head.ref}`)}&per_page=100`).catch(() => [])
-    const spinta = attivita.find((a: any) => a.after === pr.head.sha)
-    if (spinta) return spinta.timestamp
-  }
-  // Ramo di un fork o attività non trovata: l'ora più recente fra commit e PR aggiornata, la scelta più severa.
-  const commit = await gh(`/repos/${repo}/commits/${pr.head.sha}`)
-  return [commit.commit.committer.date, pr.updated_at].sort().at(-1)
-}
-
 async function principale() {
   const repo = process.env.GITHUB_REPOSITORY!
   const evento = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, 'utf8'))
-  const numero = evento.pull_request?.number ?? (evento.issue?.pull_request ? evento.issue.number : null)
-  if (!numero) return console.log('Commento fuori da una PR: niente da fare.')
+  const numero = evento.pull_request?.number
+  if (!numero) return console.log('Evento fuori da una PR: niente da fare.')
   const pr = await gh(`/repos/${repo}/pulls/${numero}`)
   if (pr.state !== 'open') return console.log('PR chiusa: niente da fare.')
   const confini = JSON.parse(readFileSync('core.json', 'utf8'))
-  const [file, commenti, ultimoCambiamento] = await Promise.all([
-    tutte(`/repos/${repo}/pulls/${numero}/files`),
-    tutte(`/repos/${repo}/issues/${numero}/comments`),
-    oraDellaSpinta(repo, pr),
-  ])
-  const esito = giudica({ confini, file, commenti, proprietario: evento.repository.owner.login, ultimoCambiamento })
-  console.log(JSON.stringify({ ...esito, ultimoCambiamento }, null, 2))
+  const file = await tutte(`/repos/${repo}/pulls/${numero}/files`)
+  const esito = giudica({ confini, file, descrizione: pr.body ?? '', versione: pr.head.sha })
+  console.log(JSON.stringify(esito, null, 2))
   await gh(`/repos/${repo}/statuses/${pr.head.sha}`, {
     method: 'POST',
     body: JSON.stringify({ state: esito.stato, context: CONTESTO, description: esito.descrizione.slice(0, 140) }),

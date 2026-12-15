@@ -1,16 +1,19 @@
-// Guardia del core (Nico 15/12/2026, docs/core.md): una PR che tocca il core passa solo con il commento a mano del
-// proprietario «approvo il core», scritto dopo l'ultimo cambiamento; mai insieme a modifiche in prova.
+// Guardia del core (Nico 15/12/2026, A44, docs/core.md): una PR che tocca il core passa solo col riquadro «Approvazione
+// del core» completo, legato alla versione che Nico ha confermato in chat; mai insieme a modifiche in prova.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { giudica, eCore, type Confini, type Commento } from '../.github/guardia-core.ts'
+import { giudica, eCore, leggiApprovazione, type Confini } from '../.github/guardia-core.ts'
 
 const RADICE = join(import.meta.dirname, '..')
 const confini: Confini = JSON.parse(readFileSync(join(RADICE, 'core.json'), 'utf8'))
-const spinta = '2026-12-15T10:00:00Z'
-const base = { confini, proprietario: 'Nico', ultimoCambiamento: spinta }
-const mano = (body: string, created_at = '2026-12-15T11:00:00Z'): Commento => ({ user: { login: 'nico' }, body, created_at, performed_via_github_app: null })
+const versione = 'abc1234def5678abc1234def5678abc1234def56'
+const riquadro = (cambia: Record<string, string> = {}) => {
+  const voci: Record<string, string> = { Demo: 'https://esempio/demo', 'Perché': 'serve al motore del tempo', 'Cosa tocca': 'server/tempo/tempo.ts', Rischi: 'nessuno sui dati', Alternative: 'lasciarlo com\'è', Conferma: 'card cmsg_X del 15/12', Versione: 'abc1234', ...cambia }
+  return `## Cosa cambia\n\ntesto\n\n## Approvazione del core\n\n${Object.entries(voci).map(([k, v]) => `- **${k}**: ${v}`).join('\n')}\n\n## Prove\n\nok`
+}
+const base = { confini, versione }
 const f = (filename: string, status = 'modified') => ({ filename, status })
 
 test('i confini: il back, il condiviso, le prove del back e la guardia sono core; pagine e simulazioni no', () => {
@@ -19,35 +22,35 @@ test('i confini: il back, il condiviso, le prove del back e la guardia sono core
 })
 
 test('fuori dal core passa da sola', () => {
-  assert.equal(giudica({ ...base, file: [f('client/src/App.tsx'), f('docs/metodo.md')], commenti: [] }).stato, 'success')
+  assert.equal(giudica({ ...base, file: [f('client/src/App.tsx'), f('docs/metodo.md')], descrizione: '' }).stato, 'success')
 })
 
-test('core senza il sì: bloccata', () => {
-  assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], commenti: [] }).stato, 'failure')
+test('core senza riquadro: bloccata', () => {
+  assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], descrizione: '## Cosa cambia\n\ntesto' }).stato, 'failure')
 })
 
-test('core col commento a mano del proprietario dopo l\'ultimo cambiamento: passa', () => {
-  assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], commenti: [mano('Ok, approvo il core.')] }).stato, 'success')
+test('core col riquadro completo e la versione in cima: passa', () => {
+  assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], descrizione: riquadro() }).stato, 'success')
+  assert.equal(leggiApprovazione(riquadro())?.['cosa tocca'], 'server/tempo/tempo.ts')
 })
 
-test('il sì scritto da un\'app (i thread di Claude), da un altro o prima dell\'ultimo cambiamento non conta', () => {
-  const casi: Commento[] = [
-    { ...mano('approvo il core'), performed_via_github_app: { slug: 'claude' } },
-    { ...mano('approvo il core'), user: { login: 'qualcuno' } },
-    mano('approvo il core', '2026-12-15T09:59:00Z'),
-    mano('approvo la pagina'),
-  ]
-  for (const c of casi) assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], commenti: [c] }).stato, 'failure', JSON.stringify(c))
+test('riquadro incompleto o con voci vuote: bloccata', () => {
+  for (const voce of ['Demo', 'Perché', 'Cosa tocca', 'Rischi', 'Alternative', 'Conferma', 'Versione']) {
+    assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], descrizione: riquadro({ [voce]: '…' }) }).stato, 'failure', voce)
+  }
+})
+
+test('un commit dopo la conferma cambia la versione: torna bloccata', () => {
+  assert.equal(giudica({ ...base, file: [f('server/avvio.ts')], descrizione: riquadro({ Versione: 'fff9999' }) }).stato, 'failure')
 })
 
 test('anche spostare un file fuori dal core lo tocca', () => {
-  assert.equal(giudica({ ...base, file: [{ filename: 'docs/vecchio.ts', status: 'renamed', previous_filename: 'server/vecchio.ts' }], commenti: [] }).stato, 'failure')
+  assert.equal(giudica({ ...base, file: [{ filename: 'docs/vecchio.ts', status: 'renamed', previous_filename: 'server/vecchio.ts' }], descrizione: '' }).stato, 'failure')
 })
 
-test('mai mescolare: core e simulazioni cambiate insieme è bloccata anche col sì; cancellare la simulazione si può', () => {
-  const sì = [mano('approvo il core')]
-  assert.equal(giudica({ ...base, file: [f('server/azioni/x.ts'), f('client/src/simulazioni/x.ts')], commenti: sì }).stato, 'failure')
-  assert.equal(giudica({ ...base, file: [f('server/azioni/x.ts'), f('client/src/simulazioni/x.ts', 'removed')], commenti: sì }).stato, 'success')
+test('mai mescolare: core e simulazioni cambiate insieme è bloccata anche approvata; cancellare la simulazione si può', () => {
+  assert.equal(giudica({ ...base, file: [f('server/azioni/x.ts'), f('client/src/simulazioni/x.ts')], descrizione: riquadro() }).stato, 'failure')
+  assert.equal(giudica({ ...base, file: [f('server/azioni/x.ts'), f('client/src/simulazioni/x.ts', 'removed')], descrizione: riquadro() }).stato, 'success')
 })
 
 test('la guardia gira dal ramo main, mai dal codice della PR', () => {
