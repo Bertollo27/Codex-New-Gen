@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
+import { Guida, Nota } from '../Guida.tsx'
 import { Strumenti, Spartiti, Direttore } from './Orchestra.tsx'
 import { Effetti, Momenti } from './Strati.tsx'
 import type { Revisione, StratoSuono, Suono } from '../../../condiviso/tipi.ts'
@@ -51,8 +52,9 @@ export function EditorSuono({ avvisa }: { avvisa: (t: string) => void }) {
   }
   return (
     <div className="ng-suono">
-      <div className="su-scorre"><div className="su-foglio">
+      <div className="su-scorre"><div className="su-foglio"><Guida chiave="suono">
         <nav className="su-zone" aria-label="Zone dell'editor del suono">
+          <Nota n={1} titolo="Tre zone, tre strati del suono">Musica dal vivo è l'orchestra col direttore (strumenti, spartiti, carattere). Effetti sono i suoni legati alle entità. Momenti clou sono i brani per i momenti chiave. Crediti si scrive da solo. Una linguetta che pulsa porta a un asset in pareggio che aspetta la tua decisione.</Nota>
           {ZONE.map((z) => <div key={z.nome} className="su-zona"><small>{z.nome}</small><div>
             {z.linguette.map(([id, nome]) => <button key={id} type="button" aria-pressed={vista === id} className={pulsa[id] ? 'pulsa' : ''} onClick={() => setVista(id)}>{nome}</button>)}
           </div></div>)}
@@ -64,7 +66,7 @@ export function EditorSuono({ avvisa }: { avvisa: (t: string) => void }) {
         {vista === 'effetti' && <Effetti {...p} />}
         {vista === 'momenti' && <Momenti {...p} />}
         {vista === 'crediti' && <Crediti s={s} />}
-      </div></div>
+      </Guida></div></div>
       <footer className="su-mixer" aria-label="Mixer dei tre strati">
         {STRATI.map(([id, nome]) => <label key={id}>{nome}
           <input type="range" min={0} max={100} value={s.mixer[id]} onChange={(e) => setS({ ...s, mixer: { ...s.mixer, [id]: Number(e.target.value) } })}
