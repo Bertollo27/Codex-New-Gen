@@ -143,7 +143,7 @@ export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: strin
 // ---------- nucleo: cassaforte e centralino (15/12/2026, specs/001-cassaforte-centralino) ----------
 /** Le spine del centralino: una per tipo di asset, non una per servizio. */
 /** Le spine: i tipi di asset per la ricerca comune, più la posta (solo spedire). */
-export type Spina = 'suoni' | 'immagini' | 'modelli-3d' | 'posta'
+export type Spina = 'suoni' | 'spartiti' | 'immagini' | 'modelli-3d' | 'posta'
 /** Le licenze ammesse (B12): tutto il resto il server lo scarta. */
 export type Licenza = 'CC0' | 'Pubblico dominio' | 'CC BY 3.0' | 'CC BY 4.0'
 /** Un servizio che il centralino sa chiamare: online (in rete) o locale (un programma sul PC, es. Forge). */

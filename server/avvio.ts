@@ -11,6 +11,9 @@ import { catalogo, esegui, Errore, type Contesto } from './azioni/indice.ts'
 import { termina } from './accoglienza/porta.ts'
 import { connessioni } from './centralino/centralino.ts'
 import { fileDaServire, AUDIO } from './centralino/librerie.ts'
+import { FORMATI } from './centralino/spartiti.ts'
+import { librerie, leggi } from './librerie/anagrafe.ts'
+import { fileAsset } from './librerie/spartiti.ts'
 import type { Risposta } from '../condiviso/tipi.ts'
 
 const DATI = resolve(process.env.CODEX_DATI ?? 'dati')
@@ -42,6 +45,13 @@ const server = createServer(async (req, res) => {
       const f = c ? fileDaServire(c.indirizzo!, url.searchParams.get('f') ?? '') : null
       if (!f) { res.writeHead(404); res.end(); return }
       res.writeHead(200, { 'content-type': AUDIO[extname(f).toLowerCase()], 'content-length': statSync(f).size, 'cache-control': 'max-age=86400' })
+      createReadStream(f).pipe(res); return
+    }
+    // il file di uno spartito archiviato, da scaricare o aprire con un programma di musica
+    if (url.pathname === '/api/asset' && req.method === 'GET') {
+      const x = leggi(librerie(DATI), url.searchParams.get('c') ?? ''), f = x.libreria === 'spartiti' ? fileAsset(DATI, x) : null
+      if (!f) { res.writeHead(404); res.end(); return }
+      res.writeHead(200, { 'content-type': FORMATI[extname(f).toLowerCase()]?.tipo ?? 'application/octet-stream', 'content-length': statSync(f).size, 'content-disposition': `attachment; filename="${x.nome}.${x.estensione}"` })
       createReadStream(f).pipe(res); return
     }
     const b = /^\/api\/banco\/([a-z0-9-]{1,60})$/.exec(url.pathname)

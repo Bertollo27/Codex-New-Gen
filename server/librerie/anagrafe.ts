@@ -17,6 +17,7 @@ import type { Asset, AsseScheda, Credito, Licenza, RiepilogoCensimento, SchedaLi
 /** Le librerie del programma e il prefisso dei loro codici. Una libreria nuova si aggiunge qui. */
 export const LIBRERIE: Readonly<Record<string, { nome: string; prefisso: string }>> = {
   superfici: { nome: 'Superfici', prefisso: 'su' },
+  spartiti: { nome: 'Spartiti', prefisso: 'sp' },
 }
 const LICENZE: Licenza[] = ['CC0', 'Pubblico dominio', 'CC BY 3.0', 'CC BY 4.0']
 const MIGRAZIONI = leggiMigrazioni(new URL('../db/migrazioni-librerie/', import.meta.url))

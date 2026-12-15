@@ -3,6 +3,7 @@
 
 import { registraAzione } from './catalogo.ts'
 import * as a from '../librerie/anagrafe.ts'
+import { archivia } from '../librerie/spartiti.ts'
 
 type Dati = Record<string, unknown>
 const d = (x: unknown): Dati => (x && typeof x === 'object' ? x as Dati : {})
@@ -21,3 +22,4 @@ registraAzione({ nome: 'asset.decidi', area, descrizione: 'Il master approva o b
 registraAzione({ nome: 'asset.crediti', area, descrizione: 'I crediti degli asset presi fuori e non bocciati (B12): { libreria? }', esegui: (c, x) => a.crediti(a.librerie(c.dati), d(x)) })
 registraAzione({ nome: 'asset.escludi', area, descrizione: 'Mette nel censimento un asset rimasto fuori, col motivo: { libreria, fonte, nome, motivo, scheda? }', esegui: (c, x) => a.escludi(a.librerie(c.dati), d(x)) })
 registraAzione({ nome: 'asset.censimento', area, descrizione: 'Il censimento di ciò che è rimasto fuori, con il riepilogo per motivo e per scheda: { libreria? }', esegui: (c, x) => a.censimento(a.librerie(c.dati), d(x)) })
+registraAzione({ nome: 'spartito.archivia', area, descrizione: 'Archivia come asset un brano trovato nell\'archivio degli spartiti scaricato: copia il file nella libreria «spartiti» e lo registra in revisione, col credito; lo stesso brano non entra due volte: { id, connessione? }', esegui: (c, x) => archivia(c, d(x)) })

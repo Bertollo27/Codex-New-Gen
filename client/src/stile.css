@@ -333,6 +333,7 @@ button:disabled { opacity: .45; cursor: default; }
 .su-nuovo { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .su-nuovo input, .su-nuovo select, .su-modulo input, .su-modulo select, .su-cerca input, .su-ruolo select { font: inherit; min-height: 32px; padding: 0 6px; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
 button.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+a.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline-flex; align-items: center; border-radius: 6px; border: 1px solid var(--linea); background: var(--pannello); color: var(--inchiostro); text-decoration: none; white-space: nowrap; }
 .su-tastiera { display: flex; gap: 1px; overflow-x: auto; padding: 6px 0 10px; }
 .su-tastiera button { min-width: 18px; height: 74px; padding: 0; border-radius: 0 0 4px 4px; display: flex; align-items: flex-end; justify-content: center; font-size: 9px; color: #fff; border: 0; }
 .su-tastiera button.nero { height: 48px; min-width: 14px; filter: brightness(.7); }

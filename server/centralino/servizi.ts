@@ -6,6 +6,7 @@ import { Errore } from '../azioni/catalogo.ts'
 import type { Servizio, Spina } from '../../condiviso/tipi.ts'
 import { emailValida, parla, serverDi, type Mail } from './smtp.ts'
 import { librerie } from './librerie.ts'
+import { archivioSpartiti } from './spartiti.ts'
 
 export interface Chiamata { parole: string; spina: Spina; chiave: string | null; indirizzo: string | null; fetch: typeof fetch; segnale: AbortSignal }
 /** Un risultato come lo scrive il servizio, prima del filtro delle licenze. */
@@ -110,4 +111,4 @@ const posta: DefServizio = {
   invia: (c, mail) => parla(serverDellaPosta(c), (c.indirizzo ?? '').split(/\s+/)[0], c.chiave ?? '', mail),
 }
 
-export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta, librerie].map((s) => [s.id, s]))
+export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta, librerie, archivioSpartiti].map((s) => [s.id, s]))

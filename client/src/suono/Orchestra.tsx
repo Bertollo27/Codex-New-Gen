@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
+import { ArchivioSpartiti } from './ArchivioSpartiti.tsx'
 import { Nota, Freccia } from '../Guida.tsx'
 import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
 import type { ColoreMusica, FamigliaStrumento, Manopola, ProfiloDirettore, RuoloSpartito, Spartito, Strumento } from '../../../condiviso/tipi.ts'
@@ -66,7 +67,7 @@ const RUOLI: RuoloSpartito[] = ['melodia', 'accordi', 'basso', 'percussioni', 't
 const CADENZE = ['perfetta', 'plagale', 'sospesa', 'd\'inganno']
 const vuoto = (): Spartito => ({ codice: '', nome: '', tonalita: 'Do maggiore', tempo: 90, metro: '4/4', clima: { umore: [-20, 40], tensione: [10, 50], colori: [] }, sezioni: [{ nome: 'A', battute: 8, cadenza: 'perfetta', energia: 50 }], ruoli: [] })
 
-export function Spartiti({ s, fai }: Ponte) {
+export function Spartiti({ s, fai, avvisa }: Ponte) {
   const [b, setB] = useState<Spartito | null>(null)
   const nomeSt = (c: string) => s.strumenti.find((x) => x.codice === c)?.nome ?? c
   const num = (v: string) => Number(v)
@@ -80,6 +81,7 @@ export function Spartiti({ s, fai }: Ponte) {
       <small>{x.ruoli.map((r) => r.ruolo).join(' · ')}</small>
     </button>)}</div>
     <button type="button" onClick={() => setB(vuoto())}>＋ Spartito</button>
+    <ArchivioSpartiti avvisa={avvisa} />
   </section>
   const metti = (x: Partial<Spartito>) => setB({ ...b, ...x })
   const clima = (x: Partial<Spartito['clima']>) => metti({ clima: { ...b.clima, ...x } })

@@ -21,7 +21,10 @@ export function licenzaAmmessa(scritta: string, versione = ''): Licenza | null {
     if (u[2] === 'mark') return 'Pubblico dominio'
     return u[3] === 'by' ? perVersione(u[4]) : null
   }
-  if (s === 'cc0' || s === 'creative commons 0') return 'CC0'
+  if (s === 'cc0' || s === 'creative commons 0' || /^(cc0|creative commons zero)\b/.test(s)) return 'CC0'
+  // per esteso, come lo scrivono le raccolte di spartiti: «Creative Commons Attribution 4.0», «CC BY 3.0» (non -SA, -NC, -ND)
+  const esteso = /^(?:creative commons attribution|cc[ -]by)[ -](\d\.\d)\b/.exec(s)
+  if (esteso) return perVersione(esteso[1])
   if (s === 'pdm' || s === 'public domain' || s === 'pubblico dominio') return 'Pubblico dominio'
   if (s === 'by' || s === 'attribution') return perVersione(versione)
   return null
