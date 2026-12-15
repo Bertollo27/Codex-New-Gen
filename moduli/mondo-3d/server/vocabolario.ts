@@ -38,6 +38,11 @@ interface FileVocabolario { prossimo: number; valori: Valore[] }
 const MEMORIA = new Map<string, FileVocabolario>()
 const percorso = (ctx: Contesto) => join(ctx.dati, 'mondo-3d', 'vocabolario.json')
 export const codiceValore = (n: number) => `pv-${String(n).padStart(4, '0')}`
+/** Il codice fisso di un valore della base neutra (resta lo stesso anche se il master lo rinomina). */
+export const codiceBase = (proprieta: string, nome: string) => {
+  const i = BASE.findIndex((b) => b.proprieta === proprieta && b.nome === nome)
+  return i < 0 ? undefined : codiceValore(i + 1)
+}
 
 function carica(ctx: Contesto): FileVocabolario {
   const m = MEMORIA.get(ctx.dati)

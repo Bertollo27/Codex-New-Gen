@@ -5,3 +5,6 @@ export async function azione<T>(nome: string, dati?: unknown): Promise<T> {
   if (!x.ok) throw new Error(x.errore)
   return x.esito as T
 }
+
+/** L'indirizzo di un file dell'ultima cottura di un progetto (immagini e maschere); «fine» evita la copia vecchia. */
+export const fileCottura = (progetto: string, nome: string, fine = '') => `/cotture/${progetto}/${nome}?v=${encodeURIComponent(fine)}`

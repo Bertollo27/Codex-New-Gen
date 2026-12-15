@@ -26,3 +26,18 @@ export interface VoceElenco { codice: string; nome: string; livello: Livello; fo
 /** La camera di un livello: ortografica, rivolta verso nord, inclinata di «inclinazione» gradi sul piano (90 = dall'alto). */
 export interface CameraLivello { livello: Livello; inclinazione: number; base: number }
 export interface Camera { livelli: CameraLivello[]; fissata: string | null; min: number; max: number; passo: number; prove: Partial<Record<Livello, string>> }
+
+/** La cottura di un progetto, come la vede la pagina. */
+export interface Cottura {
+  progetto: string
+  /** dove sta Blender, o null se non si trova */
+  blender: string | null
+  stato: 'mai' | 'in corso' | 'fatta' | 'errore'
+  inizio?: string
+  fine?: string
+  errore?: string
+  /** le ultime righe di Blender */
+  registro?: string[]
+  /** l'ultima cottura riuscita; vecchia se il progetto o la camera sono cambiati dopo */
+  ultima: { strati: string[]; larghezza: number; altezza: number; secondi: number; dispositivo: string; inclinazione: number; versione: number; vecchia: boolean } | null
+}

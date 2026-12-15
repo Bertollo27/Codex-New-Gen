@@ -28,7 +28,7 @@ procedura di `docs/core.md` (le azioni passano in `server/azioni/`, i tipi in `c
 - Avvio: `npm run start:3d` dalla radice (lo fa anche «Avvia Codex New Gen.bat»), poi http://127.0.0.1:4510
 - Pagina: `npm run build:3d` (compresa in `npm run build`).
 - Prove: `npm run test:3d`.
-- Dati: `dati/mondo-3d/` (vocabolario.json, camera.json, progetti/p3-XXXX.json e la loro storia).
+- Dati: `dati/mondo-3d/` (vocabolario.json, camera.json, programmi.json, cotture/p3-XXXX/, progetti/p3-XXXX.json e la loro storia).
 
 Assi come in Blender e sull'Atlante: x est, y nord, z alto; misure in metri, rotazioni in gradi (prima x, poi y,
 poi z). Tasti: W Sposta, E Gira, R Misura, F Inquadra, Canc Togli, Ctrl+Z Annulla, Maiusc+D Duplica, C Vista libera/Camera,
@@ -44,3 +44,24 @@ come verrà cotto; «Libera» torna a girare a piacere. Quando gli angoli convin
 cottura (grado 2) usa quelli e il cursore si blocca. «Sblocca» resta possibile, ma un cambio dopo vuol dire ricuocere
 tutto quello già cotto a quel livello (luoghi, figure, manichini). Azioni `mondo3d.camera.*`, file `camera.json`;
 quando il modulo entra nel core passa nelle regole della campagna.
+
+## Cottura con Blender (grado 2)
+
+Pulsante «Cottura»: il back lancia Blender (`blender -b --factory-startup -P blender/cuoci.py -- lavoro.json`) sul
+progetto aperto, con la camera del suo livello, e risponde subito; la pagina rilegge lo stato finché non finisce.
+Blender si trova da `NG_BLENDER` o dal percorso che il master scrive nel pannello (`programmi.json`); regge 4.5 LTS
+e 5.x, e usa la scheda video se Cycles la trova (OptiX, CUDA, HIP…), se no il processore.
+
+Escono, in `cotture/p3-XXXX/ultima/` (la nuova cuoce in `nuova/` e prende il posto solo se riesce):
+- `colore.png`: le forme con i colori del grezzo, sole da sud-ovest alto 50°, fondo trasparente;
+- `tetto.png`: lo strato delle forme con tipo «tetto» (codice fisso della base), da sovrapporre o togliere;
+- `forme.png`: maschera a 16 bit, id della forma (legenda in `dati.json`), 0 = vuoto;
+- `profondita.png`: maschera a 16 bit, profondità lungo lo sguardo: `da + (valore − 1) · passo` metri, 0 = vuoto;
+- `dati.json`: camera (vettori destra, su, avanti), pixel per metro, formule di proiezione, legenda, tempi.
+
+Pixel per metro: 100 (150 px per casella da 1,5 m), ridotti se il lato supera 4096 px (Zona e Atlante). Le formule
+sono le stesse della demo delle BM costruite in 3D: avanti = (0, cos e, −sin e), su = (0, sin e, cos e).
+Tempi nel cloud (4 nuclei, 48 campioni): osteria 1200×900 in 19 s, villaggio 4096² in 4,5 min, regione in 2,3 min.
+Non ancora: pittura (pennellata, inchiostro, carta), muri tagliati a 2,2 m, materiali veri al posto dei colori.
+Manifesto di Blender: `installazione/SIS-0005.json` del modulo; passa in `installazione/` di NG quando il modulo
+entra nel core, e il lancio passa dal centralino.

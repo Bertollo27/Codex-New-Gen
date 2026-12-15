@@ -1,0 +1,17 @@
+{
+  "codice": "SIS-0005",
+  "nome": "Blender",
+  "gruppo": "3D e animazioni",
+  "necessita": "facoltativo",
+  "consegna": "scaricato",
+  "versione": ">=4.5",
+  "peso_mb": 900,
+  "licenza": { "nome": "GPL-3.0", "url": "https://www.blender.org/about/license/", "ridistribuibile": true, "credito": "Blender Foundation" },
+  "fonte": "https://www.blender.org",
+  "dipende_da": [],
+  "installa": ["scompatta la versione portabile (zip) nella cartella dei programmi", "crea la cartella portable accanto a blender.exe"],
+  "configura": ["indica al modulo Mondo 3D il percorso di blender.exe (pannello Cottura o variabile NG_BLENDER)"],
+  "verifica": { "comando": "blender --background --factory-startup --python-expr \"import bpy; print(bpy.app.version_string)\"", "esito_atteso": "4.5 o più recente" },
+  "usato_da": ["mondo3d.cottura.cuoci"],
+  "chiamato_da": ["moduli/mondo-3d/server/cottura.ts"]
+}
