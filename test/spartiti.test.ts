@@ -57,7 +57,7 @@ test('l\'importatore indicizza le raccolte brano per brano, la ricerca li trova 
     mkdirSync(join(arch, 'pdmx')); writeFileSync(join(arch, 'pdmx', 'pacchetto.json'), JSON.stringify({ nome: 'PDMX', fonte: 'https://pnlong.github.io/PDMX.demo/' }))
     writeFileSync(join(arch, 'pdmx', 'a.mid'), midi()); writeFileSync(join(arch, 'pdmx', 'b.mid'), midi())
     writeFileSync(join(arch, 'pdmx', 'brani.json'), JSON.stringify([
-      { file: 'a.mid', titolo: 'Folk song from the hills', autore: 'Ada', licenza: 'CC BY 4.0', fonte: 'https://x/a' },
+      { file: 'a.mid', titolo: 'Folk song from the hills', autore: 'Ada', licenza: 'CC BY 4.0', fonte: 'https://x/a', direttore: { bpm: 112, ruoli: [{ parte: 'P1', ruolo: 'melodia' }] } },
       { file: 'b.mid', titolo: 'Non libero', licenza: 'CC BY-NC 4.0' },
     ]))
     const uscita = execFileSync(process.execPath, ['--no-warnings', 'strumenti/librerie/importa-spartiti.ts', arch], { encoding: 'utf8' })
@@ -83,7 +83,9 @@ test('l\'importatore indicizza le raccolte brano per brano, la ricerca li trova 
     assert.ok(x.tag.includes('rinascimentale') && x.tag.includes('mutopia') && x.tag.includes('3 quarti') && x.tag.includes('re minore'))
     assert.ok(existsSync(join(dati, 'librerie', 'spartiti', 'danze', 'branle-de-bourgogne.mid')))
     assert.equal((await fai<Asset>('spartito.archivia', { id: r.risultati[0].id })).codice, x.codice)
-    assert.equal((await fai<Asset[]>('asset.elenco', { libreria: 'spartiti' })).length, 1)
+    assert.equal((await fai<Asset[]>('asset.elenco', { libreria: 'spartiti' })).length, 1)  // lo stesso brano non entra due volte
+    const folk = await fai<Asset>('spartito.archivia', { id: 'pdmx/a.mid' })
+    assert.deepEqual(JSON.parse(readFileSync(join(dati, 'librerie', folk.cartella, `${folk.nome}.direttore.json`), 'utf8')).bpm, 112)
     await assert.rejects(fai('spartito.archivia', { id: 'pdmx/b.mid' }), /non trovato/)
     await assert.rejects(fai('spartito.archivia', { id: '../fuori.mid' }), /non trovato/)
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }

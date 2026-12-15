@@ -174,7 +174,7 @@ export async function prova(l: LuogoCentralino, codice: unknown): Promise<Connes
 }
 
 /** Un risultato rifatto dal suo servizio, con la licenza ricontrollata e il file da scaricare (per archiviarlo). */
-export async function dettagli(l: LuogoCentralino, codice: unknown, id: string): Promise<{ servizio: DefServizio; risultato: RisultatoRicerca; file: string }> {
+export async function dettagli(l: LuogoCentralino, codice: unknown, id: string): Promise<{ servizio: DefServizio; risultato: RisultatoRicerca; file: string; direttore?: unknown }> {
   const c = trovaConnessione(leggiConnessioni(l), codice)
   const s = trovaServizio(l, c.servizio)
   if (!c.accesa) throw new Errore(`${c.nome} è spenta`)
@@ -184,7 +184,7 @@ export async function dettagli(l: LuogoCentralino, codice: unknown, id: string):
   if (!licenza) throw new Errore(`Licenza non ammessa: ${g.licenza}`)
   const base = { id: g.id, titolo: g.titolo, autore: g.autore, licenza, urlLicenza: URL_LICENZA[licenza], fonte: g.fonte, anteprima: g.anteprima, tag: g.tag.map((t) => t.toLowerCase()) }
   annota(l, 'dettagli', c.codice, g.id)
-  return { servizio: s, risultato: { ...base, credito: credito(base, s.nome), connessione: c.codice, servizio: s.id }, file: g.file }
+  return { servizio: s, risultato: { ...base, credito: credito(base, s.nome), connessione: c.codice, servizio: s.id }, file: g.file, ...(g.direttore === undefined ? {} : { direttore: g.direttore }) }
 }
 
 /** La ricerca comune di una spina: tutte le connessioni accese che la servono, insieme; solo licenze ammesse, crediti scritti. */

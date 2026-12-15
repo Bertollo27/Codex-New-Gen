@@ -14,6 +14,8 @@ import type { DefServizio, RisultatoGrezzo } from './servizi.ts'
 export interface VoceSpartito {
   id: string; titolo: string; autore: string; licenza: string; fonte: string; tag: string[]; raccolta: string
   formato: 'midi' | 'musicxml'; metro: string | null; tonalita: string | null
+  /** Quello che serve al direttore (DO11: tonalità, sezioni, ruoli…), se la raccolta lo dà in brani.json. */
+  direttore?: unknown
 }
 export const FILE_INDICE_SPARTITI = 'indice-spartiti.json'
 export const FORMATI: Record<string, { formato: VoceSpartito['formato']; tipo: string }> = {
@@ -120,7 +122,7 @@ export const archivioSpartiti: DefServizio = {
     const v = leggiIndice<VoceSpartito>(c.indirizzo ?? '', FILE_INDICE_SPARTITI).find((x) => x.id === id)
     const file = v && fileSpartito(c.indirizzo ?? '', v.id)
     if (!v || !file) throw new Errore(`Brano non trovato nell'archivio: ${id}`)
-    return { id: v.id, titolo: v.titolo, autore: v.autore, licenza: v.licenza, fonte: v.fonte, anteprima: null, tag: [...v.tag, v.raccolta], file }
+    return { id: v.id, titolo: v.titolo, autore: v.autore, licenza: v.licenza, fonte: v.fonte, anteprima: null, tag: [...v.tag, v.raccolta], file, ...(v.direttore === undefined ? {} : { direttore: v.direttore }) }
   },
   async prova(c) {
     const v = leggiIndice<VoceSpartito>(c.indirizzo ?? '', FILE_INDICE_SPARTITI)

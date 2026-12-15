@@ -37,7 +37,7 @@ export async function archivia(l: LuogoCentralino, d: Record<string, unknown>): 
   const codice = d.connessione ?? connessioni(l).find((x) => x.servizio === 'archivio-spartiti' && x.accesa)?.codice
   if (!codice) throw new Errore('Nessuna fonte di spartiti collegata e accesa')
   if (!connessioni(l).find((x) => x.codice === codice)?.spine.includes('spartiti')) throw new Errore('Questa connessione non serve gli spartiti')
-  const { servizio, risultato: r, file } = await dettagli(l, codice, String(d.id ?? ''))
+  const { servizio, risultato: r, file, direttore } = await dettagli(l, codice, String(d.id ?? ''))
   const estensione = extname(file.replace(/[?#].*$/, '')).toLowerCase()
   if (!FORMATI[estensione]) throw new Errore(`Non è uno spartito (MIDI o MusicXML): ${file}`)
   const lib = a.librerie(l.dati), fonte = `${servizio.id}:${r.id}`
@@ -60,5 +60,7 @@ export async function archivia(l: LuogoCentralino, d: Record<string, unknown>): 
   const dove = join(l.dati, 'librerie', x.cartella, `${x.nome}.${x.estensione}`)
   mkdirSync(dirname(dove), { recursive: true })
   writeFileSync(dove, byte)
+  // i dati per il direttore (DO11) accanto al file: <nome>.direttore.json
+  if (direttore !== undefined) writeFileSync(join(dirname(dove), `${x.nome}.direttore.json`), JSON.stringify(direttore, null, 1))
   return x
 }
