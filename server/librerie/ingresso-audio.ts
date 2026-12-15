@@ -21,6 +21,8 @@ const MUSICA = /\b(music|musica|song|theme|tema|brano|track|loop music|soundtrac
 /** Brano o effetto: la proposta che Nico può cambiare. */
 export function proposta(v: { titolo: string; tag: string[]; categoria?: string | null }, durata: number | null): 'brano' | 'effetto' {
   if (v.categoria && /music|musica|brano/i.test(v.categoria)) return 'brano'
+  // una categoria della fonte che non è musica dice già che è un effetto: la durata non conta (sottofondi lunghi)
+  if (v.categoria) return 'effetto'
   if (MUSICA.test(`${v.titolo} ${v.tag.join(' ')}`)) return 'brano'
   return durata !== null && durata > 45 ? 'brano' : 'effetto'
 }
