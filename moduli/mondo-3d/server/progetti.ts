@@ -144,6 +144,27 @@ export function crea(ctx: Contesto, d: { nome?: unknown; livello?: unknown }): P
   return vista(ctx, p)
 }
 
+/** Un progetto nuovo già con le sue forme, salvato in un colpo solo (le prove della camera). Ogni forma passa dagli
+ *  stessi controlli di quelle aggiunte a mano. */
+export function creaConForme(ctx: Contesto, d: { nome: string; livello: Livello }, forme: { primitiva: Primitiva; nome: string; pos: Terna; dim: Terna; rot?: Terna; proprieta: ValoriForma }[]): ProgettoVista {
+  if (!LIVELLI.includes(d.livello)) throw new Errore('Livello: luogo, zona o atlante')
+  const a = archivio(ctx)
+  const p: Progetto = { codice: codiceProgetto(a.prossimo), nome: nomePulito(d.nome, 'Nome del progetto'), livello: d.livello, versione: 1, prossima: 1, forme: [] }
+  for (const f of forme) {
+    if (!PRIMITIVE.includes(f.primitiva)) throw new Errore('Forma base sconosciuta')
+    const proprieta: ValoriForma = {}
+    for (const [k, v] of Object.entries(f.proprieta)) proprieta[k] = controllaProprieta(ctx, k, v)
+    p.forme.push({ codice: codiceForma(p.prossima++), nome: nomePulito(f.nome, 'Nome della forma'), primitiva: f.primitiva,
+      pos: arrotonda(terna(f.pos, 'Posizione')), rot: angoli(terna(f.rot ?? [0, 0, 0], 'Rotazione')), dim: arrotonda(terna(f.dim, 'Misure', true)), proprieta })
+  }
+  a.prossimo++
+  salva(ctx, null, p)
+  return vista(ctx, p)
+}
+
+/** C'è ancora questo progetto? (le prove della camera ricordano il loro codice) */
+export const esiste = (ctx: Contesto, codice: string) => archivio(ctx).progetti.has(codice)
+
 export const rinomina = (ctx: Contesto, d: { progetto?: unknown; nome?: unknown }) =>
   modifica(ctx, d.progetto, (p) => { p.nome = nomePulito(d.nome, 'Nome del progetto') })
 

@@ -23,7 +23,12 @@ function geometria(p: Primitiva): THREE.BufferGeometry {
 
 export class Visore {
   private scena = new THREE.Scene()
-  private camera: THREE.PerspectiveCamera
+  private libera: THREE.PerspectiveCamera
+  private orto = new THREE.OrthographicCamera()
+  /** la camera che disegna adesso: libera (prospettica, gira dove vuoi) o quella del livello (ortografica, verso nord) */
+  private camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
+  /** inclinazione della camera del livello in gradi, o null per la vista libera */
+  private inclinazione: number | null = null
   private disegno: THREE.WebGLRenderer
   private orbita: OrbitControls
   private gizmo: TransformControls
@@ -44,11 +49,11 @@ export class Visore {
     this.disegno.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     contenitore.appendChild(this.disegno.domElement)
     this.scena.background = new THREE.Color('#e9e4d8')
-    this.camera = new THREE.PerspectiveCamera(45, 1, 0.05, 50_000)
-    this.camera.up.set(0, 0, 1)
-    this.camera.position.set(-8, -10, 9)
-    this.orbita = new OrbitControls(this.camera, this.disegno.domElement)
-    this.orbita.addEventListener('change', () => this.disegna())
+    this.libera = new THREE.PerspectiveCamera(45, 1, 0.05, 50_000)
+    this.libera.up.set(0, 0, 1)
+    this.libera.position.set(-8, -10, 9)
+    this.camera = this.libera
+    this.orbita = this.nuovaOrbita()
     // luce: cielo morbido + sole da sud-ovest, come nelle BM
     this.scena.add(new THREE.HemisphereLight('#fffaf0', '#8a7f6a', 1.6))
     const sole = new THREE.DirectionalLight('#fff4e0', 1.8)
@@ -90,9 +95,36 @@ export class Visore {
     const { clientWidth: w, clientHeight: h } = this.contenitore
     if (!w || !h) return
     this.disegno.setSize(w, h)
-    this.camera.aspect = w / h
-    this.camera.updateProjectionMatrix()
+    this.libera.aspect = w / h
+    this.libera.updateProjectionMatrix()
+    if (this.inclinazione !== null) this.inquadra()
     this.disegna()
+  }
+
+  private nuovaOrbita() {
+    const o = new OrbitControls(this.camera, this.disegno.domElement)
+    o.addEventListener('change', () => this.disegna())
+    return o
+  }
+
+  /**
+   * Guarda con la camera del livello (ortografica, rivolta a nord, inclinata di «gradi» sul piano: 90 = dall'alto),
+   * com'è nella cottura; con null torna alla vista libera. Con la camera del livello si sposta e si avvicina, non si gira.
+   */
+  vista(gradi: number | null) {
+    if (gradi === this.inclinazione) return
+    this.inclinazione = gradi
+    this.camera = gradi === null ? this.libera : this.orto
+    if (gradi !== null) {
+      const e = THREE.MathUtils.degToRad(gradi)
+      this.orto.up.set(0, Math.sin(e), Math.cos(e))
+    }
+    this.orbita.dispose()
+    this.orbita = this.nuovaOrbita()
+    this.orbita.enableRotate = gradi === null
+    this.orbita.enabled = !this.gizmo.dragging
+    this.gizmo.camera = this.camera
+    this.inquadra()
   }
 
   private disegna() { this.disegno.render(this.scena, this.camera) }
@@ -157,7 +189,34 @@ export class Visore {
     const centro = box.isEmpty() ? new THREE.Vector3() : box.getCenter(new THREE.Vector3())
     const raggio = box.isEmpty() ? 6 : Math.max(3, box.getSize(new THREE.Vector3()).length() * 0.7)
     this.orbita.target.copy(centro)
-    this.camera.position.copy(centro).add(new THREE.Vector3(-0.6, -0.8, 0.7).normalize().multiplyScalar(raggio * 2.2))
+    if (this.inclinazione === null) {
+      // vicino e lontano seguono la misura del progetto: da una stanza (metri) a una regione (decine di km)
+      this.libera.near = raggio / 2000; this.libera.far = raggio * 40
+      this.libera.updateProjectionMatrix()
+      this.libera.position.copy(centro).add(new THREE.Vector3(-0.6, -0.8, 0.7).normalize().multiplyScalar(raggio * 2.2))
+    } else {
+      // la camera sta a sud e guarda verso nord, scesa di «inclinazione» sotto l'orizzonte
+      const e = THREE.MathUtils.degToRad(this.inclinazione)
+      const avanti = new THREE.Vector3(0, Math.cos(e), -Math.sin(e))
+      const o = this.orto
+      o.position.copy(centro).addScaledVector(avanti, -raggio * 4)
+      o.lookAt(centro)
+      o.updateMatrixWorld()
+      // il riquadro: gli angoli del progetto visti dalla camera, con un po' di margine, nelle proporzioni dello schermo
+      const destra = new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 0)
+      const su = new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 1)
+      let mx = 3, my = 3
+      if (!box.isEmpty()) for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+        const d = new THREE.Vector3(x, y, z).sub(centro)
+        mx = Math.max(mx, Math.abs(d.dot(destra))); my = Math.max(my, Math.abs(d.dot(su)))
+      }
+      const { clientWidth: w, clientHeight: h } = this.contenitore
+      const a = w && h ? w / h : 1
+      mx *= 1.1; my *= 1.1
+      if (mx / my > a) my = mx / a; else mx = my * a
+      Object.assign(o, { left: -mx, right: mx, top: my, bottom: -my, near: 0.01, far: raggio * 10, zoom: 1 })
+      o.updateProjectionMatrix()
+    }
     this.orbita.update()
     this.disegna()
   }

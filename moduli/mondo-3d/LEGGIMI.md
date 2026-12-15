@@ -28,8 +28,19 @@ procedura di `docs/core.md` (le azioni passano in `server/azioni/`, i tipi in `c
 - Avvio: `npm run start:3d` dalla radice (lo fa anche «Avvia Codex New Gen.bat»), poi http://127.0.0.1:4510
 - Pagina: `npm run build:3d` (compresa in `npm run build`).
 - Prove: `npm run test:3d`.
-- Dati: `dati/mondo-3d/` (vocabolario.json, progetti/p3-XXXX.json e la loro storia).
+- Dati: `dati/mondo-3d/` (vocabolario.json, camera.json, progetti/p3-XXXX.json e la loro storia).
 
 Assi come in Blender e sull'Atlante: x est, y nord, z alto; misure in metri, rotazioni in gradi (prima x, poi y,
-poi z). Tasti: W Sposta, E Gira, R Misura, F Inquadra, Canc Togli, Ctrl+Z Annulla, Maiusc+D Duplica, Maiusc+tocco
-per scegliere più forme.
+poi z). Tasti: W Sposta, E Gira, R Misura, F Inquadra, Canc Togli, Ctrl+Z Annulla, Maiusc+D Duplica, C Vista libera/Camera,
+Maiusc+tocco per scegliere più forme.
+
+## Camera di ogni livello (Nico 15/12/2026)
+
+Ogni livello ha la sua camera di cottura: sempre ortografica, rivolta a nord (sta a sud), con un'inclinazione sul
+terreno in gradi (90 = dall'alto). Base: Atlante 70°, Zona 80°, Luogo 90°; si cambia da 30 a 90 a passi di 5.
+Pulsante «Camera» in alto: per ogni livello il cursore e «Prova», che apre (la prima volta crea) l'ambiente d'esempio
+del livello (osteria, villaggio, regione) e lo guarda con quella camera. «Vista: Camera» mostra qualunque progetto
+come verrà cotto; «Libera» torna a girare a piacere. Quando gli angoli convincono, «Fissa per la campagna»: da lì la
+cottura (grado 2) usa quelli e il cursore si blocca. «Sblocca» resta possibile, ma un cambio dopo vuol dire ricuocere
+tutto quello già cotto a quel livello (luoghi, figure, manichini). Azioni `mondo3d.camera.*`, file `camera.json`;
+quando il modulo entra nel core passa nelle regole della campagna.
