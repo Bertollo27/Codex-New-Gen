@@ -79,4 +79,7 @@ test('l\'importatore mette l\'arpa nell\'Arpa e il clavicembalo nel Clavicembalo
   s = await eseguiSimulata(banco, 'suono.leggi', null) as typeof s
   const pezzi = s.strumenti.find((x) => x.nome === 'Arpa')!.pezzi
   assert.equal(pezzi.find((p) => p.credito.id.includes('Harpsichord'))!.revisione.stato, 'bocciato')
+  // le note entrate passano subito dalla filiera: codice ca- e l'esito dell'analisi
+  assert.match(uscita, /Filiera: \d+ ok, \d+ da guardare, \d+ da scartare/)
+  assert.ok(pezzi.every((p) => /^ca-/.test(p.asset ?? '') && p.filiera), 'ogni nota ha il suo asset e il suo esito')
 })

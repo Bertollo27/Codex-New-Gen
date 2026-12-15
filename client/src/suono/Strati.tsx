@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { Cerca } from './Cerca.tsx'
+import { Filiera } from './Filiera.tsx'
 import { Nota } from '../Guida.tsx'
 import { suona, TagRevisione, type Ponte } from './EditorSuono.tsx'
 import type { Asset, CartaSonora, FasePassaggio, RigaPasso, MomentoClou, RisultatoRicerca, Specificita } from '../../../condiviso/tipi.ts'
@@ -13,17 +14,6 @@ import type { Asset, CartaSonora, FasePassaggio, RigaPasso, MomentoClou, Risulta
 const SPECIFICITA: [Specificita, string][] = [['gioco', 'Gioco'], ['campagna', 'Campagna'], ['tipo', 'Tipo'], ['area', 'Area'], ['scheda', 'Scheda'], ['nodo', 'Nodo di quest'], ['mano', 'Mano del master']]
 const nomeSpec = (x: Specificita) => SPECIFICITA.find(([k]) => k === x)?.[1] ?? x
 const CATEGORIE = ['porte', 'passi', 'fuoco', 'pioggia', 'vento', 'folla', 'taverna', 'spade', 'magia', 'animali', 'acqua', 'campane']
-const NOMI_PASSI: Record<string, string> = { fonte: '1 Fonte', analisi: '2 Analisi tecnica', tag: '3 Tag', nome: '4 Nome e codice', revisione: '5 Revisione' }
-const SEGNO: Record<string, string> = { ok: '✓', dubbio: '?', no: '✗' }
-
-/** I passi della filiera con cui un effetto è entrato (letti dal back, scritti al suo ingresso). */
-function Filiera({ codice }: { codice: string }) {
-  const [p, setP] = useState<RigaPasso[] | null>(null)
-  useEffect(() => { azione<RigaPasso[]>('asset.filiera', { codice }).then(setP, () => setP([])) }, [codice])
-  if (!p) return <p className="ng-tenue">…</p>
-  if (!p.length) return <p className="ng-tenue">Entrato senza filiera.</p>
-  return <ol className="su-filiera">{p.map((x) => <li key={x.passo} className={`esito-${x.esito}`}><b>{SEGNO[x.esito]} {NOMI_PASSI[x.passo] ?? x.passo}</b>{x.righe.map((r, i) => <small key={i}>{r}</small>)}</li>)}</ol>
-}
 const QUANDO = ['sempre', 'entra', 'esce', 'passo', 'colpo', 'apre', 'chiude', 'beve', 'versa', 'caduta', 'lancio']
 
 export function Effetti({ s, fai, avvisa }: Ponte) {

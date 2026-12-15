@@ -466,3 +466,12 @@ a.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline-flex
 .ng-freccia small { font-size: 13px; font-weight: 400; }
 .ng-freccia.giu { display: flex; justify-content: center; margin: 6px 0; }
 .ia-intro { margin: 0 0 6px; min-height: 0; }
+/* la filiera di un asset (RV8): i 5 passi con l'esito; sulla tastiera un puntino sulle note da guardare */
+.su-filiera { margin: .3rem 0; padding-left: 1.2rem; display: grid; gap: .25rem; }
+.su-filiera li { display: grid; gap: .1rem; }
+.su-filiera li small { opacity: .85; }
+.su-filiera .esito-dubbio > b, button.fil-dubbio { color: #c9a227; }
+.su-filiera .esito-no > b, button.mini.fil-no { color: #c0392b; }
+.su-tastiera button.fil-dubbio, .su-tastiera button.fil-no { position: relative; }
+.su-tastiera button.fil-dubbio::after, .su-tastiera button.fil-no::after { content: ''; position: absolute; top: 3px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #c9a227; }
+.su-tastiera button.fil-no::after { background: #c0392b; }

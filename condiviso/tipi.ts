@@ -241,7 +241,8 @@ export interface Revisione { stato: StatoRevisione; si: number; no: number; moti
 export interface Credito { autore: string; titolo: string; fonte: string; licenza: Licenza; urlLicenza: string; servizio: string; id: string; modificato: boolean }
 export type FamigliaStrumento = 'archi' | 'legni' | 'ottoni' | 'percussioni' | 'pizzico' | 'tastiere' | 'voci'
 /** Un campione di uno strumento: una nota (numero MIDI, 60 = Do centrale) presa da una libreria esterna. */
-export interface PezzoStrumento { codice: string; nota: number; nome: string; anteprima: string | null; credito: Credito; revisione: Revisione }
+/** asset ed esito: il codice nell'anagrafe e l'esito della filiera (RV8), quando la nota ci è passata. */
+export interface PezzoStrumento { codice: string; nota: number; nome: string; anteprima: string | null; credito: Credito; revisione: Revisione; asset?: string; filiera?: EsitoPasso }
 /** Per ogni nota dell'estensione: campione vero, trasportato da un vicino (al massimo 3 semitoni) o buco. */
 export interface NotaCoperta { nota: number; nome: string; stato: 'vero' | 'trasp' | 'buco'; pezzo: string | null; semitoni: number }
 /** Una nota del brano di prova: quando parte e quanto dura (secondi), quanto forte (0-1), da quale campione e con quanti semitoni di spostamento. */

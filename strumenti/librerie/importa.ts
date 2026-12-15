@@ -123,3 +123,6 @@ for (const [nome, famiglia, parole, cerca, evita] of STRUMENTI) {
   const finale = s.strumenti.find((x) => x.codice === st!.codice)!
   console.log(`  ${nome}: ${messe} note da «${rel(scelto.file)}»${saltate ? ` (${saltate} saltate)` : ''}${bocciate ? `, ${bocciate} bocciate perché ora escluse` : ''} · copertura ${finale.copertura.filter((c) => c.stato !== 'buco').length}/${finale.copertura.length}`)
 }
+
+// le note nuove passano subito dalla filiera (stessi argomenti: cartella delle librerie e dati)
+await import('./ripassa-campioni.ts')
