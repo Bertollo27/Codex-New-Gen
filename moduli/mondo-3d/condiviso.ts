@@ -1,0 +1,24 @@
+// I tipi che il back del modulo Mondo 3D e le sue pagine si scambiano. Le pagine li importano solo come «import type».
+// Misure in metri, assi come in Blender e sull'Atlante: x verso est, y verso nord, z verso l'alto.
+// Rotazioni in gradi, nell'ordine di Blender (prima x, poi y, poi z).
+
+export type Livello = 'luogo' | 'zona' | 'atlante'
+export type Primitiva = 'blocco' | 'cilindro' | 'piano' | 'sfera' | 'cono'
+export type Terna = [number, number, number]
+
+/** Una proprietà che il motore sa leggere sulle forme. Le chiavi sono fisse; i valori stanno nel vocabolario. */
+export interface Proprieta { chiave: string; nome: string; spiegazione: string; tipo: 'valori' | 'numero'; min?: number; max?: number; colore?: boolean }
+/** Un valore del vocabolario: codice fisso (non cambia se si rinomina), nome, colore per le proprietà che tingono. */
+export interface Valore { codice: string; proprieta: string; nome: string; colore?: string }
+export interface Vocabolario { proprieta: Proprieta[]; valori: Valore[] }
+
+/** Sulla forma una proprietà tiene il codice di un valore (pv-…) o un numero. */
+export type ValoriForma = Record<string, string | number>
+
+export interface Forma { codice: string; nome: string; primitiva: Primitiva; pos: Terna; rot: Terna; dim: Terna; proprieta: ValoriForma }
+export interface Progetto { codice: string; nome: string; livello: Livello; versione: number; prossima: number; forme: Forma[] }
+
+/** Quello che le pagine ricevono: la forma col colore già deciso dal back (tinta, se no materiale, se no grigio). */
+export interface FormaVista extends Forma { colore: string }
+export interface ProgettoVista extends Omit<Progetto, 'forme' | 'prossima'> { forme: FormaVista[]; annullabile: boolean }
+export interface VoceElenco { codice: string; nome: string; livello: Livello; forme: number }
