@@ -55,7 +55,7 @@ def coordinate(n, L, mat):
     v = tra(in_piedi, p.outputs[1], p.outputs[2])
     # sull'oggetto: coordinate e normale del pezzo, in metri
     att = lambda nome: (lambda x: (setattr(x, 'attribute_type', 'OBJECT'), setattr(x, 'attribute_name', nome), x)[2])(n('ShaderNodeAttribute'))
-    oggetto, tondo = att('ng_oggetto').outputs['Factor'], att('ng_tondo').outputs['Factor']
+    oggetto, tondo = att('ng_oggetto').outputs[2], att('ng_tondo').outputs[2]   # «Fac» in Blender 4.5, «Factor» in 5.x
     d = n('ShaderNodeSeparateXYZ'); L(att('ng_dim').outputs['Vector'], d.inputs[0])
     tc = n('ShaderNodeTexCoord')
     lp = n('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], lp.inputs[0])
