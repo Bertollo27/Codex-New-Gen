@@ -153,10 +153,10 @@ partenza: ricette parametriche in Blender, pezzi in metri (tavole, gambe tornite
   (forma, misura, parti), dove sì (ceto, ordine, condizione), esclusioni, valori «tondo» (solo sulle forme cilindro),
   ruoli dei pezzi con il loro materiale (imbottitura → stoffa, intreccio → paglia; principale = materiale della forma).
 - **Ricetta** `blender/oggetti/<nome>.py` con `crea(valori, L, P, A, seme)`; gli attrezzi in `pezzi.py`.
-  Lo stato del luogo è un asse comune: integro, sbilenco (luogo trascurato o in rovina), rovesciato (in disordine o devastato).
+  Lo stato del luogo è un asse comune: integro, sbilenco (luogo trascurato o in rovina), rovesciato (solo se devastato).
 - La cottura (`server/sagome.ts` → `cottura.ts` → `cuoci.py`) sceglie per ogni forma con tipo una variante fissa fra
   quelle ammesse nel suo luogo, monta i pezzi nell'ingombro della forma e chiede alla libreria il materiale di ogni ruolo.
 
-Fatte: tavolo (108 combinazioni), sedia (216), sgabello (12), panca (18), botte (24; coricata se più larga che
-alta), cassa (18), letto (36). Quando Nico approva, la filiera delle
+Fatte (combinazioni valide, tolte le esclusioni): tavolo 66, sedia 138, sgabello 12, panca 18, botte 24 (coricata se
+più larga che alta), cassa 18, letto 30. Quando Nico approva, la filiera delle
 sagome passa nel core accanto a quella dei materiali.
