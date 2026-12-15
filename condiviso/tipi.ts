@@ -161,6 +161,8 @@ export interface RisultatoRicerca {
 }
 /** Quello che risponde una ricerca: i risultati e, per ogni connessione interrogata, com'è andata. */
 export interface EsitoRicerca { risultati: RisultatoRicerca[]; fonti: { connessione: string; nome: string; esito: 'ok' | 'errore'; quanti: number; messaggio?: string }[] }
+/** Un asset scartato per sempre: le ricerche non lo restituiscono più (servizio + suo codice esterno). */
+export interface Scarto { servizio: string; id: string; titolo: string; quando: string }
 /** Una riga del registro del centralino: mai valori di chiavi. */
 export interface VoceRegistro { quando: string; operazione: string; connessione: string | null; esito: string }
 

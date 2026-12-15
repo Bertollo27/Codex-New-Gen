@@ -18,3 +18,6 @@ registraAzione({ nome: 'centralino.scollega', area, descrizione: 'Toglie una con
 registraAzione({ nome: 'centralino.prova', area, descrizione: 'Prova se una connessione risponde e ne annota l\'esito: { codice }', esegui: (ctx, x) => centralino.prova(ctx, d(x).codice) })
 registraAzione({ nome: 'centralino.cerca', area, descrizione: 'Ricerca comune su una spina (suoni, immagini, modelli-3d): { spina, parole, tag? }; solo licenze ammesse, crediti scritti', esegui: (ctx, x) => centralino.cerca(ctx, d(x)) })
 registraAzione({ nome: 'centralino.registro', area, descrizione: 'Le ultime operazioni del centralino, mai con le chiavi', esegui: (ctx) => centralino.registro(ctx) })
+registraAzione({ nome: 'centralino.scarta', area, descrizione: 'Scarta per sempre un asset: le ricerche future non lo restituiscono più: { servizio, id, titolo? }', esegui: (ctx, x) => centralino.scarta(ctx, d(x)) })
+registraAzione({ nome: 'centralino.scarti', area, descrizione: 'Gli asset scartati per sempre', esegui: (ctx) => centralino.scarti(ctx) })
+registraAzione({ nome: 'centralino.riprendi', area, descrizione: 'Toglie uno scarto: l\'asset torna nelle ricerche: { servizio, id }', esegui: (ctx, x) => centralino.riprendi(ctx, d(x)) })

@@ -71,6 +71,7 @@ Il master vede l'elenco delle connessioni (servizi online e programmi locali com
 - **RF-09** Il registro del centralino annota ogni operazione (data, operazione, connessione, esito) e non contiene mai valori di chiavi.
 - **RF-10** I programmi locali (Forge) sono connessioni come le altre, con un indirizzo e una prova di raggiungibilità.
 - **RF-11** Gli errori dei servizi escono con la chiave coperta.
+- **RF-13** Scarti permanenti (Nico 15/12/2026): un asset scartato per sempre (servizio + codice esterno) non torna nelle ricerche finché il master non lo riprende; lo scarto per una sola ricerca resta della pagina.
 - **RF-12** I dati della cassaforte e del registro stanno nella cartella dei dati, fuori dal repository.
 
 ### Entità

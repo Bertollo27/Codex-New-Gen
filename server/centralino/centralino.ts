@@ -3,7 +3,9 @@
 // chiave in cassaforte, indirizzo, acceso/spento, ultimo uso) e il REGISTRO delle operazioni; offre una RICERCA
 // COMUNE per spina (suoni, immagini, modelli 3D) che interroga insieme tutte le connessioni accese di quella spina,
 // scarta le licenze non ammesse (B12) e scrive i crediti. Gli editor usano la spina del loro tipo e non vedono chiavi.
-// File: <dati>/centralino/connessioni.json e registro.jsonl (mai valori di chiavi).
+// SCARTI PERMANENTI (Nico 15/12/2026): un asset scartato «per sempre» (servizio + codice esterno) non torna più nelle
+// ricerche; lo scarto «solo per questa ricerca» è della pagina e non si salva.
+// File: <dati>/centralino/connessioni.json, scarti.json e registro.jsonl (mai valori di chiavi).
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -12,7 +14,7 @@ import { nuovoCodice } from '../nucleo/codici.ts'
 import * as cassaforte from '../nucleo/cassaforte.ts'
 import { credito, licenzaAmmessa, URL_LICENZA } from './licenze.ts'
 import { SERVIZI, type Chiamata, type DefServizio } from './servizi.ts'
-import type { ChiaveCustodita, Connessione, EsitoRicerca, RisultatoRicerca, Servizio, Spina, VoceRegistro } from '../../condiviso/tipi.ts'
+import type { ChiaveCustodita, Connessione, EsitoRicerca, RisultatoRicerca, Scarto, Servizio, Spina, VoceRegistro } from '../../condiviso/tipi.ts'
 
 export const SPINE: readonly Spina[] = ['suoni', 'immagini', 'modelli-3d']
 const TEMPO_MASSIMO = 8000
@@ -22,6 +24,7 @@ export interface LuogoCentralino extends cassaforte.LuogoCassaforte { servizi?: 
 
 const fileConnessioni = (l: LuogoCentralino) => join(l.dati, 'centralino', 'connessioni.json')
 const fileRegistro = (l: LuogoCentralino) => join(l.dati, 'centralino', 'registro.jsonl')
+const fileScarti = (l: LuogoCentralino) => join(l.dati, 'centralino', 'scarti.json')
 const servizi = (l: LuogoCentralino) => l.servizi ?? SERVIZI
 const adesso = () => new Date().toISOString()
 
@@ -175,6 +178,7 @@ export async function cerca(l: LuogoCentralino, d: { spina?: unknown; parole?: u
   const tag = (Array.isArray(d.tag) ? d.tag : []).map((t) => String(t).trim().toLowerCase()).filter(Boolean)
   const parole = [String(d.parole ?? '').trim(), ...tag].filter(Boolean).join(' ')
   if (!parole) throw new Errore('Scrivi almeno una parola o un tag')
+  const scartati = new Set(leggiScarti(l).map(chiaveScarto))
   const attive = leggiConnessioni(l).filter((c) => c.accesa && c.spine.includes(spina) && servizi(l).get(c.servizio)?.cerca)
   const esiti = await Promise.all(attive.map(async (c) => {
     const s = servizi(l).get(c.servizio)!
@@ -185,7 +189,7 @@ export async function cerca(l: LuogoCentralino, d: { spina?: unknown; parole?: u
       for (const g of grezzi) {
         const licenza = licenzaAmmessa(g.licenza, g.versione)
         const tagRisultato = g.tag.map((t) => t.toLowerCase())
-        if (!licenza || !tag.every((t) => tagRisultato.includes(t))) continue
+        if (!licenza || !tag.every((t) => tagRisultato.includes(t)) || scartati.has(chiaveScarto({ servizio: s.id, id: g.id }))) continue
         const base = { id: g.id, titolo: g.titolo, autore: g.autore, licenza, urlLicenza: URL_LICENZA[licenza], fonte: g.fonte, anteprima: g.anteprima, tag: tagRisultato }
         risultati.push({ ...base, credito: credito(base, s.nome), connessione: c.codice, servizio: s.id })
       }
@@ -211,4 +215,42 @@ export function registro(l: LuogoCentralino, quante = 200): VoceRegistro[] {
   const f = fileRegistro(l)
   if (!existsSync(f)) return []
   return readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).slice(-quante).reverse().map((r) => JSON.parse(r) as VoceRegistro)
+}
+
+// ---------- scarti permanenti ----------
+const chiaveScarto = (x: { servizio: string; id: string }) => `${x.servizio}:${x.id}`
+function leggiScarti(l: LuogoCentralino): Scarto[] {
+  const f = fileScarti(l)
+  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as { voci: Scarto[] }).voci : []
+}
+function scriviScarti(l: LuogoCentralino, voci: Scarto[]) {
+  const f = fileScarti(l)
+  mkdirSync(dirname(f), { recursive: true })
+  writeFileSync(f + '.tmp', JSON.stringify({ voci }, null, 1)); renameSync(f + '.tmp', f)
+}
+
+export const scarti = (l: LuogoCentralino): Scarto[] => leggiScarti(l)
+
+/** Scarta per sempre un asset di un servizio: le ricerche future non lo restituiscono più. */
+export function scarta(l: LuogoCentralino, d: { servizio?: unknown; id?: unknown; titolo?: unknown }): Scarto {
+  const s = trovaServizio(l, d.servizio)
+  const id = String(d.id ?? '').trim()
+  if (!id) throw new Errore("Manca il codice dell'asset da scartare")
+  const voci = leggiScarti(l)
+  const gia = voci.find((v) => v.servizio === s.id && v.id === id)
+  if (gia) return gia
+  const nuovo: Scarto = { servizio: s.id, id, titolo: String(d.titolo ?? '').trim() || id, quando: adesso() }
+  scriviScarti(l, [...voci, nuovo])
+  annota(l, 'scarta', null, `${s.nome}: ${nuovo.titolo}`)
+  return nuovo
+}
+
+/** Toglie uno scarto: l'asset torna a comparire nelle ricerche. */
+export function riprendi(l: LuogoCentralino, d: { servizio?: unknown; id?: unknown }): Scarto[] {
+  const voci = leggiScarti(l)
+  const resto = voci.filter((v) => !(v.servizio === d.servizio && v.id === String(d.id ?? '')))
+  if (resto.length === voci.length) throw new Errore('Questo asset non era scartato')
+  scriviScarti(l, resto)
+  annota(l, 'riprendi', null, `${String(d.servizio)}: ${String(d.id)}`)
+  return resto
 }
