@@ -1,0 +1,425 @@
+{
+ "codice": "ms-0011",
+ "nome": "Tessuti e cuoio",
+ "ricetta": "tessuti",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "pieghe lungo il lato più lungo",
+  "ripetibile": true,
+  "note": "dall'alto la trama non si vede: pieghe, pelo, grana e colore. La pelle viva delle creature è un'altra famiglia (materiali vivi)"
+ },
+ "dove": {
+  "tipo": [
+   "tappeto",
+   "tenda",
+   "sacco",
+   "bandiera",
+   "corda",
+   "letto",
+   "sedia",
+   "panca"
+  ],
+  "materiale": [
+   "stoffa",
+   "cuoio",
+   "pelliccia"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "tessuto",
+   "valori": [
+    {
+     "codice": "mv-0147",
+     "nome": "tela grezza",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "materiale": [
+       "stoffa"
+      ],
+      "tipo": [
+       "tappeto",
+       "tenda",
+       "sacco",
+       "bandiera",
+       "letto"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0148",
+     "nome": "lana",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "stoffa"
+      ],
+      "tipo": [
+       "tappeto",
+       "tenda",
+       "letto",
+       "sedia",
+       "panca"
+      ],
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0149",
+     "nome": "velluto",
+     "cambia": [
+      "colore",
+      "lucido"
+     ],
+     "dove": {
+      "materiale": [
+       "stoffa"
+      ],
+      "tipo": [
+       "tenda",
+       "letto",
+       "sedia",
+       "panca",
+       "bandiera"
+      ],
+      "ceto": [
+       "ricco"
+      ],
+      "ambiente": [
+       "interno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0150",
+     "nome": "cuoio",
+     "cambia": [
+      "colore",
+      "lucido",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "materiale": [
+       "cuoio"
+      ],
+      "tipo": [
+       "sacco",
+       "sedia",
+       "panca",
+       "tenda"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0151",
+     "nome": "pelliccia",
+     "cambia": [
+      "colore",
+      "rilievo suo"
+     ],
+     "dove": {
+      "materiale": [
+       "pelliccia"
+      ],
+      "tipo": [
+       "tappeto",
+       "letto"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0152",
+     "nome": "corda",
+     "cambia": [
+      "colore",
+      "rilievo suo"
+     ],
+     "dove": {
+      "materiale": [
+       "stoffa"
+      ],
+      "tipo": [
+       "corda"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0153",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione"
+      ],
+      "ordine": [
+       "curato",
+       "vissuto"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0154",
+     "nome": "consumato",
+     "cambia": [
+      "colore",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ],
+      "ordine": [
+       "vissuto",
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0155",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ],
+      "ordine": [
+       "devastato",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0156",
+     "nome": "bruciato",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0157",
+     "nome": "naturale",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tinta": [
+       "nessuna"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0158",
+     "nome": "rossa",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "rosso"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0159",
+     "nome": "verde",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "verde"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0160",
+     "nome": "blu",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "blu"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0161",
+     "nome": "nera",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "nero"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0162",
+     "nome": "bianca",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tinta": [
+       "bianco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "motivo",
+   "valori": [
+    {
+     "codice": "mv-0163",
+     "nome": "unito",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0164",
+     "nome": "a righe",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "tappeto",
+       "tenda",
+       "sacco",
+       "letto",
+       "bandiera"
+      ],
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0165",
+     "nome": "a quadri",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "tappeto",
+       "letto",
+       "tenda"
+      ],
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "motivo": [
+     "a righe",
+     "a quadri"
+    ]
+   },
+   "con": {
+    "tessuto": [
+     "cuoio",
+     "pelliccia",
+     "corda",
+     "velluto"
+    ]
+   },
+   "perche": "righe e quadri si tessono nella tela e nella lana"
+  },
+  {
+   "se": {
+    "tinta": [
+     "rossa",
+     "verde",
+     "blu",
+     "bianca"
+    ]
+   },
+   "con": {
+    "tessuto": [
+     "pelliccia",
+     "corda"
+    ]
+   },
+   "perche": "pellicce e corde restano del loro colore"
+  },
+  {
+   "se": {
+    "tessuto": [
+     "velluto"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "rotto",
+     "bruciato"
+    ]
+   },
+   "perche": "un velluto rovinato non resta in una casa ricca: lo si butta"
+  }
+ ],
+ "sa_fare": {
+  "tessuto": [
+   "pelliccia",
+   "corda"
+  ],
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}

@@ -82,6 +82,9 @@ tronco con corteccia), «Roccia» (`ms-0006`, `roccia`: masso, roccia a strati, 
 «Metalli» (`ms-0010`, `metalli`: ferro, bronzo, ottone, oro; battuto, fuso, lucidato; il rilievo è integro, graffiato,
 ammaccato o annerito, perché il metallo non brucia; ossido ruggine sul ferro, verderame su bronzo e ottone; `chiudi`
 prende `metallo`).
+«Tessuti e cuoio» (`ms-0011`, `tessuti`: tela grezza, lana, velluto, cuoio, pelliccia conciata, corda; tinte e motivi
+unito, a righe, a quadri; serve a tappeti, tende, sacchi, bandiere, letti e sedute. Pelli e scaglie delle creature vive
+sono «materiali vivi», famiglia a parte che si fa con le creature).
 La «Pietra» copre anche marmo (bianco e verde, venato, solo ceto ricco) e ardesia (a fogli). Le ricette lavorano in metri sulla faccia. Sulle **superfici del luogo** (pavimento, muro,
 tetto, scala) le coordinate sono del mondo, così il disegno continua da una forma all'altra: sui pavimenti e sui
 tetti (x, y), sui muri (lungo il muro, altezza). Sugli **oggetti** (ogni altro tipo) il disegno segue il pezzo e

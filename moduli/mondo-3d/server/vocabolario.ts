@@ -45,6 +45,8 @@ const BASE: Omit<Valore, 'codice'>[] = [
   ...[['marmo', '#e6e1d6'], ['ardesia', '#4a5058'], ['cotto', '#b8654a']].map(([nome, colore]) => ({ proprieta: 'materiale', nome, colore })),
   ...[['bronzo', '#8c6a3c'], ['oro', '#c9a23c']].map(([nome, colore]) => ({ proprieta: 'materiale', nome, colore })),
   ...['grata', 'cancello', 'lanterna', 'pentola', 'statua', 'arma', 'scudo'].map((nome) => ({ proprieta: 'tipo', nome })),
+  ...[['cuoio', '#7a5234'], ['pelliccia', '#8a7058']].map(([nome, colore]) => ({ proprieta: 'materiale', nome, colore })),
+  ...['tappeto', 'tenda', 'sacco', 'bandiera', 'corda'].map((nome) => ({ proprieta: 'tipo', nome })),
 ]
 /** La parola che vale quando la forma non ne scrive una (come la base degli assi della situazione). */
 export const SENZA: Record<string, string> = { ordine: 'vissuto', condizione: 'integro', ceto: 'comune' }
