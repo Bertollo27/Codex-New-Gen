@@ -18,7 +18,7 @@ export interface DefServizio extends Omit<Servizio, 'cerca'> {
   /** Per i servizi con un indirizzo speciale (la posta: l'email del master; le librerie: una cartella): lo controlla e lo rende pulito. */
   leggiIndirizzo?(x: unknown): string
   /** Un risultato rifatto dal servizio stesso (il server non si fida della pagina), con il file da scaricare: indirizzo web o percorso locale. */
-  dettagli?(c: Chiamata, id: string): Promise<RisultatoGrezzo & { file: string }>
+  dettagli?(c: Chiamata, id: string): Promise<RisultatoGrezzo & { file: string; direttore?: unknown }>
   /** La spina della posta: spedisce una mail. */
   invia?(c: Chiamata, mail: Mail): Promise<string>
 }

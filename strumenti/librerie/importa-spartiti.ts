@@ -1,7 +1,8 @@
 // IMPORTA L'ARCHIVIO DEGLI SPARTITI SCARICATO (Nico 15/12/2026). Uso:
 //   node strumenti/librerie/importa-spartiti.ts <cartella degli spartiti>
 // Ogni raccolta è una sottocartella con pacchetto.json (nome, autore, licenza, fonte). I brani si leggono da:
-// - brani.json, se c'è: [{ file, titolo, autore?, licenza?, fonte?, tag? }] (lo scrive chi scarica, es. da PDMX);
+// - brani.json, se c'è: [{ file, titolo, autore?, licenza?, fonte?, tag?, direttore? }] (lo scrive chi scarica, es. da PDMX;
+//   «direttore» = i dati per il direttore d'orchestra, DO11, che arrivano fino all'asset archiviato);
 // - le schede .rdf di Mutopia (titolo, compositore, stile, licenza, file MIDI);
 // - altrimenti ogni file MIDI o MusicXML, con la licenza della raccolta.
 // La licenza si controlla BRANO PER BRANO (quella del brano vince su quella della raccolta): fuori tutto ciò che non è
@@ -18,7 +19,7 @@ if (!cartellaArg) { console.error('Uso: node strumenti/librerie/importa-spartiti
 const CARTELLA = resolve(cartellaArg)
 
 interface Raccolta { nome: string; autore?: string; licenza?: string; fonte: string }
-interface Brano { file: string; titolo?: string; autore?: string; licenza?: string; fonte?: string; tag?: string[] }
+interface Brano { file: string; titolo?: string; autore?: string; licenza?: string; fonte?: string; tag?: string[]; direttore?: unknown }
 const tutti = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? tutti(p) : [p] })
 const rel = (f: string) => relative(CARTELLA, f).split(sep).join('/')
 
@@ -62,7 +63,7 @@ for (const nome of readdirSync(CARTELLA)) {
     indice.push({
       id: rel(f), titolo, autore: b.autore || x.autore || r.autore || '', licenza: scritta, fonte: b.fonte || r.fonte, raccolta: r.nome,
       tag: [...new Set([...tagDa(titolo, ...(b.tag ?? [])), ...(b.tag ?? []).map((t) => t.toLowerCase())])],
-      formato: FORMATI[extname(f).toLowerCase()].formato, metro: x.metro, tonalita: x.tonalita,
+      formato: FORMATI[extname(f).toLowerCase()].formato, metro: x.metro, tonalita: x.tonalita, ...(b.direttore === undefined ? {} : { direttore: b.direttore }),
     })
     dentro++
   }
