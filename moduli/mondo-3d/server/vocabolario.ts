@@ -42,7 +42,7 @@ const BASE: Omit<Valore, 'codice'>[] = [
   ...['povero', 'comune', 'ricco'].map((nome) => ({ proprieta: 'ceto', nome })),
   // la libreria dei materiali (Nico 15/12/2026): parole nuove sempre in fondo, così i codici di prima non cambiano
   ...['trave', 'palo', 'tronco'].map((nome) => ({ proprieta: 'tipo', nome })),
-  ...[['marmo', '#e6e1d6'], ['ardesia', '#4a5058']].map(([nome, colore]) => ({ proprieta: 'materiale', nome, colore })),
+  ...[['marmo', '#e6e1d6'], ['ardesia', '#4a5058'], ['cotto', '#b8654a']].map(([nome, colore]) => ({ proprieta: 'materiale', nome, colore })),
 ]
 /** La parola che vale quando la forma non ne scrive una (come la base degli assi della situazione). */
 export const SENZA: Record<string, string> = { ordine: 'vissuto', condizione: 'integro', ceto: 'comune' }
