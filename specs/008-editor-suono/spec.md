@@ -27,6 +27,10 @@ La ricerca passa dal centralino (spina «suoni»): prima l'anteprima, poi Aggiun
 - **RF-05** Codici fissi: `st_` strumenti, `p_` campioni, `sp_` spartiti, `s_` effetti, `c_` carte, `b_` brani, `m_` momenti.
 - **RF-06** Icone solo dalla legenda (cerca, prova, elimina, annulla, impostazioni, quando, area, pollici).
 
+## Aggiunta del 15/12: librerie scaricate
+- **RF-07** Servizio locale «Librerie scaricate» del centralino (spina suoni): una cartella del PC con un pacchetto per sottocartella (`pacchetto.json` con nome, autore, licenza, fonte); la ricerca legge `indice-suoni.json` e risponde una nota alla volta; l'ascolto passa da `/api/libreria`, che serve solo audio di quella cartella.
+- **RF-08** `strumenti/librerie/importa.ts`: legge gli SFZ dei pacchetti con licenza ammessa, scrive l'indice e compone gli strumenti dell'orchestra (suono tenuto, estensione più ampia, una nota per campione a velocità media), tutto in revisione.
+
 ## Fuori da questa specifica
 - Analisi tecnica e accoglienza automatica dei campioni (RV8, ST8: in attesa di Nico).
 - Il vocabolario dei mood sulle entità (DO7-DO9, del thread del direttore): i tag di scena qui sono provvisori.

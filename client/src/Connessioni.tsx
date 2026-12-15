@@ -15,6 +15,7 @@ export function Connessioni({ spina, avvisa, cambiate }: { spina: Spina; avvisa:
   const [servizi, setServizi] = useState<Servizio[]>([])
   const [conn, setConn] = useState<Connessione[]>([])
   const [chiavi, setChiavi] = useState<Record<string, string>>({})
+  const [cartelle, setCartelle] = useState<Record<string, string>>({})
   const [lavoro, setLavoro] = useState<string | null>(null)
   const errore = useCallback((e: Error) => avvisa(e.message), [avvisa])
   const leggi = useCallback(() => Promise.all([azione<Servizio[]>('centralino.servizi'), azione<Connessione[]>('centralino.connessioni')])
@@ -29,14 +30,15 @@ export function Connessioni({ spina, avvisa, cambiate }: { spina: Spina; avvisa:
     {servizi.map((s) => {
       const c = conn.find((x) => x.servizio === s.id), dove = DOVE_CHIAVE[s.id]
       return <div key={s.id} className={`ng-conn${c?.accesa ? ' accesa' : ''}`}>
-        <b>{s.nome}</b> <small className="ng-tenue">{s.chiedeChiave ? 'chiede una chiave personale gratuita' : 'senza chiave'}</small>
+        <b>{s.nome}</b> <small className="ng-tenue">{s.chiedeChiave ? 'chiede una chiave personale gratuita' : s.tipo === 'locale' ? 'sul tuo PC' : 'senza chiave'}</small>
         {c ? <span className="ng-riga">
           <button type="button" aria-pressed={c.accesa} disabled={lavoro === s.id} onClick={() => fai(s.id, 'centralino.cambia', { codice: c.codice, accesa: !c.accesa })}>{c.accesa ? 'Accesa' : 'Spenta'}</button>
           <button type="button" disabled={lavoro === s.id} onClick={() => fai(s.id, 'centralino.prova', { codice: c.codice })}>Prova</button>
           {c.ultimoEsito && <small className="ng-tenue">{c.ultimoEsito}</small>}
-        </span> : <form className="ng-riga" onSubmit={(e) => { e.preventDefault(); fai(s.id, 'centralino.collega', { servizio: s.id, spine: [spina], ...(s.chiedeChiave ? { chiave: chiavi[s.id] ?? '' } : {}) }) }}>
+        </span> : <form className="ng-riga" onSubmit={(e) => { e.preventDefault(); fai(s.id, 'centralino.collega', { servizio: s.id, spine: [spina], ...(s.chiedeChiave ? { chiave: chiavi[s.id] ?? '' } : {}), ...(s.tipo === 'locale' && !s.indirizzo ? { indirizzo: cartelle[s.id] ?? '' } : {}) }) }}>
           {s.chiedeChiave && <input type="password" autoComplete="off" spellCheck={false} placeholder="Incolla qui la chiave" value={chiavi[s.id] ?? ''} onChange={(e) => setChiavi({ ...chiavi, [s.id]: e.target.value })} />}
-          <button type="submit" disabled={lavoro === s.id || (s.chiedeChiave && !chiavi[s.id]?.trim())}>Collega e accendi</button>
+          {s.tipo === 'locale' && !s.indirizzo && <input placeholder="Cartella sul PC, es. D:\\DOUNGEON MASTER\\Librerie\\suoni" value={cartelle[s.id] ?? ''} onChange={(e) => setCartelle({ ...cartelle, [s.id]: e.target.value })} />}
+          <button type="submit" disabled={lavoro === s.id || (s.chiedeChiave && !chiavi[s.id]?.trim()) || (s.tipo === 'locale' && !s.indirizzo && !cartelle[s.id]?.trim())}>Collega e accendi</button>
         </form>}
         {!c && dove && <small className="ng-tenue">Per la chiave: <a href={dove.url} target="_blank" rel="noopener">{dove.url}</a>. {dove.passi} La chiave va nella cassaforte del programma e non si vede più.</small>}
       </div>

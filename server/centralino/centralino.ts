@@ -93,7 +93,7 @@ export function collega(l: LuogoCentralino, d: { servizio?: unknown; nome?: unkn
   const s = trovaServizio(l, d.servizio)
   const voci = leggiConnessioni(l)
   const spine = spineValide(s, d.spine)
-  const indirizzo = s.tipo === 'locale' ? indirizzoValido(d.indirizzo ?? s.indirizzo) : s.leggiIndirizzo ? s.leggiIndirizzo(d.indirizzo) : null
+  const indirizzo = s.leggiIndirizzo ? s.leggiIndirizzo(d.indirizzo ?? s.indirizzo) : s.tipo === 'locale' ? indirizzoValido(d.indirizzo ?? s.indirizzo) : null
   const valore = s.chiedeChiave ? testoChiave(d.chiave) : null
   const codice = nuovoCodice('cn', voci.map((v) => v.codice))
   const nome = String(d.nome ?? '').trim() || s.nome

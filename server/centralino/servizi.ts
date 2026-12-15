@@ -5,6 +5,7 @@
 import { Errore } from '../azioni/catalogo.ts'
 import type { Servizio, Spina } from '../../condiviso/tipi.ts'
 import { emailValida, parla, serverDi, type Mail } from './smtp.ts'
+import { librerie } from './librerie.ts'
 
 export interface Chiamata { parole: string; spina: Spina; chiave: string | null; indirizzo: string | null; fetch: typeof fetch; segnale: AbortSignal }
 /** Un risultato come lo scrive il servizio, prima del filtro delle licenze. */
@@ -13,7 +14,7 @@ export interface DefServizio extends Omit<Servizio, 'cerca'> {
   cerca?(c: Chiamata): Promise<RisultatoGrezzo[]>
   /** Risponde con una riga su com'è andata, o lancia un errore. */
   prova(c: Chiamata): Promise<string>
-  /** Per i servizi online che vogliono un indirizzo (la posta: l'email del master): lo controlla e lo rende pulito. */
+  /** Per i servizi con un indirizzo speciale (la posta: l'email del master; le librerie: una cartella): lo controlla e lo rende pulito. */
   leggiIndirizzo?(x: unknown): string
   /** La spina della posta: spedisce una mail. */
   invia?(c: Chiamata, mail: Mail): Promise<string>
@@ -109,4 +110,4 @@ const posta: DefServizio = {
   invia: (c, mail) => parla(serverDellaPosta(c), (c.indirizzo ?? '').split(/\s+/)[0], c.chiave ?? '', mail),
 }
 
-export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta].map((s) => [s.id, s]))
+export const SERVIZI: ReadonlyMap<string, DefServizio> = new Map([freesound, openverse, polyhaven, forge, posta, librerie].map((s) => [s.id, s]))

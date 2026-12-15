@@ -1,66 +1,46 @@
-// L'ANAGRAFE COMUNE DEGLI ASSET (specs/010): codici fissi, cartelle dal nome dell'export, indice, revisione, crediti, censimento.
-import { test, after } from 'node:test'
+// Le librerie scaricate (specs/008-editor-suono): lettura degli SFZ, indice, ricerca e file da servire.
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { esegui } from '../server/azioni/indice.ts'
-import { chiudiLibrerie } from '../server/librerie/anagrafe.ts'
-import type { Asset, RiepilogoCensimento, SchedaLibreria } from '../condiviso/tipi.ts'
+import { tmpdir } from 'node:os'
+import { leggiSfz, notaSfz, cercaNellIndice, fileDaServire, librerie, type VoceIndice } from '../server/centralino/librerie.ts'
 
-const radice = mkdtempSync(join(tmpdir(), 'ng-librerie-'))
-after(() => { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) })
-const fai = async <T>(nome: string, dati: Record<string, unknown> = {}) => await esegui({ dati: radice }, nome, dati) as T
-
-test('scheda di variante, asset col codice fisso e cartella dal nome dell\'export', async () => {
-  const sc = await fai<SchedaLibreria>('libreria.scheda.crea', { libreria: 'superfici', nome: 'Assi di legno', assi: [{ nome: 'tinta', valori: ['miele', 'scura'] }, { nome: 'stato', valori: ['pulite', 'rotte'] }] })
-  assert.match(sc.codice, /^sv-[0-9A-Z]{4}$/); assert.equal(sc.cartella, 'superfici/assi-di-legno')
-  await assert.rejects(fai('libreria.scheda.crea', { libreria: 'superfici', nome: 'assi di legno' }), /già la scheda/)
-  const a = await fai<Asset>('asset.registra', { libreria: 'superfici', scheda: sc.codice, nome: 'Miele pulite A', estensione: 'webp', valori: { tinta: 'miele', stato: 'pulite' }, tag: ['Interno', 'taverna'], origine: 'vecchio', fonte: 'aa98a749' })
-  assert.match(a.codice, /^su-[0-9A-Z]{4}$/)
-  assert.deepEqual([a.cartella, a.nome, a.tag, a.revisione.stato], ['superfici/assi-di-legno', 'miele-pulite-a', ['interno', 'taverna'], 'in revisione'])
-  await assert.rejects(fai('asset.registra', { libreria: 'superfici', scheda: sc.codice, nome: 'miele-pulite-a', estensione: 'webp' }), /C'è già/)
-  await assert.rejects(fai('asset.registra', { libreria: 'superfici', scheda: sc.codice, nome: 'x', estensione: 'webp', valori: { tinta: 'blu' } }), /non è un valore/)
-  await assert.rejects(fai('asset.registra', { libreria: 'superfici', nome: 'x', estensione: 'webp', origine: 'vecchio' }), /fonte/)
-  // rinominare e spostare non cambia il codice; l'indice risponde dal percorso
-  const b = await fai<Asset>('asset.cambia', { codice: a.codice, nome: 'superfici/legno/miele-chiara-a' })
-  assert.deepEqual([b.codice, b.cartella, b.nome], [a.codice, 'superfici/legno', 'miele-chiara-a'])
-  assert.equal((await fai<Asset>('asset.leggi', { percorso: 'superfici/legno/miele-chiara-a' })).codice, a.codice)
-  await assert.rejects(fai('asset.leggi', { percorso: 'superfici/assi-di-legno/miele-pulite-a' }), /Nessun asset/)
-  // togliere un valore dagli assi lo toglie dagli asset
-  await fai('libreria.scheda.assi', { codice: sc.codice, assi: [{ nome: 'tinta', valori: ['scura'] }, { nome: 'stato', valori: ['pulite', 'rotte'] }] })
-  assert.deepEqual((await fai<Asset>('asset.leggi', { codice: a.codice })).valori, { stato: 'pulite' })
-  // riaprendo il file l'indice si riempie da capo con gli stessi dati
-  chiudiLibrerie()
-  assert.equal((await fai<Asset>('asset.leggi', { codice: a.codice })).nome, 'miele-chiara-a')
-  assert.equal((await fai<SchedaLibreria[]>('libreria.schede', { libreria: 'superfici' })).length, 1)
+test('le note SFZ si leggono in numero o per nome', () => {
+  assert.equal(notaSfz('60'), 60); assert.equal(notaSfz('c4'), 60); assert.equal(notaSfz('C#4'), 61); assert.equal(notaSfz('db4'), 61); assert.equal(notaSfz('a0'), 21)
+  assert.equal(notaSfz('boh'), null)
 })
 
-test('revisione coi voti: dieci voti decidono, 5 a 5 è pareggio, il master decide sempre; bocciati fuori da elenco e crediti', async () => {
-  const credito = { autore: 'Qualcuno', titolo: 'Planks', fonte: 'https://esempio/x', licenza: 'CC0', servizio: 'polyhaven', id: 'x' }
-  await assert.rejects(fai('asset.registra', { libreria: 'superfici', nome: 'pietra/esterna', estensione: 'webp', origine: 'esterno', credito: { ...credito, licenza: 'CC BY-NC' } }), /Licenza non ammessa/)
-  const p = await fai<Asset>('asset.registra', { libreria: 'superfici', nome: 'pietra/esterna', estensione: 'webp', origine: 'esterno', credito })
-  for (let i = 0; i < 5; i++) await fai('asset.vota', { codice: p.codice, voto: 'si' })
-  for (let i = 0; i < 4; i++) await fai('asset.vota', { codice: p.codice, voto: 'no', motivo: 'giunture visibili' })
-  const pari = await fai<Asset>('asset.vota', { codice: p.codice, voto: 'no' })
-  assert.equal(pari.revisione.stato, 'pareggio'); assert.equal(pari.revisione.motivi.length, 4)
-  await assert.rejects(fai('asset.vota', { codice: p.codice, voto: 'si' }), /decide il master/)
-  assert.equal((await fai<{ codice: string }[]>('asset.crediti', { libreria: 'superfici' })).length, 1)
-  await fai('asset.decidi', { codice: p.codice, esito: 'bocciato' })
-  assert.equal((await fai<unknown[]>('asset.crediti')).length, 0)
-  assert.ok(!(await fai<Asset[]>('asset.elenco', { libreria: 'superfici' })).some((x) => x.codice === p.codice))
-  assert.equal((await fai<Asset[]>('asset.elenco', { libreria: 'superfici', stato: 'bocciato' })).length, 1)
-  const di = await fai<Asset>('asset.decidi', { codice: p.codice, esito: 'in revisione' })
-  assert.deepEqual(di.revisione, { stato: 'in revisione', si: 0, no: 0, motivi: [] })
+test('un SFZ con control, gruppi, define e include dà le regioni con il percorso vero', () => {
+  const d = mkdtempSync(join(tmpdir(), 'sfz-'))
+  mkdirSync(join(d, 'Samples'))
+  writeFileSync(join(d, 'comune.sfz'), '<group> lovel=1 hivel=127 // commento\n')
+  writeFileSync(join(d, 'violino.sfz'), [
+    '#define $VEL 90', '<control> default_path=Samples\\', '#include "comune.sfz"',
+    '<group> hivel=$VEL', '<region> sample=Vln C4 p.wav pitch_keycenter=c4 lokey=58 hikey=61',
+    '<region> sample=Vln E4.wav key=64 seq_position=2', '/* <region> sample=via.wav */',
+  ].join('\n'))
+  const r = leggiSfz(join(d, 'violino.sfz'))
+  assert.equal(r.length, 2)
+  assert.equal(r[0].sample, join(d, 'Samples', 'Vln C4 p.wav'))
+  assert.deepEqual([r[0].nota, r[0].da, r[0].a, r[0].velA], [60, 58, 61, 90])
+  assert.deepEqual([r[1].nota, r[1].seq], [64, 2])
 })
 
-test('il censimento tiene ciò che resta fuori, una volta per fonte, con il riepilogo', async () => {
-  await fai('asset.escludi', { libreria: 'superfici', fonte: '925eb749', nome: 'assi bruciate A', motivo: 'qualità bassa' })
-  await fai('asset.escludi', { libreria: 'superfici', fonte: '78493c9e', nome: 'assi bruciate B', motivo: 'doppione' })
-  await fai('asset.escludi', { libreria: 'superfici', fonte: '78493c9e', nome: 'assi bruciate B', motivo: 'qualità bassa' })
-  await assert.rejects(fai('asset.escludi', { libreria: 'superfici', fonte: 'x', nome: 'y' }), /motivo/)
-  const c = await fai<RiepilogoCensimento>('asset.censimento', { libreria: 'superfici' })
-  assert.equal(c.voci.length, 2); assert.deepEqual(c.perMotivo, { 'qualità bassa': 2 }); assert.deepEqual(c.perScheda, { 'senza scheda': 2 })
-  assert.equal(c.entrati, 1)
-  await assert.rejects(fai('asset.elenco', { libreria: 'suoni' }), /Libreria sconosciuta/)
+test('la ricerca nell\'indice premia chi ha più parole, e si serve solo audio dentro la cartella', async () => {
+  const voci: VoceIndice[] = [
+    { id: 'vsco/violin/C4.wav', titolo: 'Violin Sus · Do4', autore: 'Versilian', licenza: 'CC0', fonte: 'https://x', tag: ['violin', 'sus'], pacchetto: 'VSCO-2', strumento: 'Violin Sus', nota: 60 },
+    { id: 'vsco/viola/C4.wav', titolo: 'Viola Sus · Do4', autore: 'Versilian', licenza: 'CC0', fonte: 'https://x', tag: ['viola', 'sus'], pacchetto: 'VSCO-2', strumento: 'Viola Sus', nota: 60 },
+  ]
+  const r = cercaNellIndice(voci, 'violin sus note')
+  assert.equal(r[0].id, 'vsco/violin/C4.wav')
+  assert.equal(r[0].anteprima, '/api/libreria?f=vsco%2Fviolin%2FC4.wav')
+  const d = mkdtempSync(join(tmpdir(), 'lib-'))
+  writeFileSync(join(d, 'a.wav'), ''); writeFileSync(join(d, 'b.txt'), '')
+  assert.equal(fileDaServire(d, 'a.wav'), join(d, 'a.wav'))
+  assert.equal(fileDaServire(d, 'b.txt'), null)
+  assert.equal(fileDaServire(d, '../a.wav'), null)
+  writeFileSync(join(d, 'indice-suoni.json'), JSON.stringify(voci))
+  assert.match(await librerie.prova({ parole: '', spina: 'suoni', chiave: null, indirizzo: d, fetch, segnale: new AbortController().signal }), /2 note in 1 pacchetti/)
+  assert.throws(() => librerie.leggiIndirizzo!('relativa/x'), /non trovata/)
 })
