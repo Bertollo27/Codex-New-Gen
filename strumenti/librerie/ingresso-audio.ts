@@ -50,7 +50,8 @@ function daCodexPrima(dir: string): Grezza[] {
     voci.push({
       file: join(dir, 'file', file), titolo: gruppo === 'musica' ? testo(v.nome) || chiave : `${chiave.replace(/-/g, ' ')} · ${testo(v.nome)}`, autore: testo(v.autore).replace(/\s*\(incompetech\.com\)/i, ''),
       licenza: testo(v.licenza), fonte: testo(v.link), tag: [chiave.replace(/-/g, ' '), ...(gruppo === 'musica' ? ['music'] : [])],
-      categoria: gruppo === 'musica' ? 'musica' : categoria.get(chiave) || null, id: file, servizio: 'Codex di prima',
+      // i suoni del Codex di prima (anche i sottofondi lunghi) sono effetti: senza categoria propria vanno in «ambiente»
+      categoria: gruppo === 'musica' ? 'musica' : categoria.get(chiave) || 'ambiente', id: file, servizio: 'Codex di prima',
     })
   }
   return voci
@@ -68,7 +69,12 @@ for (const g of grezze) {
   if (!existsSync(g.file) || !AUDIO.includes(extname(g.file).toLowerCase())) { conta['file mancante'] = (conta['file mancante'] ?? 0) + 1; continue }
   // l'id è l'impronta del contenuto: lo stesso audio con due nomi è un doppione
   const id = createHash('sha1').update(readFileSync(g.file)).digest('hex').slice(0, 16)
-  if (indice.some((v) => v.id === id && v.servizio === g.servizio && v.idFonte === g.id)) continue
+  const gia = indice.find((v) => v.id === id && v.servizio === g.servizio && v.idFonte === g.id)
+  if (gia) {
+    // già caricata: se Nico non l'ha ancora decisa si aggiornano categoria e proposta (regole migliorate nel frattempo)
+    if (!gia.decisione) { gia.categoria = g.categoria; gia.proposta = proposta(g, gia.durata) }
+    continue
+  }
   const doppione = perImpronta.get(id) ?? null
   let m: AnalisiAudio | null = null, errore = ''
   try { m = await analizzaAudio(g.file) } catch (e) { errore = (e as Error).message }

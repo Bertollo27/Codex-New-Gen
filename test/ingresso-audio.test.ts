@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { esegui } from '../server/azioni/indice.ts'
 import { chiudiLibrerie } from '../server/librerie/anagrafe.ts'
+import { proposta } from '../server/librerie/ingresso-audio.ts'
 import type { IngressoAudio } from '../condiviso/tipi.ts'
 
 test('ingresso audio: scrematura, ascolto, tieni come brano o effetto, scarta col motivo nel censimento', async () => {
@@ -49,4 +50,10 @@ test('ingresso audio: scrematura, ascolto, tieni come brano o effetto, scarta co
     assert.match(x.decise.find((v) => v.id === porta)!.decisione!.codice!, /^es-/)
     await assert.rejects(() => fai('ingresso.decidi', { id: porta, come: 'brano' }), /già stato deciso/)
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
+})
+
+test('ingresso audio: un sottofondo lungo con la sua categoria si propone come effetto, la musica come brano', () => {
+  assert.equal(proposta({ titolo: 'gabbiani · harbour', tag: ['gabbiani'], categoria: 'ambiente' }, 134), 'effetto')
+  assert.equal(proposta({ titolo: 'Celtic Impulse', tag: ['music'], categoria: 'musica' }, 150), 'brano')
+  assert.equal(proposta({ titolo: 'registrazione', tag: [], categoria: null }, 134), 'brano')
 })
