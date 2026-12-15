@@ -1,0 +1,433 @@
+{
+ "codice": "ms-0004",
+ "nome": "Legno lavorato",
+ "ricetta": "legno",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "lungo il lato più lungo del pezzo",
+  "ripetibile": true,
+  "note": "metri veri sulle coordinate del pezzo: il disegno gira con l'oggetto"
+ },
+ "dove": {
+  "tipo": [
+   "tavolo",
+   "sedia",
+   "panca",
+   "letto",
+   "armadio",
+   "scaffale",
+   "cassa",
+   "botte",
+   "porta",
+   "finestra"
+  ],
+  "materiale": [
+   "legno chiaro",
+   "legno scuro"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "taglio",
+   "valori": [
+    {
+     "codice": "mv-0048",
+     "nome": "massello",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tipo": [
+       "tavolo",
+       "sedia",
+       "panca",
+       "letto",
+       "armadio",
+       "scaffale",
+       "finestra"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0049",
+     "nome": "tavole",
+     "cambia": [
+      "misura"
+     ],
+     "dove": {
+      "tipo": [
+       "porta",
+       "cassa",
+       "armadio",
+       "scaffale",
+       "panca",
+       "letto"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0050",
+     "nome": "doghe",
+     "cambia": [
+      "misura",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "botte"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0051",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione"
+      ],
+      "ordine": [
+       "curato",
+       "vissuto"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0052",
+     "nome": "consumato",
+     "cambia": [
+      "rilievo leggero",
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ],
+      "ordine": [
+       "vissuto",
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0053",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ],
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0054",
+     "nome": "bruciato",
+     "cambia": [
+      "rilievo suo",
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0055",
+     "nome": "miele",
+     "base": true,
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno chiaro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0056",
+     "nome": "chiara",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno chiaro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0057",
+     "nome": "grigia",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ],
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0058",
+     "nome": "scura",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno scuro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0059",
+     "nome": "rossiccia",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno scuro"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "finitura",
+   "valori": [
+    {
+     "codice": "mv-0060",
+     "nome": "grezza",
+     "cambia": [
+      "ruvidezza",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "ceto": [
+       "povero"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0061",
+     "nome": "piallata",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0062",
+     "nome": "cerata",
+     "cambia": [
+      "lucido",
+      "ruvidezza",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "ceto": [
+       "ricco"
+      ],
+      "ambiente": [
+       "interno"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "vernice",
+   "valori": [
+    {
+     "codice": "mv-0063",
+     "nome": "nessuna",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tinta": [
+       "nessuna"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0064",
+     "nome": "rossa",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "tinta": [
+       "rosso"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0065",
+     "nome": "verde",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "tinta": [
+       "verde"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0066",
+     "nome": "azzurra",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "tinta": [
+       "blu"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0067",
+     "nome": "bianca",
+     "cambia": [
+      "strato sopra"
+     ],
+     "dove": {
+      "tinta": [
+       "bianco"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "vernice": [
+     "rossa",
+     "verde",
+     "azzurra",
+     "bianca"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "la vernice brucia per prima: sul bruciato non resta"
+  },
+  {
+   "se": {
+    "finitura": [
+     "cerata"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "rotto",
+     "bruciato"
+    ]
+   },
+   "perche": "la cera non sopravvive a crolli e fuoco"
+  },
+  {
+   "se": {
+    "tinta": [
+     "grigia"
+    ]
+   },
+   "con": {
+    "finitura": [
+     "cerata"
+    ]
+   },
+   "perche": "il legno ingrigito dal tempo non è cerato"
+  },
+  {
+   "se": {
+    "vernice": [
+     "rossa",
+     "verde",
+     "azzurra",
+     "bianca"
+    ]
+   },
+   "con": {
+    "taglio": [
+     "doghe"
+    ]
+   },
+   "perche": "le botti non si dipingono"
+  },
+  {
+   "se": {
+    "vernice": [
+     "rossa",
+     "verde",
+     "azzurra",
+     "bianca"
+    ]
+   },
+   "con": {
+    "finitura": [
+     "cerata"
+    ]
+   },
+   "perche": "si cera il legno a vista, non quello dipinto"
+  }
+ ],
+ "sa_fare": {
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "codice": "ms-0005",
+ "nome": "Travi e tronchi",
+ "ricetta": "tronchi",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": {
+  "mondo": [
+   "medievale"
+  ],
+  "resa": [
+   "disegno"
+  ]
+ },
+ "misura": {
+  "verso": "tutti",
+  "venatura": "lungo il lato più lungo del pezzo",
+  "ripetibile": true,
+  "note": "metri veri sulle coordinate del pezzo"
+ },
+ "dove": {
+  "tipo": [
+   "albero",
+   "tronco",
+   "trave",
+   "palo"
+  ],
+  "materiale": [
+   "legno chiaro",
+   "legno scuro"
+  ]
+ },
+ "assi": [
+  {
+   "nome": "forma",
+   "valori": [
+    {
+     "codice": "mv-0068",
+     "nome": "trave squadrata",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "tipo": [
+       "trave"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0069",
+     "nome": "palo tondo",
+     "cambia": [
+      "rilievo leggero"
+     ],
+     "dove": {
+      "tipo": [
+       "palo",
+       "trave"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0070",
+     "nome": "tronco con corteccia",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "tipo": [
+       "albero",
+       "tronco",
+       "palo"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "rilievo",
+   "valori": [
+    {
+     "codice": "mv-0071",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "condizione": [
+       "integro",
+       "in ricostruzione",
+       "trascurato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0072",
+     "nome": "consumato",
+     "cambia": [
+      "rilievo leggero",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "integro",
+       "trascurato",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0073",
+     "nome": "rotto",
+     "cambia": [
+      "rilievo suo",
+      "colore"
+     ],
+     "dove": {
+      "condizione": [
+       "abbandonato",
+       "in rovina"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0074",
+     "nome": "bruciato",
+     "cambia": [
+      "rilievo suo",
+      "colore",
+      "ruvidezza"
+     ],
+     "dove": {
+      "condizione": [
+       "bruciato"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "tinta",
+   "valori": [
+    {
+     "codice": "mv-0075",
+     "nome": "scura",
+     "base": true,
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno scuro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0076",
+     "nome": "chiara",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "materiale": [
+       "legno chiaro"
+      ]
+     }
+    },
+    {
+     "codice": "mv-0077",
+     "nome": "grigia",
+     "cambia": [
+      "colore"
+     ],
+     "dove": {
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "muschio",
+   "valori": [
+    {
+     "codice": "mv-0078",
+     "nome": "nessuno",
+     "base": true,
+     "cambia": [],
+     "dove": {}
+    },
+    {
+     "codice": "mv-0079",
+     "nome": "muschio",
+     "cambia": [
+      "strato sopra",
+      "rilievo leggero"
+     ],
+     "dove": {
+      "ambiente": [
+       "esterno"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "muschio": [
+     "muschio"
+    ]
+   },
+   "con": {
+    "rilievo": [
+     "bruciato"
+    ]
+   },
+   "perche": "il muschio non cresce sul carbone"
+  },
+  {
+   "se": {
+    "forma": [
+     "trave squadrata"
+    ]
+   },
+   "con": {
+    "muschio": [
+     "muschio"
+    ]
+   },
+   "perche": "le travi lavorate stanno sotto un tetto: il muschio va sui pali e sugli alberi"
+  }
+ ],
+ "sa_fare": {
+  "forma": [
+   "tronco con corteccia"
+  ],
+  "rilievo": [
+   "integro",
+   "consumato",
+   "rotto",
+   "bruciato"
+  ]
+ }
+}

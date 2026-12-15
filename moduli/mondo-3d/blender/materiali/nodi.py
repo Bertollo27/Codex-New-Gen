@@ -39,15 +39,41 @@ def materiale(nome):
     return m, n, L, mat, vec, soglia, rumore, misto
 
 def coordinate(n, L, mat):
-    """Il vettore (u, v, 0) in metri sulla faccia, e u, v separati."""
+    """Il vettore (u, v, 0) in metri sulla faccia, e u, v separati.
+    Superfici del luogo (pavimenti, muri, tetti, scale): coordinate del MONDO, così il disegno continua da una forma
+    all'altra. Oggetti (tavolo, botte, porta…): la cottura scrive sull'oggetto ng_oggetto = 1, ng_dim (misure in metri)
+    e ng_tondo (1 per cilindri, coni, sfere); il disegno segue il PEZZO, ruotato con lui, e u corre lungo il suo lato
+    più lungo (la venatura lungo la gamba, le doghe intorno alla botte)."""
+    def tra(t, a, b): return mat('ADD', a, mat('MULTIPLY', mat('SUBTRACT', b, a), t))     # a se t = 0, b se t = 1
     geo = n('ShaderNodeNewGeometry')
     p = n('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], p.inputs[0])
     q = n('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], q.inputs[0])
     in_piedi = mat('LESS_THAN', mat('ABSOLUTE', q.outputs[2]), 0.5)
     # sui muri: lungo il muro (x se guarda a nord o a sud, y se guarda a est o a ovest) e l'altezza
     lungo = mat('ADD', mat('MULTIPLY', p.outputs[0], mat('ABSOLUTE', q.outputs[1])), mat('MULTIPLY', p.outputs[1], mat('ABSOLUTE', q.outputs[0])))
-    u = mat('ADD', mat('MULTIPLY', p.outputs[0], mat('SUBTRACT', 1.0, in_piedi)), mat('MULTIPLY', lungo, in_piedi))
-    v = mat('ADD', mat('MULTIPLY', p.outputs[1], mat('SUBTRACT', 1.0, in_piedi)), mat('MULTIPLY', p.outputs[2], in_piedi))
+    u = tra(in_piedi, p.outputs[0], lungo)
+    v = tra(in_piedi, p.outputs[1], p.outputs[2])
+    # sull'oggetto: coordinate e normale del pezzo, in metri
+    att = lambda nome: (lambda x: (setattr(x, 'attribute_type', 'OBJECT'), setattr(x, 'attribute_name', nome), x)[2])(n('ShaderNodeAttribute'))
+    oggetto, tondo = att('ng_oggetto').outputs['Factor'], att('ng_tondo').outputs['Factor']
+    d = n('ShaderNodeSeparateXYZ'); L(att('ng_dim').outputs['Vector'], d.inputs[0])
+    tc = n('ShaderNodeTexCoord')
+    lp = n('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], lp.inputs[0])
+    ln = n('ShaderNodeSeparateXYZ'); L(tc.outputs['Normal'], ln.inputs[0])
+    lx, ly, lz = (mat('MULTIPLY', lp.outputs[i], d.outputs[i]) for i in range(3))
+    nx, ny = mat('ABSOLUTE', ln.outputs[0]), mat('ABSOLUTE', ln.outputs[1])
+    l_piedi = mat('LESS_THAN', mat('ABSOLUTE', ln.outputs[2]), 0.5)
+    # in piano: u lungo il lato più lungo
+    x_lungo = mat('GREATER_THAN', d.outputs[0], mat('SUBTRACT', d.outputs[1], 0.0001))
+    hu, hv = tra(x_lungo, ly, lx), tra(x_lungo, lx, ly)
+    # in piedi: il giro (sui tondi l'arco, sui blocchi il lato) e l'altezza; u lungo il più lungo dei due
+    raggio = mat('MULTIPLY', mat('ADD', d.outputs[0], d.outputs[1]), 0.25)
+    giro = tra(tondo, mat('ADD', mat('MULTIPLY', lx, ny), mat('MULTIPLY', ly, nx)), mat('MULTIPLY', mat('ARCTAN2', ly, lx), raggio))
+    largo = tra(tondo, mat('ADD', mat('MULTIPLY', d.outputs[0], ny), mat('MULTIPLY', d.outputs[1], nx)), mat('MULTIPLY', raggio, 6.2832))
+    g_lungo = mat('GREATER_THAN', largo, d.outputs[2])
+    vu, vv = tra(g_lungo, lz, giro), tra(g_lungo, giro, lz)
+    u = tra(oggetto, u, tra(l_piedi, hu, vu))
+    v = tra(oggetto, v, tra(l_piedi, hv, vv))
     c = n('ShaderNodeCombineXYZ'); L(u, c.inputs[0]); L(v, c.inputs[1])
     return c.outputs[0], u, v
 
