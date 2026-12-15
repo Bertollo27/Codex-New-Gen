@@ -77,10 +77,13 @@ def coordinate(n, L, mat):
     c = n('ShaderNodeCombineXYZ'); L(u, c.inputs[0]); L(v, c.inputs[1])
     return c.outputs[0], u, v
 
-def chiudi(n, L, colore, ruvido, alt, forza=0.6, distanza=0.004):
-    """Colore, ruvidezza e rilievo nel materiale; l'altezza esce anche come AOV «rilievo» per i campioni."""
+def chiudi(n, L, colore, ruvido, alt, forza=0.6, distanza=0.004, metallo=None):
+    """Colore, ruvidezza e rilievo nel materiale; l'altezza esce anche come AOV «rilievo» per i campioni.
+    metallo: quanto è metallo (0-1, un numero o un'uscita), per i metalli; dove la ruggine copre torna 0."""
     out = n('ShaderNodeOutputMaterial'); bsdf = n('ShaderNodeBsdfPrincipled'); L(bsdf.outputs[0], out.inputs[0])
     L(colore, bsdf.inputs['Base Color']); L(ruvido, bsdf.inputs['Roughness'])
+    if metallo is not None:
+        L(metallo, bsdf.inputs['Metallic']) if not isinstance(metallo, (int, float)) else setattr(bsdf.inputs['Metallic'], 'default_value', metallo)
     aov = n('ShaderNodeOutputAOV'); aov.aov_name = 'rilievo'; L(alt, aov.inputs['Value'])
     bump = n('ShaderNodeBump'); bump.inputs['Strength'].default_value = forza; bump.inputs['Distance'].default_value = distanza
     L(alt, bump.inputs['Height']); L(bump.outputs[0], bsdf.inputs['Normal'])
