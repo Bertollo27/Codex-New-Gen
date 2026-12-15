@@ -12,9 +12,9 @@ export default function Partitura({ indirizzo }: { indirizzo: string }) {
     if (!box.current) return
     box.current.innerHTML = ''
     setStato('carico')
-    const osmd = new OpenSheetMusicDisplay(box.current, { autoResize: true, backend: 'svg', drawTitle: true, drawPartNames: true, drawingParameters: 'compacttight' })
+    const osmd = new OpenSheetMusicDisplay(box.current, { autoResize: true, backend: 'svg', drawTitle: false, drawPartNames: true, drawingParameters: 'compacttight' })
     let vivo = true
-    osmd.load(indirizzo).then(() => { if (vivo) { osmd.render(); setStato('pronta') } }, () => { if (vivo) setStato('errore') })
+    osmd.load(indirizzo).then(() => { if (vivo) { osmd.zoom = 0.6; osmd.render(); setStato('pronta') } }, () => { if (vivo) setStato('errore') })
     return () => { vivo = false; osmd.clear() }
   }, [indirizzo])
   return <div className="su-partitura">
