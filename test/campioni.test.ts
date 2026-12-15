@@ -41,15 +41,27 @@ test('le note di uno strumento passano dalla filiera: stonata, volume diverso, b
     assert.equal(di(69).passi[1].esito, 'ok', di(69).passi[1].righe.join(' | '))
     assert.ok(di(69).passi[1].righe.some((x) => /intonata/.test(x)))
     assert.equal(di(72).passi[1].esito, 'no'); assert.ok(di(72).passi[1].righe.some((x) => /stonata/.test(x)))
-    assert.notEqual(di(74).passi[1].esito, 'ok'); assert.ok(di(74).passi[1].righe.some((x) => /rispetto alle altre note/.test(x)))
+    assert.notEqual(di(74).passi[1].esito, 'ok'); assert.ok(di(74).passi[1].righe.some((x) => /rispetto alle note vicine/.test(x)))
     assert.equal(di(76).asset.revisione.stato, 'bocciato')
     assert.equal(`${di(69).asset.cartella}/${di(69).asset.nome}`, 'campioni/violino/la4')
     assert.match(di(69).asset.codice, /^ca-[0-9A-Z]{4}$/)
     assert.ok(di(69).asset.tag.includes('archi') && di(69).asset.tag.includes('tenuto'))
     assert.ok(existsSync(join(dati, 'librerie', 'campioni', 'violino', 'la4.wav')))
     assert.ok(existsSync(join(dati, 'librerie', 'campioni', 'violino', 'la4.filiera.json')))
-    // si può rilanciare: le note già passate si saltano
+    assert.ok(di(76).passi[1].righe.some((x) => /già bocciata/.test(x)), 'una bocciata non si analizza')
+    // si può rilanciare: le note già passate si saltano; con rifai si rimisurano, il codice resta
     assert.equal((await accogliStrumento(dati, { nome: 'Violino', famiglia: 'archi' }, note)).length, 0)
+    const rifatte = await accogliStrumento(dati, { nome: 'Violino', famiglia: 'archi' }, note, true)
+    assert.equal(rifatte.find((x) => x.nota === 69)!.asset.codice, di(69).asset.codice)
     assert.equal(elenco(librerie(dati), { libreria: 'campioni' }).length, 4)
+    // lo stesso file in un altro strumento è un altro asset (il clavicembalo che era finito nell'Arpa)
+    const altro = await accogliStrumento(dati, { nome: 'Viola', famiglia: 'archi' }, [note[0]])
+    assert.equal(altro.length, 1); assert.equal(altro[0].asset.cartella, 'campioni/viola')
+    // un'ottava sotto (l'armonico che la misura prende nelle note basse) non è una stonatura
+    const ottava = await accogliStrumento(dati, { nome: 'Violoncello', famiglia: 'archi' }, [nota('a3', 57, 440, -14)])
+    assert.equal(ottava[0].passi[1].esito, 'ok', ottava[0].passi[1].righe.join(' | '))
+    // le campane non si misurano in altezza
+    const campane = await accogliStrumento(dati, { nome: 'Campane tubolari', famiglia: 'percussioni' }, [nota('c5b', 72, 554.37, -14)])
+    assert.ok(campane[0].passi[1].righe.some((x) => /altezza non misurata/.test(x)))
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
 })

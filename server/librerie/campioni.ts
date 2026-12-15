@@ -23,7 +23,9 @@ const SEGNO: Record<EsitoPasso, string> = { ok: '✓', dubbio: '?', no: '✗' }
 const peggiore = (e: EsitoPasso[]): EsitoPasso => e.includes('no') ? 'no' : e.includes('dubbio') ? 'dubbio' : 'ok'
 
 /** Le soglie dei campioni: centesimi di semitono e decibel. */
-export const SOGLIE_CAMPIONI = { centOk: 25, centNo: 50, volumeDubbio: 6, volumeNo: 12, attacco: 0.08 }
+export const SOGLIE_CAMPIONI = { centOk: 25, centNo: 50, volumeDubbio: 6, volumeNo: 12, attacco: 0.08, coda: 1.5 }
+/** Strumenti dal suono non armonico (o che suonano in un'altra ottava): l'altezza non si misura. */
+const SENZA_ALTEZZA = /timpan|campan|glock|tamb|darbuka|cornice/i
 /** La LISTA CHIUSA dei tag dei campioni. */
 export const LISTA_TAG = ['archi', 'legni', 'ottoni', 'percussioni', 'pizzico', 'tastiere', 'tenuto', 'pizzicato', 'staccato', 'tremolo', 'vibrato', 'piano', 'mezzo forte', 'forte'] as const
 const ARTICOLAZIONI: [RegExp, string][] = [[/pizz/, 'pizzicato'], [/stac|spic|short/, 'staccato'], [/trem/, 'tremolo'], [/vib/, 'vibrato'], [/sus|sustain|long|arco|legato|ord/, 'tenuto']]
@@ -50,78 +52,96 @@ async function intonazione(file: string, nota: number, dopo: number): Promise<[E
   const { uscita } = await lancia('ffmpeg', ['-hide_banner', '-nostdin', '-v', 'error', '-ss', String(Math.max(0, dopo) + 0.08), '-t', '0.35', '-i', file, '-ac', '1', '-ar', String(sr), '-f', 'f32le', '-'])
   const x = new Float32Array(uscita.buffer, uscita.byteOffset, Math.floor(uscita.byteLength / 4))
   const hz = fondamentale(x, sr)
-  if (!hz) return ['dubbio', 'intonazione: nessuna nota chiara da misurare']
+  if (!hz) return ['ok', 'intonazione non misurabile: il suono non ha una nota chiara (si giudica a orecchio)']
   const atteso = 440 * 2 ** ((nota - 69) / 12)
   const cent = Math.round(1200 * Math.log2(hz / atteso))
   const ottave = Math.round(cent / 1200), resto = cent - ottave * 1200
-  if (ottave !== 0 && Math.abs(resto) <= SOGLIE_CAMPIONI.centNo) return ['dubbio', `intonazione: suona ${nomeNota(nota + 12 * ottave)} invece di ${nomeNota(nota)} (un'ottava ${ottave > 0 ? 'sopra' : 'sotto'}?)`]
-  if (ottave !== 0 || Math.abs(resto) > SOGLIE_CAMPIONI.centNo) return ['no', `stonata: ${Math.round(hz)} Hz, ${cent > 0 ? '+' : ''}${cent} centesimi da ${nomeNota(nota)}`]
-  return Math.abs(resto) > SOGLIE_CAMPIONI.centOk ? ['dubbio', `intonazione ${resto > 0 ? '+' : ''}${resto} centesimi: un po' ${resto > 0 ? 'crescente' : 'calante'}`] : ['ok', `intonata (${resto > 0 ? '+' : ''}${resto} centesimi)`]
+  // un'ottava sopra o sotto è quasi sempre la misura che prende un armonico (succede nelle note basse): conta il resto
+  const ottava = ottave !== 0 ? ', misurata all\'ottava' : ''
+  if (Math.abs(resto) > SOGLIE_CAMPIONI.centNo) return ['no', `stonata: ${Math.round(hz)} Hz, ${cent > 0 ? '+' : ''}${cent} centesimi da ${nomeNota(nota)}`]
+  return Math.abs(resto) > SOGLIE_CAMPIONI.centOk ? ['dubbio', `intonazione ${resto > 0 ? '+' : ''}${resto} centesimi: un po' ${resto > 0 ? 'crescente' : 'calante'}${ottava}`] : ['ok', `intonata (${resto > 0 ? '+' : ''}${resto} centesimi${ottava})`]
 }
 
 // ---------- la filiera di uno strumento ----------
 export interface NotaDaAccogliere { file: string; nota: number; credito: Credito; bocciata: boolean; pacchetto: string; sfz: string }
 export interface Accolta { nota: number; asset: Asset; passi: RigaPasso[] }
+const cartellaDi = (nome: string) => `${LIBRERIA}/${nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`
 
-/** Fa passare dalla filiera le note di uno strumento (insieme, per confrontare il volume fra le note). Le note già nell'anagrafe si saltano. */
-export async function accogliStrumento(dati: string, strumento: { nome: string; famiglia: FamigliaStrumento }, note: NotaDaAccogliere[]): Promise<Accolta[]> {
-  const lib = a.librerie(dati)
-  const gia = new Set([...a.elenco(lib, { libreria: LIBRERIA }), ...a.elenco(lib, { libreria: LIBRERIA, stato: 'bocciato' })].map((x) => x.fonte))
+/**
+ * Fa passare dalla filiera le note di uno strumento (insieme, per confrontare il volume fra note vicine). Lo stesso file
+ * può stare in due strumenti (due asset). Le note già passate si saltano; con rifai si rimisurano e i passi si riscrivono.
+ * Le note bocciate entrano bocciate, senza analisi.
+ */
+export async function accogliStrumento(dati: string, strumento: { nome: string; famiglia: FamigliaStrumento }, note: NotaDaAccogliere[], rifai = false): Promise<Accolta[]> {
+  const lib = a.librerie(dati), cartella = cartellaDi(strumento.nome)
+  const presenti = new Map([...a.elenco(lib, { libreria: LIBRERIA }), ...a.elenco(lib, { libreria: LIBRERIA, stato: 'bocciato' })]
+    .filter((x) => x.cartella === cartella).map((x) => [x.fonte, x]))
   const percussione = strumento.famiglia === 'percussioni'
-  const misure: { n: NotaDaAccogliere; m: AnalisiAudio | null; errore: string; tono: [EsitoPasso, string] | null }[] = []
+  const altezza = !SENZA_ALTEZZA.test(strumento.nome)
+  type Misura = { n: NotaDaAccogliere; gia: Asset | undefined; m: AnalisiAudio | null; errore: string; tono: [EsitoPasso, string] | null }
+  const misure: Misura[] = []
   for (const n of note) {
-    if (gia.has(`librerie:${n.credito.id}`) || !existsSync(n.file)) continue
+    const gia = presenti.get(`librerie:${n.credito.id}`)
+    if ((gia && !rifai) || !existsSync(n.file)) continue
+    if (n.bocciata) { misure.push({ n, gia, m: null, errore: '', tono: null }); continue }
     try {
       const m = await analizzaAudio(n.file)
-      // le campane, i timpani e le altre percussioni intonate si misurano; i tamburi no
-      const tono = percussione && !/campan|timpan|glock/i.test(strumento.nome) ? null : await intonazione(n.file, n.nota, m.silenzioInizio)
-      misure.push({ n, m, errore: '', tono })
-    } catch (e) { misure.push({ n, m: null, errore: (e as Error).message, tono: null }) }
+      misure.push({ n, gia, m, errore: '', tono: altezza ? await intonazione(n.file, n.nota, m.silenzioInizio) : null })
+    } catch (e) { misure.push({ n, gia, m: null, errore: (e as Error).message, tono: null }) }
   }
-  // il volume di riferimento: la mediana delle note dello strumento
-  const volumi = misure.map((x) => x.m?.lufs).filter((v): v is number => typeof v === 'number' && v > -70).sort((p, q) => p - q)
-  const mediana = volumi.length ? volumi[Math.floor(volumi.length / 2)] : null
+  // il volume di riferimento di una nota: la mediana delle note vicine (due sotto e due sopra), perché le note gravi e
+  // acute di uno strumento hanno per natura volumi diversi: si cerca la nota fuori posto, non la scala intera
+  const misurate = misure.filter((x) => typeof x.m?.lufs === 'number' && x.m.lufs > -70).sort((p, q) => p.n.nota - q.n.nota)
+  const riferimento = (x: Misura) => {
+    const i = misurate.indexOf(x), vicine = [...misurate.slice(Math.max(0, i - 2), i), ...misurate.slice(i + 1, i + 3)].map((y) => y.m!.lufs!).sort((p, q) => p - q)
+    return vicine.length >= 2 ? vicine[Math.floor(vicine.length / 2)] : null
+  }
   const fuori: Accolta[] = []
-  for (const { n, m, errore, tono } of misure) {
+  for (const x of misure) {
+    const { n, m, errore, tono } = x
     const fonte: RigaPasso = { passo: 'fonte', esito: 'ok', righe: [`${n.pacchetto}: «${n.sfz}», licenza ${n.credito.licenza} di ${n.credito.autore}`, `file ${n.credito.id} → ${strumento.nome}, nota ${nomeNota(n.nota)}`] }
     const r: [EsitoPasso, string][] = []
-    if (!m) r.push(['dubbio', `l'analizzatore non ha potuto misurare il file (${errore})`])
+    if (n.bocciata) r.push(['no', 'non analizzata: la nota era già bocciata'])
+    else if (!m) r.push(['dubbio', `l'analizzatore non ha potuto misurare il file (${errore})`])
     else {
-      // dall'analizzatore si tengono i controlli che valgono per un campione; il volume si giudica fra le note
-      for (const x of m.righe) if (!/LUFS/.test(x.testo)) r.push([x.esito, x.testo])
+      // dall'analizzatore si tengono i controlli che valgono per un campione; volume e coda si giudicano qui
+      for (const y of m.righe) if (!/LUFS|alla fine/.test(y.testo)) r.push([y.esito, y.testo])
       if (m.silenzioInizio > SOGLIE_CAMPIONI.attacco && m.silenzioInizio <= 0.3) r.push(['dubbio', `attacco in ritardo: ${m.silenzioInizio} s di silenzio prima della nota`])
-      if (m.lufs !== null && m.lufs > -70 && mediana !== null) {
-        const scarto = Math.round((m.lufs - mediana) * 10) / 10
-        r.push(Math.abs(scarto) > SOGLIE_CAMPIONI.volumeNo ? ['no', `volume ${m.lufs} LUFS: ${scarto > 0 ? '+' : ''}${scarto} dB rispetto alle altre note`]
-          : Math.abs(scarto) > SOGLIE_CAMPIONI.volumeDubbio ? ['dubbio', `volume ${m.lufs} LUFS: ${scarto > 0 ? '+' : ''}${scarto} dB rispetto alle altre note`] : ['ok', `volume ${m.lufs} LUFS, in linea con le altre note`])
+      // la coda che si spegne è normale in un campione: è un dubbio solo se il silenzio dopo è lungo
+      if (m.silenzioFine > SOGLIE_CAMPIONI.coda) r.push(['dubbio', `${m.silenzioFine} s di silenzio alla fine: da tagliare`])
+      const rif = riferimento(x)
+      if (m.lufs !== null && m.lufs > -70 && rif !== null) {
+        const scarto = Math.round((m.lufs - rif) * 10) / 10, testo = `volume ${m.lufs} LUFS: ${scarto > 0 ? '+' : ''}${scarto} dB rispetto alle note vicine`
+        r.push(Math.abs(scarto) > SOGLIE_CAMPIONI.volumeNo ? ['no', testo] : Math.abs(scarto) > SOGLIE_CAMPIONI.volumeDubbio ? ['dubbio', testo] : ['ok', `volume ${m.lufs} LUFS, in linea con le note vicine`])
       }
       if (tono) r.push(tono)
-      else if (!percussione) r.push(['dubbio', 'intonazione non misurata'])
+      else if (!altezza) r.push(['ok', 'altezza non misurata: suono non armonico o in un\'altra ottava (si giudica a orecchio)'])
     }
-    const analisi: RigaPasso = { passo: 'analisi', esito: peggiore(r.map((x) => x[0])), righe: r.map(([e, t]) => `${SEGNO[e]} ${t}`) }
+    const analisi: RigaPasso = { passo: 'analisi', esito: peggiore(r.map((y) => y[0])), righe: r.map(([e, t]) => `${SEGNO[e]} ${t}`) }
     const p = `${n.sfz} ${n.credito.id}`.toLowerCase()
     const articolazione = percussione ? null : ARTICOLAZIONI.find(([re]) => re.test(p))?.[1] ?? null
     const tag: [string, number][] = [[strumento.famiglia, 100], ['mezzo forte', 80]]
     if (articolazione) tag.push([articolazione, 85])
     else if (!percussione) tag.push(['tenuto', 60])
-    const passoTag: RigaPasso = { passo: 'tag', esito: tag.some(([, s]) => s < 70) ? 'dubbio' : 'ok', righe: [tag.map(([t, s]) => `${t} ${s}%`).join(' · '), ...tag.filter(([, s]) => s < 70).map(([t]) => `${t}: poco sicuro (l'SFZ non lo dice)`)] }
-    const estensione = extname(n.file).slice(1).toLowerCase()
-    let x: Asset | null = null
-    const base = `${strumento.nome}/${nomeNota(n.nota).replace('#', ' diesis')}`
-    for (const nome of [base, ...[2, 3, 4].map((k) => `${base} ${k}`)]) {
-      try { x = a.registra(lib, { libreria: LIBRERIA, nome, estensione, origine: 'esterno', fonte: `librerie:${n.credito.id}`, tag: tag.map(([t]) => t), credito: n.credito }); break }
-      catch (e) { if (!String((e as Error).message).startsWith('C\'è già')) throw e }
+    const passoTag: RigaPasso = { passo: 'tag', esito: tag.some(([, sic]) => sic < 70) ? 'dubbio' : 'ok', righe: [tag.map(([t, sic]) => `${t} ${sic}%`).join(' · '), ...tag.filter(([, sic]) => sic < 70).map(([t]) => `${t}: poco sicuro (l'SFZ non lo dice)`)] }
+    let asset = x.gia ?? null
+    if (!asset) {
+      const base = `${cartella}/${nomeNota(n.nota).replace('#', ' diesis')}`
+      for (const nome of [base, ...[2, 3, 4].map((k) => `${base} ${k}`)]) {
+        try { asset = a.registra(lib, { libreria: LIBRERIA, nome, estensione: extname(n.file).slice(1).toLowerCase(), origine: 'esterno', fonte: `librerie:${n.credito.id}`, tag: tag.map(([t]) => t), credito: n.credito }); break }
+        catch (e) { if (!String((e as Error).message).startsWith('C\'è già')) throw e }
+      }
+      if (!asset) continue
+      if (n.bocciata) asset = a.decidi(lib, { codice: asset.codice, esito: 'bocciato' })
     }
-    if (!x) continue
-    const dove = join(dati, 'librerie', x.cartella, `${x.nome}.${x.estensione}`)
+    const dove = join(dati, 'librerie', asset.cartella, `${asset.nome}.${asset.estensione}`)
     mkdirSync(dirname(dove), { recursive: true })
     if (!existsSync(dove)) { try { linkSync(n.file, dove) } catch { copyFileSync(n.file, dove) } } // collegato se lo stesso disco, sennò copiato
-    if (n.bocciata) x = a.decidi(lib, { codice: x.codice, esito: 'bocciato' })
-    const passi = [fonte, analisi, passoTag, { passo: 'nome', esito: 'ok', righe: [`${x.cartella}/${x.nome}.${x.estensione}`, `codice fisso ${x.codice}`] } satisfies RigaPasso]
+    const passi = [fonte, analisi, passoTag, { passo: 'nome', esito: 'ok', righe: [`${asset.cartella}/${asset.nome}.${asset.estensione}`, `codice fisso ${asset.codice}`] } satisfies RigaPasso]
     const dubbi = passi.filter((q) => q.esito !== 'ok').length
     passi.push({ passo: 'revisione', esito: n.bocciata ? 'no' : dubbi ? 'dubbio' : 'ok', righe: [n.bocciata ? 'era già bocciata: resta bocciata' : `in revisione${dubbi ? `: ${dubbi} passi da guardare` : ''}`] })
-    writeFileSync(join(dirname(dove), `${x.nome}.filiera.json`), JSON.stringify(passi, null, 1))
-    fuori.push({ nota: n.nota, asset: x, passi })
+    writeFileSync(join(dirname(dove), `${asset.nome}.filiera.json`), JSON.stringify(passi, null, 1))
+    fuori.push({ nota: n.nota, asset, passi })
   }
   return fuori
 }
