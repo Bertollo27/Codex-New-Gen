@@ -18,5 +18,6 @@ jobs:
       # FFmpeg (modulo SIS-0003): le prove dell'analisi audio lo usano davvero.
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: npm ci
-      - run: npm test
+      # Una prova alla volta: le prove di velocità del nucleo (letture dalla memoria) non devono contendersi la macchina.
+      - run: node --test --test-concurrency=1 test/*.test.ts
       - run: npm run typecheck
