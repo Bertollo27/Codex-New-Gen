@@ -16,12 +16,20 @@ const nuovo = () => ({ dati: mkdtempSync(join(tmpdir(), 'mondo3d-mat-')) })
 const az = <T>(ctx: { dati: string }, nome: string, dati?: unknown) => esegui(ctx, nome, dati) as T
 const ASSI = 'ms-0001'
 
-test('la scheda delle assi passa la prova della libreria: niente errori, niente Da fare', () => {
-  const l = az<Libreria>(nuovo(), 'mondo3d.materiale.leggi', { materiale: ASSI })
-  assert.deepEqual(l.prova.errori, [])
-  assert.deepEqual(l.prova.dafare, [])
-  assert.equal(l.combinazioni.tutte, l.scheda.assi.reduce((n, a) => n * a.valori.length, 1))
-  assert.equal(l.combinazioni.tutte, l.combinazioni.escluse.length + l.combinazioni.senza_uso + l.combinazioni.valide)
+test('ogni scheda della libreria passa la prova: niente errori, niente Da fare, codici dei valori unici in tutta la libreria', () => {
+  const ctx = nuovo()
+  const elenco = az<{ codice: string }[]>(ctx, 'mondo3d.materiali.elenco')
+  assert.deepEqual(elenco.map((m) => m.codice).sort(), ['ms-0001', 'ms-0002', 'ms-0003'])
+  const codici: string[] = []
+  for (const m of elenco) {
+    const l = az<Libreria>(ctx, 'mondo3d.materiale.leggi', { materiale: m.codice })
+    assert.deepEqual(l.prova.errori, [], m.codice)
+    assert.deepEqual(l.prova.dafare, [], m.codice)
+    assert.equal(l.combinazioni.tutte, l.scheda.assi.reduce((n, a) => n * a.valori.length, 1))
+    assert.equal(l.combinazioni.tutte, l.combinazioni.escluse.length + l.combinazioni.senza_uso + l.combinazioni.valide)
+    codici.push(...l.scheda.assi.flatMap((a) => a.valori.map((v) => v.codice)))
+  }
+  assert.equal(new Set(codici).size, codici.length)
 })
 
 test("nessuna combinazione valida cade in un'esclusione, e ognuna ha almeno un uso in ogni campo", () => {
@@ -93,7 +101,7 @@ test('i campioni (livello 2): un campione per valore, e gli avvisi quando la sch
   assert.equal(lavoroFatto.campioni.length, 1 + l.scheda.assi.reduce((n, a) => n + a.valori.length - 1, 0))
 })
 
-test('la cottura mette le assi sul pavimento di legno (al chiuso sotto il tetto) e lascia il colore alla pietra', () => {
+test('la cottura sceglie la scheda da tipo e materiale: assi sul legno, pietra sulla soglia, paglia sul tetto, niente sulla stoffa', () => {
   const ctx = nuovo()
   const voc = az<Vocabolario>(ctx, 'mondo3d.vocabolario.leggi').valori
   const per = (p: Record<string, string>) => Object.fromEntries(Object.entries(p).map(([k, n]) => [k, voc.find((x) => x.proprieta === k && x.nome === n)!.codice]))
@@ -102,12 +110,17 @@ test('la cottura mette le assi sul pavimento di legno (al chiuso sotto il tetto)
     { primitiva: 'blocco', nome: 'Pontile', pos: [8, 0, 0], dim: [6, 2, 0.1], proprieta: per({ tipo: 'pavimento', materiale: 'legno scuro' }) },
     { primitiva: 'blocco', nome: 'Soglia', pos: [0, -2.2, 0], dim: [1, 0.4, 0.1], proprieta: per({ tipo: 'pavimento', materiale: 'pietra' }) },
     { primitiva: 'blocco', nome: 'Tetto', pos: [0, 0, 3], dim: [4.4, 4.4, 0.2], proprieta: per({ tipo: 'tetto', materiale: 'paglia' }) },
+    { primitiva: 'piano', nome: 'Tappeto', pos: [0, 0, 0.06], dim: [2, 1, 0.01], proprieta: per({ tipo: 'pavimento', materiale: 'stoffa' }) },
   ])
-  const [pav, pontile, soglia] = lavoro(ctx, p.codice, '/x').forme
+  const [pav, pontile, soglia, tetto, tappeto] = lavoro(ctx, p.codice, '/x').forme
   assert.equal(pav.materiale?.ricetta, 'assi')
   assert.equal(pav.materiale?.valori.lusso, 'povero')
   assert.notEqual(pontile.materiale?.valori.lusso, 'lussuoso', 'fuori dal tetto: esterno, niente cera')
-  assert.equal(soglia.materiale, undefined)
+  assert.equal(soglia.materiale?.ricetta, 'pietra')
+  assert.equal(soglia.materiale?.valori.posa, 'lastre')
+  assert.equal(tetto.materiale?.ricetta, 'paglia')
+  assert.equal(tetto.materiale?.valori.forma, 'tetto di paglia')
+  assert.equal(tappeto.materiale, undefined)
 })
 
 test('vocabolario unico: ordine e condizione hanno le parole della situazione di NG; la vecchia «stato» passa lì', () => {
@@ -135,10 +148,13 @@ test('vocabolario unico: ordine e condizione hanno le parole della situazione di
   assert.equal(new Set(dopo.valori.map((x) => x.codice)).size, dopo.valori.length)
 })
 
-test('la ricetta sa fare i rilievi che la scheda dice (sa_fare = strati della ricetta)', () => {
-  const py = readFileSync(resolve(import.meta.dirname, '../blender/materiali/assi.py'), 'utf8')
-  const chiavi = [...(/STRATI_RILIEVO = \{([^}]*)\}/s.exec(py)![1]).matchAll(/'([a-z ]+)':/g)].map((m) => m[1])
-  const l = az<Libreria>(nuovo(), 'mondo3d.materiale.leggi', { materiale: ASSI })
-  assert.deepEqual(l.scheda.sa_fare.rilievo, chiavi)
-  assert.deepEqual(l.scheda.assi.find((a) => a.nome === 'rilievo')!.valori.map((x) => x.nome), chiavi)
+test('ogni ricetta sa fare i rilievi che la sua scheda dice (sa_fare = strati della ricetta)', () => {
+  const ctx = nuovo()
+  for (const m of az<{ codice: string; ricetta: string }[]>(ctx, 'mondo3d.materiali.elenco')) {
+    const py = readFileSync(resolve(import.meta.dirname, `../blender/materiali/${m.ricetta}.py`), 'utf8')
+    const chiavi = [...(/STRATI_RILIEVO = \{([^}]*)\}/s.exec(py)![1]).matchAll(/'([a-z ]+)':/g)].map((x) => x[1])
+    const l = az<Libreria>(ctx, 'mondo3d.materiale.leggi', { materiale: m.codice })
+    assert.deepEqual(l.scheda.sa_fare.rilievo, chiavi, m.codice)
+    assert.deepEqual(l.scheda.assi.find((a) => a.nome === 'rilievo')!.valori.map((x) => x.nome), chiavi, m.codice)
+  }
 })

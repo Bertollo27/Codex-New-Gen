@@ -70,8 +70,11 @@ entra nel core, e il lancio passa dal centralino.
 
 Niente asset di prima: la libreria si rifà pulita, materiale per materiale. Un materiale è una **scheda**
 (`materiali/<nome>/scheda.json`, codice fisso `ms-XXXX`) più una **ricetta** procedurale di Blender
-(`blender/materiali/<ricetta>.py`, funzione `crea(nome, valori, seme)`), senza immagini di partenza. Il primo è
-«Assi di legno» (`ms-0001`, ricetta `assi`).
+(`blender/materiali/<ricetta>.py`, funzione `crea(nome, valori, seme)`, attrezzi comuni in `nodi.py`), senza
+immagini di partenza. Ci sono «Assi di legno» (`ms-0001`, ricetta `assi`), «Pietra» (`ms-0002`, `pietra`: lastre,
+opera incerta, ciottoli, conci) e «Paglia e fieno» (`ms-0003`, `paglia`: tetto di paglia a corsi, fieno sparso a
+ciuffi). Le ricette lavorano in metri sulla faccia: sui pavimenti e sui tetti (x, y), sui muri (lungo il muro,
+altezza). I codici dei valori `mv-` sono unici in tutta la libreria.
 
 - **Vocabolario unico.** I campi d'uso usano le parole del vocabolario della campagna: `ordine` e `condizione`
   hanno le stesse parole degli assi della situazione di NG (`server/db/migrazioni/004-situazione.sql`, una prova lo
@@ -97,7 +100,7 @@ Niente asset di prima: la libreria si rifà pulita, materiale per materiale. Un 
 - **Livello 3, revisione** (`mondo3d.materiale.decidi`): Va bene, Rilievo suo (la regola del valore cambia per
   sempre), Fuori (il valore esce), Da rivedere. Le decisioni stanno in `dati/mondo-3d/materiali/ms-XXXX.json`.
 - **Scelta e alternanza** (`mondo3d.materiale.scegli`, e nella cottura): per una forma la scheda viene da tipo e
-  materiale, la combinazione dal luogo; è fissa per gruppo (stesso progetto e stesse proprietà: il pavimento della
+  materiale, la combinazione dal luogo (al chiuso se almeno metà della sua pianta sta sotto un tetto); è fissa per gruppo (stesso progetto e stesse proprietà: il pavimento della
   stanza è tutto uguale) e la versione A/B/C (seme della ricetta) cambia da forma a forma.
 
 Pagina: pulsante «Materiali» in alto, con i campioni di ogni valore, le decisioni, la prova, le esclusioni e la

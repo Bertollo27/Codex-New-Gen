@@ -1,0 +1,44 @@
+{
+ "codice": "ms-0002",
+ "nome": "Pietra",
+ "ricetta": "pietra",
+ "origine": "nostro: ricetta procedurale di Blender, nessuna immagine di partenza (Nico 15/12/2026)",
+ "stile": { "mondo": ["medievale"], "resa": ["disegno"] },
+ "misura": { "verso": "orizzontale e verticale", "venatura": "nessuna", "ripetibile": true, "note": "metri veri sulla faccia: lastre 60 × 40 cm, conci 50 × 28 cm, opera incerta circa 40 cm, ciottoli circa 11 cm" },
+ "dove": { "tipo": ["pavimento", "muro", "scala"], "materiale": ["pietra"] },
+ "assi": [
+  { "nome": "posa", "valori": [
+   { "codice": "mv-0020", "nome": "lastre", "base": true, "cambia": [], "dove": { "tipo": ["pavimento", "scala"] } },
+   { "codice": "mv-0021", "nome": "opera incerta", "cambia": ["misura"], "dove": { "tipo": ["pavimento", "muro"] } },
+   { "codice": "mv-0022", "nome": "ciottoli", "cambia": ["misura"], "dove": { "tipo": ["pavimento"], "ambiente": ["esterno"], "ceto": ["povero", "comune"] } },
+   { "codice": "mv-0023", "nome": "conci", "cambia": ["misura"], "dove": { "tipo": ["muro", "scala"] } }
+  ] },
+  { "nome": "rilievo", "valori": [
+   { "codice": "mv-0024", "nome": "integro", "base": true, "cambia": [], "dove": { "condizione": ["integro", "trascurato", "in ricostruzione"], "ordine": ["curato", "vissuto"] } },
+   { "codice": "mv-0025", "nome": "consumato", "cambia": ["rilievo leggero", "ruvidezza"], "dove": { "condizione": ["integro", "trascurato", "abbandonato"], "ordine": ["vissuto", "in disordine", "devastato"] } },
+   { "codice": "mv-0026", "nome": "rotto", "cambia": ["rilievo suo", "colore"], "dove": { "condizione": ["abbandonato", "in rovina"] } },
+   { "codice": "mv-0027", "nome": "bruciato", "cambia": ["rilievo suo", "colore"], "dove": { "condizione": ["bruciato"] } }
+  ] },
+  { "nome": "tinta", "valori": [
+   { "codice": "mv-0028", "nome": "grigia", "base": true, "cambia": ["colore"], "dove": {} },
+   { "codice": "mv-0029", "nome": "chiara", "cambia": ["colore"], "dove": {} },
+   { "codice": "mv-0030", "nome": "rossiccia", "cambia": ["colore"], "dove": {} },
+   { "codice": "mv-0031", "nome": "scura", "cambia": ["colore"], "dove": {} }
+  ] },
+  { "nome": "muschio", "valori": [
+   { "codice": "mv-0032", "nome": "nessuno", "base": true, "cambia": [], "dove": {} },
+   { "codice": "mv-0033", "nome": "muschio", "cambia": ["strato sopra"], "dove": { "ambiente": ["esterno"], "condizione": ["trascurato", "abbandonato", "in rovina"] } }
+  ] },
+  { "nome": "lavorazione", "valori": [
+   { "codice": "mv-0034", "nome": "squadrata", "base": true, "cambia": [], "dove": { "ceto": ["comune", "ricco"] } },
+   { "codice": "mv-0035", "nome": "rozza", "cambia": ["ruvidezza", "rilievo leggero"], "dove": { "ceto": ["povero", "comune"] } },
+   { "codice": "mv-0036", "nome": "levigata", "cambia": ["lucido", "rilievo leggero"], "dove": { "ceto": ["ricco"], "ambiente": ["interno"] } }
+  ] }
+ ],
+ "esclusioni": [
+  { "se": { "muschio": ["muschio"] }, "con": { "rilievo": ["bruciato"] }, "perche": "il fuoco secca e brucia il muschio" },
+  { "se": { "lavorazione": ["levigata"] }, "con": { "posa": ["ciottoli"] }, "perche": "i ciottoli di fiume non si levigano" },
+  { "se": { "lavorazione": ["levigata"] }, "con": { "rilievo": ["rotto", "bruciato"] }, "perche": "una pietra levigata spaccata o annerita non è più levigata" }
+ ],
+ "sa_fare": { "rilievo": ["integro", "consumato", "rotto", "bruciato"] }
+}

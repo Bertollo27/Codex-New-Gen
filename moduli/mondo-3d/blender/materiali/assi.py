@@ -3,7 +3,8 @@
 # × PITTURA (tinta e vernice) × lusso (lucido) × taglio (misura delle assi). Misure in metri veri sulle coordinate del
 # mondo: la stessa ricetta va su un pavimento di 2 m o di 40 m senza ripetizioni. Il seme (0, 1, 2) dà le versioni
 # A, B, C. L'uscita AOV «rilievo» è l'altezza composta: i campioni la usano per confrontare ogni valore con la base.
-import bpy, math
+import math
+from nodi import chiudi, coordinate, lin, materiale
 
 TINTE = {  # (scuro, chiaro) in sRGB 0-255
     'miele': ((112, 70, 36), (192, 142, 92)), 'chiara': ((150, 116, 78), (222, 190, 146)),
@@ -17,47 +18,15 @@ LUSSO = {'povero': (0.82, 1.0), 'comune': (0.62, 0.7), 'lussuoso': (0.32, 0.35)}
 STRATI_RILIEVO = {'integro': [], 'consumato': ['usura'], 'rotto': ['usura', 'crepe', 'affossate', 'mancanti'],
                   'bruciato': ['carbone', 'scaglie', 'imbarcate']}
 
-lin = lambda c: tuple(((x / 255 + 0.055) / 1.055) ** 2.4 if x / 255 > 0.04045 else x / 255 / 12.92 for x in c) + (1,)
-
 def crea(nome, valori, seme=0):
     rilievo, tinta, lusso, taglio = valori['rilievo'], valori['tinta'], valori['lusso'], valori['taglio']
     vernice = None if valori['vernice'] == 'nessuna' else valori['vernice']
     strati = STRATI_RILIEVO[rilievo]
-    m = bpy.data.materials.new(nome)
-    if m.node_tree is None: m.use_nodes = True
-    nt = m.node_tree; N = nt.nodes; L = nt.links.new
-    N.clear()
-    def n(t, **k):
-        x = N.new(t)
-        for a, v in k.items(): setattr(x, a, v)
-        return x
-    def mat(op, a, b=None, c=None):          # un nodo di matematica: valori o uscite
-        x = n('ShaderNodeMath', operation=op)
-        for i, v in enumerate((a, b, c)):
-            if v is None: continue
-            if isinstance(v, (int, float)): x.inputs[i].default_value = v
-            else: L(v, x.inputs[i])
-        return x.outputs[0]
-    def vec(op, a, k):
-        x = n('ShaderNodeVectorMath', operation=op); L(a, x.inputs[0]); x.inputs[1].default_value = k; return x.outputs[0]
-    def soglia(v, a, b):
-        r = n('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = a; r.color_ramp.elements[1].position = b
-        L(v, r.inputs[0]); return r.outputs[0]
-    def rumore(v, scala, dettaglio=6, ruvido=0.6, tipo='Fac'):
-        x = n('ShaderNodeTexNoise'); L(v, x.inputs['Vector']); x.inputs['Scale'].default_value = scala
-        x.inputs['Detail'].default_value = dettaglio; x.inputs['Roughness'].default_value = ruvido; return x.outputs[tipo]
-    def misto(a, b, f):
-        x = n('ShaderNodeMix', data_type='RGBA', blend_type='MIX')
-        L(a, x.inputs['A']) if not isinstance(a, tuple) else setattr(x.inputs['A'], 'default_value', a)
-        L(b, x.inputs['B']) if not isinstance(b, tuple) else setattr(x.inputs['B'], 'default_value', b)
-        L(f, x.inputs['Factor']) if not isinstance(f, (int, float)) else setattr(x.inputs['Factor'], 'default_value', f)
-        return x.outputs['Result']
+    m, n, L, mat, vec, soglia, rumore, misto = materiale(nome)
 
     largo, lungo = TAGLI[taglio]
     rough, forza_ven = LUSSO[lusso]
-    out = n('ShaderNodeOutputMaterial'); bsdf = n('ShaderNodeBsdfPrincipled'); L(bsdf.outputs[0], out.inputs[0])
-    geo = n('ShaderNodeNewGeometry'); pos = geo.outputs['Position']
-    sep = n('ShaderNodeSeparateXYZ'); L(pos, sep.inputs[0]); X, Y = sep.outputs[0], sep.outputs[1]
+    pos, X, Y = coordinate(n, L, mat)
 
     # il posato: file di assi lungo x, teste sfalsate; colore del mattone = numero casuale per asse
     posa = n('ShaderNodeTexBrick', offset=0.5, offset_frequency=2, squash=0.7, squash_frequency=3)
@@ -139,8 +108,5 @@ def crea(nome, valori, seme=0):
     if mancanti:
         colore = misto(colore, misto((0.004, 0.003, 0.002, 1), lin((40, 30, 22)), soglia(rumore(pos, 3, 2), 0.4, 0.7)), mancanti)   # il vuoto sotto, polvere e buio
     colore = misto(colore, (0.01, 0.008, 0.006, 1), fuga)
-    L(colore, bsdf.inputs['Base Color']); L(ruvido, bsdf.inputs['Roughness'])
-    aov = n('ShaderNodeOutputAOV'); aov.aov_name = 'rilievo'; L(alt, aov.inputs['Value'])
-    bump = n('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.6; bump.inputs['Distance'].default_value = 0.004
-    L(alt, bump.inputs['Height']); L(bump.outputs[0], bsdf.inputs['Normal'])
+    chiudi(n, L, colore, ruvido, alt)
     return m
