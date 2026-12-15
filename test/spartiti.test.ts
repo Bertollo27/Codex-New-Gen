@@ -122,3 +122,20 @@ test('Wikimedia Commons: la ricerca online dà MIDI con l\'ascolto e scarta lo S
     assert.equal((await fai<Asset>('spartito.archivia', { id: r.risultati[0].id, connessione: c.codice })).codice, x.codice)
   } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
 })
+
+test('le entità delle schede si decodificano anche ripetute, e Commons troppo carico è un errore dopo un secondo tentativo', async () => {
+  const { entita } = await import('../server/centralino/spartiti.ts')
+  assert.equal(entita('Rose &amp;amp;amp; Lily &#233; &#x41;'), 'Rose & Lily é A')
+  assert.equal(leggiRdfMutopia(RDF('Dances &amp;amp; Airs', 'Public Domain', 3)).titolo, 'Dances & Airs')
+  const radice = mkdtempSync(join(tmpdir(), 'ng-commons-carico-'))
+  let giri = 0
+  const rete = (async () => { giri++; return Response.json({ error: { code: 'cirrussearch-too-busy-error', info: 'busy' } }) }) as unknown as typeof fetch
+  const ctx = { dati: join(radice, 'dati'), chiaveCassaforte: join(radice, 'fuori', 'chiave'), fetch: rete, tempoMassimo: 5000 }
+  try {
+    await esegui(ctx, 'centralino.collega', { servizio: 'wikimedia' })
+    const r = await esegui(ctx, 'centralino.cerca', { spina: 'spartiti', parole: 'pavane' }) as EsitoRicerca
+    assert.equal(giri, 2)
+    assert.equal(r.fonti[0].esito, 'errore')
+    assert.match(r.fonti[0].messaggio ?? '', /troppo carico/)
+  } finally { chiudiLibrerie(); rmSync(radice, { recursive: true, force: true }) }
+})

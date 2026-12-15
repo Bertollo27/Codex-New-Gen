@@ -65,7 +65,7 @@ export function leggiMidi(b: Uint8Array): { metro: string | null; tonalita: stri
   }
   return { metro, tonalita: ton }
 }
-const primo = (testo: string, tag: string) => new RegExp(`<${tag}>\\s*([^<]*?)\\s*</${tag}>`).exec(testo)?.[1] ?? null
+const primo = (testo: string, tag: string) => { const v = new RegExp(`<${tag}>\\s*([^<]*?)\\s*</${tag}>`).exec(testo)?.[1]; return v === undefined ? null : entita(v) }
 /** Titolo, autore, metro e tonalità di un MusicXML non compresso. */
 export function leggiMusicXml(testo: string): { titolo: string | null; autore: string | null; metro: string | null; tonalita: string | null } {
   const quinte = primo(testo, 'fifths'), battiti = primo(testo, 'beats'), unita = primo(testo, 'beat-type')
@@ -76,9 +76,18 @@ export function leggiMusicXml(testo: string): { titolo: string | null; autore: s
     tonalita: quinte === null ? null : tonalita(Number(quinte), primo(testo, 'mode') === 'minor'),
   }
 }
+/** Le entità XML (anche ripetute, come «&amp;amp;» in certe schede) tornano segni veri. */
+export function entita(t: string): string {
+  let prima = ''
+  while (prima !== t) {
+    prima = t
+    t = t.replace(/&(amp|lt|gt|quot|apos);|&#(\d+);|&#x([0-9a-f]+);/gi, (_, n: string, d: string, h: string) => n ? ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" } as Record<string, string>)[n.toLowerCase()] : String.fromCodePoint(d ? Number(d) : parseInt(h, 16)))
+  }
+  return t
+}
 /** La scheda RDF di un brano di Mutopia: titolo, compositore, stile, licenza, file MIDI e pagina del brano. */
 export function leggiRdfMutopia(testo: string): { titolo: string; autore: string; stile: string; licenza: string; midi: string | null; fonte: string } {
-  const campo = (k: string) => new RegExp(`<mp:${k}>\\s*([\\s\\S]*?)\\s*</mp:${k}>`).exec(testo)?.[1]?.trim() ?? ''
+  const campo = (k: string) => entita(new RegExp(`<mp:${k}>\\s*([\\s\\S]*?)\\s*</mp:${k}>`).exec(testo)?.[1]?.trim() ?? '')
   const numero = /-(\d+)$/.exec(campo('id'))?.[1]
   return {
     titolo: campo('title'), autore: campo('composer'), stile: campo('style'), licenza: campo('licence') || campo('license'),

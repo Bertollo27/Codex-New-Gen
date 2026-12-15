@@ -66,7 +66,7 @@ const STRUMENTI: [string, FamigliaStrumento, string, RegExp, RegExp?][] = [
   ['Flauto', 'legni', 'flute', /flute/, /alto flute|pan ?flute|bass flute/], ['Oboe', 'legni', 'oboe', /oboe/], ['Clarinetto', 'legni', 'clarinet', /clarinet/, /bass clar/],
   ['Fagotto', 'legni', 'bassoon', /bassoon/, /contra/], ['Corno', 'ottoni', 'french horn', /horn/, /english|cor ?anglais/], ['Tromba', 'ottoni', 'trumpet', /trumpet/],
   ['Trombone', 'ottoni', 'trombone', /trombone/], ['Timpani', 'percussioni', 'timpani', /timpan/], ['Tamburo', 'percussioni', 'snare drum', /snare/],
-  ['Arpa', 'pizzico', 'harp', /harp(?!sichord)/, /folk|lever|celtic|tagel|jaw|harpsichord/], ['Clavicembalo', 'tastiere', 'harpsichord', /harpsichord/], ['Organo', 'tastiere', 'pipe organ', /organ/, /electric|hammond/],
+  ['Arpa', 'pizzico', 'harp', /harp(?!sichord)/, /folk|lever|celtic.?harp|tagel|jaw|harpsichord/], ['Clavicembalo', 'tastiere', 'harpsichord', /harpsichord/], ['Organo', 'tastiere', 'pipe organ', /organ/, /electric|hammond/],
   ['Flauto dolce', 'legni', 'recorder', /recorder/], ['Cornamusa', 'legni', 'bagpipe', /bagpipe|squidpipe/], ['Arpa celtica', 'pizzico', 'folk harp', /folk.?harp|lever.?harp|celtic.?harp/],
   ['Salterio', 'pizzico', 'psaltery', /psaltery/], ['Ocarina', 'legni', 'ocarina', /ocarina/], ['Tagelharpa', 'archi', 'tagelharpa', /tagelharpa|horse.?pulse/],
   ['Tamburello', 'percussioni', 'tambourine', /tambourine/], ['Darbuka', 'percussioni', 'darbuka', /darbuka|darabuka/], ['Tamburo a cornice', 'percussioni', 'frame drum', /frame.?drum/],
