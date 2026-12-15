@@ -1,0 +1,35 @@
+# Guardia del core (Nico 15/12/2026, docs/core.md). Usa pull_request_target e issue_comment: il flusso e lo script
+# vengono SEMPRE dal ramo main, mai dalla PR, così una PR non può indebolire la guardia che la giudica. Lo script non
+# esegue niente della PR: legge solo l'elenco dei file e i commenti dall'API di GitHub.
+name: Guardia del core
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  statuses: write
+concurrency:
+  group: guardia-core-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  guardia:
+    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            core.json
+            .github
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node .github/guardia-core.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

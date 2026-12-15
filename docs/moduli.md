@@ -4,6 +4,14 @@ Formato concordato il 15/12/2026 fra i thread «Ordinare la libreria 3D di NG su
 regole per Codex NG». La regola che lo rende obbligatorio (A40/A41 nel Doc «Regole NG») aspetta il
 sì di Nico: finché non arriva, questo file descrive solo il formato.
 
+**Struttura passo passo (A46, Nico 15/12/2026).** L'installer non si rigenera a ogni unione. Si tiene invece pronta,
+insieme al programma, la struttura che lo reggerà: `installazione/moduli.json` (l'elenco) e
+`installazione/moduli/<codice>.json` (un manifesto per ogni programma esterno che NG usa davvero). Quando il back
+comincia a lanciare un programma nuovo, il suo manifesto entra nella stessa PR. `test/installazione.test.ts` lo
+controlla: elenco e manifesti coincidono, campi validi, versione mai «ultima», ogni `usato_da` è un'azione vera del
+catalogo, e ogni file di `server/` che lancia un programma (usa `node:child_process`) è in un `chiamato_da`.
+L'installer vero si costruisce alla fine.
+
 ## Idea
 
 NG deve poter diventare un programma pronto da installare. Ogni componente esterno al codice
@@ -38,6 +46,12 @@ moduli: l'installer legge solo quello, quindi ciò che non è elencato non entra
 | `configura` | passi in ordine (es. attiva Ucupaint nel Blender portabile) |
 | `verifica` | `{ comando, esito_atteso }`. Vale anche per i moduli a cura del master: l'installer controlla che ci siano e che siano configurati; se mancano lo dice, senza bloccare quelli facoltativi |
 | `usato_da` | nomi delle azioni o degli editor del catalogo che lo usano: un modulo che nessuno usa non entra |
+| `chiamato_da` | solo per i programmi lanciati dal back: i file di `server/` che li lanciano |
+
+Codici: `SIS-` per i programmi di sistema che il back lancia (in `installazione/` del repository); `PRG-`, `ADD-`
+e gli altri prefissi per le filiere esterne come `D:\NG-3D`, che hanno il loro indice. Finché l'installer non si
+monta, per i programmi di sistema la versione può essere la minima che il back regge (`>=22.18`); si fissa quella
+esatta quando si monta l'installer.
 
 ## Esempio
 
@@ -63,6 +77,8 @@ moduli: l'installer legge solo quello, quindi ciò che non è elencato non entra
 ```
 
 ## Dove si usa oggi
+
+Nel repository: `installazione/` (programmi di sistema lanciati dal back).
 
 Il primo ambiente con i manifesti è `D:\NG-3D`, l'ambiente della filiera 3D e animazioni sul pc2
 (guida in `D:\NG-3D\LEGGIMI.md`).

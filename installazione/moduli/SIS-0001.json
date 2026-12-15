@@ -1,0 +1,17 @@
+{
+  "codice": "SIS-0001",
+  "nome": "Node.js",
+  "gruppo": "Sistema",
+  "necessita": "obbligatorio",
+  "consegna": "dentro",
+  "versione": ">=22.18",
+  "peso_mb": 90,
+  "licenza": { "nome": "MIT", "url": "https://github.com/nodejs/node/blob/main/LICENSE", "ridistribuibile": true, "credito": "OpenJS Foundation e contributori di Node.js" },
+  "fonte": "https://nodejs.org",
+  "dipende_da": [],
+  "installa": ["copia il runtime di Node.js nella cartella del programma"],
+  "configura": [],
+  "verifica": { "comando": "node --version", "esito_atteso": "v22.18 o più recente" },
+  "usato_da": ["programma.aggiorna"],
+  "chiamato_da": ["server/sistema/aggiorna.ts", "server/sistema/riparti.ts"]
+}
