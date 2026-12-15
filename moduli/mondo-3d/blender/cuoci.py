@@ -7,7 +7,7 @@
 
 import bpy, bmesh, importlib, json, math, os, struct, sys, time, zlib
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 t0 = time.time()
 LAVORO = json.load(open(sys.argv[sys.argv.index('--') + 1], encoding='utf-8'))
@@ -80,8 +80,28 @@ def dalla_libreria(m):
     if k not in LIBRERIA: LIBRERIA[k] = importlib.import_module(m['ricetta']).crea(f"{m['combinazione']}/{m['seme']}", m['valori'], m['seme'])
     return LIBRERIA[k]
 
+# le sagome degli oggetti: la ricetta monta i pezzi in metri dentro l'ingombro, poi ogni pezzo diventa un oggetto in
+# misura unitaria scalato alle sue misure (come le forme base, così nodi.coordinate segue il pezzo) e messo nel mondo
+# con la posizione e la rotazione della forma
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oggetti'))
+def sagoma(f):
+    s = f['sagoma']; L, P, A = f['dim']
+    piede = Matrix.Translation(Vector(f['pos']) - Vector((0, 0, A / 2))) @ Euler([math.radians(a) for a in f['rot']], 'XYZ').to_matrix().to_4x4()
+    for i, p in enumerate(importlib.import_module(s['ricetta']).crea(s['valori'], L, P, A, s['seme'])):
+        xs = [v.co.copy() for v in p.bm.verts]
+        lo = Vector([min(c[k] for c in xs) for k in range(3)]); hi = Vector([max(c[k] for c in xs) for k in range(3)])
+        cen, d = (lo + hi) / 2, [max(hi[k] - lo[k], 0.0005) for k in range(3)]
+        for v in p.bm.verts: v.co = Vector([(v.co[k] - cen[k]) / d[k] for k in range(3)])
+        me = chiudi_maglia(p.bm, f"{f['codice']} {i}", p.tondo or p.morbido)
+        o = bpy.data.objects.new(f"{f['codice']} {i}", me); sc.collection.objects.link(o)
+        o.matrix_world = piede @ Matrix.Translation(cen) @ Matrix.Diagonal((*d, 1))
+        if p.morbido: m = o.modifiers.new('morbido', 'SUBSURF'); m.levels = m.render_levels = 1
+        o['ng_ruolo'], o['ng_oggetto'], o['ng_dim'], o['ng_tondo'] = p.ruolo, 1.0, d, 1.0 if p.tondo else 0.0
+        OGGETTI.append((o, f))
+
 OGGETTI = []   # (oggetto, forma)
 for f in LAVORO['forme']:
+    if f.get('sagoma'): sagoma(f); continue
     c = f.get('curva')
     k = ('curvo', c['angolo'], round(0.5 - c['spessore'] / f['dim'][0], 4)) if c else f['primitiva']
     if k not in MAGLIE: MAGLIE[k] = curvo(*k[1:]) if c else maglia(k)
@@ -101,8 +121,12 @@ for f in LAVORO['forme']:
 for o, f in OGGETTI:
     if not o.data.materials: o.data.materials.append(None)
     o.material_slots[0].link = 'OBJECT'
-    o.material_slots[0].material = dalla_libreria(f['materiale']) if f.get('materiale') else materiale(f['colore'])
-    if f.get('materiale', {}).get('oggetto'):   # sugli oggetti il disegno segue il pezzo (nodi.coordinate)
+    ruolo = o.get('ng_ruolo', 'principale')
+    if ruolo != 'principale':   # un pezzo della sagoma con il suo materiale (la stoffa dei cuscini)
+        parte = f['sagoma']['parti'][ruolo]
+        o.material_slots[0].material = dalla_libreria(parte['materiale']) if parte.get('materiale') else materiale(parte['colore'])
+    else: o.material_slots[0].material = dalla_libreria(f['materiale']) if f.get('materiale') else materiale(f['colore'])
+    if f.get('materiale', {}).get('oggetto') and not f.get('sagoma'):   # sugli oggetti il disegno segue il pezzo (nodi.coordinate)
         o['ng_oggetto'], o['ng_dim'] = 1.0, [float(x) for x in f['dim']]
         o['ng_tondo'] = 1.0 if f['primitiva'] in ('cilindro', 'cono', 'sfera') else 0.0
 bpy.context.view_layer.update()

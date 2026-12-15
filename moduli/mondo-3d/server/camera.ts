@@ -95,7 +95,7 @@ function osteria(): Ricetta[] {
     r.push(C(`Tavolo ${i + 1}`, [x, y, 0.4], [1.2, 1.2, 0.8], { tipo: 'tavolo', materiale: 'legno chiaro', ordine: i === 1 ? 'in disordine' : 'curato', uso: 'appoggiare' }))
     for (const a of [0, 120, 240]) {
       const rad = (a * Math.PI) / 180
-      r.push(B(`Sgabello del tavolo ${i + 1}`, [x + Math.cos(rad) * 0.95, y + Math.sin(rad) * 0.95, 0.23], [0.4, 0.4, 0.46], { tipo: 'sedia', materiale: 'legno chiaro', uso: 'sedersi', dettaglio: 1 }, [0, 0, a]))
+      r.push(B(`Sgabello del tavolo ${i + 1}`, [x + Math.cos(rad) * 0.95, y + Math.sin(rad) * 0.95, 0.23], [0.4, 0.4, 0.46], { tipo: 'sgabello', materiale: 'legno chiaro', uso: 'sedersi', dettaglio: 1 }, [0, 0, a]))
     }
   }
   return r

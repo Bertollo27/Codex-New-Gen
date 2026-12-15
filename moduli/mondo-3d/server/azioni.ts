@@ -6,6 +6,7 @@ import { gltf } from './gltf.ts'
 import { camera, fissa, imposta, prova, sblocca } from './camera.ts'
 import { cuoci, impostaBlender, stato as statoCottura } from './cottura.ts'
 import { copertura, cuociCampioni, decidi, elencoCombinazioni, elencoMateriali, libreria, scegli } from './materiali.ts'
+import { elencoSagome } from './sagome.ts'
 
 type D = Record<string, unknown>
 const d = (x: unknown): D => (x && typeof x === 'object' ? x as D : {})
@@ -41,6 +42,7 @@ registraAzione({ nome: 'mondo3d.cottura.cuoci', area, descrizione: 'Cuoce il pro
 registraAzione({ nome: 'mondo3d.cottura.blender', area, descrizione: 'Dice al modulo dove sta Blender (il percorso di blender.exe).', esegui: (ctx, x) => impostaBlender(ctx, d(x)) })
 
 const areaM = 'Mondo 3D · Materiali'
+registraAzione({ nome: 'mondo3d.sagome.elenco', area: areaM, descrizione: 'Le sagome degli oggetti (tavolo, sedia…): assi della forma, valori e quante combinazioni valide.', esegui: () => elencoSagome() })
 registraAzione({ nome: 'mondo3d.materiali.elenco', area: areaM, descrizione: 'Le schede dei materiali della libreria, ognuna con la sua ricetta procedurale.', esegui: (ctx) => elencoMateriali(ctx) })
 registraAzione({ nome: 'mondo3d.materiale.leggi', area: areaM, descrizione: "La scheda di un materiale con la prova della libreria (errori, Da fare, avvisi), le combinazioni escluse, le decisioni e i campioni.", esegui: (ctx, x) => libreria(ctx, d(x)) })
 registraAzione({ nome: 'mondo3d.materiale.combinazioni', area: areaM, descrizione: "Le combinazioni valide di un materiale, ognuna col suo codice fisso e il campo d'uso calcolato.", esegui: (ctx, x) => elencoCombinazioni(ctx, d(x)) })

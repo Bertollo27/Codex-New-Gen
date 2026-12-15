@@ -1,0 +1,225 @@
+{
+ "codice": "sg-0002",
+ "nome": "Sedia",
+ "voce": "og-0002",
+ "tipo": "sedia",
+ "ricetta": "sedia",
+ "parti": {
+  "imbottitura": "stoffa",
+  "intreccio": "paglia"
+ },
+ "assi": [
+  {
+   "nome": "schienale",
+   "valori": [
+    {
+     "codice": "sf-0014",
+     "nome": "a stecche",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0015",
+     "nome": "a pioli",
+     "cambia": [
+      "forma"
+     ]
+    },
+    {
+     "codice": "sf-0016",
+     "nome": "pieno",
+     "cambia": [
+      "forma"
+     ]
+    },
+    {
+     "codice": "sf-0017",
+     "nome": "imbottito",
+     "cambia": [
+      "forma",
+      "parti"
+     ],
+     "dove": {
+      "ceto": [
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "seduta",
+   "valori": [
+    {
+     "codice": "sf-0018",
+     "nome": "legno",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0019",
+     "nome": "impagliata",
+     "cambia": [
+      "forma",
+      "parti"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0020",
+     "nome": "imbottita",
+     "cambia": [
+      "forma",
+      "parti"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "gambe",
+   "valori": [
+    {
+     "codice": "sf-0021",
+     "nome": "dritte",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0022",
+     "nome": "tornite",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0023",
+     "nome": "rustiche",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "povero",
+       "comune"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "braccioli",
+   "valori": [
+    {
+     "codice": "sf-0024",
+     "nome": "senza",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0025",
+     "nome": "con braccioli",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ceto": [
+       "comune",
+       "ricco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0026",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0027",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0028",
+     "nome": "rovesciato",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [
+  {
+   "se": {
+    "schienale": "imbottito"
+   },
+   "non": {
+    "seduta": [
+     "legno",
+     "impagliata"
+    ],
+    "gambe": [
+     "rustiche"
+    ]
+   }
+  },
+  {
+   "se": {
+    "gambe": "rustiche"
+   },
+   "non": {
+    "braccioli": [
+     "con braccioli"
+    ],
+    "seduta": [
+     "imbottita"
+    ]
+   }
+  }
+ ]
+}

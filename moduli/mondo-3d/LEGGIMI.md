@@ -141,3 +141,21 @@ alla base, così i codici di prima non cambiano.
 
 Pagina: pulsante «Materiali» in alto, con i campioni di ogni valore, le decisioni, la prova, le esclusioni e la
 copertura.
+
+## Sagome degli oggetti (Nico 15/12/2026)
+
+La forma vera di un oggetto al posto del blocco grezzo, con la stessa filiera dei materiali e nessuna immagine di
+partenza: ricette parametriche in Blender, pezzi in metri (tavole, gambe tornite, bastoni, cuscini, sagome estruse).
+
+- **Catalogo** `oggetti/catalogo.json`: 128 voci `og-XXXX` dalla tabella delle misure approvata il 05/12 (solo i
+  numeri; i disegni di prima restano fuori). Misure in metri; «verificata» quando il tipo ha la sua sagoma.
+- **Scheda** `oggetti/<nome>/scheda.json` (`sg-XXXX`, valori `sf-XXXX` unici fra tutte): assi della forma, cosa cambia
+  (forma, misura, parti), dove sì (ceto, ordine, condizione), esclusioni, valori «tondo» (solo sulle forme cilindro),
+  ruoli dei pezzi con il loro materiale (imbottitura → stoffa, intreccio → paglia; principale = materiale della forma).
+- **Ricetta** `blender/oggetti/<nome>.py` con `crea(valori, L, P, A, seme)`; gli attrezzi in `pezzi.py`.
+  Lo stato del luogo è un asse comune: integro, sbilenco (luogo trascurato o in rovina), rovesciato (in disordine o devastato).
+- La cottura (`server/sagome.ts` → `cottura.ts` → `cuoci.py`) sceglie per ogni forma con tipo una variante fissa fra
+  quelle ammesse nel suo luogo, monta i pezzi nell'ingombro della forma e chiede alla libreria il materiale di ogni ruolo.
+
+Fatte: tavolo (108 combinazioni), sedia (216), sgabello (12), panca (18). Quando Nico approva, la filiera delle
+sagome passa nel core accanto a quella dei materiali.

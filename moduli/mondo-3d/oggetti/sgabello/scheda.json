@@ -1,0 +1,95 @@
+{
+ "codice": "sg-0003",
+ "nome": "Sgabello",
+ "voce": "og-0003",
+ "tipo": "sgabello",
+ "ricetta": "sgabello",
+ "parti": {},
+ "assi": [
+  {
+   "nome": "seduta",
+   "valori": [
+    {
+     "codice": "sf-0029",
+     "nome": "tonda",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0030",
+     "nome": "quadrata",
+     "cambia": [
+      "forma"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "gambe",
+   "valori": [
+    {
+     "codice": "sf-0031",
+     "nome": "tre divaricate",
+     "base": true,
+     "cambia": []
+    },
+    {
+     "codice": "sf-0032",
+     "nome": "quattro dritte",
+     "cambia": [
+      "forma"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "stato",
+   "valori": [
+    {
+     "codice": "sf-0033",
+     "nome": "integro",
+     "base": true,
+     "cambia": [],
+     "dove": {
+      "ordine": [
+       "curato",
+       "vissuto",
+       "in disordine"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0034",
+     "nome": "sbilenco",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "condizione": [
+       "trascurato",
+       "in rovina",
+       "abbandonato"
+      ]
+     }
+    },
+    {
+     "codice": "sf-0035",
+     "nome": "rovesciato",
+     "cambia": [
+      "forma"
+     ],
+     "dove": {
+      "ordine": [
+       "in disordine",
+       "devastato"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "esclusioni": [],
+ "tondo": {
+  "seduta": "tonda"
+ }
+}
