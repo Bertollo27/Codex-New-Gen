@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { azione } from './server.ts'
 import { Visore, type Modo } from './Visore.ts'
-import type { Livello, Primitiva, ProgettoVista, Proprieta, Terna, Valore, VoceElenco, Vocabolario } from '../../condiviso.ts'
+import type { Camera, Livello, Primitiva, ProgettoVista, Proprieta, Terna, Valore, VoceElenco, Vocabolario } from '../../condiviso.ts'
 
 const FORME: { p: Primitiva; nome: string; segno: string }[] = [
   { p: 'blocco', nome: 'Blocco', segno: '■' }, { p: 'cilindro', nome: 'Cilindro', segno: '▮' }, { p: 'piano', nome: 'Piano', segno: '▱' },
@@ -12,6 +12,7 @@ const FORME: { p: Primitiva; nome: string; segno: string }[] = [
 ]
 const MODI: { m: Modo; nome: string; tasto: string }[] = [{ m: 'translate', nome: 'Sposta', tasto: 'w' }, { m: 'rotate', nome: 'Gira', tasto: 'e' }, { m: 'scale', nome: 'Misura', tasto: 'r' }]
 const LIVELLI: { l: Livello; nome: string }[] = [{ l: 'luogo', nome: 'Luogo' }, { l: 'zona', nome: 'Zona' }, { l: 'atlante', nome: 'Atlante' }]
+const NOMI = Object.fromEntries(LIVELLI.map((x) => [x.l, x.nome])) as Record<Livello, string>
 
 export function Editor() {
   const [elenco, setElenco] = useState<VoceElenco[]>([])
@@ -20,6 +21,9 @@ export function Editor() {
   const [scelte, setScelte] = useState<string[]>([])
   const [modo, setModo] = useState<Modo>('translate')
   const [avviso, setAvviso] = useState<string | null>(null)
+  const [cam, setCam] = useState<Camera | null>(null)
+  const [conCamera, setConCamera] = useState(false)
+  const [pannelloCamera, setPannelloCamera] = useState(false)
   const scatola = useRef<HTMLDivElement>(null)
   const visore = useRef<Visore | null>(null)
 
@@ -30,6 +34,7 @@ export function Editor() {
 
   useEffect(() => {
     prova<Vocabolario>('mondo3d.vocabolario.leggi').then((v) => v && setVoc(v))
+    prova<Camera>('mondo3d.camera.leggi').then((c) => c && setCam(c))
     prova<VoceElenco[]>('mondo3d.progetti.elenco').then((l) => {
       if (!l) return
       setElenco(l)
@@ -57,6 +62,9 @@ export function Editor() {
   // il visore segue progetto e scelta
   useEffect(() => { visore.current?.mostra(prog?.forme ?? [], scelte) }, [prog, scelte])
   useEffect(() => { visore.current?.modo(modo) }, [modo])
+  // la camera del livello del progetto aperto (quella della cottura), se il master la sta usando
+  const gradi = cam && prog ? cam.livelli.find((l) => l.livello === prog.livello)!.inclinazione : null
+  useEffect(() => { visore.current?.vista(conCamera ? gradi : null) }, [conCamera, gradi])
   useEffect(() => {
     const v = visore.current
     if (!v) return
@@ -91,6 +99,20 @@ export function Editor() {
     setElenco(l); setProg(null); setScelte([])
     if (l[0]) cambiaProgetto(l[0].codice)
   }
+  const provaCamera = async (l: Livello) => {
+    const p = await prova<ProgettoVista>('mondo3d.camera.prova', { livello: l })
+    if (!p) return
+    apri(p, true); setScelte([]); setConCamera(true)
+    prova<Camera>('mondo3d.camera.leggi').then((c) => c && setCam(c))
+  }
+  const fissaCamera = async () => {
+    if (!cam || !confirm(`Fissare la camera per tutta la campagna?\n\n${cam.livelli.map((l) => `${NOMI[l.livello]} ${l.inclinazione}°`).join(' · ')}\n\nFigure, manichini e luoghi si cuociono a questi angoli: cambiarli dopo vuol dire ricuocere tutto.`)) return
+    const c = await prova<Camera>('mondo3d.camera.fissa'); if (c) setCam(c)
+  }
+  const sbloccaCamera = async () => {
+    if (!confirm('Sbloccare la camera della campagna?\n\nSe poi cambi un angolo, tutto quello che è già cotto a quel livello (figure, manichini, luoghi) va ricotto.')) return
+    const c = await prova<Camera>('mondo3d.camera.sblocca'); if (c) setCam(c)
+  }
   const scarica = async () => {
     if (!prog) return
     const g = await prova<object>('mondo3d.progetto.gltf', { progetto: prog.codice })
@@ -111,6 +133,7 @@ export function Editor() {
       else if (e.key === 'Delete' && scelte.length) { fai('mondo3d.forma.togli', { forme: scelte }); setScelte([]) }
       else if (e.key.toLowerCase() === 'z' && e.ctrlKey && prog?.annullabile) fai('mondo3d.progetto.annulla', {})
       else if (e.key.toLowerCase() === 'f') visore.current?.inquadra()
+      else if (e.key.toLowerCase() === 'c' && !e.ctrlKey && prog) setConCamera((x) => !x)
       else if (e.key.toLowerCase() === 'd' && e.shiftKey) duplica()
     }
     window.addEventListener('keydown', tasto)
@@ -129,6 +152,7 @@ export function Editor() {
           {elenco.map((p) => <option key={p.codice} value={p.codice}>{p.nome} · {p.forme} forme</option>)}
         </select>
         <button type="button" onClick={nuovo}>+ Nuovo</button>
+        <button type="button" aria-pressed={pannelloCamera} onClick={() => setPannelloCamera((x) => !x)} title="Gli angoli della camera di Atlante, Zona e Luogo">Camera{cam?.fissata ? ' 🔒' : ''}</button>
         {prog && <>
           <button type="button" onClick={rinomina}>Rinomina</button>
           <select value={prog.livello} disabled title="Il livello del progetto (Atlante · Zona · Luogo)">{LIVELLI.map((l) => <option key={l.l} value={l.l}>{l.nome}</option>)}</select>
@@ -144,11 +168,17 @@ export function Editor() {
         <span className="m3-quieto">Gesto</span>
         {MODI.map((m) => <button key={m.m} type="button" aria-pressed={modo === m.m} onClick={() => setModo(m.m)} title={`Tasto ${m.tasto.toUpperCase()}`}>{m.nome}</button>)}
         <button type="button" onClick={() => visore.current?.inquadra()} title="Tasto F">Inquadra</button>
+        <span className="m3-quieto">Vista</span>
+        <button type="button" aria-pressed={!conCamera} onClick={() => setConCamera(false)} title="Tasto C">Libera</button>
+        <button type="button" aria-pressed={conCamera} onClick={() => setConCamera(true)} disabled={!prog} title="Come nella cottura: ortografica, verso nord. Tasto C">Camera {gradi ?? ''}°</button>
       </aside>
       <main ref={scatola} className="m3-visore">
         {!prog && <div className="m3-vuoto">Crea un progetto grezzo con «+ Nuovo»: forme base in metri, a cui scrivi sopra le proprietà.</div>}
       </main>
       <aside className="m3-pannello">
+        {pannelloCamera && cam ? <PannelloCamera cam={cam} aperto={conCamera ? prog?.livello : undefined} chiudi={() => setPannelloCamera(false)}
+          imposta={async (livello, inclinazione) => { const c = await prova<Camera>('mondo3d.camera.imposta', { livello, inclinazione }); if (c) setCam(c) }}
+          prova={provaCamera} fissa={fissaCamera} sblocca={sbloccaCamera} /> : <>
         {!scelteForme.length && <p className="m3-quieto">Tocca una forma per vederne le proprietà. Maiusc+tocco ne sceglie più di una.</p>}
         {una && <SchedaForma key={una.codice} f={una} cambia={(x) => fai('mondo3d.forma.cambia', { forma: una.codice, ...x })} />}
         {scelteForme.length > 1 && <h3>{scelteForme.length} forme scelte</h3>}
@@ -167,6 +197,7 @@ export function Editor() {
             <button type="button" onClick={duplica} disabled={!una} title="Maiusc+D">Duplica</button>
             <button type="button" className="m3-pericolo" onClick={() => { fai('mondo3d.forma.togli', { forme: scelte }); setScelte([]) }} title="Canc">Togli</button>
           </div>
+        </>}
         </>}
       </aside>
       {avviso && <div className="m3-avviso" role="status">{avviso}</div>}
@@ -221,5 +252,30 @@ function RigaProprieta({ p, valori, attuale, scrivi, nuovo }: { p: Proprieta; va
       <button type="button" onClick={() => { nuovo(nome, p.colore ? colore : undefined); setAggiunta(false); setNome('') }} disabled={!nome.trim()}>Aggiungi</button>
       <button type="button" onClick={() => setAggiunta(false)}>✕</button>
     </div>}
+  </div>
+}
+
+/** Gli angoli della camera di ogni livello: si provano sugli ambienti d'esempio, poi si fissano per la campagna. */
+function PannelloCamera({ cam, aperto, chiudi, imposta, prova, fissa, sblocca }: {
+  cam: Camera; aperto?: Livello; chiudi: () => void; imposta: (l: Livello, i: number) => void
+  prova: (l: Livello) => void; fissa: () => void; sblocca: () => void
+}) {
+  return <div className="m3-camera">
+    <h3>Camera <button type="button" className="m3-chiudi" onClick={chiudi} aria-label="Chiudi">×</button></h3>
+    <p className="m3-quieto">Ortografica, rivolta a nord. L'inclinazione è l'angolo sul terreno: 90° guarda dall'alto. È l'angolo a cui si cuociono luoghi, figure e manichini di quel livello.</p>
+    {cam.livelli.map((l) => <div key={l.livello} className={`m3-livello${aperto === l.livello ? ' m3-attivo' : ''}`}>
+      <div className="m3-riga"><strong>{NOMI[l.livello]}</strong><span className="m3-gradi">{l.inclinazione}°</span>
+        {l.inclinazione !== l.base && <span className="m3-quieto">base {l.base}°</span>}
+        <span className="m3-spazio" />
+        <button type="button" onClick={() => prova(l.livello)} title={cam.prove[l.livello] ? "Riapre l'ambiente d'esempio con questa camera" : "Crea l'ambiente d'esempio e lo guarda con questa camera"}>Prova</button>
+      </div>
+      <input type="range" min={cam.min} max={cam.max} step={cam.passo} value={l.inclinazione} disabled={!!cam.fissata}
+        aria-label={`Inclinazione ${NOMI[l.livello]}`} onChange={(e) => imposta(l.livello, Number(e.target.value))} />
+    </div>)}
+    {cam.fissata
+      ? <><p className="m3-fissata">🔒 Fissata per la campagna il {new Date(cam.fissata).toLocaleDateString('it-IT')}.</p>
+        <button type="button" className="m3-pericolo" onClick={sblocca}>Sblocca…</button></>
+      : <><p className="m3-quieto">Quando gli angoli ti convincono, fissali: da lì in poi la cottura usa questi.</p>
+        <button type="button" onClick={fissa}>Fissa per la campagna…</button></>}
   </div>
 }

@@ -22,3 +22,7 @@ export interface Progetto { codice: string; nome: string; livello: Livello; vers
 export interface FormaVista extends Forma { colore: string }
 export interface ProgettoVista extends Omit<Progetto, 'forme' | 'prossima'> { forme: FormaVista[]; annullabile: boolean }
 export interface VoceElenco { codice: string; nome: string; livello: Livello; forme: number }
+
+/** La camera di un livello: ortografica, rivolta verso nord, inclinata di «inclinazione» gradi sul piano (90 = dall'alto). */
+export interface CameraLivello { livello: Livello; inclinazione: number; base: number }
+export interface Camera { livelli: CameraLivello[]; fissata: string | null; min: number; max: number; passo: number; prove: Partial<Record<Livello, string>> }

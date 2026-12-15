@@ -40,3 +40,11 @@ select, input { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 6
   .m3-attrezzi { flex-direction: row; flex-wrap: wrap; border: 0; border-top: 1px solid #d8cfbb; }
   .m3-pannello { border: 0; border-top: 1px solid #d8cfbb; }
 }
+.m3-camera h3 { display: flex; align-items: center; justify-content: space-between; margin-top: 0; }
+.m3-chiudi { border: 0; background: none; font-size: 18px; padding: 0 6px; }
+.m3-livello { border: 1px solid #d8cfbb; border-radius: 8px; padding: 8px; margin: 8px 0; background: #fffdf8; }
+.m3-livello.m3-attivo { border-color: #2b2722; box-shadow: 0 0 0 1px #2b2722; }
+.m3-livello input[type=range] { width: 100%; padding: 0; margin-top: 6px; }
+.m3-riga { display: flex; gap: 8px; align-items: center; }
+.m3-gradi { font-variant-numeric: tabular-nums; font-weight: 600; }
+.m3-fissata { color: #6b4a2f; font-weight: 600; }
