@@ -18,10 +18,13 @@ export interface DefServizio extends Omit<Servizio, 'cerca'> {
   /** Per i servizi con un indirizzo speciale (la posta: l'email del master; le librerie: una cartella): lo controlla e lo rende pulito. */
   leggiIndirizzo?(x: unknown): string
   /** Un risultato rifatto dal servizio stesso (il server non si fida della pagina), con il file da scaricare: indirizzo web o percorso locale. */
-  dettagli?(c: Chiamata, id: string): Promise<RisultatoGrezzo & { file: string; direttore?: unknown }>
+  dettagli?(c: Chiamata, id: string): Promise<RisultatoGrezzo & { file: string; direttore?: unknown; tecnica?: Tecnica }>
   /** La spina della posta: spedisce una mail. */
   invia?(c: Chiamata, mail: Mail): Promise<string>
 }
+
+/** I dati tecnici che la fonte stessa ha misurato (durata in secondi, campionamento in Hz, volume in LUFS…): passo 2 della filiera. */
+export type Tecnica = Record<string, number | string | boolean>
 
 const AGENTE = { 'user-agent': 'CodexNewGen/0.0.1' }
 
@@ -37,12 +40,26 @@ async function json(c: Chiamata, url: string, intestazioni: Record<string, strin
 
 // Freesound: suoni, CC0 e CC BY (e anche non commerciali, che il centralino scarta). Chiave personale gratuita.
 interface FsSuono { id: number; name: string; username: string; license: string; tags?: string[]; url: string; previews?: Record<string, string> }
+const CAMPI_FS = 'id,name,username,license,tags,url,previews'
+const TECNICA_FS = ['duration', 'samplerate', 'channels', 'bitdepth', 'type', 'filesize', 'loudness', 'loopable', 'silence_rate', 'start_time', 'single_event']
 const freesound: DefServizio = {
   id: 'freesound', nome: 'Freesound', tipo: 'online', spine: ['suoni'], chiedeChiave: true,
   async cerca(c) {
     const q = new URLSearchParams({ query: c.parole, fields: 'id,name,username,license,tags,url,previews', page_size: '30', filter: 'license:("Creative Commons 0" OR "Attribution")', token: c.chiave ?? '' })
     const r = await json(c, `https://freesound.org/apiv2/search/?${q}`) as { results?: FsSuono[] }
     return (r.results ?? []).map((s) => ({ id: String(s.id), titolo: s.name, autore: s.username, licenza: s.license, fonte: s.url, anteprima: s.previews?.['preview-lq-mp3'] ?? null, tag: s.tags ?? [] }))
+  },
+  // il file è l'anteprima di qualità alta (mp3): l'originale vuole l'accesso OAuth dell'utente. Freesound misura già
+  // durata, campionamento, volume (LUFS), silenzi e ciclo: sono i dati tecnici della fonte
+  async dettagli(c, id) {
+    if (!/^\d+$/.test(id)) throw new Errore('Suono di Freesound sconosciuto')
+    const q = new URLSearchParams({ fields: `${CAMPI_FS},${TECNICA_FS.join(',')}`, token: c.chiave ?? '' })
+    const s = await json(c, `https://freesound.org/apiv2/sounds/${id}/?${q}`) as FsSuono & Record<string, unknown>
+    const file = s.previews?.['preview-hq-mp3'] ?? s.previews?.['preview-lq-mp3']
+    if (!file) throw new Errore('Freesound non dà il file di questo suono')
+    const tecnica: Tecnica = {}
+    for (const k of TECNICA_FS) if (typeof s[k] === 'number' || typeof s[k] === 'string' || typeof s[k] === 'boolean') tecnica[k] = s[k] as number | string | boolean
+    return { id: String(s.id), titolo: s.name, autore: s.username, licenza: s.license, fonte: s.url, anteprima: s.previews?.['preview-lq-mp3'] ?? null, tag: s.tags ?? [], file, tecnica }
   },
   async prova(c) {
     const q = new URLSearchParams({ query: 'prova', page_size: '1', fields: 'id', token: c.chiave ?? '' })
@@ -60,6 +77,18 @@ const openverse: DefServizio = {
     const q = new URLSearchParams({ q: c.parole, license: 'cc0,pdm,by', page_size: '30' })
     const r = await json(c, `https://api.openverse.org/v1/${tipo}/?${q}`) as { results?: OvVoce[] }
     return (r.results ?? []).map((v) => ({ id: v.id, titolo: v.title ?? 'senza titolo', autore: v.creator ?? '', licenza: v.license, versione: v.license_version, fonte: v.foreign_landing_url, anteprima: tipo === 'audio' ? v.url ?? null : v.thumbnail ?? v.url ?? null, tag: (v.tags ?? []).map((t) => t.name) })) // per i suoni l'anteprima è il file audio, non la copertina
+  },
+  // solo i suoni: dà il file e i pochi dati tecnici che Openverse conosce
+  async dettagli(c, id) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Errore('Suono di Openverse sconosciuto')
+    const v = await json(c, `https://api.openverse.org/v1/audio/${id}/`) as OvVoce & { duration?: number; sample_rate?: number; filetype?: string; filesize?: number }
+    if (!v.url) throw new Errore('Openverse non dà il file di questo suono')
+    const tecnica: Tecnica = {}
+    if (typeof v.duration === 'number') tecnica.duration = v.duration / 1000
+    if (typeof v.sample_rate === 'number') tecnica.samplerate = v.sample_rate
+    if (v.filetype) tecnica.type = v.filetype
+    if (typeof v.filesize === 'number') tecnica.filesize = v.filesize
+    return { id: v.id, titolo: v.title ?? 'senza titolo', autore: v.creator ?? '', licenza: v.license, versione: v.license_version, fonte: v.foreign_landing_url, anteprima: v.url, tag: (v.tags ?? []).map((t) => t.name), file: v.url, tecnica }
   },
   async prova(c) {
     const r = await json(c, `https://api.openverse.org/v1/images/?${new URLSearchParams({ q: 'prova', page_size: '1' })}`) as { result_count?: number }

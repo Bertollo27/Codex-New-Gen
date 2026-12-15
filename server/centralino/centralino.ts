@@ -13,7 +13,7 @@ import { Errore } from '../azioni/catalogo.ts'
 import { nuovoCodice } from '../nucleo/codici.ts'
 import * as cassaforte from '../nucleo/cassaforte.ts'
 import { credito, licenzaAmmessa, URL_LICENZA } from './licenze.ts'
-import { SERVIZI, type Chiamata, type DefServizio } from './servizi.ts'
+import { SERVIZI, type Chiamata, type DefServizio, type Tecnica } from './servizi.ts'
 import type { Mail } from './smtp.ts'
 import type { ChiaveCustodita, Connessione, EsitoRicerca, RisultatoRicerca, Scarto, Servizio, Spina, VoceRegistro } from '../../condiviso/tipi.ts'
 
@@ -174,17 +174,18 @@ export async function prova(l: LuogoCentralino, codice: unknown): Promise<Connes
 }
 
 /** Un risultato rifatto dal suo servizio, con la licenza ricontrollata e il file da scaricare (per archiviarlo). */
-export async function dettagli(l: LuogoCentralino, codice: unknown, id: string): Promise<{ servizio: DefServizio; risultato: RisultatoRicerca; file: string; direttore?: unknown }> {
+export async function dettagli(l: LuogoCentralino, codice: unknown, id: string, spina?: Spina): Promise<{ servizio: DefServizio; risultato: RisultatoRicerca; file: string; direttore?: unknown; tecnica: Tecnica }> {
   const c = trovaConnessione(leggiConnessioni(l), codice)
   const s = trovaServizio(l, c.servizio)
   if (!c.accesa) throw new Errore(`${c.nome} è spenta`)
   if (!s.dettagli) throw new Errore(`${s.nome} non sa dare i file`)
-  const g = await conTempo(l, (segnale) => s.dettagli!(chiamata(l, c, '', c.spine[0], segnale), id))
+  if (spina && !c.spine.includes(spina)) throw new Errore(`${c.nome} non serve la spina ${spina}`)
+  const g = await conTempo(l, (segnale) => s.dettagli!(chiamata(l, c, '', spina ?? c.spine[0], segnale), id))
   const licenza = licenzaAmmessa(g.licenza, g.versione)
   if (!licenza) throw new Errore(`Licenza non ammessa: ${g.licenza}`)
   const base = { id: g.id, titolo: g.titolo, autore: g.autore, licenza, urlLicenza: URL_LICENZA[licenza], fonte: g.fonte, anteprima: g.anteprima, tag: g.tag.map((t) => t.toLowerCase()) }
   annota(l, 'dettagli', c.codice, g.id)
-  return { servizio: s, risultato: { ...base, credito: credito(base, s.nome), connessione: c.codice, servizio: s.id }, file: g.file, ...(g.direttore === undefined ? {} : { direttore: g.direttore }) }
+  return { servizio: s, risultato: { ...base, credito: credito(base, s.nome), connessione: c.codice, servizio: s.id }, file: g.file, tecnica: g.tecnica ?? {}, ...(g.direttore === undefined ? {} : { direttore: g.direttore }) }
 }
 
 /** La ricerca comune di una spina: tutte le connessioni accese che la servono, insieme; solo licenze ammesse, crediti scritti. */

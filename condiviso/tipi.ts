@@ -272,7 +272,6 @@ export interface Direttore {
 }
 /** Quanto è precisa un'assegnazione: vince la più precisa (gioco › campagna › tipo › area › scheda › nodo di quest › Mano). */
 export type Specificita = 'gioco' | 'campagna' | 'tipo' | 'area' | 'scheda' | 'nodo' | 'mano'
-export interface EffettoSonoro { codice: string; nome: string; categoria: string; anteprima: string | null; credito: Credito; revisione: Revisione }
 /** Una carta sonora QUANDO · COSA · DOVE · COME, con la distanza in metri (base 6 m). */
 export interface CartaSonora { codice: string; quando: string; effetto: string; specificita: Specificita; a: string; volume: number; ciclo: boolean; distanza: number }
 /** Un brano registrato per i momenti clou, con attacco e coda per il passaggio graduale. */
@@ -287,7 +286,7 @@ export type StratoSuono = 'orchestra' | 'effetti' | 'momenti'
 /** Tutto quello che serve all'editor del suono, in una risposta. */
 export interface Suono {
   strumenti: Strumento[]; spartiti: Spartito[]; direttore: Direttore; tagScena: TagScena[]
-  effetti: EffettoSonoro[]; carte: CartaSonora[]; brani: Brano[]; momenti: MomentoClou[]
+  carte: CartaSonora[]; brani: Brano[]; momenti: MomentoClou[]
   mixer: Record<StratoSuono, number>; crediti: (Credito & { codice: string; nome: string })[]
 }
 
