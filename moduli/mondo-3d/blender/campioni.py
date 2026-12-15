@@ -32,6 +32,22 @@ w = bpy.data.worlds.new('cielo'); sc.world = w
 if w.node_tree is None: w.use_nodes = True
 w.node_tree.nodes['Background'].inputs[0].default_value = (0.78, 0.82, 0.9, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.7
 sc.render.engine = 'CYCLES'; sc.render.resolution_x = sc.render.resolution_y = LATO
+# la scheda video se Cycles la trova (come nella cottura), se no il processore
+try:
+    pref = bpy.context.preferences.addons['cycles'].preferences
+    for tipo in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI', 'METAL'):
+        try:
+            pref.compute_device_type = tipo
+            pref.get_devices()
+            if any(d.type == tipo for d in pref.devices):
+                for d in pref.devices: d.use = d.type == tipo
+                sc.cycles.device = 'GPU'
+                print('[campioni] dispositivo', tipo, flush=True)
+                break
+        except Exception:
+            continue
+except Exception as x:
+    print('[campioni] scheda video non usata:', x, flush=True)
 sc.view_settings.view_transform = 'Standard'
 
 def foto(file, campioni, filtro):
