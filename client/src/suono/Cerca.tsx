@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { azione } from '../server.ts'
 import { Icona } from '../Icona.tsx'
 import { suona, ferma } from './EditorSuono.tsx'
+import { Connessioni } from '../Connessioni.tsx'
 import type { EsitoRicerca, RisultatoRicerca } from '../../../condiviso/tipi.ts'
 
 export interface CampoScelta { etichetta: string; vuoto: string; opzioni: { valore: string; nome: string }[] }
@@ -20,6 +21,7 @@ export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, a
   const [via, setVia] = useState<Set<string>>(new Set())
   const [sentiti, setSentiti] = useState<Set<string>>(new Set())
   const [valori, setValori] = useState<Record<string, string>>({})
+  const [connessioni, setConnessioni] = useState(false)
   const chiave = (r: RisultatoRicerca) => `${r.servizio}:${r.id}`
   const cerca = async (testo = parole) => {
     if (!testo.trim()) return
@@ -44,8 +46,10 @@ export function Cerca({ titolo, parole: iniziali, categorie, aggiungi, chiudi, a
       </form>
       {categorie && <div className="su-chip">{categorie.map((c) => <button key={c} type="button" className="mini" onClick={() => { setParole(c); cerca(c) }}>{c}</button>)}</div>}
       <p className="ng-tenue">Solo CC0, pubblico dominio e CC BY 3.0/4.0, col credito. Ascolta prima di aggiungere.</p>
-      {esito && <p className="su-fonti">{esito.fonti.map((f) => <span key={f.connessione} className={f.esito}>{f.nome}: {f.esito === 'ok' ? `${f.quanti}` : f.messaggio ?? 'errore'}</span>)}
-        {!esito.fonti.length && <span className="errore">Nessuna connessione accesa per i suoni: accendila nelle Connessioni.</span>}</p>}
+      <p className="su-fonti">{esito?.fonti.map((f) => <span key={f.connessione} className={f.esito}>{f.nome}: {f.esito === 'ok' ? `${f.quanti}` : f.messaggio ?? 'errore'}</span>)}
+        {esito && !esito.fonti.length && <span className="errore">Nessuna connessione accesa per i suoni.</span>}
+        <button type="button" className="mini" aria-expanded={connessioni || (!!esito && !esito.fonti.length)} onClick={() => setConnessioni(!connessioni)}>Connessioni</button></p>
+      {(connessioni || (esito && !esito.fonti.length)) && <Connessioni spina="suoni" avvisa={avvisa} cambiate={() => cerca()} />}
       <ul className="su-risultati">
         {visibili.map((r) => {
           const k = chiave(r), sentito = sentiti.has(k)
