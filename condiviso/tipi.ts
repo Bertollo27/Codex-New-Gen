@@ -329,3 +329,12 @@ export interface Asset {
 }
 export interface VoceCensimentoLibreria { numero: number; libreria: string; scheda: string | null; fonte: string; nome: string; motivo: string; quando: string }
 export interface RiepilogoCensimento { voci: VoceCensimentoLibreria[]; perMotivo: Record<string, number>; perScheda: Record<string, number>; entrati: number }
+
+// ---------- analisi tecnica dei suoni (passo 2 della filiera, RV8; specs/011-analisi-audio) ----------
+export interface RigaAnalisi { esito: EsitoPasso; testo: string }
+/** Quello che l'analizzatore audio misura su un file: numeri e righe con l'esito, pronte per la filiera. */
+export interface AnalisiAudio {
+  durata: number; campionamento: number; canali: number
+  lufs: number | null; picco: number | null; silenzioInizio: number; silenzioFine: number
+  clipping: number; saltoCiclo: number | null; esito: EsitoPasso; righe: RigaAnalisi[]
+}
