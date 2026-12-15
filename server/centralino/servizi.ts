@@ -55,7 +55,7 @@ const openverse: DefServizio = {
     const tipo = c.spina === 'suoni' ? 'audio' : 'images'
     const q = new URLSearchParams({ q: c.parole, license: 'cc0,pdm,by', page_size: '30' })
     const r = await json(c, `https://api.openverse.org/v1/${tipo}/?${q}`) as { results?: OvVoce[] }
-    return (r.results ?? []).map((v) => ({ id: v.id, titolo: v.title ?? 'senza titolo', autore: v.creator ?? '', licenza: v.license, versione: v.license_version, fonte: v.foreign_landing_url, anteprima: v.thumbnail ?? v.url ?? null, tag: (v.tags ?? []).map((t) => t.name) }))
+    return (r.results ?? []).map((v) => ({ id: v.id, titolo: v.title ?? 'senza titolo', autore: v.creator ?? '', licenza: v.license, versione: v.license_version, fonte: v.foreign_landing_url, anteprima: tipo === 'audio' ? v.url ?? null : v.thumbnail ?? v.url ?? null, tag: (v.tags ?? []).map((t) => t.name) })) // per i suoni l'anteprima è il file audio, non la copertina
   },
   async prova(c) {
     const r = await json(c, `https://api.openverse.org/v1/images/?${new URLSearchParams({ q: 'prova', page_size: '1' })}`) as { result_count?: number }
