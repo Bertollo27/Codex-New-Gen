@@ -97,14 +97,15 @@ export function Spartiti({ s, fai, avvisa }: Ponte) {
   const num = (v: string) => Number(v)
   if (!b) return <section className="su-vista">
     <h2>Spartiti</h2>
-    <ArchivioSpartiti avvisa={avvisa} />
-    <h3>Clima e ruoli per il direttore <Nota n={3} titolo="Clima e ruoli per il direttore">Per ogni spartito il direttore sa in che clima sta bene (umore, tensione, colori), le sezioni con cadenza ed energia e, per ogni ruolo, gli strumenti che possono suonarlo e da che tensione entrano. Tocca una carta per cambiarla.</Nota></h3>
+    <Nota n={2} titolo="Gli spartiti">Il direttore sceglie fra questi. Ogni spartito ha una zona di clima (umore, tensione, colori), sezioni con cadenza ed energia, e per ogni ruolo gli strumenti che possono suonarlo e da che tensione entrano. Tocca una carta per cambiarla.</Nota>
+    <p className="ng-tenue">Ogni spartito dice in che clima sta bene, come è fatto (sezioni con cadenza ed energia) e quali strumenti possono suonare ogni ruolo. Il direttore sceglie fra questi.</p>
     <div className="su-carte">{s.spartiti.map((x) => <button key={x.codice} type="button" className="su-carta" onClick={() => setB(structuredClone(x))}>
       <b>{x.nome}</b><small>{x.tonalita} · {x.tempo} bpm · {x.metro}</small>
       <small>umore {x.clima.umore.join('…')} · tensione {x.clima.tensione.join('…')}{x.clima.colori.length ? ` · ${x.clima.colori.join(', ')}` : ''}</small>
       <small>{x.ruoli.map((r) => r.ruolo).join(' · ')}</small>
     </button>)}</div>
     <button type="button" onClick={() => setB(vuoto())}>＋ Spartito</button>
+    <ArchivioSpartiti avvisa={avvisa} />
   </section>
   const metti = (x: Partial<Spartito>) => setB({ ...b, ...x })
   const clima = (x: Partial<Spartito['clima']>) => metti({ clima: { ...b.clima, ...x } })

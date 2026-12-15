@@ -488,3 +488,9 @@ a.mini { min-height: 28px; padding: 0 8px; font-size: 13px; display: inline-flex
 .su-ingresso { display: grid; gap: .5rem; padding: .6rem; border: 1px solid var(--bordo, #555); border-radius: 8px; margin: .5rem 0; }
 .su-ingresso audio { width: 100%; }
 kbd { font-size: .75em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
+/* la partitura come strumento: una finestra sopra la pagina, che scorre dentro e si chiude */
+.su-finestra { position: fixed; inset: 5vh 4vw; z-index: 50; display: flex; flex-direction: column; background: var(--fondo, #1d1d1d); border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 10px 40px #0008; }
+.su-finestra-testa { display: flex; gap: .6rem; align-items: center; padding: .5rem .8rem; border-bottom: 1px solid var(--linea); }
+.su-finestra-testa b { flex: 0 1 auto; } .su-finestra-testa small { flex: 1; }
+.su-finestra-corpo { overflow: auto; padding: .6rem .8rem; }
+.su-finestra .su-partitura { margin-top: 0; }
