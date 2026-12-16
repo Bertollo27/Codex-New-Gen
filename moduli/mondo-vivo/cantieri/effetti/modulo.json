@@ -1,0 +1,24 @@
+{
+  "nome": "effetti",
+  "distretto": "mondo-vivo",
+  "prefisso": "vivo",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere degli effetti grafici del distretto Mondo vivo.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/AhPnMgr2RaVuihsFHbB3ch",
+  "collaudo": null
+}

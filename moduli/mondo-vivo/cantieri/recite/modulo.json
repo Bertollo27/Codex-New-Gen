@@ -1,0 +1,24 @@
+{
+  "nome": "recite",
+  "distretto": "mondo-vivo",
+  "prefisso": "vivo",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere delle recite dei PNG del distretto Mondo vivo.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/1iB711M65BzvwokTxHNXWS",
+  "collaudo": null
+}

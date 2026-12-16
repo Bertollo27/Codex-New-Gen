@@ -1,0 +1,29 @@
+{
+  "nome": "mondo-vivo",
+  "prefisso": "vivo",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "spiegazione": "Distretto Mondo vivo di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri effetti, recite. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": [
+      "mondo-3d",
+      "suono"
+    ]
+  },
+  "chiede": [
+    "La carta di resa (EF1), perché effetti, suoni e movimenti si agganciano alle stesse cose nello stesso modo.",
+    "Gli eventi dei movimenti (SU3) e il battito della musica (DO10), perché recite ed effetti vanno a tempo con figure e direttore."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}
