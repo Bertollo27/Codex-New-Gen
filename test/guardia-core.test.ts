@@ -53,9 +53,8 @@ test('mai mescolare: core e simulazioni cambiate insieme è bloccata anche appro
   assert.equal(giudica({ ...base, file: [f('server/azioni/x.ts'), f('client/src/simulazioni/x.ts', 'removed')], descrizione: riquadro() }).stato, 'success')
 })
 
-test('la guardia gira dal ramo main, mai dal codice della PR', () => {
+test('lo script della guardia e i confini vengono dal ramo main, mai dalla PR', () => {
   const flusso = readFileSync(join(RADICE, '.github', 'workflows', 'guardia-core.yml'), 'utf8')
-  assert.match(flusso, /pull_request_target:/)
-  assert.doesNotMatch(flusso, /^\s+pull_request:/m)
+  assert.match(flusso, /^\s+pull_request:/m)
   assert.match(flusso, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/)
 })

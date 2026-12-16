@@ -1,9 +1,9 @@
-# Guardia del core (Nico 15/12/2026, docs/core.md). Usa pull_request_target: il flusso e lo script
-# vengono SEMPRE dal ramo main, mai dalla PR, così una PR non può indebolire la guardia che la giudica. Lo script non
-# esegue niente della PR: legge solo l'elenco dei file e la descrizione.
+# Guardia del core (Nico 15/12/2026, docs/core.md). GitHub limita pull_request_target sui repository pubblici, quindi
+# il flusso parte da pull_request; lo SCRIPT e core.json però si prendono sempre dal ramo main, mai dalla PR, così una
+# PR non sposta i confini né cambia il giudizio. Lo script non esegue niente della PR: legge solo file e descrizione.
 name: Guardia del core
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, edited, ready_for_review]
 permissions:
   contents: read

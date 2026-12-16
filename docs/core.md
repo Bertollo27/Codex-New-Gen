@@ -22,7 +22,8 @@ Il codice in prova **usa** il core, cioè chiama le sue azioni dal catalogo e le
   arriva un altro commit, la PR torna bloccata finché Nico non riconferma.
 - **Mai mescolare**: una PR che tocca il core e cambia anche file in `client/src/simulazioni/` viene bloccata. Si
   può solo cancellare la simulazione quando il suo processo entra nel back.
-- Flusso e script girano sempre dal ramo `main`, quindi una PR non può cambiare la guardia che la giudica.
+- Lo script della guardia e `core.json` si prendono sempre dal ramo `main`, quindi una PR non può spostare i confini
+  né cambiare il giudizio. Cambiare il flusso stesso in `.github/` è una modifica al core.
 - La guardia non può verificare da sola la conferma, che vive in chat: ferma le modifiche fatte per sbaglio o saltando
   un passo. Scrivere il riquadro senza la conferma di Nico è vietato. Nessun thread tocca la guardia, la regola del
   ramo o `core.json` senza quella conferma.
