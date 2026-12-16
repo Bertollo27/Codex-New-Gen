@@ -14,7 +14,7 @@ import { Preparazione } from './bolle/Preparazione.tsx'
 import { EditorSuono } from './suono/EditorSuono.tsx'
 import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import { ImportaAsset } from './importa/ImportaAsset.tsx'
-import { Comandi, Pannello, scorciatoie, type VoceComando } from './kit/indice.ts'
+import { Comandi, Pannello, scorciatoie, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
 import type { Campagna, Pagina, Navigazione, Nota, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 /** Ogni pagina dell'albero, con la sua strada scritta per esteso: le voci «Vai a…» della tavolozza dei comandi. */
@@ -110,6 +110,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
           <p>Campagna: <b>{campagna.nome}</b> <span className="ng-tenue">· {campagna.gioco}</span></p>
           <button type="button" onClick={esci}>⟵ Le mie campagne</button>
           <p className="ng-tenue">Le impostazioni della campagna, a blocchi annidati con i profili, sono da progettare.</p>
+          <SceltaTema />
           <AggiornaNG />
           <p className="ng-tenue ng-crediti">Icone di game-icons.net (Lorc, Delapouite e altri), licenza CC BY 3.0.</p>
         </aside>
@@ -121,13 +122,29 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   )
 }
 
+/** Il tema dell'interfaccia (kit/temi.css): cambia solo la pelle, su questo dispositivo. */
+function SceltaTema() {
+  const [tema, setTema] = useState<Tema>(temaSalvato)
+  const [leggero, setLeggero] = useState(leggeroSalvato)
+  const cambia = (t: Tema, l: boolean) => { setTema(t); setLeggero(l); accendiTema(t, l) }
+  return (
+    <p className="ng-riga">
+      <label>Tema <select value={tema} onChange={(e) => cambia(e.target.value as Tema, leggero)}>
+        {TEMI.map((t) => <option key={t.id} value={t.id}>{t.nome} ({t.ruolo})</option>)}
+      </select></label>
+      <label title="Niente sfocature, ombre semplici e animazioni corte: per PC deboli e telefoni"><input type="checkbox" checked={leggero} onChange={(e) => cambia(tema, e.target.checked)} /> Leggero</label>
+    </p>
+  )
+}
+
 function PannelloNote({ note, manda, fatta, chiudi }: {
   note: Nota[]; manda: (testo: string, tipo: 'nota' | 'chat') => void; fatta: (id: number, f: boolean) => void; chiudi: () => void
 }) {
   const [scritto, setScritto] = useState('')
+  const elenco = useElencoAnimato<HTMLUListElement>()
   return (
     <Pannello id="note" titolo="Note e chat con Claude" chiudi={chiudi} larghezza={340} altezza={480}>
-      <ul className="ng-note">
+      <ul className="ng-note" ref={elenco}>
         {note.map((n) => <li key={n.id} className={`${n.da} ${n.tipo}${n.fatta ? ' fatta' : ''}`}>
           <small>{n.da === 'claude' ? 'Claude' : 'Tu'} · {n.tipo} · {new Date(n.quando).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}</small>
           <p>{n.testo}</p>
