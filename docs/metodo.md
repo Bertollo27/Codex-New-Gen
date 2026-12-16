@@ -1,58 +1,44 @@
 # Metodo: prima la pagina, poi il processo vero
 
-Deciso da Nico il 13/12/2026 (la prima versione, «tutto nel back da subito», è nel ramo `archivio/back-13-12`).
+> Quando leggerlo: prima di fare una pagina, una simulazione o un processo vero. Il metodo generale è quello di
+> VibeRight (skill `viberight`, strada a 9 passi); qui c'è solo com'è fatto in NG. Deciso da Nico il 13/12/2026; lo
+> stato prima del metodo è nel ramo `archivio/back-13-12`, quello prima di VibeRight in `archivio/pre-viberight`.
 
-## Le tre parti
-1. **Pagine** (`client/src/`, fuori da `simulazioni/`): disegnano e mandano azioni per nome, niente altro. Parlano col programma solo da `client/src/server.ts`.
-2. **Simulazioni** (`client/src/simulazioni/`): i processi PROVVISORI che fanno funzionare le pagine mentre Nico le prova. Ogni simulazione risponde a un'azione con lo stesso nome e la stessa forma che avrà quella vera. Salvano i loro dati nel banco del server (`dati/banco/<chiave>.json`).
-3. **Back** (`server/azioni/`): i processi DEFINITIVI, e solo quelli approvati. Per ora è vuoto.
+## Le tre parti in NG
+1. **Pagine** (`client/src/`, fuori da `simulazioni/`): disegnano e mandano azioni per nome, niente altro. Parlano col
+   programma solo da `client/src/server.ts`.
+2. **Simulazioni** (`client/src/simulazioni/`): processi provvisori con lo stesso nome e la stessa forma delle azioni
+   vere. Salvano i dati nel banco del server (`dati/banco/<chiave>.json`).
+3. **Back** (`server/azioni/` e il resto del core): i processi veri, solo quelli approvati.
 
-`client/src/server.ts` decide chi risponde: se l'azione è nel catalogo del back va al server, se no alla sua simulazione. La pagina non lo sa.
+`client/src/server.ts` decide chi risponde: se l'azione è nel catalogo del back va al server, se no alla sua
+simulazione. La pagina non lo sa.
 
-## Il giro di una pagina
-1. Nico plasma la pagina (tasselli, bottoni, francobolli) e scrive le note su cosa vuole.
-2. Claude la fa funzionare con le simulazioni, finché Nico la approva.
-3. Approvata: il processo si riscrive nel back riprendendo i pezzi del Codex di prima (`docs/pezzi.md`), con le sue prove. La simulazione di quell'azione e la sua prova si cancellano nella stessa PR. La pagina non si tocca.
+## Il giro di una pagina (passi 2-7 della strada)
+1. Scheletro su Penpot: forme semplici e note brevi che rimandano al nodo della mappa di progetto, niente immagini.
+2. Demo: una pagina (artifact) fuori dal repository, con dati finti e note.
+3. Ok di Nico, anche a blocchi.
+4. La pagina entra in NG con le simulazioni; Nico la prova e la ritocca finché la approva.
+5. Il processo si riscrive nel back riprendendo i pezzi del Codex di prima (`docs/pezzi.md`), passa dal filtro del
+   mestiere `rifinisci` e, se tocca il core, dalla procedura di `docs/core.md`. La simulazione e la sua prova si
+   cancellano nella stessa PR; la pagina non si tocca.
 
-Niente righe superflue: niente lavori a metà né codice «per dopo». Quello che si toglie resta nella storia di git.
+## Schede dei pezzi
+Ogni pezzo del programma ha una scheda breve in `docs/schede/`: cosa fa, perché, decisioni di Nico. Si aggiorna nella
+stessa PR che cambia il pezzo.
 
-## Penpot, demo e codice (Nico 14/12/2026)
-- **Penpot = scheletro.** Lì si mette solo ciò che viene facile: riquadri, disposizione, testi, colori base. Quello che è difficile da disegnare (comportamenti, raggiere, editor) è una forma semplice nel posto giusto con una nota breve che rimanda alla bolla della mappa glifo. Niente disegni elaborati, niente ragionamenti lunghi, niente immagini.
-- **Demo = pagine per capire.** Quando serve far vedere un'idea, Claude fa una pagina (artifact) da mostrare a Nico. Le demo non entrano in Penpot né nel repository.
-- **Codice solo dopo l'ok.** Una pagina entra nel programma (front + simulazioni, poi back) solo quando Nico l'ha approvata.
-
-## Modo Plasma, note e chat
-- Interruttore ✎ Plasma. Acceso: ogni tassello si trascina, si ridimensiona, si aggiunge da una tavolozza, si toglie, si lega a un'azione (vera o «simulata»). Senza azione è «da collegare»: premuto, manda la richiesta a Claude.
-- La disposizione è un dato (schermata → tasselli), con versioni e Annulla.
-- Su ogni tassello note e chat con Claude, salvate in `dati/banco/note.json`, che Claude legge dal PC.
-
-## Com'è fatto adesso (13/12/2026)
-- Server: `server/avvio.ts` (porta 4500). `POST /api/azione` e `GET /api/catalogo` per le azioni vere (nessuna per ora), `/api/banco/<chiave>` per i dati delle simulazioni, e la pagina costruita.
-- Simulazioni attive: `navigazione.*` (sigillo), `plasma.*` e `nota.*` (Plasma e note), `francobollo.*` (album), `pagina.leggi` (cosa contiene ogni pagina), `campagna.*` (ingresso), `bolle.*` e `fuoco.*` (tool a bolle), `bacheca.*` (Bacheca), `preparazione.*` (Bacheca di Officina). Elenco in `client/src/simulazioni/indice.ts`.
-- Ingresso «Le mie campagne» (`client/src/Ingresso.tsx`): campagne come master e come giocatore; per ora solo la Campagna di prova. Si torna qui dalle impostazioni (⚙ del sigillo).
-- Tool a bolle (14/12/2026, demo approvata da Nico): Tavolo › Mappa e Tavolo › Glifo mostrano le stesse bolle con gli stessi petali; il fuoco è uno solo (`fuoco.*`) e Tab passa dall'una all'altra tenendolo. La scena (`client/src/bolle/scena.ts`) disegna e fa muovere; mondo, ricetta dei petali e stato delle voci sono nella simulazione `bolle.*`. Il mondo è neutro, generato nella simulazione (niente esempi né asset dal Codex di prima, Nico 14/12/2026).
-- Bacheca del Tavolo (14/12/2026, demo approvata da Nico): segue il fuoco e tiene pronta la sua scheda senza aprirla; la scheda intera si apre sopra (doppio clic su bolla, petalo o voce in Mappa e Glifo) con tutte le foglie, anche quelle che adesso non sono petali. Registro a fasce Tenute · Adesso · Di recente · Dormienti (a mazzetti) · Uscite, riordinato da una regola unica con profili di pulizia; non si riordina mentre la guardi e ogni mossa automatica si annulla. Tab: Mappa → Glifo → Bacheca → Mappa. Tempo e scena sono di prova (⏩, Cambia scena, Fine sessione) finché non arrivano i motori veri.
-- Bacheca di Officina = preparazione (14/12/2026, demo approvata da Nico): la scaletta della prossima sessione in quattro gruppi (Apertura: dove sono i PG e chi c'è; Probabili: le quest accese, i loro legati e le tappe; In arrivo: gli eventi del calendario, vuoto finché non c'è il motore del tempo; Di riserva: le aggiunte del master). Ogni carta mostra le sezioni ancora vuote («manca»): toccandole la scheda si apre lì. In Officina la scheda non entra nel registro e la pulizia è ferma. «▶ Porta al tavolo» precarica la Bacheca del Tavolo (Probabili tenute, Apertura in Adesso), annullabile.
-- Albero delle pagine (14/12/2026): lo stesso dello scheletro su Penpot e della mappa di progetto, con id fissi (`officina-atlante`, `tavolo-glifo`…). Ogni pagina non ancora progettata mostra la sua strada, «Da progettare», una riga su cosa sarà e il nodo della mappa di progetto (📎). L'aspetto (Storia, Officina, Tavolo) viene dall'ambiente della pagina.
-- Sigillo (`client/src/Sigillo.tsx`): cerchio di ceralacca, interfaccia unica fra le schermate. Al centro il ⚙, che apre le impostazioni al centro dello schermo (ancora vuote). Aperto, il cerchio si ingrandisce in fasce di sezioni: primo giro Storia, Officina, Tavolo, poi i sottogruppi fino a 5 giri. Le sezioni chiuse mostrano il simbolo, l'aperta prende più spazio e scrive il nome. Col mouse si apre entrando nell'«area di apertura» e segue il percorso del cursore; sul telefono va a tocchi. In Plasma si plasmano voci, simboli, sottovoci, grandezza e posizione (anche fuori schermo), area di apertura, spessori, arco e stacco. Storia, Officina e Tavolo non si tolgono.
-- Storia: l'ambiente dove nasce la trama, dal breve al generico. Vuoto, in road map.
-- Francobolli: in Plasma «✉ Francobolli» apre l'album degli editor e delle pagine del Codex di prima (`client/src/simulazioni/francobolli.json`, foto in `client/public/francobolli/`). Nico li piazza dove vuole quella funzione e scrive nelle note cosa farne; fuori da Plasma aprono la demo.
-- Prove: `test/pagine-senza-logica.test.ts`, `test/simulazioni.test.ts`.
-
-- Icone (Nico 14/12/2026, legenda delle icone trasversali assolute): la legenda è un dato unico del back (`legenda.leggi`, file `server/legenda/icone.json`), prima azione vera del catalogo; le pagine la leggono all'avvio e chiamano le icone col codice fisso gi-XXXX. Un'icona c'è solo per strumenti, stati di un valore, rimandi fra editor e valori di gioco che compaiono in più posti; tutto il resto è testo (anche le pagine del sigillo, che chiuso mostra le iniziali). Formato: cerchio bianco, disegno scuro, perimetro neutro; colorato dalla matrioska solo per le icone-valore. Le prove controllano che pagine e simulazioni usino solo codici della legenda. Un'icona nuova passa prima dal thread della legenda. Crediti in `docs/crediti-icone.md` e nelle Impostazioni.
-
-- Cassaforte e centralino (Nico 15/12/2026, regole A34 e B12, `specs/001-cassaforte-centralino/`): primi moduli del nucleo, solo back. La **cassaforte** (`server/nucleo/cassaforte.ts`) custodisce le chiavi cifrate in `dati/cassaforte/`; la chiave che le apre sta fuori dai dati (`CODEX_CHIAVE_CASSAFORTE`, di base `~/.codex-new-gen/chiave-cassaforte`), così una copia dei dati non porta chiavi leggibili. Il **centralino** (`server/centralino/`) tiene il registro delle connessioni (codice fisso `cn-XXXX`, servizio, spine servite, chiave, indirizzo, acceso/spento, ultimo uso) e il registro delle operazioni, e offre la ricerca comune per spina (suoni, immagini, modelli 3D) su tutte le connessioni accese, con solo licenze CC0, pubblico dominio, CC BY 2.5/3.0/4.0 e il credito già scritto. Servizi noti: Freesound (chiave), Openverse, Poly Haven, Forge (programma locale, per ora solo la prova). Azioni `cassaforte.elenco` e `centralino.*`; nessuna risponde con una chiave. Scarti permanenti (Nico 15/12/2026): `centralino.scarta` segna un asset (servizio + codice esterno) che la ricerca non restituisce più, `centralino.riprendi` lo rimette; lo scarto «solo per questa ricerca» è della pagina e non si salva. Gli editor cercano asset solo da qui e non tengono chiavi proprie. Il pannello «Connessioni» nelle Impostazioni userà queste azioni (da fare, semplice e senza demo). Prove: `test/cassaforte.test.ts`, `test/centralino.test.ts`.
-
-- Database e anagrafe delle entità (Nico 15/12/2026, regole V1, V6, V9, B6; `specs/002-codici-indici-database/`): ogni campagna è un file SQLite (`dati/campagne/<id>.codex`, `server/db/campagna.ts`, SQLite di Node) che cresce per migrazioni numerate e consecutive (`server/db/migrazioni/NNN-nome.sql`, tutto o niente, versione nel file). Tabelle `mondo_*` (contenuto) o `gioco_*` (stato di gioco), mai un «oggi» unico (l'orologio sarà per PG). L'anagrafe (`server/nucleo/anagrafe.ts`) dà a ogni entità (pg, png, quest, luogo, ogg) un codice fisso tipo-àncora che non cambia rinominando o spostando; le letture rispondono da un indice in memoria (per codice, contenitore, tipo), riempito con una lettura all'apertura. Azioni `entita.crea|leggi|elenco|cambia|togli`. Le pagine restano sulle loro simulazioni finché Nico non ne approva il passaggio. Prove: `test/database.test.ts`, `test/anagrafe.test.ts`.
-
-- Nucleo comune dei motori (Nico 15/12/2026, `specs/003-nucleo-motori/`): ogni motore si iscrive (`registraMotore` in `server/nucleo/motori.ts`) con il suo albero di regole e i profili predefiniti. Catena del valore: base → profili scelti a ogni blocco della matrioska → ritocchi della campagna → ritocco PERMANENTE della scheda (contenuto) → ritocchi VELOCI del tavolo (stato di gioco, scadono da soli). Le scadenze (scena, sessione, giorno) le iscrivono i motori che le conoscono con `registraScadenza`; «mano» c'è sempre. Ogni cambio va nel registro con Annulla (`mondo_registro`), che non passa sopra cambi più recenti. I motori leggono con `regola(db, motore, percorso, voce?)` da una memoria rifatta solo quando quel motore cambia. Parte pura in `server/nucleo/matrioska.ts`. Azioni `motore.*`. Primo motore vero iscritto: il tempo. Prove: `test/nucleo.test.ts`.
-
-- Telefoni al tavolo senza riabbinamenti (Nico 15/12/2026, `specs/004-telefoni-al-tavolo/`): la **rubrica** del PC del master (`server/accoglienza/rubrica.ts`, `dati/accoglienza/rubrica.json`) tiene i profili dei giocatori (codice `pf-XXXX`, nome, parola come impronta scrypt, email facoltativa), i loro dispositivi ricordati (`dv-XXXX`, solo l'impronta del gettone) e gli inviti (codice breve, 24 ore, una volta). Il legame profilo → PG sta nella campagna (`gioco_partecipanti`, migrazione 003). **Avvia sessione** (`sessione.avvia`) apre la porta dei giocatori (4501, separata da quella del master, solo azioni `giocatore.*`, una coda per dispositivo) e, se scelto con `accoglienza.tunnel`, il **tunnel** Tailscale Funnel verso quella sola porta (`server/centralino/tunnel.ts`); **Termina sessione** chiude tutti e due, e lo spegnimento del programma pure. Il dispositivo riceve tutte e due le vie e prova prima casa. Un dispositivo nuovo entra con nome e parola; se il profilo ha un'email e la posta è collegata (servizio «Posta del master» sulla spina `posta`, `server/centralino/smtp.ts`), aspetta il link della mail. Gli inviti si possono spedire per mail. La pagina del giocatore è ancora da fare (front). Prove: `test/accoglienza.test.ts`.
-
-- Profili e amici (Nico 15/12/2026, `specs/005-profili-amici/`): un profilo si crea anche senza invito (`giocatore.registra`); la pagina personale arriva in una risposta (`giocatore.profilo`: profilo, dispositivi, partite coi PG, amici, attività) e si cambia con `giocatore.modifica`. Amici proposti fra chi condivide almeno una partita (indice profilo → campagne nella rubrica, tenuto da lega/slega), ricerca per nome, richieste (`giocatore.amici.*`). Registro delle attività per profilo in `dati/accoglienza/registro.jsonl`. Prove: `test/profili.test.ts`.
-
-- Scheda delle variabili (Nico 15/12/2026, regole V3-V4, `specs/006-scheda-variabili/`): vocabolario unico di assi e parole della campagna (`mondo_assi`, partenza = gli 8 assi della Situazione del Codex di prima, parole figlie con la madre, base per asse) e situazione di ogni entità (`server/nucleo/situazione.ts`): forzatura veloce del tavolo più vicina (`gioco_forzature`, scadenze del nucleo) → parola scritta più vicina lungo la matrioska delle entità (`mondo_situazione`) → base dell'asse; ogni valore con l'origine. Stagione e ora le darà il motore del tempo. Cambi nel registro del nucleo (`registraTabella`), con Annulla. Azioni `situazione.*`. Prove: `test/situazione.test.ts`.
-
-- Motore del tempo (Nico 15/12/2026, `specs/007-motore-tempo/`): primo motore vero sul nucleo (`server/tempo/`). Tempo in minuti dall'anno 1, calendario e fasce nelle regole del motore (un gioco li cambia col suo profilo). Orologio del mondo + orologi dei PG in differita (`gioco_orologi`, migrazione 005), che si ricongiungono da soli quando arrivano all'ora del mondo. Porta unica `tempo.scorri` con `tempo.anteprima` prima (chiedere conferma lo decidono le regole: Chiedi sempre, Solo i salti lunghi, Automatico), Mano del master `tempo.imposta`, `tempo.riallinea`; Riporta = `motore.annulla`. Dà stagione e ora alla scheda delle variabili (per PG), la scadenza «giorno», e chiama i ganci `alPassareDelTempo` con le fasce attraversate. È l'ora del mondo: il tempo della scena sta sui dispositivi (A35-A37). Prove: `test/tempo.test.ts`.
-- Anagrafe comune degli asset (Nico 15/12/2026, regole B12 e RV1-RV7, `specs/010-anagrafe-asset/`): un solo file per tutte le librerie (`dati/librerie.codex`, migrazioni in `server/db/migrazioni-librerie/`), perché gli asset sono del programma e non di una campagna. Schede di variante (`sv-`, assi e valori), asset con codice fisso dal prefisso della libreria (`su-` per le superfici) che non cambia rinominando o spostando, cartella e nome dal nome dell'export, indice in memoria (codice, percorso, schede). Ogni asset entra «in revisione», usabile subito: dieci voti decidono a maggioranza, 5 a 5 è pareggio, il master approva o boccia sempre; i bocciati escono da elenchi e crediti. Crediti dagli esterni con licenza ammessa. Censimento di ciò che resta fuori, una voce per fonte, con riepilogo per motivo e per scheda. Codice in `server/librerie/anagrafe.ts`, azioni `libreria.*` e `asset.*`. Prove: `test/librerie.test.ts`.
-- Analizzatore audio (Nico 15/12/2026, RV8, `specs/011-analisi-audio/`): passo 2 della filiera per i suoni. `analizzaAudio(file, { ciclo? })` in `server/librerie/analisi-audio.ts` misura con ffmpeg (dal centralino, `server/centralino/ffmpeg.ts`) durata, LUFS, picco vero, silenzi ai bordi, clipping e click del ciclo, e dà le righe con l'esito per la filiera; soglie in `SOGLIE`. Prove: `test/analisi-audio.test.ts`.
+| Scheda | Quando leggerla |
+|---|---|
+| [Server e simulazioni](schede/server-e-simulazioni.md) | quando si aggiunge un'azione vera o simulata, o si tocca l'avvio del server |
+| [Ingresso «Le mie campagne»](schede/ingresso.md) | quando si tocca l'ingresso o la scelta della campagna |
+| [Sigillo e albero delle pagine](schede/sigillo-e-albero.md) | quando si tocca la navigazione fra le pagine |
+| [Tool a bolle e Bacheche](schede/bolle-e-bacheche.md) | quando si tocca Mappa, Glifo o le Bacheche di Tavolo e Officina |
+| [Legenda delle icone](schede/legenda-icone.md) | prima di usare o aggiungere un'icona |
+| [Cassaforte e centralino](schede/cassaforte-centralino.md) | quando si collega un servizio esterno o un programma locale |
+| [Database e anagrafe delle entità](schede/database-anagrafe.md) | quando si tocca il file della campagna, le migrazioni o i codici delle entità |
+| [Nucleo comune dei motori](schede/nucleo-motori.md) | quando si scrive o si iscrive un motore |
+| [Telefoni al tavolo, profili e amici](schede/telefoni-e-profili.md) | quando si toccano giocatori, dispositivi, inviti o la sessione |
+| [Scheda delle variabili (Situazione)](schede/situazione.md) | quando si toccano assi, parole di stato o forzature |
+| [Motore del tempo](schede/tempo.md) | quando si tocca l'orologio, il calendario o lo scorrere del tempo |
+| [Librerie degli asset e analisi audio](schede/librerie-asset.md) | quando si importano o si controllano asset |
+| [Plasma, note e chat, francobolli](schede/plasma.md) | quando si toccano Plasma, note o francobolli |

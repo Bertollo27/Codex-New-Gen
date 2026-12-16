@@ -2,7 +2,7 @@
 
 Il programma per creare e condurre campagne di gioco di ruolo, rifatto da zero il 13/12/2026.
 
-- Regole per chi ci lavora: `CLAUDE.md`. Metodo (si plasma il front, la logica sta nel back): `docs/metodo.md`.
+- NG segue il metodo VibeRight. Istruzioni per chi ci lavora: `AGENTS.md`. Metodo (prima la pagina, poi il processo vero): `docs/metodo.md`.
 - Pezzi ripresi dal Codex di prima: `docs/pezzi.md`.
 
 ## Avvio
