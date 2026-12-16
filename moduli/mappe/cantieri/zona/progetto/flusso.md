@@ -47,8 +47,8 @@ flowchart LR
 
 | Codice | Passo | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
 |---|---|---|---|---|---|---|---|---|
-| F6 | Impianto | Strade, lotti e quartieri della zona. | F3 (centro → Zona (PC-ATL3)); F14 (tela) | F7 | Utente + Codex: Il Codex genera, il master ritocca. | da fare | proposto, da approvare con la demo | da assegnare |
-| F7 | Edifici | Gli edifici sui lotti, col loro tipo. | F6 | F8; F10 (edificio → luogo) | Codex: Generati dall'impianto; il master li cambia uno per uno. | da fare | proposto, da approvare con la demo | da assegnare |
+| F6 | Impianto | Strade, lotti e quartieri della zona. | F3 (centro → Zona (PC-ATL3)); F14 (tela) | F7 | Utente + Codex: Il Codex genera, il master ritocca. | in corso | approvato con la demo (Nico 16/12 22:56) | Progettare l'editor di zone delle BM unificate |
+| F7 | Edifici | Gli edifici sui lotti, col loro tipo. | F6 | F8; F10 (edificio → luogo) | Codex: Generati dall'impianto; il master li cambia uno per uno. | in corso | approvato con la demo (Nico 16/12 22:56) | Progettare l'editor di zone delle BM unificate |
 | F8 | Vita | Chi ci abita e lavora. | F7 | F9 | Codex: Dai mestieri e dai ceti; il master ritocca. | da fare | proposto, da approvare con la demo | da assegnare |
 | F9 | Resa | La zona cotta a piastrelle (dal distretto Mondo 3D). | F8 | — | Codex: Automatica. | da fare | proposto, da approvare con la demo | da assegnare |
 

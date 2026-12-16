@@ -16,7 +16,7 @@ const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?:
   officina: { nodo: 'pOfficina', cosa: 'Pagina-mappa coi diagrammi dei flussi di lavoro: ogni passo porta alla sua pagina.' },
   'officina-mondo': { nodo: 'pMondo', cosa: 'Mappa unificata a zoom continuo: Mondo → Atlante → Zona → Luogo, con aree, biomi e stagioni.' },
   'officina-atlante': { nodo: 'pAtlante', cosa: "Editor dell'Atlante: scala grandezza ↔ viaggio, maschere di taglia, aree per scopo, biomi e clima." },
-  'officina-zona': { nodo: 'pZona', cosa: 'Progetto unificato di una zona: le BM unificate e i dintorni presi dall\'Atlante.' },
+  'officina-zona': { nodo: 'pZona', cosa: 'Editor di zone delle BM unificate: la macrozona presa dall\'Atlante divisa in zone a maniglie che si riempiono da sole di strade, edifici e natura; acque, mura con torri e porte, isole delle quest (demo approvata da Nico il 16/12).', tool: 'zone-bm' },
   'officina-luogo': { nodo: 'pLuogo', cosa: 'BM dettagliata di un luogo, trasportabile e agganciabile alla sua zona.' },
   'officina-editor': { nodo: 'pEditor', cosa: 'Contenitore degli editor: Manichini, Suono, Effetti grafici, Superfici.' },
   'officina-manichini': { nodo: 'pManichini', cosa: 'Manichini per taglia e categoria, con il loro segnalino e le animazioni.' },

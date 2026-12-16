@@ -2,15 +2,53 @@
   "nome": "zona",
   "distretto": "mappe",
   "prefisso": "mappe",
-  "stato": "demo",
-  "adesso": "Demo dell'editor di zone delle BM unificate (zone a maniglie, sotto-zone, generazione, edifici con piani, isole delle quest): in attesa del parere di Nico.",
+  "stato": "sviluppo",
+  "adesso": "Editor di zone delle BM unificate costruito nel front (pagina + simulazioni mappe.*): zone, strade, acque, mura con torri e porte, edifici con piantine casuali personalizzabili. Prossimo: prova sul pc2, poi editor dungeon.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della Zona del distretto Mappe, con «Genera un centro abitato».",
   "offre": {
-    "azioni": [],
+    "azioni": [
+      "mappe.progetto.leggi",
+      "mappe.progetto.annulla",
+      "mappe.progetto.rigenera",
+      "mappe.progetto.natura",
+      "mappe.progetto.ricomincia",
+      "mappe.zona.tipi",
+      "mappe.zona.crea",
+      "mappe.zona.modifica",
+      "mappe.zona.mani",
+      "mappe.zona.togli",
+      "mappe.strada.disegna",
+      "mappe.strada.modifica",
+      "mappe.strada.togli",
+      "mappe.acqua.disegna",
+      "mappe.acqua.modifica",
+      "mappe.acqua.togli",
+      "mappe.muro.cingi",
+      "mappe.muro.disegna",
+      "mappe.muro.modifica",
+      "mappe.muro.porta",
+      "mappe.muro.togli",
+      "mappe.edificio.modifica",
+      "mappe.edificio.torna",
+      "mappe.edificio.togli",
+      "mappe.edificio.pianta",
+      "mappe.pianta.rifai",
+      "mappe.stanza.modifica",
+      "mappe.isola.posa",
+      "mappe.isola.sposta",
+      "mappe.isola.togli",
+      "mappe.preset.salva",
+      "mappe.preset.applica"
+    ],
     "eventi": [],
     "codici": [],
-    "forme": []
+    "forme": [
+      "ProgettoBM",
+      "PiantaBM",
+      "StanzaBM",
+      "AperturaBM"
+    ]
   },
   "usa": {
     "azioni": [],
@@ -33,7 +71,7 @@
     {
       "titolo": "Editor delle zone delle BM unificate",
       "link": "https://claude.ai/artifact/2znPPK13NSNCnduN7ABWkM",
-      "stato": "lavori",
+      "stato": "approvata",
       "thread": {
         "titolo": "Progettare l'editor di zone delle BM unificate",
         "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCBuySzrKv6NaHbmXm9eZAUf"
