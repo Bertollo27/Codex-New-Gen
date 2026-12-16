@@ -13,6 +13,7 @@ import { cambia, registraMotore, registraScadenza, registraTabella, regoleDi, ty
 import { registraFonteTempo } from '../nucleo/situazione.ts'
 import { data, fasceAttraversate, GIORNO, minutiDi, prossimaFascia, scriviDurata, type Calendario } from './calendario.ts'
 import type { AnteprimaTempo, Orologio } from '../../condiviso/tipi.ts'
+import { annuncia, dichiaraEvento } from '../nucleo/eventi.ts'
 
 const ID = 'tempo'
 const GENERI = ['libero', 'riposo', 'viaggio', 'lavoro', 'scontro'] as const
@@ -135,7 +136,13 @@ export function scorri(db: DatabaseSync, d: Richiesta): AnteprimaTempo {
   scrivi(db, ant.chi, ant.a.minuti, `${ant.testo} (${ant.genere}${typeof d.motivo === 'string' && d.motivo.trim() ? `: ${d.motivo.trim()}` : ''})`)
   const p: Passaggio = { chi: ant.chi, da: ant.da.minuti, a: ant.a.minuti, genere: ant.genere, prova: false, fasce: ant.fasce }
   for (const fn of GANCI.values()) fn(db, p)
+  if (ant.stagioni.length) stagioneCambiata(ant.chi, ant.stagioni[0], ant.stagioni.at(-1)!, ant.a.minuti)
   return ant
+}
+
+/** Avvisa i moduli in ascolto che per il mondo (chi vuoto) o per alcuni PG la stagione è cambiata. */
+function stagioneCambiata(chi: string[], da: string, a: string, minuti: number) {
+  if (da !== a) annuncia('tempo.stagione.cambiata', { chi, da, a, minuti })
 }
 
 /** La Mano del master: mette l'orologio (del mondo o di alcuni PG) all'ora che vuole, anche indietro. */
@@ -144,7 +151,9 @@ export function imposta(db: DatabaseSync, d: { chi?: unknown; data?: unknown }):
   const m = minutiDi(calendario(db), (d.data && typeof d.data === 'object' ? d.data : {}) as Record<string, unknown>)
   if (m === null) throw new Errore('Questa data non c\'è nel calendario')
   const dd = data(calendario(db), m)
+  const prima = data(calendario(db), minutiDiChi(db, chi[0] ?? null)).stagione
   scrivi(db, chi, m, `Ora messa a mano: ${dd.giorno} ${dd.nomeMese} anno ${dd.anno}, ${String(dd.ora).padStart(2, '0')}:${String(dd.minuto).padStart(2, '0')}`)
+  stagioneCambiata(chi, prima, dd.stagione, m)
   return orologi(db).orologi
 }
 
@@ -168,5 +177,6 @@ function scrivi(db: DatabaseSync, chi: string[], a: number, descrizione: string)
 }
 
 // ---------- quello che il tempo dà agli altri ----------
+dichiaraEvento('tempo.stagione.cambiata', 'La stagione è cambiata per il mondo (chi vuoto) o per alcuni PG in differita: { chi, da, a, minuti }')
 registraScadenza('giorno', (db) => String(Math.floor(mondo(db) / GIORNO)))
 registraFonteTempo((db, per) => { const d = data(calendario(db), minutiDiChi(db, per)); return { stagione: d.stagione, ora: d.fascia } })
