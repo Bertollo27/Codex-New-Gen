@@ -38,14 +38,53 @@ I cantieri si raggruppano per campo in **distretti** (decisione di Nico del 16/1
 - Due distretti non inventano la stessa parola: ogni parola di distretto porta il prefisso del distretto, scritto
   nell'elenco unico `condiviso/prefissi.json`.
 
-La divisione di NG in distretti e cantieri è il passo successivo e non fa parte della regola.
+### Cartelle, rami e porta di un distretto
+
+| Livello | Cartella | Ramo |
+|---|---|---|
+| Distretto | `moduli/<distretto>/` | `distretto/<distretto>` |
+| Cantiere | `moduli/<distretto>/cantieri/<cantiere>/` | `cantiere/<distretto>-<cantiere>` |
+
+- **Cartelle.** Il distretto ha `modulo.json` (il suo manifesto: il prefisso del distretto, cosa offre agli altri
+  distretti e cosa chiede al core; è la bozza del suo contratto), `progetto/flusso.md` (il diagramma comune: i
+  cantieri, i passi comuni e le consegne fra cantieri), `progetto/lavori.md` (chi fa cosa, regole del campo, decisioni
+  di Nico) e il codice comune ai suoi cantieri. Ogni cantiere ha nella sua cartella `modulo.json` (con il campo
+  `distretto`), `progetto/flusso.md` (i suoi passi) e `lavori.md`. Il codice di un cantiere sta solo nella sua cartella.
+- **Codici dei passi.** `F1`, `F2`… sono unici in tutto il distretto: un passo resta lo stesso se passa da un cantiere
+  all'altro. Ogni passo è descritto in un posto solo: nel `flusso.md` del suo cantiere, oppure in quello del distretto
+  se è comune o del core.
+- **Rami.** Il ramo del distretto riprende `main`; il ramo di un cantiere nasce dal ramo del distretto quando il primo
+  thread ci lavora e vi torna da solo quando le prove passano. A `main` va il ramo del distretto, al collegamento, solo
+  dopo il sì di Nico in chat.
+- **Porta del distretto.** Un cantiere usa il core e gli altri cantieri solo da `moduli/<distretto>/porta.ts`, che nasce
+  quando la prima parola interna serve a due cantieri e passa a sua volta dalla porta del core.
+- **Prefissi.** I cantieri non hanno un prefisso loro: usano quello del distretto.
+
+### I distretti di oggi (Nico 16/12/2026)
+
+Dal censimento degli editor (https://claude.ai/artifact/G2iiey9a1m6VX32SuHC7fU): sei distretti, venti cantieri. I nomi
+delle cartelle sono gli stessi della Mappa di progetto (lente «Avanzamento»). Importa asset, Revisione con i voti, le
+librerie, profili e Annulla, Situazione e Mano del master restano nel core.
+
+| Distretto | Cartella e ramo | Prefisso proposto | Cantieri |
+|---|---|---|---|
+| Storia | `storia` | `storia` | `trama`, `quest`, `scena`, `scontri` |
+| Schede | `schede` | `schede` | `schede-tipo`, `giocatori` |
+| Mappe | `mappe` | `mappe` | `atlante`, `zona`, `luogo`, `tela` |
+| Mondo 3D | `mondo-3d` | `mondo3d` | `materiali`, `oggetti`, `creature`, `cottura` |
+| Suono | `suono` | `suono` | `accordatore`, `compositore`, `direttore`, `regia` |
+| Mondo vivo | `mondo-vivo` | `vivo` | `effetti`, `recite` |
+
+Mondo 3D e Suono erano cantieri (rami `cantiere/mondo-3d` e `cantiere/suono`, che non si usano più): ora sono distretti.
+I prefissi entrano in `condiviso/prefissi.json` (core) con la richiesta al core, prima della prima parola interna.
 
 ## Il manifesto `modulo.json`
 
 | Campo | Contenuto |
 |---|---|
 | `nome` | nome della cartella |
-| `prefisso` | il prefisso di tutte le sue azioni, i suoi eventi e i suoi dati (uno solo) |
+| `distretto` | solo nel manifesto di un cantiere: il suo distretto |
+| `prefisso` | il prefisso di tutte le sue azioni, i suoi eventi e i suoi dati (uno solo); in un cantiere è quello del suo distretto |
 | `stato` | `idea`, `demo`, `approvato`, `sviluppo`, `collaudo` oppure `collegato` |
 | `versione_lingua` | la versione della lingua del core che parla |
 | `offre` | `{ azioni, eventi, codici, forme }`: le parole che mette a disposizione degli altri |
@@ -164,9 +203,9 @@ spiegata, decisione, restituzione); sale al core quando serve anche a un altro d
 - Prime richieste al core, che servono a tutti, **fatte** (PR 83, 16/12/2026): la porta, gli eventi, l'elenco dei
   prefissi e le prove dei moduli su GitHub (`prove.yml` gira anche `moduli/*/test/*.test.ts`). L'elenco dei moduli collegati è `core.json` stesso: un
   modulo collegato vi entra con la sua cartella.
-- **Mondo 3D**: quello che c'è su `main` resta; il lavoro nuovo va sul ramo `cantiere/mondo-3d` e il primo lavoro è la
+- **Mondo 3D** (ora distretto): quello che c'è su `main` resta; il lavoro nuovo va sul ramo `distretto/mondo-3d` e il primo lavoro è la
   messa in regola (porta invece di `server/azioni/catalogo.ts`, Blender dal centralino, Annulla del nucleo, parole di
   stato dalla scheda delle variabili, prefissi nell'elenco, prove su GitHub). Al collegamento resta in
   `moduli/mondo-3d/`.
-- **Compositore** (musicale) e **accordatore**: primi cantieri nuovi, ognuno col suo ramo. Al core chiedono la forma
+- **Compositore** (musicale) e **accordatore**: cantieri del distretto Suono. Al core chiedono la forma
   della partitura (DO11), un'azione `audio.misura` e gli eventi. Si collega prima l'accordatore, poi il compositore.
