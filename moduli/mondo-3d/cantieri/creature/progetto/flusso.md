@@ -60,8 +60,8 @@ flowchart LR
 
 ## Passi
 
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
-|---|---|---|---|
+| Codice | Passo | Tappa | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
+|---|---|---|---|---|---|---|---|---|---|
 | F5 | Manichino UAL (creature) | 1 · Fonti (da dove arriva) | La base di tutte le figure umanoidi: il manichino UAL a pezzi con mani e piedi spezzati e la testa standard. Viso scolpito bocciato, rifatto a parte; I limiti dei giunti oggi sono solo scritti (card aperta); Studio del manichino = riferimento fisso (Nico 15/12). | — | F10 (scheletro e pezzi) | Utente + Codex: Il Codex tiene pezzi e giunti; l'utente decide la forma e approva. | in corso | in prova sul pc2 | Ordinare la libreria 3D di NG su D |
 | F6 | Movimenti UAL (creature) | 1 · Fonti (da dove arriva) | Le animazioni CC0 sullo scheletro UAL, già in D:\NG-3D. MOV-0001 e MOV-0002; Passano su altri corpi abbinando le ossa per nome. | — | F10 (clip) | Utente: L'utente sceglie quali raccolte di movimenti entrano. | in corso | in prova sul pc2 | Ordinare la libreria 3D di NG su D |
 | F7 | Vestiti e armi (creature) | 1 · Fonti (da dove arriva) | Capi e armi modulari compatibili con UAL. Prova Knight PRV-0001: corpo e vestiti con scheletri separati che ricevono le stesse clip; Codici VES-0001…0073 riservati. | — | F9 (capi + licenza) | Utente: L'utente sceglie capi e armi da portare dentro. | in corso | in prova sul pc2 | Ordinare la libreria 3D di NG su D |

@@ -56,8 +56,8 @@ flowchart LR
 
 ## Passi
 
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
-|---|---|---|---|
+| Codice | Passo | Tappa | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
+|---|---|---|---|---|---|---|---|---|---|
 | F2 | Sagome nostre (ambienti) | 1 · Fonti (da dove arriva) | Oggetti semplici costruiti da noi con varianti di forma, misura e parti. 7 sagome, da 12 a 138 combinazioni valide; Codici sg- e sf-, ricette in blender/oggetti; Prossimo lotto proposto: armadio, scaffale, baule, madia, bancone, camino. | F25 (sagome da fare) | F10 (sagoma .py); F9 (nostra, CC0) | Codex: Il Codex calcola tutte le combinazioni valide di forma, misura e parti. | fatto | nel modulo | Completare la libreria dei materiali 3D |
 | F3 | Catalogo delle misure (ambienti) | 1 · Fonti (da dove arriva) | Le misure vere di ogni tipo di oggetto, riprese dal Codex di prima. Solo numeri, nessun disegno. Una voce diventa «verificata» quando ha la sagoma o il modello; 77 voci ancora senza modello. | — | F14 (misure in metri) | Utente: Le misure le scrive e le corregge l'utente; il Codex le usa e basta. | fatto | nel modulo | Completare la libreria dei materiali 3D |
 | F4 | Kit CC0 esterni (ambienti) | 1 · Fonti (da dove arriva) | Modelli ben fatti presi dalla Libreria 3D disordinata su D:. Entrano solo come forma: ruoli e materiali li mettiamo noi. MegaKit Medieval Village: 111 entrano, 34 tetti da sistemare, 31 fuori; Kenney Castle e KayKit Dungeon fuori (colori in un atlante unico, misure non in metri); Licenze Smith, Tools e RPG ancora da controllare. | — | F9 (modello + licenza) | Utente: L'utente sceglie i pacchetti, li scarica e decide cosa entra. | in corso | in prova sul pc2 | Completare la libreria dei materiali 3D |

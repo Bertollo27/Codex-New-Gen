@@ -38,8 +38,8 @@ flowchart LR
 
 ## Passi
 
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
-|---|---|---|---|
+| Codice | Passo | Tappa | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
+|---|---|---|---|---|---|---|---|---|---|
 | F1 | Ricette dei materiali (ambienti) | 1 · Fonti (da dove arriva) | Materiali procedurali nostri, scritti come ricette Blender. Niente texture scaricate (Nico 15/12). Schede e valori mv- nel core dal 15/12 (PR 61); Due livelli: sulla forma la famiglia, la superficie la sceglie il Codex; Pelli, scaglie e pellicce = materiali vivi, a parte. | — | F10 (ricetta + campioni) | Codex: Le ricette sono fisse: il Codex genera da sole tutte le varianti. Una ricetta nuova è lavoro di sviluppo. | fatto | nel core | Completare la libreria dei materiali 3D |
 | F17 | Lettura del rilievo (ambienti) | 3 · Scheda e verifiche (cosa sa fare) | Un gruppo comune su ogni materiale perché il rilievo si legga dall'alto come nelle trame dipinte. Prova luce dipinta: pietra troppo chiara, forza da scegliere. | — | F19 (materiale) | Codex: Il gruppo di lettura del rilievo si applica da solo a ogni materiale. | in corso | in prova sul pc2 | Completare la libreria dei materiali 3D |
 | F19 | Campioni a 80° (ambienti) | 3 · Scheda e verifiche (cosa sa fare) | Ogni valore viene cotto in un campione con la camera della campagna, per giudicarlo a occhio. materiale.campioni.* nel core. | F17 (materiale) | F22 (campioni giudicati) | Utente + Codex: Il Codex cuoce i campioni, l'utente li giudica. | fatto | nel core | Completare la libreria dei materiali 3D |

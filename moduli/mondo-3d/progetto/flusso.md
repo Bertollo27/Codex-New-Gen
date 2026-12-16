@@ -183,8 +183,8 @@ flowchart LR
 Servono a più cantieri (analisi tecnica dei modelli, magazzino D:\NG-3D) oppure sono le consegne del distretto agli
 altri: Luogo, Zona e Atlante li usa il distretto Mappe, il Tavolo il core. Stato «Dove» e «Thread» come nei cantieri.
 
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
-|---|---|---|---|
+| Codice | Passo | Tappa | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
+|---|---|---|---|---|---|---|---|---|---|
 | F10 | 2 · Analisi tecnica 3D (comune) | 2 · Accoglienza (5 passi RV8) | L'unico passo che cambia per tipo di asset. Per il 3D controlla misure vere, una parte per slot di materiale, mesh chiuse; per le creature ossa e scala. Il passo del kit (2 m) contro la casella (1,5 m); Colori in un atlante unico = fuori. | F1 (ricetta + campioni); F2 (sagoma .py); F5 (scheletro e pezzi); F6 (clip); F9 (asset con credito) | F11 (dati tecnici) | Codex: Il Codex misura il modello e lo scarta o lo accetta con regole fisse. | in corso | in prova sul pc2 | Completare la libreria dei materiali 3D |
 | F23 | Magazzino D:\NG-3D (comune) | 4 · Libreria (anagrafe e magazzino) | Programmi, manichini, movimenti e vestiti davvero usati, ognuno in un posto solo. Codici suoi: PRG, MAN, MOV, VES…; Entra solo ciò che Nico chiede o che si usa davvero; Vedi domanda 1: due indici. | F21 (manichino con limiti) | F30 (file .blend/.glb); F32 (manichino, clip) | Codex: Il Codex copia e cataloga i file usati davvero. | in corso | in prova sul pc2 | Ordinare la libreria 3D di NG su D |
 | F35 | Veli del momento (comune) | 7 · Pittura e veli (lo stile) | Non si cuociono: sono veli leggeri messi al Tavolo sopra lo sfondo. L'ora è solo un velo di colore (Nico 04/12). | — | F40 (veli) | Codex: Ora, meteo e luce arrivano dai motori; il master li cambia dal pannello Situazione. | da fare | approvato | Progettare le BM costruite in 3D |
@@ -197,8 +197,8 @@ altri: Luogo, Zona e Atlante li usa il distretto Mappe, il Tavolo il core. Stato
 
 Stanno nel core (librerie, accoglienza, anagrafe): il distretto li usa e non li cambia; si cambiano solo con la procedura di `docs/core.md`.
 
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
-|---|---|---|---|
+| Codice | Passo | Tappa | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
+|---|---|---|---|---|---|---|---|---|---|
 | F9 | 1 · Fonte e licenza (comune) | 2 · Accoglienza (5 passi RV8) | Si legge da dove arriva, la licenza e chi va citato. Solo CC0, pubblico dominio e CC BY. I dati della fonte si traducono col dizionario dei sinonimi. | F4 (modello + licenza); F2 (nostra, CC0); F7 (capi + licenza); F8 (modello + licenza) | F10 (asset con credito) | Codex: Il Codex legge licenza e autori e traduce i dati della fonte coi sinonimi. | da fare | approvato | Costruire cassaforte e centralino (librerie del core) |
 | F11 | 3 · Tag da lista chiusa (comune) | 2 · Accoglienza (5 passi RV8) | L'IA sceglie solo fra parole già esistenti del vocabolario unico e dice quanto è sicura. Vocabolario a faccette proposto, in attesa. | F10 (dati tecnici) | F12 (tag scelti) | IA: L'IA sceglie i tag solo dalla lista chiusa e dice quanto è sicura. | da fare | approvato | Costruire cassaforte e centralino (librerie del core) |
 | F12 | 4 · Nome e codice fisso (comune) | 2 · Accoglienza (5 passi RV8) | Il codice si compone senza IA e non cambia se l'asset si rinomina o si sposta. Prefissi in condiviso/prefissi.json; Cartella ricavata dal nome dell'export. | F11 (tag scelti) | F13 (codice fisso) | Codex: Il codice si compone senza IA, sempre uguale. | fatto | nel core | Costruire cassaforte e centralino (librerie del core) |

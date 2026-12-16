@@ -54,8 +54,8 @@ flowchart LR
 
 ## Passi
 
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
-|---|---|---|---|
+| Codice | Passo | Tappa | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
+|---|---|---|---|---|---|---|---|---|---|
 | F26 | Progetto grezzo (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Il luogo fatto di forme base in scala vera, con scritte su ogni forma le proprietà che la cottura legge. Muri dritti e curvi, Annulla, glTF con le proprietà; Terreno a griglia d'altezze, proposto. | — | F27 (luogo e proprietà); F30 (progetto) | Utente + Codex: L'utente disegna, oppure il Codex genera dal progetto di zona e l'utente ritocca. | fatto | nel modulo | Completare la libreria dei materiali 3D |
 | F27 | Arredo da ricette (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Il Codex riempie il luogo pescando dalla libreria con ceto, ordine e condizione ereditati dal luogo. Prima gli oggetti singoli, le composizioni dopo. | F22 (pool per tag); F26 (luogo e proprietà) | F28 (pezzi scelti) | Codex: Il Codex arreda pescando dalla libreria; il master ritocca pezzo per pezzo. | da fare | di massima | Progettare le BM costruite in 3D |
 | F28 | Variante del luogo (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Quale variante di ogni pezzo vale adesso. Stagione dall'evento tempo.stagione.cambiata del core; Il master può forzarla. | F27 (pezzi scelti) | F30 (variante attiva) | Codex: La stagione arriva dal motore del tempo; il master può forzarla. | da fare | approvato | Completare la libreria dei materiali 3D |
