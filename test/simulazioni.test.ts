@@ -266,3 +266,10 @@ test('in Officina la Bacheca prepara la scaletta: cosa manca, togli, aggiungi, p
   assert.ok(b.adesso.some((x) => x.id === 'png-1'))
   assert.ok(b.annullabile && /scaletta/.test(b.mosse[0]))
 })
+
+test('i giocatori al tavolo: il blocco porta l\'entità che aspetta il master', async () => {
+  const g = await esegui(nuovo(), 'tavolo.giocatori', null) as { pg: string | null; connessione: string; richieste: { tipo: string; entita?: string }[] }[]
+  assert.ok(g.some((x) => x.connessione === 'collegato'))
+  const blocchi = g.flatMap((x) => x.richieste).filter((r) => r.tipo === 'blocco')
+  assert.ok(blocchi.length && blocchi.every((r) => r.entita))
+})
