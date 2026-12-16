@@ -14,6 +14,8 @@ aggancia al programma solo quando è pronto. Ha tre cose sue:
   prove passano. Il ramo riprende `main` spesso (sempre da `main` verso il cantiere, mai il contrario). A `main`
   arriva solo al collegamento;
 - **il manifesto** `moduli/<nome>/modulo.json`.
+- **il progetto** `moduli/<nome>/progetto/`: il diagramma di flusso e il registro dei lavori che guidano tutti i
+  thread del cantiere (regola CA6, sotto).
 
 Parole (decisione 1): **modulo** = un cantiere e il suo `modulo.json`; **programma esterno** = un programma che NG
 lancia, col suo manifesto `SIS-`/`PRG-` nel formato di `docs/moduli.md`.
@@ -30,8 +32,31 @@ lancia, col suo manifesto `SIS-`/`PRG-` nel formato di `docs/moduli.md`.
 | `usa` | `{ azioni, eventi, moduli }`: le parole del core e degli altri moduli che usa |
 | `chiede` | i bisogni in richiesta al core, detti come necessità (cosa serve e perché), non come parole già scelte |
 | `programmi` | i codici dei programmi esterni che lancia (`SIS-0005`…) |
+| `progetto` | la cartella del progetto, `progetto/` |
 | `demo` | il link della demo approvata |
 | `collaudo` | esito e data del collaudo, `null` finché non c'è |
+
+## Il progetto del cantiere: flusso e lavori (CA6, Nico 16/12/2026)
+
+Un cantiere nasce da un **diagramma di flusso** di quello che fa, che guida il lavoro comune dei thread che ci lavorano.
+Sta nella cartella `moduli/<nome>/progetto/`:
+
+- **`flusso.md`**: il diagramma in Mermaid (testo: si legge su GitHub e i thread lo aggiornano facilmente) e sotto
+  l'elenco dei passi. Ogni passo ha un **codice fisso** (`F1`, `F2`…, mai riusato, anche se il passo si toglie), una
+  riga su cosa fa, cosa riceve e cosa passa al successivo, lo **stato** (da fare, in corso, fatto) e il thread che lo
+  cura. Le PR del cantiere citano il passo su cui lavorano.
+- **`lavori.md`**: chi sta facendo cosa (thread, ramo, passo) e le decisioni di Nico, con data, una per riga.
+- Altri documenti, solo se servono davvero al lavoro comune (per esempio una tabella di misure), nella stessa cartella
+  e nominati in `lavori.md`.
+
+Regole:
+
+- Il flusso si disegna in **ideazione** (tappa 1) e si approva con la demo (tappa 3): è parte dell'ok di Nico.
+- `flusso.md` nel repository è l'originale. Le pagine interattive per Nico (come i flussi del 3D e del suono del
+  16/12/2026) si ricavano da lì e non lo sostituiscono.
+- Ogni thread che lavora nel cantiere legge `progetto/` prima di iniziare, segna in `flusso.md` il passo che prende e
+  aggiorna flusso e lavori **nella stessa PR** che cambia il lavoro.
+- Un passo nuovo, un passo tolto o un ordine diverso cambiano il flusso approvato: si chiedono a Nico prima.
 
 ## La lingua comune
 
@@ -60,7 +85,8 @@ stesse forme); una prova controlla che finto e vero rispondano nello stesso modo
 
 ## La strada, uguale per tutti
 
-1. **Idea**: il manifesto con stato `idea`, la bolla nella mappa di progetto.
+1. **Idea**: il manifesto con stato `idea`, il diagramma di flusso in `progetto/flusso.md`, la bolla nella mappa di
+   progetto.
 2. **Demo**: una pagina fuori dal repository, niente codice vero.
 3. **Ok di Nico**: card in chat, stato `approvato`, link della demo nel manifesto.
 4. **Sviluppo** sul ramo del cantiere: pagina e simulazioni, poi azioni vere (`docs/metodo.md`); le prove parlano
