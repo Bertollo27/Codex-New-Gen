@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { azione } from './server.ts'
 import { Sigillo } from './Sigillo.tsx'
+import { AttesaGenerale } from './Attesa.tsx'
 import { Ingresso } from './Ingresso.tsx'
 import { ToolBolle } from './bolle/ToolBolle.tsx'
 import { Bacheca } from './bolle/Bacheca.tsx'
@@ -59,6 +60,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
     <div className={`ng ${pagina?.ambiente ?? ''}`}>
       <header className="ng-testa">
         <span className="ng-spazio" />
+        <AttesaGenerale />
         <button type="button" aria-pressed={pannelloNote} onClick={() => setPannelloNote(!pannelloNote)} title="Note e chat con Claude su questa pagina">Note{aperte ? ` · ${aperte}` : ''}</button>
       </header>
       <main className="ng-tela">

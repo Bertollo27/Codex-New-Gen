@@ -445,3 +445,14 @@ kbd { font-size: .75em; padding: 0 .3em; border: 1px solid currentColor; border-
 .su-finestra-corpo { overflow: auto; padding: .6rem .8rem; }
 .su-finestra .su-partitura { margin-top: 0; }
 .su-tag-ingresso { margin: 8px 0; } .su-tag-ingresso .su-chip { margin: 2px 0; } .su-tag-ingresso .su-chip > small { min-width: 6em; }
+
+/* Risposta al clic (Nico 16/12/2026): ogni bottone cambia aspetto subito, vuol dire «ricevuto». */
+button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
+/* Il sigillo d'attesa: anello che gira (solo trasformazione), riempimento a spicchi = avanzamento, numero = posto in coda. */
+.ng-attesa-posto { position: absolute; top: 6px; right: 6px; pointer-events: none; }
+.ng-attesa { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; vertical-align: middle;
+  background: conic-gradient(var(--accento) calc(var(--p, 0) * 1turn), var(--pannello) 0); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.ng-attesa::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid transparent; border-top-color: #c9952e; animation: ng-gira 1s linear infinite; }
+.ng-attesa > span { position: relative; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pannello); font-size: 11px; font-weight: 700; line-height: 1; }
+@keyframes ng-gira { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .ng-attesa::before { animation: none; border-right-color: #c9952e; } button:not(:disabled):active { transform: none; } }

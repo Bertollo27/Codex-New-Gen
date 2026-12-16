@@ -115,6 +115,9 @@ export interface Nota {
   fatta: boolean
 }
 
+/** Un pezzo che aspetta (sigillo d'attesa): posto in coda (1 = il prossimo, null = già partito), avanzamento 0-1 se noto, da quando (ms). */
+export interface Attesa { id: string; posto: number | null; avanzamento: number | null; da: number }
+
 /** Cosa si manda al server per eseguire un'azione, e cosa torna. */
 export interface Richiesta { nome: string; dati?: unknown }
 export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: string; codice: CodiceErrore }
