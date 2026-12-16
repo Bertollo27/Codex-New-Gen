@@ -34,6 +34,7 @@ stessa PR che cambia il pezzo.
 | [Ingresso «Le mie campagne»](schede/ingresso.md) | quando si tocca l'ingresso o la scelta della campagna |
 | [Telecomando e albero delle pagine](schede/telecomando.md) | quando si tocca la navigazione fra le pagine, l'orologio del telecomando o i pannelli liberi |
 | [Kit comune degli editor](schede/kit-editor.md) | prima di costruire un editor o un pannello che galleggia sopra le pagine |
+| [Temi e movimento](schede/temi.md) | prima di dare colori, caratteri, cornici, ombre o animazioni a un pezzo dell'interfaccia |
 | [Tool a bolle e Bacheche](schede/bolle-e-bacheche.md) | quando si tocca Mappa, Glifo o le Bacheche di Tavolo e Officina |
 | [Legenda delle icone](schede/legenda-icone.md) | prima di usare o aggiungere un'icona |
 | [Cassaforte e centralino](schede/cassaforte-centralino.md) | quando si collega un servizio esterno o un programma locale |

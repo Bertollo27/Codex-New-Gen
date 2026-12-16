@@ -19,6 +19,12 @@ fissata esatta, licenza ammessa (`test/licenze.test.ts`). Una libreria nuova si 
 | dockview-react | Disposizione a pannelli agganciati del kit degli editor. |
 | camera-controls | Movimento della camera nella vista 3D del kit. |
 | three-viewport-gizmo | Cubo d'orientamento nella vista 3D del kit. |
+| motion | Movimento e animazioni dei temi del kit. |
+| @formkit/auto-animate | Animazioni automatiche di liste e pannelli del kit. |
+| @fontsource/cinzel | Carattere dei temi (OFL-1.1, incluso nel programma: NG funziona senza rete). |
+| @fontsource/alegreya-sans | Carattere dei temi (OFL-1.1). |
+| @fontsource/im-fell-english | Carattere del tema Pergamena (OFL-1.1). |
+| @fontsource/chakra-petch | Carattere del tema Fantascienza (OFL-1.1). |
 | typescript | Controllo dei tipi (`npm run typecheck`), che fa anche da analisi statica in modalità rigorosa. |
 | vite | Costruisce e serve l'interfaccia. |
 | @vitejs/plugin-react | Fa capire a Vite le pagine React. |
