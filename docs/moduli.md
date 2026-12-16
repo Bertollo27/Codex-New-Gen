@@ -1,5 +1,8 @@
 # Moduli esterni e manifesto per l'installer
 
+> Parole (Nico 16/12/2026, `docs/cantieri.md`): qui si parla dei **programmi esterni** che NG lancia e dei loro
+> manifesti `SIS-`/`PRG-`. «Modulo» da ora indica un cantiere di NG (`moduli/<nome>/modulo.json`).
+
 Formato concordato il 15/12/2026 fra i thread «Ordinare la libreria 3D di NG su D» e «Rivedere le
 regole per Codex NG». Le regole che lo rendono obbligatorio (A40, A41 e A46 nel Doc «Regole NG») sono
 state approvate da Nico il 16/12/2026. A41: nella cartella del programma e nell'installer entra solo il necessario,

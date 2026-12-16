@@ -1,5 +1,6 @@
 <!--
 Rapporto di allineamento
+- Versione: 1.2.1 → 1.3.0 (16/12/2026): principio VIII «Cantieri modulari» (docs/cantieri.md, decisioni di Nico del 16/12).
 - Versione: 1.2.0 → 1.2.1 (15/12/2026): l'approvazione del core passa da una conferma in chat (A44 corretta da Nico).
 - Versione: 1.1.1 → 1.2.0 (15/12/2026): principio VII «Core protetto» e struttura per l'installer passo passo (A44-A46, M29).
 - Versione: 1.1.0 → 1.1.1 (15/12/2026): ammessa anche la CC BY 2.5 (B12, scelta di Nico).
@@ -63,6 +64,14 @@ core segue `docs/core.md`: demo in prova, analisi (perché, cosa tocca, rischi, 
 al core. Un piano o una lista di compiti che tocca il core lo dice in chiaro e separa quei
 compiti in una PR a sé.
 
+### VIII. Cantieri modulari
+Ogni progetto di NG è un cantiere: cartella `moduli/<nome>/`, ramo `cantiere/<nome>` e manifesto
+`modulo.json` (`docs/cantieri.md`). Un cantiere tocca il core e gli altri moduli solo con la lingua
+comune (azioni, eventi, codici fissi coi prefissi nell'elenco unico, forme in `condiviso/`) e dalla
+porta del core. Strada: idea, demo, ok di Nico, sviluppo sul ramo, collaudo, collegamento; il
+collegamento a `main` si unisce solo dopo il sì di Nico in chat e rende il modulo protetto come il
+core. Una specifica o un piano di un cantiere elenca le parole della lingua che usa, offre e chiede.
+
 ## Dati, asset e chiamate
 
 - Il database nasce con il primo processo approvato che deve salvare; migrazioni numerate e
@@ -93,4 +102,4 @@ versione (maggiore: principio tolto o ribaltato; minore: principio o sezione agg
 correzione: parole più chiare). I comandi `/speckit-plan` e `/speckit-analyze` controllano ogni
 piano contro questi principi; una violazione va giustificata nel piano o il piano si cambia.
 
-**Versione**: 1.2.1 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-15
+**Versione**: 1.3.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-16
