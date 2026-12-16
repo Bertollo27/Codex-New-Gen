@@ -1,8 +1,9 @@
 # Moduli esterni e manifesto per l'installer
 
 Formato concordato il 15/12/2026 fra i thread «Ordinare la libreria 3D di NG su D» e «Rivedere le
-regole per Codex NG». La regola che lo rende obbligatorio (A40/A41 nel Doc «Regole NG») aspetta il
-sì di Nico: finché non arriva, questo file descrive solo il formato.
+regole per Codex NG». Le regole che lo rendono obbligatorio (A40, A41 e A46 nel Doc «Regole NG») sono
+state approvate da Nico il 16/12/2026. A41: nella cartella del programma e nell'installer entra solo il necessario,
+compreso il codice ufficiale del back; demo e simulazioni restano fuori dall'installer.
 
 **Struttura passo passo (A46, Nico 15/12/2026).** L'installer non si rigenera a ogni unione. Si tiene invece pronta,
 insieme al programma, la struttura che lo reggerà: `installazione/moduli.json` (l'elenco) e
@@ -80,5 +81,5 @@ esatta quando si monta l'installer.
 
 Nel repository: `installazione/` (programmi di sistema lanciati dal back).
 
-Il primo ambiente con i manifesti è `D:\NG-3D`, l'ambiente della filiera 3D e animazioni sul pc2
+Fuori dal repository, il primo ambiente con i manifesti è `D:\NG-3D`, l'ambiente della filiera 3D e animazioni sul pc2
 (guida in `D:\NG-3D\LEGGIMI.md`).
