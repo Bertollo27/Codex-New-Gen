@@ -1,5 +1,6 @@
 <!--
 Rapporto di allineamento
+- Versione: 1.6.0 → 2.0.0 (16/12/2026): NG segue il metodo VibeRight; fonti = AGENTS.md e Doc «Regole NG»; Plasma tolto, le pagine in prova hanno note e chat.
 - Versione: 1.5.1 → 1.6.0 (16/12/2026): cruscotto dei cantieri aggiornato dai thread (CA10).
 - Versione: 1.5.0 → 1.5.1 (16/12/2026): cartelle e rami di distretti e cantieri, sei distretti.
 - Versione: 1.4.0 → 1.5.0 (16/12/2026): distretti, tre livelli core › distretto › cantiere (CA7-CA9).
@@ -11,17 +12,18 @@ Rapporto di allineamento
 - Versione: 1.1.0 → 1.1.1 (15/12/2026): ammessa anche la CC BY 2.5 (B12, scelta di Nico).
 - Versione: 1.0.0 → 1.1.0 (15/12/2026): aggiunta in «Dati, asset e chiamate» la regola del centralino (A34, B12).
 - Versione: modello vuoto → 1.0.0 (prima stesura, 14/12/2026)
-- Principi: ripresi da CLAUDE.md e docs/metodo.md, nessuna regola nuova.
+- Principi: ripresi dal Doc «Regole NG» e da AGENTS.md, nessuna regola nuova.
 - Modelli da tenere allineati: .specify/templates/plan-template.md (Constitution Check),
   spec-template.md, tasks-template.md: leggono questo file, nessuna modifica necessaria.
 -->
 
 # Costituzione di Codex New Gen
 
-Questa costituzione NON inventa regole: riassume quelle già decise da Nico in `CLAUDE.md` e
-`docs/metodo.md`, perché i comandi di Spec Kit (`/speckit-*`) le controllino a ogni specifica,
-piano e lista di compiti. Se le due fonti cambiano, questo file si aggiorna nella stessa PR.
-In caso di dubbio vince `CLAUDE.md`.
+Questa costituzione NON inventa regole: è lo specchio (VibeRight R2) di quelle già decise da Nico
+nel Doc «Regole NG» e in `AGENTS.md`, perché i comandi di Spec Kit (`/speckit-*`) le controllino a ogni
+specifica, piano e lista di compiti. NG segue il metodo VibeRight (comandamenti C1-C9, regole R1-R18,
+strada a 9 passi): il manifesto sta nella skill `viberight` e qui non si copia. Se le fonti cambiano,
+questo file si aggiorna nella stessa PR. In caso di dubbio vince il Doc «Regole NG».
 
 ## Principi
 
@@ -32,7 +34,8 @@ deve lanciare un comando su Windows gli si dà il comando PowerShell completo, c
 assoluti.
 
 ### II. Prima la pagina, poi il processo vero (NON NEGOZIABILE)
-Le pagine si fanno e si approvano nel front (`client/src/`), plasmate da Nico. I processi
+Le pagine si fanno e si approvano nel front (`client/src/`) dopo la demo approvata; ogni pagina in
+prova ha il tutorial e il pannello «Note» per note e chat con Claude (M27, M28). I processi
 provvisori stanno SOLO in `client/src/simulazioni/` e rispondono alle stesse azioni, con gli
 stessi nomi, del back vero. Approvata una pagina, il processo si riscrive nel back
 (`server/azioni/`) riusando i pezzi del Codex di prima e la simulazione si cancella nella stessa
@@ -112,10 +115,10 @@ le demo vive col loro thread, e dopo l'unione rilanciano il generatore e ripubbl
 
 ## Governo
 
-La costituzione segue `CLAUDE.md` e `docs/metodo.md` e non li sostituisce. Si modifica solo
+La costituzione segue il Doc «Regole NG» e `AGENTS.md` e non li sostituisce. Si modifica solo
 quando cambia una regola decisa da Nico, nella stessa PR che cambia quelle fonti, alzando la
 versione (maggiore: principio tolto o ribaltato; minore: principio o sezione aggiunti;
 correzione: parole più chiare). I comandi `/speckit-plan` e `/speckit-analyze` controllano ogni
 piano contro questi principi; una violazione va giustificata nel piano o il piano si cambia.
 
-**Versione**: 1.6.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-16
+**Versione**: 2.0.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-16
