@@ -1,0 +1,24 @@
+{
+  "nome": "zona",
+  "distretto": "mappe",
+  "prefisso": "mappe",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere della Zona del distretto Mappe, con «Genera un centro abitato».",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

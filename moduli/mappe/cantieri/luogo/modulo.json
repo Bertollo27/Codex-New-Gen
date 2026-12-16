@@ -1,0 +1,24 @@
+{
+  "nome": "luogo",
+  "distretto": "mappe",
+  "prefisso": "mappe",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere del Luogo (BM dettagliata) del distretto Mappe.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

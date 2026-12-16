@@ -1,0 +1,24 @@
+{
+  "nome": "atlante",
+  "distretto": "mappe",
+  "prefisso": "mappe",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere di Mondo e Atlante del distretto Mappe.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/YBm7DEqYKnZVarcX5QjFzJ",
+  "collaudo": null
+}

@@ -1,0 +1,28 @@
+{
+  "nome": "mappe",
+  "prefisso": "mappe",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "spiegazione": "Distretto Mappe di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri atlante, zona, luogo, tela. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": [
+      "mondo-3d"
+    ]
+  },
+  "chiede": [
+    "«Serve sulla mappa» (PC15), perché quest, scene e recite chiedono alla mappa cosa deve esserci in un punto.",
+    "Le cotture e le piastrelle del distretto Mondo 3D (F30, F31, F38 del suo flusso), perché Luogo e Zona le mostrano."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}
