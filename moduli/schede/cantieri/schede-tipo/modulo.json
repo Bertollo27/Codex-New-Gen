@@ -3,6 +3,8 @@
   "distretto": "schede",
   "prefisso": "schede",
   "stato": "demo",
+  "titolo": "Schede per tipo e petali",
+  "adesso": "Blocchi delle schede proposti; ricetta dei petali ancora idea.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere delle schede per tipo e della ricetta dei petali del distretto Schede.",
   "offre": {
@@ -19,6 +21,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Editor delle schede per tipo",
+      "link": "https://claude.ai/artifact/PThpWXDYCA3jvB1eHhTBTG",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor delle schede di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCAEXKExzrv4GDea5EQkQYnL"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }

@@ -3,6 +3,7 @@
   "distretto": "schede",
   "prefisso": "schede",
   "stato": "demo",
+  "adesso": "Fasi dell'editor dei PG approvate; Tavolo › Giocatori da proporre.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere dell'editor dei PG del distretto Schede.",
   "offre": {
@@ -19,6 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Editor dei PG",
+      "link": "https://claude.ai/artifact/Cqn793enMcvAXdpktovrzy",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare l'editor dei PG di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCAe1F2pqGnpApkcSetxTX2q"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
