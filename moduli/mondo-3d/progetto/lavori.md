@@ -64,6 +64,9 @@ prefisso `mondo3d`.
   questo (Mondo 3D), creature comprese.
 - 16/12/2026: tre livelli core > distretto > cantiere (CA7-CA9); Mondo 3D diventa distretto con quattro cantieri
   (materiali, oggetti, creature, cottura); «Pezzi e trame» confluisce negli oggetti.
+- 16/12/2026 (21:34): passo nuovo F42 «Scomposizione in parti», obbligatorio quando un asset è approvato e passa alla
+  fase successiva: parti separate, ognuna con ruolo, materiale di base, tinta, valori ammessi per gli assi e codice
+  fisso, nella scheda e negli extra del glTF; nelle demo no, per restare veloci. Cantiere oggetti.
 
 ## Decisioni in attesa
 

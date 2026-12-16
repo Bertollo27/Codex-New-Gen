@@ -8,10 +8,11 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 
 | Thread | Passi | Adesso |
 |---|---|---|
-| Completare la libreria dei materiali 3D di NG | F2, F3, F4, F14-F16, F18, F25 | prossimo lotto proposto: armadio, scaffale, baule, madia, bancone, camino |
+| Completare la libreria dei materiali 3D di NG | F2, F3, F4, F14-F16, F18, F25, F42 | prossimo lotto proposto: armadio, scaffale, baule, madia, bancone, camino |
 
 ## Riguarda questo cantiere
 
 - Codice di oggi, in `moduli/mondo-3d/` finché la messa in regola non lo sposta qui: `server/sagome.ts`, `server/catalogo.ts`, `oggetti/`, `blender/oggetti/`, `test/sagome.test.ts`. Codici `og`, `sg`, `sf` (del distretto nell'elenco unico).
+- F42 Scomposizione in parti (Nico 16/12/2026, passo nuovo approvato): obbligatorio dopo l'approvazione dell'asset, mai nelle demo. Prova visiva nel thread «Provare Sculta per i pezzi 3D» (Banco Sculta, pannello «Parti e varianti»).
 - Decisioni in attesa nel distretto che lo riguardano: strato sfondo o entità (F16), licenze Smith, Tools e RPG (F4).
 - La demo «Pezzi e trame» (2D, 14/12) è superata dalle sagome: resta come riferimento per i posti d'uso.
