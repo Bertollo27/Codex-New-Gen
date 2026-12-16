@@ -1,6 +1,7 @@
 import math, os
-# Disegna le tre proposte del logo NG (sigillo di ceralacca) come SVG in questa cartella.
-# Uso: python strumenti/logo/disegna.py   poi   node strumenti/logo/icona.mjs <lettera>
+# Disegna il logo NG scelto (A, sigillo inciso di ceralacca) come SVG in questa cartella.
+# Le proposte B e C sono state tolte il 16/12/2026 (zavorra, conversione a VibeRight): restano nella storia di git.
+# Uso: python strumenti/logo/disegna.py   poi   node strumenti/logo/icona.mjs A
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 os.makedirs(OUT, exist_ok=True)
 def bordo(cx=128, cy=128, r=104, n=22, amp=1.6, seme=0.0):
@@ -36,27 +37,5 @@ A=svg(f'''<g filter="url(#ombra)"><path d="{bordo()}" fill="url(#cera)" stroke="
 <circle cx="127" cy="127" r="72" fill="none" stroke="#e2786c" stroke-width="1.4" stroke-opacity=".5"/>
 {perle}{ng_inciso(76,155)}''')
 
-# B — Sigillo col nastro: due code di nastro sotto la cera, NG d'oro
-B=svg(f'''<path d="M96 170 L64 246 L84 234 L98 252 L124 182 Z" fill="url(#nastro)" stroke="#12233a" stroke-width="2"/>
-<path d="M160 170 L192 246 L172 234 L158 252 L132 182 Z" fill="url(#nastro)" stroke="#12233a" stroke-width="2"/>
-<g filter="url(#ombra)"><path d="{bordo(128,118,98,40,1.1,1.3)}" fill="url(#cera)" stroke="#4a0c0a" stroke-width="2.5" stroke-linejoin="round"/></g>
-<circle cx="128" cy="118" r="70" fill="none" stroke="#5e1310" stroke-width="4"/>
-<circle cx="127" cy="117" r="70" fill="none" stroke="#e2786c" stroke-width="1.4" stroke-opacity=".5"/>
-<text x="128" y="148" text-anchor="middle" {FONT} font-size="82" letter-spacing="-2" fill="#3e0907" opacity=".7" transform="translate(-2 -2)">NG</text>
-<text x="128" y="148" text-anchor="middle" {FONT} font-size="82" letter-spacing="-2" fill="url(#oro)" stroke="#6b4a14" stroke-width="1.2">NG</text>''')
-
-# C — Sigillo a bussola: rosa dei venti a rilievo dietro NG (eredità della bussola del Codex di prima)
-def punta(a, lungo, largo):
-    ax,ay=128+lungo*math.cos(a),128+lungo*math.sin(a)
-    l1=(128+largo*math.cos(a-math.pi/2),128+largo*math.sin(a-math.pi/2)); l2=(128+largo*math.cos(a+math.pi/2),128+largo*math.sin(a+math.pi/2))
-    return f'M{l1[0]:.1f} {l1[1]:.1f} L{ax:.1f} {ay:.1f} L{l2[0]:.1f} {l2[1]:.1f} Z'
-rosa=''.join(f'<path d="{punta(i*math.pi/2-math.pi/2,88,14)}" fill="#c2463c" stroke="#4a0c0a" stroke-width="2"/>' for i in range(4))
-rosa+=''.join(f'<path d="{punta(i*math.pi/2-math.pi/4,62,10)}" fill="#6e1612" stroke="#4a0c0a" stroke-width="1.6"/>' for i in range(4))
-C=svg(f'''<g filter="url(#ombra)"><path d="{bordo(128,128,106,44,1.2,2.1)}" fill="url(#cera)" stroke="#4a0c0a" stroke-width="2.5" stroke-linejoin="round"/></g>
-{rosa}
-<circle cx="128" cy="128" r="50" fill="url(#incavo)" stroke="#5e1310" stroke-width="3.5"/>
-<circle cx="127" cy="127" r="50" fill="none" stroke="#e2786c" stroke-width="1.2" stroke-opacity=".5"/>
-<text x="128" y="147" text-anchor="middle" {FONT} font-size="54" letter-spacing="-1" fill="#3e0907" opacity=".8" transform="translate(-1.5 -1.5)">NG</text>
-<text x="128" y="147" text-anchor="middle" {FONT} font-size="54" letter-spacing="-1" fill="url(#oro)" stroke="#6b4a14" stroke-width="1">NG</text>''')
-for n,s in (('A',A),('B',B),('C',C)): open(OUT+f'logo-{n}.svg','w').write(s)
+open(OUT+'logo-A.svg','w').write(A)
 print('ok')
