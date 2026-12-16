@@ -2,7 +2,7 @@
 
 La Zona (con «Genera un centro abitato»): impianto, edifici, vita, resa.
 
-Demo: da fare (nel censimento c'è solo la descrizione).
+Demo: editor della Zona https://claude.ai/artifact/7mQ1zuZSzyNVxP4QcL7vg1 (14/12) · editor delle zone delle BM unificate https://claude.ai/artifact/2znPPK13NSNCnduN7ABWkM (16/12, richiesta di Nico: zone a maniglie per tipo, sotto-zone, generazione automatica di natura, strade curve ed edifici, funzione e piani dell'edificio con piantina che si aggiorna, BM delle quest come isole preset con innesti stradali, libreria di preset più avanti). Le due demo coprono F6-F7; si approvano insieme col flusso.
 
 **In ideazione**: passi proposti, da approvare con la demo. Il flusso comune sta in `../../../progetto/flusso.md`; i codici F sono quelli del distretto.
 
