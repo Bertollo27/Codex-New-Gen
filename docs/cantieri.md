@@ -28,7 +28,7 @@ lancia, col suo manifesto `SIS-`/`PRG-` nel formato di `docs/moduli.md`.
 | `versione_lingua` | la versione della lingua del core che parla |
 | `offre` | `{ azioni, eventi, codici, forme }`: le parole che mette a disposizione degli altri |
 | `usa` | `{ azioni, eventi, moduli }`: le parole del core e degli altri moduli che usa |
-| `chiede` | le parole che mancano al core e sono in richiesta (intanto simulate nel cantiere) |
+| `chiede` | i bisogni in richiesta al core, detti come necessità (cosa serve e perché), non come parole già scelte |
 | `programmi` | i codici dei programmi esterni che lancia (`SIS-0005`…) |
 | `demo` | il link della demo approvata |
 | `collaudo` | esito e data del collaudo, `null` finché non c'è |
@@ -73,15 +73,22 @@ stesse forme); una prova controlla che finto e vero rispondano nello stesso modo
 
 ## Il core cresce solo su richiesta
 
-Quando a un cantiere manca una parola della lingua: la simula nel cantiere con lo stesso nome (in `chiede` nel
-manifesto), poi richiesta al core con demo, analisi e PR solo core (`docs/core.md`), conferma di Nico, unione. Il
-cantiere riprende `main` e cancella la simulazione. Nel core entra solo la parola (nome, forma, regola), mai il lavoro
-del cantiere.
+La lingua la decide il core (Nico 16/12/2026). Quando a un cantiere serve qualcosa che la lingua non ha:
+
+1. il cantiere fa **richiesta al core spiegando la necessità**: cosa deve fare, con quali dati, perché, chi altro ne
+   avrebbe bisogno. La scrive in `chiede` nel manifesto. Non sceglie lui nome e forma;
+2. intanto, se non vuole fermarsi, la simula dentro la sua cartella col suo prefisso, come cosa provvisoria;
+3. **il core decide la parola** (nome, forma dei dati, regola), anche diversa da quella immaginata dal cantiere o
+   unita a una che serve ad altri, con la procedura di `docs/core.md` (demo, analisi, PR solo core, conferma di Nico);
+4. il core **restituisce la parola ai cantieri**: il cantiere riprende `main`, passa alla parola vera, cancella la
+   simulazione e toglie la richiesta da `chiede`.
+
+Nel core entra solo la parola, mai il lavoro del cantiere.
 
 ## Da dove si parte (decisioni 3 e 6)
 
-- Prime richieste al core, che servono a tutti: la porta, gli eventi, l'elenco dei prefissi e le prove dei moduli su
-  GitHub (`prove.yml` gira anche `moduli/*/test/*.test.ts`). L'elenco dei moduli collegati è `core.json` stesso: un
+- Prime richieste al core, che servono a tutti, **fatte** (PR 83, 16/12/2026): la porta, gli eventi, l'elenco dei
+  prefissi e le prove dei moduli su GitHub (`prove.yml` gira anche `moduli/*/test/*.test.ts`). L'elenco dei moduli collegati è `core.json` stesso: un
   modulo collegato vi entra con la sua cartella.
 - **Mondo 3D**: quello che c'è su `main` resta; il lavoro nuovo va sul ramo `cantiere/mondo-3d` e il primo lavoro è la
   messa in regola (porta invece di `server/azioni/catalogo.ts`, Blender dal centralino, Annulla del nucleo, parole di
