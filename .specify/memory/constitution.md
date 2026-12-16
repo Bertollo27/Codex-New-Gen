@@ -1,5 +1,6 @@
 <!--
 Rapporto di allineamento
+- Versione: 1.4.0 → 1.5.0 (16/12/2026): distretti, tre livelli core › distretto › cantiere (CA7-CA9).
 - Versione: 1.3.1 → 1.4.0 (16/12/2026): progetto del cantiere con diagramma di flusso e registro dei lavori (CA6).
 - Versione: 1.3.0 → 1.3.1 (16/12/2026): la lingua la decide il core, i cantieri chiedono spiegando la necessità (Nico).
 - Versione: 1.2.1 → 1.3.0 (16/12/2026): principio VIII «Cantieri modulari» (docs/cantieri.md, decisioni di Nico del 16/12).
@@ -76,6 +77,10 @@ core. La lingua la decide il core: i cantieri chiedono spiegando la necessità, 
 la restituisce. Una specifica o un piano di un cantiere elenca le parole che usa e offre e i bisogni che chiede.
 Ogni cantiere è guidato dal suo progetto (`progetto/flusso.md` e `lavori.md`, CA6): una specifica o un
 piano cita i passi del flusso che tocca, e cambiare i passi chiede il sì di Nico.
+I cantieri si raggruppano in distretti (CA7-CA9): tre livelli core › distretto › cantiere. Il distretto
+coordina i cantieri del suo campo e tiene la lingua interna (col suo prefisso), le regole del campo, il
+flusso comune e i processi usati da almeno due cantieri; nel core entra solo il suo contratto approvato.
+Un processo sale al distretto quando serve a un secondo cantiere, al core quando serve a un secondo distretto.
 
 ## Dati, asset e chiamate
 
@@ -107,4 +112,4 @@ versione (maggiore: principio tolto o ribaltato; minore: principio o sezione agg
 correzione: parole più chiare). I comandi `/speckit-plan` e `/speckit-analyze` controllano ogni
 piano contro questi principi; una violazione va giustificata nel piano o il piano si cambia.
 
-**Versione**: 1.4.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-16
+**Versione**: 1.5.0 | **Ratificata**: 2026-12-14 | **Ultima modifica**: 2026-12-16
