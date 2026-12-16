@@ -1,0 +1,7 @@
+# Librerie degli asset e analisi audio
+
+> Quando leggerla: quando si importano o si controllano asset.
+
+Anagrafe comune degli asset (Nico 15/12/2026, regole B12 e RV1-RV7, `specs/010-anagrafe-asset/`): un solo file per tutte le librerie (`dati/librerie.codex`, migrazioni in `server/db/migrazioni-librerie/`), perché gli asset sono del programma e non di una campagna. Schede di variante (`sv-`, assi e valori), asset con codice fisso dal prefisso della libreria (`su-` per le superfici) che non cambia rinominando o spostando, cartella e nome dal nome dell'export, indice in memoria (codice, percorso, schede). Ogni asset entra «in revisione», usabile subito: dieci voti decidono a maggioranza, 5 a 5 è pareggio, il master approva o boccia sempre; i bocciati escono da elenchi e crediti. Crediti dagli esterni con licenza ammessa. Censimento di ciò che resta fuori, una voce per fonte, con riepilogo per motivo e per scheda. Codice in `server/librerie/anagrafe.ts`, azioni `libreria.*` e `asset.*`. Prove: `test/librerie.test.ts`.
+
+Analizzatore audio (Nico 15/12/2026, RV8, `specs/011-analisi-audio/`): passo 2 della filiera per i suoni. `analizzaAudio(file, { ciclo? })` in `server/librerie/analisi-audio.ts` misura con ffmpeg (dal centralino, `server/centralino/ffmpeg.ts`) durata, LUFS, picco vero, silenzi ai bordi, clipping e click del ciclo, e dà le righe con l'esito per la filiera; soglie in `SOGLIE`. Prove: `test/analisi-audio.test.ts`.

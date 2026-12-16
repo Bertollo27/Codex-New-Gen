@@ -1,0 +1,5 @@
+# Database e anagrafe delle entità
+
+> Quando leggerla: quando si tocca il file della campagna, le migrazioni o i codici delle entità.
+
+Database e anagrafe delle entità (Nico 15/12/2026, regole V1, V6, V9, B6; `specs/002-codici-indici-database/`): ogni campagna è un file SQLite (`dati/campagne/<id>.codex`, `server/db/campagna.ts`, SQLite di Node) che cresce per migrazioni numerate e consecutive (`server/db/migrazioni/NNN-nome.sql`, tutto o niente, versione nel file). Tabelle `mondo_*` (contenuto) o `gioco_*` (stato di gioco), mai un «oggi» unico (l'orologio sarà per PG). L'anagrafe (`server/nucleo/anagrafe.ts`) dà a ogni entità (pg, png, quest, luogo, ogg) un codice fisso tipo-àncora che non cambia rinominando o spostando; le letture rispondono da un indice in memoria (per codice, contenitore, tipo), riempito con una lettura all'apertura. Azioni `entita.crea|leggi|elenco|cambia|togli`. Le pagine restano sulle loro simulazioni finché Nico non ne approva il passaggio. Prove: `test/database.test.ts`, `test/anagrafe.test.ts`.
