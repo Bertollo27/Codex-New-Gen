@@ -11,7 +11,8 @@ import type { LuogoAccoglienza } from '../accoglienza/porta.ts'
 export type Contesto = LuogoAccoglienza
 export interface Azione extends VoceCatalogo { esegui(ctx: Contesto, dati: unknown): unknown }
 
-export class Errore extends Error {}
+import { Errore } from '../../condiviso/errori.ts'
+export { Errore }
 
 const AZIONI = new Map<string, Azione>()
 
@@ -27,6 +28,6 @@ export function catalogo(): VoceCatalogo[] {
 
 export function esegui(ctx: Contesto, nome: string, dati: unknown): unknown {
   const a = AZIONI.get(nome)
-  if (!a) throw new Errore(`Azione sconosciuta: ${nome}`)
+  if (!a) throw new Errore(`Azione sconosciuta: ${nome}`, 'NG-0001')
   return a.esegui(ctx, dati)
 }

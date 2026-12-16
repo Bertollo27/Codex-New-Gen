@@ -16,7 +16,7 @@ passaporto) sta nella skill `viberight` e non si copia qui (R1). Si apre il mest
 | Macchina di collaudo | pc2, da una copia del ramo in una cartella a parte |
 | Programma precedente | Codex Mundi (`Bertollo27/codex-mundi`): pezzi ripresi ripuliti, uno alla volta (`docs/pezzi.md`) |
 | Livelli attivi | Core, moduli, distretti (sei), installazione, pezzi ripresi, costituzione, cruscotto |
-| Macchina minima e obiettivi | PC Windows 10, GTX 1060 6 GB, 16 GB di RAM; telefono minimo, tempi e righe per file da fissare con Nico |
+| Macchina minima e obiettivi | PC Windows 10, GTX 1060 6 GB, 16 GB di RAM; telefono medio-basso: Android del 2021 da 4 GB di RAM, schermo 720 × 1600, Chrome recente, rete 4G (si prova con Chrome rallentato 4× e «Fast 4G»); tempi (Nico 16/12): clic che risponde entro 0,1 s, azioni entro 0,2 s, caricamenti lunghi col sigillo d'attesa dopo 0,6 s (`docs/schede/attesa.md`); righe per file da fissare |
 
 ## Documenti (leggere prima di lavorare, aggiornare nella stessa PR: C6)
 
