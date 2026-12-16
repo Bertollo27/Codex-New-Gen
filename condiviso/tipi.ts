@@ -30,7 +30,7 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
 export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dove portano i gesti (per la preparazione in Officina, quella del Tavolo)
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici' | 'zone-bm'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
@@ -365,3 +365,50 @@ export interface LibreriaMateriale {
 }
 export interface CoperturaMateriale { righe: string; colonne: string; valori_righe: string[]; valori_colonne: string[]; conta: number[][]; celle: number; buchi: number }
 export interface SceltaMateriale { combinazione: CombinazioneMateriale; versione: 'A' | 'B' | 'C'; seme: number; tra: number }
+
+// ---------- editor delle zone delle BM unificate (distretto Mappe, cantiere Zona; Nico 16/12/2026) ----------
+// Il progetto di una macrozona presa dall'Atlante: zone a maniglie per tipo (una dentro l'altra = sotto-zona) che
+// generano da sole natura, strade ed edifici; acque dipingibili; mura con torri e porte; isole delle quest.
+/** Un punto della macrozona, in metri (x verso est, y verso sud). */
+export type PuntoM = [number, number]
+/** Chi ha fatto una cosa: l'Atlante, il Codex (proposta, si rifà), il master (sua, resta), un'isola di quest. */
+export type OrigineBM = 'atlante' | 'auto' | 'tuo' | 'isola'
+export interface TipoZonaBM { id: string; nome: string; colore: string; abitata: boolean; natura: string | null; sotto: string[]; funzioni: string[] }
+/** Una voce delle impostazioni a matrioska di una zona; fonte = 'qui', 'tipo' o il nome della zona madre da cui eredita. */
+export interface VoceZonaBM { voce: string; nome: string; valore: number; fonte: string; da: string; a: string }
+export interface ZonaBM {
+  id: string; nome: string; tipo: string; punti: PuntoM[]; padre: string | null; ceto: string | null; fonteCeto: string
+  voci: VoceZonaBM[]; profilo: string; edifici: number; tuoi: number; strade: number; area: number; trama: number | null
+}
+export interface StradaBM {
+  id: string; nome: string | null; tipo: 'maestra' | 'via' | 'vicolo' | 'sentiero' | 'raccordo'; larghezza: number; punti: PuntoM[]
+  maniglie: PuntoM[] | null; origine: OrigineBM; zona: string | null; isola: string | null; ponti: PuntoM[][]
+}
+/** Fiumi, ruscelli e canali sono linee con una larghezza; laghi e stagni sono aree. */
+export interface AcquaBM { id: string; nome: string; tipo: 'fiume' | 'ruscello' | 'canale' | 'lago' | 'stagno'; area: boolean; punti: PuntoM[]; maniglie: PuntoM[]; larghezza: number; origine: OrigineBM }
+export interface EdificioBM {
+  id: string; funzione: string; x: number; y: number; angolo: number; fronte: number; profondita: number; piani: number
+  cantina: boolean; sotterranei: number; tetto: string; ceto: string; origine: OrigineBM; zona: string | null; isola: string | null
+}
+export interface NaturaBM { x: number; y: number; r: number; tipo: string }
+export interface TorreBM { x: number; y: number; tipo: string; r: number }
+export interface PortaBM { x: number; y: number; angolo: number; larghezza: number; tipo: string; strada: string | null; origine: OrigineBM }
+export interface MuroBM {
+  id: string; nome: string; materiale: string; punti: PuntoM[]; maniglie: PuntoM[]; chiuso: boolean; spessore: number; altezza: number
+  torri: TorreBM[]; porte: PortaBM[]; fossato: PuntoM[] | null; tipoTorri: string; passoTorri: number; origine: OrigineBM; zona: string | null
+}
+export interface IsolaBM { id: string; preset: string; nome: string; quest: string; x: number; y: number; angolo: number; larghezza: number; profondita: number; innesti: PuntoM[]; nota: string; posata: boolean }
+export interface PresetBM { id: string; tipo: 'zona' | 'edificio'; nome: string; riassunto: string }
+export interface ProgettoBM {
+  macro: { nome: string; larghezza: number; altezza: number }
+  tipi: TipoZonaBM[]; funzioni: { id: string; nome: string }[]; tetti: { id: string; colore: string }[]; ceti: string[]; profili: string[]
+  materiali: { id: string; nome: string; colore: string }[]; torri: string[]; porte: string[]
+  zone: ZonaBM[]; acque: AcquaBM[]; strade: StradaBM[]; edifici: EdificioBM[]; natura: NaturaBM[]; muri: MuroBM[]; isole: IsolaBM[]
+  preset: PresetBM[]; annullabili: number
+}
+export interface StanzaBM { nome: string; x: number; y: number; w: number; h: number }
+/** Un livello della piantina di un edificio, in metri dall'angolo in alto a sinistra; la strada è in basso. */
+export interface PiantaBM {
+  edificio: string; livello: string; livelli: string[]; larghezza: number; profondita: number; impronta: { x: number; y: number; w: number; h: number } | null
+  stanze: StanzaBM[]; porte: [PuntoM, PuntoM][]; ingresso: [PuntoM, PuntoM] | null; scala: { x: number; y: number; w: number; h: number } | null; sotto: boolean; riassunto: string
+}
