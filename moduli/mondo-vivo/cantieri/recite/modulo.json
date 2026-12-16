@@ -3,6 +3,7 @@
   "distretto": "mondo-vivo",
   "prefisso": "vivo",
   "stato": "demo",
+  "adesso": "Routine dei PNG a battiti, spec 004.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere delle recite dei PNG del distretto Mondo vivo.",
   "offre": {
@@ -19,6 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/1iB711M65BzvwokTxHNXWS",
+  "demo": [
+    {
+      "titolo": "Editor delle recite",
+      "link": "https://claude.ai/artifact/1iB711M65BzvwokTxHNXWS",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor delle recite di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCSgzLTEWNzXEkQwGRev145Q"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
