@@ -16,13 +16,13 @@ rimasto del sigillo), l'orologio, la barra di stato.
   fascia dopo o prima. Solo avanti: indietro è la Mano del master.
 - **Tab** = la schermata gemella della pagina (`tab` di `pagina.leggi`); **Maiusc+Tab** = la stessa pagina fra Officina
   e Tavolo.
-- **Barra di stato**: Meteo, Musica, Calendario portano alla loro schermata della **pulsantiera** (da progettare, per
+- **Barra di stato** (icone della legenda ri-meteo, ri-musica, ri-tv): Meteo, Musica, Calendario portano alla loro schermata della **pulsantiera** (da progettare, per
   ambiente e momento); TV apre il **pannello libero**.
 - **Pannello libero** (`Pannello.tsx`), lo stesso per tutti i pannelli in sovraimpressione: si trascina dalla barra,
   ricorda posizione e modo su quel dispositivo; 📌 fisso, ▭ si riduce alla barra quando il cursore esce, ⇤ si nasconde
   nel bordo lasciando una striscia di 14 px; ✕ chiude.
 - **Giocatori** (solo al Tavolo, solo con giocatori collegati; simulazione `tavolo.giocatori`): token, PF, Scheda,
-  Zaino, Vede (da collegare), connessione. Il token brilla rosso (bloccato: clic = la richiesta e il fuoco sull'entità)
+  zaino (ri-zaino), cosa vede (ri-vista-giocatore, da collegare), connessione. Il token brilla rosso (bloccato: clic = la richiesta e il fuoco sull'entità)
   o giallo (mano alzata); il rosso vince sempre. Scheda e Zaino mettono il PG in fuoco: la Bacheca prepara la scheda e
   la bolla si apre sulla Mappa.
 

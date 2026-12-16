@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react'
 import { azione } from '../server.ts'
+import { Icona } from '../Icona.tsx'
 
 // copia della forma di «tavolo.giocatori» finché l'azione è simulata (poi viene da condiviso/tipi.ts)
 interface Richiesta { tipo: 'blocco' | 'mano'; testo: string; entita?: string }
@@ -46,8 +47,8 @@ export function Giocatori({ largo, mostra, avvisa }: { largo: boolean; mostra: (
           <i className={`ng-conn ${g.connessione}`} title={`${STATO[g.connessione]} · ${g.dispositivo}`} />
           {!largo && <>
             <button type="button" disabled={!g.pg} onClick={() => g.pg && mostra(g.pg)} title="Scheda: pronta in Bacheca e aperta come bolla sulla mappa">Scheda</button>
-            <button type="button" disabled={!g.pg} onClick={() => g.pg && mostra(g.pg)} title="Inventario: la bolla del PG sulla mappa">Zaino</button>
-            <button type="button" onClick={da('Cosa vede sul suo dispositivo')} title="Cosa vede sul suo dispositivo (da collegare)">Vede</button>
+            <button type="button" disabled={!g.pg} onClick={() => g.pg && mostra(g.pg)} title="Inventario: la bolla del PG sulla mappa" aria-label="Inventario"><Icona codice="gi-2095" titolo="Inventario" /></button>
+            <button type="button" onClick={da('Cosa vede sul suo dispositivo')} title="Cosa vede sul suo dispositivo (da collegare)" aria-label="Cosa vede"><Icona codice="gi-0435" titolo="Cosa vede sul suo dispositivo" /></button>
           </>}
         </div>
       })}

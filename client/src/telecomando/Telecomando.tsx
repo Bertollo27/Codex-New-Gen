@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { icona } from '../icone.ts'
+import { Icona } from '../Icona.tsx'
 import { Orologio } from './Orologio.tsx'
 import { Giocatori } from './Giocatori.tsx'
 import { Pannello } from './Pannello.tsx'
@@ -20,7 +21,7 @@ import type { DataGioco, Pagina, Schermata, VoceNavigazione } from '../../../con
 const CILINDRI = 3 // almeno ambiente, pagina, sotto-pagina
 const LATI = 2 // pagine vicine per lato
 const DOPPIO = 400 // ms del doppio clic
-const PULSANTIERA = [['meteo', 'Meteo'], ['musica', 'Musica'], ['calendario', 'Calendario']] as const
+const PULSANTIERA = [['meteo', 'Meteo', 'gi-3552'], ['musica', 'Musica', 'gi-2474'], ['calendario', 'Calendario', '']] as const
 type Linguetta = typeof PULSANTIERA[number][0]
 
 /** La strada fino alla schermata, dal primo giro. */
@@ -136,9 +137,9 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
       </div>
       <Orologio campagna={campagna} largo={largo} avvisa={avvisa} alData={setData} />
       <div className="ng-barra-stato" role="toolbar" aria-label="Barra di stato">
-        {PULSANTIERA.map(([id, nome]) => <button key={id} type="button" aria-pressed={largo && linguetta === id} onClick={() => linguettaScelta(id)}
-          title={id === 'calendario' && data ? `${data.giorno} ${data.nomeMese} · ${data.stagione}` : `${nome}: la sua schermata nella pulsantiera`}>{id === 'calendario' && data ? `Giorno ${data.giorno}` : nome}</button>)}
-        <button type="button" aria-pressed={tv} onClick={() => setTv(!tv)} title="Cosa mostra la TV: pannello libero">TV</button>
+        {PULSANTIERA.map(([id, nome, ico]) => <button key={id} type="button" aria-pressed={largo && linguetta === id} onClick={() => linguettaScelta(id)}
+          title={id === 'calendario' && data ? `${data.giorno} ${data.nomeMese} · ${data.stagione}` : `${nome}: la sua schermata nella pulsantiera`}>{id === 'calendario' ? (data ? `Giorno ${data.giorno}` : nome) : <Icona codice={ico} titolo={nome} />}</button>)}
+        <button type="button" aria-pressed={tv} onClick={() => setTv(!tv)} title="Cosa mostra la TV: pannello libero"><Icona codice="gi-3885" titolo="TV" /></button>
       </div>
       {largo
         ? <div className={`ng-fasce n${fasce.length}`}>
