@@ -1,6 +1,8 @@
 // I TIPI che server e interfaccia si scambiano. Qui solo forme di dati, mai logica: il front li importa con
 // `import type` (lo controlla test/front-senza-logica.test.ts).
 
+import type { CodiceErrore } from './errori.ts'
+
 /** Una schermata del programma: l'id di una voce dell'albero di navigazione (lo decide il server). */
 export type Schermata = string
 
@@ -93,44 +95,21 @@ export interface Preparazione {
   fuori: { id: string; nome: string; f: FamigliaBolla }[]; aperta: string | null; sezione: string | null; pila: number
 }
 
-/** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
-export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura' | 'francobollo'
-
-/** Un tassello della disposizione: posto e misura in percentuale della tela, così vale su PC e telefono. */
-export interface Tassello {
-  id: string
-  tipo: TipoTassello
-  x: number; y: number; w: number; h: number // 0-100
-  testo?: string
-  icona?: string // un carattere o un emoji, per ora
-  azione?: string // il nome di un'azione del catalogo; senza = «da collegare»
-  francobollo?: string // solo per il tipo francobollo: l'id del pezzo del Codex di prima che rappresenta
-}
-
-/** Un pezzo del Codex di prima (editor, pagina, demo) con la sua anteprima, da piazzare in Plasma. */
-export interface Francobollo { id: string; nome: string; area: string; cosa: string; link: string; immagine?: string }
-
-/** I francobolli raggruppati per area, come li dà il server. */
-export interface GruppoFrancobolli { area: string; francobolli: Francobollo[] }
-
-/** La disposizione di una schermata, con la sua versione (ogni salvataggio ne fa una nuova, si torna indietro). */
-export interface Disposizione { schermata: Schermata; versione: number; tasselli: Tassello[] }
-
-/** Un'azione del catalogo, come la vede l'interfaccia. */
 /** Un'icona della legenda: codice fisso, a che gruppo appartiene e se il suo perimetro prende il colore della matrioska. */
 export interface IconaLegenda { id: string; nome: string; gruppo: string; matrioska: boolean; codice: string; svg: string }
 /** Il livello della matrioska da cui viene un valore: colora il perimetro delle icone che lo rappresentano. */
 export type LivelloMatrioska = 'gioco' | 'campagna' | 'scheda' | 'permanente' | 'veloce'
 
+/** Un'azione del catalogo, come la vede l'interfaccia. */
 export interface VoceCatalogo { nome: string; descrizione: string; area: string; simulata?: boolean }
 
-/** Una nota o un messaggio di chat lasciato su un tassello. */
+/** Una nota o un messaggio di chat lasciato su una pagina (pannello «Note»); tassello resta per le note vecchie di Plasma. */
 export interface Nota {
   id: number
   schermata: Schermata
   tassello: string | null
   testo: string
-  tipo: 'nota' | 'chat' | 'richiesta' // richiesta = premuto un tassello «da collegare»
+  tipo: 'nota' | 'chat'
   da: 'nico' | 'claude'
   quando: string
   fatta: boolean
@@ -138,7 +117,7 @@ export interface Nota {
 
 /** Cosa si manda al server per eseguire un'azione, e cosa torna. */
 export interface Richiesta { nome: string; dati?: unknown }
-export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: string }
+export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: string; codice: CodiceErrore }
 
 // ---------- nucleo: cassaforte e centralino (15/12/2026, specs/001-cassaforte-centralino) ----------
 /** Le spine del centralino: una per tipo di asset, non una per servizio. */

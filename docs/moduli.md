@@ -3,8 +3,7 @@
 > Parole (Nico 16/12/2026, `docs/cantieri.md`): qui si parla dei **programmi esterni** che NG lancia e dei loro
 > manifesti `SIS-`/`PRG-`. «Modulo» da ora indica un cantiere di NG (`moduli/<nome>/modulo.json`).
 
-Formato concordato il 15/12/2026 fra i thread «Ordinare la libreria 3D di NG su D» e «Rivedere le
-regole per Codex NG». Le regole che lo rendono obbligatorio (A40, A41 e A46 nel Doc «Regole NG») sono
+Formato concordato il 15/12/2026. Le regole che lo rendono obbligatorio (A40, A41 e A46 nel Doc «Regole NG») sono
 state approvate da Nico il 16/12/2026. A41: nella cartella del programma e nell'installer entra solo il necessario,
 compreso il codice ufficiale del back; demo e simulazioni restano fuori dall'installer.
 
@@ -59,26 +58,7 @@ esatta quando si monta l'installer.
 
 ## Esempio
 
-```json
-{
-  "codice": "PRG-0001",
-  "nome": "Blender",
-  "gruppo": "3D e animazioni",
-  "necessita": "obbligatorio",
-  "consegna": "scaricato",
-  "versione": "4.5.15 LTS",
-  "peso_mb": 900,
-  "licenza": { "nome": "GPL-3.0", "url": "https://www.blender.org/about/license/", "ridistribuibile": true, "credito": "Blender Foundation" },
-  "fonte": "https://www.blender.org",
-  "url_scarico": "https://download.blender.org/release/Blender4.5/blender-4.5.15-windows-x64.zip",
-  "sha256": "…",
-  "dipende_da": [],
-  "installa": ["scompatta lo zip in programmi/blender", "crea la cartella portable"],
-  "configura": ["installa e attiva ADD-0001 Ucupaint", "attiva Rigify"],
-  "verifica": { "comando": "blender --background --python-expr \"import bpy; print(bpy.app.version_string)\"", "esito_atteso": "4.5.15" },
-  "usato_da": ["editor-manichini"]
-}
-```
+Un manifesto vero: `installazione/moduli/SIS-0003.json` (FFmpeg, consegna `scaricato`).
 
 ## Dove si usa oggi
 
