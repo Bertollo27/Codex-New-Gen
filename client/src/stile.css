@@ -519,3 +519,63 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .ng-attesa > span { position: relative; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pannello); font-size: 11px; font-weight: 700; line-height: 1; }
 @keyframes ng-gira { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .ng-attesa::before { animation: none; border-right-color: #c9952e; } button:not(:disabled):active { transform: none; } }
+
+/* ---------- editor di zone delle BM unificate (Officina › Zona) ---------- */
+.zb { position: absolute; inset: 0; --tuo: #d9822b; --madre: #2f63a8; }
+.zb-mappa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #b9c48f; cursor: grab; }
+.zb-mappa.zona, .zb-mappa.strada, .zb-mappa.acqua, .zb-mappa.muro, .zb-mappa.porta, .zb-mappa.posa { cursor: crosshair; }
+.zb-mappa.gomma { cursor: not-allowed; }
+.zb-etichetta { fill: #2a2620; paint-order: stroke; stroke: #fffdf8; stroke-width: .25em; font-weight: 600; pointer-events: none; }
+.zb-attrezzi { position: absolute; left: 100px; top: 8px; right: 370px; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.zb-attrezzi button, .zb-attrezzi select { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.zb-attrezzi select { font: inherit; min-height: 34px; border-radius: 6px; border: 1px solid var(--linea); background: var(--pannello); }
+.zb-sep { width: 8px; }
+.zb-suggerimento { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; z-index: 5; background: var(--inchiostro); color: var(--pannello); padding: 4px 10px; border-radius: 6px; font-size: 13px; pointer-events: none; }
+.zb-nota-mappa { position: absolute; left: 100px; bottom: 14px; z-index: 5; }
+.zb-pannello { position: absolute; right: 10px; top: 8px; bottom: 10px; width: 350px; z-index: 6; display: flex; flex-direction: column; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.zb-schede { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px; border-bottom: 1px solid var(--linea); }
+.zb-schede button { padding: 0 8px; min-height: 30px; font-size: 13px; }
+.zb-corpo { flex: 1; overflow: auto; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.zb-corpo section { display: flex; flex-direction: column; gap: 7px; }
+.zb-corpo h4 { margin: 4px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.zb-corpo h4 small, .zb-voce small, .zb-isola small, .zb-preset small { color: var(--tenue); font-weight: normal; font-size: 12px; }
+.zb-corpo label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--tenue); }
+.zb-corpo input, .zb-corpo select { font: inherit; color: var(--inchiostro); background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 4px 6px; }
+.zb-corpo input[type="range"] { padding: 0; accent-color: var(--tenue); }
+.zb-corpo .ng-tenue { margin: 0; font-size: 13px; color: var(--tenue); }
+.zb-albero { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.zb-voce { width: 100%; text-align: left; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-color: transparent; background: none; min-height: 30px; }
+.zb-voce.scelta { border-color: var(--tuo); background: #fbefe2; }
+.zb-campione { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); flex: none; }
+.zb-riga { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.zb-due { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.zb-zona { border-top: 1px solid var(--linea); padding-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+.zb-cursore span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.zb-cursore.qui input { accent-color: var(--tuo); } .zb-cursore.madre input { accent-color: var(--madre); }
+.zb-estremi { display: flex; justify-content: space-between; font-size: 11px; }
+.zb-fonte { font-size: 11px; padding: 0 5px; border-radius: 8px; background: #eee6d8; color: var(--tenue); }
+.zb-fonte.qui { background: #fbe3c8; color: #8a4a10; } .zb-fonte.madre { background: #dbe6f5; color: var(--madre); }
+.zb-chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #eee6d8; }
+.zb-chip.tuo { background: #fbe3c8; color: #8a4a10; } .zb-chip.isola { background: #dbe2f0; color: #1d3f73; } .zb-chip.atlante { background: #e3ecd9; color: #3b5a2b; }
+.zb-conta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tenue); }
+.zb-conta span { flex: 1; } .zb-conta b { min-width: 18px; text-align: center; color: var(--inchiostro); }
+.zb-spunta { flex-direction: row !important; align-items: center; gap: 6px !important; }
+.zb-pianta svg { width: 100%; aspect-ratio: 1; background: #fbf8f1; border: 1px solid var(--linea); border-radius: 6px; }
+.zb-livelli { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
+.zb-livelli button { min-height: 28px; padding: 0 7px; font-size: 12px; } .zb-livelli button.sotto { border-style: dashed; }
+.zb-isola, .zb-preset { border: 1px solid var(--linea); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; }
+.zb-isola.scelta { border-color: #1d3f73; }
+.zb-preset { flex-direction: row; justify-content: space-between; align-items: center; gap: 6px; } .zb-preset span { display: flex; flex-direction: column; }
+.zb-porte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.zb-porte li { display: flex; align-items: center; gap: 6px; } .zb-porte small { flex: 1; color: var(--tenue); }
+.zb-scelta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 20; background: var(--pannello); border: 1px solid var(--linea); border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.25); width: min(440px, calc(100% - 20px)); display: flex; flex-direction: column; gap: 8px; }
+.zb-scelta h3 { margin: 0; }
+.zb-tipi { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; }
+.zb-tipi button { display: flex; align-items: center; gap: 6px; text-align: left; }
+@media (max-width: 720px) {
+  .zb-attrezzi { left: 96px; right: 8px; }
+  .zb-pannello { left: 6px; right: 6px; top: auto; bottom: 6px; width: auto; height: 46%; }
+  .zb-nota-mappa { display: none; }
+  .zb-suggerimento { bottom: calc(46% + 14px); }
+}
+.zb-stanza { cursor: pointer; } .zb-stanza:hover { fill-opacity: .8; }
