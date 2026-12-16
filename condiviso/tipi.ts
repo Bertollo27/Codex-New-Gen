@@ -388,7 +388,7 @@ export interface StradaBM {
 export interface AcquaBM { id: string; nome: string; tipo: 'fiume' | 'ruscello' | 'canale' | 'lago' | 'stagno'; area: boolean; punti: PuntoM[]; maniglie: PuntoM[]; larghezza: number; origine: OrigineBM }
 export interface EdificioBM {
   id: string; funzione: string; x: number; y: number; angolo: number; fronte: number; profondita: number; piani: number
-  cantina: boolean; sotterranei: number; tetto: string; ceto: string; origine: OrigineBM; zona: string | null; isola: string | null
+  cantina: boolean; sotterranei: number; tetto: string; ceto: string; condizione: string; origine: OrigineBM; zona: string | null; isola: string | null
 }
 export interface NaturaBM { x: number; y: number; r: number; tipo: string }
 export interface TorreBM { x: number; y: number; tipo: string; r: number }
@@ -406,9 +406,14 @@ export interface ProgettoBM {
   zone: ZonaBM[]; acque: AcquaBM[]; strade: StradaBM[]; edifici: EdificioBM[]; natura: NaturaBM[]; muri: MuroBM[]; isole: IsolaBM[]
   preset: PresetBM[]; annullabili: number
 }
-export interface StanzaBM { nome: string; x: number; y: number; w: number; h: number }
-/** Un livello della piantina di un edificio, in metri dall'angolo in alto a sinistra; la strada è in basso. */
+/** Una stanza della piantina, in metri dall'angolo in alto a sinistra; «celle» per i corridoi scavati dei sotterranei. */
+export interface StanzaBM { indice: number; nome: string; tipo: string; pavimento: string; finestre: boolean; tua: boolean; x: number; y: number; w: number; h: number; celle: PuntoM[] }
+/** Un'apertura su un tratto di muro: porta, finestra, varco (passaggio senza porta o muro crollato) o l'ingresso dalla strada. */
+export interface AperturaBM { tipo: 'porta' | 'finestra' | 'varco' | 'ingresso'; da: PuntoM; a: PuntoM }
+/** Un livello della piantina di un edificio (pianta casuale ripresa dal randomizzatore di ottobre, personalizzabile stanza per stanza).
+ *  In metri dall'angolo in alto a sinistra; la strada è in basso. */
 export interface PiantaBM {
   edificio: string; livello: string; livelli: string[]; larghezza: number; profondita: number; impronta: { x: number; y: number; w: number; h: number } | null
-  stanze: StanzaBM[]; porte: [PuntoM, PuntoM][]; ingresso: [PuntoM, PuntoM] | null; scala: { x: number; y: number; w: number; h: number } | null; sotto: boolean; riassunto: string
+  stanze: StanzaBM[]; muri: PuntoM[][]; aperture: AperturaBM[]; buchi: PuntoM[]; scala: { x: number; y: number; w: number; h: number } | null; sotto: boolean
+  condizione: string; condizioni: string[]; tipiStanza: string[]; pavimenti: { id: string; nome: string; colore: string }[]; riassunto: string
 }
