@@ -24,6 +24,8 @@ flowchart LR
     F28["F28 · Variante del luogo"]:::codex
     F30["F30 · Cottura del luogo"]:::codex
     F31["F31 · Cottura per variante"]:::codex
+    F43["F43 · Compressione e livelli di dettaglio"]:::codex
+    F44["F44 · Mappa dei passaggi"]:::codex
     F33["F33 · Pittura dello sfondo"]:::codex
     F34["F34 · Aiuti del rilievo"]:::insieme
   end
@@ -32,6 +34,7 @@ flowchart LR
     F23["F23 · Magazzino D:\NG-3D"]:::codex
     F37["F37 · Luogo (BM)"]:::codex
     F38["F38 · Zona"]:::codex
+    F41["F41 · Figure in movimento"]:::codex
   end
   F22 -- "pool per tag" --> F27
   F23 -- "file .blend/.glb" --> F30
@@ -40,6 +43,11 @@ flowchart LR
   F28 -- "variante attiva" --> F30
   F26 -- "progetto" --> F30
   F30 -- "cottura" --> F31
+  F30 -- "scena glTF" --> F43
+  F43 -- "scena leggera a livelli" --> F37
+  F43 -- "scena leggera a livelli" --> F38
+  F30 -- "scena e ostacoli" --> F44
+  F44 -- "strade e ostacoli" --> F41
   F30 -- "colore + maschere" --> F33
   F31 -- "varianti" --> F33
   F33 -- "sfondo dipinto" --> F34
@@ -61,6 +69,8 @@ flowchart LR
 | F28 | Variante del luogo (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Quale variante di ogni pezzo vale adesso. Stagione dall'evento tempo.stagione.cambiata del core; Il master può forzarla. | F27 (pezzi scelti) | F30 (variante attiva) | Codex: La stagione arriva dal motore del tempo; il master può forzarla. | da fare | approvato | Completare la libreria dei materiali 3D |
 | F30 | Cottura del luogo (ambienti) | 6 · Montaggio e cottura (Blender, camera 80°) | Blender lanciato dal modulo cuoce il progetto con la camera della campagna. Camera fissata a 80° per Atlante, Zona e Luogo; 100 px/m; Osteria 15 s, villaggio 4 min sul pc2; Va portato al centralino (messa in regola del modulo). | F23 (file .blend/.glb); F28 (variante attiva); F26 (progetto) | F31 (cottura); F33 (colore + maschere) | Codex: Il Codex lancia Blender e cuoce. | fatto | nel modulo | Completare la libreria dei materiali 3D |
 | F31 | Cottura per variante (ambienti) | 6 · Montaggio e cottura (Blender, camera 80°) | Lo sfondo lento si cuoce prima, a piastrelle, di notte; gli imprevisti si cuociono al volo. 4-8 varianti per mappa. | F30 (cottura) | F33 (varianti); F38 (piastrelle) | Codex: Il Codex decide cosa cuocere prima e lo fa a PC libero. | da fare | proposto, in attesa di Nico | Completare la libreria dei materiali 3D |
+| F43 | Compressione e livelli di dettaglio (ambienti) | 6 · Montaggio e cottura (Blender, camera 80°) | Passo obbligatorio della cottura (Nico 16/12/2026), base delle BM unificate: la scena cotta in glTF passa da meshoptimizer (gltfpack, MIT) che la comprime e prepara i livelli di dettaglio; il visore three.js la legge con MeshoptDecoder. Il programma esterno entra col suo manifesto quando il back comincia a lanciarlo. | F30 (scena glTF) | F37 (scena leggera a livelli); F38 (scena leggera a livelli) | Codex: Il Codex comprime e prepara i livelli da solo durante la cottura. | da fare | approvato | Provare Sculta per i pezzi 3D |
+| F44 | Mappa dei passaggi (comune) | 6 · Montaggio e cottura (Blender, camera 80°) | Nico 16/12/2026: navigazione dei PNG nelle scene 3D con recast-navigation-js (MIT). In cottura si calcola e si salva con la scena dove si può camminare (pavimenti, scale, porte, ostacoli); al Tavolo le figure trovano la strada e si scansano. Stima da misurare sul pc2 con l'osteria e 50 PNG: circa 1 MB da scaricare una volta, pochi decimi di secondo per scena, circa 1 ms a fotogramma per 50-100 PNG. | F30 (scena e ostacoli) | F41 (strade e ostacoli) | Codex: Il Codex prepara la mappa in cottura e muove le figure da solo; il master le prende quando vuole. | da fare | approvato | Provare Sculta per i pezzi 3D |
 | F33 | Pittura dello sfondo (ambienti) | 7 · Pittura e veli (lo stile) | Lo stile dipinto si dà alla fine, una volta, su tutto: così materiali e pezzi restano neutri. Nella demo osteria: filtro + inchiostro dai contorni + ombra di contatto; ArmorPaint e Ucupaint per la pittura sul modello: da decidere dove. | F30 (colore + maschere); F31 (varianti) | F34 (sfondo dipinto); F37 (sfondo) | Codex: Lo stile si dà da solo, uguale per tutto. | da fare | approvato | Progettare le BM costruite in 3D |
 | F34 | Aiuti del rilievo (ambienti) | 7 · Pittura e veli (lo stile) | Salti netti leggibili: bordo sempre acceso, tratteggio e curve di livello a richiesta del master. | F33 (sfondo dipinto) | F37 (rilievo leggibile) | Utente + Codex: Il bordo è sempre acceso; tratteggio e livelli li accende il master. | da fare | proposto, in attesa di Nico | Completare la libreria dei materiali 3D |
 

@@ -67,6 +67,9 @@ prefisso `mondo3d`.
 - 16/12/2026 (21:34): passo nuovo F42 «Scomposizione in parti», obbligatorio quando un asset è approvato e passa alla
   fase successiva: parti separate, ognuna con ruolo, materiale di base, tinta, valori ammessi per gli assi e codice
   fisso, nella scheda e negli extra del glTF; nelle demo no, per restare veloci. Cantiere oggetti.
+- 16/12/2026 (22:11): passi nuovi nel cantiere cottura. F43 «Compressione e livelli di dettaglio» con meshoptimizer
+  (gltfpack, MIT), obbligatorio in cottura e base delle BM unificate. F44 «Mappa dei passaggi» con recast-navigation-js
+  (MIT) per la navigazione dei PNG, preparata in cottura; prima di inserirla si misura sul pc2 (osteria, 50 PNG).
 
 ## Decisioni in attesa
 
