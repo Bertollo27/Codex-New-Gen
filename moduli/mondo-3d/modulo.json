@@ -77,5 +77,9 @@
   ],
   "progetto": "progetto/",
   "demo": "https://claude.ai/artifact/WV4ohNTDU5CLeFrLGnMzkd",
-  "collaudo": null
+  "collaudo": null,
+  "coordinatore": {
+    "titolo": "Disegnare il flusso completo del cantiere 3D",
+    "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCCdAynp5G9sQZyAJv4z1g4b"
+  }
 }

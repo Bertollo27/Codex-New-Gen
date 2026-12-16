@@ -3,6 +3,7 @@
   "distretto": "mondo-3d",
   "prefisso": "mondo3d",
   "stato": "sviluppo",
+  "adesso": "F17 in corso: lettura del rilievo; F34 aspetta Nico (metodo D).",
   "versione_lingua": 1,
   "spiegazione": "Cantiere dei materiali del distretto Mondo 3D: ricette procedurali, lettura del rilievo, campioni a 80°.",
   "offre": {
@@ -42,6 +43,26 @@
     "SIS-0005"
   ],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Rilievi del terreno (letture A-D)",
+      "link": "https://claude.ai/artifact/VeAubvPxuXkEeQC5whydxf",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Completare la libreria dei materiali 3D di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC5GpzwgLW1ZHJ7aQhxf3sFN"
+      }
+    },
+    {
+      "titolo": "Prova luce dipinta",
+      "link": "https://claude.ai/artifact/9ntD9kkuNcWpoxPgvL788k",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Completare la libreria dei materiali 3D di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC5GpzwgLW1ZHJ7aQhxf3sFN"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }

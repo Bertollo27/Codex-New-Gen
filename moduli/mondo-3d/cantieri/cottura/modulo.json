@@ -3,6 +3,8 @@
   "distretto": "mondo-3d",
   "prefisso": "mondo3d",
   "stato": "sviluppo",
+  "titolo": "Cottura e camera",
+  "adesso": "Camera per livello fatta; F31 aspetta Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere di cottura e camera del distretto Mondo 3D: progetto grezzo, arredo, cottura Blender, camera a 80°, pittura.",
   "offre": {
@@ -49,6 +51,17 @@
     "SIS-0005"
   ],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/HwDhZ6Hanf5Hnge7NN6U3c",
+  "demo": [
+    {
+      "titolo": "BM costruite in 3D (osteria, camera per livello)",
+      "link": "https://claude.ai/artifact/HwDhZ6Hanf5Hnge7NN6U3c",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare le BM costruite in 3D",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCJ8KKchJZnL5AEYHc9kJWmW"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
