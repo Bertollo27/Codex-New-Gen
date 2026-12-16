@@ -3,6 +3,7 @@
   "distretto": "mappe",
   "prefisso": "mappe",
   "stato": "demo",
+  "adesso": "Demo della zona; punti in comune con Atlante e Luogo.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della Zona del distretto Mappe, con «Genera un centro abitato».",
   "offre": {
@@ -19,6 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Editor della zona",
+      "link": "https://claude.ai/artifact/7mQ1zuZSzyNVxP4QcL7vg1",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor della Zona di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCHSiZvLnZcLMCG28GVFtSPK"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
