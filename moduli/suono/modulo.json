@@ -1,0 +1,24 @@
+{
+  "nome": "suono",
+  "prefisso": "suono",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "offre": { "azioni": [], "eventi": [], "codici": [], "forme": [] },
+  "usa": {
+    "azioni": ["centralino.cerca", "centralino.scarta", "asset.filiera", "asset.vota", "asset.decidi", "asset.commenta", "effetto.archivia"],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Una forma comune per la partitura (formato DO11: MusicXML con un rigo per strumento e i dati del direttore accanto), perché editor, compositore e direttore devono leggere lo stesso file nello stesso modo.",
+    "Una forma comune per la capacità di uno strumento (strumento, registro, nota, forza, articolazione e tempi), perché il direttore chiede una nota con un comportamento e deve ricevere sempre la stessa risposta.",
+    "Un'azione che misuri un audio e lo confronti con un altro (distanza dal vero), perché accordatore e compositore ne hanno bisogno entrambi e non devono chiamarsi a vicenda.",
+    "Una forma comune per il clima della scena (umore, tensione, colore) e le parole mood, perché le schede delle entità votano e il direttore ascolta con le stesse parole.",
+    "Eventi di gioco (nodo di quest scattato, fase dello scontro, movimenti dei manichini), perché la regia del suono deve far suonare effetti e momenti senza conoscere i motori che li fanno succedere.",
+    "Un evento col battito della musica (DO10), perché recite dei PNG e animazioni devono andare a tempo con il direttore."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/DQR7y7dqp3o5KKxxPYU9nn",
+  "collaudo": null
+}
