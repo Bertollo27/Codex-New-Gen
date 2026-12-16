@@ -34,6 +34,10 @@ Nico: «se qualcosa non è usato lo eliminiamo dopo una revisione».
 Il server resta l'unico giudice: Regolazioni, Livelli e maniglie restituiscono i cambi alla pagina, che li manda come
 azioni. `Storia` vale solo per lo stato della pagina (bozze, disposizione, disegno non ancora mandato).
 
+## Temi e movimento
+
+La pelle dei pezzi del kit viene dai token del tema: `docs/schede/temi.md`.
+
 ## Pannello libero (stile Project Zomboid)
 
 `<Pannello id titolo chiudi larghezza? altezza?>`: si sposta dalla barra, si allarga dall'angolo in basso a destra,

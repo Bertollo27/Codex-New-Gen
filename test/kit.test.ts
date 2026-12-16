@@ -28,3 +28,15 @@ test('i pezzi pesanti del kit si caricano solo quando servono', () => {
   const indice = readFileSync(join(KIT, 'indice.ts'), 'utf8')
   for (const p of PESANTI) assert.match(indice, new RegExp(`import\\('\\./${p}\\.tsx?'\\)`), `${p} in kit/indice.ts con import()`)
 })
+
+test('ogni tema dà tutti i token del tema guida (si cambia la pelle, mai cosa c\'è)', () => {
+  const css = readFileSync(join(KIT, 'temi.css'), 'utf8')
+  const blocco = (sel: string) => { const i = css.indexOf(sel); assert.ok(i >= 0, sel); return css.slice(i, css.indexOf('\n}', i)) }
+  const token = (b: string) => new Set([...b.matchAll(/(--t-[a-z-]+)\s*:/g)].map((m) => m[1]))
+  const guida = token(blocco(':root, :root[data-tema=rpg]'))
+  assert.ok(guida.size > 20)
+  for (const t of ['pergamena', 'fantascienza']) assert.deepEqual([...guida].filter((k) => !token(blocco(`:root[data-tema=${t}]`)).has(k)), [], t)
+  // i pezzi del kit non scrivono colori a mano: prendono la pelle dai token
+  const stile = readFileSync(join(RADICE, 'stile.css'), 'utf8').split('\n').filter((r) => /^\.ng-(pannello|comandi)/.test(r))
+  assert.deepEqual(stile.filter((r) => /#[0-9a-f]{3,8}\b/i.test(r)), [])
+})
