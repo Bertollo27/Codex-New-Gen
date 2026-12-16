@@ -41,4 +41,4 @@ stessa PR che cambia il pezzo.
 | [Scheda delle variabili (Situazione)](schede/situazione.md) | quando si toccano assi, parole di stato o forzature |
 | [Motore del tempo](schede/tempo.md) | quando si tocca l'orologio, il calendario o lo scorrere del tempo |
 | [Librerie degli asset e analisi audio](schede/librerie-asset.md) | quando si importano o si controllano asset |
-| [Plasma, note e chat, francobolli](schede/plasma.md) | quando si toccano Plasma, note o francobolli |
+| [Note e chat con Claude](schede/note-e-chat.md) | quando si tocca il pannello delle note o si leggono le note di Nico |
