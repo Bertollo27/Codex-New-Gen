@@ -1,7 +1,7 @@
-// Il PANNELLO DI NAVIGAZIONE a sigillo: l'albero delle schermate e la forma delle raggiere (Nico, 13/12/2026).
-// Primo giro: Storia, Officina, Tavolo (restano sempre). Ogni voce può portarsi dietro un sottogruppo nel giro dopo,
-// fino a 5 giri. Albero e forma sono dati (le versioni salvate quando c'era Plasma restano valide);
-// la pagina li disegna così come sono. SIMULAZIONE: va nel back quando Nico approva il sigillo.
+// La NAVIGAZIONE: l'albero delle schermate che il telecomando mostra (Nico, 13/12/2026; telecomando dal 16/12/2026).
+// Primo giro: Storia, Officina, Tavolo (restano sempre); ogni voce può portarsi dietro le sue pagine, fino a 5 livelli.
+// La forma delle raggiere è del sigillo di prima: non la usa più nessuno, esce col passaggio al back (il suo tipo sta
+// nel core). SIMULAZIONE: va nel back con l'ossatura delle pagine.
 
 import { simula, Errore, type Banco } from './catalogo.ts'
 import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../../condiviso/tipi.ts'

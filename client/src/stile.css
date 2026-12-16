@@ -40,34 +40,98 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* Storia: pergamena calda */
 .ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
+/* Il telecomando: la colonna di navigazione a sinistra (specs/012-telecomando). Ridotto 226 px, aperto 300 px sopra la pagina */
+.ng { padding-left: 226px; }
+.ng-tc { position: absolute; left: 0; top: 0; bottom: 0; width: 226px; z-index: 15; display: flex; flex-direction: column; gap: 8px; padding: 8px;
+  overflow-y: auto; background: var(--pannello); border-right: 1px solid var(--linea); box-shadow: 2px 0 12px rgba(0,0,0,.12); transition: width .18s ease; cursor: pointer; }
+.ng-tc.largo { width: 300px; cursor: default; }
+.ng-tc button { cursor: pointer; }
+.ng-tc-testa { display: flex; align-items: center; gap: 6px; }
+.ng-tc-impostazioni { width: 38px; height: 38px; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 0;
+  background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; box-shadow: inset 1px 2px 3px rgba(0,0,0,.45); }
+.ng-tc-impostazioni svg { width: 62%; height: 62%; }
+.ng-tc-impostazioni[aria-pressed="true"], .ng-tc-impostazioni:hover { background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); color: #ffe4b8; }
+.ng-tc-maniglia { min-height: 28px; font-size: 12px; padding: 0 8px; }
+/* orologio: digitale grande da ridotto, analogico da aperto; la proposta è oro */
+.ng-orologio { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; flex: none; }
+.ng-quadrante { width: 200px; height: 200px; touch-action: none; cursor: grab; }
+.ng-quadrante .cassa { fill: #1b2030; stroke: var(--linea); stroke-width: 2; }
+.ng-quadrante .tacca { stroke: #8f96a8; stroke-width: 1.5; }
+.ng-quadrante text { fill: #ece6d8; font-size: 14px; font-weight: 700; }
+.ng-quadrante .lancette line { stroke: #ece6d8; }
+.ng-orologio.proposta .ng-quadrante .lancette line { stroke: #c9a24a; }
+.ng-quadrante .prima line { stroke: #ece6d8; opacity: .3; }
+.ng-quadrante .perno { fill: #ece6d8; }
+.ng-digitale { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.ng-digitale > button { min-height: 26px; padding: 0 6px; font-size: 11px; }
+.ng-digitale .cifre { font: 700 34px/1 ui-monospace, Consolas, monospace; letter-spacing: .02em; }
+.ng-tc.largo .ng-digitale .cifre { font-size: 22px; }
+.ng-digitale [data-ruota] { cursor: ns-resize; border-radius: 4px; padding: 0 2px; }
+.ng-digitale [data-ruota]:hover { background: color-mix(in srgb, var(--accento) 15%, transparent); }
+.ng-digitale small { font-size: 12px; margin-left: 4px; }
+.ng-orologio.proposta .cifre { color: #c9a24a; }
+.ng-proposta { display: flex; gap: 3px; }
+.ng-tc:not(.largo) .ng-proposta { flex-basis: 100%; justify-content: center; }
+.ng-proposta button { min-height: 26px; padding: 0 7px; }
+.ng-conferma-tempo, .ng-richiesta { background: var(--pannello); border: 1px solid var(--accento); border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.ng-conferma-tempo p, .ng-richiesta p { margin: 4px 0; font-size: 13px; }
+/* barra di stato: le linguette della pulsantiera e la TV */
+.ng-barra-stato { display: flex; gap: 4px; flex: none; }
+.ng-barra-stato button { flex: 1 1 auto; min-width: 0; min-height: 28px; padding: 0 3px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* cilindri: al centro il corrente per esteso, ai lati le pagine vicine; tratteggiato = in attesa del clic */
+.ng-cilindri { display: flex; flex-direction: column; gap: 5px; flex: none; }
+.ng-cilindro { display: flex; align-items: center; gap: 3px; border: 1px solid var(--linea); border-radius: 999px; padding: 3px; background: var(--fondo); }
+.ng-lato { display: flex; gap: 2px; flex: none; }
+.ng-ci { min-height: 0; width: 22px; height: 22px; padding: 0; border-radius: 50%; font-size: 10px; font-weight: 700; color: var(--tenue); }
+.ng-ci.l2 { width: 16px; height: 16px; font-size: 8px; opacity: .6; }
+.ng-ci.vuota { display: inline-block; width: 22px; } .ng-ci.vuota.l2 { width: 16px; }
+.ng-ci.acceso { color: var(--accento); border-color: var(--accento); }
+.ng-cc { flex: 1; min-width: 0; min-height: 30px; padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-cc.acceso { background: color-mix(in srgb, #c9a24a 30%, var(--pannello)); border-color: #c9a24a; }
+.ng-cc.attesa { border-style: dashed; border-color: #c9a24a; }
+.ng-cc.vuoto { text-align: center; color: var(--tenue); border: 0; }
+/* fasce: lo spazio è fisso, più fasce = caselle più basse (l'orologio non si muove) */
+.ng-fasce { height: 236px; flex: none; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+.ng-fascia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.ng-fascia button { min-height: 0; height: 34px; padding: 0 4px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-fasce.n3 .ng-fascia button { height: 28px; } .ng-fasce.n3 .ng-fascia { grid-template-columns: repeat(4, 1fr); }
+.ng-fasce.n4 .ng-fascia button, .ng-fasce.n5 .ng-fascia button { height: 24px; font-size: 11px; } .ng-fasce.n4 .ng-fascia, .ng-fasce.n5 .ng-fascia { grid-template-columns: repeat(4, 1fr); }
+.ng-fascia button.acceso { background: color-mix(in srgb, #c9a24a 22%, var(--pannello)); }
+.ng-fascia button.scelta { border: 2px solid #c9a24a; }
+.ng-fascia button[aria-current="page"] { background: #c9a24a; color: #171b26; border-color: #c9a24a; }
+.ng-pulsantiera { flex: 1 0 120px; border: 1px dashed var(--linea); border-radius: 8px; padding: 8px; }
+.ng-pulsantiera p { margin: 4px 0 0; }
+/* giocatori (solo al Tavolo, con giocatori connessi): il token brilla, rosso vince su giallo */
+.ng-giocatori { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--linea); padding-top: 6px; margin-top: auto; flex: none; position: relative; }
+.ng-giocatori.largo { flex-direction: row; flex-wrap: wrap; }
+.ng-giocatore { display: grid; grid-template-columns: auto repeat(3, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 4px; row-gap: 2px; }
+.ng-giocatore .ng-token { grid-row: span 2; }
+.ng-giocatore .ng-gioc-mezzo { grid-column: 2 / 5; }
+.ng-giocatore .ng-conn { grid-column: 5; grid-row: 1; }
+.ng-giocatori.largo .ng-giocatore { display: flex; }
+.ng-giocatore > button:not(.ng-token) { min-height: 24px; padding: 0 5px; font-size: 11px; }
+.ng-token { min-height: 0; width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 11px; font-weight: 700; background: #2f7d4f; color: #fff; border: 2px solid #ece6d8; flex: none; }
+.ng-token.mano { box-shadow: 0 0 0 3px #f2c14e; animation: ng-brilla 1.2s ease-in-out infinite; }
+.ng-token.blocco { box-shadow: 0 0 0 3px #e0533f; animation: ng-brilla .8s ease-in-out infinite; }
+@keyframes ng-brilla { 50% { box-shadow: 0 0 0 6px transparent; } }
+.ng-gioc-mezzo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ng-giocatori.largo .ng-gioc-mezzo { flex: none; }
+.ng-gioc-nome { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-pf { height: 5px; border-radius: 3px; background: color-mix(in srgb, #e0533f 25%, transparent); overflow: hidden; }
+.ng-pf i { display: block; height: 100%; background: #4caf6a; }
+.ng-conn { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.ng-conn.collegato { background: #4caf6a; } .ng-conn.distratto { background: #f2c14e; } .ng-conn.assente { background: #8f96a8; }
+.ng-richiesta { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .ng-token { animation: none !important; } .ng-tc { transition: none; } }
+/* il pannello libero in sovraimpressione: fisso, ridotto alla barra o nascosto nel bordo */
+.ng-pannello { position: fixed; z-index: 30; width: 320px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.28); transition: transform .25s ease; cursor: default; }
+.ng-pannello header { display: flex; align-items: center; gap: 4px; padding: 4px 6px; cursor: move; border-bottom: 1px solid var(--linea); touch-action: none; }
+.ng-pannello header button { min-height: 26px; padding: 0 6px; font-size: 12px; }
+.ng-pannello-corpo { padding: 8px 10px; }
+.ng-pannello.ridotto .ng-pannello-corpo { display: none; }
+@media (max-width: 700px) { .ng { padding-left: 0; padding-bottom: 0; } .ng-tc { width: 100%; height: auto; bottom: auto; position: relative; } }
 
-/* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
-.ng-testa { padding-left: var(--ng-sigillo-largo, 98px); min-height: 48px; }
-.ng-sigillo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 15; }
-.ng-cera { position: absolute; left: 4px; top: 4px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: none; min-height: 0;
-  filter: drop-shadow(1px 3px 3px rgba(40, 8, 6, .45)); transition: transform .18s ease; }
-.ng-cera svg { width: 100%; height: 100%; display: block; }
-.ng-cera:hover, .ng-sigillo.aperto .ng-cera { transform: rotate(-8deg) scale(1.04); }
-.ng-sigillo-centro { position: absolute; left: 25px; top: 25px; width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 50%;
-  border: 0; background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; font-size: 22px; line-height: 42px;
-  text-shadow: 0 1px 0 #4a0c0a, 0 -1px 0 rgba(255, 190, 160, .35); box-shadow: inset 1px 2px 3px rgba(0,0,0,.45), inset -1px -1px 2px rgba(255,140,120,.25); }
-.ng-sigillo-centro:hover, .ng-sigillo-centro[aria-pressed="true"] { color: #ffe4b8; background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); }
-.ng-fasce { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; filter: drop-shadow(1px 3px 4px rgba(40, 8, 6, .4)); }
-.ng-sezione { pointer-events: auto; cursor: pointer; outline: none; transform-origin: 46px 46px; animation: ng-fascia-esce .22s ease-out both; }
-.ng-sezione path { fill: url(#ng-fascia-cera); stroke: #4a0c0a; stroke-width: 1; transition: filter .15s; }
-.ng-sezione:hover path, .ng-sezione:focus-visible path { filter: brightness(1.18); }
-.ng-sezione.aperta path { fill: #a52c24; stroke: #d8b25a; stroke-width: 1.6; }
-.ng-sezione text { fill: #f0cfa8; text-anchor: middle; font-weight: 700; pointer-events: none; }
-.ng-sezione:hover text { fill: #fff1d6; }
-.ng-sezione-icona { font-size: 19px; }
-.ng-sezione-simbolo { color: #f0cfa8; pointer-events: none; }
-.ng-sezione .ng-sezione-simbolo path { fill: currentColor; stroke: none; filter: none; }
-.ng-sezione:hover .ng-sezione-simbolo { color: #fff1d6; }
-.ng-sezione-nome { font-size: 13px; letter-spacing: .03em; }
-.ng-sezione.qui .ng-sezione-nome { text-decoration: underline; }
-.ng-sezione-sotto { fill: #d8b25a; }
-@keyframes ng-fascia-esce { from { opacity: 0; transform: scale(.55); } }
-@media (prefers-reduced-motion: reduce) { .ng-sezione { animation: none; } .ng-cera { transition: none; } }
 
 /* le impostazioni: pannello a centro schermo sopra un velo (clic fuori o Esc per chiudere) */
 .ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(20, 12, 8, .35); }
@@ -262,8 +326,6 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-ico.gioco { border-color: #8a8478; } .ng-ico.campagna { border-color: #2d6fa8; } .ng-ico.scheda { border-color: #2f7d4f; }
 .ng-ico.permanente { border-color: #d9822b; } .ng-ico.veloce { border-color: #d9822b; border-style: dashed; }
 .ng-disegno { width: 1em; height: 1em; flex: none; }
-.ng-sigillo-centro { display: grid; place-items: center; }
-.ng-sigillo-centro svg { width: 64%; height: 64%; }
 .ng-bolle .pet.ico.lettera .t { font-size: 13px; font-weight: 700; color: var(--c); }
 .ng-bolle .pet.ico.lettera.acceso .t { color: #fff; }
 .ng-crediti { font-size: 11px; margin-top: auto; }
