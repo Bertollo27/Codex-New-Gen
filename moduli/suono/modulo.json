@@ -32,5 +32,9 @@
   "programmi": [],
   "progetto": "progetto/",
   "demo": "https://claude.ai/artifact/DQR7y7dqp3o5KKxxPYU9nn",
-  "collaudo": null
+  "collaudo": null,
+  "coordinatore": {
+    "titolo": "Disegnare il flusso completo del cantiere suono",
+    "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCMHFChmPSv2upBYkrgR2m5m"
+  }
 }

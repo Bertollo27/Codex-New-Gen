@@ -3,6 +3,7 @@
   "distretto": "suono",
   "prefisso": "suono",
   "stato": "demo",
+  "adesso": "Fermo: aspetta la decisione D1 sui cantieri del suono.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere del direttore d'orchestra del distretto Suono: clima della scena, direttore col gusto, orchestra al Tavolo.",
   "offre": {
@@ -22,6 +23,17 @@
   ],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Gusto musicale del direttore",
+      "link": "https://claude.ai/artifact/LrVTEgooQTSbpF3JQH6ABH",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare il gusto musicale del direttore d'orchestra",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC8p4zg9nvAckdhVn5iyo3to"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
