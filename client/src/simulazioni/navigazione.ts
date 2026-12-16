@@ -1,14 +1,12 @@
 // Il PANNELLO DI NAVIGAZIONE a sigillo: l'albero delle schermate e la forma delle raggiere (Nico, 13/12/2026).
 // Primo giro: Storia, Officina, Tavolo (restano sempre). Ogni voce può portarsi dietro un sottogruppo nel giro dopo,
-// fino a 5 giri. Albero e forma si plasmano dal programma (modo Plasma) e si salvano con versioni e Annulla;
+// fino a 5 giri. Albero e forma sono dati (le versioni salvate quando c'era Plasma restano valide);
 // la pagina li disegna così come sono. SIMULAZIONE: va nel back quando Nico approva il sigillo.
 
 import { simula, Errore, type Banco } from './catalogo.ts'
 import type { FormaRaggiere, Navigazione, Schermata, VoceNavigazione } from '../../../condiviso/tipi.ts'
 
 export const GIRI = 5
-const VOCI_PER_GIRO = 12
-const FISSE = ['storia', 'officina', 'tavolo'] // decise da Nico: non si tolgono
 
 // L'albero dello scheletro su Penpot e della mappa di progetto (Nico, 14/12/2026): ogni voce ha un id fisso,
 // che non cambia se Nico la rinomina; cosa c'è in ogni pagina lo dice pagine.ts.
@@ -56,34 +54,7 @@ export async function schermataValida(banco: Banco, x: unknown): Promise<Scherma
   return x
 }
 
-const ridotto = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'voce'
-
-/** Il controllo dell'albero: nomi e simboli puliti, id unici (un id nuovo o sbagliato si rifà dal nome), 5 giri al massimo. */
-export function alberoValido(x: unknown): VoceNavigazione[] {
-  const usati = new Set<string>()
-  const giro = (voci: unknown, livello: number): VoceNavigazione[] => {
-    if (!Array.isArray(voci)) throw new Errore('Albero non valido')
-    if (voci.length > VOCI_PER_GIRO) throw new Errore(`Al massimo ${VOCI_PER_GIRO} voci per giro`)
-    if (voci.length && livello >= GIRI) throw new Errore(`Al massimo ${GIRI} giri`)
-    return voci.map((v) => {
-      const o = (v ?? {}) as Record<string, unknown>
-      const nome = typeof o.nome === 'string' ? o.nome.trim().slice(0, 30) : ''
-      if (!nome) throw new Errore('Una voce senza nome')
-      let id = typeof o.id === 'string' && /^[a-z][a-z0-9-]{0,39}$/.test(o.id) && !usati.has(o.id) ? o.id : ridotto(nome)
-      if (!/^[a-z]/.test(id)) id = 'v-' + id
-      for (let n = 2, base = id; usati.has(id); n++) id = `${base}-${n}`
-      usati.add(id)
-      const icona = typeof o.icona === 'string' ? o.icona.trim().slice(0, 8) : ''
-      return { id, nome, ...(icona ? { icona } : {}), figli: giro(o.figli ?? [], livello + 1) }
-    })
-  }
-  const albero = giro(x, 0)
-  if (!FISSE.every((f) => albero.some((v) => v.id === f))) throw new Errore('Storia, Officina e Tavolo restano nel primo giro')
-  return albero
-}
-
-/** Il controllo della forma: misure tenute dentro limiti sensati, sempre 5 giri (le forme salvate prima del
- *  sigillo plasmabile prendono quello di base). */
+/** Il controllo della forma letta dal banco: misure tenute dentro limiti sensati, sempre 5 giri. */
 export function formaValida(x: unknown): FormaRaggiere {
   const o = (x ?? {}) as Record<string, unknown>
   const sp = Array.isArray(o.spessori) ? o.spessori : []
@@ -101,33 +72,7 @@ export function formaValida(x: unknown): FormaRaggiere {
   }
 }
 
-async function scrivi(banco: Banco, albero: VoceNavigazione[], forma: FormaRaggiere): Promise<Navigazione> {
-  const v = [...await versioni(banco), { albero, forma }]
-  await banco.scrivi('navigazione', v)
-  return { versione: v.length, albero, forma }
-}
-
 simula({
   nome: 'navigazione.leggi', area: 'Navigazione', descrizione: 'Il pannello a sigillo: albero delle schermate e forma delle raggiere',
   esegui: (banco) => leggiNavigazione(banco),
-})
-
-simula({
-  nome: 'navigazione.salva', area: 'Navigazione', descrizione: 'Salva albero e/o forma delle raggiere come versione nuova',
-  esegui: async (banco, d) => {
-    const x = (d ?? {}) as { albero?: unknown; forma?: unknown }
-    const ora = await leggiNavigazione(banco)
-    return scrivi(banco, x.albero === undefined ? ora.albero : alberoValido(x.albero), x.forma === undefined ? ora.forma : formaValida(x.forma))
-  },
-})
-
-simula({
-  nome: 'navigazione.annulla', area: 'Navigazione', descrizione: 'Torna alla versione di prima del pannello a sigillo (la rimette come versione nuova)',
-  esegui: async (banco) => {
-    const v = await versioni(banco)
-    if (!v.length) throw new Errore('Non c\'è una versione di prima')
-    // dalla prima versione salvata si torna a quella di base
-    const prima = v.at(-2) ?? { albero: ALBERO_BASE, forma: FORMA_BASE }
-    return scrivi(banco, prima.albero, prima.forma)
-  },
 })
