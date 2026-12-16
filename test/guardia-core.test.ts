@@ -4,14 +4,15 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { giudica, eCore, leggiApprovazione, type Confini } from '../.github/guardia-core.ts'
+import { giudica, eCore, leggiApprovazione, PASSAPORTO, type Confini } from '../.github/guardia-core.ts'
 
 const RADICE = join(import.meta.dirname, '..')
 const confini: Confini = JSON.parse(readFileSync(join(RADICE, 'core.json'), 'utf8'))
 const versione = 'abc1234def5678abc1234def5678abc1234def56'
-const riquadro = (cambia: Record<string, string> = {}) => {
+const passaporto = (cambia: Record<string, string> = {}) => `## Passaporto\n\n${PASSAPORTO.map((v) => `- **${v}**: ${cambia[v] ?? 'verde, test/passaporto.test.ts'}`).join('\n')}\n\n`
+const riquadro = (cambia: Record<string, string> = {}, pass = passaporto()) => {
   const voci: Record<string, string> = { Demo: 'https://esempio/demo', 'Perché': 'serve al motore del tempo', 'Cosa tocca': 'server/tempo/tempo.ts', Rischi: 'nessuno sui dati', Alternative: 'lasciarlo com\'è', Conferma: 'card cmsg_X del 15/12', Versione: 'abc1234', ...cambia }
-  return `## Cosa cambia\n\ntesto\n\n## Approvazione del core\n\n${Object.entries(voci).map(([k, v]) => `- **${k}**: ${v}`).join('\n')}\n\n## Prove\n\nok`
+  return `## Cosa cambia\n\ntesto\n\n${pass}## Approvazione del core\n\n${Object.entries(voci).map(([k, v]) => `- **${k}**: ${v}`).join('\n')}\n\n## Prove\n\nok`
 }
 const base = { confini, versione }
 const f = (filename: string, status = 'modified') => ({ filename, status })
@@ -57,4 +58,15 @@ test('lo script della guardia e i confini vengono dal ramo main, mai dalla PR', 
   const flusso = readFileSync(join(RADICE, '.github', 'workflows', 'guardia-core.yml'), 'utf8')
   assert.match(flusso, /^\s+pull_request:/m)
   assert.match(flusso, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/)
+})
+
+test('passaporto (VibeRight, 17/12): senza il riquadro o con una voce non verde, il core resta bloccato', () => {
+  const core = [f('server/avvio.ts')]
+  assert.equal(giudica({ ...base, file: core, descrizione: riquadro({}, '') }).stato, 'failure')
+  for (const v of PASSAPORTO) {
+    assert.equal(giudica({ ...base, file: core, descrizione: riquadro({}, passaporto({ [v]: 'da fare' })) }).stato, 'failure', v)
+    assert.equal(giudica({ ...base, file: core, descrizione: riquadro({}, passaporto({ [v]: '…' })) }).stato, 'failure', v)
+  }
+  assert.equal(giudica({ ...base, file: core, descrizione: riquadro({}, passaporto({ Lunghezza: 'eccezione approvata da Nico, card del 17/12' })) }).stato, 'success')
+  assert.equal(giudica({ ...base, file: [f('client/src/App.tsx')], descrizione: '' }).stato, 'success', 'fuori dal core il passaporto non serve')
 })
