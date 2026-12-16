@@ -18,12 +18,22 @@
     "test:3d": "node --test moduli/mondo-3d/test/*.test.ts"
   },
   "dependencies": {
+    "@tweakpane/plugin-essentials": "0.2.1",
+    "camera-controls": "3.1.2",
+    "cmdk": "1.1.1",
+    "dockview-react": "8.11.1",
+    "immer": "11.2.15",
     "opensheetmusicdisplay": "3.0.0",
     "react": "19.3.1",
+    "react-arborist": "5.3.0",
     "react-dom": "19.3.1",
-    "three": "0.181.2"
+    "three": "0.181.2",
+    "three-viewport-gizmo": "2.2.0",
+    "tinykeys": "4.0.1",
+    "tweakpane": "4.0.5"
   },
   "devDependencies": {
+    "@tweakpane/core": "2.0.5",
     "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
