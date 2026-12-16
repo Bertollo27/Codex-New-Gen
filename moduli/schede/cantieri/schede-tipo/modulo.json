@@ -1,0 +1,24 @@
+{
+  "nome": "schede-tipo",
+  "distretto": "schede",
+  "prefisso": "schede",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere delle schede per tipo e della ricetta dei petali del distretto Schede.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

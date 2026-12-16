@@ -1,0 +1,25 @@
+{
+  "nome": "schede",
+  "prefisso": "schede",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "spiegazione": "Distretto Schede di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri schede-tipo, giocatori. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Il campo di scheda comune (PC1), perché tutti i distretti leggono e scrivono le schede con la stessa forma."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}
