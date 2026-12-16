@@ -7,7 +7,9 @@ export interface Contesto { dati: string }
 export interface VoceCatalogo { nome: string; descrizione: string; area: string }
 export interface Azione extends VoceCatalogo { esegui(ctx: Contesto, dati: unknown): unknown }
 
-export class Errore extends Error {}
+// Errore viene dalla lingua comune: una sola classe con codice fisso in tutto il programma (condiviso/errori.ts).
+import { Errore } from '../../../condiviso/errori.ts'
+export { Errore }
 
 const AZIONI = new Map<string, Azione>()
 
@@ -23,6 +25,6 @@ export function catalogo(): VoceCatalogo[] {
 
 export function esegui(ctx: Contesto, nome: string, dati: unknown): unknown {
   const a = AZIONI.get(nome)
-  if (!a) throw new Errore(`Azione sconosciuta: ${nome}`)
+  if (!a) throw new Errore(`Azione sconosciuta: ${nome}`, 'NG-0001')
   return a.esegui(ctx, dati)
 }
