@@ -3,6 +3,7 @@
   "distretto": "storia",
   "prefisso": "storia",
   "stato": "idea",
+  "adesso": "Fasi proposte, nessuna demo ancora.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere degli scontri del distretto Storia: scontro di massima in Officina, taratura al Tavolo.",
   "offre": {
@@ -19,6 +20,12 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [],
+  "thread": [
+    {
+      "titolo": "Progettare l'editor degli scontri di NG",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCCp8fahFMg9eRsvqyPb7J3v"
+    }
+  ],
   "collaudo": null
 }
