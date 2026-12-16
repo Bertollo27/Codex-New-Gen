@@ -1,6 +1,8 @@
 // I TIPI che server e interfaccia si scambiano. Qui solo forme di dati, mai logica: il front li importa con
 // `import type` (lo controlla test/front-senza-logica.test.ts).
 
+import type { CodiceErrore } from './errori.ts'
+
 /** Una schermata del programma: l'id di una voce dell'albero di navigazione (lo decide il server). */
 export type Schermata = string
 
@@ -28,7 +30,7 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
 export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dove portano i gesti (per la preparazione in Officina, quella del Tavolo)
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici' | 'zone-bm'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'
@@ -93,52 +95,32 @@ export interface Preparazione {
   fuori: { id: string; nome: string; f: FamigliaBolla }[]; aperta: string | null; sezione: string | null; pila: number
 }
 
-/** I tipi di tassello che l'interfaccia sa disegnare. Il resto (posto, misura, testo, azione) è un dato. */
-export type TipoTassello = 'bottone' | 'icona' | 'testo' | 'pannello' | 'figura' | 'francobollo'
-
-/** Un tassello della disposizione: posto e misura in percentuale della tela, così vale su PC e telefono. */
-export interface Tassello {
-  id: string
-  tipo: TipoTassello
-  x: number; y: number; w: number; h: number // 0-100
-  testo?: string
-  icona?: string // un carattere o un emoji, per ora
-  azione?: string // il nome di un'azione del catalogo; senza = «da collegare»
-  francobollo?: string // solo per il tipo francobollo: l'id del pezzo del Codex di prima che rappresenta
-}
-
-/** Un pezzo del Codex di prima (editor, pagina, demo) con la sua anteprima, da piazzare in Plasma. */
-export interface Francobollo { id: string; nome: string; area: string; cosa: string; link: string; immagine?: string }
-
-/** I francobolli raggruppati per area, come li dà il server. */
-export interface GruppoFrancobolli { area: string; francobolli: Francobollo[] }
-
-/** La disposizione di una schermata, con la sua versione (ogni salvataggio ne fa una nuova, si torna indietro). */
-export interface Disposizione { schermata: Schermata; versione: number; tasselli: Tassello[] }
-
-/** Un'azione del catalogo, come la vede l'interfaccia. */
 /** Un'icona della legenda: codice fisso, a che gruppo appartiene e se il suo perimetro prende il colore della matrioska. */
 export interface IconaLegenda { id: string; nome: string; gruppo: string; matrioska: boolean; codice: string; svg: string }
 /** Il livello della matrioska da cui viene un valore: colora il perimetro delle icone che lo rappresentano. */
 export type LivelloMatrioska = 'gioco' | 'campagna' | 'scheda' | 'permanente' | 'veloce'
 
+/** Un'azione del catalogo, come la vede l'interfaccia. */
 export interface VoceCatalogo { nome: string; descrizione: string; area: string; simulata?: boolean }
 
-/** Una nota o un messaggio di chat lasciato su un tassello. */
+/** Una nota o un messaggio di chat lasciato su una pagina (pannello «Note»); tassello resta per le note vecchie di Plasma. */
 export interface Nota {
   id: number
   schermata: Schermata
   tassello: string | null
   testo: string
-  tipo: 'nota' | 'chat' | 'richiesta' // richiesta = premuto un tassello «da collegare»
+  tipo: 'nota' | 'chat'
   da: 'nico' | 'claude'
   quando: string
   fatta: boolean
 }
 
+/** Un pezzo che aspetta (sigillo d'attesa): posto in coda (1 = il prossimo, null = già partito), avanzamento 0-1 se noto, da quando (ms). */
+export interface Attesa { id: string; posto: number | null; avanzamento: number | null; da: number }
+
 /** Cosa si manda al server per eseguire un'azione, e cosa torna. */
 export interface Richiesta { nome: string; dati?: unknown }
-export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: string }
+export type Risposta = { ok: true; esito: unknown } | { ok: false; errore: string; codice: CodiceErrore }
 
 // ---------- nucleo: cassaforte e centralino (15/12/2026, specs/001-cassaforte-centralino) ----------
 /** Le spine del centralino: una per tipo di asset, non una per servizio. */
@@ -383,3 +365,55 @@ export interface LibreriaMateriale {
 }
 export interface CoperturaMateriale { righe: string; colonne: string; valori_righe: string[]; valori_colonne: string[]; conta: number[][]; celle: number; buchi: number }
 export interface SceltaMateriale { combinazione: CombinazioneMateriale; versione: 'A' | 'B' | 'C'; seme: number; tra: number }
+
+// ---------- editor delle zone delle BM unificate (distretto Mappe, cantiere Zona; Nico 16/12/2026) ----------
+// Il progetto di una macrozona presa dall'Atlante: zone a maniglie per tipo (una dentro l'altra = sotto-zona) che
+// generano da sole natura, strade ed edifici; acque dipingibili; mura con torri e porte; isole delle quest.
+/** Un punto della macrozona, in metri (x verso est, y verso sud). */
+export type PuntoM = [number, number]
+/** Chi ha fatto una cosa: l'Atlante, il Codex (proposta, si rifà), il master (sua, resta), un'isola di quest. */
+export type OrigineBM = 'atlante' | 'auto' | 'tuo' | 'isola'
+export interface TipoZonaBM { id: string; nome: string; colore: string; abitata: boolean; natura: string | null; sotto: string[]; funzioni: string[] }
+/** Una voce delle impostazioni a matrioska di una zona; fonte = 'qui', 'tipo' o il nome della zona madre da cui eredita. */
+export interface VoceZonaBM { voce: string; nome: string; valore: number; fonte: string; da: string; a: string }
+export interface ZonaBM {
+  id: string; nome: string; tipo: string; punti: PuntoM[]; padre: string | null; ceto: string | null; fonteCeto: string
+  voci: VoceZonaBM[]; profilo: string; edifici: number; tuoi: number; strade: number; area: number; trama: number | null
+}
+export interface StradaBM {
+  id: string; nome: string | null; tipo: 'maestra' | 'via' | 'vicolo' | 'sentiero' | 'raccordo'; larghezza: number; punti: PuntoM[]
+  maniglie: PuntoM[] | null; origine: OrigineBM; zona: string | null; isola: string | null; ponti: PuntoM[][]
+}
+/** Fiumi, ruscelli e canali sono linee con una larghezza; laghi e stagni sono aree. */
+export interface AcquaBM { id: string; nome: string; tipo: 'fiume' | 'ruscello' | 'canale' | 'lago' | 'stagno'; area: boolean; punti: PuntoM[]; maniglie: PuntoM[]; larghezza: number; origine: OrigineBM }
+export interface EdificioBM {
+  id: string; funzione: string; x: number; y: number; angolo: number; fronte: number; profondita: number; piani: number
+  cantina: boolean; sotterranei: number; tetto: string; ceto: string; condizione: string; origine: OrigineBM; zona: string | null; isola: string | null
+}
+export interface NaturaBM { x: number; y: number; r: number; tipo: string }
+export interface TorreBM { x: number; y: number; tipo: string; r: number }
+export interface PortaBM { x: number; y: number; angolo: number; larghezza: number; tipo: string; strada: string | null; origine: OrigineBM }
+export interface MuroBM {
+  id: string; nome: string; materiale: string; punti: PuntoM[]; maniglie: PuntoM[]; chiuso: boolean; spessore: number; altezza: number
+  torri: TorreBM[]; porte: PortaBM[]; fossato: PuntoM[] | null; tipoTorri: string; passoTorri: number; origine: OrigineBM; zona: string | null
+}
+export interface IsolaBM { id: string; preset: string; nome: string; quest: string; x: number; y: number; angolo: number; larghezza: number; profondita: number; innesti: PuntoM[]; nota: string; posata: boolean }
+export interface PresetBM { id: string; tipo: 'zona' | 'edificio'; nome: string; riassunto: string }
+export interface ProgettoBM {
+  macro: { nome: string; larghezza: number; altezza: number }
+  tipi: TipoZonaBM[]; funzioni: { id: string; nome: string }[]; tetti: { id: string; colore: string }[]; ceti: string[]; profili: string[]
+  materiali: { id: string; nome: string; colore: string }[]; torri: string[]; porte: string[]
+  zone: ZonaBM[]; acque: AcquaBM[]; strade: StradaBM[]; edifici: EdificioBM[]; natura: NaturaBM[]; muri: MuroBM[]; isole: IsolaBM[]
+  preset: PresetBM[]; annullabili: number
+}
+/** Una stanza della piantina, in metri dall'angolo in alto a sinistra; «celle» per i corridoi scavati dei sotterranei. */
+export interface StanzaBM { indice: number; nome: string; tipo: string; pavimento: string; finestre: boolean; tua: boolean; x: number; y: number; w: number; h: number; celle: PuntoM[] }
+/** Un'apertura su un tratto di muro: porta, finestra, varco (passaggio senza porta o muro crollato) o l'ingresso dalla strada. */
+export interface AperturaBM { tipo: 'porta' | 'finestra' | 'varco' | 'ingresso'; da: PuntoM; a: PuntoM }
+/** Un livello della piantina di un edificio (pianta casuale ripresa dal randomizzatore di ottobre, personalizzabile stanza per stanza).
+ *  In metri dall'angolo in alto a sinistra; la strada è in basso. */
+export interface PiantaBM {
+  edificio: string; livello: string; livelli: string[]; larghezza: number; profondita: number; impronta: { x: number; y: number; w: number; h: number } | null
+  stanze: StanzaBM[]; muri: PuntoM[][]; aperture: AperturaBM[]; buchi: PuntoM[]; scala: { x: number; y: number; w: number; h: number } | null; sotto: boolean
+  condizione: string; condizioni: string[]; tipiStanza: string[]; pavimenti: { id: string; nome: string; colore: string }[]; riassunto: string
+}

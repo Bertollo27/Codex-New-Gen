@@ -1,9 +1,10 @@
-// La cornice del programma: il sigillo di navigazione (Storia, Officina, Tavolo e i loro sottogruppi), la pagina
+// La cornice del programma: il telecomando di navigazione (Storia, Officina, Tavolo e le loro pagine), la pagina
 // scelta e le note e la chat con Claude sulla pagina che Nico sta provando (passo 6 della strada).
 
 import { useCallback, useEffect, useState } from 'react'
 import { azione } from './server.ts'
-import { Sigillo } from './Sigillo.tsx'
+import { Telecomando } from './telecomando/Telecomando.tsx'
+import { AttesaGenerale } from './Attesa.tsx'
 import { Ingresso } from './Ingresso.tsx'
 import { ToolBolle } from './bolle/ToolBolle.tsx'
 import { Bacheca } from './bolle/Bacheca.tsx'
@@ -43,6 +44,8 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   const [note, setNote] = useState<Nota[]>([])
   const [pannelloNote, setPannelloNote] = useState(false)
   const [avviso, setAvviso] = useState<string | null>(null)
+  // dopo «mostra sulla mappa» il tool a bolle si ricarica e apre la bolla del nuovo fuoco
+  const [giro, setGiro] = useState(0)
 
   const avvisa = useCallback((t: string) => { setAvviso(t); setTimeout(() => setAvviso((x) => x === t ? null : x), 3500) }, [])
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
@@ -54,15 +57,18 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   useEffect(() => { if (albero.length && !cercaVoce(albero, schermata)) setSchermata(albero[0].id) }, [albero, schermata])
 
   const aperte = note.filter((n) => !n.fatta).length
+  // il PG (o l'entità) in fuoco: la Bacheca prepara la scheda e la sua bolla si apre sulla Mappa del Tavolo
+  const mostra = useCallback((id: string) => azione('fuoco.metti', { id }).then(() => { setSchermata('tavolo-mappa'); setGiro((g) => g + 1) }, (e) => avvisa(e.message)), [avvisa])
 
   return (
     <div className={`ng ${pagina?.ambiente ?? ''}`}>
       <header className="ng-testa">
         <span className="ng-spazio" />
+        <AttesaGenerale />
         <button type="button" aria-pressed={pannelloNote} onClick={() => setPannelloNote(!pannelloNote)} title="Note e chat con Claude su questa pagina">Note{aperte ? ` · ${aperte}` : ''}</button>
       </header>
       <main className="ng-tela">
-        {(pagina?.tool === 'bolle-mappa' || pagina?.tool === 'bolle-glifo') && <ToolBolle key={pagina.schermata} vista={pagina.tool === 'bolle-mappa' ? 'mappa' : 'glifo'}
+        {(pagina?.tool === 'bolle-mappa' || pagina?.tool === 'bolle-glifo') && <ToolBolle key={`${pagina.schermata}-${giro}`} vista={pagina.tool === 'bolle-mappa' ? 'mappa' : 'glifo'}
           ambiente={pagina.ambiente} tab={pagina.tab} bacheca={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
         {pagina?.tool === 'bacheca' && <Bacheca key={pagina.schermata} ambiente={pagina.ambiente} tab={pagina.tab} vai={setSchermata} avvisa={avvisa} />}
         {pagina?.tool === 'preparazione' && pagina.bacheca && <Preparazione tavolo={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
@@ -79,7 +85,8 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
       {pannelloNote && <PannelloNote note={note} chiudi={() => setPannelloNote(false)}
         manda={(testo, tipo) => azione('nota.lascia', { schermata, testo, tipo }).then(ricaricaNote, (e) => avvisa(e.message))}
         fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} />}
-      <Sigillo nav={nav} schermata={schermata} scegli={setSchermata} impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)} />
+      {nav && <Telecomando albero={albero} schermata={schermata} pagina={pagina} campagna={campagna.id} scegli={setSchermata} mostra={mostra}
+        impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)} avvisa={avvisa} />}
       {impostazioni && <div className="ng-velo" onPointerDown={(e) => { if (e.target === e.currentTarget) setImpostazioni(false) }}
         onKeyDown={(e) => { if (e.key === 'Escape') setImpostazioni(false) }}>
         <aside className="ng-impostazioni" role="dialog" aria-modal="true" aria-label="Impostazioni">
