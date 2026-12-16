@@ -15,3 +15,4 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 
 - Codice di oggi, in `moduli/mondo-3d/` finché la messa in regola non lo sposta qui: `server/progetti.ts`, `server/camera.ts`, `server/cottura.ts`, `server/gltf.ts`, `client/`, `blender/`, prove `back`, `camera`, `cottura`, `front-senza-logica`.
 - Decisioni in attesa nel distretto che lo riguardano: la pittura (F33), la cottura per variante (F31), gli aiuti del rilievo (F34).
+- F43 (meshoptimizer) e F44 (recast-navigation-js), Nico 16/12/2026: valutazione nel thread «Provare Sculta per i pezzi 3D». I programmi esterni entrano in `installazione/` col manifesto quando il back comincia a usarli; F44 si misura prima sul pc2.
