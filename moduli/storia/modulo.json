@@ -1,0 +1,27 @@
+{
+  "nome": "storia",
+  "prefisso": "storia",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "spiegazione": "Distretto Storia di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri trama, quest, scena, scontri. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Una condizione «quando…» comune (PC12), perché quest, scene e scontri scattano sulle stesse condizioni che usano anche Mappe e Mondo vivo.",
+    "Una prova comune (PC13) e un'uscita verso un passo di quest (PC14), perché scene e scontri devono muovere la quest senza conoscerla.",
+    "Un testo citato per riferimento (SC1) e l'aggancio ⚓ alla trama (PC-TRA4), perché li usano anche le schede dei giocatori."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

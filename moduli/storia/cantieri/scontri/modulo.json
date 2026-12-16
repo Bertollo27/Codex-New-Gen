@@ -1,0 +1,24 @@
+{
+  "nome": "scontri",
+  "distretto": "storia",
+  "prefisso": "storia",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere degli scontri del distretto Storia: scontro di massima in Officina, taratura al Tavolo.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

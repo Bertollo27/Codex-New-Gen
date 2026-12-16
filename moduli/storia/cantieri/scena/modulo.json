@@ -1,0 +1,24 @@
+{
+  "nome": "scena",
+  "distretto": "storia",
+  "prefisso": "storia",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere di scena e mappa del dialogo del distretto Storia.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}
