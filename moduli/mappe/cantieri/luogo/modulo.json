@@ -3,6 +3,7 @@
   "distretto": "mappe",
   "prefisso": "mappe",
   "stato": "demo",
+  "adesso": "Blocchi approvati; tela comune con la Zona.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere del Luogo (BM dettagliata) del distretto Mappe.",
   "offre": {
@@ -19,6 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Editor del Luogo (BM dettagliata)",
+      "link": "https://claude.ai/artifact/48YL2excA1gSg9iDnZJCtn",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare l'editor del Luogo di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCCRJpBvbguhFN87Vg6P3DZA"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }

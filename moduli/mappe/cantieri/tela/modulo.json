@@ -3,6 +3,8 @@
   "distretto": "mappe",
   "prefisso": "mappe",
   "stato": "demo",
+  "titolo": "Tela comune e scala",
+  "adesso": "Tool di scala e tempi di viaggio, aspetta Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della tela comune delle piante e della scala del distretto Mappe.",
   "offre": {
@@ -19,6 +21,12 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [],
+  "thread": [
+    {
+      "titolo": "Progettare il tool di scala e tempi di viaggio",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCTAnwxetzgLufN32wDjjMap"
+    }
+  ],
   "collaudo": null
 }

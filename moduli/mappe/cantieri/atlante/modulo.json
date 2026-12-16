@@ -3,6 +3,8 @@
   "distretto": "mappe",
   "prefisso": "mappe",
   "stato": "demo",
+  "titolo": "Mondo e Atlante",
+  "adesso": "Fasi proposte, demo da fare.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere di Mondo e Atlante del distretto Mappe.",
   "offre": {
@@ -19,6 +21,19 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/YBm7DEqYKnZVarcX5QjFzJ",
+  "demo": [
+    {
+      "titolo": "Demo del cantiere",
+      "link": "https://claude.ai/artifact/YBm7DEqYKnZVarcX5QjFzJ",
+      "stato": "lavori",
+      "thread": null
+    }
+  ],
+  "thread": [
+    {
+      "titolo": "Progettare l'editor dell'Atlante di NG",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCHPL15Kgw3ZNVHyo7ThQoAN"
+    }
+  ],
   "collaudo": null
 }
