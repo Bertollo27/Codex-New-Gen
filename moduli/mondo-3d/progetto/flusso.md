@@ -32,6 +32,7 @@ flowchart LR
     F2["F2 · Sagome nostre"]:::codex
     F3(["F3 · Catalogo delle misure"]):::utente
     F4(["F4 · Kit CC0 esterni"]):::utente
+    F42["F42 · Scomposizione in parti"]:::codex
     F14["F14 · Scheda del pezzo"]:::insieme
     F15["F15 · Varianti di stagione"]:::codex
     F16["F16 · Strato: sfondo o entità"]:::insieme
@@ -89,7 +90,8 @@ flowchart LR
   F10 -- "dati tecnici" --> F11
   F11 -- "tag scelti" --> F12
   F12 -- "codice fisso" --> F13
-  F13 -- "pezzo accolto" --> F14
+  F13 -- "pezzo approvato" --> F42
+  F42 -- "parti con codice e campi" --> F14
   F13 -- "creatura accolta" --> F20
   F14 -- "pezzo" --> F15
   F14 -- "tipo" --> F16
@@ -149,6 +151,7 @@ flowchart LR
 | F11 | 3 · Tag da lista chiusa (comune) | qui sotto (passo del core) |
 | F12 | 4 · Nome e codice fisso (comune) | qui sotto (passo del core) |
 | F13 | 5 · Revisione sui dubbi (comune) | qui sotto (passo del core) |
+| F42 | Scomposizione in parti (ambienti) | cantiere `oggetti` (`cantieri/oggetti/progetto/flusso.md`) |
 | F14 | Scheda del pezzo (ambienti) | cantiere `oggetti` (`cantieri/oggetti/progetto/flusso.md`) |
 | F15 | Varianti di stagione (ambienti) | cantiere `oggetti` (`cantieri/oggetti/progetto/flusso.md`) |
 | F16 | Strato: sfondo o entità (ambienti) | cantiere `oggetti` (`cantieri/oggetti/progetto/flusso.md`) |
@@ -202,7 +205,7 @@ Stanno nel core (librerie, accoglienza, anagrafe): il distretto li usa e non li 
 | F9 | 1 · Fonte e licenza (comune) | 2 · Accoglienza (5 passi RV8) | Si legge da dove arriva, la licenza e chi va citato. Solo CC0, pubblico dominio e CC BY. I dati della fonte si traducono col dizionario dei sinonimi. | F4 (modello + licenza); F2 (nostra, CC0); F7 (capi + licenza); F8 (modello + licenza) | F10 (asset con credito) | Codex: Il Codex legge licenza e autori e traduce i dati della fonte coi sinonimi. | da fare | approvato | Costruire cassaforte e centralino (librerie del core) |
 | F11 | 3 · Tag da lista chiusa (comune) | 2 · Accoglienza (5 passi RV8) | L'IA sceglie solo fra parole già esistenti del vocabolario unico e dice quanto è sicura. Vocabolario a faccette proposto, in attesa. | F10 (dati tecnici) | F12 (tag scelti) | IA: L'IA sceglie i tag solo dalla lista chiusa e dice quanto è sicura. | da fare | approvato | Costruire cassaforte e centralino (librerie del core) |
 | F12 | 4 · Nome e codice fisso (comune) | 2 · Accoglienza (5 passi RV8) | Il codice si compone senza IA e non cambia se l'asset si rinomina o si sposta. Prefissi in condiviso/prefissi.json; Cartella ricavata dal nome dell'export. | F11 (tag scelti) | F13 (codice fisso) | Codex: Il codice si compone senza IA, sempre uguale. | fatto | nel core | Costruire cassaforte e centralino (librerie del core) |
-| F13 | 5 · Revisione sui dubbi (comune) | 2 · Accoglienza (5 passi RV8) | Nico guarda solo quello su cui l'automatico non è sicuro; ogni correzione diventa un esempio. Pagine con miniature e scelte nel db (MegaKit, modelli 3D). | F12 (codice fisso) | F14 (pezzo accolto); F20 (creatura accolta) | Utente: L'utente guarda solo i dubbi; ogni correzione diventa un esempio. | da fare | approvato | Completare la libreria dei materiali 3D |
+| F13 | 5 · Revisione sui dubbi (comune) | 2 · Accoglienza (5 passi RV8) | Nico guarda solo quello su cui l'automatico non è sicuro; ogni correzione diventa un esempio. Pagine con miniature e scelte nel db (MegaKit, modelli 3D). | F12 (codice fisso) | F42 (pezzo approvato); F20 (creatura accolta) | Utente: L'utente guarda solo i dubbi; ogni correzione diventa un esempio. | da fare | approvato | Completare la libreria dei materiali 3D |
 | F22 | Anagrafe comune (comune) | 4 · Libreria (anagrafe e magazzino) | L'elenco unico di ciò che sta nella libreria, fuori da tutte le campagne, coi crediti e le revisioni. Ogni campagna la accende coi tag; Indice in memoria per processo (limite noto). | F18 (pezzo verificato); F19 (campioni giudicati); F15 (varianti); F16 (strato); F20 (creatura verificata) | F24 (tag); F25 (cosa manca); F27 (pool per tag) | Codex: L'anagrafe si aggiorna da sola a ogni asset accolto. | fatto | nel core | Costruire cassaforte e centralino (librerie del core) |
 | F24 | Pacchetti per tag (comune) | 4 · Libreria (anagrafe e magazzino) | Un pacchetto è un filtro salvato sui tag, più le eccezioni a mano. Stile del mondo e stile della resa come tag. | F22 (tag) | — | Utente + Codex: L'utente salva un filtro sui tag e aggiunge le eccezioni a mano. | da fare | proposto, in attesa di Nico | Costruire cassaforte e centralino (librerie del core) |
 
@@ -211,8 +214,8 @@ Stanno nel core (librerie, accoglienza, anagrafe): il distretto li usa e non li 
 | Garanzia | Perché | La mettono | La usano |
 |---|---|---|---|
 | Misure vere in metri | Tutto si monta senza riscalare. | F3, F10, F14 | F30, F37, F41 |
-| Ruoli per parte col materiale | Ogni parte si veste da sola. | F2, F4, F14 | F27, F30 |
-| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
+| Ruoli per parte col materiale | Ogni parte si veste da sola. | F2, F4, F42, F14 | F27, F30 |
+| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F42, F22 | F27, F24 |
 | Dove ed esclusioni | Ceto, ordine, condizione: niente pezzi fuori posto. | F14, F18 | F27, F28 |
 | Stati delle entità | Integro, sbilenco, rovesciato. | F14 | F40, F36 |
 | Varianti di stagione e condizione | Il luogo cambia col tempo. | F15 | F28, F31, F40 |
