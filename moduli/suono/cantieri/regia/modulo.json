@@ -1,0 +1,26 @@
+{
+  "nome": "regia",
+  "distretto": "suono",
+  "prefisso": "suono",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere della regia del suono del distretto Suono: momenti clou, carte sonore, regia degli effetti, mixer, Mano del master.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Eventi di gioco (nodo di quest scattato, fase dello scontro, movimenti dei manichini), perché la regia del suono deve far suonare effetti e momenti senza conoscere i motori che li fanno succedere."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/DWigD6iWtxrUes7L9XACff",
+  "collaudo": null
+}

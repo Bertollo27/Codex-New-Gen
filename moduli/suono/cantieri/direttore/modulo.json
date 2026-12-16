@@ -1,0 +1,27 @@
+{
+  "nome": "direttore",
+  "distretto": "suono",
+  "prefisso": "suono",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere del direttore d'orchestra del distretto Suono: clima della scena, direttore col gusto, orchestra al Tavolo.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Una forma comune per il clima della scena (umore, tensione, colore) e le parole mood, perché le schede delle entità votano e il direttore ascolta con le stesse parole.",
+    "Un evento col battito della musica (DO10), perché recite dei PNG e animazioni devono andare a tempo con il direttore."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

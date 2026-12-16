@@ -1,0 +1,27 @@
+{
+  "nome": "accordatore",
+  "distretto": "suono",
+  "prefisso": "suono",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere dell'accordatore del distretto Suono: impronta, costruzione dello strumento, misura e correggi, capacità.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Una forma comune per la capacità di uno strumento (strumento, registro, nota, forza, articolazione e tempi), perché il direttore chiede una nota con un comportamento e deve ricevere sempre la stessa risposta.",
+    "Un'azione che misuri un audio e lo confronti con un altro (distanza dal vero), perché accordatore e compositore ne hanno bisogno entrambi e non devono chiamarsi a vicenda."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/QFkEfa4QY82SvJTjaa5PqN",
+  "collaudo": null
+}

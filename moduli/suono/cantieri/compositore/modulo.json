@@ -1,0 +1,26 @@
+{
+  "nome": "compositore",
+  "distretto": "suono",
+  "prefisso": "suono",
+  "stato": "demo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere del compositore del distretto Suono: porta in partitura, impronta di stile, compositore.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Una forma comune per la partitura (formato DO11: MusicXML con un rigo per strumento e i dati del direttore accanto), perché editor, compositore e direttore devono leggere lo stesso file nello stesso modo."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/VkXa52tT6YX9nR5QxY3Rbh",
+  "collaudo": null
+}
