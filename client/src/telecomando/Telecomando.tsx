@@ -42,6 +42,7 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
 }) {
   const [largo, setLargo] = useState(false)
   const [fuoco, setFuoco] = useState<Record<number, number>>({}) // cilindro → voce in attesa
+  const [scatto, setScatto] = useState<{ k: number; verso: number; n: number } | null>(null) // l'ultimo scatto, per l'animazione
   const [scelte, setScelte] = useState<Schermata[]>([]) // la casella scelta in ogni fascia
   const [linguetta, setLinguetta] = useState<Linguetta | null>(null)
   const [tv, setTv] = useState(false)
@@ -85,6 +86,7 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
     if (!n) return
     const f = centro(k) + verso
     setFuoco({ ...fuoco, [k]: n > 2 * LATI + 1 ? ((f % n) + n) % n : Math.max(0, Math.min(n - 1, f)) })
+    setScatto({ k, verso, n: (scatto?.n ?? 0) + 1 })
   }
   const rotella = useRef(ruota); rotella.current = ruota
   const cilindri = useRef<HTMLDivElement>(null)
@@ -102,11 +104,12 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
       if (giro) j = ((j % n) + n) % n
       else if (j < 0 || j >= n) return <span key={i} className={`ng-ci vuota l${i + 1}`} />
       return <button key={i} type="button" className={`ng-ci l${i + 1}${j === sel ? ' acceso' : ''}`} title={lista[j].nome}
-        onClick={(e) => { e.stopPropagation(); setFuoco({ ...fuoco, [k]: j }) }}>{sigla(lista[j].nome)}</button>
+        onClick={(e) => { e.stopPropagation(); setFuoco({ ...fuoco, [k]: j }); setScatto({ k, verso: j > f ? 1 : -1, n: (scatto?.n ?? 0) + 1 }) }}>{sigla(lista[j].nome)}</button>
     })
-    return <div key={k} className="ng-cilindro" data-cil={k}>
+    const gira = scatto?.k === k ? (scatto.verso > 0 ? ' giraS' : ' giraD') : ''
+    return <div key={scatto?.k === k ? `${k}-${scatto.n}` : k} className={`ng-cilindro${gira}`} data-cil={k} data-amb={percorso[0]?.id}>
       <span className="ng-lato">{n ? lato(-1).reverse() : null}</span>
-      {n ? <button type="button" className={`ng-cc${f === sel ? ' acceso' : ' attesa'}`} title={f === sel ? lista[f].nome : `Vai a ${lista[f].nome}`}
+      {n ? <button type="button" className={`ng-cc${f === sel ? ' acceso' : ' attesa'}${lista[f].figli.length ? ' ha' : ''}`} data-amb={k === 0 ? lista[f].id : undefined} title={f === sel ? lista[f].nome : `Vai a ${lista[f].nome}`}
         onClick={(e) => { e.stopPropagation(); if (f !== sel) scegli(lista[f].id) }}>{lista[f].nome}</button> : <span className="ng-cc vuoto">—</span>}
       <span className="ng-lato">{n ? lato(1) : null}</span>
     </div>
@@ -142,14 +145,15 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
         <button type="button" aria-pressed={tv} onClick={() => setTv(!tv)} title="Cosa mostra la TV: pannello libero"><Icona codice="gi-3885" titolo="TV" /></button>
       </div>
       {largo
-        ? <div className={`ng-fasce n${fasce.length}`}>
-            {fasce.map((voci, b) => <div key={b} className="ng-fascia" role="group" aria-label={`Fascia ${b + 1}`}>
-              {voci.map((v) => <button key={v.id} type="button" className={`${acceso(v.id) ? 'acceso' : ''}${scelte[b] === v.id ? ' scelta' : ''}`}
+        ? <div className={`ng-fasce n${fasce.length}`} data-amb={scelte[0]}>
+            <div className="ng-lcd" title="Il percorso acceso">{percorso.map((v) => v.nome).join(' › ') || '—'}</div>
+            {fasce.map((voci, b) => <div key={b ? scelte[b - 1] : 'ambienti'} className="ng-fascia" role="group" aria-label={`Fascia ${b + 1}`}>
+              {voci.map((v) => <button key={v.id} type="button" className={`${acceso(v.id) ? 'acceso' : ''}${scelte[b] === v.id ? ' scelta' : ''}`} data-amb={b === 0 ? v.id : undefined}
                 aria-current={v.id === schermata ? 'page' : undefined} title={`${v.nome} · clic: le sue voci · doppio clic: apri`}
                 onClick={() => casella(b, v)}>{v.nome}</button>)}
             </div>)}
           </div>
-        : <div className="ng-cilindri" ref={cilindri} onPointerLeave={() => setFuoco({})}>{righe.map((_, k) => cilindro(k))}</div>}
+        : <div className="ng-cilindri" ref={cilindri} onPointerLeave={() => { setFuoco({}); setScatto(null) }}>{righe.map((_, k) => cilindro(k))}</div>}
       {largo && <section className="ng-pulsantiera" aria-label="Pulsantiera">
         <b>{PULSANTIERA.find(([id]) => id === linguetta)?.[1] ?? 'Pulsantiera'}</b>
         <p className="ng-tenue">Da progettare: si costruisce piano piano, per ambiente e momento.</p>
