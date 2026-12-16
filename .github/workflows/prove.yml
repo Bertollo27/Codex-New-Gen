@@ -20,4 +20,6 @@ jobs:
       - run: npm ci
       # Una prova alla volta: le prove di velocità del nucleo (letture dalla memoria) non devono contendersi la macchina.
       - run: node --test --test-concurrency=1 test/*.test.ts
+      # Le prove dei cantieri (moduli/<nome>/test/, docs/cantieri.md).
+      - run: node --test --test-concurrency=1 moduli/*/test/*.test.ts
       - run: npm run typecheck

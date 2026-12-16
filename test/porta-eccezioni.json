@@ -1,0 +1,6 @@
+{
+  "spiegazione": "Prese dal core fatte dai moduli prima della porta (docs/cantieri.md, 16/12/2026). Si possono solo togliere: la messa in regola del Mondo 3D le sostituisce con la porta e le cancella da qui.",
+  "eccezioni": {
+    "moduli/mondo-3d/server/materiali.ts": ["server/azioni/catalogo.ts", "server/azioni/materiali.ts"]
+  }
+}

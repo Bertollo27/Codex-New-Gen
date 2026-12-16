@@ -38,14 +38,17 @@ lancia, col suo manifesto `SIS-`/`PRG-` nel formato di `docs/moduli.md`.
 È l'unico modo in cui un cantiere tocca il resto di NG. Sta tutta nel core.
 
 - **Azioni** `prefisso.oggetto.verbo`, dal catalogo, con dati e risposta in una forma scritta.
-- **Eventi** `prefisso.cosa.successo` (al passato): chi li manda e chi li ascolta li dichiara nel manifesto; portano
-  solo codici e valori, mai oggetti interni.
-- **Codici fissi** tipo-àncora come nel core; ogni modulo ha i suoi tipi, scritti nel manifesto e nell'elenco unico
-  dei prefissi del core, così non si scontrano.
+- **Eventi** `prefisso.cosa.successo` (al passato), in `server/nucleo/eventi.ts`: chi li manda li dichiara una volta
+  (`dichiaraEvento`), chi li ascolta si iscrive (`ascolta`); tutti e due li scrivono nel manifesto. Portano solo codici
+  e valori semplici (una copia per ogni ascoltatore), e un ascoltatore che sbaglia non ferma gli altri. Primo evento:
+  `tempo.stagione.cambiata` (`{ chi, da, a, minuti }`, `chi` vuoto = il mondo), anche quando il master mette l'ora a mano.
+- **Codici fissi** tipo-àncora come nel core; ogni prefisso ha un solo padrone (il core o un modulo) nell'elenco unico
+  `condiviso/prefissi.json`, e il modulo lo scrive anche nel manifesto. Un prefisso nuovo entra lì prima di usarlo.
 - **Forme dei dati**: quelle che passano fra due moduli stanno in `condiviso/` del core; quelle interne restano
   nel modulo.
 - **La porta**: un modulo entra nel core solo da `server/porta.ts` (`chiama`, `annuncia`, `ascolta`, `nuovoCodice`)
-  e dai tipi di `condiviso/`. Una prova del core lo controlla.
+  e dai tipi di `condiviso/`. `test/cantieri.test.ts` lo controlla; le prese fatte prima della porta stanno in
+  `test/porta-eccezioni.json` e si possono solo togliere.
 - Valgono anche nei cantieri le regole già decise: programmi esterni dal centralino col loro manifesto (A34, A46),
   cambi nel registro del nucleo con Annulla, regole regolabili iscritte al nucleo dei motori, parole di stato dal
   vocabolario della scheda delle variabili, nessun gioco dentro il motore.
@@ -77,8 +80,9 @@ del cantiere.
 
 ## Da dove si parte (decisioni 3 e 6)
 
-- Prime richieste al core, che servono a tutti: la porta, gli eventi, l'elenco dei prefissi, le prove dei moduli su
-  GitHub (`prove.yml` oggi gira solo `test/*.test.ts`) e l'elenco dei moduli collegati.
+- Prime richieste al core, che servono a tutti: la porta, gli eventi, l'elenco dei prefissi e le prove dei moduli su
+  GitHub (`prove.yml` gira anche `moduli/*/test/*.test.ts`). L'elenco dei moduli collegati è `core.json` stesso: un
+  modulo collegato vi entra con la sua cartella.
 - **Mondo 3D**: quello che c'è su `main` resta; il lavoro nuovo va sul ramo `cantiere/mondo-3d` e il primo lavoro è la
   messa in regola (porta invece di `server/azioni/catalogo.ts`, Blender dal centralino, Annulla del nucleo, parole di
   stato dalla scheda delle variabili, prefissi nell'elenco, prove su GitHub). Al collegamento resta in

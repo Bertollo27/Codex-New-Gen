@@ -1,0 +1,32 @@
+{
+  "spiegazione": "Elenco unico dei prefissi dei codici fissi (Nico 16/12/2026, docs/cantieri.md): ogni prefisso ha un solo padrone, il core o un modulo di moduli/. Un prefisso nuovo si aggiunge qui prima di usarlo; test/cantieri.test.ts controlla che non si scontrino e che il codice usi solo prefissi suoi.",
+  "prefissi": [
+    { "prefisso": "pg", "di": "core", "cosa": "personaggi dei giocatori (anagrafe delle entità)" },
+    { "prefisso": "png", "di": "core", "cosa": "personaggi non giocanti" },
+    { "prefisso": "quest", "di": "core", "cosa": "quest" },
+    { "prefisso": "luogo", "di": "core", "cosa": "luoghi" },
+    { "prefisso": "ogg", "di": "core", "cosa": "oggetti del mondo" },
+    { "prefisso": "fz", "di": "core", "cosa": "forzature veloci della situazione" },
+    { "prefisso": "ch", "di": "core", "cosa": "chiavi della cassaforte" },
+    { "prefisso": "pr", "di": "core", "cosa": "profili dei motori" },
+    { "prefisso": "rv", "di": "core", "cosa": "ritocchi veloci" },
+    { "prefisso": "cn", "di": "core", "cosa": "connessioni del centralino" },
+    { "prefisso": "pf", "di": "core", "cosa": "profili dei giocatori" },
+    { "prefisso": "dv", "di": "core", "cosa": "dispositivi ricordati" },
+    { "prefisso": "gi", "di": "core", "cosa": "icone della legenda" },
+    { "prefisso": "sv", "di": "core", "cosa": "schede di variante delle librerie" },
+    { "prefisso": "su", "di": "core", "cosa": "libreria Superfici" },
+    { "prefisso": "sp", "di": "core", "cosa": "libreria Spartiti" },
+    { "prefisso": "es", "di": "core", "cosa": "libreria Effetti sonori" },
+    { "prefisso": "ca", "di": "core", "cosa": "libreria Campioni degli strumenti" },
+    { "prefisso": "br", "di": "core", "cosa": "libreria Brani" },
+    { "prefisso": "ms", "di": "core", "cosa": "schede dei materiali" },
+    { "prefisso": "mv", "di": "core", "cosa": "valori dei materiali" },
+    { "prefisso": "p3", "di": "mondo-3d", "cosa": "progetti 3D" },
+    { "prefisso": "fo", "di": "mondo-3d", "cosa": "forme dei progetti 3D" },
+    { "prefisso": "pv", "di": "mondo-3d", "cosa": "valori del vocabolario delle proprietà" },
+    { "prefisso": "og", "di": "mondo-3d", "cosa": "catalogo degli oggetti" },
+    { "prefisso": "sg", "di": "mondo-3d", "cosa": "schede delle sagome" },
+    { "prefisso": "sf", "di": "mondo-3d", "cosa": "valori delle sagome" }
+  ]
+}
