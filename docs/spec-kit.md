@@ -4,7 +4,7 @@ Aggiunto il 14/12/2026 su richiesta di Nico. [Spec Kit](https://github.com/githu
 
 ## Cosa c'è nel repository
 - `.claude/skills/speckit-*/`: i comandi per Claude Code (`/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-checklist`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement`, `/speckit-converge`). Funzionano in ogni sessione aperta su questo repository, nel cloud e sul pc2.
-- `.specify/memory/constitution.md`: la «costituzione», cioè le regole già decise del progetto (riprese da `CLAUDE.md` e `docs/metodo.md`, nessuna regola nuova). Ogni piano viene controllato contro questi principi. Quando cambia una regola in `CLAUDE.md` o `docs/metodo.md`, si aggiorna anche qui nella stessa PR.
+- `.specify/memory/constitution.md`: la «costituzione», cioè le regole già decise del progetto (riprese da `AGENTS.md`, dal libro delle regole e da `docs/metodo.md`, nessuna regola nuova). Ogni piano viene controllato contro questi principi. Quando cambia una regola in `AGENTS.md`, nel libro delle regole o in `docs/metodo.md`, si aggiorna anche qui nella stessa PR.
 - `.specify/templates/`, `.specify/scripts/`, `.specify/workflows/`: modelli e script di Spec Kit, da non modificare a mano (si rigenerano con l'aggiornamento).
 - `specs/NNN-nome/`: nasce col primo `/speckit-specify`; una cartella numerata per ogni lavoro, con `spec.md`, `plan.md`, `tasks.md`.
 
