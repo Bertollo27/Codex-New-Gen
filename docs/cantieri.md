@@ -20,6 +20,26 @@ aggancia al programma solo quando è pronto. Ha tre cose sue:
 Parole (decisione 1): **modulo** = un cantiere e il suo `modulo.json`; **programma esterno** = un programma che NG
 lancia, col suo manifesto `SIS-`/`PRG-` nel formato di `docs/moduli.md`.
 
+## Distretti: tre livelli (CA7-CA9, Nico 16/12/2026)
+
+I cantieri si raggruppano per campo in **distretti** (decisione di Nico del 16/12/2026, regole CA7-CA9 del Doc
+«Regole NG»). I livelli sono tre:
+
+| Livello | Cosa tiene | Chi lo cambia |
+|---|---|---|
+| **Core** | le parole che passano da un distretto all'altro, l'elenco unico dei prefissi, le regole di tutti, il «contratto» approvato di ogni distretto | solo con la conferma di Nico (`docs/core.md`) |
+| **Distretto** | la lingua interna (parole scambiate solo fra i suoi cantieri, col prefisso del distretto), le regole del suo campo, il flusso comune, chi fa cosa, i processi usati da almeno due suoi cantieri | i thread del distretto; il contratto, una volta approvato, entra nel core |
+| **Cantiere** | il suo lavoro (cartella, ramo, manifesto); parla solo con la porta del suo distretto | i thread del cantiere |
+
+- **Il contratto del distretto** (CA8) = forme, regole, prefissi e processi comuni del distretto, una volta approvati.
+  Entra nel core e da lì è un punto di congiunzione protetto; il lavoro dei cantieri resta fuori fino al collegamento.
+- **Un processo sale di livello** (CA9) quando serve a più di uno: nasce in un cantiere, passa al distretto quando lo
+  usa un secondo cantiere, passa al core quando lo usa un secondo distretto. Così non si scrive niente due volte.
+- Due distretti non inventano la stessa parola: ogni parola di distretto porta il prefisso del distretto, scritto
+  nell'elenco unico `condiviso/prefissi.json`.
+
+La divisione di NG in distretti e cantieri è il passo successivo e non fa parte della regola.
+
 ## Il manifesto `modulo.json`
 
 | Campo | Contenuto |
@@ -84,7 +104,8 @@ Regole:
 
 ## La lingua comune
 
-È l'unico modo in cui un cantiere tocca il resto di NG. Sta tutta nel core.
+È l'unico modo in cui un cantiere tocca il resto di NG. Le parole fra distretti stanno nel core; quelle scambiate
+solo fra i cantieri di un distretto le decide il distretto (CA8), col suo prefisso, con le stesse forme qui sotto.
 
 - **Azioni** `prefisso.oggetto.verbo`, dal catalogo, con dati e risposta in una forma scritta.
 - **Eventi** `prefisso.cosa.successo` (al passato), in `server/nucleo/eventi.ts`: chi li manda li dichiara una volta
@@ -134,6 +155,9 @@ La lingua la decide il core (Nico 16/12/2026). Quando a un cantiere serve qualco
    simulazione e toglie la richiesta da `chiede`.
 
 Nel core entra solo la parola, mai il lavoro del cantiere.
+
+Una parola che serve solo ai cantieri di uno stesso distretto la decide il distretto, con lo stesso giro (richiesta
+spiegata, decisione, restituzione); sale al core quando serve anche a un altro distretto (CA9).
 
 ## Da dove si parte (decisioni 3 e 6)
 
