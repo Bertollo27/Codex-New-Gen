@@ -1,0 +1,81 @@
+{
+  "nome": "mondo-3d",
+  "prefisso": "mondo3d",
+  "stato": "sviluppo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere del 3D di NG (Nico 16/12/2026): tutta la filiera, dalle fonti di modelli e materiali fino alla cottura e all'uso nel Luogo, nella Zona, nell'Atlante e al Tavolo. Progetto in progetto/ (flusso.md e lavori.md).",
+  "offre": {
+    "azioni": [
+      "mondo3d.camera.fissa",
+      "mondo3d.camera.imposta",
+      "mondo3d.camera.leggi",
+      "mondo3d.camera.prova",
+      "mondo3d.camera.sblocca",
+      "mondo3d.cottura.blender",
+      "mondo3d.cottura.cuoci",
+      "mondo3d.cottura.stato",
+      "mondo3d.forma.aggiungi",
+      "mondo3d.forma.cambia",
+      "mondo3d.forma.duplica",
+      "mondo3d.forma.proprieta",
+      "mondo3d.forma.togli",
+      "mondo3d.materiale.campioni",
+      "mondo3d.materiale.combinazioni",
+      "mondo3d.materiale.copertura",
+      "mondo3d.materiale.decidi",
+      "mondo3d.materiale.leggi",
+      "mondo3d.materiale.scegli",
+      "mondo3d.materiali.elenco",
+      "mondo3d.progetti.elenco",
+      "mondo3d.progetto.annulla",
+      "mondo3d.progetto.crea",
+      "mondo3d.progetto.gltf",
+      "mondo3d.progetto.leggi",
+      "mondo3d.progetto.rinomina",
+      "mondo3d.progetto.togli",
+      "mondo3d.sagome.elenco",
+      "mondo3d.valore.aggiungi",
+      "mondo3d.valore.cambia",
+      "mondo3d.vocabolario.leggi"
+    ],
+    "eventi": [],
+    "codici": [
+      "p3",
+      "fo",
+      "pv",
+      "og",
+      "sg",
+      "sf"
+    ],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [
+      "materiale.campioni.lavoro",
+      "materiale.campioni.registra",
+      "materiale.combinazioni",
+      "materiale.copertura",
+      "materiale.decidi",
+      "materiale.elenco",
+      "materiale.leggi",
+      "materiale.parola",
+      "materiale.parole",
+      "materiale.per",
+      "materiale.salva",
+      "materiale.scegli"
+    ],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Lanciare Blender dal centralino del core attraverso la porta, invece che da sé: la cottura (F30, F31) e i campioni dei materiali (F19) devono passare dalla spina dei programmi locali come vuole A34.",
+    "Usare il registro del nucleo con Annulla attraverso la porta per i progetti 3D (F26), al posto dell'Annulla proprio del modulo.",
+    "Prendere le parole di stato (ordine, condizione, ceto) dal vocabolario della scheda delle variabili attraverso la porta, invece che dal vocabolario proprio del modulo (F14, F28)."
+  ],
+  "programmi": [
+    "SIS-0005"
+  ],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/WV4ohNTDU5CLeFrLGnMzkd",
+  "collaudo": null
+}
