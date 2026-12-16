@@ -92,3 +92,4 @@ server.listen(PORTA, '127.0.0.1', () => {
 
 // allo spegnimento la sessione si chiude: il tunnel non resta aperto su internet
 for (const segnale of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(segnale, () => { void termina(ctx).finally(() => process.exit(0)) })
+
