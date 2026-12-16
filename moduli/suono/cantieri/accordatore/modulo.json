@@ -3,6 +3,7 @@
   "distretto": "suono",
   "prefisso": "suono",
   "stato": "demo",
+  "adesso": "F1, F7, F11-F13 in corso: strumenti di Iowa, uno alla volta.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere dell'accordatore del distretto Suono: impronta, costruzione dello strumento, misura e correggi, capacità.",
   "offre": {
@@ -22,6 +23,19 @@
   ],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/QFkEfa4QY82SvJTjaa5PqN",
+  "demo": [
+    {
+      "titolo": "Demo del cantiere",
+      "link": "https://claude.ai/artifact/QFkEfa4QY82SvJTjaa5PqN",
+      "stato": "lavori",
+      "thread": null
+    }
+  ],
+  "thread": [
+    {
+      "titolo": "Progettare il gusto musicale del direttore d'orchestra",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC8p4zg9nvAckdhVn5iyo3to"
+    }
+  ],
   "collaudo": null
 }

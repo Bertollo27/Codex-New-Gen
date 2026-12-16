@@ -3,6 +3,8 @@
   "distretto": "suono",
   "prefisso": "suono",
   "stato": "demo",
+  "titolo": "Compositore e spartiti",
+  "adesso": "F15 porta in partitura e F27 compositore in corso.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere del compositore del distretto Suono: porta in partitura, impronta di stile, compositore.",
   "offre": {
@@ -21,6 +23,23 @@
   ],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/VkXa52tT6YX9nR5QxY3Rbh",
+  "demo": [
+    {
+      "titolo": "Suono e compositore",
+      "link": "https://claude.ai/artifact/DWigD6iWtxrUes7L9XACff",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'orchestra e l'editor del suono di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCQZ6ZtVCp8mVCaEWQVq9cED"
+      }
+    },
+    {
+      "titolo": "Demo del cantiere",
+      "link": "https://claude.ai/artifact/VkXa52tT6YX9nR5QxY3Rbh",
+      "stato": "lavori",
+      "thread": null
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }

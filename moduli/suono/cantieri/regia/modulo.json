@@ -3,6 +3,8 @@
   "distretto": "suono",
   "prefisso": "suono",
   "stato": "demo",
+  "titolo": "Regia del suono",
+  "adesso": "Nessun thread ancora: aspetta D1.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della regia del suono del distretto Suono: momenti clou, carte sonore, regia degli effetti, mixer, Mano del master.",
   "offre": {
@@ -21,6 +23,14 @@
   ],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/DWigD6iWtxrUes7L9XACff",
+  "demo": [
+    {
+      "titolo": "Demo del cantiere",
+      "link": "https://claude.ai/artifact/DWigD6iWtxrUes7L9XACff",
+      "stato": "lavori",
+      "thread": null
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
