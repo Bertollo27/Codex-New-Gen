@@ -1,0 +1,87 @@
+# I cantieri: NG a moduli che parlano la lingua del core
+
+Deciso da Nico il 16/12/2026 (proposta «NG a cantieri modulari», le sei decisioni approvate così come proposte:
+https://claude.ai/artifact/F7VVUUqpsTksq2iStnC4zG). Il core e la sua procedura restano quelli di `docs/core.md`.
+
+## Cos'è un cantiere
+
+Ogni progetto di NG (un motore, un editor, una filiera) è un **cantiere**: un modulo che si costruisce da solo e si
+aggancia al programma solo quando è pronto. Ha tre cose sue:
+
+- **la cartella** `moduli/<nome>/`, con tutto il suo lavoro: `server/` (azioni vere e simulazioni), pagine, prove,
+  `installazione/` (manifesti dei programmi esterni che lancia) e `LEGGIMI.md`. Fuori da lì il cantiere non scrive;
+- **il ramo** `cantiere/<nome>`: i thread lavorano sui loro rami e uniscono nel ramo del cantiere da soli quando le
+  prove passano. Il ramo riprende `main` spesso (sempre da `main` verso il cantiere, mai il contrario). A `main`
+  arriva solo al collegamento;
+- **il manifesto** `moduli/<nome>/modulo.json`.
+
+Parole (decisione 1): **modulo** = un cantiere e il suo `modulo.json`; **programma esterno** = un programma che NG
+lancia, col suo manifesto `SIS-`/`PRG-` nel formato di `docs/moduli.md`.
+
+## Il manifesto `modulo.json`
+
+| Campo | Contenuto |
+|---|---|
+| `nome` | nome della cartella |
+| `prefisso` | il prefisso di tutte le sue azioni, i suoi eventi e i suoi dati (uno solo) |
+| `stato` | `idea`, `demo`, `approvato`, `sviluppo`, `collaudo` oppure `collegato` |
+| `versione_lingua` | la versione della lingua del core che parla |
+| `offre` | `{ azioni, eventi, codici, forme }`: le parole che mette a disposizione degli altri |
+| `usa` | `{ azioni, eventi, moduli }`: le parole del core e degli altri moduli che usa |
+| `chiede` | le parole che mancano al core e sono in richiesta (intanto simulate nel cantiere) |
+| `programmi` | i codici dei programmi esterni che lancia (`SIS-0005`…) |
+| `demo` | il link della demo approvata |
+| `collaudo` | esito e data del collaudo, `null` finché non c'è |
+
+## La lingua comune
+
+È l'unico modo in cui un cantiere tocca il resto di NG. Sta tutta nel core.
+
+- **Azioni** `prefisso.oggetto.verbo`, dal catalogo, con dati e risposta in una forma scritta.
+- **Eventi** `prefisso.cosa.successo` (al passato): chi li manda e chi li ascolta li dichiara nel manifesto; portano
+  solo codici e valori, mai oggetti interni.
+- **Codici fissi** tipo-àncora come nel core; ogni modulo ha i suoi tipi, scritti nel manifesto e nell'elenco unico
+  dei prefissi del core, così non si scontrano.
+- **Forme dei dati**: quelle che passano fra due moduli stanno in `condiviso/` del core; quelle interne restano
+  nel modulo.
+- **La porta**: un modulo entra nel core solo da `server/porta.ts` (`chiama`, `annuncia`, `ascolta`, `nuovoCodice`)
+  e dai tipi di `condiviso/`. Una prova del core lo controlla.
+- Valgono anche nei cantieri le regole già decise: programmi esterni dal centralino col loro manifesto (A34, A46),
+  cambi nel registro del nucleo con Annulla, regole regolabili iscritte al nucleo dei motori, parole di stato dal
+  vocabolario della scheda delle variabili, nessun gioco dentro il motore.
+- La lingua ha una **versione**: una parola nuova non la cambia; una parola che cambia senso o sparisce la alza, e i
+  cantieri si adeguano prima del collegamento.
+
+Finché un modulo da cui si dipende non è collegato, si usa un **finto** scritto dal suo manifesto (stessi nomi,
+stesse forme); una prova controlla che finto e vero rispondano nello stesso modo.
+
+## La strada, uguale per tutti
+
+1. **Idea**: il manifesto con stato `idea`, la bolla nella mappa di progetto.
+2. **Demo**: una pagina fuori dal repository, niente codice vero.
+3. **Ok di Nico**: card in chat, stato `approvato`, link della demo nel manifesto.
+4. **Sviluppo** sul ramo del cantiere: pagina e simulazioni, poi azioni vere (`docs/metodo.md`); le prove parlano
+   solo la lingua del core.
+5. **Collaudo**: le prove del cantiere e la prova a mano sul pc2, da una copia del suo ramo in una cartella a parte
+   con la sua porta («Prova cantiere»): NG vero non si tocca (decisione 4). Se non passa, si torna allo sviluppo.
+6. **Collegamento**: una PR da `cantiere/<nome>` a `main` che aggiunge il modulo all'elenco dei moduli collegati.
+   Si unisce **solo dopo il sì di Nico in chat** (decisione 2). Da lì il modulo è protetto come il core: la sua
+   cartella entra in `core.json` e si cambia con la procedura di `docs/core.md` (decisione 5).
+
+## Il core cresce solo su richiesta
+
+Quando a un cantiere manca una parola della lingua: la simula nel cantiere con lo stesso nome (in `chiede` nel
+manifesto), poi richiesta al core con demo, analisi e PR solo core (`docs/core.md`), conferma di Nico, unione. Il
+cantiere riprende `main` e cancella la simulazione. Nel core entra solo la parola (nome, forma, regola), mai il lavoro
+del cantiere.
+
+## Da dove si parte (decisioni 3 e 6)
+
+- Prime richieste al core, che servono a tutti: la porta, gli eventi, l'elenco dei prefissi, le prove dei moduli su
+  GitHub (`prove.yml` oggi gira solo `test/*.test.ts`) e l'elenco dei moduli collegati.
+- **Mondo 3D**: quello che c'è su `main` resta; il lavoro nuovo va sul ramo `cantiere/mondo-3d` e il primo lavoro è la
+  messa in regola (porta invece di `server/azioni/catalogo.ts`, Blender dal centralino, Annulla del nucleo, parole di
+  stato dalla scheda delle variabili, prefissi nell'elenco, prove su GitHub). Al collegamento resta in
+  `moduli/mondo-3d/`.
+- **Compositore** (musicale) e **accordatore**: primi cantieri nuovi, ognuno col suo ramo. Al core chiedono la forma
+  della partitura (DO11), un'azione `audio.misura` e gli eventi. Si collega prima l'accordatore, poi il compositore.
