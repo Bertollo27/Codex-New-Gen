@@ -1,0 +1,74 @@
+# Flusso del cantiere Cottura e camera (distretto Mondo 3D)
+
+Il progetto grezzo con le proprietà, l'arredo da ricette, la variante del luogo, la cottura con Blender e la camera a
+80°, la pittura dello sfondo e gli aiuti del rilievo.
+
+Il flusso comune e i passi degli altri cantieri stanno in `../../../progetto/flusso.md` (il distretto). I codici F sono quelli del distretto. Passi nuovi, tolti o riordinati solo col sì di Nico.
+
+## Legenda: chi opera
+
+| Chi opera | Quando | Segno |
+|---|---|---|
+| Utente | solo il master o il giocatore | forma tonda, ocra |
+| Utente + Codex | l'utente sceglie, il Codex propone o esegue | rettangolo ocra bordato di scuro |
+| Codex | automatico | rettangolo scuro |
+| IA | l'IA collegata | esagono rosso mattone |
+
+## Diagramma
+
+```mermaid
+flowchart LR
+  subgraph C["Cantiere Cottura e camera"]
+    F26["F26 · Progetto grezzo"]:::insieme
+    F27["F27 · Arredo da ricette"]:::codex
+    F28["F28 · Variante del luogo"]:::codex
+    F30["F30 · Cottura del luogo"]:::codex
+    F31["F31 · Cottura per variante"]:::codex
+    F33["F33 · Pittura dello sfondo"]:::codex
+    F34["F34 · Aiuti del rilievo"]:::insieme
+  end
+  subgraph X["Fuori dal cantiere (altri cantieri, distretto, core)"]
+    F22["F22 · Anagrafe comune"]:::codex
+    F23["F23 · Magazzino D:\NG-3D"]:::codex
+    F37["F37 · Luogo (BM)"]:::codex
+    F38["F38 · Zona"]:::codex
+  end
+  F22 -- "pool per tag" --> F27
+  F23 -- "file .blend/.glb" --> F30
+  F26 -- "luogo e proprietà" --> F27
+  F27 -- "pezzi scelti" --> F28
+  F28 -- "variante attiva" --> F30
+  F26 -- "progetto" --> F30
+  F30 -- "cottura" --> F31
+  F30 -- "colore + maschere" --> F33
+  F31 -- "varianti" --> F33
+  F33 -- "sfondo dipinto" --> F34
+  F33 -- "sfondo" --> F37
+  F34 -- "rilievo leggibile" --> F37
+  F31 -- "piastrelle" --> F38
+  classDef utente fill:#e2a72e,stroke:#e2a72e,color:#1b1508
+  classDef insieme fill:#e2a72e,stroke:#111,stroke-width:3px,color:#1b1508
+  classDef codex fill:#111,stroke:#111,color:#fff
+  classDef ia fill:#c8371e,stroke:#c8371e,color:#fff
+```
+
+## Passi
+
+| Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F22 | F27, F24 |
+|---|---|---|---|
+| F26 | Progetto grezzo (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Il luogo fatto di forme base in scala vera, con scritte su ogni forma le proprietà che la cottura legge. Muri dritti e curvi, Annulla, glTF con le proprietà; Terreno a griglia d'altezze, proposto. | — | F27 (luogo e proprietà); F30 (progetto) | Utente + Codex: L'utente disegna, oppure il Codex genera dal progetto di zona e l'utente ritocca. | fatto | nel modulo | Completare la libreria dei materiali 3D |
+| F27 | Arredo da ricette (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Il Codex riempie il luogo pescando dalla libreria con ceto, ordine e condizione ereditati dal luogo. Prima gli oggetti singoli, le composizioni dopo. | F22 (pool per tag); F26 (luogo e proprietà) | F28 (pezzi scelti) | Codex: Il Codex arreda pescando dalla libreria; il master ritocca pezzo per pezzo. | da fare | di massima | Progettare le BM costruite in 3D |
+| F28 | Variante del luogo (ambienti) | 5 · Progetto e arredo (cosa c'è nel luogo) | Quale variante di ogni pezzo vale adesso. Stagione dall'evento tempo.stagione.cambiata del core; Il master può forzarla. | F27 (pezzi scelti) | F30 (variante attiva) | Codex: La stagione arriva dal motore del tempo; il master può forzarla. | da fare | approvato | Completare la libreria dei materiali 3D |
+| F30 | Cottura del luogo (ambienti) | 6 · Montaggio e cottura (Blender, camera 80°) | Blender lanciato dal modulo cuoce il progetto con la camera della campagna. Camera fissata a 80° per Atlante, Zona e Luogo; 100 px/m; Osteria 15 s, villaggio 4 min sul pc2; Va portato al centralino (messa in regola del modulo). | F23 (file .blend/.glb); F28 (variante attiva); F26 (progetto) | F31 (cottura); F33 (colore + maschere) | Codex: Il Codex lancia Blender e cuoce. | fatto | nel modulo | Completare la libreria dei materiali 3D |
+| F31 | Cottura per variante (ambienti) | 6 · Montaggio e cottura (Blender, camera 80°) | Lo sfondo lento si cuoce prima, a piastrelle, di notte; gli imprevisti si cuociono al volo. 4-8 varianti per mappa. | F30 (cottura) | F33 (varianti); F38 (piastrelle) | Codex: Il Codex decide cosa cuocere prima e lo fa a PC libero. | da fare | proposto, in attesa di Nico | Completare la libreria dei materiali 3D |
+| F33 | Pittura dello sfondo (ambienti) | 7 · Pittura e veli (lo stile) | Lo stile dipinto si dà alla fine, una volta, su tutto: così materiali e pezzi restano neutri. Nella demo osteria: filtro + inchiostro dai contorni + ombra di contatto; ArmorPaint e Ucupaint per la pittura sul modello: da decidere dove. | F30 (colore + maschere); F31 (varianti) | F34 (sfondo dipinto); F37 (sfondo) | Codex: Lo stile si dà da solo, uguale per tutto. | da fare | approvato | Progettare le BM costruite in 3D |
+| F34 | Aiuti del rilievo (ambienti) | 7 · Pittura e veli (lo stile) | Salti netti leggibili: bordo sempre acceso, tratteggio e curve di livello a richiesta del master. | F33 (sfondo dipinto) | F37 (rilievo leggibile) | Utente + Codex: Il bordo è sempre acceso; tratteggio e livelli li accende il master. | da fare | proposto, in attesa di Nico | Completare la libreria dei materiali 3D |
+
+## Con chi scambia
+
+| Passo | Dove sta |
+|---|---|
+| F22 · Anagrafe comune (comune) | core (librerie) |
+| F23 · Magazzino D:\NG-3D (comune) | distretto (comune) |
+| F37 · Luogo (BM) (ambienti) | distretto (comune) |
+| F38 · Zona (ambienti) | distretto (comune) |

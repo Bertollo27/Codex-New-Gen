@@ -1,23 +1,29 @@
-# Lavori del cantiere Mondo 3D
+# Lavori del distretto Mondo 3D
 
-Registro del cantiere (CA6, `docs/cantieri.md`): chi sta facendo cosa e le decisioni di Nico. Ogni thread che lavora qui
-legge `flusso.md` e questo file prima di iniziare, e li aggiorna nella stessa PR che cambia il lavoro.
+Registro del distretto (CA6-CA8, `docs/cantieri.md`): chi sta facendo cosa, le regole del campo e le decisioni di Nico.
+Ogni thread che lavora nel distretto legge `flusso.md`, questo file e il progetto del suo cantiere
+(`cantieri/<cantiere>/progetto/`) prima di iniziare, e li aggiorna nella stessa PR che cambia il lavoro.
 
-- Ramo del cantiere: `cantiere/mondo-3d` (riprende `main`; a `main` solo al collegamento, dopo il sì di Nico).
+- Ramo del distretto: `distretto/mondo-3d` (riprende `main`; a `main` solo al collegamento, dopo il sì di Nico). Il
+  vecchio ramo `cantiere/mondo-3d` non si usa più. I rami dei cantieri (`cantiere/mondo-3d-<cantiere>`) nascono da qui.
+- Cantieri: `materiali` (F1, F17, F19), `oggetti` (F2-F4, F14-F16, F18, F25), `creature` (F5-F8, F20, F21, F29, F32,
+  F36, F41), `cottura` (F26-F28, F30, F31, F33, F34). Comuni del distretto: F10, F23, F35, F37-F40. Del core: F9, F11-F13,
+  F22, F24.
 - Pagina interattiva del flusso: https://claude.ai/artifact/WV4ohNTDU5CLeFrLGnMzkd (ricavata da `flusso.md`).
 
 ## Chi fa cosa
 
-| Thread | Ramo | Passi | Adesso |
-|---|---|---|---|
-| Disegnare il flusso completo del cantiere 3D | `claude/project-thread-a6ago5` | tutto il flusso, allineamento dei thread | costituzione del cantiere (questa PR) |
-| Completare la libreria dei materiali 3D di NG | suo | F1, F2, F3, F4, F10, F13, F14-F19, F25, F26, F28, F30, F31, F34 | fermo per il «fermo un attimo» di Nico (13:40); messa in regola quando Nico conferma la decisione 6 |
-| Progettare le BM costruite in 3D | suo | F27, F33, F35, F37, F38, F40, F41 | fermo dopo l'ok alla camera per livello |
-| Ordinare la libreria 3D di NG su D | suo (lavora sul pc2, fuori dal repository) | F5, F6, F7, F21, F23 | limiti dei giunti fatti; stato dei passi sotto |
-| Creare una libreria 3D coerente di creature | suo (lavora sul pc2) | F8, F20, F32, F36 | studio del viso, fonte per le bestie |
-| Costruire cassaforte e centralino (librerie del core) | core | F9, F11, F12, F22, F24 | vocabolario a faccette in attesa; i passi del core cambiano solo con `docs/core.md` |
+| Thread | Ramo | Cantiere | Passi | Adesso |
+|---|---|---|---|---|
+| Disegnare il flusso completo del cantiere 3D | `claude/project-thread-a6ago5` | distretto | tutto il flusso, allineamento dei thread | costituzione del cantiere (questa PR) |
+| Completare la libreria dei materiali 3D di NG | suo | materiali, oggetti, cottura | F1, F2, F3, F4, F10, F13, F14-F19, F25, F26, F28, F30, F31, F34 | fermo per il «fermo un attimo» di Nico (13:40); messa in regola quando Nico conferma la decisione 6 |
+| Progettare le BM costruite in 3D | suo | cottura, creature, distretto | F27, F33, F35, F37, F38, F40, F41 | fermo dopo l'ok alla camera per livello |
+| Ordinare la libreria 3D di NG su D | suo (lavora sul pc2, fuori dal repository) | creature, distretto | F5, F6, F7, F21, F23 | limiti dei giunti fatti; stato dei passi sotto |
+| Creare una libreria 3D coerente di creature | suo (lavora sul pc2) | creature | F8, F20, F32, F36 | studio del viso, fonte per le bestie |
+| Costruire cassaforte e centralino (librerie del core) | core | core | F9, F11, F12, F22, F24 | vocabolario a faccette in attesa; i passi del core cambiano solo con `docs/core.md` |
 
-Primo lavoro del cantiere (decisione 3 del 16/12): la **messa in regola** del modulo. La porta al posto delle prese
+Primo lavoro del distretto (decisione 3 del 16/12): la **messa in regola** del modulo, che porta anche il codice di
+oggi nelle cartelle dei cantieri (cosa va dove: `lavori.md` di ogni cantiere). La porta al posto delle prese
 dirette in `server/materiali.ts`, che poi si tolgono da `test/porta-eccezioni.json`. Blender dal centralino. Annulla
 del nucleo. Parole di stato dalla scheda delle variabili. Le richieste al core sono in `modulo.json` › `chiede`.
 
@@ -40,6 +46,12 @@ del nucleo. Parole di stato dalla scheda delle variabili. Le richieste al core s
   proposta è camera a 80°, altezza del terreno ×2 solo in cottura (le quote di gioco restano vere), bordo sempre
   acceso, tratteggio e livelli a richiesta. Aspetta il sì esplicito.
 
+## Regole del campo
+
+Valgono per tutti i cantieri del distretto: misure in metri; camera a 80° ortografica verso nord, 100 px/m;
+materiali solo da ricette nostre; Blender lanciato solo dal centralino (dopo la messa in regola); parole interne col
+prefisso `mondo3d`.
+
 ## Decisioni di Nico
 
 - 15/12/2026: Mondo 3D come modulo separato fuori dal core, prodotto a gradi in formato definitivo.
@@ -50,6 +62,8 @@ del nucleo. Parole di stato dalla scheda delle variabili. Le richieste al core s
 - 16/12/2026: cantieri modulari; il Mondo 3D resta su `main` com'è, il lavoro nuovo va su `cantiere/mondo-3d`.
 - 16/12/2026: flusso completo del 3D approvato in linea di massima, con «chi opera» su ogni passo; il cantiere 3D è
   questo (Mondo 3D), creature comprese.
+- 16/12/2026: tre livelli core > distretto > cantiere (CA7-CA9); Mondo 3D diventa distretto con quattro cantieri
+  (materiali, oggetti, creature, cottura); «Pezzi e trame» confluisce negli oggetti.
 
 ## Decisioni in attesa
 

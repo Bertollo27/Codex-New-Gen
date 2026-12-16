@@ -1,0 +1,54 @@
+{
+  "nome": "cottura",
+  "distretto": "mondo-3d",
+  "prefisso": "mondo3d",
+  "stato": "sviluppo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere di cottura e camera del distretto Mondo 3D: progetto grezzo, arredo, cottura Blender, camera a 80°, pittura.",
+  "offre": {
+    "azioni": [
+      "mondo3d.camera.fissa",
+      "mondo3d.camera.imposta",
+      "mondo3d.camera.leggi",
+      "mondo3d.camera.prova",
+      "mondo3d.camera.sblocca",
+      "mondo3d.cottura.blender",
+      "mondo3d.cottura.cuoci",
+      "mondo3d.cottura.stato",
+      "mondo3d.forma.aggiungi",
+      "mondo3d.forma.cambia",
+      "mondo3d.forma.duplica",
+      "mondo3d.forma.proprieta",
+      "mondo3d.forma.togli",
+      "mondo3d.progetti.elenco",
+      "mondo3d.progetto.annulla",
+      "mondo3d.progetto.crea",
+      "mondo3d.progetto.gltf",
+      "mondo3d.progetto.leggi",
+      "mondo3d.progetto.rinomina",
+      "mondo3d.progetto.togli",
+      "mondo3d.valore.aggiungi",
+      "mondo3d.valore.cambia",
+      "mondo3d.vocabolario.leggi"
+    ],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [
+    "Lanciare Blender dal centralino del core attraverso la porta (F30, F31), come vuole A34.",
+    "Usare il registro del nucleo con Annulla per i progetti 3D (F26).",
+    "Prendere le parole di stato (ordine, condizione, ceto) dal vocabolario della scheda delle variabili (F28)."
+  ],
+  "programmi": [
+    "SIS-0005"
+  ],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/HwDhZ6Hanf5Hnge7NN6U3c",
+  "collaudo": null
+}

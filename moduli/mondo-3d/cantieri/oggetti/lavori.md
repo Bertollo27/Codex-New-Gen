@@ -1,0 +1,17 @@
+# Lavori del cantiere Oggetti (distretto Mondo 3D)
+
+Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del campo stanno nel registro del distretto, `../../../progetto/lavori.md`; qui solo quelle che riguardano questo cantiere.
+
+- Ramo: `cantiere/mondo-3d-oggetti`, nasce dal ramo `distretto/mondo-3d` quando il primo thread ci lavora e vi torna da solo quando le prove passano.
+
+## Chi lavora
+
+| Thread | Passi | Adesso |
+|---|---|---|
+| Completare la libreria dei materiali 3D di NG | F2, F3, F4, F14-F16, F18, F25 | prossimo lotto proposto: armadio, scaffale, baule, madia, bancone, camino |
+
+## Riguarda questo cantiere
+
+- Codice di oggi, in `moduli/mondo-3d/` finché la messa in regola non lo sposta qui: `server/sagome.ts`, `server/catalogo.ts`, `oggetti/`, `blender/oggetti/`, `test/sagome.test.ts`. Codici `og`, `sg`, `sf` (del distretto nell'elenco unico).
+- Decisioni in attesa nel distretto che lo riguardano: strato sfondo o entità (F16), licenze Smith, Tools e RPG (F4).
+- La demo «Pezzi e trame» (2D, 14/12) è superata dalle sagome: resta come riferimento per i posti d'uso.

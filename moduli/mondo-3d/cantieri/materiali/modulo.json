@@ -1,0 +1,47 @@
+{
+  "nome": "materiali",
+  "distretto": "mondo-3d",
+  "prefisso": "mondo3d",
+  "stato": "sviluppo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere dei materiali del distretto Mondo 3D: ricette procedurali, lettura del rilievo, campioni a 80°.",
+  "offre": {
+    "azioni": [
+      "mondo3d.materiale.campioni",
+      "mondo3d.materiale.combinazioni",
+      "mondo3d.materiale.copertura",
+      "mondo3d.materiale.decidi",
+      "mondo3d.materiale.leggi",
+      "mondo3d.materiale.scegli",
+      "mondo3d.materiali.elenco"
+    ],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [
+      "materiale.campioni.lavoro",
+      "materiale.campioni.registra",
+      "materiale.combinazioni",
+      "materiale.copertura",
+      "materiale.decidi",
+      "materiale.elenco",
+      "materiale.leggi",
+      "materiale.parola",
+      "materiale.parole",
+      "materiale.per",
+      "materiale.salva",
+      "materiale.scegli"
+    ],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [
+    "SIS-0005"
+  ],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null
+}

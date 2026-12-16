@@ -1,0 +1,26 @@
+{
+  "nome": "oggetti",
+  "distretto": "mondo-3d",
+  "prefisso": "mondo3d",
+  "stato": "sviluppo",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere degli oggetti del distretto Mondo 3D: sagome, catalogo delle misure, modelli dei kit, scheda del pezzo.",
+  "offre": {
+    "azioni": [
+      "mondo3d.sagome.elenco"
+    ],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/QuikYxqHGEubHZsafUGnCr",
+  "collaudo": null
+}

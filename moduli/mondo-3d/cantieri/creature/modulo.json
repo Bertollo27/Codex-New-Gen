@@ -1,0 +1,24 @@
+{
+  "nome": "creature",
+  "distretto": "mondo-3d",
+  "prefisso": "mondo3d",
+  "stato": "idea",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere di manichini e creature del distretto Mondo 3D: scheletri, movimenti, vestiti, creature, figure animate.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": "https://claude.ai/artifact/X5rGz2ZZ5rdmCgdFss515b",
+  "collaudo": null
+}

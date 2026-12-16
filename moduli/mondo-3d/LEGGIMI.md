@@ -6,11 +6,12 @@ texture né animazioni; su ogni forma sono scritte le sue **proprietà** (tipo, 
 ceto, uso, animazione, suono, dettaglio). Dal progetto grezzo la cottura ricava, per livelli, tutto il dettaglio: modelli della
 libreria, materiali, luce, pittura, maschere, figure animate.
 
-## Cantiere e progetto
+## Distretto, cantieri e progetto
 
-Il Mondo 3D è il cantiere del 3D di NG (Nico 16/12/2026, `docs/cantieri.md`): ramo `cantiere/mondo-3d`, manifesto
-`modulo.json`, progetto in `progetto/`. Prima di lavorare leggi `progetto/flusso.md` (il flusso completo, passi F1…)
-e `progetto/lavori.md` (chi fa cosa, decisioni di Nico), e aggiornali nella stessa PR.
+Il Mondo 3D è il distretto del 3D di NG (Nico 16/12/2026, CA7-CA9, `docs/cantieri.md`): ramo `distretto/mondo-3d`,
+manifesto `modulo.json`, flusso comune in `progetto/`, e quattro cantieri in `cantieri/` (materiali, oggetti,
+creature, cottura), ognuno col suo `modulo.json` e il suo `progetto/`. Prima di lavorare leggi `progetto/flusso.md` e
+`progetto/lavori.md` del distretto e il progetto del tuo cantiere, e aggiornali nella stessa PR.
 
 ## Dove vive e perché
 

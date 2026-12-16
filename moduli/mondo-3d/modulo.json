@@ -3,7 +3,7 @@
   "prefisso": "mondo3d",
   "stato": "sviluppo",
   "versione_lingua": 1,
-  "spiegazione": "Cantiere del 3D di NG (Nico 16/12/2026): tutta la filiera, dalle fonti di modelli e materiali fino alla cottura e all'uso nel Luogo, nella Zona, nell'Atlante e al Tavolo. Progetto in progetto/ (flusso.md e lavori.md).",
+  "spiegazione": "Distretto del 3D di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri materiali, oggetti, creature e cottura; tutta la filiera, dalle fonti di modelli e materiali fino alla cottura e all'uso nel Luogo, nella Zona, nell'Atlante e al Tavolo. Flusso comune in progetto/, cantieri in cantieri/. Questo manifesto è la bozza del contratto del distretto.",
   "offre": {
     "azioni": [
       "mondo3d.camera.fissa",
