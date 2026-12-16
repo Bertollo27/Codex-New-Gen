@@ -15,7 +15,7 @@ import { icona } from '../icone.ts'
 import { Icona } from '../Icona.tsx'
 import { Orologio } from './Orologio.tsx'
 import { Giocatori } from './Giocatori.tsx'
-import { Pannello } from './Pannello.tsx'
+import { Pannello } from '../kit/Pannello.tsx'
 import type { DataGioco, Pagina, Schermata, VoceNavigazione } from '../../../condiviso/tipi.ts'
 
 const CILINDRI = 3 // almeno ambiente, pagina, sotto-pagina
