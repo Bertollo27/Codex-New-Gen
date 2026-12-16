@@ -3,6 +3,8 @@
   "distretto": "storia",
   "prefisso": "storia",
   "stato": "demo",
+  "titolo": "Scena e dialogo",
+  "adesso": "Demo della scena con la mappa del dialogo.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere di scena e mappa del dialogo del distretto Storia.",
   "offre": {
@@ -19,6 +21,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Scena con la mappa del dialogo",
+      "link": "https://claude.ai/artifact/MjEyq8wCKi4HpeoHZTbTfN",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor delle scene di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC2Hi1JYZtaKcsoeCnsm1bRq"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }

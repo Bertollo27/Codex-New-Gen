@@ -3,6 +3,7 @@
   "distretto": "storia",
   "prefisso": "storia",
   "stato": "idea",
+  "adesso": "Sostanza del Codex di prima censita, nessuna demo ancora.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere delle quest del distretto Storia: nodi, foglie, tracce e condizioni.",
   "offre": {
@@ -19,6 +20,12 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [],
+  "thread": [
+    {
+      "titolo": "Progettare l'editor delle quest di NG",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC3kXJLYoLTDFb1coJjzkvEg"
+    }
+  ],
   "collaudo": null
 }

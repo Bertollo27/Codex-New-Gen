@@ -3,6 +3,7 @@
   "distretto": "storia",
   "prefisso": "storia",
   "stato": "demo",
+  "adesso": "Fasi dell'editor proposte, aspetta le risposte di Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della trama del distretto Storia: premessa, atti e archi, minacce a orologio.",
   "offre": {
@@ -19,6 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": null,
+  "demo": [
+    {
+      "titolo": "Editor della trama",
+      "link": "https://claude.ai/artifact/1E6XpeciJ86e4AyDLJ4Q2r",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor della trama di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCBtbPmHFh41TVV4pL13Q8FR"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
