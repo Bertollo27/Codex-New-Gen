@@ -3,6 +3,8 @@
   "distretto": "mondo-3d",
   "prefisso": "mondo3d",
   "stato": "idea",
+  "titolo": "Manichini e creature",
+  "adesso": "F5-F7 in corso: manichino UAL, movimenti, vestiti e armi.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere di manichini e creature del distretto Mondo 3D: scheletri, movimenti, vestiti, creature, figure animate.",
   "offre": {
@@ -19,6 +21,46 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/X5rGz2ZZ5rdmCgdFss515b",
+  "demo": [
+    {
+      "titolo": "Studio del manichino (riferimento fisso)",
+      "link": "https://claude.ai/artifact/RoGNnNCg9z8yryoyWdb9S2",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Creare una libreria 3D coerente di creature",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCSWyaFDGgkaGvVmLyaEc4Mj"
+      }
+    },
+    {
+      "titolo": "Pezzi del manichino",
+      "link": "https://claude.ai/artifact/PphW9Xu2GFSJWSnxsGYkWv",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Creare una libreria 3D coerente di creature",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCSWyaFDGgkaGvVmLyaEc4Mj"
+      }
+    },
+    {
+      "titolo": "Studio del viso",
+      "link": "https://claude.ai/artifact/QN4XPSmPeLJjoEEEywcgca",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Creare una libreria 3D coerente di creature",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCSWyaFDGgkaGvVmLyaEc4Mj"
+      }
+    },
+    {
+      "titolo": "Demo del cantiere",
+      "link": "https://claude.ai/artifact/X5rGz2ZZ5rdmCgdFss515b",
+      "stato": "lavori",
+      "thread": null
+    }
+  ],
+  "thread": [
+    {
+      "titolo": "Ordinare la libreria 3D di NG su D",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCXLUvUFAZ6nDG9RY75j74jj"
+    }
+  ],
   "collaudo": null
 }

@@ -3,6 +3,7 @@
   "distretto": "mondo-3d",
   "prefisso": "mondo3d",
   "stato": "sviluppo",
+  "adesso": "F4 in corso: kit CC0 esterni (MegaKit) con i nostri materiali.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere degli oggetti del distretto Mondo 3D: sagome, catalogo delle misure, modelli dei kit, scheda del pezzo.",
   "offre": {
@@ -21,6 +22,44 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": "https://claude.ai/artifact/QuikYxqHGEubHZsafUGnCr",
+  "demo": [
+    {
+      "titolo": "Scelta MegaKit, 176 pezzi",
+      "link": "https://claude.ai/artifact/M2dagK5y5ec5Z9GejV8F6T",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Completare la libreria dei materiali 3D di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC5GpzwgLW1ZHJ7aQhxf3sFN"
+      }
+    },
+    {
+      "titolo": "Libreria 3D: chi entra in NG",
+      "link": "https://claude.ai/artifact/QSoDAYqVJh8knKvaJ9tRPf",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Completare la libreria dei materiali 3D di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC5GpzwgLW1ZHJ7aQhxf3sFN"
+      }
+    },
+    {
+      "titolo": "Muri curvi e oggetti",
+      "link": "https://claude.ai/artifact/GTK1rAhfWMqaHmc9ggqGNZ",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Completare la libreria dei materiali 3D di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC5GpzwgLW1ZHJ7aQhxf3sFN"
+      }
+    },
+    {
+      "titolo": "Editor di pezzi e trame",
+      "link": "https://claude.ai/artifact/QuikYxqHGEubHZsafUGnCr",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor degli oggetti di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC7HmAMmu5D1WLrQ1RkR4nJ2"
+      }
+    }
+  ],
+  "thread": [],
   "collaudo": null
 }
