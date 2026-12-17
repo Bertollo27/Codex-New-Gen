@@ -22,7 +22,8 @@ const GIORNO = 1440
 const CATALOGO: MestiereCatalogo[] = [
   { id: 'fabbro', nome: 'Fabbro', specialita: [{ id: 'armi', nome: 'Armi', daGrado: 1 }, { id: 'manutenzione', nome: 'Manutenzione', daGrado: 2 }] },
   { id: 'mercante', nome: 'Mercante' },
-  { id: 'falsario', nome: 'Falsario', illegale: true },
+  { id: 'falsario', nome: 'Falsario', illegale: true, minigioco: 'precisione' },
+  { id: 'contadino', nome: 'Contadino', soloPng: true },
 ]
 const nuovo = (regole?: Record<string, unknown>) => {
   const g = new Giornale(':memory:')
@@ -170,6 +171,24 @@ test('mercante (Nico 17/12): ogni compravendita è tempo di lavoro, la qualità 
   const ultimo = g.leggi({ generi: ['scambio'], persona: 'PG-M', limite: 1 })[0]
   g.annulla(ultimo.codice, 'prova')
   assert.equal(xp(), p3, 'uno scambio annullato toglie la sua esperienza')
+})
+
+test('mestieri solo da PNG e anche da PG (Nico 17/12): il PG non li prende, gli spunti arrivano col grado', () => {
+  const g = new Giornale(':memory:')
+  const catalogo: MestiereCatalogo[] = [...CATALOGO.slice(0, 3), { id: 'contadino', nome: 'Contadino', soloPng: true },
+    { id: 'pescatore', nome: 'Pescatore', minigioco: 'tensione', spunti: [{ tipo: 'incarico', testo: 'il pesce per il banchetto' }, { tipo: 'evento', testo: 'un pesce leggendario', daGrado: 3 }] }]
+  const m = new Mestieri({ file: ':memory:', giornale: g, catalogo })
+  assert.throws(() => m.nasce([pg('PG-1', 0, { mestieri: [{ mestiere: 'contadino', grado: 0 }] })]), /solo da PNG/)
+  m.nasce([png('P-1', 0, { mestieri: [{ mestiere: 'contadino', grado: 1 }] }), pg('PG-1', 1, { mestieri: [{ mestiere: 'pescatore', grado: 1 }] })])
+  assert.equal(m.grado('P-1', 'contadino'), 1, 'un PNG sì')
+  assert.throws(() => m.ritocca('PG-1', 'contadino', { grado: 2 }, 0), /solo da PNG/)
+  m.lavora(['PG-1'], { mestiere: 'contadino', ore: 8 }, 0)
+  assert.equal(m.grado('PG-1', 'contadino'), -1, 'lavorare nei campi non gli dà il mestiere')
+  assert.deepEqual(m.mestieriDaPg().map((x) => x.id), ['fabbro', 'mercante', 'falsario', 'pescatore'])
+  assert.deepEqual(m.spunti('PG-1', 'pescatore').map((s) => s.testo), ['il pesce per il banchetto'])
+  m.ritocca('PG-1', 'pescatore', { grado: 3 }, 10)
+  assert.deepEqual(m.spunti('PG-1', 'pescatore', 'evento').map((s) => s.testo), ['un pesce leggendario'])
+  assert.deepEqual(m.spunti('PG-1', 'fabbro'), [], 'senza il mestiere niente spunti')
 })
 
 test('un mestiere fuori catalogo nel fatto non ferma il giornale: finisce negli errori degli ascoltatori', () => {

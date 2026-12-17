@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path'
 import { DatabaseSync, type StatementSync } from 'node:sqlite'
 import { chiama, registraMotore, type Contesto } from '../../../../server/porta.ts'
 import type { Fatto, Origine } from '../../forme/fatti.ts'
-import type { ContoLavoro, DatiLavoro, MestiereAdesso, MestiereCatalogo, PersonaMestieri, ProntoMestiere, ValoriMestieri } from '../../forme/mestieri.ts'
+import type { ContoLavoro, DatiLavoro, MestiereAdesso, MestiereCatalogo, PersonaMestieri, ProntoMestiere, Spunto, ValoriMestieri } from '../../forme/mestieri.ts'
 import type { Giornale } from '../giornale/giornale.ts'
 
 export const ID = 'mestieri'
@@ -214,7 +214,10 @@ export class Mestieri {
   nasce(persone: PersonaMestieri[]): void {
     for (const p of persone) {
       if (p.tipo !== 'pg' && p.tipo !== 'png') throw new Error(`Tipo di persona non valido: ${p.tipo}`)
-      for (const m of p.mestieri) if (!this.catalogo.has(m.mestiere)) throw new Error(`Mestiere sconosciuto: ${m.mestiere}`)
+      for (const m of p.mestieri) {
+        if (!this.catalogo.has(m.mestiere)) throw new Error(`Mestiere sconosciuto: ${m.mestiere}`)
+        if (p.tipo === 'pg') this.ancheDaPg(m.mestiere)
+      }
     }
     this.db.exec('BEGIN')
     try {
@@ -280,6 +283,18 @@ export class Mestieri {
     return Math.max(-1, Math.min(GRADO_MAX, base + talento))
   }
 
+  /** Gli spunti di incarichi ed eventi di un mestiere al grado della persona (Nico 17/12). */
+  spunti(persona: string, mestiere: string, tipo?: Spunto['tipo']): Spunto[] {
+    const g = this.grado(persona, mestiere)
+    if (g < 0) return []
+    return (this.catalogo.get(mestiere)?.spunti ?? []).filter((s) => (s.daGrado ?? 0) <= g && (!tipo || s.tipo === tipo))
+  }
+
+  /** I mestieri del catalogo che un PG può prendere, con la meccanica del minigioco. */
+  mestieriDaPg(): MestiereCatalogo[] {
+    return [...this.catalogo.values()].filter((m) => !m.soloPng)
+  }
+
   /** Il conto di un lavoro senza scrivere niente (l'anteprima della card e delle prove). */
   conto(persona: string, l: DatiLavoro, quando: number): ContoLavoro {
     return this.calcola(persona, l, quando, false)
@@ -326,6 +341,7 @@ export class Mestieri {
    */
   ritocca(persona: string, mestiere: string, x: { grado?: number; xp?: number }, quando: number): Fatto {
     if (!this.catalogo.has(mestiere)) throw new Error(`Mestiere sconosciuto: ${mestiere}`)
+    if ((this.q.persona.get(persona) as RigaPersona | undefined)?.tipo === 'pg') this.ancheDaPg(mestiere)
     const soglie = soglieDa(this.regole(persona))
     const xp = x.xp !== undefined ? Math.max(0, Math.round(x.xp)) : x.grado !== undefined ? soglie[clampGrado(x.grado)] : NaN
     if (!Number.isFinite(xp)) throw new Error('Il ritocco dice il grado o l\'esperienza')
@@ -389,6 +405,7 @@ export class Mestieri {
     const l = f.dati as unknown as DatiLavoro
     for (const persona of f.chi) {
       const p = this.conosci(persona)
+      if (p.tipo === 'pg' && this.catalogo.get(mestiere)?.soloPng) continue // un PG non impara un mestiere solo da PNG
       if (typeof l.xp === 'number') {
         // premio fisso di un evento o di una quest: storia programmata, parte da solo (Nico 11/12 12:45 e 17/12)
         if (l.xp) this.dai(persona, mestiere, Math.round(l.xp), f.quando, f.codice, [`premio fisso: ${Math.round(l.xp)}`])
@@ -543,6 +560,9 @@ export class Mestieri {
     if (p) return p
     this.q.mettiPersona.run(codice, 'png', 0, '[]', null)
     return this.q.persona.get(codice) as unknown as RigaPersona
+  }
+  private ancheDaPg(mestiere: string): void {
+    if (this.catalogo.get(mestiere)?.soloPng) throw new Error(`Il mestiere ${mestiere} è solo da PNG: un PG non lo prende`)
   }
   private persona(codice: string): RigaPersona {
     const p = this.q.persona.get(codice) as RigaPersona | undefined

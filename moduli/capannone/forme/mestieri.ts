@@ -11,7 +11,16 @@ export interface MestiereCatalogo {
   specialita?: Specialita[]
   /** Fuori legge (contrabbando, borseggio, falsario): Nico 11/12, i mestieri illegali ci sono. */
   illegale?: boolean
+  /** Solo da PNG (Nico 17/12): mestiere di sfondo, un PG non lo prende. Di base è anche da PG. */
+  soloPng?: boolean
+  /** Meccanica del minigioco dei mestieri anche da PG (tempismo, tensione, ricetta, ritmo, precisione, contrattazione, rompicapo). */
+  minigioco?: string
+  /** Spunti per incarichi ed eventi (Nico 17/12): il Codex li propone al grado della persona. */
+  spunti?: Spunto[]
 }
+
+/** Uno spunto di un mestiere: un incarico che un PNG commissiona o un evento che capita, da un grado in su. */
+export interface Spunto { tipo: 'incarico' | 'evento'; testo: string; daGrado?: number }
 
 /** Chi è una persona per il motore: PG (impara sempre lavorando) o PNG (solo se reclutato, o con gli scatti). */
 export interface PersonaMestieri {
