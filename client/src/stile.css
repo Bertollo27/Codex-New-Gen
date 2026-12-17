@@ -157,6 +157,38 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-pulsantiera { flex: 1 0 140px !important; border-radius: 18px; background: #0e121b; border: 1px solid #000; padding: 10px 12px;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 6px 18px rgba(0,0,0,.6); animation: ng-entra-dissolvi .2s ease-out; }
 .ng-pulsantiera b { font-size: 12.5px; } .ng-pulsantiera p { margin: 6px 0 0; color: var(--tenue-tc); font-size: 12px; }
+.ng-pulsantiera { overflow: auto; }
+/* schermata Musica della pulsantiera (specs/013-suono-telecomando): solo token, i colori-significato segnati */
+.ng-musica { display: flex; flex-direction: column; gap: 7px; margin-top: 7px; font-size: 12.5px; }
+.ng-musica .ng-suona { display: flex; flex-direction: column; gap: 1px; white-space: normal; }
+.ng-musica .ng-suona small { font-size: 11px; opacity: .75; }
+.ng-musica .ng-suona.silenzio { color: var(--tenue-tc); }
+.ng-origine { font-size: 11.5px; color: var(--tenue-tc); }
+.ng-origine.mano { color: var(--oro); border: 1px dashed var(--oro); border-radius: 7px; padding: 2px 6px; align-self: flex-start; }
+.ng-passo { display: grid; grid-template-columns: 1fr 32px 40px 32px; align-items: center; gap: 4px; }
+.ng-tc .ng-passo button { min-height: 28px; padding: 0; border-radius: 8px; font-weight: 700; }
+.ng-passo output { text-align: center; font-variant-numeric: tabular-nums; color: var(--oro); font-weight: 700; }
+.ng-mano-durata, .ng-musica .ng-riga { display: flex; flex-wrap: wrap; gap: 4px; }
+.ng-tc .ng-mano-durata button, .ng-tc .ng-musica .ng-riga button { min-height: 28px; padding: 0 8px; border-radius: 8px; font-size: 11.5px; }
+.ng-tc .ng-mano-durata button[aria-pressed="true"], .ng-tc .ng-musica button.primo { background: var(--oro); color: var(--t-su-accento); border-color: var(--oro); }
+.ng-momento { border: 1px solid var(--oro); border-radius: 10px; padding: 6px 7px; display: flex; flex-direction: column; gap: 5px; }
+.ng-momento.pronto { animation: ng-pulsa-oro 1.4s ease-in-out infinite; }
+.ng-strati { display: grid; gap: 2px; }
+.ng-strati label { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 6px; font-size: 11.5px; color: var(--tenue-tc); }
+.ng-strati input { accent-color: var(--oro); width: 100%; }
+.ng-tc .ng-silenzio.acceso { border-color: #e0483c; color: #e0483c; } /* significato: silenzio di scena */
+.ng-tc .ng-barra-stato button.zitto { border-color: #e0483c; color: #e0483c; } /* significato: silenzio di scena */
+.ng-tc .ng-barra-stato button.pulsa { animation: ng-pulsa-oro 1.4s ease-in-out infinite; }
+.ng-tool { display: flex; flex-direction: column; gap: 6px; }
+.ng-tc .ng-musica button[role="tab"] { font-size: 11px; }
+.ng-tc .ng-musica button:disabled { opacity: .45; cursor: not-allowed; }
+.ng-campo-rapido { display: grid; gap: 2px; }
+.ng-campo-rapido input { background: var(--tasto); color: var(--ink); border: 1px solid var(--linea-tc); border-radius: 7px; padding: 4px 6px; font: inherit; }
+.ng-fatti { list-style: none; margin: 0; padding: 6px 0 0; border-top: 1px dashed var(--linea-tc); display: grid; gap: 3px; font-size: 11.5px; color: var(--tenue-tc); }
+.ng-fatti li { display: flex; align-items: center; gap: 6px; } .ng-fatti li span { flex: 1; }
+.ng-tc .ng-fatti button { min-height: 24px; width: 28px; padding: 0; border-radius: 7px; }
+@keyframes ng-pulsa-oro { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--oro) 70%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .ng-momento.pronto, .ng-tc .ng-barra-stato button.pulsa { animation: none; outline: 2px solid var(--oro); } }
 /* giocatori (solo al Tavolo, con giocatori connessi): il token brilla, il rosso vince sul giallo */
 .ng-giocatori { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--linea-tc); padding-top: 8px; margin-top: auto; position: relative; }
 .ng-giocatori.largo { flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
