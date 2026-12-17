@@ -12,6 +12,7 @@ import { Icona } from './Icona.tsx'
 import { caricaLegenda } from './icone.ts'
 import { Preparazione } from './bolle/Preparazione.tsx'
 import { EditorSuono } from './suono/EditorSuono.tsx'
+import { BraniEffetti } from './suono/BraniEffetti.tsx'
 import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import { ImportaAsset } from './importa/ImportaAsset.tsx'
 import { EditorLuogo } from './luogo/EditorLuogo.tsx'
@@ -117,7 +118,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
           ambiente={pagina.ambiente} tab={pagina.tab} bacheca={pagina.bacheca} vai={vai} avvisa={avvisa} />}
         {pagina?.tool === 'bacheca' && <Bacheca key={pagina.schermata} ambiente={pagina.ambiente} tab={pagina.tab} vai={vai} avvisa={avvisa} />}
         {pagina?.tool === 'preparazione' && pagina.bacheca && <Preparazione tavolo={pagina.bacheca} vai={vai} avvisa={avvisa} />}
-        {pagina?.tool === 'suono' && <EditorSuono avvisa={avvisa} />}
+        {pagina?.tool === 'suono' && (pagina.schermata === 'officina-suono-brani' ? <BraniEffetti avvisa={avvisa} /> : <EditorSuono avvisa={avvisa} vai={vai} />)}
         {pagina?.tool === 'superfici' && <ImportaAsset libreria="superfici" avvisa={avvisa} />}
         {pagina?.tool === 'luogo' && <EditorLuogo avvisa={avvisa} />}
         {pagina && !pagina.tool && <div className="ng-da-progettare">

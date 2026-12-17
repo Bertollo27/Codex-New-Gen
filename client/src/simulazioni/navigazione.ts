@@ -17,7 +17,7 @@ export const ALBERO_BASE: VoceNavigazione[] = [
   v('storia', 'Storia', [v('storia-trama', 'Trama'), v('storia-quest', 'Quest')]),
   v('officina', 'Officina', [
     v('officina-mondo', 'Mappa del mondo', [v('officina-atlante', 'Atlante'), v('officina-zona', 'Zona'), v('officina-luogo', 'Luogo')]),
-    v('officina-editor', 'Editor', [v('officina-manichini', 'Manichini'), v('officina-suono', 'Suono'), v('officina-effetti', 'Effetti grafici'), v('officina-superfici', 'Superfici')]),
+    v('officina-editor', 'Editor', [v('officina-manichini', 'Manichini'), v('officina-suono', 'Suono', [v('officina-suono-brani', 'Brani ed effetti')]), v('officina-effetti', 'Effetti grafici'), v('officina-superfici', 'Superfici')]),
     v('officina-glifo', 'Glifo'), v('officina-bacheca', 'Bacheca'), v('officina-scena', 'Scena'),
     v('officina-scontri', 'Scontri'), v('officina-giocatori', 'Giocatori'),
   ]),
