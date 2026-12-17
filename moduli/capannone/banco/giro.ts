@@ -66,11 +66,13 @@ export function gira(o: Opzioni): Rapporto {
     if (n % 96 === 0 || n === o.scatti) memMax = Math.max(memMax, process.memoryUsage().heapUsed)
   }
   const stato = o.motori.map((m) => `${m.id}\n${m.stato()}`).join('\n')
+  const distribuzioni = Object.fromEntries(o.motori.filter((m) => m.distribuzioni).map((m) => [m.id, m.distribuzioni!()]))
+  for (const m of o.motori) m.fine?.()
   return {
     scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
     nascitaMs, scatto: tempi(perScatto), perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
     memoriaMB: { inizio: MB(mem0), massima: MB(memMax), fine: MB(process.memoryUsage().heapUsed) }, pesoKB: peso(o.dati, o.campagna),
     problemi, impronta: impronta(`${mondo.persone.map((x) => `${x.chiave}:${x.famiglia}:${x.mestiere}:${x.eta}`).join('|')}\n${stato}`).toString(16).padStart(8, '0'),
-    distribuzioni: Object.fromEntries(o.motori.filter((m) => m.distribuzioni).map((m) => [m.id, m.distribuzioni!()])),
+    distribuzioni,
   }
 }

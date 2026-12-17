@@ -1,0 +1,117 @@
+// LE PROVE DEL GIORNALE DEI FATTI (capannone, passo 2): scrivere, sapere, cercare, ascoltare, annullare, e il giornale
+// sul banco con le sonde verdi e lo stesso stato a parità di seme.
+
+import { test, after } from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { Giornale, fileDelGiornale } from '../motori/giornale/giornale.ts'
+import { motoreGiornale } from '../banco/motori/giornale.ts'
+import { SCALE } from '../banco/scenario.ts'
+import { gira } from '../banco/giro.ts'
+import type { FattoNuovo } from '../forme/fatti.ts'
+
+const radice = mkdtempSync(join(tmpdir(), 'ng-giornale-'))
+after(() => rmSync(radice, { recursive: true, force: true }))
+const base = (x: Partial<FattoNuovo> = {}): FattoNuovo => ({ genere: 'offesa', chi: ['P-1'], a: ['P-2'], testimoni: ['P-3'], quando: 15, origine: 'banco', da: 'prova', ...x })
+
+test('scrivere: codici in fila, chi lo sa e chi no, segreti', () => {
+  const g = new Giornale(':memory:')
+  const a = g.scrivi(base({ gravita: 'serio', dati: { parole: 3 } }))
+  const b = g.scrivi(base({ genere: 'furto', segreto: true, quando: 30 }))
+  assert.equal(a.codice, 'FT-1')
+  assert.equal(b.codice, 'FT-2')
+  assert.deepEqual(g.fatto('FT-1'), a)
+  for (const p of ['P-1', 'P-2', 'P-3']) assert.ok(g.conosce(p, 'FT-1'), `${p} sa l'offesa`)
+  assert.ok(g.conosce('P-1', 'FT-2') && g.conosce('P-3', 'FT-2'), 'chi ruba e chi vede sanno il furto')
+  assert.equal(g.conosce('P-2', 'FT-2'), false, 'il derubato non sa chi è stato')
+  assert.equal(g.conosce('P-9', 'FT-1'), false)
+  assert.equal(g.impara('P-2', 'FT-2', 45, 'voci'), true)
+  assert.equal(g.impara('P-2', 'FT-2', 50, 'voci'), false, 'lo sapeva già')
+  assert.ok(g.conosce('P-2', 'FT-2'))
+  assert.deepEqual(g.conti(), { fatti: 2, annullati: 0, conoscenze: 6 })
+  g.chiudi()
+})
+
+test('scrivere: i dati sbagliati non entrano e non lasciano mezzi fatti', () => {
+  const g = new Giornale(':memory:')
+  assert.throws(() => g.scrivi(base({ genere: 'Offesa!' })), /Genere/)
+  assert.throws(() => g.scrivi(base({ chi: [] })), /almeno chi/)
+  assert.throws(() => g.scrivi(base({ quando: -1 })), /minuti/)
+  assert.throws(() => g.scrivi(base({ gravita: 'grave' as never })), /Gravità/)
+  assert.throws(() => g.scrivi(base({ a: ['P 2'] })), /persona/)
+  assert.throws(() => g.scrivi(base({ dati: { x: {} as never } })), /semplici/)
+  assert.throws(() => g.scrivi(base({ dati: { x: 'a'.repeat(3000) } })), /lunghi/)
+  assert.throws(() => g.scriviTanti([base(), base({ genere: '' })]), /Genere/)
+  assert.deepEqual(g.conti(), { fatti: 0, annullati: 0, conoscenze: 0 })
+  assert.throws(() => g.fatto('X-1'), /Codice di fatto/)
+  assert.throws(() => g.impara('P-1', 'FT-7', 0, 'voci'), /sconosciuto/)
+  g.chiudi()
+})
+
+test('cercare: per persona, ruolo, genere e tempo, i più recenti prima', () => {
+  const g = new Giornale(':memory:')
+  g.scriviTanti([base({ quando: 10 }), base({ genere: 'lavoro', chi: ['P-2'], a: [], testimoni: [], quando: 20 }), base({ genere: 'favore', chi: ['P-3'], a: ['P-1'], testimoni: [], quando: 30 })])
+  assert.deepEqual(g.leggi().map((f) => f.codice), ['FT-3', 'FT-2', 'FT-1'])
+  assert.deepEqual(g.leggi({ persona: 'P-1' }).map((f) => f.codice), ['FT-3', 'FT-1'])
+  assert.deepEqual(g.leggi({ persona: 'P-1', ruolo: 'a' }).map((f) => f.codice), ['FT-3'])
+  assert.deepEqual(g.leggi({ generi: ['lavoro', 'favore'] }).map((f) => f.codice), ['FT-3', 'FT-2'])
+  assert.deepEqual(g.leggi({ dal: 15, al: 30 }).map((f) => f.codice), ['FT-2'])
+  assert.deepEqual(g.leggi({ limite: 1 }).map((f) => f.codice), ['FT-3'])
+  assert.deepEqual(g.conosciuti('P-3').map((f) => f.codice), ['FT-3', 'FT-1'])
+  g.chiudi()
+})
+
+test('ascoltare: solo i generi chiesti, e chi sbaglia non ferma gli altri', () => {
+  const g = new Giornale(':memory:')
+  const visti: string[] = []
+  g.ascolta('rotto', '*', () => { throw new Error('guasto') })
+  const smetti = g.ascolta('relazioni', ['offesa'], (f, cosa) => visti.push(`${f.codice}:${cosa}`))
+  g.scrivi(base())
+  g.scrivi(base({ genere: 'lavoro' }))
+  g.annulla('FT-1', 'sbagliato')
+  smetti()
+  g.scrivi(base())
+  assert.deepEqual(visti, ['FT-1:scritto', 'FT-1:annullato'])
+  assert.equal(g.errori().length, 4, 'tre scritture e un annullo')
+  assert.equal(g.errori()[0].chi, 'rotto')
+  g.chiudi()
+})
+
+test('annullare: il fatto resta scritto ma nessuno lo conta e nessuno lo sa', () => {
+  const g = new Giornale(':memory:')
+  g.scrivi(base())
+  const f = g.annulla('FT-1', 'ritocco del master')
+  assert.equal(f.annullato, true)
+  assert.equal(g.conosce('P-1', 'FT-1'), false)
+  assert.deepEqual(g.leggi(), [])
+  assert.equal(g.leggi({ annullati: true }).length, 1)
+  assert.throws(() => g.annulla('FT-1', 'di nuovo'), /già annullato/)
+  assert.deepEqual(g.conti(), { fatti: 1, annullati: 1, conoscenze: 3 })
+  g.chiudi()
+})
+
+test('il file del giornale resta: si riapre con gli stessi fatti', () => {
+  const file = fileDelGiornale(radice, 'riapri')
+  const g = new Giornale(file)
+  g.scrivi(base())
+  g.chiudi()
+  assert.ok(existsSync(file))
+  const h = new Giornale(file)
+  assert.equal(h.fatto('FT-1')?.genere, 'offesa')
+  assert.equal(h.scrivi(base()).codice, 'FT-2')
+  h.chiudi()
+})
+
+test('sul banco: sonde verdi, stesso seme stesso giornale, seme diverso giornale diverso', () => {
+  let n = 0
+  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 30, motori: [motoreGiornale()] })
+  const a = giro(5), b = giro(5), c = giro(6)
+  assert.deepEqual(a.problemi, [])
+  assert.equal(a.impronta, b.impronta)
+  assert.notEqual(a.impronta, c.impronta)
+  const gen = a.distribuzioni.giornale.generi
+  assert.equal(Object.values(gen).reduce((x, y) => x + y, 0), 30 * 3, 'tre fatti per scatto a 50 abitanti')
+  assert.ok(gen.saluto > (gen.tradimento ?? 0), 'i pesi del catalogo contano')
+})
