@@ -37,6 +37,9 @@ export function motoreMercato(): MotoreBanco {
   let scritti: string[] = []
   let annullati = new Set<string>()
   let rifiuti = 0, scrittiTot = 0, letture = 0
+  // gli scambi che il mercato deve contare, anche quelli scritti da altri motori sul giornale condiviso
+  let attesi = 0, attesiTolti = 0
+  let smettiConta: (() => void) | null = null
   let salite: string | null = null
   let lettura: string | null = null
   let scattoN = 0, adesso = 0
@@ -46,10 +49,18 @@ export function motoreMercato(): MotoreBanco {
   return {
     id: 'mercato', nome: 'Mercato',
     prepara(c, mondo, seme) {
-      m?.chiudi()
+      m?.chiudi(); smettiConta?.()
       ctx = c
       if (!mondo.giornale) throw new Error('Il mercato legge il giornale condiviso del giro (mondo.giornale)')
       g = mondo.giornale
+      // chi conta si iscrive prima del mercato: vede ogni scambio che il mercato potrà mettere in una piazza
+      attesi = attesiTolti = 0
+      const suo = (f: { dove: string | null; dati: Record<string, unknown> }) => !!f.dove && LISTINO.some((x) => x.codice === f.dati.merce) && Math.round(Number(f.dati.quantita) || 0) !== 0
+      const contati = new Set<string>()
+      smettiConta = g.ascolta('banco-mercato-conta', ['scambio'], (f, cosa) => {
+        if (cosa === 'scritto' && suo(f)) { attesi++; contati.add(f.codice) }
+        else if (cosa === 'annullato' && contati.has(f.codice)) attesiTolti++
+      })
       m = new Mercato(c, mondo.campagna, g, fileDelMercato(c.dati, mondo.campagna))
       d = dado(figlio(seme, 'compravendite'))
       persone = mondo.persone.map((p) => p.chiave)
@@ -116,8 +127,8 @@ export function motoreMercato(): MotoreBanco {
       } },
       { id: 'scambi-contati-una-volta', famiglia: 'conservazione', controlla: () => {
         const c = mer().conti()
-        if (c.scambi !== scrittiTot) return `scambi scritti ${scrittiTot}, visti dal mercato ${c.scambi}`
-        if (c.tolti !== annullati.size) return `scambi annullati ${annullati.size}, tolti dal mercato ${c.tolti}`
+        if (c.scambi !== attesi) return `scambi da contare ${attesi} (${scrittiTot} suoi), visti dal mercato ${c.scambi}`
+        if (c.tolti !== attesiTolti) return `scambi annullati ${attesiTolti}, tolti dal mercato ${c.tolti}`
         if (c.annotati) return `${c.annotati} scambi solo annotati con le scorte accese`
         const gc = mer().giornale.conti('mercato')
         if (gc.fatti !== scrittiTot || gc.annullati !== annullati.size) return `sul giornale ${gc.fatti} fatti del mercato (${gc.annullati} annullati), scritti ${scrittiTot} (${annullati.size})`
@@ -151,6 +162,6 @@ export function motoreMercato(): MotoreBanco {
       const c = mer().conti()
       return { scorte: fasce, mercato: { scambi: c.scambi, tolti: c.tolti, rifiuti, letture } }
     },
-    fine() { m?.chiudi(); m = null; g = null }, // il giornale condiviso lo chiude gira()
+    fine() { m?.chiudi(); smettiConta?.(); smettiConta = null; m = null; g = null }, // il giornale condiviso lo chiude gira()
   }
 }
