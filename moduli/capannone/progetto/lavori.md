@@ -8,7 +8,7 @@
 | Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | container ok, pc2 da fare | — | — |
 | Personaggi e relazioni | decise (3 domande aperte) | — | — | — | — | — |
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
-| Crescita dei PNG | decise in gran parte | — | — | — | — | — |
+| Crescita dei PNG | decise (11/12, scatti pronti 17/12) | superato | superato (un anno a 50 e 500 PNG, sonde verdi) | container ok, pc2 da fare | — | — |
 | Mestieri e apprendimento | decise (tarature aperte) | — | — | — | — | — |
 | Mercato | Spento e Semplice decisi; Realistico solo schema | — | — | — | — | — |
 | Routine dei PNG | in attesa (recite D1-D3) | — | — | — | — | — |
