@@ -1,0 +1,11 @@
+{
+ "spiegazione": "Colori scritti a mano nelle pagine prima del restyling (17/12/2026): per file può solo scendere (test/colori.test.ts, docs/schede/temi.md).",
+ "file": {
+  "bolle/Bacheca.tsx": 1,
+  "bolle/Preparazione.tsx": 1,
+  "bolle/scena.ts": 7,
+  "luogo/EditorLuogo.tsx": 17,
+  "luogo/PannelloLuogo.tsx": 8,
+  "stile.css": 179
+ }
+}

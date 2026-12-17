@@ -10,6 +10,7 @@ export const CODICI_ERRORE = {
   'NG-0001': "Azione sconosciuta: il nome non è nel catalogo",
   'NG-0002': 'Richiesta non leggibile: il corpo non è JSON valido',
   'NG-0003': 'Errore interno del programma, non previsto',
+  'NG-0004': 'Lentezza non valida: dati mancanti o fuori misura (condiviso/schemi/lentezza.schema.json)',
 } as const
 
 export type CodiceErrore = keyof typeof CODICI_ERRORE

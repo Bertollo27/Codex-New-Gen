@@ -1,0 +1,78 @@
+/* GLI AMBIENTI DI NG (Nico 17/12/2026, demo https://claude.ai/artifact/SgoELWsnJ6XnC1uYqKpPuF, docs/schede/temi.md):
+   Storia, Officina e Tavolo si riconoscono già dal BORDO DELLA PAGINA. Token d'ambiente --a-… = tema × ambiente:
+   - --a-col: il colore dell'ambiente (viola Storia, azzurro Officina, oro Tavolo), per le voci scelte
+   - --a-fondo: lo sfondo della pagina; --a-tinta: lo stesso come colore pieno
+   Il bordo (kit/Bordo.tsx) è uno strato sopra la pagina, SOLO nei margini, che non prende clic: entrando fa un solo
+   gesto, poi sta fermo; solo il Tavolo ha una luce che respira (rossa e veloce in scontro). Leggero = bordo fermo. */
+
+[data-amb=storia] { --a-col: #9b7fd1; } [data-amb=officina] { --a-col: #6fa8dc; } [data-amb=tavolo] { --a-col: #c9a24a; }
+:root[data-tema=pergamena] [data-amb=storia] { --a-col: #5b3c8f; } :root[data-tema=pergamena] [data-amb=officina] { --a-col: #2f5f8a; } :root[data-tema=pergamena] [data-amb=tavolo] { --a-col: #8b5a12; }
+
+:root[data-tema=rpg] [data-amb=storia] { --a-tinta: #2a2019; --a-fondo: radial-gradient(120% 90% at 50% 40%, #3a2c22, #1e1610); }
+:root[data-tema=rpg] [data-amb=officina] { --a-tinta: #252424; --a-fondo: linear-gradient(#2b2a2a, #1f1e1f); }
+:root[data-tema=rpg] [data-amb=tavolo] { --a-tinta: #140f0b; --a-fondo: #140f0b; }
+:root[data-tema=pergamena] [data-amb=storia] { --a-tinta: #e9dcbf; --a-fondo: #e9dcbf; }
+:root[data-tema=pergamena] [data-amb=officina] { --a-tinta: #efe8d8; --a-fondo: #efe8d8; }
+:root[data-tema=pergamena] [data-amb=tavolo] { --a-tinta: #d6bf92; --a-fondo: #d6bf92; }
+:root[data-tema=fantascienza] [data-amb=storia] { --a-tinta: #0a1122; --a-fondo: radial-gradient(120% 90% at 50% 40%, #0f1830, #060a16); }
+:root[data-tema=fantascienza] [data-amb=officina] { --a-tinta: #04161b; --a-fondo: #04161b; }
+:root[data-tema=fantascienza] [data-amb=tavolo] { --a-tinta: #050c0e; --a-fondo: #050c0e; }
+
+/* lo strato del bordo */
+.ng-bordo { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+.ng-bordo > * { position: absolute; pointer-events: none; }
+.ng-bordo .luce, .ng-bordo .fiamma { inset: 0; }
+.ng-bordo .filo { inset: 6px; }
+.ng-bordo .righ, .ng-bordo .pagine { display: none; }
+.ng-bordo .ang { width: 64px; height: 64px; }
+.ng-bordo .ang svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ng-bordo .a1 { left: 0; top: 0; } .ng-bordo .a2 { right: 0; top: 0; transform: scaleX(-1); }
+.ng-bordo .a3 { left: 0; bottom: 0; transform: scaleY(-1); } .ng-bordo .a4 { right: 0; bottom: 0; transform: scale(-1); }
+
+/* Cornici RPG */
+:root[data-tema=rpg] [data-amb=officina] .ng-bordo .filo { inset: 0; border: 8px solid transparent; border-image: linear-gradient(#4a4744, #2e2c2b) 8; box-shadow: inset 0 0 0 1px #8a6a32, inset 0 0 0 2px #1a1411; }
+:root[data-tema=rpg] [data-amb=officina] .ng-bordo .righ { display: block; left: 0; right: 0; top: 8px; height: 8px; background: repeating-linear-gradient(90deg, #d9a94e 0 1px, transparent 1px 10px) 0 100% / auto 4px repeat-x, repeating-linear-gradient(90deg, #d9a94e 0 1px, transparent 1px 50px) 0 100% / auto 8px repeat-x, linear-gradient(#5a4422, #3a2c18); border-bottom: 1px solid #8a6a32; }
+:root[data-tema=rpg] [data-amb=officina] .ng-bordo .r2 { left: auto; top: 0; bottom: 0; right: 8px; width: 8px; height: auto; border: 0; border-left: 1px solid #8a6a32; background: repeating-linear-gradient(0deg, #d9a94e 0 1px, transparent 1px 10px) 0 0 / 4px auto repeat-y, repeating-linear-gradient(0deg, #d9a94e 0 1px, transparent 1px 50px) 0 0 / 8px auto repeat-y, linear-gradient(90deg, #3a2c18, #5a4422); }
+:root[data-tema=rpg] [data-amb=officina] .ng-bordo .luce { background: radial-gradient(130% 100% at 50% 0, rgba(150, 190, 230, .07), transparent 60%); }
+:root[data-tema=rpg] [data-amb=tavolo] .ng-bordo .luce { background: radial-gradient(ellipse 75% 70% at 55% 50%, transparent 60%, rgba(8, 4, 2, .8) 100%); }
+:root[data-tema=rpg] [data-amb=tavolo] .ng-bordo .fiamma { background: radial-gradient(ellipse 85% 80% at 55% 50%, transparent 66%, rgba(255, 140, 40, .2) 88%, rgba(255, 110, 30, .05) 100%); animation: ng-torcia 5.3s ease-in-out infinite; }
+:root[data-tema=rpg] [data-amb=tavolo] .ng-bordo .filo { inset: 0; border: 7px solid #2a1a10; box-shadow: inset 0 0 0 1px #6b4a24, inset 0 0 0 3px #1a0f08; }
+:root[data-tema=rpg] [data-amb=storia] .ng-bordo .filo { inset: 8px; border: 2px solid #b8893a; box-shadow: 0 0 0 3px rgba(26, 20, 17, .9), 0 0 0 4px #7a5a26, inset 0 0 0 3px rgba(26, 20, 17, .6), inset 0 0 0 4px #7a5a26; }
+:root[data-tema=rpg] [data-amb=storia] .ng-bordo .luce { background: radial-gradient(ellipse 90% 85% at 50% 50%, transparent 68%, rgba(40, 24, 10, .6)); }
+:root[data-tema=rpg] [data-amb=storia] .ng-bordo .pagine, :root[data-tema=pergamena] [data-amb=storia] .ng-bordo .pagine { display: block; top: 20px; bottom: 20px; right: 0; width: 10px; background: repeating-linear-gradient(90deg, #e8d4a6 0 1px, #8a6a42 1px 2px); opacity: .75; }
+/* Pergamena */
+:root[data-tema=pergamena] [data-amb=officina] .ng-bordo .filo { inset: 12px; border: 1px solid rgba(59, 42, 23, .45); }
+:root[data-tema=pergamena] [data-amb=officina] .ng-bordo .righ { display: block; left: 12px; right: 12px; top: 4px; height: 7px; background: repeating-linear-gradient(90deg, rgba(59, 42, 23, .55) 0 1px, transparent 1px 12px); }
+:root[data-tema=pergamena] [data-amb=officina] .ng-bordo .r2 { left: auto; top: 12px; bottom: 12px; right: 4px; width: 7px; height: auto; background: repeating-linear-gradient(0deg, rgba(59, 42, 23, .55) 0 1px, transparent 1px 12px); }
+:root[data-tema=pergamena] [data-amb=tavolo] .ng-bordo .luce { background: radial-gradient(ellipse 80% 75% at 55% 50%, transparent 64%, rgba(70, 35, 10, .5) 90%, rgba(25, 10, 2, .85)); }
+:root[data-tema=pergamena] [data-amb=tavolo] .ng-bordo .fiamma { box-shadow: inset 0 0 22px 6px rgba(220, 90, 20, .35); animation: ng-torcia 4.1s ease-in-out infinite; }
+:root[data-tema=pergamena] [data-amb=storia] .ng-bordo .filo { inset: 10px; border: 2px solid #8b1e15; box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px #3b2a17; }
+:root[data-tema=pergamena] [data-amb=storia] .ng-bordo .luce { box-shadow: inset 0 0 60px rgba(120, 80, 30, .4); }
+/* Fantascienza */
+:root[data-tema=fantascienza] [data-amb=officina] .ng-bordo .luce { background: linear-gradient(90deg, rgba(41, 211, 230, .16) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(rgba(41, 211, 230, .16) 1px, transparent 1px) 0 0 / 24px 24px;
+  mask: linear-gradient(#000, #000) top / 100% 18px no-repeat, linear-gradient(#000, #000) bottom / 100% 18px no-repeat, linear-gradient(#000, #000) left / 18px 100% no-repeat, linear-gradient(#000, #000) right / 18px 100% no-repeat; }
+:root[data-tema=fantascienza] [data-amb=officina] .ng-bordo .filo { inset: 18px; border: 1px solid rgba(41, 211, 230, .45); }
+:root[data-tema=fantascienza] [data-amb=tavolo] .ng-bordo .luce { background: repeating-linear-gradient(0deg, rgba(255, 180, 60, .06) 0 1px, transparent 1px 3px); mask: radial-gradient(ellipse 80% 75% at 55% 50%, transparent 64%, #000); }
+:root[data-tema=fantascienza] [data-amb=tavolo] .ng-bordo .fiamma { box-shadow: inset 0 0 40px rgba(255, 170, 50, .28); animation: ng-torcia 3.2s ease-in-out infinite; }
+:root[data-tema=fantascienza] [data-amb=storia] .ng-bordo .filo { inset: 12px; border: 1px dashed rgba(155, 127, 209, .55); }
+:root[data-tema=fantascienza] [data-amb=storia] .ng-bordo .luce { background: radial-gradient(ellipse 90% 85% at 50% 50%, transparent 62%, rgba(80, 60, 160, .25)); }
+:root[data-tema=fantascienza] [data-amb=storia] .ng-bordo .pagine { display: block; top: 40px; bottom: 40px; right: 5px; width: 6px; background: repeating-linear-gradient(0deg, #9b7fd1 0 2px, transparent 2px 40px); opacity: .7; }
+/* il Tavolo in scontro: la luce diventa rossa e più veloce */
+[data-amb=tavolo][data-stato=scontro] .ng-bordo .fiamma { animation-duration: 1.6s; }
+:root[data-tema=rpg] [data-amb=tavolo][data-stato=scontro] .ng-bordo .fiamma { background: radial-gradient(ellipse 85% 80% at 55% 50%, transparent 62%, rgba(200, 30, 20, .32) 86%, rgba(120, 10, 10, .1)); }
+:root[data-tema=pergamena] [data-amb=tavolo][data-stato=scontro] .ng-bordo .fiamma { box-shadow: inset 0 0 26px 8px rgba(160, 20, 10, .45); }
+:root[data-tema=fantascienza] [data-amb=tavolo][data-stato=scontro] .ng-bordo .fiamma { box-shadow: inset 0 0 44px rgba(255, 60, 50, .45); }
+@keyframes ng-torcia { 0%, 100% { opacity: .75; } 18% { opacity: 1; } 31% { opacity: .82; } 47% { opacity: .95; } 63% { opacity: .7; } 80% { opacity: .92; } }
+/* entrata nell'ambiente: un solo gesto */
+.ng-bordo.entra .filo, .ng-bordo.entra .righ, .ng-bordo.entra .ang, .ng-bordo.entra .pagine { animation: var(--a-entrata, ng-b-appare) var(--t-durata-lunga) var(--t-curva) both; }
+[data-amb=officina] .ng-bordo { --a-entrata: ng-b-righello; } [data-amb=storia] .ng-bordo { --a-entrata: ng-b-pagina; }
+.ng-bordo.entra .fiamma { animation: ng-b-accende .9s ease-out both; }
+@keyframes ng-b-appare { from { opacity: 0; } }
+@keyframes ng-b-righello { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes ng-b-pagina { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes ng-b-accende { 0% { opacity: 0; } 40% { opacity: 1; } 70% { opacity: .6; } 100% { opacity: .85; } }
+/* leggero e «riduci movimento»: il bordo resta (è un'informazione) ma fermo */
+:root[data-leggero] .ng-bordo .fiamma { animation: none !important; opacity: .85; }
+:root[data-leggero] .ng-bordo.entra * { animation: none !important; }
+:root[data-leggero][data-tema=fantascienza] .ng-bordo .luce { background: none; mask: none; box-shadow: inset 0 0 0 1px rgba(41, 211, 230, .3); }
+@media (prefers-reduced-motion: reduce) { .ng-bordo * { animation: none !important; } }
