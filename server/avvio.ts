@@ -7,7 +7,7 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync, createReadStream } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
-import { catalogo, esegui, Errore, type Contesto } from './azioni/indice.ts'
+import { catalogo, eseguiDa, Errore, type Contesto } from './azioni/indice.ts'
 import { codiceDi } from '../condiviso/errori.ts'
 import { termina } from './accoglienza/porta.ts'
 import { connessioni } from './centralino/centralino.ts'
@@ -39,8 +39,8 @@ const server = createServer(async (req, res) => {
   try {
     if (url.pathname === '/api/catalogo' && req.method === 'GET') return json(200, catalogo())
     if (url.pathname === '/api/azione' && req.method === 'POST') {
-      const r = JSON.parse(await corpo(req) || '{}') as { nome?: unknown; dati?: unknown }
-      return json(200, { ok: true, esito: await esegui(ctx, String(r.nome ?? ''), r.dati) } satisfies Risposta)
+      const r = JSON.parse(await corpo(req) || '{}') as { nome?: unknown; dati?: unknown; dove?: unknown }
+      return json(200, { ok: true, esito: await eseguiDa(ctx, String(r.nome ?? ''), r.dati, r.dove) } satisfies Risposta)
     }
     // l'ascolto dei campioni delle librerie scaricate: solo file audio dentro la cartella della connessione accesa
     if (url.pathname === '/api/libreria' && req.method === 'GET') {

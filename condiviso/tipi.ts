@@ -167,7 +167,9 @@ export interface RegoleMotore {
   profili: ProfiloRegole[]; scelte: Record<string, string>; ritocchi: Record<string, unknown>; scheda: Record<string, unknown>; veloci: RitoccoVeloce[]
 }
 /** Un'azione del registro dei motori, annullabile. */
-export interface VoceRegistroMotori { numero: number; quando: string; motore: string; voce: string | null; descrizione: string; annullata: string | null }
+export interface VoceRegistroMotori { numero: number; quando: string; motore: string; voce: string | null; descrizione: string; annullata: string | null; dove: string | null }
+/** L'esito di Maiusc+⌫: quale azione è stata annullata e la schermata da cui era partita (null = non si sa). */
+export interface EsitoAnnulla { numero: number; descrizione: string; dove: string | null }
 
 // ---------- accoglienza dei giocatori (15/12/2026, specs/004-telefoni-al-tavolo) ----------
 /** Il profilo di un giocatore, legato al PC del master: codice fisso pf-XXXX. */

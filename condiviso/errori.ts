@@ -11,6 +11,7 @@ export const CODICI_ERRORE = {
   'NG-0002': 'Richiesta non leggibile: il corpo non è JSON valido',
   'NG-0003': 'Errore interno del programma, non previsto',
   'NG-0004': 'Lentezza non valida: dati mancanti o fuori misura (condiviso/schemi/lentezza.schema.json)',
+  'NG-0005': 'Niente da annullare: nel registro della campagna non ci sono azioni ancora attive',
 } as const
 
 export type CodiceErrore = keyof typeof CODICI_ERRORE

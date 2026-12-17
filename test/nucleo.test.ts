@@ -4,10 +4,10 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { esegui } from '../server/azioni/indice.ts'
+import { esegui, eseguiDa } from '../server/azioni/indice.ts'
 import { campagna, chiudiCampagne } from '../server/db/campagna.ts'
 import { registraMotore, registraScadenza, regola } from '../server/nucleo/motori.ts'
-import type { Entita, RegoleMotore, VoceRegistroMotori } from '../condiviso/tipi.ts'
+import type { Entita, EsitoAnnulla, RegoleMotore, VoceRegistroMotori } from '../condiviso/tipi.ts'
 
 const radice = mkdtempSync(join(tmpdir(), 'ng-nucleo-'))
 after(() => { chiudiCampagne(); rmSync(radice, { recursive: true, force: true }) })
@@ -126,6 +126,26 @@ test('registro con Annulla: ogni cambio si annulla, ma non sotto un cambio più 
   assert.equal(reg.length, 4)
   assert.ok(reg[2].annullata && reg[3].annullata)
   await assert.rejects(fai(c, 'motore.annulla', { numero: reg[3].numero }), /già stata annullata/)
+})
+
+test('Maiusc+⌫: annulla l\'ultima azione attiva e dice da quale schermata era partita', async () => {
+  const c = nuova()
+  await assert.rejects(fai(c, 'motore.annulla.ultima'), (e: Error & { codice?: string }) => e.codice === 'NG-0005')
+  await eseguiDa({ dati: radice }, 'motore.profilo', { campagna: c, motore: 'prova', blocco: 'meteo', profilo: 'tempesta' }, 'tavolo-mappa')
+  await eseguiDa({ dati: radice }, 'motore.salva', { campagna: c, motore: 'prova', blocco: 'scatti', nome: 'Mio' }, 'officina-glifo')
+  await eseguiDa({ dati: radice }, 'motore.ritocca', { campagna: c, motore: 'prova', percorso: 'scatti.minuti', valore: 20 }, '../fuori') // schermata non valida: non si segna
+  let reg = await fai<VoceRegistroMotori[]>(c, 'motore.registro')
+  assert.deepEqual(reg.map((x) => x.dove), [null, 'officina-glifo', 'tavolo-mappa'])
+  let x = await fai<EsitoAnnulla>(c, 'motore.annulla.ultima')
+  assert.deepEqual([x.numero, x.dove], [reg[0].numero, null])
+  x = await fai<EsitoAnnulla>(c, 'motore.annulla.ultima')
+  assert.deepEqual([x.descrizione, x.dove], ['Nuovo profilo «Mio»', 'officina-glifo'], 'salta l\'Annulla appena scritto e prende l\'azione prima')
+  x = await fai<EsitoAnnulla>(c, 'motore.annulla.ultima')
+  assert.equal(x.dove, 'tavolo-mappa')
+  assert.deepEqual((await fai<RegoleMotore>(c, 'motore.regole')).scelte, {})
+  await assert.rejects(fai(c, 'motore.annulla.ultima'), /Niente da annullare/)
+  reg = await fai(c, 'motore.registro')
+  assert.equal(reg.length, 6)
 })
 
 test('i motori leggono dalla memoria: 10.000 letture di una regola in meno di 50 ms', async () => {
