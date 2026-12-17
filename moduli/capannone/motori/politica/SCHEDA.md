@@ -112,12 +112,28 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
   `entra`, così se nel frattempo c'è un altro capo torna dignitario (un capo solo).
 - **Parole del pacchetto** (`parole`): tipo, titoli dal più alto, nomi di casata, nomi per sesso, motti, colori,
   imprese, macchie. Quelle di base sono neutre.
-- Da fare nella tappa 3b: casate vive (Nico 6A: nascite, morti di vecchiaia, matrimoni combinati come eventi a
-  stagione; card solo per i cambi grossi) e tratti che passano di padre in figlio.
+## Tappa 3b: casate vive
+
+- **Una volta per stagione** (Nico 17/12 domanda 6A, stile Crusader Kings; `casate.vive.stagione`, 91 giorni):
+  `stagione(adesso, { vivo, nuovaPersona })` tira dal seme della stagione, per ogni casata:
+  - **nascite** fra le coppie dove chi porta la linea ha un coniuge vivo, tutti e due adulti e la madre in età
+    (`vive.fertile`, 45); il figlio nasce nell'anagrafe (`nuovaPersona`, chiave fissa), entra nell'albero e nella casata
+    come membro; i **tratti** per sempre dei genitori passano con probabilità `vive.tratti` (con le relazioni);
+  - **morti di vecchiaia** dopo `vive.vecchiaia` anni, più probabili ogni cinque anni;
+  - **matrimoni combinati**: un adulto libero (18-40) con uno di un'altra casata, sesso diverso, età vicine, prima la
+    stessa area.
+- **Card solo per i grossi** (2B): nascite e morti di chi non è capo partono da sole; la **morte del capo** e i
+  **matrimoni** restano **proposte** (`proposte`, `conferma`, `scarta`). Confermata la morte, i governi fanno la
+  successione (e la loro card se era il reggente).
+- **Annulla**: tutto nasce dal fatto `casate-stagione`; annullato quello, si annullano nascite, morti, proposte e ciò che
+  ne è nato. Una stagione annullata non si rifà (darebbe gli stessi eventi); la stessa stagione non si ripete.
+- **Profili**: di base acceso; il profilo **Fermo** lo spegne (`casate.vive.acceso: false`), come vuole «si muovono solo
+  con la storia e la mano del master». Senza anagrafe (`nuovaPersona`) niente nascite.
 
 ## Cosa offre
 
-`new Casate(politica, { seme, parole?, annoDi?, rangoCariche? })`, poi `genera`, `apriAvo`, `sposa`, `alleate`, `concedi`,
+`new Casate(politica, { seme, parole?, annoDi?, rangoCariche?, relazioni? })`, poi `genera`, `apriAvo`, `stagione`,
+`proposte`, `conferma`, `scarta`, `sposa`, `alleate`, `concedi`,
 `casata`, `casate`, `ramo`, `albero`, `linea`, `erede`, `titoliDi`, `rangoSociale`, `chiudi`. Forme in `forme/casate.ts`.
 
 `new Governi(politica, { legatoAStoria?, trama?, stima?, linea?, erede? })`, poi `istituisci`, `cambiaGovernante`,
@@ -138,6 +154,7 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | container | tappa 2 + memoria delle coppie + letture come al tavolo | 4,6 ms | 326 ms | 7,6 s |
 | container | giro «paese + politica» sul giornale condiviso (politica da sola 3,6 s del mese) | 5,2 ms | 377 ms | 8,6 s |
 | container | tappa 3: 5 casate generate, un matrimonio a settimana, un avo aperto al giorno (politica 3,7 s) | 4,9 ms | 397 ms | 8,8 s |
+| container | tappa 3b: casate vive con una stagione a settimana (solo banco), fatti del banco firmati «banco-politica» (politica 4,4 s) | 5,9 ms | 467 ms | 10,1 s |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).
@@ -157,4 +174,6 @@ giornale).
 banco della politica ma il paese di prova (`banco/motori/paese.ts`, uno ogni 20 abitanti, più generi e testimoni) sul
 giornale condiviso del giro; la politica scrive solo i suoi fatti (fra fazioni, capi, uscite, morti). Il giro di misura è
 `--motori paese,politica` e il rapporto separa il tempo del paese da quello della politica. La lettura a freddo prende la
-vittima del primo fatto del paese nello scatto.
+vittima del primo fatto del paese nello scatto. Dalla tappa 3b i fatti del banco della politica (fra fazioni, morti)
+sono firmati `banco-politica`, non più `paese`: contano nel lavoro della politica e non svegliano gli ascoltatori del
+paese; lo stato del banco conta solo i fatti delle firme della politica.

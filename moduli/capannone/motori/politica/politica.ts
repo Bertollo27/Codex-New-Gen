@@ -37,11 +37,24 @@ export const ALBERO_POLITICA = {
     imprese: 0.3,
     macchie: 0.15,
     rangoNobile: 6,
+    // casate vive (Nico 17/12 domanda 6A, stile Crusader Kings): eventi una volta per stagione; nascite e morti di chi non
+    // è capo partono da sole, morte del capo e matrimoni fra casate restano proposte con card (2B: card solo per i grossi)
+    vive: {
+      _nome: 'Casate vive',
+      acceso: true,
+      stagione: 91,
+      nascita: 0.15,
+      fertile: 45,
+      vecchiaia: 60,
+      morte: 0.03,
+      matrimonio: 0.2,
+      tratti: 0.25,
+    },
   },
 }
 export const PROFILI_POLITICA = [
   { codice: 'politica-spento', nome: 'Spento', blocco: '', descrizione: 'Fazioni e membri restano scritti, ma nessuna stima delle fazioni.', valori: { acceso: false } },
-  { codice: 'politica-fermo', nome: 'Fermo', blocco: '', descrizione: 'Fazioni, ranghi e stime; si muovono solo con la storia e la mano del master.', valori: {} },
+  { codice: 'politica-fermo', nome: 'Fermo', blocco: '', descrizione: 'Fazioni, ranghi e stime; si muovono solo con la storia e la mano del master.', valori: { 'casate.vive.acceso': false } },
 ]
 
 let iscritto = false

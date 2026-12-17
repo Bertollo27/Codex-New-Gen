@@ -21,6 +21,11 @@ import type { MotoreBanco } from '../motore.ts'
 import { FIRMA_PAESE } from './paese.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
 
+/** La firma dei fatti che scrive il banco della politica (il suo carico, contato a parte da quello del paese). */
+const FIRMA = 'banco-politica'
+/** Le firme del motore politico e del suo banco: il suo lavoro, senza il paese né gli altri motori del giro. */
+const FIRME = [FIRMA, 'politica', 'politica-governi', 'politica-casate', 'politica-stime']
+
 /** Le parole di un pacchetto di prova (solo banco): titoli dal più alto, nomi. */
 const PAROLE = {
   titoli: ['duca', 'conte', 'barone', 'cavaliere'],
@@ -33,7 +38,7 @@ export function motorePolitica(): MotoreBanco {
   let p: Politica | null = null
   let gv: Governi | null = null
   let cs: Casate | null = null
-  let matrimoni = 0, aperti = 0
+  let matrimoni = 0, aperti = 0, nati = 0, vecchi = 0, decise = 0
   let ultimaMorte: string | null = null
   let morti = 0, scomparsi = 0, confermate = 0, scartate = 0
   let d: Dado = dado(0)
@@ -42,6 +47,7 @@ export function motorePolitica(): MotoreBanco {
   let letti: { fazione: string; verso: string; s: Stima }[] = []
   let uscita: { fatto: Fatto; persona: string; fazione: string; rango: string } | null = null
   const gradini: Record<string, number> = {}
+  const miei = () => FIRME.reduce((n, f) => n + g!.conti(f).fatti, 0)
   const pol = () => { if (!p) throw new Error('Politica non preparata'); return p }
   let smetti: (() => void) | null = null
   let dalPaese: Fatto[] = []
@@ -61,7 +67,9 @@ export function motorePolitica(): MotoreBanco {
       iscriviPolitica()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'politica' }).valori
       g = mondo.giornale
-      p = new Politica(g, { regole: () => valori })
+      // solo banco: una stagione a settimana, così in un mese di giro le casate vive lavorano quattro volte
+      const regole = { ...valori, 'casate.vive.stagione': 7 }
+      p = new Politica(g, { regole: () => regole })
       dalPaese = []
       smetti = g.ascolta('banco-politica', '*', (f, cosa) => { if (cosa === 'scritto' && f.da === FIRMA_PAESE) dalPaese.push(f) })
       // i primi cinque abitanti sono «legati alla storia»; la stima per i voti è un numero fisso dal seme della coppia
@@ -71,7 +79,7 @@ export function motorePolitica(): MotoreBanco {
         linea: (x) => cs!.linea(x), erede: (fz, morto, vivo) => cs!.erede(fz, morto, vivo),
       })
       cs = new Casate(p, { seme, parole: PAROLE, rangoCariche: (x) => (gv!.caricheDi(x).length ? 8 : 0) })
-      matrimoni = 0; aperti = 0
+      matrimoni = 0; aperti = 0; nati = 0; vecchi = 0; decise = 0
       morti = 0; scomparsi = 0; confermate = 0; scartate = 0
       d = dado(figlio(seme, 'paese'))
       persone = mondo.persone.map((x) => x.chiave)
@@ -127,7 +135,7 @@ export function motorePolitica(): MotoreBanco {
       const fazioni = pp.fazioni().map((f) => f.codice)
       if (s.numero % 32 === 0 && fazioni.length > 1) {
         const x = d.scegli(fazioni), y = d.scegli(fazioni.filter((f) => f !== x))
-        nuovi.push({ genere: d.scegli(['aiuto', 'insulto', 'imbroglio', 'dono']), chi: [x], a: [y], quando: s.a, origine: 'banco', da: 'paese' })
+        nuovi.push({ genere: d.scegli(['aiuto', 'insulto', 'imbroglio', 'dono']), chi: [x], a: [y], quando: s.a, origine: 'banco', da: FIRMA })
       }
       if (nuovi.length) gg.scriviTanti(nuovi)
       // una volta al giorno: un cambio di capo in una fazione a caso, un'uscita, e l'Annulla dell'uscita del giorno prima
@@ -141,7 +149,7 @@ export function motorePolitica(): MotoreBanco {
         const titolari = gg2.aree().flatMap((a) => gg2.cariche(a)).map((t) => t.persona).filter((x): x is string => !!x && gg2.vivo(x))
         const chi = titolari.length && d.numero() < 0.5 ? d.scegli(titolari) : d.numero() < 0.2 ? persone[d.intero(0, 4)] : aCaso()
         if (gg2.vivo(chi)) {
-          const m = gg.scrivi({ genere: 'morte', chi: [chi], quando: s.a, origine: 'banco', da: 'paese', dati: d.numero() < 0.3 ? { storia: true } : {} })
+          const m = gg.scrivi({ genere: 'morte', chi: [chi], quando: s.a, origine: 'banco', da: FIRMA, dati: d.numero() < 0.3 ? { storia: true } : {} })
           if (gg.fatto(m.codice)?.annullato) scomparsi++; else morti++
           ultimaMorte = m.codice
         }
@@ -150,13 +158,16 @@ export function motorePolitica(): MotoreBanco {
       const cc = cs!
       if (s.numero % 672 === 300) {
         const tutte = cc.casate()
-        const liberi = (c: string) => cc.albero(c).filter((r) => !r.storico && !r.coniugi.length && gv!.vivo(r.persona) && r.casata === c).map((r) => r.persona)
+        const liberi = (c: string) => cc.albero(c).filter((r) => !r.storico && !r.coniugi.length && gv!.vivo(r.persona) && r.casata === c && r.nato <= -18).map((r) => r.persona)
         if (tutte.length > 1) {
           const a = d.scegli(tutte).codice, b = d.scegli(tutte.filter((c) => c.codice !== a)).codice
           const la = liberi(a), lb = liberi(b)
           if (la.length && lb.length) { cc.sposa(d.scegli(la), d.scegli(lb), s.a, 'banco'); matrimoni++ }
         }
       }
+      // la stagione delle casate vive (il motore controlla da sé se è cambiata); i neonati hanno una chiave fissa
+      const st = cc.stagione(s.a, { vivo: (x) => gv!.vivo(x), nuovaPersona: (chiave) => `N-${impronta(chiave).toString(36)}` })
+      if (st) { nati += st.nati; vecchi += st.morti }
       if (s.numero % 96 === 40) {
         const cima = cc.casate().flatMap((c) => cc.albero(c.codice)).filter((r) => r.storico && !r.genitori.length)
         if (cima.length) { cc.apriAvo(d.scegli(cima).persona, s.a); aperti++ }
@@ -165,6 +176,8 @@ export function motorePolitica(): MotoreBanco {
       if (s.numero % 192 === 80) {
         const pr = gv!.proposte()[0]
         if (pr) { if (d.numero() < 0.33) { gv!.scarta(pr.codice, s.a); scartate++ } else { gv!.conferma(pr.codice, s.a); confermate++ } }
+        const pc = cc.proposte()[0]
+        if (pc) { if (d.numero() < 0.33) cc.scarta(pc.codice, s.a); else cc.conferma(pc.codice, s.a); decise++ }
       }
       if (s.numero % 480 === 70 && ultimaMorte && !gg.fatto(ultimaMorte)?.annullato) { gg.annulla(ultimaMorte, 'prova dell\'Annulla della morte'); ultimaMorte = null }
       if (s.numero % 96 === 20) {
@@ -259,13 +272,13 @@ export function motorePolitica(): MotoreBanco {
       const righe = pp.fazioni().map((f) => `${f.codice}:${pp.membri(f.codice).map((m) => `${m.persona}=${m.rango}`).join(',')}:${persone.slice(0, 5).map((x) => pp.stimaVerso(f.codice, x, adesso).punti).join(',')}`)
       for (const c of cs!.casate()) righe.push(`${c.codice}:${c.nome}:${c.titolo}:${cs!.albero(c.codice).map((r) => `${r.persona}@${r.nato}`).join(',')}`)
       for (const a of gv!.aree()) righe.push(`${a}:${gv!.governo(a)!.fazione}:${gv!.cariche(a).map((t) => `${t.carica}=${t.persona}`).join(',')}`)
-      return `${g!.conti().fatti}/${impronta(righe.join('|')).toString(16)}`
+      return `${miei()}/${impronta(righe.join('|')).toString(16)}`
     },
     distribuzioni() {
       const ranghi: Record<string, number> = {}
       for (const f of pol().fazioni()) for (const m of pol().membri(f.codice)) ranghi[m.rango] = (ranghi[m.rango] ?? 0) + 1
-      return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length },
-        casate: { quante: cs!.casate().length, maggiori: cs!.casate().filter((c) => c.rilievo === 'maggiore').length, persone: cs!.casate().reduce((n, c) => n + cs!.albero(c.codice).length, 0), matrimoni, aperti } }
+      return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length, fatti: miei() }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length },
+        casate: { quante: cs!.casate().length, maggiori: cs!.casate().filter((c) => c.rilievo === 'maggiore').length, persone: cs!.casate().reduce((n, c) => n + cs!.albero(c.codice).length, 0), matrimoni, aperti, nati, vecchi, decise, aperte: cs!.proposte().length } }
     },
     fine() { cs?.chiudi(); cs = null; gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
   }

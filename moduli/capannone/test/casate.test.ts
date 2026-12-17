@@ -182,3 +182,57 @@ test('i legami di famiglia pesano sulle relazioni: un torto al figlio pesa sul p
   assert.equal(r.stimaVerso('P-estraneo', 'P-villano', 20).punti, 0)
   r.chiudi()
 })
+
+test('casate vive: una volta per stagione nascite e morti piccole da sole, morte del capo e matrimoni con card; Annulla della stagione', () => {
+  const famiglie = [famiglia('A'), famiglia('B'), famiglia('C'), famiglia('D')]
+  // coppie fertili (nascite), zii vecchi (morti che partono da sole), una casata col capo vecchio (proposta), figli liberi
+  for (const [i, f] of famiglie.entries()) { f[1].anno = -42; f.push({ codice: `${'ABCD'[i]}-nonna`, sesso: 'f', anno: -82 }) }
+  famiglie[2][0].anno = -80; famiglie[2][1].anno = -72
+  const { g, p, gv, cs } = mondo(11, [], famiglie)
+  // regole spinte per vedere tutto in una stagione (le tarature vere stanno nel profilo)
+  ;(p as unknown as { regole: () => Record<string, unknown> }).regole = () => ({ 'casate.vive.nascita': 1, 'casate.vive.morte': 1, 'casate.vive.matrimonio': 1 })
+  const nuove: string[] = []
+  const mondoVivo = { vivo: (x: string) => gv.vivo(x), nuovaPersona: (chiave: string) => { const c = `N-${nuove.length + 1}`; nuove.push(chiave); return c } }
+  const e = cs.stagione(0, mondoVivo)!
+  assert.ok(e.nati > 0, 'nasce qualcuno')
+  assert.ok(e.morti > 0, 'muore qualche vecchio che non è capo')
+  const pr = cs.proposte()
+  assert.ok(pr.some((x) => x.tipo === 'morte') && pr.some((x) => x.tipo === 'matrimonio'))
+  // la morte del capo non è ancora avvenuta: è una proposta
+  const mc = pr.find((x) => x.tipo === 'morte')!
+  assert.equal(gv.vivo(mc.persone[0]), true)
+  assert.equal(p.capo(mc.casata)!.persona, mc.persone[0])
+  // il neonato è nell'albero, figlio di una coppia della casata, membro
+  const nato = cs.ramo('N-1')!
+  assert.equal(nato.genitori.length, 2)
+  assert.equal(p.rango('N-1', nato.casata!), 'membro')
+  // la stessa stagione non si rifà
+  assert.equal(cs.stagione(10, mondoVivo), null)
+  // il master conferma la morte del capo: passa al primo della linea
+  const linea = cs.linea(mc.persone[0]).filter((x) => gv.vivo(x))
+  cs.conferma(mc.codice, 100)
+  assert.equal(gv.vivo(mc.persone[0]), false)
+  assert.equal(p.capo(mc.casata)!.persona, linea[0])
+  // conferma un matrimonio: coniugi e alleanza
+  const mm = cs.proposte().find((x) => x.tipo === 'matrimonio')!
+  cs.conferma(mm.codice, 100)
+  assert.ok(cs.ramo(mm.persone[0])!.coniugi.includes(mm.persone[1]))
+  // annullare la stagione annulla nascite, morti e proposte (e ciò che ne è nato); non si rifà
+  const stagione = g.leggi({ generi: ['casate-stagione'], limite: 1 })[0]
+  g.annulla(stagione.codice, 'prova')
+  assert.equal(cs.ramo('N-1')?.casata ?? null, null)
+  assert.equal(p.fazioniDi('N-1').length, 0)
+  assert.equal(cs.proposte().length, 0)
+  assert.equal(gv.vivo(mc.persone[0]), true)
+  assert.equal(p.capo(mc.casata)!.persona, mc.persone[0])
+  assert.equal(cs.ramo(mm.persone[0])!.coniugi.includes(mm.persone[1]), false)
+  assert.equal(cs.stagione(20, mondoVivo), null)
+})
+
+test('casate vive spente nel profilo Fermo; senza anagrafe niente nascite', () => {
+  const { p, gv, cs } = mondo(11)
+  ;(p as unknown as { regole: () => Record<string, unknown> }).regole = () => ({ 'casate.vive.acceso': false })
+  assert.equal(cs.stagione(0, { vivo: (x) => gv.vivo(x) }), null)
+  ;(p as unknown as { regole: () => Record<string, unknown> }).regole = () => ({ 'casate.vive.nascita': 1 })
+  assert.equal(cs.stagione(0, { vivo: (x) => gv.vivo(x) })!.nati, 0)
+})
