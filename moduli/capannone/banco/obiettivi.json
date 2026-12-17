@@ -1,8 +1,33 @@
 {
-  "spiegazione": "Obiettivi di tempo dei motori (proposta del 17/12/2026, approvata con il capannone), ricavati dai tempi di Nico del 16/12 (clic 0,1 s, azioni 0,2 s, sigillo d'attesa dopo 0,6 s) e dalla soglia «grosso» del registro delle lentezze (20 s). Si misurano sul pc2. «giorno» e «mese» sono 96 e 2880 scatti da 15 minuti: se il giro è più corto si stimano dal tempo medio dello scatto.",
+  "spiegazione": "Obiettivi di tempo dei motori (proposta del 17/12/2026, approvata con il capannone), ricavati dai tempi di Nico del 16/12 (clic 0,1 s, azioni 0,2 s, sigillo d'attesa dopo 0,6 s) e dalla soglia «grosso» del registro delle lentezze (20 s). Si misurano sul pc2. «giorno» e «mese» sono 96 e 2880 scatti da 15 minuti: se il giro è più corto si stimano dal tempo medio dello scatto. Salto di un giorno (Nico 17/12/2026 sera): l'obiettivo di 0,6 s vale per il singolo motore (giro «paese + motore»); con più motori insieme non c'è limite: si misura sempre, la prova resta verde e sopra 1,5 s scrive un avviso in esiti/da-ottimizzare.jsonl per mettere in lista un'ottimizzazione.",
   "obiettivi": [
-    { "voce": "scatto", "abitanti": 500, "misura": "p95", "ms": 50, "cosa": "uno scatto di 15 minuti al tavolo, villaggio da 500 PNG" },
-    { "voce": "giorno", "abitanti": 500, "ms": 600, "cosa": "saltare un giorno, prima che compaia il sigillo d'attesa" },
-    { "voce": "mese", "abitanti": 500, "ms": 20000, "cosa": "saltare un mese, entro la soglia «grosso» del registro delle lentezze" }
+    {
+      "voce": "scatto",
+      "abitanti": 500,
+      "misura": "p95",
+      "ms": 50,
+      "cosa": "uno scatto di 15 minuti al tavolo, villaggio da 500 PNG"
+    },
+    {
+      "voce": "giorno",
+      "abitanti": 500,
+      "ms": 600,
+      "cosa": "saltare un giorno, prima che compaia il sigillo d'attesa",
+      "giro": "un-motore"
+    },
+    {
+      "voce": "giorno",
+      "abitanti": 500,
+      "ms": 1500,
+      "giro": "insieme",
+      "avviso": true,
+      "cosa": "saltare un giorno con più motori insieme: nessun limite, sopra 1,5 s un avviso da ottimizzare"
+    },
+    {
+      "voce": "mese",
+      "abitanti": 500,
+      "ms": 20000,
+      "cosa": "saltare un mese, entro la soglia «grosso» del registro delle lentezze"
+    }
   ]
 }
