@@ -1,4 +1,4 @@
-// LA POLITICA SUL BANCO (tappe 1-3: fazioni, membri, governi e successioni, casate). Dallo scenario nascono il governo
+// LA POLITICA SUL BANCO (tappe 1-4, con l'influenza sulle aree: fazioni, membri, governi e successioni, casate). Dallo scenario nascono il governo
 // del villaggio, una gilda per mestiere, le casate (generate dal motore con le famiglie più grandi, avi compresi) e una
 // banda segreta, coi ranghi tirati dal seme. Ogni settimana un matrimonio fra due casate, ogni giorno un avo aperto.
 // I fatti fra persone li scrive il paese di prova (banco/motori/paese.ts, il carico comune) sul giornale condiviso del
@@ -16,6 +16,7 @@ import type { Giornale } from '../../motori/giornale/giornale.ts'
 import { Politica, iscriviPolitica } from '../../motori/politica/politica.ts'
 import { Governi } from '../../motori/politica/governi.ts'
 import { Casate } from '../../motori/politica/casate.ts'
+import { Influenza } from '../../motori/politica/influenza.ts'
 import { gradinoDi } from '../../motori/relazioni/relazioni.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { FIRMA_PAESE } from './paese.ts'
@@ -38,6 +39,11 @@ export function motorePolitica(): MotoreBanco {
   let p: Politica | null = null
   let gv: Governi | null = null
   let cs: Casate | null = null
+  let inf: Influenza | null = null
+  let ultimoSpostamento: string | null = null
+  const AREE = ['A-VILLAGGIO', 'A-Q1', 'A-Q2', 'A-Q3', 'A-Q4']
+  const MADRE: Record<string, string> = { 'A-Q1': 'A-VILLAGGIO', 'A-Q2': 'A-VILLAGGIO', 'A-Q3': 'A-VILLAGGIO', 'A-Q4': 'A-Q3' }
+  const stati: Record<string, number> = {}
   let matrimoni = 0, aperti = 0, nati = 0, vecchi = 0, decise = 0
   let ultimaMorte: string | null = null
   let morti = 0, scomparsi = 0, confermate = 0, scartate = 0
@@ -62,7 +68,7 @@ export function motorePolitica(): MotoreBanco {
   return {
     id: 'politica', nome: 'Politica e fazioni',
     prepara(ctx, mondo, seme) {
-      cs?.chiudi(); gv?.chiudi(); p?.chiudi(); smetti?.()
+      inf?.chiudi(); cs?.chiudi(); gv?.chiudi(); p?.chiudi(); smetti?.()
       if (!mondo.giornale) throw new Error('La politica legge il giornale condiviso del giro (mondo.giornale)')
       iscriviPolitica()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'politica' }).valori
@@ -78,6 +84,9 @@ export function motorePolitica(): MotoreBanco {
         legatoAStoria: (x) => legati.has(x), trama: (x) => (legati.has(x) ? [`N-${x}`] : []), stima: (da, verso) => figlio(seme, `${da}>${verso}`) % 101 - 50,
         linea: (x) => cs!.linea(x), erede: (fz, morto, vivo) => cs!.erede(fz, morto, vivo),
       })
+      inf = new Influenza(p, { padre: (a) => MADRE[a] ?? null })
+      ultimoSpostamento = null
+      for (const k of Object.keys(stati)) delete stati[k]
       cs = new Casate(p, { seme, parole: PAROLE, rangoCariche: (x) => (gv!.caricheDi(x).length ? 8 : 0) })
       matrimoni = 0; aperti = 0; nati = 0; vecchi = 0; decise = 0
       morti = 0; scomparsi = 0; confermate = 0; scartate = 0
@@ -122,6 +131,9 @@ export function motorePolitica(): MotoreBanco {
       pol().fonda({ codice: 'FZ-BANDA', nome: 'La Mano', tipo: 'banda', segretezza: 'segreta' }, 0, 'banco')
       const banda = [...new Set(Array.from({ length: Math.max(2, Math.round(persone.length * 0.03)) }, () => persone[r.intero(0, persone.length - 1)]))]
       metti('FZ-BANDA', banda, banda[0])
+      // l'influenza di partenza: il consiglio governa il villaggio (quartieri ereditati), la casata del feudo il feudo
+      inf.semina('A-VILLAGGIO', pol().fazioni().filter((f) => f.codice !== 'FZ-GOV').map((f) => ({ fazione: f.codice })).concat([{ fazione: 'FZ-GOV', governa: true } as { fazione: string; governa?: boolean }]), 0, seme, 'banco')
+      inf.semina(`feudo-${feudo}`, [{ fazione: feudo, governa: true }, { fazione: 'FZ-BANDA' }], 0, seme, 'banco')
     },
     scatto(_ctx, s) {
       const pp = pol(), gg = g!
@@ -179,6 +191,16 @@ export function motorePolitica(): MotoreBanco {
         const pc = cc.proposte()[0]
         if (pc) { if (d.numero() < 0.33) cc.scarta(pc.codice, s.a); else cc.conferma(pc.codice, s.a); decise++ }
       }
+      // l'influenza: ogni giorno l'esito di una «quest» sposta una fazione in un'area, ogni tre giorni se ne annulla uno,
+      // ogni settimana il master fissa a mano un quartiere (lo stacca); poi si legge chi controlla ogni area, come al tavolo
+      const ii = inf!
+      if (s.numero % 96 === 50) {
+        const fz = d.scegli(fazioni), area = d.scegli(AREE)
+        ultimoSpostamento = ii.sposta(fz, area, d.intero(-8, 8) || 1, s.a, { origine: 'banco', motivo: 'esito di prova' }).codice
+      }
+      if (s.numero % 288 === 60 && ultimoSpostamento && !gg.fatto(ultimoSpostamento)?.annullato) { gg.annulla(ultimoSpostamento, 'prova dell\'Annulla'); ultimoSpostamento = null }
+      if (s.numero % 672 === 500) ii.imposta(d.scegli(fazioni), d.scegli(AREE.slice(1)), d.intero(20, 90), s.a, { origine: 'master', motivo: 'mano del master' })
+      for (const a of [...AREE, ...gv!.aree().filter((x) => x.startsWith('feudo-'))]) { const c = ii.controllo(a); stati[c.stato] = (stati[c.stato] ?? 0) + 1 }
       if (s.numero % 480 === 70 && ultimaMorte && !gg.fatto(ultimaMorte)?.annullato) { gg.annulla(ultimaMorte, 'prova dell\'Annulla della morte'); ultimaMorte = null }
       if (s.numero % 96 === 20) {
         if (uscita && !gg.fatto(uscita.fatto.codice)?.annullato) gg.annulla(uscita.fatto.codice, 'prova dell\'Annulla')
@@ -262,6 +284,22 @@ export function motorePolitica(): MotoreBanco {
         for (const c of cs!.casate()) { const capo = pol().capo(c.codice); if (!capo) continue; const l = cs!.linea(capo.persona); const s = l.find((x) => cs!.ramo(x)?.storico); if (s) return `${c.codice}: l'avo ${s} è nella linea di successione` }
         return null
       } },
+      { id: 'influenza-in-scala', famiglia: 'confini', controlla: () => {
+        for (const a of AREE) for (const x of inf!.influenze(a)) if (x.valore < 0 || x.valore > 100) return `${x.fazione} in ${a}: influenza ${x.valore}`
+        return null
+      } },
+      { id: 'controllo-coerente', famiglia: 'coerenza', controlla: () => {
+        const v = pol().regoleDi('')
+        for (const a of AREE) {
+          const c = inf!.controllo(a), [x, y] = inf!.influenze(a)
+          if (c.stato === 'controllata' && (c.fazione !== x.fazione || x.valore <= Number(v['influenza.soglia'] ?? 50) || x.valore - (y?.valore ?? 0) < Number(v['influenza.margine'] ?? 15))) return `${a} controllata da ${c.fazione} senza soglia o margine`
+        }
+        return null
+      } },
+      { id: 'quartieri-ereditano', famiglia: 'coerenza', controlla: () => {
+        for (const [a, madre] of Object.entries(MADRE)) for (const x of inf!.influenze(a)) if (!x.propria && x.valore !== inf!.valore(x.fazione, madre)) return `${x.fazione} in ${a}: ${x.valore}, ma in ${madre} ${inf!.valore(x.fazione, madre)}`
+        return null
+      } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
         const e = g!.errori()
         return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
@@ -271,6 +309,7 @@ export function motorePolitica(): MotoreBanco {
       const pp = pol()
       const righe = pp.fazioni().map((f) => `${f.codice}:${pp.membri(f.codice).map((m) => `${m.persona}=${m.rango}`).join(',')}:${persone.slice(0, 5).map((x) => pp.stimaVerso(f.codice, x, adesso).punti).join(',')}`)
       for (const c of cs!.casate()) righe.push(`${c.codice}:${c.nome}:${c.titolo}:${cs!.albero(c.codice).map((r) => `${r.persona}@${r.nato}`).join(',')}`)
+      for (const a of AREE) righe.push(`${a}:${inf!.influenze(a).map((x) => `${x.fazione}=${x.valore}`).join(',')}`)
       for (const a of gv!.aree()) righe.push(`${a}:${gv!.governo(a)!.fazione}:${gv!.cariche(a).map((t) => `${t.carica}=${t.persona}`).join(',')}`)
       return `${miei()}/${impronta(righe.join('|')).toString(16)}`
     },
@@ -278,8 +317,9 @@ export function motorePolitica(): MotoreBanco {
       const ranghi: Record<string, number> = {}
       for (const f of pol().fazioni()) for (const m of pol().membri(f.codice)) ranghi[m.rango] = (ranghi[m.rango] ?? 0) + 1
       return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length, fatti: miei() }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length },
-        casate: { quante: cs!.casate().length, maggiori: cs!.casate().filter((c) => c.rilievo === 'maggiore').length, persone: cs!.casate().reduce((n, c) => n + cs!.albero(c.codice).length, 0), matrimoni, aperti, nati, vecchi, decise, aperte: cs!.proposte().length } }
+        casate: { quante: cs!.casate().length, maggiori: cs!.casate().filter((c) => c.rilievo === 'maggiore').length, persone: cs!.casate().reduce((n, c) => n + cs!.albero(c.codice).length, 0), matrimoni, aperti, nati, vecchi, decise, aperte: cs!.proposte().length },
+        controllo: { ...stati } }
     },
-    fine() { cs?.chiudi(); cs = null; gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
+    fine() { inf?.chiudi(); inf = null; cs?.chiudi(); cs = null; gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
   }
 }
