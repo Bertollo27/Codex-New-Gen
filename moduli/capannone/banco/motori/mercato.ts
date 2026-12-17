@@ -124,16 +124,24 @@ export function motoreMercato(): MotoreBanco {
         if (ultimo) { mm.giornale.annulla(ultimo.codice, 'prova dell\'Annulla'); annullati.add(ultimo.codice) }
       }
     },
+    // Sonde a cadenza (SCHEDA, «Sonde sul banco»): i controlli leggeri a ogni scatto; scorte e prezzi nei limiti una
+    // volta all'ora di gioco (ogni 4 scatti); il conto degli scambi (legge tutto il giornale) e il mercato non vuoto una
+    // volta al giorno (ogni 96 scatti). Uno sbaglio si vede al più un giorno dopo, e i conti si sommano: non si perde.
     sonde: () => [
       { id: 'scorte-e-prezzi-nei-limiti', famiglia: 'confini', controlla: () => {
+        if (scattoN % 4 !== 0) return null
         for (const r of mer().scorte()) if (!(Number.isFinite(r.q) && r.q >= 0)) return `scorta di ${r.merce} a ${chiave(r.luogo)}: ${r.q}`
-        for (const k of CHIAVI) for (const merce of Object.keys(normali[k])) {
-          const f = mer().offerta(luoghi[k], merce, adesso).scorta?.fattore ?? 1
-          if (f < 0.5 - 1e-9 || f > 2 + 1e-9) return `fattore di prezzo di ${merce} a ${k}: ${f}`
+        for (const k of CHIAVI) {
+          const cx = mer().contesto(luoghi[k])
+          for (const merce of Object.keys(normali[k])) {
+            const f = mer().offerta(luoghi[k], merce, adesso, cx).scorta?.fattore ?? 1
+            if (f < 0.5 - 1e-9 || f > 2 + 1e-9) return `fattore di prezzo di ${merce} a ${k}: ${f}`
+          }
         }
         return null
       } },
       { id: 'scambi-contati-una-volta', famiglia: 'conservazione', controlla: () => {
+        if (scattoN % 96 !== 0) return null // conta tutto il giornale: i conti si sommano, basta una volta al giorno
         const c = mer().conti()
         if (c.scambi !== attesi) return `scambi da contare ${attesi} (${scrittiTot} suoi), visti dal mercato ${c.scambi}`
         if (c.tolti !== attesiTolti) return `scambi annullati ${attesiTolti}, tolti dal mercato ${c.tolti}`
@@ -145,9 +153,10 @@ export function motoreMercato(): MotoreBanco {
       { id: 'comprare-alza-il-prezzo', famiglia: 'coerenza', controlla: () => salite },
       { id: 'leggere-non-scrive', famiglia: 'coerenza', controlla: () => lettura },
       { id: 'mercato-non-vuoto', famiglia: 'derive', controlla: () => {
-        if (scattoN < 96 * 3) return null
+        if (scattoN < 96 * 3 || scattoN % 96 !== 0) return null
+        const cx = Object.fromEntries(CHIAVI.map((k) => [k, mer().contesto(luoghi[k])]))
         const grandi = CHIAVI.flatMap((k) => Object.entries(normali[k]).filter(([, n]) => n >= 5).map(([merce]) => [k, merce]))
-        const vuoti = grandi.filter(([k, merce]) => (mer().offerta(luoghi[k], merce, adesso).scorta?.scorta ?? 0) < 1)
+        const vuoti = grandi.filter(([k, merce]) => (mer().offerta(luoghi[k], merce, adesso, cx[k]).scorta?.scorta ?? 0) < 1)
         return grandi.length && vuoti.length / grandi.length > 0.5 ? `${vuoti.length} merci su ${grandi.length} esaurite dopo ${Math.floor(scattoN / 96)} giorni` : null
       } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {

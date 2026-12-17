@@ -111,6 +111,21 @@ Il costo non cresce con i PNG (dipende da merci e piazze).
 
 Resta, se servisse: gli scambi scritti da altri motori rileggono le regole del luogo a ogni fatto.
 
+## Sonde sul banco (cadenza, 17/12)
+
+Le sonde girano dopo ogni scatto, fuori dagli obiettivi, ma allungano il giro: sul pc2 quelle del mercato costavano
+81,5 s su un mese «tutto insieme» (container 55,5 s). Ora i controlli pesanti hanno una cadenza:
+
+| Sonda | Quando | Perché |
+|---|---|---|
+| `comprare-alza-il-prezzo`, `leggere-non-scrive`, `ascoltatori` | ogni scatto | leggono solo quello che lo scatto ha già annotato |
+| `scorte-e-prezzi-nei-limiti` | ogni ora di gioco (4 scatti) | legge tutte le scorte e l'offerta di ogni merce (contesto del luogo letto una volta) |
+| `scambi-contati-una-volta` | ogni giorno (96 scatti) | conta il giornale intero; i conti si sommano, quindi uno scambio perso o doppio si vede comunque |
+| `mercato-non-vuoto` | ogni giorno, dal 3° | è una deriva lenta |
+
+Costo container sul mese «tutto insieme» a 500 PNG: da 55,5 s a 0,8 s, sonde verdi. Uno sbaglio si vede al più un
+giorno dopo. Un giro più corto di un giorno controlla solo scorte e prezzi (ogni ora).
+
 ## Da decidere più avanti (Nico)
 
 - Mercato 3/3: accendere le scorte nella campagna, e da dove parte il Realistico (risorse e rotte, o scorte di un luogo).
