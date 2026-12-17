@@ -47,6 +47,8 @@ test('scrivere: i dati sbagliati non entrano e non lasciano mezzi fatti', () => 
   assert.deepEqual(g.conti(), { fatti: 0, annullati: 0, conoscenze: 0 })
   assert.throws(() => g.fatto('X-1'), /Codice di fatto/)
   assert.throws(() => g.impara('P-1', 'FT-7', 0, 'voci'), /sconosciuto/)
+  assert.throws(() => g.conosciuti(undefined as never), /persona non valido: undefined/)
+  assert.throws(() => g.conosce('P 1', 'FT-1'), /persona non valido/)
   g.chiudi()
 })
 
