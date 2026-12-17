@@ -22,6 +22,11 @@
 | Suono | `suono` | `suono` | `accordatore`, `compositore`, `direttore`, `regia` |
 | Mondo vivo | `mondo-vivo` | `vivo` | `effetti`, `recite` |
 
+Accanto ai distretti c'è il **capannone dei motori** (Nico 17/12/2026): `moduli/capannone/` sul ramo
+`distretto/capannone`, un ramo `cantiere/capannone-<motore>` per motore, prefisso `cap`. Lì nascono solo motori, subito
+nel back e senza demo, e ne escono dopo i quattro cancelli del banco di prova (test, funzionamento, misura,
+ottimizzazione); regole in `moduli/capannone/LEGGIMI.md`.
+
 Cartella del distretto `moduli/<distretto>/` sul ramo `distretto/<distretto>`; cantiere in
 `moduli/<distretto>/cantieri/<cantiere>/` sul ramo `cantiere/<distretto>-<cantiere>`. Importa asset, Revisione con i
 voti, le librerie, profili e Annulla, Situazione e Mano del master restano nel core. Censimento da cui nascono:

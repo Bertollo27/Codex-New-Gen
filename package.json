@@ -15,7 +15,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "build:3d": "vite build --config moduli/mondo-3d/client/vite.config.ts",
     "start:3d": "node --no-warnings moduli/mondo-3d/server/avvio.ts",
-    "test:3d": "node --test moduli/mondo-3d/test/*.test.ts"
+    "test:3d": "node --test moduli/mondo-3d/test/*.test.ts",
+    "banco": "node --no-warnings moduli/capannone/banco/avvio.ts"
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "5.3.1",

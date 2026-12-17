@@ -1,0 +1,76 @@
+// IL GIRO DEL MONDO del banco: fa nascere lo scenario, poi a ogni scatto fa passare il tempo dal core (tempo.scorri,
+// dalla porta) e fa agire i motori in ordine fisso, misurando ognuno; dopo ogni scatto legge le sonde. Non scrive
+// niente oltre alla campagna di prova: il rapporto lo scrive rapporto.ts.
+
+import { statSync } from 'node:fs'
+import { join } from 'node:path'
+import { chiama, type Contesto } from '../../../server/porta.ts'
+import type { MotoreBanco } from './motore.ts'
+import { nasce, type Ricetta } from './scenario.ts'
+import { codiceDelMondo, figlio, impronta } from './seme.ts'
+
+export interface Opzioni { dati: string; campagna: string; ricetta: Ricetta; seme: number; scatti: number; minuti?: number; motori: MotoreBanco[] }
+export interface Tempi { totale: number; medio: number; p95: number; massimo: number }
+export interface Problema { sonda: string; famiglia: string; scatto: number; problema: string }
+export interface Rapporto {
+  scenario: string; abitanti: number; seme: number; codiceMondo: string; scatti: number; minuti: number; motori: string[]
+  nascitaMs: number; scatto: Tempi; perMotore: Record<string, Tempi>
+  memoriaMB: { inizio: number; massima: number; fine: number }; pesoKB: number
+  problemi: Problema[]; impronta: string; distribuzioni: Record<string, Record<string, Record<string, number>>>
+}
+
+const MB = (b: number) => Math.round((b / 1_048_576) * 10) / 10
+const tempi = (v: number[]): Tempi => {
+  if (!v.length) return { totale: 0, medio: 0, p95: 0, massimo: 0 }
+  const o = [...v].sort((a, b) => a - b)
+  const r = (x: number) => Math.round(x * 100) / 100
+  const totale = v.reduce((a, b) => a + b, 0)
+  return { totale: r(totale), medio: r(totale / v.length), p95: r(o[Math.min(o.length - 1, Math.floor(o.length * 0.95))]), massimo: r(o.at(-1)!) }
+}
+function peso(dati: string, campagna: string): number {
+  const f = join(dati, 'campagne', `${campagna}.codex`)
+  let b = 0
+  for (const x of [f, `${f}-wal`]) { try { b += statSync(x).size } catch { /* il file -wal c'è solo a volte */ } }
+  return Math.round(b / 1024)
+}
+
+/** Un giro completo: nascita, scatti, sonde, misure. Al primo problema di una sonda il giro continua e lo annota. */
+export function gira(o: Opzioni): Rapporto {
+  const ctx: Contesto = { dati: o.dati }
+  const minuti = o.minuti ?? 15
+  const ids = o.motori.map((m) => m.id)
+  if (new Set(ids).size !== ids.length) throw new Error('Due motori con lo stesso id nel banco')
+  const mem0 = process.memoryUsage().heapUsed
+  let memMax = mem0
+  const t0 = performance.now()
+  const mondo = nasce(ctx, o.campagna, o.ricetta, o.seme)
+  for (const m of o.motori) m.prepara(ctx, mondo, figlio(o.seme, `motore/${m.id}`))
+  const nascitaMs = Math.round(performance.now() - t0)
+  const perScatto: number[] = []
+  const per: Record<string, number[]> = { tempo: [], ...Object.fromEntries(ids.map((id) => [id, []])) }
+  const problemi: Problema[] = []
+  for (let n = 1; n <= o.scatti; n++) {
+    const inizio = performance.now()
+    const p = chiama<{ da: { minuti: number }; a: { minuti: number } }>(ctx, 'tempo.scorri', { campagna: o.campagna, minuti, genere: 'libero', motivo: 'banco' })
+    per.tempo.push(performance.now() - inizio)
+    for (const m of o.motori) {
+      const t = performance.now()
+      m.scatto(ctx, { numero: n, da: p.da.minuti, a: p.a.minuti })
+      per[m.id].push(performance.now() - t)
+    }
+    perScatto.push(performance.now() - inizio)
+    for (const m of o.motori) for (const s of m.sonde()) {
+      const esito = s.controlla()
+      if (esito) problemi.push({ sonda: `${m.id}.${s.id}`, famiglia: s.famiglia, scatto: n, problema: esito })
+    }
+    if (n % 96 === 0 || n === o.scatti) memMax = Math.max(memMax, process.memoryUsage().heapUsed)
+  }
+  const stato = o.motori.map((m) => `${m.id}\n${m.stato()}`).join('\n')
+  return {
+    scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
+    nascitaMs, scatto: tempi(perScatto), perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
+    memoriaMB: { inizio: MB(mem0), massima: MB(memMax), fine: MB(process.memoryUsage().heapUsed) }, pesoKB: peso(o.dati, o.campagna),
+    problemi, impronta: impronta(`${mondo.persone.map((x) => `${x.chiave}:${x.famiglia}:${x.mestiere}:${x.eta}`).join('|')}\n${stato}`).toString(16).padStart(8, '0'),
+    distribuzioni: Object.fromEntries(o.motori.filter((m) => m.distribuzioni).map((m) => [m.id, m.distribuzioni!()])),
+  }
+}
