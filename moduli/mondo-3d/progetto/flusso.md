@@ -8,6 +8,12 @@ https://claude.ai/artifact/WV4ohNTDU5CLeFrLGnMzkd
 Approvato in linea di massima da Nico il 16/12/2026. Passi nuovi, tolti o riordinati solo col suo sì. Ogni passo è
 descritto in un posto solo: nel flusso del suo cantiere, oppure qui se è comune o del core.
 
+**Foto dal modello (Nico 17/12/2026).** Dopo la scena dell'osteria e la mappa giocabile ricavate dal 3D («il livello
+grafico è altissimo così, non servono ulteriori cotture»): niente cottura in anticipo né pittura. Si lavora
+direttamente su modelli e materiali (texture generiche per materiale, specifiche per un pezzo solo quando serve);
+l'editor si concentra sul creare bei pezzi, che poi si animano e si fotografano direttamente sul modello, con luci
+ambientali vere nella scena. F30 diventa «Foto dal modello»; F31, F33 e F36 sono tolti.
+
 ## Legenda: chi opera
 
 | Chi opera | Quando | Segno |
@@ -48,18 +54,15 @@ flowchart LR
     F21["F21 · Limiti dei giunti"]:::insieme
     F29["F29 · Chi c'è e cosa fa"]:::codex
     F32["F32 · Fotogrammi delle figure"]:::codex
-    F36["F36 · Figurina dipinta"]:::codex
     F41["F41 · Figure in movimento"]:::codex
   end
   subgraph C_cottura["Cantiere Cottura e camera"]
     F26["F26 · Progetto grezzo"]:::insieme
     F27["F27 · Arredo da ricette"]:::codex
     F28["F28 · Variante del luogo"]:::codex
-    F30["F30 · Cottura del luogo"]:::codex
-    F31["F31 · Cottura per variante"]:::codex
+    F30["F30 · Foto dal modello"]:::codex
     F43["F43 · Compressione e livelli di dettaglio"]:::codex
     F44["F44 · Mappa dei passaggi"]:::codex
-    F33["F33 · Pittura dello sfondo"]:::codex
     F34["F34 · Aiuti del rilievo"]:::insieme
   end
   subgraph D["Distretto (comune)"]
@@ -117,23 +120,19 @@ flowchart LR
   F28 -- "variante attiva" --> F30
   F26 -- "progetto" --> F30
   F29 -- "chi e cosa fa" --> F32
-  F30 -- "cottura" --> F31
   F30 -- "scena glTF" --> F43
   F43 -- "scena leggera a livelli" --> F37
   F43 -- "scena leggera a livelli" --> F38
   F30 -- "scena e ostacoli" --> F44
   F44 -- "strade e ostacoli" --> F41
-  F30 -- "colore + maschere" --> F33
-  F31 -- "varianti" --> F33
-  F33 -- "sfondo dipinto" --> F34
-  F32 -- "fotogrammi" --> F36
-  F33 -- "sfondo" --> F37
+  F30 -- "foto + maschere" --> F37
+  F30 -- "foto" --> F34
+  F32 -- "fotogrammi" --> F41
   F34 -- "rilievo leggibile" --> F37
-  F31 -- "piastrelle" --> F38
+  F30 -- "foto a piastrelle" --> F38
   F38 -- "tasselli" --> F39
   F37 -- "sfondo + profondità" --> F40
   F35 -- "veli" --> F40
-  F36 -- "figurine" --> F41
   F41 -- "figure" --> F40
   classDef utente fill:#e2a72e,stroke:#e2a72e,color:#1b1508
   classDef insieme fill:#e2a72e,stroke:#111,stroke-width:3px,color:#1b1508
@@ -175,13 +174,13 @@ flowchart LR
 | F27 | Arredo da ricette (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
 | F28 | Variante del luogo (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
 | F29 | Chi c'è e cosa fa (creature) | cantiere `creature` (`cantieri/creature/progetto/flusso.md`) |
-| F30 | Cottura del luogo (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
-| F31 | Cottura per variante (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
+| F30 | Foto dal modello (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
+| F31 | Cottura per variante (ambienti) | tolto (Nico 17/12/2026: foto dal modello, niente cottura né pittura) |
 | F32 | Fotogrammi delle figure (creature) | cantiere `creature` (`cantieri/creature/progetto/flusso.md`) |
-| F33 | Pittura dello sfondo (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
+| F33 | Pittura dello sfondo (ambienti) | tolto (Nico 17/12/2026: foto dal modello, niente cottura né pittura) |
 | F34 | Aiuti del rilievo (ambienti) | cantiere `cottura` (`cantieri/cottura/progetto/flusso.md`) |
 | F35 | Veli del momento (comune) | qui sotto |
-| F36 | Figurina dipinta (creature) | cantiere `creature` (`cantieri/creature/progetto/flusso.md`) |
+| F36 | Figurina dipinta (creature) | tolto (Nico 17/12/2026: foto dal modello, niente cottura né pittura) |
 | F37 | Luogo (BM) (ambienti) | qui sotto |
 | F38 | Zona (ambienti) | qui sotto |
 | F39 | Atlante (ambienti) | qui sotto |
@@ -200,8 +199,8 @@ altri: Luogo, Zona e Atlante li usa il distretto Mappe, il Tavolo il core. Stato
 | F10 | 2 · Analisi tecnica 3D (comune) | 2 · Accoglienza (5 passi RV8) | L'unico passo che cambia per tipo di asset. Per il 3D controlla misure vere, una parte per slot di materiale, mesh chiuse; per le creature ossa e scala. Il passo del kit (2 m) contro la casella (1,5 m); Colori in un atlante unico = fuori. | F1 (ricetta + campioni); F2 (sagoma .py); F5 (scheletro e pezzi); F6 (clip); F9 (asset con credito) | F11 (dati tecnici) | Codex: Il Codex misura il modello e lo scarta o lo accetta con regole fisse. | in corso | in prova sul pc2 | Completare la libreria dei materiali 3D |
 | F23 | Magazzino D:\NG-3D (comune) | 4 · Libreria (anagrafe e magazzino) | Programmi, manichini, movimenti e vestiti davvero usati, ognuno in un posto solo. Codici suoi: PRG, MAN, MOV, VES…; Entra solo ciò che Nico chiede o che si usa davvero; Vedi domanda 1: due indici. | F21 (manichino con limiti) | F30 (file .blend/.glb); F32 (manichino, clip) | Codex: Il Codex copia e cataloga i file usati davvero. | in corso | in prova sul pc2 | Ordinare la libreria 3D di NG su D |
 | F35 | Veli del momento (comune) | 7 · Pittura e veli (lo stile) | Non si cuociono: sono veli leggeri messi al Tavolo sopra lo sfondo. L'ora è solo un velo di colore (Nico 04/12). | — | F40 (veli) | Codex: Ora, meteo e luce arrivano dai motori; il master li cambia dal pannello Situazione. | da fare | approvato | Progettare le BM costruite in 3D |
-| F37 | Luogo (BM) (ambienti) | 8 · Uso (nel programma) | La mappa dove si gioca: sfondo cotto, tetto da togliere, entità sopra. | F33 (sfondo); F34 (rilievo leggibile); F43 (scena leggera a livelli) | F40 (sfondo + profondità) | Codex: Il Codex compone il Luogo dalle cotture. | da fare | di massima | Progettare le BM costruite in 3D |
-| F38 | Zona (ambienti) | 8 · Uso (nel programma) | Più luoghi insieme, cotti a piastrelle con meno pixel per metro. | F31 (piastrelle) | F39 (tasselli) | Codex: Il Codex compone la Zona a piastrelle. | da fare | di massima | Progettare le BM costruite in 3D |
+| F37 | Luogo (BM) (ambienti) | 8 · Uso (nel programma) | La mappa dove si gioca: foto dal modello, tetto da togliere, entità sopra. | F30 (foto + maschere); F34 (rilievo leggibile); F43 (scena leggera a livelli) | F40 (sfondo + profondità) | Codex: Il Codex compone il Luogo dalle foto del modello. | da fare | di massima | Progettare le BM costruite in 3D |
+| F38 | Zona (ambienti) | 8 · Uso (nel programma) | Più luoghi insieme, fotografati a piastrelle con meno pixel per metro. | F30 (foto a piastrelle) | F39 (tasselli) | Codex: Il Codex compone la Zona a piastrelle. | da fare | di massima | Progettare le BM costruite in 3D |
 | F39 | Atlante (ambienti) | 8 · Uso (nel programma) | Il mondo intero non si cuoce: si materializza a tasselli dove si gioca. | F38 (tasselli) | — | Codex: Il Codex materializza i tasselli dove si gioca. | da fare | di massima | Flusso 3D (questo cantiere) |
 | F40 | Tavolo (comune) | 8 · Uso (nel programma) | Tutto insieme, veloce, col master che può ritoccare qualunque cosa: veloce per un momento, o permanente. Occlusione con la profondità, buco nel tetto; Cambio stagione = cambio variante, senza ricuocere. | F37 (sfondo + profondità); F35 (veli); F41 (figure) | — | Utente + Codex: Il Codex tiene tutto in movimento; il master vede e può tutto, veloce o permanente. | da fare | di massima | Progettare le BM costruite in 3D |
 
@@ -226,11 +225,11 @@ Stanno nel core (librerie, accoglienza, anagrafe): il distretto li usa e non li 
 | Ruoli per parte col materiale | Ogni parte si veste da sola. | F2, F4, F42, F14 | F27, F30 |
 | Codice fisso e tag a liste chiuse | Chiamate dirette, niente ricerche. | F11, F12, F42, F22 | F27, F24 |
 | Dove ed esclusioni | Ceto, ordine, condizione: niente pezzi fuori posto. | F14, F18 | F27, F28 |
-| Stati delle entità | Integro, sbilenco, rovesciato. | F14 | F40, F36 |
-| Varianti di stagione e condizione | Il luogo cambia col tempo. | F15 | F28, F31, F40 |
+| Stati delle entità | Integro, sbilenco, rovesciato. | F14 | F40, F41 |
+| Varianti di stagione e condizione | Il luogo cambia col tempo. | F15 | F28, F30, F40 |
 | Strato: sfondo o entità | Cosa si muove resta slegato. | F16 | F30, F40 |
-| Leggibile a 80° | Rilievo e salti netti dall'alto. | F17, F19 | F33, F34 |
-| Tempo di cottura noto | Per decidere cosa cuocere prima. | F30, F43 | F31, F38 |
+| Leggibile a 80° | Rilievo e salti netti dall'alto. | F17, F19 | F30, F34 |
+| Tempo della foto noto | Per decidere cosa fotografare prima. | F30, F43 | F38 |
 | Licenza e credito | Vendibile, con i crediti giusti. | F9, F22 | F24 |
 | Posti d'uso e ostacoli | Dove ci si siede e dove non si passa. | F14 | F29, F44, F41 |
 | Ossa e scala comuni | Ogni corpo, vestito e clip si incastra. | F5, F6, F20, F21 | F32, F41 |
