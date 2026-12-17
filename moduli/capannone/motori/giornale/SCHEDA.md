@@ -48,6 +48,15 @@ WAL ogni 4000 pagine arrivavano raffiche di giorni da 1,3 a 3,3 s (giorni 21-27)
 16,6 MB visto sul pc2 era la sua dimensione massima, che SQLite non accorcia da solo: nessun lettore bloccato. Resta da
 guardare la crescita del giorno con la storia (sul pc2 da 225 a 680 ms in un mese).
 
+Ottimizzazione 3 (17/12, giro «tutto insieme» del Collaudo sul pc2: il paese passava da 154 a 509 ms al giorno). Causa:
+ogni fatto aggiunge righe per persona sparse in tutto l'indice per persona, quindi ogni scrittura sporca pagine diverse
+e il checkpoint del WAL (con la sua attesa del disco) riscrive pagine sempre più sparpagliate man mano che l'archivio
+cresce (con la scrittura sul disco spenta, solo per prova, la crescita spariva). Ora le righe per persona entrano in
+una tabella piccola di «nuove» e ogni `TRAVASO` righe (8192, circa un giorno di un paese da 500) passano all'archivio
+in un colpo solo, ordinate per persona e tempo; le letture guardano tutte e due insieme. API e impronta del giro
+invariate. Container, paese da solo: 3,8 → 2,0 s al mese, giorno 51→145 diventa 56→74 ms; giro intero: paese 4,4 →
+2,5 s, mese 16,2 → 14,0 s.
+
 ## Fatti lievi sbiaditi: si riassumono
 
 Deciso da Nico il 17/12/2026 (card «Cosa facciamo dei fatti lievi già sbiaditi nel giornale?», risposta
