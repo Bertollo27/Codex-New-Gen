@@ -353,3 +353,46 @@ test('la piantina casuale di ottobre: stanze, porte, ingresso e finestre; le sta
   pi = await esegui(c, 'mappe.edificio.pianta', { id: e.id }) as PiantaBM
   assert.equal(pi.condizione, 'diroccato')
 })
+
+import type { LuogoBM } from '../condiviso/luogo.ts' // editor del Luogo (demo approvata da Nico il 17/12/2026)
+const luogo = (c: Banco, nome: string, dati?: unknown) => esegui(c, nome, dati ?? null) as Promise<LuogoBM>, el = (L: LuogoBM, id: string) => L.elementi.find((e) => e.id === id)!
+
+test("luogo: tre piani, quattro blocchi, richieste; porta al muro, scala col suo arrivo, stanza senza ingresso, Annulla", async () => {
+  const c = nuovo(); let L = await luogo(c, 'mappe.luogo.leggi')
+  assert.deepEqual([L.piani.map((p) => p.id), L.blocchi.map((b) => b.id), L.blocchi[0].stato, L.metriCasella], [['primo', 'terra', 'cantina'], ['pianta', 'arredo', 'resa', 'aggancio'], 'ok', 1.5])
+  assert.deepEqual(L.richieste.map((r) => r.stato), ['posata', 'posare', 'incongrua', 'dubbio'])
+  L = await luogo(c, 'mappe.luogo.crea', { cosa: 'porta', piano: 'terra', x: 10.2, y: 8.8 }); const p = el(L, L.nuovi![0])
+  assert.deepEqual([p.x, p.y, p.ang], [10, 9, 0]); await assert.rejects(() => esegui(c, 'mappe.luogo.crea', { cosa: 'porta', piano: 'terra', x: 19.6, y: 14.6 }), /muro/)
+  L = await luogo(c, 'mappe.luogo.crea', { cosa: 'passaggio', piano: 'terra', x: 6.3, y: 3.2, tipo: 'scala' })
+  assert.deepEqual(L.nuovi!.map((id) => el(L, id).piano), ['terra', 'primo']); await assert.rejects(() => esegui(c, 'mappe.luogo.crea', { cosa: 'passaggio', piano: 'primo', x: 3, y: 3, tipo: 'scala' }), /piano sopra/)
+  L = await luogo(c, 'mappe.luogo.crea', { cosa: 'stanza', piano: 'terra', x: 20.2, y: 1, w: 3, h: 3.1 }); const s = el(L, L.nuovi![0])
+  assert.deepEqual(s.punti, [[20, 1], [23, 1], [23, 4], [20, 4]]); assert.ok(L.controlli.some((x) => x.id === s.id && /ingresso/.test(x.testo)) && L.blocchi[0].stato === 'manca')
+  assert.ok(!(await luogo(c, 'mappe.luogo.annulla')).elementi.some((e) => e.id === s.id))
+})
+
+test('luogo: la stanza spostata porta il contenuto; ruota, duplica, gruppo; arredo coi profili, Fissa e ↺', async () => {
+  const c = nuovo(), conta = (L: LuogoBM) => L.elementi.filter((e) => e.origine === 'arredo').length
+  let L = await luogo(c, 'mappe.luogo.sposta', { ids: ['s-sala'], dx: 0, dy: -.5 })
+  assert.deepEqual([el(L, 'o-banc').y, el(L, 'n1').y, el(L, 'f1').y], [7, 4.5, .5])
+  assert.equal(el(await luogo(c, 'mappe.luogo.ruota', { ids: ['o-banc'] }), 'o-banc').rot, 90)
+  L = await luogo(c, 'mappe.luogo.duplica', { ids: ['l1'] }); L = await luogo(c, 'mappe.luogo.raggruppa', { ids: ['l1', L.nuovi![0]] })
+  const g = el(L, 'l1').gruppo; assert.ok(g); assert.ok(!(await luogo(c, 'mappe.luogo.togli', { ids: ['l1'] })).elementi.some((e) => e.gruppo === g), 'il gruppo si toglie intero')
+  const comune = conta(L); L = await luogo(c, 'mappe.luogo.imposta', { arredo: 0 })
+  assert.ok(conta(L) < comune && L.impostazioni.livelli.arredo === 'campagna')
+  L = await luogo(c, 'mappe.luogo.fissa', { stanza: 's-cuc', fissa: true }); const cucina = L.elementi.filter((e) => e.stanza === 's-cuc')
+  assert.ok(cucina.length && cucina.every((e) => e.mano && !e.auto))
+  assert.equal((await luogo(c, 'mappe.luogo.imposta', { arredo: 2 })).elementi.filter((e) => e.stanza === 's-cuc').length, cucina.length, 'la stanza fissata non cambia')
+  assert.ok(!(await luogo(c, 'mappe.luogo.torna', { id: cucina[0].id })).elementi.some((e) => e.id === cucina[0].id))
+})
+
+test('luogo: richieste delle quest (posa, dove, correggi; mai fuso), modelli, piani, stile, resa e aggancio', async () => {
+  const c = nuovo(); let L = await luogo(c, 'mappe.luogo.crea', { cosa: 'oggetto', piano: 'primo', x: 3, y: 3, richiesta: 'r2' }); const cassa = el(L, L.nuovi![0])
+  assert.deepEqual([cassa.tipo, cassa.grado, cassa.legame, L.richieste[1].stato], ['cassa', 'stati', 'r2', 'posata'])
+  await assert.rejects(() => esegui(c, 'mappe.luogo.modifica', { id: cassa.id, campi: { grado: 'fuso' } }), /storia/)
+  L = await luogo(c, 'mappe.luogo.richiesta.correggi', { id: 'r3' }); assert.deepEqual([el(L, 'p6').tipo, L.richieste[2].stato], ['chiave', 'posata'])
+  assert.equal((await luogo(c, 'mappe.luogo.richiesta.dove', { id: 'r4', stanza: 's-c3' })).richieste[3].stato, 'posare')
+  L = await luogo(c, 'mappe.luogo.modello', { modello: 'Cripta' }); assert.deepEqual([L.piani.map((p) => p.nome), L.blocchi[0].stato], [['Piano terra', 'Cripta'], 'ok'])
+  L = await luogo(c, 'mappe.luogo.piano', { dove: 'su' }); assert.equal(L.piani[0].id, L.nuovi![0])
+  assert.equal((await luogo(c, 'mappe.luogo.imposta', { stile: 'ricco' })).elementi.find((e) => e.cosa === 'stanza')!.pavimento, 'pietra')
+  assert.equal((await luogo(c, 'mappe.luogo.componi')).blocchi[2].stato, 'ok');   await luogo(c, 'mappe.luogo.aggancio.proponi'); assert.equal((await luogo(c, 'mappe.luogo.aggancio', { rot: 90 })).blocchi[3].testo, '✓ lotto L2'); await assert.rejects(() => esegui(c, 'mappe.luogo.aggancio', { rot: 45 }), /90°/)
+})
