@@ -10,6 +10,7 @@ import { join } from 'node:path'
 import { Giornale } from '../motori/giornale/giornale.ts'
 import { Politica, valoriBase } from '../motori/politica/politica.ts'
 import { motorePolitica } from '../banco/motori/politica.ts'
+import { motorePaese } from '../banco/motori/paese.ts'
 import { SCALE } from '../banco/scenario.ts'
 import { gira } from '../banco/giro.ts'
 import type { FattoNuovo } from '../forme/fatti.ts'
@@ -120,7 +121,7 @@ test('giocatori: vedono solo le fazioni che conoscono, con la parola del gradino
 
 test('banco: sonde verdi e stesso stato a parità di seme', () => {
   let n = 0
-  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 200, motori: [motorePolitica()] })
+  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 200, motori: [motorePaese(), motorePolitica()] })
   const a = giro(5), b = giro(5), c = giro(6)
   assert.deepEqual(a.problemi, [])
   assert.equal(a.impronta, b.impronta)

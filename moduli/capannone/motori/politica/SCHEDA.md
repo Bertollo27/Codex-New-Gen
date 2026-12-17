@@ -98,6 +98,7 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | container | cosa sa calcolato, solo le righe che contano | 5,3 ms | 470 ms | 9,7 s |
 | pc2, SSD (Collaudo) | 809f1e3, come sopra | 26 ms | 3502 ms (rosso, giorno 15) | 31,6 s (rosso) |
 | container | tappa 2 + memoria delle coppie + letture come al tavolo | 4,6 ms | 326 ms | 7,6 s |
+| container | giro «paese + politica» sul giornale condiviso (politica da sola 3,6 s del mese) | 5,2 ms | 377 ms | 8,6 s |
 
 Ottimizzazioni: la fazione non scrive una conoscenza per fatto, la calcola; della persona stimata si leggono solo i
 fatti in cui ha agito (e i pochi generi «al contrario», come i ritocchi); una **memoria delle coppie** (fazione →
@@ -109,3 +110,9 @@ righe della tabella prima della PR 180 hanno il carico vecchio: il confronto col
 lettura a freddo per scatto resta, apposta. Il picco del giorno 15 sul pc2 non è ancora spiegato: la rimisura col
 massimo per motore dirà chi lo ha. Il costo che resta cresce piano con la storia (lettura a freddo e scritture del
 giornale).
+
+**Carico cambiato di nuovo dalla PR del paese comune** (dirigente, 17/12): i fatti fra persone non li scrive più il
+banco della politica ma il paese di prova (`banco/motori/paese.ts`, uno ogni 20 abitanti, più generi e testimoni) sul
+giornale condiviso del giro; la politica scrive solo i suoi fatti (fra fazioni, capi, uscite, morti). Il giro di misura è
+`--motori paese,politica` e il rapporto separa il tempo del paese da quello della politica. La lettura a freddo prende la
+vittima del primo fatto del paese nello scatto.
