@@ -15,6 +15,7 @@ import { EditorSuono } from './suono/EditorSuono.tsx'
 import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import { ImportaAsset } from './importa/ImportaAsset.tsx'
 import { EditorZone } from './zona/EditorZone.tsx'
+import { EditorLuogo } from './luogo/EditorLuogo.tsx'
 import { Comandi, Pannello, scorciatoie, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
 import type { Campagna, Pagina, Navigazione, Nota, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
@@ -92,6 +93,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
         {pagina?.tool === 'suono' && <EditorSuono avvisa={avvisa} />}
         {pagina?.tool === 'superfici' && <ImportaAsset libreria="superfici" avvisa={avvisa} />}
         {pagina?.tool === 'zone-bm' && <EditorZone avvisa={avvisa} />}
+        {pagina?.tool === 'luogo' && <EditorLuogo avvisa={avvisa} />}
         {pagina && !pagina.tool && <div className="ng-da-progettare">
           <small>{pagina.percorso.join(' › ')}</small>
           <h2>{pagina.nome}</h2>

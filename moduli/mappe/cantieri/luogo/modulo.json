@@ -2,15 +2,47 @@
   "nome": "luogo",
   "distretto": "mappe",
   "prefisso": "mappe",
-  "stato": "demo",
-  "adesso": "Blocchi approvati; tela comune con la Zona.",
+  "stato": "sviluppo",
+  "adesso": "Demo approvata (Nico 17/12): pagina e simulazioni nel programma, da provare sul pc2. Forme del Luogo nel core in attesa del sì di Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere del Luogo (BM dettagliata) del distretto Mappe.",
   "offre": {
-    "azioni": [],
+    "azioni": [
+      "mappe.luogo.leggi",
+      "mappe.luogo.pezzi",
+      "mappe.luogo.annulla",
+      "mappe.luogo.ricomincia",
+      "mappe.luogo.modello",
+      "mappe.luogo.crea",
+      "mappe.luogo.modifica",
+      "mappe.luogo.sposta",
+      "mappe.luogo.togli",
+      "mappe.luogo.ruota",
+      "mappe.luogo.specchia",
+      "mappe.luogo.duplica",
+      "mappe.luogo.raggruppa",
+      "mappe.luogo.torna",
+      "mappe.luogo.piano",
+      "mappe.luogo.arreda",
+      "mappe.luogo.fissa",
+      "mappe.luogo.imposta",
+      "mappe.luogo.componi",
+      "mappe.luogo.richiesta.dove",
+      "mappe.luogo.richiesta.correggi",
+      "mappe.luogo.aggancio",
+      "mappe.luogo.aggancio.proponi",
+      "mappe.luogo.ingresso"
+    ],
     "eventi": [],
     "codici": [],
-    "forme": []
+    "forme": [
+      "LuogoBM",
+      "ElementoLuogo",
+      "CosaLuogo",
+      "ControlloLuogo",
+      "RichiestaLuogo",
+      "BloccoLuogo"
+    ]
   },
   "usa": {
     "azioni": [],
@@ -31,6 +63,12 @@
       }
     }
   ],
-  "thread": [],
-  "collaudo": null
+  "thread": [
+    {
+      "titolo": "Progettare l'editor del Luogo di NG",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCCRJpBvbguhFN87Vg6P3DZA"
+    }
+  ],
+  "collaudo": null,
+  "specifica": "specs/013-editor-luogo/"
 }

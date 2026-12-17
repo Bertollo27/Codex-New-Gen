@@ -48,10 +48,10 @@ flowchart LR
 
 | Codice | Passo | Cosa fa | Riceve | Passa a | Chi opera | Stato | Dove | Thread |
 |---|---|---|---|---|---|---|---|---|
-| F10 | Pianta | Stanze, muri, porte e piani del luogo. | F7 (edificio → luogo); F14 (tela); F15 (strati) | F11 | Utente + Codex: Il Codex parte dall'edificio, il master disegna. | da fare | proposto, da approvare con la demo | da assegnare |
-| F11 | Arredo | Oggetti dal distretto Mondo 3D secondo ceto, ordine, condizione. | F10 | F12 | Codex: Il Codex arreda, il master ritocca. | da fare | proposto, da approvare con la demo | da assegnare |
-| F12 | Resa | Lo sfondo cotto del luogo (dal distretto Mondo 3D). | F11 | F13 | Codex: Automatica. | da fare | proposto, da approvare con la demo | da assegnare |
-| F13 | Aggancio | Punti e stanze agganciati a quest, scene e PNG. | F12; F16 (punto o stanza) | — | Utente + Codex: Il Codex propone, il master sceglie. | da fare | proposto, da approvare con la demo | da assegnare |
+| F10 | Pianta | Stanze, muri, porte e piani del luogo. | F7 (edificio → luogo); F14 (tela); F15 (strati) | F11 | Utente + Codex: Il Codex parte dall'edificio, il master disegna. | simulazioni | approvato con la demo (Nico 17/12) | Progettare l'editor del Luogo di NG |
+| F11 | Arredo | Oggetti dal distretto Mondo 3D secondo ceto, ordine, condizione. | F10 | F12 | Codex: Il Codex arreda, il master ritocca. | simulazioni | approvato con la demo (Nico 17/12) | Progettare l'editor del Luogo di NG |
+| F12 | Resa | Lo sfondo cotto del luogo (dal distretto Mondo 3D). | F11 | F13 | Codex: Automatica. | simulazioni | approvato con la demo (Nico 17/12) | Progettare l'editor del Luogo di NG |
+| F13 | Aggancio | Punti e stanze agganciati a quest, scene e PNG. | F12; F16 (punto o stanza) | — | Utente + Codex: Il Codex propone, il master sceglie. | simulazioni | approvato con la demo (Nico 17/12) | Progettare l'editor del Luogo di NG |
 
 ## Con chi scambia
 
