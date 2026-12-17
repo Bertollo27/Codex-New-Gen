@@ -35,15 +35,8 @@ Le librerie (F2-F6, F8-F10, F14, F16, F17, F19-F25) stanno nel core: si cambiano
 - 16/12/2026: si parte dagli strumenti di Iowa (uso libero, con credito); l'accordatore costruisce uno strumento alla volta.
 - 16/12/2026: tre livelli core > distretto > cantiere (CA7-CA9); Suono diventa distretto con quattro cantieri (accordatore, compositore e spartiti, direttore, regia). Chiude la D1.
 - 17/12/2026: Nico conferma la proposta della D1: una filiera unica del suono, con accordatore, compositore, direttore e regia come cantieri dello stesso distretto curati da thread diversi.
+- 17/12/2026 (card): D2 le capacità (F18) stanno dentro lo strumento (file SFZ) con un indice a codici fissi accanto; D3 ordine di lavoro accordatore → compositore → direttore → regia, il Tavolo per ultimo ma coi suoi requisiti validi da subito; D4 Correggi (F16) e le carte vere (F29) li prende chi cura la regia; D5 prefisso del distretto `suono`, da chiedere al core per `condiviso/prefissi.json` prima del primo codice.
 
 ## Decisioni in attesa
 
-- **D2. Dove stanno le capacità (F18).** Proposta: dentro lo strumento (file SFZ) con un indice a codici fissi accanto.
-  Una libreria a parte raddoppierebbe le revisioni.
-- **D3. Ordine di lavoro.** Proposta: accordatore (strumenti di Iowa e gli strumenti medievali che mancano), poi
-  compositore, poi direttore, poi regia; il Tavolo per ultimo, ma i suoi requisiti valgono da subito.
-- **D4. Effetti e brani clou.** Proposta: Correggi (F16) e le carte vere (F29) li prende chi cura la regia, senza un
-  cantiere apposta.
-- **D5. Prefisso del distretto.** Proposta: `suono`, lo stesso delle azioni simulate dell'editor del suono
-  (`client/src/simulazioni/suono.ts`), che a suo tempo entreranno qui. Va nell'elenco `condiviso/prefissi.json` (core)
-  prima del primo codice del distretto.
+Nessuna.
