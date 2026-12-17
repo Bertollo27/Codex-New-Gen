@@ -3,7 +3,7 @@
 // al massimo TEMPI.aggiornamentiAlSecondo volte al secondo. Gira solo con lo stile (niente ridisegno della pagina).
 import { useEffect, useRef, useState } from 'react'
 import { ascolta, leggi, lunghe, TEMPI } from './attesa.ts'
-import type { Attesa as StatoAttesa } from '../../condiviso/tipi.ts'
+import type { Attesa as StatoAttesa } from '../../condiviso/attesa.ts'
 
 function useAggiornato<T>(calcola: () => T): T {
   const [v, setV] = useState(calcola)
@@ -17,8 +17,10 @@ function useAggiornato<T>(calcola: () => T): T {
   return v
 }
 
-function Cerchio({ a, numero }: { a: Pick<StatoAttesa, 'avanzamento'>; numero: string }) {
-  return <span className="ng-attesa" role="status" aria-label="In caricamento" style={{ ['--p' as string]: a.avanzamento ?? 0 }}><span>{numero}</span></span>
+/** Ambra = ha superato la soglia d'avviso del suo tipo; il titolo dice cosa sta rallentando. Mai bloccante. */
+function Cerchio({ a, numero, lente = [] }: { a: Pick<StatoAttesa, 'avanzamento' | 'lenta'>; numero: string; lente?: string[] }) {
+  return <span className={a.lenta ? 'ng-attesa lenta' : 'ng-attesa'} role="status" aria-label={a.lenta ? 'Caricamento più lento del previsto' : 'In caricamento'}
+    title={a.lenta ? `Sta rallentando: ${lente.join(', ')}` : undefined} style={{ ['--p' as string]: a.avanzamento ?? 0 }}><span>{numero}</span></span>
 }
 
 /** Il sigillo di un pezzo: si mette dentro il pezzo (posizione relativa) col suo id d'attesa. */
@@ -31,7 +33,7 @@ export function Attesa({ id }: { id: string }) {
   }, [])
   const a = useAggiornato(() => leggi(id))
   const lunga = a && Date.now() - a.da >= TEMPI.indicatoreDopoMs
-  return <span ref={segno} className="ng-attesa-posto">{visibile && lunga && <Cerchio a={a} numero={a.posto ? String(a.posto) : '↓'} />}</span>
+  return <span ref={segno} className="ng-attesa-posto">{visibile && lunga && <Cerchio a={a} numero={a.posto ? String(a.posto) : a.lenta ? '!' : '↓'} lente={[a.cosa]} />}</span>
 }
 
 /** Il sigillo generale della testata: quante richieste aspettano da più della soglia. */
@@ -39,5 +41,6 @@ export function AttesaGenerale() {
   const tutte = useAggiornato(() => lunghe())
   if (!tutte.length) return null
   const noti = tutte.filter((a) => a.avanzamento !== null)
-  return <Cerchio a={{ avanzamento: noti.length ? noti.reduce((s, a) => s + (a.avanzamento ?? 0), 0) / noti.length : null }} numero={String(tutte.length)} />
+  const lente = tutte.filter((a) => a.lenta).map((a) => a.cosa)
+  return <Cerchio a={{ avanzamento: noti.length ? noti.reduce((s, a) => s + (a.avanzamento ?? 0), 0) / noti.length : null, lenta: lente.length > 0 }} numero={String(tutte.length)} lente={lente} />
 }

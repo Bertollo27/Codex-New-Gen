@@ -611,6 +611,9 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .ng-attesa::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid transparent; border-top-color: #c9952e; animation: ng-gira 1s linear infinite; }
 .ng-attesa > span { position: relative; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pannello); font-size: 11px; font-weight: 700; line-height: 1; }
 @keyframes ng-gira { to { transform: rotate(1turn); } }
+/* Oltre la soglia d'avviso del suo tipo il sigillo diventa ambra: avviso leggero, mai bloccante. */
+.ng-attesa.lenta { background: conic-gradient(#d08a1a calc(var(--p, 0) * 1turn), #fbe7c4 0); } /* significato: ambra = sta rallentando, uguale in ogni tema */
+.ng-attesa.lenta::before { border-top-color: #d08a1a; } /* significato: ambra = sta rallentando */
 @media (prefers-reduced-motion: reduce) { .ng-attesa::before { animation: none; border-right-color: #c9952e; } button:not(:disabled):active { transform: none; } }
 
 /* Kit comune: campi dentro i pannelli liberi, elenco dei livelli, regolazioni */
