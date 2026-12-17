@@ -595,3 +595,70 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .ng-livello { display: flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
 .ng-livello:hover, .ng-livello.scelto { background: var(--fondo); }
 .ng-regolazioni { min-width: 0; }
+
+/* ---------- editor del Luogo (Officina › Luogo) ---------- */
+.lg { position: absolute; inset: 0; --tuo: #d9822b; }
+.lg-tela { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #e9e4d8; cursor: default; }
+.lg-tela.pan { cursor: grabbing; }
+.lg-tela.stanza, .lg-tela.stanzaMano, .lg-tela.muro, .lg-tela.porta, .lg-tela.finestra, .lg-tela.scala, .lg-tela.botola, .lg-tela.terreno, .lg-tela.oggetto, .lg-tela.luce, .lg-tela.nota, .lg-tela.scegliendo { cursor: crosshair; }
+.lg-sotto path { fill: none; stroke: #7a6f5c; stroke-opacity: .25; stroke-width: .12; stroke-dasharray: .3 .2; }
+.lg-stanza { stroke: none; } .lg-stanza:hover { filter: brightness(.97); }
+.lg-muro-stanza { fill: none; stroke: #3a332b; stroke-linejoin: miter; }
+.lg-muro { fill: none; stroke: #3a332b; stroke-linecap: square; stroke-linejoin: miter; }
+.lg-acqua { fill: #6f9fbf; fill-opacity: .42; }
+.lg-varco { fill: #f8f4ea; }
+.lg-porta .lg-battente { fill: #8a5a2e; stroke: #3d2b1a; stroke-width: .04; } .lg-porta .lg-battente.chiave { fill: #5c3a1c; } .lg-porta .lg-battente.segreta { fill: #3a332b; stroke-dasharray: .1 .06; }
+.lg-porta .lg-anta { fill: none; stroke: #8a5a2e; stroke-width: .06; } .lg-porta .lg-vetro { stroke: #6f9fbf; stroke-width: .16; }
+.lg-passaggio rect, .lg-passaggio line, .lg-passaggio path { fill: #f3ede0; stroke: #3a332b; stroke-width: .05; } .lg-passaggio .lg-verso { fill: #3a332b; }
+.lg-passaggio.nascosto rect { stroke-dasharray: .12 .08; fill-opacity: .6; }
+.lg-oggetto .lg-forma { fill: #d9d2c3; stroke: #4a4036; stroke-width: .04; } .lg-oggetto.stati .lg-forma, .lg-oggetto.libero .lg-forma { fill: #ece4f2; }
+.lg-oggetto .lg-bordo { fill: none; stroke: transparent; } .lg-oggetto.auto .lg-bordo { stroke: #7a6f5c; stroke-opacity: .6; }
+.lg-oggetto.stati .lg-bordo { stroke: #8a4fb0; } .lg-oggetto.libero .lg-bordo { stroke: #b3861a; }
+.lg-pezzo-nome { fill: #2a2620; pointer-events: none; }
+.lg-luce circle { fill: #ffcf73; stroke: #8a5a2e; stroke-width: .05; }
+.lg-nota circle { fill: #2d6fa8; } .lg-nota text { fill: #fff; font-weight: 700; pointer-events: none; }
+.lg-nome { fill: #3a332b; paint-order: stroke; stroke: #fffdf8; stroke-width: .25em; font-weight: 600; pointer-events: none; }
+.lg-scelto { fill: none; stroke: #e08a2c; pointer-events: none; }
+.lg-maniglia { fill: #e08a2c; stroke: #fff; cursor: move; }
+.lg-bozza { fill: rgba(224,138,44,.12); stroke: #e08a2c; pointer-events: none; }
+.lg-barra { position: absolute; left: 100px; top: 8px; right: 400px; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lg-barra > button, .lg-gruppo, .lg-strati-ancora > button { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.lg-gruppo { display: inline-flex; } .lg-gruppo button { border-radius: 0; } .lg-gruppo button:first-child { border-radius: 6px 0 0 6px; } .lg-gruppo button:last-child { border-radius: 0 6px 6px 0; }
+.lg-barra .ng-ico, .lg-attrezzi .ng-ico, .lg-scelta .ng-ico, .lg-dado .ng-ico { font-size: 13px; vertical-align: middle; }
+.lg-strati-ancora { position: relative; }
+.lg-strati { position: absolute; top: calc(100% + 4px); left: 0; z-index: 8; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); min-width: 230px; }
+.lg-strati div { display: flex; align-items: center; gap: 4px; } .lg-strati span { flex: 1; font-size: 13px; }
+.lg-suggerimento { position: absolute; left: 50%; bottom: 50px; transform: translateX(-50%); margin: 0; z-index: 5; background: var(--inchiostro); color: var(--pannello); padding: 4px 10px; border-radius: 6px; font-size: 13px; pointer-events: none; }
+.lg-cartellino { position: absolute; left: 100px; bottom: 10px; z-index: 5; display: flex; gap: 12px; align-items: center; font-size: 13px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 4px 10px; }
+.lg-scala { display: inline-block; height: 6px; border: 2px solid var(--inchiostro); border-top: 0; }
+.lg-richieste { position: absolute; left: 100px; top: 52px; width: 290px; max-height: calc(100% - 110px); overflow: auto; z-index: 5; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.15); font-size: 13px; }
+.lg-richieste summary { padding: 8px 10px; font-weight: 700; cursor: pointer; } .lg-richieste summary small { font-weight: 400; color: var(--tenue); }
+.lg-richieste h4 { margin: 0; padding: 3px 10px; background: var(--fondo); color: var(--tenue); font-weight: 500; font-size: 12px; }
+.lg-richiesta { padding: 6px 10px; border-top: 1px solid var(--linea); display: flex; flex-direction: column; gap: 2px; } .lg-richiesta small { color: var(--tenue); }
+.lg-stato-req { font-size: 11px; border-radius: 4px; padding: 0 5px; border: 1px solid; margin-right: 4px; font-weight: 600; }
+.lg-stato-req.posare { color: #b0301e; } .lg-stato-req.incongrua { color: #b06a10; } .lg-stato-req.dubbio { color: #4a4fb0; } .lg-stato-req.posata { color: #2f7d4f; }
+.lg-riga { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lg-riga label { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.lg-pannello { position: absolute; right: 10px; top: 8px; bottom: 10px; width: 370px; z-index: 6; display: flex; flex-direction: column; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.lg-pannello.chiuso { bottom: auto; }
+.lg-blocchi { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--linea); }
+.lg-blocchi button { border: 0; border-radius: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 6px 2px; min-height: 48px; color: var(--inchiostro); }
+.lg-blocchi button[aria-pressed="true"] { background: color-mix(in srgb, var(--accento) 12%, transparent); color: var(--inchiostro); box-shadow: inset 0 -3px 0 var(--accento); }
+.lg-stato { font-size: 11px; color: var(--tenue); } .lg-stato.ok { color: #2f7d4f; } .lg-stato.manca { color: #b0301e; } .lg-stato .ng-ico { font-size: 10px; }
+.lg-corpo { flex: 1; overflow: auto; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.lg-corpo h3 { margin: 6px 0 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 6px; } .lg-corpo h3 small { font-weight: 400; color: var(--tenue); }
+.lg-dado { border-color: var(--accento); color: var(--accento); font-weight: 600; width: 100%; text-align: left; }
+.lg-attrezzi { display: flex; flex-wrap: wrap; gap: 4px; }
+.lg-aiuto { margin: 0; font-size: 12.5px; color: var(--tenue); } .lg-da-collegare { font-style: italic; }
+.lg-obbligato, .lg-libero { font-size: 11px; font-weight: 500; border-radius: 10px; padding: 0 7px; border: 1px solid var(--linea); color: var(--tenue); } .lg-obbligato { color: #b0301e; border-color: #b0301e; }
+.lg-lista { list-style: none; margin: 0; padding: 0; } .lg-lista li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--linea); font-size: 13px; }
+.lg-lista li small { color: var(--tenue); } .lg-lista li.errore span { color: #b0301e; } .lg-lista li.avviso span { color: #b06a10; }
+.lg-profilo { border-top: 1px solid var(--linea); padding-top: 4px; display: flex; flex-direction: column; gap: 6px; }
+.lg-livello { font-weight: 600; font-size: 12px; } .lg-livello.gioco { color: #8a8478; } .lg-livello.campagna { color: #2d6fa8; } .lg-livello.scheda { color: #2f7d4f; } .lg-livello.permanente, .lg-livello.veloce { color: #d9822b; }
+.lg-zona { width: 100%; border: 1px solid var(--linea); border-radius: 6px; background: #efe9dc; } .lg-lotto { cursor: pointer; }
+.lg-scelta { border-top: 2px solid var(--accento); padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+.lg-scelta h4 { margin: 0; display: flex; align-items: center; gap: 6px; } .lg-scelta textarea { min-height: 70px; font: inherit; }
+.lg-etic { font-size: 12px; border-radius: 20px; padding: 0 7px; border: 1px solid var(--linea); font-weight: 600; } .lg-etic.auto { color: var(--tenue); } .lg-etic.tuo { color: #fff; background: var(--tuo); border-color: var(--tuo); }
+@media (max-width: 900px) { .lg-richieste { display: none; } }
+@media (max-width: 720px) {
+  .lg-barra { right: 8px; } .lg-pannello { left: 8px; right: 8px; top: auto; height: 46%; width: auto; } .lg-cartellino { display: none; }
+}
