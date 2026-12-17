@@ -4,13 +4,12 @@
 // domanda proporzionata alle scorte normali (in media quanto il mercato recupera), legge il mercato come farebbe una
 // pagina, e ogni 6 ore si annulla l'ultimo scambio. Le sonde controllano scorte e prezzi nei limiti, che ogni fatto
 // «scambio» sia contato una volta sola, che leggere non scriva e che il mercato non resti vuoto.
-// Il banco del mercato ha un giornale suo (file a parte), così le sonde del giornale restano esatte quando i due motori
-// girano insieme; il giro «tutto insieme» (tappa 6) userà il giornale comune.
+// Il mercato scrive e legge sul giornale condiviso del giro (passo 6, «tutto insieme»): le sonde contano solo i fatti
+// scritti da lui (Giornale.conti('mercato')) e solo gli errori dei suoi ascoltatori.
 
-import { join } from 'node:path'
 import { chiama, type Contesto } from '../../../../server/porta.ts'
 import type { Merce } from '../../forme/mercato.ts'
-import { Giornale } from '../../motori/giornale/giornale.ts'
+import type { Giornale } from '../../motori/giornale/giornale.ts'
 import { Mercato, fileDelMercato } from '../../motori/mercato/mercato.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
@@ -47,9 +46,10 @@ export function motoreMercato(): MotoreBanco {
   return {
     id: 'mercato', nome: 'Mercato',
     prepara(c, mondo, seme) {
-      m?.chiudi(); g?.chiudi()
+      m?.chiudi()
       ctx = c
-      g = new Giornale(join(c.dati, 'capannone', `${mondo.campagna}-banco-mercato.db`))
+      if (!mondo.giornale) throw new Error('Il mercato legge il giornale condiviso del giro (mondo.giornale)')
+      g = mondo.giornale
       m = new Mercato(c, mondo.campagna, g, fileDelMercato(c.dati, mondo.campagna))
       d = dado(figlio(seme, 'compravendite'))
       persone = mondo.persone.map((p) => p.chiave)
@@ -101,7 +101,7 @@ export function motoreMercato(): MotoreBanco {
       letture += 2
       lettura = a !== b ? `due letture di fila a ${k} danno risposte diverse` : impr() !== prima ? `leggere il mercato a ${k} ha cambiato le scorte` : null
       if (s.numero % 24 === 0) {
-        const ultimo = mm.giornale.leggi({ generi: ['scambio'], limite: 1 })[0]
+        const ultimo = mm.giornale.leggi({ generi: ['scambio'], limite: 20 }).find((f) => f.da === 'mercato')
         if (ultimo) { mm.giornale.annulla(ultimo.codice, 'prova dell\'Annulla'); annullati.add(ultimo.codice) }
       }
     },
@@ -119,6 +119,8 @@ export function motoreMercato(): MotoreBanco {
         if (c.scambi !== scrittiTot) return `scambi scritti ${scrittiTot}, visti dal mercato ${c.scambi}`
         if (c.tolti !== annullati.size) return `scambi annullati ${annullati.size}, tolti dal mercato ${c.tolti}`
         if (c.annotati) return `${c.annotati} scambi solo annotati con le scorte accese`
+        const gc = mer().giornale.conti('mercato')
+        if (gc.fatti !== scrittiTot || gc.annullati !== annullati.size) return `sul giornale ${gc.fatti} fatti del mercato (${gc.annullati} annullati), scritti ${scrittiTot} (${annullati.size})`
         return null
       } },
       { id: 'comprare-alza-il-prezzo', famiglia: 'coerenza', controlla: () => salite },
@@ -130,7 +132,7 @@ export function motoreMercato(): MotoreBanco {
         return grandi.length && vuoti.length / grandi.length > 0.5 ? `${vuoti.length} merci su ${grandi.length} esaurite dopo ${Math.floor(scattoN / 96)} giorni` : null
       } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
-        const e = mer().giornale.errori()
+        const e = mer().giornale.errori().filter((x) => x.chi.startsWith('mercato'))
         return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
       } },
     ],
@@ -149,6 +151,6 @@ export function motoreMercato(): MotoreBanco {
       const c = mer().conti()
       return { scorte: fasce, mercato: { scambi: c.scambi, tolti: c.tolti, rifiuti, letture } }
     },
-    fine() { m?.chiudi(); g?.chiudi(); m = null; g = null },
+    fine() { m?.chiudi(); m = null; g = null }, // il giornale condiviso lo chiude gira()
   }
 }
