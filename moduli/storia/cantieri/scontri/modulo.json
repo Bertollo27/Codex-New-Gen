@@ -2,8 +2,8 @@
   "nome": "scontri",
   "distretto": "storia",
   "prefisso": "storia",
-  "stato": "idea",
-  "adesso": "Fasi proposte, nessuna demo ancora.",
+  "stato": "demo",
+  "adesso": "Demo Chi · Dove · Prova + Taratura al Tavolo, aspetta il parere di Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere degli scontri del distretto Storia: scontro di massima in Officina, taratura al Tavolo.",
   "offre": {
@@ -20,12 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": [],
-  "thread": [
+  "demo": [
     {
-      "titolo": "Progettare l'editor degli scontri di NG",
-      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCCp8fahFMg9eRsvqyPb7J3v"
+      "titolo": "Editor degli scontri",
+      "link": "https://claude.ai/artifact/CMfVWasZnoZeVVXFF1MnnG",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor degli scontri di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCCp8fahFMg9eRsvqyPb7J3v"
+      }
     }
   ],
+  "thread": [],
   "collaudo": null
 }
