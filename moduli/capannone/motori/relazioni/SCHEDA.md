@@ -51,15 +51,30 @@ stessa stima (sonda `veloce-uguale-al-pieno`).
 `trattiDi`, `lega` / `fattoLegame`, `daiTratto` / `fattoTratto`, `ritocca`, `chiudiVeloci`, `chiudi`. Forme in
 `forme/relazioni.ts`.
 
-## Misure (container, 17/12, banco a 500 PNG, 25 fatti ogni 15 minuti, sotto carico)
+## Misure (banco a 500 PNG, 25 fatti ogni 15 minuti, sotto carico)
 
-| Giro | Scatto p95 | Giorno | Mese | Note |
+| Dove | Scatto p95 | Giorno | Mese | Note |
 |---|---|---|---|---|
-| 30 giorni | 5,2 ms | 389 ms | 11,7 s | prima della lettura per coppia: p95 25,8 ms, mese 40,8 s (rosso) |
+| container, 17/12 prima versione | 5,2 ms | 389 ms | 11,7 s | prima della lettura per coppia: p95 25,8 ms, mese 40,8 s |
+| pc2 (Collaudo), 17/12, e1cd43d | 11,2 ms | 746 ms | 22,4 s | giorno e mese rossi, file 25,5 MB |
+| container, 17/12 ottimizzato | 3,2 ms | 219 ms | 6,6 s | −31% sul mese rispetto alla stessa macchina prima |
 
-Gran parte del costo è la scrittura dei fatti sul giornale (paese che vive), non il calcolo.
+Ottimizzazioni (cancello «ottimizzazione», 1° giro):
+- lettura della coppia sul giornale come incrocio di due letture sugli indici delle persone, invece di due controlli
+  per ogni fatto dell'altra persona (4 volte più veloce in SQL, stesso risultato);
+- memoria dei calcoli: la stessa domanda nello stesso momento, senza cambi sul giornale (`giornale.versione`, che sale
+  anche quando qualcuno impara un fatto) né nelle regole, risponde senza ricalcolare.
+
+Il picco da 0,4-0,8 s in un solo scatto verso il 30° giorno sta nel passo del tempo del core, non nel motore, e non si
+ripete a ogni lancio: è un'attesa del disco mentre il file del giornale cresce (il tempo da solo con 500 PNG non ce
+l'ha). Il peso del file viene dai fatti del paese di prova (74.000 in un mese, 2.400 al giorno), non da tabelle del
+motore: il motore scrive solo legami, tratti e ritocchi. Si alleggerisce decidendo cosa fare dei fatti lievi già
+sbiaditi (sotto). Il costo delle letture cresce ancora piano con la storia di ogni persona.
 
 ## Da decidere più avanti
+
+- Fatti lievi già sbiaditi (regola del giornale «lo decide Nico al primo motore che lo usa»): domanda fatta a Nico il
+  17/12.
 
 - «Gradini alti più cari» (modificatore del catalogo, 11/12): manca di quanto. Finché Nico non lo dice non c'è.
 - Fiducia delle voci (quanto pesa un fatto sentito dire): arriva col motore di voci e fama.
