@@ -133,6 +133,26 @@ test('riassumere i lievi sbiaditi: restano i conteggi per persona e mese, i seri
   g.chiudi()
 })
 
+test('travaso delle righe nuove all\'archivio: letture, conoscenze, annulli e riassunti non cambiano', () => {
+  const g = new Giornale(':memory:')
+  const fatti = g.scriviTanti(Array.from({ length: 40 }, (_, i) => base({ quando: i * 15, chi: [`P-${i % 5}`], a: [`P-${(i + 1) % 5}`], testimoni: [`P-${(i + 2) % 5}`], segreto: i % 7 === 0, gravita: 'lieve' })))
+  g.annulla(fatti[3].codice, 'prova')
+  const foto = () => JSON.stringify([g.leggi({ persona: 'P-1' }), g.conosciuti('P-2', 10), g.conosciuti('P-2', 10, 'P-3'), g.conosce('P-0', fatti[0].codice), g.conti()])
+  const prima = foto()
+  g.travasa()
+  assert.equal(foto(), prima)
+  // metà nuove e metà in archivio, lette insieme
+  const n1 = g.leggi({ persona: 'P-1' }).length
+  g.scriviTanti(Array.from({ length: 10 }, (_, i) => base({ quando: 1000 + i, chi: ['P-1'], a: ['P-2'], testimoni: [] })))
+  assert.equal(g.leggi({ persona: 'P-1' }).length, n1 + 10)
+  assert.equal(g.leggi({ persona: 'P-1', limite: 5 })[0].quando, 1009)
+  const r = g.riassumi(2000)
+  assert.ok(r.prova.fatti > 0)
+  // i lievi riassunti spariscono da tutte e due le tabelle; restano i 10 senza gravità
+  assert.deepEqual(g.leggi({ persona: 'P-1', annullati: true }).map((f) => f.quando).sort((x, y) => x - y), Array.from({ length: 10 }, (_, i) => 1000 + i))
+  g.chiudi()
+})
+
 test('il file del giornale resta: si riapre con gli stessi fatti', () => {
   const file = fileDelGiornale(radice, 'riapri')
   const g = new Giornale(file)

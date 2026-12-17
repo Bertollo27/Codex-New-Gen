@@ -23,6 +23,8 @@ const GRAVITA: readonly Gravita[] = ['lieve', 'serio', 'enorme']
 const ORIGINI: readonly Origine[] = ['motore', 'master', 'gioco', 'banco']
 const MAX_DATI = 2048
 const MAX_ERRORI = 100
+/** Righe per persona che si accumulano fra le «nuove» prima di passare all'archivio (circa un giorno di un paese da 500). */
+export const TRAVASO = 8192
 /** Il mese dei riassunti: 30 giorni di gioco in minuti, contati dall'inizio della campagna. */
 export const MESE = 30 * 1440
 
@@ -69,6 +71,8 @@ export class Giornale {
   /** Sale a ogni cambio (fatto scritto, annullato, imparato): chi tiene una memoria dei calcoli sa quando rifarli. */
   versione = 0
   private q: Record<string, StatementSync>
+  /** Righe in attesa nella tabella delle nuove (si travasano a TRAVASO). */
+  private nuove = 0
 
   /** Apre (o crea) il giornale nel file indicato; «:memory:» per un giornale che non resta. */
   private opzioni: OpzioniGiornale
@@ -86,6 +90,9 @@ export class Giornale {
       CREATE INDEX IF NOT EXISTS fatti_quando ON fatti (quando);
       CREATE TABLE IF NOT EXISTS fatti_persone (persona TEXT NOT NULL, quando INTEGER NOT NULL, fatto INTEGER NOT NULL,
         ruolo TEXT NOT NULL, sa INTEGER NOT NULL, PRIMARY KEY (persona, quando, fatto, ruolo)) WITHOUT ROWID;
+      CREATE TABLE IF NOT EXISTS fatti_persone_nuove (persona TEXT NOT NULL, quando INTEGER NOT NULL, fatto INTEGER NOT NULL,
+        ruolo TEXT NOT NULL, sa INTEGER NOT NULL, PRIMARY KEY (persona, quando, fatto, ruolo)) WITHOUT ROWID;
+      CREATE VIEW IF NOT EXISTS fatti_persone_tutte AS SELECT * FROM fatti_persone UNION ALL SELECT * FROM fatti_persone_nuove;
       CREATE TABLE IF NOT EXISTS conoscenze (persona TEXT NOT NULL, fatto INTEGER NOT NULL, quando INTEGER NOT NULL,
         fonte TEXT NOT NULL, PRIMARY KEY (persona, fatto)) WITHOUT ROWID;
       CREATE INDEX IF NOT EXISTS conoscenze_quando ON conoscenze (persona, quando);
@@ -93,34 +100,40 @@ export class Giornale {
       CREATE TABLE IF NOT EXISTS riassunti (persona TEXT NOT NULL, mese INTEGER NOT NULL, genere TEXT NOT NULL, ruolo TEXT NOT NULL,
         quanti INTEGER NOT NULL, PRIMARY KEY (persona, mese, genere, ruolo)) WITHOUT ROWID;
     `)
+    // Le righe per persona entrano in una tabella piccola di «nuove» e passano all'archivio a blocchi, ordinate: così ogni
+    // scrittura tocca poche pagine sempre le stesse e l'archivio cresce in fila, invece di sporcare a caso pagine sparse
+    // (sul pc2 era il costo che cresceva con la storia: il checkpoint doveva riscrivere pagine sempre più sparpagliate).
     this.q = {
       fatto: this.db.prepare('INSERT INTO fatti (genere, quando, dove, gravita, segreto, origine, da, dati, persone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'),
-      persona: this.db.prepare('INSERT OR IGNORE INTO fatti_persone (persona, quando, fatto, ruolo, sa) VALUES (?, ?, ?, ?, ?)'),
+      persona: this.db.prepare('INSERT OR IGNORE INTO fatti_persone_nuove (persona, quando, fatto, ruolo, sa) VALUES (?, ?, ?, ?, ?)'),
       impara: this.db.prepare('INSERT OR IGNORE INTO conoscenze (persona, fatto, quando, fonte) VALUES (?, ?, ?, ?)'),
       // Chi c'era lo sa dalla sua riga del fatto (sa = 1); chi l'ha saputo dopo, dalle conoscenze.
       conosce: this.db.prepare(`SELECT 1 FROM fatti f WHERE f.id = ?2 AND f.annullato = 0 AND (
-        EXISTS (SELECT 1 FROM fatti_persone p WHERE p.persona = ?1 AND p.quando = f.quando AND p.fatto = f.id AND p.sa = 1)
+        EXISTS (SELECT 1 FROM fatti_persone_tutte p WHERE p.persona = ?1 AND p.quando = f.quando AND p.fatto = f.id AND p.sa = 1)
         OR EXISTS (SELECT 1 FROM conoscenze c WHERE c.persona = ?1 AND c.fatto = f.id))`),
-      saPresente: this.db.prepare('SELECT fatto, quando FROM fatti_persone WHERE persona = ? AND sa = 1 ORDER BY quando DESC, fatto DESC LIMIT ?'),
+      saPresente: this.db.prepare('SELECT fatto, quando FROM fatti_persone_tutte WHERE persona = ? AND sa = 1 ORDER BY quando DESC, fatto DESC LIMIT ?'),
       saDopo: this.db.prepare('SELECT fatto, quando FROM conoscenze WHERE persona = ? ORDER BY quando DESC LIMIT ?'),
       uno: this.db.prepare('SELECT * FROM fatti WHERE id = ?'),
       annulla: this.db.prepare('UPDATE fatti SET annullato = 1, motivo = ? WHERE id = ? AND annullato = 0'),
       // I fatti in cui c'entra «con» (?2) e che «persona» (?1) sa (per esserci stata, sa = 1, o per averlo saputo dopo):
       // i fatti che sa la prima diventano un indice in memoria e si scorrono una volta sola quelli della seconda.
-      conosciutiCon: this.db.prepare(`SELECT f.* FROM fatti_persone b JOIN fatti f ON f.id = b.fatto WHERE b.persona = ?2 AND f.annullato = 0
-        AND b.fatto IN (SELECT fatto FROM fatti_persone WHERE persona = ?1 AND sa = 1 UNION ALL SELECT fatto FROM conoscenze WHERE persona = ?1)
+      conosciutiCon: this.db.prepare(`SELECT f.* FROM fatti_persone_tutte b JOIN fatti f ON f.id = b.fatto WHERE b.persona = ?2 AND f.annullato = 0
+        AND b.fatto IN (SELECT fatto FROM fatti_persone_tutte WHERE persona = ?1 AND sa = 1 UNION ALL SELECT fatto FROM conoscenze WHERE persona = ?1)
         GROUP BY f.id ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
-      conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
+      conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone_tutte WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
       daRiassumere: this.db.prepare(`SELECT id, genere, quando, da, persone, annullato FROM fatti WHERE gravita = 'lieve' AND quando < ?
         AND origine <> 'master' AND NOT EXISTS (SELECT 1 FROM json_each(?) WHERE value = fatti.genere) ORDER BY id LIMIT 1000`),
       riassunto: this.db.prepare('INSERT INTO riassunti (persona, mese, genere, ruolo, quanti) VALUES (?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET quanti = quanti + 1'),
       togliPersona: this.db.prepare('DELETE FROM fatti_persone WHERE persona = ? AND quando = ? AND fatto = ? AND ruolo = ?'),
+      togliPersonaNuova: this.db.prepare('DELETE FROM fatti_persone_nuove WHERE persona = ? AND quando = ? AND fatto = ? AND ruolo = ?'),
+      quanteNuove: this.db.prepare('SELECT count(*) AS n FROM fatti_persone_nuove'),
       togliConoscenze: this.db.prepare('DELETE FROM conoscenze WHERE fatto = ?'),
       chiSaDopo: this.db.prepare('SELECT persona FROM conoscenze WHERE fatto = ?'),
       togliFatto: this.db.prepare('DELETE FROM fatti WHERE id = ?'),
       riassuntiDi: this.db.prepare('SELECT mese, genere, ruolo, quanti FROM riassunti WHERE persona = ? AND mese >= ? ORDER BY mese, genere, ruolo'),
       contiDi: this.db.prepare('SELECT count(*) AS fatti, coalesce(sum(annullato), 0) AS annullati FROM fatti WHERE da = ?'),
     }
+    this.nuove = Number((this.q.quanteNuove.get() as { n: number }).n)
   }
 
   /** Scrive un fatto: chi l'ha fatto e i testimoni lo sanno subito, chi l'ha subito anche (se non è segreto). */
@@ -133,6 +146,7 @@ export class Giornale {
     nuovi.forEach(controlla)
     const ordina = (v?: string[]) => [...new Set(v ?? [])].sort()
     const scritti: Fatto[] = []
+    let righeNuove = 0
     this.db.exec('BEGIN')
     try {
       for (const f of nuovi) {
@@ -142,7 +156,7 @@ export class Giornale {
         const n = Number(r.lastInsertRowid)
         // Una riga per persona coinvolta: serve a cercare per persona e dice se lo sa (chi l'ha subito non sa i segreti).
         const ruoli: [string[], 'chi' | 'a' | 'testimone', number][] = [[chi, 'chi', 1], [a, 'a', f.segreto ? 0 : 1], [testimoni, 'testimone', 1]]
-        for (const [persone, ruolo, sa] of ruoli) for (const p of persone) this.q.persona.run(p, f.quando, n, ruolo, sa)
+        for (const [persone, ruolo, sa] of ruoli) for (const p of persone) righeNuove += Number(this.q.persona.run(p, f.quando, n, ruolo, sa).changes)
         scritti.push({
           codice: `FT-${n}`, genere: f.genere, chi, a, testimoni, dove: f.dove ?? null,
           quando: f.quando, gravita: f.gravita ?? null, segreto: !!f.segreto, origine: f.origine, da: f.da, dati: { ...dati }, annullato: false,
@@ -155,6 +169,8 @@ export class Giornale {
     }
     if (this.opzioni.checkpointOgniScrittura) this.db.exec('PRAGMA wal_checkpoint(PASSIVE)')
     this.versione++
+    this.nuove += righeNuove
+    if (this.nuove >= TRAVASO) this.travasa()
     for (const f of scritti) this.annuncia(f, 'scritto')
     return scritti
   }
@@ -188,7 +204,7 @@ export class Giornale {
     if (filtro.al != null) { dove.push(`${t}.quando < ?`); par.push(filtro.al) }
     if (!filtro.annullati) dove.push('f.annullato = 0')
     // Una persona sta al massimo in tre ruoli dello stesso fatto: se ne prendono il triplo e si tolgono i doppioni.
-    const da = filtro.persona ? 'fatti_persone p JOIN fatti f ON f.id = p.fatto' : 'fatti f'
+    const da = filtro.persona ? 'fatti_persone_tutte p JOIN fatti f ON f.id = p.fatto' : 'fatti f'
     const quanti = filtro.persona && !filtro.ruolo ? limite * 3 : limite
     const sql = `SELECT f.* FROM ${da}${dove.length ? ` WHERE ${dove.join(' AND ')}` : ''} ORDER BY ${t}.quando DESC, ${t === 'p' ? 'p.fatto' : 'f.id'} DESC LIMIT ${quanti}`
     const visti = new Set<number>()
@@ -309,6 +325,7 @@ export class Giornale {
         for (const [chiave, ruolo] of [['chi', 'chi'], ['a', 'a'], ['testimoni', 'testimone']] as const) {
           for (const p of x[chiave]) {
             this.q.togliPersona.run(p, r.quando, r.id, ruolo)
+            this.q.togliPersonaNuova.run(p, r.quando, r.id, ruolo)
             if (!r.annullato) this.q.riassunto.run(p, mese, r.genere, ruolo)
           }
         }
@@ -339,6 +356,19 @@ export class Giornale {
   /** Gli errori degli ascoltatori: uno che sbaglia non ferma gli altri né chi scrive. */
   errori(): ErroreAscolto[] {
     return [...this.sbagli]
+  }
+
+  /** Passa le righe nuove all'archivio, in ordine di persona e tempo (una transazione). Si fa da sé ogni TRAVASO righe. */
+  travasa(): void {
+    this.db.exec('BEGIN')
+    try {
+      this.db.exec('INSERT OR IGNORE INTO fatti_persone SELECT * FROM fatti_persone_nuove ORDER BY persona, quando, fatto, ruolo; DELETE FROM fatti_persone_nuove;')
+      this.db.exec('COMMIT')
+    } catch (e) {
+      this.db.exec('ROLLBACK')
+      throw e
+    }
+    this.nuove = 0
   }
 
   chiudi(): void {
