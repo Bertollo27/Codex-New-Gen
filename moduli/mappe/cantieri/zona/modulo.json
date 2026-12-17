@@ -3,7 +3,7 @@
   "distretto": "mappe",
   "prefisso": "mappe",
   "stato": "sviluppo",
-  "adesso": "Editor di zone delle BM unificate nel front (zone, strade, acque, mura, edifici con piantine): da provare sul pc2. Sezione Dungeon (demo approvata 17/12) da portare nel front dentro lo stesso editor.",
+  "adesso": "Editor di zone delle BM unificate nel front (zone, strade, acque, mura, edifici con piantine) con la sezione Dungeon («Dungeon ↓»: tipi, voci a matrioska, stanze, passaggi, livelli, richieste delle quest), tutto in simulazione: da provare sul pc2.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della Zona del distretto Mappe, con «Genera un centro abitato» e la sezione Dungeon dell'editor di zone.",
   "offre": {
@@ -39,7 +39,23 @@
       "mappe.isola.sposta",
       "mappe.isola.togli",
       "mappe.preset.salva",
-      "mappe.preset.applica"
+      "mappe.preset.applica",
+      "mappe.dungeon.leggi",
+      "mappe.dungeon.imposta",
+      "mappe.dungeon.rigenera",
+      "mappe.dungeon.annulla",
+      "mappe.dungeon.livello.aggiungi",
+      "mappe.dungeon.livello.togli",
+      "mappe.dungeon.livello.imposta",
+      "mappe.dungeon.stanza.crea",
+      "mappe.dungeon.stanza.modifica",
+      "mappe.dungeon.stanza.sposta",
+      "mappe.dungeon.stanza.togli",
+      "mappe.dungeon.stanza.torna",
+      "mappe.dungeon.stanza.arreda",
+      "mappe.dungeon.passaggio.crea",
+      "mappe.dungeon.passaggio.modifica",
+      "mappe.dungeon.passaggio.togli"
     ],
     "eventi": [],
     "codici": [],
@@ -47,7 +63,10 @@
       "ProgettoBM",
       "PiantaBM",
       "StanzaBM",
-      "AperturaBM"
+      "AperturaBM",
+      "DungeonBM",
+      "StanzaD",
+      "PassaggioD"
     ]
   },
   "usa": {

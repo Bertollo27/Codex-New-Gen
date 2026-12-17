@@ -64,10 +64,10 @@ flowchart LR
 | F7 | Edifici | Gli edifici sui lotti, col loro tipo. | F6 | F8; F10 (edificio → luogo) | Codex: Generati dall'impianto; il master li cambia uno per uno. | in corso | approvato con la demo (Nico 16/12 22:56) | Progettare l'editor di zone delle BM unificate |
 | F8 | Vita | Chi ci abita e lavora. | F7 | F9 | Codex: Dai mestieri e dai ceti; il master ritocca. | da fare | proposto, da approvare con la demo | da assegnare |
 | F9 | Resa | La zona cotta a piastrelle (dal distretto Mondo 3D). | F8 | — | Codex: Automatica. | da fare | proposto, da approvare con la demo | da assegnare |
-| F19 | Programma | Tipo di dungeon, profilo a matrioska e richieste delle quest. | — | F20 | Utente + Codex: il master sceglie tipo e profilo, le quest aggiungono richieste. | da fare | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
-| F20 | Generazione | Grafo delle stanze, forme, porte, acqua, luci, trappole e arredo (D30). | F19 | F21 | Codex: automatica, rifatta col 🎲. | da fare | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
-| F21 | Ritocco a mano | Stanze, grotte, collegamenti, porte e gomma; scheda della stanza. | F20; F14 (tela) | F22 | Utente + Codex: il master ritocca, il Codex aggancia. | da fare | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
-| F22 | Livelli e ingressi | Livelli allineati in scala e ingresso dalla Zona. | F21; F7 (ingresso) | F13 (stanza → luogo) | Utente + Codex: il master sceglie, il Codex allinea. | da fare | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
+| F19 | Programma | Tipo di dungeon, profilo a matrioska e richieste delle quest. | — | F20 | Utente + Codex: il master sceglie tipo e profilo, le quest aggiungono richieste. | in corso | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
+| F20 | Generazione | Grafo delle stanze, forme, porte, acqua, luci, trappole e arredo (D30). | F19 | F21 | Codex: automatica, rifatta col 🎲. | in corso | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
+| F21 | Ritocco a mano | Stanze, grotte, collegamenti, porte e gomma; scheda della stanza. | F20; F14 (tela) | F22 | Utente + Codex: il master ritocca, il Codex aggancia. | in corso | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
+| F22 | Livelli e ingressi | Livelli allineati in scala e ingresso dalla Zona. | F21; F7 (ingresso) | F13 (stanza → luogo) | Utente + Codex: il master sceglie, il Codex allinea. | in corso | approvato con la demo (Nico 17/12) | Progettare l'editor di zone delle BM unificate |
 
 ## Con chi scambia
 
