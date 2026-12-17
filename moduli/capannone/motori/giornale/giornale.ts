@@ -20,6 +20,8 @@ const GRAVITA: readonly Gravita[] = ['lieve', 'serio', 'enorme']
 const ORIGINI: readonly Origine[] = ['motore', 'master', 'gioco', 'banco']
 const MAX_DATI = 2048
 const MAX_ERRORI = 100
+/** Il mese dei riassunti: 30 giorni di gioco in minuti, contati dall'inizio della campagna. */
+export const MESE = 30 * 1440
 
 /** Il file del giornale di una campagna, accanto ai dati del programma. */
 export const fileDelGiornale = (dati: string, campagna: string) => join(dati, 'capannone', `${campagna}.db`)
@@ -62,7 +64,7 @@ export class Giornale {
     this.db = new DatabaseSync(file)
     this.db.exec(`
       PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = 4000;
-      CREATE TABLE IF NOT EXISTS fatti (id INTEGER PRIMARY KEY, genere TEXT NOT NULL, quando INTEGER NOT NULL, dove TEXT,
+      CREATE TABLE IF NOT EXISTS fatti (id INTEGER PRIMARY KEY AUTOINCREMENT, genere TEXT NOT NULL, quando INTEGER NOT NULL, dove TEXT,
         gravita TEXT, segreto INTEGER NOT NULL, origine TEXT NOT NULL, da TEXT NOT NULL, dati TEXT NOT NULL,
         persone TEXT NOT NULL, annullato INTEGER NOT NULL DEFAULT 0, motivo TEXT);
       CREATE INDEX IF NOT EXISTS fatti_genere ON fatti (genere, quando);
@@ -72,6 +74,9 @@ export class Giornale {
       CREATE TABLE IF NOT EXISTS conoscenze (persona TEXT NOT NULL, fatto INTEGER NOT NULL, quando INTEGER NOT NULL,
         fonte TEXT NOT NULL, PRIMARY KEY (persona, fatto)) WITHOUT ROWID;
       CREATE INDEX IF NOT EXISTS conoscenze_quando ON conoscenze (persona, quando);
+      CREATE INDEX IF NOT EXISTS conoscenze_fatto ON conoscenze (fatto);
+      CREATE TABLE IF NOT EXISTS riassunti (persona TEXT NOT NULL, mese INTEGER NOT NULL, genere TEXT NOT NULL, ruolo TEXT NOT NULL,
+        quanti INTEGER NOT NULL, PRIMARY KEY (persona, mese, genere, ruolo)) WITHOUT ROWID;
     `)
     this.q = {
       fatto: this.db.prepare('INSERT INTO fatti (genere, quando, dove, gravita, segreto, origine, da, dati, persone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'),
@@ -91,6 +96,13 @@ export class Giornale {
         SELECT fatto FROM (SELECT fatto FROM fatti_persone WHERE persona = ?1 AND sa = 1 UNION SELECT fatto FROM conoscenze WHERE persona = ?1)
         INTERSECT SELECT fatto FROM fatti_persone WHERE persona = ?2) ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
+      daRiassumere: this.db.prepare(`SELECT id, genere, quando, da, persone, annullato FROM fatti WHERE gravita = 'lieve' AND quando < ?
+        AND origine <> 'master' AND NOT EXISTS (SELECT 1 FROM json_each(?) WHERE value = fatti.genere) ORDER BY id LIMIT 1000`),
+      riassunto: this.db.prepare('INSERT INTO riassunti (persona, mese, genere, ruolo, quanti) VALUES (?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET quanti = quanti + 1'),
+      togliPersona: this.db.prepare('DELETE FROM fatti_persone WHERE persona = ? AND quando = ? AND fatto = ? AND ruolo = ?'),
+      togliConoscenze: this.db.prepare('DELETE FROM conoscenze WHERE fatto = ?'),
+      togliFatto: this.db.prepare('DELETE FROM fatti WHERE id = ?'),
+      riassuntiDi: this.db.prepare('SELECT mese, genere, ruolo, quanti FROM riassunti WHERE persona = ? AND mese >= ? ORDER BY mese, genere, ruolo'),
       contiDi: this.db.prepare('SELECT count(*) AS fatti, coalesce(sum(annullato), 0) AS annullati FROM fatti WHERE da = ?'),
     }
   }
@@ -221,6 +233,50 @@ export class Giornale {
     if (da == null) return c
     const d = this.q.contiDi.get(da) as Record<string, number>
     return { ...c, fatti: Number(d.fatti), annullati: Number(d.annullati) }
+  }
+
+  /**
+   * Riassume i fatti lievi sbiaditi (Nico 17/12/2026, «Riassumerli»): i fatti lievi scritti prima di «prima» si tolgono e
+   * per ogni persona resta un conteggio per mese, genere e ruolo. Restano sempre i fatti del master e i generi in «salvo»
+   * (quelli che nel catalogo non sbiadiscono). Gli annullati lievi si tolgono senza conteggio. Dopo, l'Annulla di quei
+   * fatti non c'è più. Torna quanti fatti e annullati ha tolto, per autore.
+   */
+  riassumi(prima: number, salvo: string[] = []): Record<string, { fatti: number; annullati: number }> {
+    const tolti: Record<string, { fatti: number; annullati: number }> = {}
+    for (;;) {
+      const righe = this.q.daRiassumere.all(prima, JSON.stringify(salvo)) as { id: number; genere: string; quando: number; da: string; persone: string; annullato: number }[]
+      if (!righe.length) break
+      this.db.exec('BEGIN')
+      try {
+        for (const r of righe) {
+          const x = JSON.parse(r.persone) as Record<'chi' | 'a' | 'testimoni', string[]>
+          const mese = Math.floor(Number(r.quando) / MESE)
+          for (const [chiave, ruolo] of [['chi', 'chi'], ['a', 'a'], ['testimoni', 'testimone']] as const) {
+            for (const p of x[chiave]) {
+              this.q.togliPersona.run(p, r.quando, r.id, ruolo)
+              if (!r.annullato) this.q.riassunto.run(p, mese, r.genere, ruolo)
+            }
+          }
+          this.q.togliConoscenze.run(r.id)
+          this.q.togliFatto.run(r.id)
+          const t = (tolti[r.da] ??= { fatti: 0, annullati: 0 })
+          t.fatti++
+          if (r.annullato) t.annullati++
+        }
+        this.db.exec('COMMIT')
+      } catch (e) {
+        this.db.exec('ROLLBACK')
+        throw e
+      }
+    }
+    if (Object.keys(tolti).length) this.versione++
+    return tolti
+  }
+
+  /** I conteggi dei fatti lievi riassunti di una persona, dal mese indicato (mesi di 30 giorni dall'inizio). */
+  riassunti(persona: string, dalMese = 0): { mese: number; genere: string; ruolo: string; quanti: number }[] {
+    return (this.q.riassuntiDi.all(persona, dalMese) as { mese: number; genere: string; ruolo: string; quanti: number }[])
+      .map((r) => ({ mese: Number(r.mese), genere: r.genere, ruolo: r.ruolo, quanti: Number(r.quanti) }))
   }
 
   /** Gli errori degli ascoltatori: uno che sbaglia non ferma gli altri né chi scrive. */

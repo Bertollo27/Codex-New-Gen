@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Giornale, fileDelGiornale } from '../motori/giornale/giornale.ts'
+import { Giornale, MESE, fileDelGiornale } from '../motori/giornale/giornale.ts'
 import { motoreGiornale } from '../banco/motori/giornale.ts'
 import { SCALE } from '../banco/scenario.ts'
 import { gira } from '../banco/giro.ts'
@@ -103,6 +103,31 @@ test('conosciuti: salta gli annullati anche quando sono tanti, e mette insieme p
   const x = g.scrivi(base({ chi: ['P-7'], a: [], testimoni: [], quando: 5 }))
   g.impara('P-1', x.codice, 100, 'voci')
   assert.deepEqual(g.conosciuti('P-1', 2).map((f) => f.codice), [x.codice, 'FT-10'], 'conta quando l\'ha saputo')
+  g.chiudi()
+})
+
+test('riassumere i lievi sbiaditi: restano i conteggi per persona e mese, i seri, i salvati e quelli del master', () => {
+  const g = new Giornale(':memory:')
+  g.scrivi(base({ gravita: 'lieve', genere: 'saluto', quando: 10 }))
+  g.scrivi(base({ gravita: 'lieve', genere: 'saluto', quando: 20, testimoni: [] }))
+  g.scrivi(base({ gravita: 'serio', quando: 30 }))
+  g.scrivi(base({ gravita: 'lieve', genere: 'ritocco', quando: 40 }))
+  g.scrivi(base({ gravita: 'lieve', genere: 'saluto', quando: 50, origine: 'master' }))
+  g.scrivi(base({ gravita: 'lieve', genere: 'saluto', quando: 60, da: 'altro' }))
+  g.annulla('FT-6', 'prova')
+  g.scrivi(base({ gravita: 'lieve', genere: 'saluto', quando: MESE + 10 }))
+  g.impara('P-9', 'FT-1', 15, 'voci')
+  const v = g.versione
+  assert.deepEqual(g.riassumi(MESE, ['ritocco']), { prova: { fatti: 2, annullati: 0 }, altro: { fatti: 1, annullati: 1 } })
+  assert.ok(g.versione > v)
+  assert.deepEqual(g.leggi({ annullati: true }).map((f) => f.codice), ['FT-7', 'FT-5', 'FT-4', 'FT-3'])
+  assert.equal(g.conosce('P-9', 'FT-1'), false)
+  assert.deepEqual(g.riassunti('P-1'), [{ mese: 0, genere: 'saluto', ruolo: 'chi', quanti: 2 }])
+  assert.deepEqual(g.riassunti('P-3'), [{ mese: 0, genere: 'saluto', ruolo: 'testimone', quanti: 1 }])
+  assert.deepEqual(g.riassunti('P-1', 1), [])
+  assert.deepEqual(g.riassumi(MESE, ['ritocco']), {}, 'la seconda volta non c\'è niente da fare')
+  assert.throws(() => g.annulla('FT-1', 'troppo tardi'), /inesistente/)
+  assert.equal(g.scrivi(base()).codice, 'FT-8', 'i codici non si riusano')
   g.chiudi()
 })
 
