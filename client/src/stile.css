@@ -689,3 +689,17 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 @media (max-width: 720px) {
   .lg-barra { right: 8px; } .lg-pannello { left: 8px; right: 8px; top: auto; height: 46%; width: auto; } .lg-cartellino { display: none; }
 }
+
+/* ---------- editor dei dungeon (cantiere Zona (sezione Dungeon); riusa i pezzi zb- dell'editor di zone) ---------- */
+.dg { position: absolute; inset: 0; overflow: hidden; --tuo: #d9822b; --madre: #2f63a8; } /* significato: colori dell'editor delle BM */
+.dg-mappa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #2a2622; cursor: grab; } /* scena: colori dell'editor delle BM */
+.dg-mappa.stanza, .dg-mappa.grotta, .dg-mappa.collega { cursor: crosshair; } .dg-mappa.gomma { cursor: not-allowed; } .dg-mappa.porta { cursor: pointer; }
+.dg-etichetta, .dg-num { fill: #2a2620; font-weight: 600; pointer-events: none; } /* scena: colori dell'editor delle BM */
+.dg-grafo { fill: #e8e1cf; pointer-events: none; } /* scena: colori dell'editor delle BM */
+.dg-barre { position: absolute; left: 100px; top: 8px; right: 370px; z-index: 5; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.dg-attrezzi, .dg-livelli { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; pointer-events: auto; width: fit-content; max-width: 100%; }
+.dg-attrezzi button { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.dg-livelli button { min-height: 30px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.dg-richiesta { border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+.dg-richiesta small { color: var(--tenue); } .dg-richiesta .zb-chip { color: #2a2620; } .dg-richiesta.ok { border-color: #3c7a3a; } .dg-richiesta.no { border-color: var(--tuo); } /* significato: colori dell'editor delle BM */
+@media (max-width: 720px) { .dg-barre { left: 96px; right: 8px; } .dg-attrezzi button, .dg-livelli button { min-height: 30px; padding: 0 7px; font-size: 13px; } }
