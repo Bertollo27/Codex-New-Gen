@@ -1,7 +1,7 @@
 // La cornice del programma: il telecomando di navigazione (Storia, Officina, Tavolo e le loro pagine), la pagina
 // scelta e le note e la chat con Claude sulla pagina che Nico sta provando (passo 6 della strada).
 
-import { useCallback, useEffect, useState } from 'react'
+import { Suspense, useCallback, useEffect, useState } from 'react'
 import { azione } from './server.ts'
 import { Telecomando } from './telecomando/Telecomando.tsx'
 import { AttesaGenerale } from './Attesa.tsx'
@@ -15,7 +15,12 @@ import { EditorSuono } from './suono/EditorSuono.tsx'
 import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import { ImportaAsset } from './importa/ImportaAsset.tsx'
 import { EditorZone } from './zona/EditorZone.tsx'
+import { Comandi, Pannello, scorciatoie, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
 import type { Campagna, Pagina, Navigazione, Nota, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
+
+/** Ogni pagina dell'albero, con la sua strada scritta per esteso: le voci «Vai a…» della tavolozza dei comandi. */
+const tuttePagine = (albero: VoceNavigazione[], sopra: string[] = []): { id: Schermata; strada: string }[] =>
+  albero.flatMap((v) => [{ id: v.id, strada: [...sopra, v.nome].join(' › ') }, ...tuttePagine(v.figli, [...sopra, v.nome])])
 
 const cercaVoce = (albero: VoceNavigazione[], id: Schermata): VoceNavigazione | undefined =>
   albero.reduce<VoceNavigazione | undefined>((t, v) => t ?? (v.id === id ? v : cercaVoce(v.figli, id)), undefined)
@@ -45,6 +50,9 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   const [note, setNote] = useState<Nota[]>([])
   const [pannelloNote, setPannelloNote] = useState(false)
   const [avviso, setAvviso] = useState<string | null>(null)
+  const [comandi, setComandi] = useState(false)
+  // Ctrl+K apre la tavolozza dei comandi (kit comune), ovunque nel programma
+  useEffect(() => scorciatoie({ '$mod+KeyK': (e: KeyboardEvent) => { e.preventDefault(); setComandi((c) => !c) } }), [])
   // dopo «mostra sulla mappa» il tool a bolle si ricarica e apre la bolla del nuovo fuoco
   const [giro, setGiro] = useState(0)
 
@@ -61,11 +69,19 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   // il PG (o l'entità) in fuoco: la Bacheca prepara la scheda e la sua bolla si apre sulla Mappa del Tavolo
   const mostra = useCallback((id: string) => azione('fuoco.metti', { id }).then(() => { setSchermata('tavolo-mappa'); setGiro((g) => g + 1) }, (e) => avvisa(e.message)), [avvisa])
 
+  const voci: VoceComando[] = [
+    ...tuttePagine(albero).map((p) => ({ gruppo: 'Vai a', nome: p.strada, fai: () => setSchermata(p.id) })),
+    { gruppo: 'Apri', nome: 'Note e chat con Claude', fai: () => setPannelloNote(true) },
+    { gruppo: 'Apri', nome: 'Impostazioni', fai: () => setImpostazioni(true) },
+    { gruppo: 'Apri', nome: 'Le mie campagne', fai: esci },
+  ]
+
   return (
     <div className={`ng ${pagina?.ambiente ?? ''}`}>
       <header className="ng-testa">
         <span className="ng-spazio" />
         <AttesaGenerale />
+        <button type="button" onClick={() => setComandi(true)} title="Cerca una pagina o un comando (Ctrl+K)">⌕ Comandi</button>
         <button type="button" aria-pressed={pannelloNote} onClick={() => setPannelloNote(!pannelloNote)} title="Note e chat con Claude su questa pagina">Note{aperte ? ` · ${aperte}` : ''}</button>
       </header>
       <main className="ng-tela">
@@ -96,13 +112,30 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
           <p>Campagna: <b>{campagna.nome}</b> <span className="ng-tenue">· {campagna.gioco}</span></p>
           <button type="button" onClick={esci}>⟵ Le mie campagne</button>
           <p className="ng-tenue">Le impostazioni della campagna, a blocchi annidati con i profili, sono da progettare.</p>
+          <SceltaTema />
           <AggiornaNG />
           <p className="ng-tenue ng-crediti">Icone di game-icons.net (Lorc, Delapouite e altri), licenza CC BY 3.0.</p>
         </aside>
       </div>}
       {avviso && <div className="ng-avviso" role="status">{avviso}</div>}
       <AvvisoAggiornato />
+      {comandi && <Suspense fallback={null}><Comandi voci={voci} chiudi={() => setComandi(false)} /></Suspense>}
     </div>
+  )
+}
+
+/** Il tema dell'interfaccia (kit/temi.css): cambia solo la pelle, su questo dispositivo. */
+function SceltaTema() {
+  const [tema, setTema] = useState<Tema>(temaSalvato)
+  const [leggero, setLeggero] = useState(leggeroSalvato)
+  const cambia = (t: Tema, l: boolean) => { setTema(t); setLeggero(l); accendiTema(t, l) }
+  return (
+    <p className="ng-riga">
+      <label>Tema <select value={tema} onChange={(e) => cambia(e.target.value as Tema, leggero)}>
+        {TEMI.map((t) => <option key={t.id} value={t.id}>{t.nome} ({t.ruolo})</option>)}
+      </select></label>
+      <label title="Niente sfocature, ombre semplici e animazioni corte: per PC deboli e telefoni"><input type="checkbox" checked={leggero} onChange={(e) => cambia(tema, e.target.checked)} /> Leggero</label>
+    </p>
   )
 }
 
@@ -110,10 +143,10 @@ function PannelloNote({ note, manda, fatta, chiudi }: {
   note: Nota[]; manda: (testo: string, tipo: 'nota' | 'chat') => void; fatta: (id: number, f: boolean) => void; chiudi: () => void
 }) {
   const [scritto, setScritto] = useState('')
+  const elenco = useElencoAnimato<HTMLUListElement>()
   return (
-    <aside className="ng-ispettore ng-pannello-note" aria-label="Note e chat">
-      <header><b>Note e chat con Claude</b><button type="button" onClick={chiudi} aria-label="Chiudi">×</button></header>
-      <ul className="ng-note">
+    <Pannello id="note" titolo="Note e chat con Claude" chiudi={chiudi} larghezza={340} altezza={480}>
+      <ul className="ng-note" ref={elenco}>
         {note.map((n) => <li key={n.id} className={`${n.da} ${n.tipo}${n.fatta ? ' fatta' : ''}`}>
           <small>{n.da === 'claude' ? 'Claude' : 'Tu'} · {n.tipo} · {new Date(n.quando).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}</small>
           <p>{n.testo}</p>
@@ -126,6 +159,6 @@ function PannelloNote({ note, manda, fatta, chiudi }: {
         <button type="button" disabled={!scritto.trim()} onClick={() => { manda(scritto, 'nota'); setScritto('') }}>Lascia nota</button>
         <button type="button" disabled={!scritto.trim()} onClick={() => { manda(scritto, 'chat'); setScritto('') }}>Chiedi a Claude</button>
       </div>
-    </aside>
+    </Pannello>
   )
 }

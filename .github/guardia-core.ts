@@ -10,6 +10,9 @@ import { fileURLToPath } from 'node:url'
 
 export const CONTESTO = 'Guardia del core'
 export const VOCI = ['Demo', 'Perché', 'Cosa tocca', 'Rischi', 'Alternative', 'Conferma', 'Versione'] as const
+// Il passaporto anti vibe coding di VibeRight (Nico 17/12/2026): il core accetta solo pezzi rifiniti. Ogni voce dice
+// «verde» con la prova, oppure «eccezione» col riferimento al sì di Nico (docs/schede/passaporto.md).
+export const PASSAPORTO = ['Pagina', 'Doppioni', 'Forme', 'Sicurezza', 'Prove', 'Tempi', 'Dipendenze', 'Errori', 'Solo la scheda', 'Scheda', 'Lunghezza', 'Stato', 'Avvio'] as const
 
 export interface Confini { core: string[]; fuori_dal_core?: string[]; prova?: string[] }
 export interface FilePR { filename: string; status: string; previous_filename?: string }
@@ -21,9 +24,9 @@ export function eCore(percorso: string, confini: Confini) {
   return dentro(percorso, confini.core) && !dentro(percorso, confini.fuori_dal_core ?? [])
 }
 
-/** Le voci del riquadro «## Approvazione del core» nella descrizione della PR (righe «- Voce: testo»). */
-export function leggiApprovazione(descrizione: string): Record<string, string> | null {
-  const m = /^##\s*Approvazione del core\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/im.exec(descrizione ?? '')
+/** Le voci di un riquadro «## Titolo» nella descrizione della PR (righe «- Voce: testo»). */
+export function leggiRiquadro(descrizione: string, titolo: string): Record<string, string> | null {
+  const m = new RegExp(`^##\\s*${titolo}\\s*$([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, 'im').exec(descrizione ?? '')
   if (!m) return null
   const voci: Record<string, string> = {}
   for (const riga of m[1].split('\n')) {
@@ -32,6 +35,9 @@ export function leggiApprovazione(descrizione: string): Record<string, string> |
   }
   return voci
 }
+
+/** Le voci del riquadro «## Approvazione del core». */
+export const leggiApprovazione = (descrizione: string) => leggiRiquadro(descrizione, 'Approvazione del core')
 
 /** Il giudizio, senza rete: file della PR, descrizione e commit in cima. */
 export function giudica({ confini, file, descrizione, versione }: { confini: Confini; file: FilePR[]; descrizione: string; versione: string }) {
@@ -45,6 +51,10 @@ export function giudica({ confini, file, descrizione, versione }: { confini: Con
   if (!voci) return { stato: 'failure', descrizione: `Tocca il core (${core.length} file): manca il riquadro «Approvazione del core» (docs/core.md).`, core }
   const mancano = VOCI.filter((v) => !(voci[v.toLowerCase()] ?? '').replace(/[`_*\s….-]/g, ''))
   if (mancano.length) return { stato: 'failure', descrizione: `Approvazione del core incompleta: manca ${mancano.join(', ')}.`, core }
+  const passaporto = leggiRiquadro(descrizione, 'Passaporto')
+  if (!passaporto) return { stato: 'failure', descrizione: 'Tocca il core: manca il riquadro «Passaporto» con i 13 controlli (docs/schede/passaporto.md).', core }
+  const rossi = PASSAPORTO.filter((v) => !/^\s*\**\s*(verde|eccezione)\b.{3,}/i.test(passaporto[v.toLowerCase()] ?? ''))
+  if (rossi.length) return { stato: 'failure', descrizione: `Passaporto non verde: ${rossi.join(', ')} (serve «verde» con la prova o «eccezione» approvata).`, core }
   const sha = /\b([0-9a-f]{7,40})\b/i.exec(voci.versione)?.[1]?.toLowerCase()
   if (!sha || !versione.toLowerCase().startsWith(sha)) return { stato: 'failure', descrizione: `La versione approvata non è l'ultima (${versione.slice(0, 7)}): serve una nuova conferma di Nico.`, core }
   return { stato: 'success', descrizione: `Modifica al core approvata da Nico (${sha.slice(0, 7)}).`, core }

@@ -20,7 +20,6 @@ button:disabled { opacity: .45; cursor: default; }
 
 .ng-ispettore { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(320px, calc(100% - 20px)); overflow: auto; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 10; }
 .ng-ispettore header { display: flex; justify-content: space-between; align-items: center; text-transform: capitalize; }
-.ng-pannello-note header { text-transform: none; }
 .ng-ispettore label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--tenue); }
 .ng-ispettore input, .ng-ispettore select, .ng-ispettore textarea { font: inherit; color: var(--inchiostro); background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 7px; }
 .ng-ispettore h4 { margin: 6px 0 0; }
@@ -40,98 +39,168 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* Storia: pergamena calda */
 .ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
-/* Il telecomando: la colonna di navigazione a sinistra (specs/012-telecomando). Ridotto 226 px, aperto 300 px sopra la pagina */
-.ng { padding-left: 226px; }
-.ng-tc { position: absolute; left: 0; top: 0; bottom: 0; width: 226px; z-index: 15; display: flex; flex-direction: column; gap: 8px; padding: 8px;
-  overflow-y: auto; background: var(--pannello); border-right: 1px solid var(--linea); box-shadow: 2px 0 12px rgba(0,0,0,.12); transition: width .18s ease; cursor: pointer; }
+/* Il telecomando (specs/012-telecomando): un oggetto scuro a sé, uguale in Storia, Officina e Tavolo, come nella demo
+   approvata. Ridotto 236 px, aperto 300 px sopra la pagina. Solo animazioni CSS (trasformazioni e opacità). */
+.ng { padding-left: 256px; }
+.ng-tc { --guscio: #1d2130; --tasto: #2b3245; --linea-tc: #3a4257; --ink: #ece6d8; --tenue-tc: #9aa0b0; --oro: #c9a24a; --lcd: #0f1a17; --lcd-ink: #b9e3c6;
+  position: absolute; left: 10px; top: 10px; bottom: 10px; width: 236px; z-index: 15; display: flex; flex-direction: column; gap: 9px; padding: 12px 10px;
+  border-radius: 28px; color: var(--ink); background: linear-gradient(180deg, #2a3043, var(--guscio) 14%); border: 1px solid var(--linea-tc);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden auto; scrollbar-width: none;
+  transition: width .2s ease; cursor: pointer; color-scheme: dark; }
+.ng-tc::-webkit-scrollbar { display: none; }
 .ng-tc.largo { width: 300px; cursor: default; }
-.ng-tc button { cursor: pointer; }
+.ng-tc button { cursor: pointer; color: var(--ink); background: var(--tasto); border: 1px solid var(--linea-tc); font: inherit; }
+.ng-tc button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.ng-tc button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.ng-tc [data-amb=storia] { --c: #9b7fd1; } .ng-tc [data-amb=officina] { --c: #6fa8dc; } .ng-tc [data-amb=tavolo] { --c: #c9a24a; }
+.ng-tc > * + * { flex: none; }
 .ng-tc-testa { display: flex; align-items: center; gap: 6px; }
-.ng-tc-impostazioni { width: 38px; height: 38px; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 0;
-  background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; box-shadow: inset 1px 2px 3px rgba(0,0,0,.45); }
+.ng-tc .ng-tc-impostazioni { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 0;
+  background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; box-shadow: inset 1px 2px 3px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.4); transition: transform .15s; }
 .ng-tc-impostazioni svg { width: 62%; height: 62%; }
-.ng-tc-impostazioni[aria-pressed="true"], .ng-tc-impostazioni:hover { background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); color: #ffe4b8; }
-.ng-tc-maniglia { min-height: 28px; font-size: 12px; padding: 0 8px; }
-/* orologio: digitale grande da ridotto, analogico da aperto; la proposta è oro */
-.ng-orologio { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; flex: none; }
-.ng-quadrante { width: 200px; height: 200px; touch-action: none; cursor: grab; }
-.ng-quadrante .cassa { fill: #1b2030; stroke: var(--linea); stroke-width: 2; }
+.ng-tc .ng-tc-impostazioni:hover, .ng-tc .ng-tc-impostazioni[aria-pressed="true"] { background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); color: #ffe4b8; transform: rotate(-12deg); }
+.ng-tc .ng-tc-maniglia { min-height: 24px; padding: 0 8px; font-size: 11.5px; border: 0; background: transparent; color: var(--tenue-tc); border-radius: 6px; }
+.ng-tc .ng-tc-maniglia:hover { color: var(--ink); background: var(--tasto); }
+/* orologio: digitale a cristalli liquidi da ridotto, analogico da aperto; la proposta è oro */
+.ng-orologio { display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; }
+.ng-quadrante { width: 196px; height: 196px; touch-action: none; cursor: grab; display: block; }
+.ng-quadrante:active { cursor: grabbing; }
+.ng-quadrante .cassa { fill: #151925; stroke: var(--linea-tc); stroke-width: 2; }
 .ng-quadrante .tacca { stroke: #8f96a8; stroke-width: 1.5; }
-.ng-quadrante text { fill: #ece6d8; font-size: 14px; font-weight: 700; }
-.ng-quadrante .lancette line { stroke: #ece6d8; }
-.ng-orologio.proposta .ng-quadrante .lancette line { stroke: #c9a24a; }
-.ng-quadrante .prima line { stroke: #ece6d8; opacity: .3; }
-.ng-quadrante .perno { fill: #ece6d8; }
-.ng-digitale { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
-.ng-digitale > button { min-height: 26px; padding: 0 6px; font-size: 11px; }
-.ng-digitale .cifre { font: 700 34px/1 ui-monospace, Consolas, monospace; letter-spacing: .02em; }
-.ng-tc.largo .ng-digitale .cifre { font-size: 22px; }
-.ng-digitale [data-ruota] { cursor: ns-resize; border-radius: 4px; padding: 0 2px; }
-.ng-digitale [data-ruota]:hover { background: color-mix(in srgb, var(--accento) 15%, transparent); }
+.ng-quadrante text { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.ng-quadrante .lancette line { stroke: var(--ink); transition: stroke .15s; }
+.ng-orologio.proposta .ng-quadrante .lancette line { stroke: var(--oro); filter: drop-shadow(0 0 3px #c9a24a88); }
+.ng-quadrante .prima line { stroke: var(--ink); opacity: .3; }
+.ng-quadrante .perno { fill: var(--ink); }
+.ng-digitale { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; width: 100%; }
+.ng-tc .ng-digitale > button { min-height: 0; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; font-size: 11px; }
+.ng-digitale .cifre { flex: 1; display: flex; align-items: center; justify-content: center; padding: 7px 0; border-radius: 10px; background: var(--lcd); color: var(--lcd-ink);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6); font: 700 30px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; transition: color .15s; }
+.ng-tc.largo .ng-digitale .cifre { font-size: 20px; padding: 5px 0; }
+.ng-digitale [data-ruota] { cursor: ns-resize; border-radius: 7px; padding: 2px 5px; transition: background .12s; }
+.ng-digitale [data-ruota]:hover { background: rgba(255,255,255,.08); box-shadow: 0 0 0 1px #3d5a4a; }
 .ng-digitale small { font-size: 12px; margin-left: 4px; }
-.ng-orologio.proposta .cifre { color: #c9a24a; }
-.ng-proposta { display: flex; gap: 3px; }
+.ng-orologio.proposta .cifre { color: #ffd27a; }
+.ng-proposta { display: flex; gap: 4px; animation: ng-entra-zoom .18s cubic-bezier(.3,1.4,.5,1) both; }
+.ng-tc .ng-proposta button { min-height: 26px; width: 34px; padding: 0; border-radius: 8px; }
+.ng-tc .ng-proposta button:first-child { background: var(--oro); color: #171b26; border-color: var(--oro); font-weight: 700; }
 .ng-tc:not(.largo) .ng-proposta { flex-basis: 100%; justify-content: center; }
-.ng-proposta button { min-height: 26px; padding: 0 7px; }
-.ng-conferma-tempo, .ng-richiesta { background: var(--pannello); border: 1px solid var(--accento); border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.ng-conferma-tempo, .ng-richiesta { background: #1b2130; color: var(--ink); border: 1px solid var(--oro); border-radius: 12px; padding: 9px 11px; box-shadow: 0 6px 18px rgba(0,0,0,.5); animation: ng-entra-zoom .2s ease-out both; }
 .ng-conferma-tempo p, .ng-richiesta p { margin: 4px 0; font-size: 13px; }
+.ng-tc .ng-conferma-tempo button, .ng-tc .ng-richiesta button { min-height: 30px; padding: 0 10px; border-radius: 8px; }
 /* barra di stato: le linguette della pulsantiera e la TV */
-.ng-barra-stato { display: flex; gap: 4px; flex: none; }
+.ng-barra-stato { display: flex; gap: 4px; justify-content: center; }
+.ng-tc .ng-barra-stato button { display: flex; align-items: center; justify-content: center; gap: 3px; flex: 1 1 auto; min-width: 0; min-height: 28px; padding: 0 5px;
+  border-radius: 8px; font: 600 11px/1 ui-monospace, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .12s, border-color .12s; }
+.ng-tc .ng-barra-stato button[aria-pressed="true"] { border-color: var(--oro); box-shadow: inset 0 0 0 1px var(--oro); background: color-mix(in srgb, var(--oro) 18%, var(--tasto)); }
 .ng-barra-stato .ng-ico, .ng-giocatore .ng-ico { width: 20px; height: 20px; }
-.ng-barra-stato button { flex: 1 1 auto; min-width: 0; min-height: 28px; padding: 0 3px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* cilindri: al centro il corrente per esteso, ai lati le pagine vicine; tratteggiato = in attesa del clic */
-.ng-cilindri { display: flex; flex-direction: column; gap: 5px; flex: none; }
-.ng-cilindro { display: flex; align-items: center; gap: 3px; border: 1px solid var(--linea); border-radius: 999px; padding: 3px; background: var(--fondo); }
-.ng-lato { display: flex; gap: 2px; flex: none; }
-.ng-ci { min-height: 0; width: 22px; height: 22px; padding: 0; border-radius: 50%; font-size: 10px; font-weight: 700; color: var(--tenue); }
-.ng-ci.l2 { width: 16px; height: 16px; font-size: 8px; opacity: .6; }
-.ng-ci.vuota { display: inline-block; width: 22px; } .ng-ci.vuota.l2 { width: 16px; }
-.ng-ci.acceso { color: var(--accento); border-color: var(--accento); }
-.ng-cc { flex: 1; min-width: 0; min-height: 30px; padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ng-cc.acceso { background: color-mix(in srgb, #c9a24a 30%, var(--pannello)); border-color: #c9a24a; }
-.ng-cc.attesa { border-style: dashed; border-color: #c9a24a; }
-.ng-cc.vuoto { text-align: center; color: var(--tenue); border: 0; }
+/* il percorso acceso, come un piccolo display */
+.ng-lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 5px 8px; font: 600 12px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* cilindri: al centro il corrente per esteso, ai lati le pagine vicine inclinate; tratteggiato = aspetta il clic */
+.ng-cilindri { display: flex; flex-direction: column; gap: 5px; }
+.ng-cilindro { display: flex; align-items: center; gap: 2px; min-height: 34px; perspective: 240px; }
+.ng-lato { display: flex; align-items: center; gap: 2px; flex: none; }
+.ng-tc .ng-ci { min-height: 0; flex: none; display: grid; place-items: center; padding: 0; border-radius: 50%; font-weight: 700; transition: transform .15s, opacity .15s; }
+.ng-tc .ng-ci.l1 { width: 23px; height: 23px; font-size: 9.5px; } .ng-tc .ng-ci.l2 { width: 17px; height: 17px; font-size: 7.5px; opacity: .6; }
+.ng-tc .ng-ci.vuota { border-color: transparent; background: none; }
+.ng-ci.acceso { box-shadow: 0 0 0 2px var(--c); }
+.ng-lato:first-child .ng-ci { transform: rotateY(40deg); } .ng-lato:last-child .ng-ci { transform: rotateY(-40deg); }
+.ng-tc .ng-ci:not(.vuota):hover { transform: none; opacity: 1; }
+.ng-tc .ng-cc { flex: 1; min-width: 0; min-height: 32px; padding: 0 5px; border-radius: 9px; border-bottom: 3px solid var(--c, var(--linea-tc)); font-size: 12px; font-weight: 650;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s; }
+.ng-tc .ng-cc.acceso { background: color-mix(in srgb, var(--c) 32%, var(--tasto)); }
+.ng-tc .ng-cc.attesa { border-style: dashed; color: #cfd5e4; }
+.ng-tc .ng-cc.ha::after { content: ' ▾'; font-size: 9px; opacity: .7; }
+.ng-tc .ng-cc.vuoto { display: grid; place-items: center; min-height: 32px; background: none; border: 1px dashed var(--linea-tc); opacity: .5; }
+.ng-cilindro.giraS .ng-cc, .ng-cilindro.giraS .ng-lato { animation: ng-giraS .18s ease-out; }
+.ng-cilindro.giraD .ng-cc, .ng-cilindro.giraD .ng-lato { animation: ng-giraD .18s ease-out; }
+@keyframes ng-giraS { from { transform: translateX(16px); opacity: .35; } }
+@keyframes ng-giraD { from { transform: translateX(-16px); opacity: .35; } }
 /* fasce: lo spazio è fisso, più fasce = caselle più basse (l'orologio non si muove) */
-.ng-fasce { height: 236px; flex: none; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
-.ng-fascia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-.ng-fascia button { min-height: 0; height: 34px; padding: 0 4px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ng-fasce.n3 .ng-fascia button { height: 28px; } .ng-fasce.n3 .ng-fascia { grid-template-columns: repeat(4, 1fr); }
-.ng-fasce.n4 .ng-fascia button, .ng-fasce.n5 .ng-fascia button { height: 24px; font-size: 11px; } .ng-fasce.n4 .ng-fascia, .ng-fasce.n5 .ng-fascia { grid-template-columns: repeat(4, 1fr); }
-.ng-fascia button.acceso { background: color-mix(in srgb, #c9a24a 22%, var(--pannello)); }
-.ng-fascia button.scelta { border: 2px solid #c9a24a; }
-.ng-fascia button[aria-current="page"] { background: #c9a24a; color: #171b26; border-color: #c9a24a; }
-.ng-pulsantiera { flex: 1 0 120px; border: 1px dashed var(--linea); border-radius: 8px; padding: 8px; }
-.ng-pulsantiera p { margin: 4px 0 0; }
-/* giocatori (solo al Tavolo, con giocatori connessi): il token brilla, rosso vince su giallo */
-.ng-giocatori { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--linea); padding-top: 6px; margin-top: auto; flex: none; position: relative; }
-.ng-giocatori.largo { flex-direction: row; flex-wrap: wrap; }
-.ng-giocatore { display: grid; grid-template-columns: auto repeat(3, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 4px; row-gap: 2px; }
+.ng-fasce { height: 248px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.ng-fascia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.ng-fascia + .ng-fascia { padding-top: 6px; border-top: 1px dashed var(--linea-tc); animation: ng-entra-scorri .18s ease-out; }
+.ng-tc .ng-fascia button { min-height: 0; height: 38px; padding: 0 4px; border-radius: 10px; font-size: 12.5px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0,0,0,.35); transition: background .12s, height .2s; }
+.ng-tc .ng-fascia:first-child button { height: 32px; font-weight: 650; border-bottom: 3px solid var(--c); }
+.ng-fasce.n3 .ng-fascia:not(:first-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ng-tc .ng-fasce.n3 .ng-fascia:not(:first-child) button { height: 32px; font-size: 12px; }
+.ng-fasce.n4 .ng-fascia:not(:first-child), .ng-fasce.n5 .ng-fascia:not(:first-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ng-tc .ng-fasce.n4 .ng-fascia:not(:first-child) button, .ng-tc .ng-fasce.n5 .ng-fascia:not(:first-child) button { height: 26px; font-size: 11px; }
+.ng-tc .ng-fascia button.acceso { background: color-mix(in srgb, var(--oro) 38%, var(--tasto)); border-color: var(--oro); }
+.ng-tc .ng-fascia:first-child button.acceso { background: color-mix(in srgb, var(--c) 45%, var(--tasto)); border-color: var(--c); }
+.ng-tc .ng-fascia button.scelta { box-shadow: inset 0 0 0 1px var(--oro); border-color: var(--oro); }
+.ng-tc .ng-fascia button[aria-current="page"] { background: var(--oro); color: #171b26; border-color: var(--oro); font-weight: 700; }
+/* la pulsantiera: uno schermo, da progettare */
+.ng-pulsantiera { flex: 1 0 140px !important; border-radius: 18px; background: #0e121b; border: 1px solid #000; padding: 10px 12px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 6px 18px rgba(0,0,0,.6); animation: ng-entra-dissolvi .2s ease-out; }
+.ng-pulsantiera b { font-size: 12.5px; } .ng-pulsantiera p { margin: 6px 0 0; color: var(--tenue-tc); font-size: 12px; }
+/* giocatori (solo al Tavolo, con giocatori connessi): il token brilla, il rosso vince sul giallo */
+.ng-giocatori { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--linea-tc); padding-top: 8px; margin-top: auto; position: relative; }
+.ng-giocatori.largo { flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
+.ng-giocatore { display: grid; grid-template-columns: auto repeat(3, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 5px; row-gap: 3px; padding: 5px 2px; }
+.ng-giocatore + .ng-giocatore { border-top: 1px solid color-mix(in srgb, var(--linea-tc) 60%, transparent); }
 .ng-giocatore .ng-token { grid-row: span 2; }
 .ng-giocatore .ng-gioc-mezzo { grid-column: 2 / 5; }
 .ng-giocatore .ng-conn { grid-column: 5; grid-row: 1; }
-.ng-giocatori.largo .ng-giocatore { display: flex; }
-.ng-giocatore > button:not(.ng-token) { min-height: 24px; padding: 0 5px; font-size: 11px; }
-.ng-token { min-height: 0; width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 11px; font-weight: 700; background: #2f7d4f; color: #fff; border: 2px solid #ece6d8; flex: none; }
-.ng-token.mano { box-shadow: 0 0 0 3px #f2c14e; animation: ng-brilla 1.2s ease-in-out infinite; }
-.ng-token.blocco { box-shadow: 0 0 0 3px #e0533f; animation: ng-brilla .8s ease-in-out infinite; }
-@keyframes ng-brilla { 50% { box-shadow: 0 0 0 6px transparent; } }
-.ng-gioc-mezzo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ng-giocatori.largo .ng-giocatore { display: flex; padding: 0; border: 0; }
+.ng-tc .ng-giocatore > button:not(.ng-token) { display: grid; place-items: center; min-height: 28px; padding: 0 4px; border-radius: 7px; font-size: 11px; }
+.ng-tc .ng-giocatore > button:not(.ng-token):hover { border-color: var(--oro); }
+.ng-tc .ng-token { min-height: 0; width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 12px; font-weight: 700; flex: none;
+  border: 2px solid #4caf6a; background: color-mix(in srgb, #4caf6a 30%, #151925); color: #fff; }
+.ng-token.mano { animation: ng-brillaG 1.4s ease-in-out infinite; }
+.ng-token.blocco { animation: ng-brillaR 1.1s ease-in-out infinite; }
+@keyframes ng-brillaR { 0%, 100% { box-shadow: 0 0 0 2px #e0483c, 0 0 4px #e0483c66; } 50% { box-shadow: 0 0 0 4px #e0483c, 0 0 18px 6px #e0483caa; } }
+@keyframes ng-brillaG { 0%, 100% { box-shadow: 0 0 0 2px #f2c14e, 0 0 4px #f2c14e66; } 50% { box-shadow: 0 0 0 4px #f2c14e, 0 0 18px 6px #f2c14eaa; } }
+.ng-gioc-mezzo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .ng-giocatori.largo .ng-gioc-mezzo { flex: none; }
-.ng-gioc-nome { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ng-pf { height: 5px; border-radius: 3px; background: color-mix(in srgb, #e0533f 25%, transparent); overflow: hidden; }
-.ng-pf i { display: block; height: 100%; background: #4caf6a; }
-.ng-conn { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.ng-conn.collegato { background: #4caf6a; } .ng-conn.distratto { background: #f2c14e; } .ng-conn.assente { background: #8f96a8; }
+.ng-giocatori.largo small { font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--tenue-tc); }
+.ng-gioc-nome { font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-pf { height: 5px; border-radius: 3px; background: #3a4257; overflow: hidden; }
+.ng-pf i { display: block; height: 100%; background: #4caf6a; transition: width .3s ease; }
+.ng-conn { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.ng-conn.collegato { background: #5fa36a; box-shadow: 0 0 0 2px #5fa36a33; } .ng-conn.distratto { background: #d08a1a; box-shadow: 0 0 0 2px #d08a1a33; } .ng-conn.assente { background: #6b7180; }
 .ng-richiesta { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 6px; }
-@media (prefers-reduced-motion: reduce) { .ng-token { animation: none !important; } .ng-tc { transition: none; } }
+@keyframes ng-entra-zoom { from { transform: scale(.7); opacity: 0; } }
+@keyframes ng-entra-scorri { from { transform: translateX(-24px); opacity: 0; } }
+@keyframes ng-entra-dissolvi { from { opacity: 0; } }
 /* il pannello libero in sovraimpressione: fisso, ridotto alla barra o nascosto nel bordo */
-.ng-pannello { position: fixed; z-index: 30; width: 320px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px;
-  box-shadow: 0 6px 22px rgba(0,0,0,.28); transition: transform .25s ease; cursor: default; }
-.ng-pannello header { display: flex; align-items: center; gap: 4px; padding: 4px 6px; cursor: move; border-bottom: 1px solid var(--linea); touch-action: none; }
-.ng-pannello header button { min-height: 26px; padding: 0 6px; font-size: 12px; }
-.ng-pannello-corpo { padding: 8px 10px; }
-.ng-pannello.ridotto .ng-pannello-corpo { display: none; }
-@media (max-width: 700px) { .ng { padding-left: 0; padding-bottom: 0; } .ng-tc { width: 100%; height: auto; bottom: auto; position: relative; } }
+/* Il pannello libero e la tavolozza dei comandi (kit comune) prendono la pelle SOLO dai token del tema (kit/temi.css) */
+.ng-pannello { position: fixed; z-index: 30; width: 320px; max-height: calc(100vh - 8px); display: flex; flex-direction: column;
+  color: var(--t-inchiostro); background: var(--t-pannello); font-family: var(--t-font); border: var(--t-bordo); border-radius: var(--t-raggio);
+  border-image: var(--t-cornice); border-width: var(--t-cornice-spessore, 1px); clip-path: var(--t-taglio);
+  box-shadow: var(--t-ombra), var(--t-ombra-interna); backdrop-filter: var(--t-sfocatura); overflow: hidden; cursor: default; color-scheme: var(--t-schema);
+  transition: transform var(--t-durata-lunga) var(--t-curva); animation: ng-entra-zoom var(--t-durata) var(--t-curva-rimbalzo); }
+.ng-pannello[data-modo=fisso] header { box-shadow: inset 0 -2px 0 var(--t-accento); }
+.ng-pannello.nascosto { outline: 1px solid var(--t-accento); }
+.ng-pannello header { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; background: var(--t-pannello-testa); color: var(--t-testa-ink);
+  border-bottom: 1px solid var(--t-linea); cursor: grab; user-select: none; touch-action: none; }
+.ng-pannello header b { font: var(--t-font-titolo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ng-pannello button { color: var(--t-tasto-ink); background: var(--t-tasto); border: 1px solid var(--t-tasto-bordo); border-radius: var(--t-raggio-tasto); box-shadow: var(--t-ombra-interna);
+  transition: background var(--t-durata-breve), transform var(--t-durata-breve); }
+.ng-pannello header button { width: 24px; height: 24px; min-height: 0; padding: 0; font-size: 12px; color: inherit; }
+.ng-pannello button[aria-pressed="true"] { background: var(--t-accento); color: var(--t-su-accento); border-color: var(--t-accento); }
+.ng-pannello-corpo { padding: 8px 10px; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.ng-pannello .ng-tenue, .ng-pannello small { color: var(--t-tenue); }
+.ng-pannello.ridotto { height: auto !important; }
+.ng-pannello.ridotto .ng-pannello-corpo, .ng-pannello.ridotto .ng-pannello-angolo { display: none; }
+/* l'angolo per allargare o stringere (kit comune) */
+.ng-pannello-angolo { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, var(--t-accento) 50%); }
+@media (prefers-reduced-motion: reduce) { .ng-tc *, .ng-pannello { animation: none !important; transition: none !important; } }
+
+/* Kit comune: la tavolozza dei comandi (Ctrl+K, cmdk) */
+.ng-comandi { position: fixed; inset: 0; z-index: 60; background: var(--t-velo); display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; animation: ng-appare var(--t-durata) var(--t-curva); }
+.ng-comandi [cmdk-root] { width: min(480px, 92vw); color: var(--t-inchiostro); background: var(--t-pannello); font-family: var(--t-font); border: var(--t-bordo); border-radius: var(--t-raggio);
+  border-image: var(--t-cornice); border-width: var(--t-cornice-spessore, 1px); clip-path: var(--t-taglio); box-shadow: var(--t-ombra), var(--t-ombra-interna); backdrop-filter: var(--t-sfocatura); overflow: hidden; color-scheme: var(--t-schema);
+  animation: ng-entra-zoom var(--t-durata) var(--t-curva-rimbalzo); }
+.ng-comandi [cmdk-input] { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--t-linea); background: transparent; color: inherit; outline: none; }
+.ng-comandi [cmdk-list] { max-height: 320px; overflow: auto; padding: 6px; }
+.ng-comandi [cmdk-group-heading] { font-size: 12px; color: var(--t-tenue); padding: 6px 8px 2px; }
+.ng-comandi [cmdk-item] { padding: 8px 10px; border-radius: var(--t-raggio-tasto); cursor: pointer; transition: background var(--t-durata-breve); }
+.ng-comandi [cmdk-item][data-selected=true] { background: var(--t-accento); color: var(--t-su-accento); }
+.ng-comandi [cmdk-empty] { padding: 12px; color: var(--t-tenue); }
+@keyframes ng-appare { from { opacity: 0; } }
 
 
 /* le impostazioni: pannello a centro schermo sopra un velo (clic fuori o Esc per chiudere) */
@@ -579,3 +648,9 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
   .zb-suggerimento { bottom: calc(46% + 14px); }
 }
 .zb-stanza { cursor: pointer; } .zb-stanza:hover { fill-opacity: .8; }
+/* Kit comune: campi dentro i pannelli liberi, elenco dei livelli, regolazioni */
+.ng-pannello textarea, .ng-pannello input, .ng-pannello select { font: inherit; color: var(--t-inchiostro); background: var(--t-campo); border: 1px solid var(--t-linea); border-radius: var(--t-raggio-tasto); padding: 5px 7px; }
+.ng-pannello .ng-note { flex: 1; overflow: auto; }
+.ng-livello { display: flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+.ng-livello:hover, .ng-livello.scelto { background: var(--fondo); }
+.ng-regolazioni { min-width: 0; }
