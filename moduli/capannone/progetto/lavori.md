@@ -14,6 +14,21 @@
 | Routine dei PNG | in attesa (recite D1-D3) | — | — | — | — | — |
 | Politica e fazioni | decise 17/12 (8 domande + forma di governo, casate da storia, beni ed eserciti) | tappe 1-5 superato (fazioni, governi, successioni, casate, influenza, mosse) | tappe 1-5 superato (sonde verdi, anche nel giro «tutto insieme») | giro intero pc2 su a60b440: politica 3,3 s al mese ma cresce con la storia (55 → 194 ms al giorno); paese,politica container mese 8,5 s | 3° giro unito (PR 200); prossimo: crescita con la storia | — |
 
+## Salto di un giorno a priorità (Nico, 17/12/2026 sera)
+
+Regola decisa: nel salto di tempo ciò che circonda i giocatori ha la priorità; non si aspetta che tutto il mondo abbia
+finito, ma si prepara prima l'ambiente intorno ai giocatori. Proposta del dirigente, da fare nel capannone:
+1. **Cerchi di priorità** per ogni salto: 1 = luoghi dove stanno i PG e chi c'è (PNG presenti, botteghe, fazioni
+   del posto); 2 = luoghi vicini (entro un giorno di cammino); 3 = resto del mondo.
+2. Ogni motore lavora a fette: prima il cerchio 1 (il tavolo si sblocca appena finisce), poi 2 e 3 dietro, senza
+   bloccare il master; un fatto del cerchio 3 che tocca un PNG del cerchio 1 arriva come fatto nuovo, come ora.
+3. Sul banco: nuova misura «dintorni pronti» (tempo fino alla fine del cerchio 1) accanto al salto intero; obiettivo
+   proposto 0,6 s per il cerchio 1 con tutti i motori insieme.
+4. Serve dal core il «dove sono i PG» e, più avanti, l'evento di tempo a fette: richiesta al core solo quando la
+   prova nel banco funziona (una richiesta sola, con Passaporto e card).
+Cosa tiene in memoria il telefono per la mappa esplorabile fuori dal tavolo lo decide la demo del telefono (thread a
+parte): quando c'è, il cerchio 1 prepara anche quei dati.
+
 ## Chi lavora
 
 - Dirigente: thread «Dirigere il capannone dei motori».
