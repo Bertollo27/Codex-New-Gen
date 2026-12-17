@@ -1,0 +1,24 @@
+{
+  "nome": "capannone",
+  "titolo": "Capannone dei motori",
+  "prefisso": "cap",
+  "stato": "sviluppo",
+  "versione_lingua": 1,
+  "spiegazione": "Capannone dei motori di NG (Nico 17/12/2026): qui nascono solo motori, subito nel back e senza demo; ognuno passa quattro cancelli (test, funzionamento, misura, ottimizzazione) sul banco di prova, poi va al core col Passaporto e la conferma di Nico. Regole in LEGGIMI.md.",
+  "offre": { "azioni": [], "eventi": [], "codici": [], "forme": [] },
+  "usa": { "azioni": ["entita.crea", "entita.elenco", "tempo.scorri", "tempo.orologi"], "eventi": [], "moduli": [] },
+  "chiede": [
+    "Iscrivere un motore al nucleo dalla porta, perché i motori del capannone nascono già nella forma del core (profili, ritocchi, registro con Annulla) e il banco li deve provare così.",
+    "Sapere dalla porta che il tempo è passato a ogni scatto (da, a, fasce, genere), perché ogni motore del mondo vivo agisce al passare del tempo e oggi lo sente solo chi sta nel core.",
+    "Un prefisso suo in condiviso/prefissi.json, quando un motore del capannone avrà codici fissi propri."
+  ],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": null,
+  "collaudo": null,
+  "adesso": "Scheletro del banco di prova (seme, scenario villaggio, giro a scatti, sonde, misure, rapporto); prossimo motore: personaggi e relazioni.",
+  "coordinatore": {
+    "titolo": "Dirigere il capannone dei motori",
+    "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCWPKokjR2AaZZvRGvg3JRia"
+  }
+}

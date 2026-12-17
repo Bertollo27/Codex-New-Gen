@@ -3,3 +3,4 @@ client/dist/
 dati/
 *.log
 moduli/*/client/dist/
+moduli/capannone/banco/esiti/*.jsonl

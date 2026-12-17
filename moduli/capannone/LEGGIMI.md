@@ -1,0 +1,52 @@
+# Capannone dei motori
+
+> Quando leggerlo: prima di scrivere, provare o misurare un motore di NG (relazioni, voci e fama, crescita dei PNG,
+> mestieri, mercato, routine, politica…), o prima di portarne uno nel core.
+
+Deciso da Nico il 17/12/2026 (card «Approvi il capannone dei motori con queste regole verso main?», risposta «Sì, come
+proposto»). Il capannone è l'ambiente dove si progettano **solo motori**: nascono subito nel back, senza pagine né
+demo, e ne escono solo dopo test, verifica di funzionamento, misura e ottimizzazione. Poi passano dal filtro anti vibe
+coding ed entrano in `main`. Dirigente: il thread «Dirigere il capannone dei motori». Proposta e inventario:
+https://claude.ai/artifact/48tjdPZnMZAAhFh9nMFZQW
+
+## Dove sta
+
+Cartella `moduli/capannone/` sul ramo `distretto/capannone`; un motore in lavorazione ha il ramo
+`cantiere/capannone-<motore>`. Le Prove su GitHub girano già a ogni push su questi rami.
+
+| Cartella | Cosa contiene |
+|---|---|
+| `motori/<motore>/` | il motore in forma definitiva: codice, profili di base, `SCHEDA.md` con le regole decise da Nico |
+| `banco/` | il banco di prova: seme, scenari, giro a scatti, sonde, misure, obiettivi, esiti |
+| `test/` | prove veloci (scenari piccoli) che girano su GitHub |
+| `forme/` | forme dei dati provvisorie, solo tipi (regola CA11) |
+| `progetto/` | flusso e cartellino di ogni motore coi suoi quattro cancelli (`lavori.md`) |
+
+## Le otto regole verso main
+
+1. Il capannone usa il core e non lo modifica mai: parla solo dalla porta (`server/porta.ts`) e legge i tipi di
+   `condiviso/` (`test/cantieri.test.ts`). Quello che manca alla porta va in `chiede` di `modulo.json`.
+2. Niente pagine, simulazioni o demo: un motore nasce già nella forma che avrà nel core.
+3. Si scrive codice solo su regole decise da Nico (citate nella `SCHEDA.md` del motore); i numeri «da tarare»
+   diventano profili, e li tara il banco.
+4. Quattro cancelli in fila, segnati sul cartellino in `progetto/lavori.md`: **test** (prove singole verdi),
+   **funzionamento** (sonde verdi sugli scenari), **misura** (tempi sul pc2 dentro `banco/obiettivi.json`),
+   **ottimizzazione** (rifatta finché la misura non è verde).
+5. Uscita: con i quattro cancelli verdi il motore va al core in una PR sola, coi riquadri «Passaporto» e
+   «Approvazione del core» e la conferma di Nico in chat. Per un motore la demo del core è **il rapporto del banco**.
+6. Entrato nel core, il motore resta sotto il banco: il giro notturno del reparto Collaudo lo rimisura e segnala se
+   peggiora.
+7. `main` entra nel capannone solo con una PR di riallineamento a parte, mai mescolata al lavoro.
+8. I distretti chiedono i motori al capannone (le routine per le recite, il mercato per le botteghe…); il capannone
+   non fa interfacce.
+
+## Il banco di prova
+
+```
+npm run banco -- --scala 500 --giorni 1
+```
+
+Opzioni: `--scala` (50, 500, 5000, 50000 PNG), `--giorni` o `--scatti`, `--seme` (stesso seme = stesso mondo),
+`--motori` (elenco separato da virgole, di base tutti quelli iscritti al banco). Il rapporto si legge a schermo e
+finisce in `banco/esiti/AAAA-MM-GG.jsonl` (sul pc2, non nel repository). Le misure pesanti (5000 PNG e oltre, un
+mese) si fanno solo sul pc2, la macchina minima; su GitHub girano le prove veloci di `test/`.
