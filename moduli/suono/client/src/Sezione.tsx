@@ -48,7 +48,8 @@ export function Sezione({ orchestra, libreria, fermaDalVivo }: { orchestra: () =
     fermaDalVivo()
     riascolto.current ??= new Riascolto(orchestra(), libreria, B)
     riascolto.current.aggiorna(B)
-    const da = scelta.da === null ? 0 : idx.get(scelta.da) ?? 0, a = scelta.a === null ? B.length - 1 : idx.get(scelta.a) ?? B.length - 1
+    // una battuta sola = da lì alla fine; più battute = solo quelle
+    const da = scelta.da === null ? 0 : idx.get(scelta.da) ?? 0, a = scelta.a === null || scelta.a === scelta.da ? B.length - 1 : idx.get(scelta.a) ?? B.length - 1
     await riascolto.current.suona(da, a, ciclo)
     orchestra().isola(muti, soli)
   })

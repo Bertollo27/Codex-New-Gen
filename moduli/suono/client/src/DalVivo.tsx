@@ -71,18 +71,18 @@ export function DalVivo() {
     <label className="vv-netto"><input type="checkbox" checked={netto} onChange={(e) => setNetto(e.target.checked)} /> Cambio netto (sigla fissa e brano nuovo subito); spento = la regia lo porta dentro piano piano</label>
     <label className="vv-tensione">Tensione <input type="range" min={0} max={100} value={tensione}
       onChange={(e) => setTensione(Number(e.target.value))} onPointerUp={() => void scegli(scelto, tensione, 'graduale')} onKeyUp={() => void scegli(scelto, tensione, 'graduale')} /> {tensione}</label>
-    <section className="vv-registro" aria-label="Perché">
-      <h2>Cosa fa l'orchestra e perché</h2>
-      <ol>{registro.map((r, i) => <li key={i}>{r}</li>)}</ol>
-    </section>
+    <Valuta battuta={() => concerto.current?.inAscolto() ?? null} orchestra={prendiOrchestra} libreria={LIBRERIA}
+      fermaDalVivo={() => { if (concerto.current?.suona) ferma() }} />
     <section className="vv-strumenti" aria-label="Strumenti">
       <h2>Strumenti <span className="vv-quieto">clic per accendere o spegnere; in evidenza quelli che suonano adesso</span></h2>
       <div>{strumenti.map((s) => <button key={s.nome} className={inUso.includes(s.nome) ? 'vv-suona' : ''} aria-pressed={s.usabile}
         title={s.usabile ? 'Usabile: clic per spegnerlo' : 'Spento: clic per renderlo usabile'} onClick={() => cambiaUsabile(s.nome, !s.usabile)}>
         {inUso.includes(s.nome) ? '♪ ' : ''}{s.titolo}</button>)}</div>
     </section>
-    <Valuta battuta={() => concerto.current?.inAscolto() ?? null} orchestra={prendiOrchestra} libreria={LIBRERIA}
-      fermaDalVivo={() => { if (concerto.current?.suona) ferma() }} />
+    <section className="vv-registro" aria-label="Perché">
+      <h2>Cosa fa l'orchestra e perché</h2>
+      <ol>{registro.map((r, i) => <li key={i}>{r}</li>)}</ol>
+    </section>
     {mancano.length > 0 && <p className="vv-quieto">Ancora assenti dalla libreria (suonati da strumenti vicini): {mancano.join(', ')}.</p>}
   </main>
 }
