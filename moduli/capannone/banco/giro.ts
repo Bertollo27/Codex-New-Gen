@@ -5,6 +5,7 @@
 import { statSync } from 'node:fs'
 import { join } from 'node:path'
 import { chiama, type Contesto } from '../../../server/porta.ts'
+import { Giornale, fileDelGiornale } from '../motori/giornale/giornale.ts'
 import type { MotoreBanco } from './motore.ts'
 import { nasce, type Ricetta } from './scenario.ts'
 import { codiceDelMondo, figlio, impronta } from './seme.ts'
@@ -48,12 +49,16 @@ function perGiorno(scatti: number[], quanti: number): number[] {
 export function gira(o: Opzioni): Rapporto {
   const ctx: Contesto = { dati: o.dati }
   const minuti = o.minuti ?? 15
+  // il paese di prova (il carico) gira per primo, così ogni motore trova i fatti dello scatto
+  o = { ...o, motori: [...o.motori.filter((m) => m.id === 'paese'), ...o.motori.filter((m) => m.id !== 'paese')] }
   const ids = o.motori.map((m) => m.id)
   if (new Set(ids).size !== ids.length) throw new Error('Due motori con lo stesso id nel banco')
   const mem0 = process.memoryUsage().heapUsed
   let memMax = mem0
   const t0 = performance.now()
   const mondo = nasce(ctx, o.campagna, o.ricetta, o.seme)
+  // un giornale solo per tutto il giro: il paese ci scrive il carico, i motori lo leggono (passo 6, «tutto insieme»)
+  mondo.giornale = new Giornale(fileDelGiornale(o.dati, o.campagna))
   for (const m of o.motori) m.prepara(ctx, mondo, figlio(o.seme, `motore/${m.id}`))
   const nascitaMs = Math.round(performance.now() - t0)
   const perScatto: number[] = []
@@ -78,6 +83,7 @@ export function gira(o: Opzioni): Rapporto {
   const stato = o.motori.map((m) => `${m.id}\n${m.stato()}`).join('\n')
   const distribuzioni = Object.fromEntries(o.motori.filter((m) => m.distribuzioni).map((m) => [m.id, m.distribuzioni!()]))
   for (const m of o.motori) m.fine?.()
+  mondo.giornale.chiudi()
   return {
     scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
     nascitaMs, scatto: tempi(perScatto), giorni: perGiorno(perScatto, Math.round(1440 / minuti)), perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),

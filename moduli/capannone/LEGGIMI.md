@@ -51,6 +51,18 @@ Opzioni: `--scala` (50, 500, 5000, 50000 PNG), `--giorni` o `--scatti`, `--seme`
 finisce in `banco/esiti/AAAA-MM-GG.jsonl` (sul pc2, non nel repository). Le misure pesanti (5000 PNG e oltre, un
 mese) si fanno solo sul pc2, la macchina minima; su GitHub girano le prove veloci di `test/`.
 
+**Giornale condiviso e paese di prova.** `gira()` apre un solo giornale dei fatti per il giro
+(`dati/capannone/<campagna>.db`) e lo passa ai motori in `mondo.giornale`: chi lo usa vede subito i fatti degli
+altri (stessa connessione, stessa `versione`). È il pezzo del passo 6 «tutto insieme»; i motori che ancora aprono un
+giornale loro (crescita, mercato, mestieri, politica) vanno portati qui quando entrano nel giro comune.
+Il **paese** (`banco/motori/paese.ts`, gira sempre per primo) è un attrezzo comune, non un motore: scrive sul giornale
+condiviso, con `da = 'paese'`, la vita del villaggio di prova (un fatto ogni 20 abitanti a ogni scatto, 0-3
+testimoni, metà con un familiare della vittima fra chi sa, metà dei generi gravi segreti; generi e frequenze in
+`FREQUENZE`). Due regole:
+1. il cancello «misura» di un motore si giudica sul giro **paese + motore** (il paese conta una volta, e ogni motore
+   misura solo il proprio lavoro: la riga col suo nome nel rapporto); alla fine conta il giro **tutto insieme**;
+2. il carico del paese non si alleggerisce per far passare un motore: se cambia, si scrive qui con la PR.
+
 **Collaudo sul pc2** (reparto Collaudo, si lancia quando lo dice Nico): `banco/collaudo-pc2.ps1` prepara una copia
 pulita di `distretto/capannone` in `C:\Users\nicob\Desktop\DOUNGEON MASTER\prove-collaudo\capannone` (SSD) e lancia
 in ordine: ogni motore da solo col giornale (500 PNG, un mese), tutti insieme (500 PNG, un mese), tutti insieme
