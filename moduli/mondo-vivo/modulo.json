@@ -1,7 +1,7 @@
 {
   "nome": "mondo-vivo",
   "prefisso": "vivo",
-  "stato": "idea",
+  "stato": "demo",
   "versione_lingua": 1,
   "spiegazione": "Distretto Mondo vivo di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri effetti, recite. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
   "offre": {
@@ -25,5 +25,10 @@
   "programmi": [],
   "progetto": "progetto/",
   "demo": null,
-  "collaudo": null
+  "collaudo": null,
+  "adesso": "Due demo (effetti, recite) in attesa del parere di Nico; nessun codice ancora.",
+  "coordinatore": {
+    "titolo": "Coordinare il distretto Mondo vivo di NG",
+    "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCRDscQVJ9kzozDiMBA5KYKd"
+  }
 }

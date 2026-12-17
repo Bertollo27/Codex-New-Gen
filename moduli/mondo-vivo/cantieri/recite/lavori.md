@@ -8,7 +8,7 @@ Chi sta facendo cosa nel cantiere (CA6). Regole del campo e decisioni di Nico: `
 
 | Thread | Passi | Adesso |
 |---|---|---|
-| da assegnare | F6, F7, F8, F9 | ideazione |
+| Progettare l'editor delle recite di NG | F6, F7, F8, F9 | demo in attesa del parere di Nico e delle risposte D1-D3 |
 
 ## Riguarda questo cantiere
 

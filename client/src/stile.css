@@ -1,28 +1,37 @@
-/* Codex New Gen: Officina chiara, Tavolo di notte. Solo aspetto: niente logica qui. */
+/* Codex New Gen: solo aspetto, niente logica qui. LO STILE VIENE DAI TOKEN (Nico 17/12/2026, docs/schede/temi.md):
+   --t-… del tema (kit/temi.css) e --a-… dell'ambiente (kit/ambienti.css). Nelle pagine niente colori scritti a mano:
+   così ogni pagina nuova segue da sola tema, ambiente e Leggero. Le variabili brevi qui sotto (--fondo, --pannello…)
+   sono solo alias dei token, per le pagine scritte prima. */
 * { box-sizing: border-box; }
 html, body, #radice { margin: 0; height: 100%; }
-body { font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+body { font: 15px/1.4 var(--t-font, system-ui), system-ui, "Segoe UI", sans-serif; background: var(--t-carta); color-scheme: var(--t-schema); }
 [hidden] { display: none !important; }
-button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linea); background: var(--pannello); color: var(--inchiostro); }
-button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento); }
+button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--t-raggio-tasto); border: 1px solid var(--t-tasto-bordo); background: var(--t-tasto); color: var(--t-tasto-ink);
+  box-shadow: var(--t-ombra-interna); transition: transform var(--t-durata-breve) var(--t-curva), background-color var(--t-durata) var(--t-curva), box-shadow var(--t-durata) var(--t-curva); }
+/* micro-interazioni dei tasti (Nico 17/12): si schiaccia al clic; il bagliore segue il puntatore (kit/movimento.ts) */
+button:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+button:not([class]):hover:not(:disabled) { background: radial-gradient(64px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--t-accento) 30%, transparent), transparent 70%), var(--t-tasto); }
+button[aria-pressed="true"] { background: var(--t-accento); color: var(--t-su-accento); border-color: var(--t-accento); }
+input, select, textarea { font: inherit; color: var(--t-inchiostro); background: var(--t-campo); border: 1px solid var(--t-linea); border-radius: var(--t-raggio-tasto); }
+:focus-visible { outline: 2px solid var(--t-accento); outline-offset: 2px; }
+h1, h2, h3 { font: var(--t-font-titolo); }
+h1 { font-size: 28px; } h2 { font-size: 22px; } h3 { font-size: 17px; }
 button:disabled { opacity: .45; cursor: default; }
 
-.ng { --fondo: #f4f1ea; --pannello: #fffdf8; --linea: #cfc5b0; --inchiostro: #2a2620; --tenue: #7a7264; --accento: #8b2a22; --su-accento: #fff;
-  height: 100%; display: flex; flex-direction: column; background: var(--fondo); color: var(--inchiostro); position: relative; }
-.ng.tavolo { --fondo: #171b26; --pannello: #222838; --linea: #3a4257; --inchiostro: #ece6d8; --tenue: #9aa0b0; --accento: #c9a24a; --su-accento: #171b26; }
+.ng { --fondo: var(--a-tinta, var(--t-carta)); --pannello: var(--t-carta); --linea: var(--t-linea); --inchiostro: var(--t-inchiostro); --tenue: var(--t-tenue); --accento: var(--t-accento); --su-accento: var(--t-su-accento);
+  height: 100%; display: flex; flex-direction: column; background: var(--a-fondo, var(--t-carta)); color: var(--inchiostro); font-family: var(--t-font); position: relative; color-scheme: var(--t-schema); }
 
-.ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
+.ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 26px 6px 10px; border-bottom: 1px solid var(--t-linea); background: transparent; position: relative; z-index: 13; }
 .ng-spazio { flex: 1; }
 
 .ng-tela { flex: 1; position: relative; overflow: hidden; }
 .ng-vuoto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); margin: 0; pointer-events: none; }
 
 
-.ng-ispettore { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(320px, calc(100% - 20px)); overflow: auto; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 10; }
+.ng-ispettore { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(320px, calc(100% - 20px)); overflow: auto; background: var(--t-pannello); border: var(--t-bordo); border-radius: var(--t-raggio); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 10; }
 .ng-ispettore header { display: flex; justify-content: space-between; align-items: center; text-transform: capitalize; }
-.ng-pannello-note header { text-transform: none; }
 .ng-ispettore label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--tenue); }
-.ng-ispettore input, .ng-ispettore select, .ng-ispettore textarea { font: inherit; color: var(--inchiostro); background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 7px; }
+.ng-ispettore input, .ng-ispettore select, .ng-ispettore textarea { padding: 5px 7px; }
 .ng-ispettore h4 { margin: 6px 0 0; }
 .ng-togli { color: #b3402f; }
 .ng-note { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -34,45 +43,193 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-note small, .ng-tenue { color: var(--tenue); font-size: 12px; }
 .ng-note button { min-height: 26px; font-size: 12px; padding: 0 8px; }
 .ng-riga { display: flex; gap: 6px; flex-wrap: wrap; }
-.ng-avviso { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--inchiostro); color: var(--fondo); padding: 8px 16px; border-radius: 999px; z-index: 20; max-width: calc(100% - 24px); }
+/* avviso che entra (micro-interazione, Nico 17/12): sale con un piccolo rimbalzo, pelle dal tema */
+.ng-avviso { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--t-pannello); color: var(--t-inchiostro); border: var(--t-bordo); border-radius: var(--t-raggio);
+  clip-path: var(--t-taglio); box-shadow: var(--t-ombra), var(--t-ombra-interna); padding: 9px 18px; z-index: 20; max-width: calc(100% - 300px); animation: ng-avviso-entra var(--t-durata-lunga) var(--t-curva-rimbalzo) both; }
+@keyframes ng-avviso-entra { from { transform: translate(-50%, 30px); opacity: 0; } }
+/* scossa d'errore (micro-interazione): una pagina la mette su ciò che non va con la classe ng-scossa */
+.ng-scossa { animation: ng-scossa .38s; }
+@keyframes ng-scossa { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 /* telefono: l'ispettore diventa un foglio dal basso, la testata resta libera */
 @media (max-width: 700px) { .ng-ispettore { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
 
-/* Storia: pergamena calda */
-.ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
 
-/* Il sigillo di navigazione: ceralacca nell'angolo, voci a raggiera verso il centro dello schermo */
-.ng-testa { padding-left: var(--ng-sigillo-largo, 98px); min-height: 48px; }
-.ng-sigillo { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 15; }
-.ng-cera { position: absolute; left: 4px; top: 4px; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: none; min-height: 0;
-  filter: drop-shadow(1px 3px 3px rgba(40, 8, 6, .45)); transition: transform .18s ease; }
-.ng-cera svg { width: 100%; height: 100%; display: block; }
-.ng-cera:hover, .ng-sigillo.aperto .ng-cera { transform: rotate(-8deg) scale(1.04); }
-.ng-sigillo-centro { position: absolute; left: 25px; top: 25px; width: 42px; height: 42px; min-height: 0; padding: 0; border-radius: 50%;
-  border: 0; background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; font-size: 22px; line-height: 42px;
-  text-shadow: 0 1px 0 #4a0c0a, 0 -1px 0 rgba(255, 190, 160, .35); box-shadow: inset 1px 2px 3px rgba(0,0,0,.45), inset -1px -1px 2px rgba(255,140,120,.25); }
-.ng-sigillo-centro:hover, .ng-sigillo-centro[aria-pressed="true"] { color: #ffe4b8; background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); }
-.ng-fasce { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; filter: drop-shadow(1px 3px 4px rgba(40, 8, 6, .4)); }
-.ng-sezione { pointer-events: auto; cursor: pointer; outline: none; transform-origin: 46px 46px; animation: ng-fascia-esce .22s ease-out both; }
-.ng-sezione path { fill: url(#ng-fascia-cera); stroke: #4a0c0a; stroke-width: 1; transition: filter .15s; }
-.ng-sezione:hover path, .ng-sezione:focus-visible path { filter: brightness(1.18); }
-.ng-sezione.aperta path { fill: #a52c24; stroke: #d8b25a; stroke-width: 1.6; }
-.ng-sezione text { fill: #f0cfa8; text-anchor: middle; font-weight: 700; pointer-events: none; }
-.ng-sezione:hover text { fill: #fff1d6; }
-.ng-sezione-icona { font-size: 19px; }
-.ng-sezione-simbolo { color: #f0cfa8; pointer-events: none; }
-.ng-sezione .ng-sezione-simbolo path { fill: currentColor; stroke: none; filter: none; }
-.ng-sezione:hover .ng-sezione-simbolo { color: #fff1d6; }
-.ng-sezione-nome { font-size: 13px; letter-spacing: .03em; }
-.ng-sezione.qui .ng-sezione-nome { text-decoration: underline; }
-.ng-sezione-sotto { fill: #d8b25a; }
-@keyframes ng-fascia-esce { from { opacity: 0; transform: scale(.55); } }
-@media (prefers-reduced-motion: reduce) { .ng-sezione { animation: none; } .ng-cera { transition: none; } }
+/* Il telecomando (specs/012-telecomando): un oggetto a sé, uguale in Storia, Officina e Tavolo, come nella demo
+   approvata. Ridotto 236 px, aperto 300 px sopra la pagina. Solo animazioni CSS (trasformazioni e opacità).
+   Restyling (Nico 17/12): stessa forma, pelle dal tema; la pagina lascia libera la fascia del bordo d'ambiente. */
+.ng { padding: 16px 16px 16px 272px; }
+.ng-tc { --guscio: var(--t-carta); --tasto: var(--t-campo); --linea-tc: var(--t-linea); --ink: var(--t-inchiostro); --tenue-tc: var(--t-tenue); --oro: var(--t-accento); --lcd: #0f1a17; --lcd-ink: #b9e3c6;
+  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 236px; z-index: 15; display: flex; flex-direction: column; gap: 9px; padding: 12px 10px;
+  border-radius: 28px; color: var(--ink); background: var(--t-pannello); border: var(--t-bordo);
+  box-shadow: var(--t-ombra), var(--t-ombra-interna); overflow: hidden auto; scrollbar-width: none;
+  transition: width var(--t-durata) var(--t-curva); cursor: pointer; color-scheme: var(--t-schema); }
+:root[data-tema=rpg] .ng-tc { background: linear-gradient(180deg, #3a2f27, #211a15 16%); border: 2px solid #8a6a32; box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 3px #1a1411, inset 0 0 0 4px #5a4422; }
+:root[data-tema=pergamena] .ng-tc { --lcd: transparent; --lcd-ink: var(--t-inchiostro); }
+:root[data-tema=fantascienza] .ng-tc { border-radius: 0; clip-path: var(--t-taglio); backdrop-filter: var(--t-sfocatura); --lcd: rgba(41, 211, 230, .08); --lcd-ink: #29d3e6; }
+:root[data-tema=pergamena] .ng-tc [data-amb=storia] { --c: #5b3c8f; } :root[data-tema=pergamena] .ng-tc [data-amb=officina] { --c: #2f5f8a; } :root[data-tema=pergamena] .ng-tc [data-amb=tavolo] { --c: #8b5a12; }
+.ng-tc::-webkit-scrollbar { display: none; }
+.ng-tc.largo { width: 300px; cursor: default; }
+.ng-tc button { cursor: pointer; color: var(--ink); background: var(--tasto); border: 1px solid var(--linea-tc); font: inherit; box-shadow: none; }
+:root[data-tema=fantascienza] .ng-tc button { border-radius: 0; }
+.ng-tc button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.ng-tc button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.ng-tc [data-amb=storia] { --c: #9b7fd1; } .ng-tc [data-amb=officina] { --c: #6fa8dc; } .ng-tc [data-amb=tavolo] { --c: #c9a24a; }
+.ng-tc > * + * { flex: none; }
+.ng-tc-testa { display: flex; align-items: center; gap: 6px; }
+.ng-tc .ng-tc-impostazioni { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 0;
+  background: radial-gradient(circle at 40% 35%, #a42b23, #7a1814 70%); color: #f0c9a0; box-shadow: inset 1px 2px 3px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.4); transition: transform .15s; }
+.ng-tc-impostazioni svg { width: 62%; height: 62%; }
+.ng-tc .ng-tc-impostazioni:hover, .ng-tc .ng-tc-impostazioni[aria-pressed="true"] { background: radial-gradient(circle at 40% 35%, #b5342b, #84201a 70%); color: #ffe4b8; transform: rotate(-12deg); }
+.ng-tc .ng-tc-maniglia { min-height: 24px; padding: 0 8px; font-size: 11.5px; border: 0; background: transparent; color: var(--tenue-tc); border-radius: 6px; }
+.ng-tc .ng-tc-maniglia:hover { color: var(--ink); background: var(--tasto); }
+/* orologio: digitale a cristalli liquidi da ridotto, analogico da aperto; la proposta è oro */
+.ng-orologio { display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; }
+.ng-quadrante { width: 196px; height: 196px; touch-action: none; cursor: grab; display: block; }
+.ng-quadrante:active { cursor: grabbing; }
+.ng-quadrante .cassa { fill: #151925; stroke: var(--linea-tc); stroke-width: 2; }
+.ng-quadrante .tacca { stroke: #8f96a8; stroke-width: 1.5; }
+.ng-quadrante text { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.ng-quadrante .lancette line { stroke: var(--ink); transition: stroke .15s; }
+.ng-orologio.proposta .ng-quadrante .lancette line { stroke: var(--oro); filter: drop-shadow(0 0 3px #c9a24a88); }
+.ng-quadrante .prima line { stroke: var(--ink); opacity: .3; }
+.ng-quadrante .perno { fill: var(--ink); }
+.ng-digitale { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; width: 100%; }
+.ng-tc .ng-digitale > button { min-height: 0; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; font-size: 11px; }
+.ng-digitale .cifre { flex: 1; display: flex; align-items: center; justify-content: center; padding: 7px 0; border-radius: 10px; background: var(--lcd); color: var(--lcd-ink);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6); font: 700 30px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; transition: color .15s; }
+.ng-tc.largo .ng-digitale .cifre { font-size: 20px; padding: 5px 0; }
+.ng-digitale [data-ruota] { cursor: ns-resize; border-radius: 7px; padding: 2px 5px; transition: background .12s; }
+.ng-digitale [data-ruota]:hover { background: rgba(255,255,255,.08); box-shadow: 0 0 0 1px #3d5a4a; }
+.ng-digitale small { font-size: 12px; margin-left: 4px; }
+.ng-orologio.proposta .cifre { color: #ffd27a; }
+.ng-proposta { display: flex; gap: 4px; animation: ng-entra-zoom .18s cubic-bezier(.3,1.4,.5,1) both; }
+.ng-tc .ng-proposta button { min-height: 26px; width: 34px; padding: 0; border-radius: 8px; }
+.ng-tc .ng-proposta button:first-child { background: var(--oro); color: #171b26; border-color: var(--oro); font-weight: 700; }
+.ng-tc:not(.largo) .ng-proposta { flex-basis: 100%; justify-content: center; }
+.ng-conferma-tempo, .ng-richiesta { background: #1b2130; color: var(--ink); border: 1px solid var(--oro); border-radius: 12px; padding: 9px 11px; box-shadow: 0 6px 18px rgba(0,0,0,.5); animation: ng-entra-zoom .2s ease-out both; }
+.ng-conferma-tempo p, .ng-richiesta p { margin: 4px 0; font-size: 13px; }
+.ng-tc .ng-conferma-tempo button, .ng-tc .ng-richiesta button { min-height: 30px; padding: 0 10px; border-radius: 8px; }
+/* barra di stato: le linguette della pulsantiera e la TV */
+.ng-barra-stato { display: flex; gap: 4px; justify-content: center; }
+.ng-tc .ng-barra-stato button { display: flex; align-items: center; justify-content: center; gap: 3px; flex: 1 1 auto; min-width: 0; min-height: 28px; padding: 0 5px;
+  border-radius: 8px; font: 600 11px/1 ui-monospace, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .12s, border-color .12s; }
+.ng-tc .ng-barra-stato button[aria-pressed="true"] { border-color: var(--oro); box-shadow: inset 0 0 0 1px var(--oro); background: color-mix(in srgb, var(--oro) 18%, var(--tasto)); }
+.ng-barra-stato .ng-ico, .ng-giocatore .ng-ico { width: 20px; height: 20px; }
+/* il percorso acceso, come un piccolo display */
+.ng-lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 8px; padding: 5px 8px; font: 600 12px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* cilindri: al centro il corrente per esteso, ai lati le pagine vicine inclinate; tratteggiato = aspetta il clic */
+.ng-cilindri { display: flex; flex-direction: column; gap: 5px; }
+.ng-cilindro { display: flex; align-items: center; gap: 2px; min-height: 34px; perspective: 240px; }
+.ng-lato { display: flex; align-items: center; gap: 2px; flex: none; }
+.ng-tc .ng-ci { min-height: 0; flex: none; display: grid; place-items: center; padding: 0; border-radius: 50%; font-weight: 700; transition: transform .15s, opacity .15s; }
+.ng-tc .ng-ci.l1 { width: 23px; height: 23px; font-size: 9.5px; } .ng-tc .ng-ci.l2 { width: 17px; height: 17px; font-size: 7.5px; opacity: .6; }
+.ng-tc .ng-ci.vuota { border-color: transparent; background: none; }
+.ng-ci.acceso { box-shadow: 0 0 0 2px var(--c); }
+.ng-lato:first-child .ng-ci { transform: rotateY(40deg); } .ng-lato:last-child .ng-ci { transform: rotateY(-40deg); }
+.ng-tc .ng-ci:not(.vuota):hover { transform: none; opacity: 1; }
+.ng-tc .ng-cc { flex: 1; min-width: 0; min-height: 32px; padding: 0 5px; border-radius: 9px; border-bottom: 3px solid var(--c, var(--linea-tc)); font-size: 12px; font-weight: 650;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s; }
+.ng-tc .ng-cc.acceso { background: color-mix(in srgb, var(--c) 32%, var(--tasto)); }
+.ng-tc .ng-cc.attesa { border-style: dashed; color: #cfd5e4; }
+.ng-tc .ng-cc.ha::after { content: ' ▾'; font-size: 9px; opacity: .7; }
+.ng-tc .ng-cc.vuoto { display: grid; place-items: center; min-height: 32px; background: none; border: 1px dashed var(--linea-tc); opacity: .5; }
+.ng-cilindro.giraS .ng-cc, .ng-cilindro.giraS .ng-lato { animation: ng-giraS .18s ease-out; }
+.ng-cilindro.giraD .ng-cc, .ng-cilindro.giraD .ng-lato { animation: ng-giraD .18s ease-out; }
+@keyframes ng-giraS { from { transform: translateX(16px); opacity: .35; } }
+@keyframes ng-giraD { from { transform: translateX(-16px); opacity: .35; } }
+/* fasce: lo spazio è fisso, più fasce = caselle più basse (l'orologio non si muove) */
+.ng-fasce { height: 248px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.ng-fascia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.ng-fascia + .ng-fascia { padding-top: 6px; border-top: 1px dashed var(--linea-tc); animation: ng-entra-scorri .18s ease-out; }
+.ng-tc .ng-fascia button { min-height: 0; height: 38px; padding: 0 4px; border-radius: 10px; font-size: 12.5px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0,0,0,.35); transition: background .12s, height .2s; }
+.ng-tc .ng-fascia:first-child button { height: 32px; font-weight: 650; border-bottom: 3px solid var(--c); }
+.ng-fasce.n3 .ng-fascia:not(:first-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ng-tc .ng-fasce.n3 .ng-fascia:not(:first-child) button { height: 32px; font-size: 12px; }
+.ng-fasce.n4 .ng-fascia:not(:first-child), .ng-fasce.n5 .ng-fascia:not(:first-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ng-tc .ng-fasce.n4 .ng-fascia:not(:first-child) button, .ng-tc .ng-fasce.n5 .ng-fascia:not(:first-child) button { height: 26px; font-size: 11px; }
+.ng-tc .ng-fascia button.acceso { background: color-mix(in srgb, var(--oro) 38%, var(--tasto)); border-color: var(--oro); }
+.ng-tc .ng-fascia:first-child button.acceso { background: color-mix(in srgb, var(--c) 45%, var(--tasto)); border-color: var(--c); }
+.ng-tc .ng-fascia button.scelta { box-shadow: inset 0 0 0 1px var(--oro); border-color: var(--oro); }
+.ng-tc .ng-fascia button[aria-current="page"] { background: var(--oro); color: #171b26; border-color: var(--oro); font-weight: 700; }
+/* la pulsantiera: uno schermo, da progettare */
+.ng-pulsantiera { flex: 1 0 140px !important; border-radius: 18px; background: #0e121b; border: 1px solid #000; padding: 10px 12px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 6px 18px rgba(0,0,0,.6); animation: ng-entra-dissolvi .2s ease-out; }
+.ng-pulsantiera b { font-size: 12.5px; } .ng-pulsantiera p { margin: 6px 0 0; color: var(--tenue-tc); font-size: 12px; }
+/* giocatori (solo al Tavolo, con giocatori connessi): il token brilla, il rosso vince sul giallo */
+.ng-giocatori { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--linea-tc); padding-top: 8px; margin-top: auto; position: relative; }
+.ng-giocatori.largo { flex-direction: row; flex-wrap: wrap; gap: 6px 10px; }
+.ng-giocatore { display: grid; grid-template-columns: auto repeat(3, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 5px; row-gap: 3px; padding: 5px 2px; }
+.ng-giocatore + .ng-giocatore { border-top: 1px solid color-mix(in srgb, var(--linea-tc) 60%, transparent); }
+.ng-giocatore .ng-token { grid-row: span 2; }
+.ng-giocatore .ng-gioc-mezzo { grid-column: 2 / 5; }
+.ng-giocatore .ng-conn { grid-column: 5; grid-row: 1; }
+.ng-giocatori.largo .ng-giocatore { display: flex; padding: 0; border: 0; }
+.ng-tc .ng-giocatore > button:not(.ng-token) { display: grid; place-items: center; min-height: 28px; padding: 0 4px; border-radius: 7px; font-size: 11px; }
+.ng-tc .ng-giocatore > button:not(.ng-token):hover { border-color: var(--oro); }
+.ng-tc .ng-token { min-height: 0; width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 12px; font-weight: 700; flex: none;
+  border: 2px solid #4caf6a; background: color-mix(in srgb, #4caf6a 30%, #151925); color: #fff; }
+.ng-token.mano { animation: ng-brillaG 1.4s ease-in-out infinite; }
+.ng-token.blocco { animation: ng-brillaR 1.1s ease-in-out infinite; }
+@keyframes ng-brillaR { 0%, 100% { box-shadow: 0 0 0 2px #e0483c, 0 0 4px #e0483c66; } 50% { box-shadow: 0 0 0 4px #e0483c, 0 0 18px 6px #e0483caa; } }
+@keyframes ng-brillaG { 0%, 100% { box-shadow: 0 0 0 2px #f2c14e, 0 0 4px #f2c14e66; } 50% { box-shadow: 0 0 0 4px #f2c14e, 0 0 18px 6px #f2c14eaa; } }
+.ng-gioc-mezzo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ng-giocatori.largo .ng-gioc-mezzo { flex: none; }
+.ng-giocatori.largo small { font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--tenue-tc); }
+.ng-gioc-nome { font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ng-pf { height: 5px; border-radius: 3px; background: #3a4257; overflow: hidden; }
+.ng-pf i { display: block; height: 100%; background: #4caf6a; transition: width .3s ease; }
+.ng-conn { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.ng-conn.collegato { background: #5fa36a; box-shadow: 0 0 0 2px #5fa36a33; } .ng-conn.distratto { background: #d08a1a; box-shadow: 0 0 0 2px #d08a1a33; } .ng-conn.assente { background: #6b7180; }
+.ng-richiesta { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 6px; }
+@keyframes ng-entra-zoom { from { transform: scale(.7); opacity: 0; } }
+@keyframes ng-entra-scorri { from { transform: translateX(-24px); opacity: 0; } }
+@keyframes ng-entra-dissolvi { from { opacity: 0; } }
+/* il pannello libero in sovraimpressione: fisso, ridotto alla barra o nascosto nel bordo */
+/* Il pannello libero e la tavolozza dei comandi (kit comune) prendono la pelle SOLO dai token del tema (kit/temi.css) */
+.ng-pannello { position: fixed; z-index: 30; width: 320px; max-height: calc(100vh - 8px); display: flex; flex-direction: column;
+  color: var(--t-inchiostro); background: var(--t-pannello); font-family: var(--t-font); border: var(--t-bordo); border-radius: var(--t-raggio);
+  border-image: var(--t-cornice); border-width: var(--t-cornice-spessore, 1px); clip-path: var(--t-taglio);
+  box-shadow: var(--t-ombra), var(--t-ombra-interna); backdrop-filter: var(--t-sfocatura); overflow: hidden; cursor: default; color-scheme: var(--t-schema);
+  transition: transform var(--t-durata-lunga) var(--t-curva); animation: ng-entra-zoom var(--t-durata) var(--t-curva-rimbalzo); }
+.ng-pannello[data-modo=fisso] header { box-shadow: inset 0 -2px 0 var(--t-accento); }
+.ng-pannello.nascosto { outline: 1px solid var(--t-accento); }
+.ng-pannello header { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; background: var(--t-pannello-testa); color: var(--t-testa-ink);
+  border-bottom: 1px solid var(--t-linea); cursor: grab; user-select: none; touch-action: none; }
+.ng-pannello header b { font: var(--t-font-titolo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ng-pannello button { color: var(--t-tasto-ink); background: var(--t-tasto); border: 1px solid var(--t-tasto-bordo); border-radius: var(--t-raggio-tasto); box-shadow: var(--t-ombra-interna);
+  transition: background var(--t-durata-breve), transform var(--t-durata-breve); }
+.ng-pannello header button { width: 24px; height: 24px; min-height: 0; padding: 0; font-size: 12px; color: inherit; }
+.ng-pannello button[aria-pressed="true"] { background: var(--t-accento); color: var(--t-su-accento); border-color: var(--t-accento); }
+.ng-pannello-corpo { padding: 8px 10px; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.ng-pannello .ng-tenue, .ng-pannello small { color: var(--t-tenue); }
+.ng-pannello.ridotto { height: auto !important; }
+.ng-pannello.ridotto .ng-pannello-corpo, .ng-pannello.ridotto .ng-pannello-angolo { display: none; }
+/* l'angolo per allargare o stringere (kit comune) */
+.ng-pannello-angolo { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, var(--t-accento) 50%); }
+@media (prefers-reduced-motion: reduce) { .ng-tc *, .ng-pannello { animation: none !important; transition: none !important; } }
+
+/* Kit comune: la tavolozza dei comandi (Ctrl+K, cmdk) */
+.ng-comandi { position: fixed; inset: 0; z-index: 60; background: var(--t-velo); display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; animation: ng-appare var(--t-durata) var(--t-curva); }
+.ng-comandi [cmdk-root] { width: min(480px, 92vw); color: var(--t-inchiostro); background: var(--t-pannello); font-family: var(--t-font); border: var(--t-bordo); border-radius: var(--t-raggio);
+  border-image: var(--t-cornice); border-width: var(--t-cornice-spessore, 1px); clip-path: var(--t-taglio); box-shadow: var(--t-ombra), var(--t-ombra-interna); backdrop-filter: var(--t-sfocatura); overflow: hidden; color-scheme: var(--t-schema);
+  animation: ng-entra-zoom var(--t-durata) var(--t-curva-rimbalzo); }
+.ng-comandi [cmdk-input] { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--t-linea); background: transparent; color: inherit; outline: none; }
+.ng-comandi [cmdk-list] { max-height: 320px; overflow: auto; padding: 6px; }
+.ng-comandi [cmdk-group-heading] { font-size: 12px; color: var(--t-tenue); padding: 6px 8px 2px; }
+.ng-comandi [cmdk-item] { padding: 8px 10px; border-radius: var(--t-raggio-tasto); cursor: pointer; transition: background var(--t-durata-breve); }
+.ng-comandi [cmdk-item][data-selected=true] { background: var(--t-accento); color: var(--t-su-accento); }
+.ng-comandi [cmdk-empty] { padding: 12px; color: var(--t-tenue); }
+@keyframes ng-appare { from { opacity: 0; } }
+
 
 /* le impostazioni: pannello a centro schermo sopra un velo (clic fuori o Esc per chiudere) */
-.ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(20, 12, 8, .35); }
-.ng-impostazioni { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto; background: var(--pannello); border: 1px solid var(--linea);
-  border-radius: 10px; padding: 14px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--t-velo); }
+.ng-impostazioni { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto; background: var(--t-pannello); color: var(--t-inchiostro); border: var(--t-bordo);
+  border-radius: var(--t-raggio); clip-path: var(--t-taglio); padding: 14px 18px; box-shadow: var(--t-ombra), var(--t-ombra-interna); animation: ng-entra-zoom var(--t-durata) var(--t-curva-rimbalzo); }
+:root[data-tema=rpg] .ng-impostazioni, :root[data-tema=rpg] .ng-campagna { border: var(--t-cornice-spessore) solid transparent; border-image: var(--t-cornice); }
+.ng-impostazioni header b { font: var(--t-font-titolo); color: var(--t-accento); }
 .ng-impostazioni header { display: flex; justify-content: space-between; align-items: center; }
 .ng-impostazioni p { margin: 8px 0 2px; }
 
@@ -88,7 +245,8 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-ingresso h1 { margin: 0; font-size: 28px; }
 .ng-ingresso h2 { margin: 0 0 8px; font-size: 17px; color: var(--tenue); }
 .ng-campagne { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.ng-campagna { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; min-height: 110px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 10px; }
+.ng-campagna { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; min-height: 110px; background: var(--t-pannello); color: var(--t-inchiostro); border: var(--t-bordo); border-radius: var(--t-raggio); box-shadow: var(--t-ombra), var(--t-ombra-interna); transition: transform var(--t-durata) var(--t-curva); }
+.ng-campagna:hover { transform: translateY(-2px); }
 .ng-campagna small { color: var(--tenue); }
 .ng-campagna.da-progettare { border-style: dashed; color: var(--tenue); justify-content: center; }
 
@@ -262,8 +420,6 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-ico.gioco { border-color: #8a8478; } .ng-ico.campagna { border-color: #2d6fa8; } .ng-ico.scheda { border-color: #2f7d4f; }
 .ng-ico.permanente { border-color: #d9822b; } .ng-ico.veloce { border-color: #d9822b; border-style: dashed; }
 .ng-disegno { width: 1em; height: 1em; flex: none; }
-.ng-sigillo-centro { display: grid; place-items: center; }
-.ng-sigillo-centro svg { width: 64%; height: 64%; }
 .ng-bolle .pet.ico.lettera .t { font-size: 13px; font-weight: 700; color: var(--c); }
 .ng-bolle .pet.ico.lettera.acceso .t { color: #fff; }
 .ng-crediti { font-size: 11px; margin-top: auto; }
@@ -445,3 +601,91 @@ kbd { font-size: .75em; padding: 0 .3em; border: 1px solid currentColor; border-
 .su-finestra-corpo { overflow: auto; padding: .6rem .8rem; }
 .su-finestra .su-partitura { margin-top: 0; }
 .su-tag-ingresso { margin: 8px 0; } .su-tag-ingresso .su-chip { margin: 2px 0; } .su-tag-ingresso .su-chip > small { min-width: 6em; }
+
+/* Risposta al clic (Nico 16/12/2026): ogni bottone cambia aspetto subito, vuol dire «ricevuto». */
+button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
+/* Il sigillo d'attesa: anello che gira (solo trasformazione), riempimento a spicchi = avanzamento, numero = posto in coda. */
+.ng-attesa-posto { position: absolute; top: 6px; right: 6px; pointer-events: none; }
+.ng-attesa { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; vertical-align: middle;
+  background: conic-gradient(var(--accento) calc(var(--p, 0) * 1turn), var(--pannello) 0); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.ng-attesa::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid transparent; border-top-color: #c9952e; animation: ng-gira 1s linear infinite; }
+.ng-attesa > span { position: relative; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pannello); font-size: 11px; font-weight: 700; line-height: 1; }
+@keyframes ng-gira { to { transform: rotate(1turn); } }
+/* Oltre la soglia d'avviso del suo tipo il sigillo diventa ambra: avviso leggero, mai bloccante. */
+.ng-attesa.lenta { background: conic-gradient(#d08a1a calc(var(--p, 0) * 1turn), #fbe7c4 0); } /* significato: ambra = sta rallentando, uguale in ogni tema */
+.ng-attesa.lenta::before { border-top-color: #d08a1a; } /* significato: ambra = sta rallentando */
+@media (prefers-reduced-motion: reduce) { .ng-attesa::before { animation: none; border-right-color: #c9952e; } button:not(:disabled):active { transform: none; } }
+
+/* Kit comune: campi dentro i pannelli liberi, elenco dei livelli, regolazioni */
+.ng-pannello textarea, .ng-pannello input, .ng-pannello select { font: inherit; color: var(--t-inchiostro); background: var(--t-campo); border: 1px solid var(--t-linea); border-radius: var(--t-raggio-tasto); padding: 5px 7px; }
+.ng-pannello .ng-note { flex: 1; overflow: auto; }
+.ng-livello { display: flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+.ng-livello:hover, .ng-livello.scelto { background: var(--fondo); }
+.ng-regolazioni { min-width: 0; }
+
+/* ---------- editor del Luogo (Officina › Luogo) ---------- */
+.lg { position: absolute; inset: 0; --tuo: #d9822b; }
+.lg-tela { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #e9e4d8; cursor: default; }
+.lg-tela.pan { cursor: grabbing; }
+.lg-tela.stanza, .lg-tela.stanzaMano, .lg-tela.muro, .lg-tela.porta, .lg-tela.finestra, .lg-tela.scala, .lg-tela.botola, .lg-tela.terreno, .lg-tela.oggetto, .lg-tela.luce, .lg-tela.nota, .lg-tela.scegliendo { cursor: crosshair; }
+.lg-sotto path { fill: none; stroke: #7a6f5c; stroke-opacity: .25; stroke-width: .12; stroke-dasharray: .3 .2; }
+.lg-stanza { stroke: none; } .lg-stanza:hover { filter: brightness(.97); }
+.lg-muro-stanza { fill: none; stroke: #3a332b; stroke-linejoin: miter; }
+.lg-muro { fill: none; stroke: #3a332b; stroke-linecap: square; stroke-linejoin: miter; }
+.lg-acqua { fill: #6f9fbf; fill-opacity: .42; }
+.lg-varco { fill: #f8f4ea; }
+.lg-porta .lg-battente { fill: #8a5a2e; stroke: #3d2b1a; stroke-width: .04; } .lg-porta .lg-battente.chiave { fill: #5c3a1c; } .lg-porta .lg-battente.segreta { fill: #3a332b; stroke-dasharray: .1 .06; }
+.lg-porta .lg-anta { fill: none; stroke: #8a5a2e; stroke-width: .06; } .lg-porta .lg-vetro { stroke: #6f9fbf; stroke-width: .16; }
+.lg-passaggio rect, .lg-passaggio line, .lg-passaggio path { fill: #f3ede0; stroke: #3a332b; stroke-width: .05; } .lg-passaggio .lg-verso { fill: #3a332b; }
+.lg-passaggio.nascosto rect { stroke-dasharray: .12 .08; fill-opacity: .6; }
+.lg-oggetto .lg-forma { fill: #d9d2c3; stroke: #4a4036; stroke-width: .04; } .lg-oggetto.stati .lg-forma, .lg-oggetto.libero .lg-forma { fill: #ece4f2; }
+.lg-oggetto .lg-bordo { fill: none; stroke: transparent; } .lg-oggetto.auto .lg-bordo { stroke: #7a6f5c; stroke-opacity: .6; }
+.lg-oggetto.stati .lg-bordo { stroke: #8a4fb0; } .lg-oggetto.libero .lg-bordo { stroke: #b3861a; }
+.lg-pezzo-nome { fill: #2a2620; pointer-events: none; }
+.lg-luce circle { fill: #ffcf73; stroke: #8a5a2e; stroke-width: .05; }
+.lg-nota circle { fill: #2d6fa8; } .lg-nota text { fill: #fff; font-weight: 700; pointer-events: none; }
+.lg-nome { fill: #3a332b; paint-order: stroke; stroke: #fffdf8; stroke-width: .25em; font-weight: 600; pointer-events: none; }
+.lg-scelto { fill: none; stroke: #e08a2c; pointer-events: none; }
+.lg-maniglia { fill: #e08a2c; stroke: #fff; cursor: move; }
+.lg-bozza { fill: rgba(224,138,44,.12); stroke: #e08a2c; pointer-events: none; }
+.lg-barra { position: absolute; left: 100px; top: 8px; right: 400px; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lg-barra > button, .lg-gruppo, .lg-strati-ancora > button { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.lg-gruppo { display: inline-flex; } .lg-gruppo button { border-radius: 0; } .lg-gruppo button:first-child { border-radius: 6px 0 0 6px; } .lg-gruppo button:last-child { border-radius: 0 6px 6px 0; }
+.lg-barra .ng-ico, .lg-attrezzi .ng-ico, .lg-scelta .ng-ico, .lg-dado .ng-ico { font-size: 13px; vertical-align: middle; }
+.lg-strati-ancora { position: relative; }
+.lg-strati { position: absolute; top: calc(100% + 4px); left: 0; z-index: 8; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); min-width: 230px; }
+.lg-strati div { display: flex; align-items: center; gap: 4px; } .lg-strati span { flex: 1; font-size: 13px; }
+.lg-suggerimento { position: absolute; left: 50%; bottom: 50px; transform: translateX(-50%); margin: 0; z-index: 5; background: var(--inchiostro); color: var(--pannello); padding: 4px 10px; border-radius: 6px; font-size: 13px; pointer-events: none; }
+.lg-cartellino { position: absolute; left: 100px; bottom: 10px; z-index: 5; display: flex; gap: 12px; align-items: center; font-size: 13px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 4px 10px; }
+.lg-scala { display: inline-block; height: 6px; border: 2px solid var(--inchiostro); border-top: 0; }
+.lg-richieste { position: absolute; left: 100px; top: 52px; width: 290px; max-height: calc(100% - 110px); overflow: auto; z-index: 5; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.15); font-size: 13px; }
+.lg-richieste summary { padding: 8px 10px; font-weight: 700; cursor: pointer; } .lg-richieste summary small { font-weight: 400; color: var(--tenue); }
+.lg-richieste h4 { margin: 0; padding: 3px 10px; background: var(--fondo); color: var(--tenue); font-weight: 500; font-size: 12px; }
+.lg-richiesta { padding: 6px 10px; border-top: 1px solid var(--linea); display: flex; flex-direction: column; gap: 2px; } .lg-richiesta small { color: var(--tenue); }
+.lg-stato-req { font-size: 11px; border-radius: 4px; padding: 0 5px; border: 1px solid; margin-right: 4px; font-weight: 600; }
+.lg-stato-req.posare { color: #b0301e; } .lg-stato-req.incongrua { color: #b06a10; } .lg-stato-req.dubbio { color: #4a4fb0; } .lg-stato-req.posata { color: #2f7d4f; }
+.lg-riga { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lg-riga label { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.lg-pannello { position: absolute; right: 10px; top: 8px; bottom: 10px; width: 370px; z-index: 6; display: flex; flex-direction: column; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.lg-pannello.chiuso { bottom: auto; }
+.lg-blocchi { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--linea); }
+.lg-blocchi button { border: 0; border-radius: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 6px 2px; min-height: 48px; color: var(--inchiostro); }
+.lg-blocchi button[aria-pressed="true"] { background: color-mix(in srgb, var(--accento) 12%, transparent); color: var(--inchiostro); box-shadow: inset 0 -3px 0 var(--accento); }
+.lg-stato { font-size: 11px; color: var(--tenue); } .lg-stato.ok { color: #2f7d4f; } .lg-stato.manca { color: #b0301e; } .lg-stato .ng-ico { font-size: 10px; }
+.lg-corpo { flex: 1; overflow: auto; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.lg-corpo h3 { margin: 6px 0 0; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 6px; } .lg-corpo h3 small { font-weight: 400; color: var(--tenue); }
+.lg-dado { border-color: var(--accento); color: var(--accento); font-weight: 600; width: 100%; text-align: left; }
+.lg-attrezzi { display: flex; flex-wrap: wrap; gap: 4px; }
+.lg-aiuto { margin: 0; font-size: 12.5px; color: var(--tenue); } .lg-da-collegare { font-style: italic; }
+.lg-obbligato, .lg-libero { font-size: 11px; font-weight: 500; border-radius: 10px; padding: 0 7px; border: 1px solid var(--linea); color: var(--tenue); } .lg-obbligato { color: #b0301e; border-color: #b0301e; }
+.lg-lista { list-style: none; margin: 0; padding: 0; } .lg-lista li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--linea); font-size: 13px; }
+.lg-lista li small { color: var(--tenue); } .lg-lista li.errore span { color: #b0301e; } .lg-lista li.avviso span { color: #b06a10; }
+.lg-profilo { border-top: 1px solid var(--linea); padding-top: 4px; display: flex; flex-direction: column; gap: 6px; }
+.lg-livello { font-weight: 600; font-size: 12px; } .lg-livello.gioco { color: #8a8478; } .lg-livello.campagna { color: #2d6fa8; } .lg-livello.scheda { color: #2f7d4f; } .lg-livello.permanente, .lg-livello.veloce { color: #d9822b; }
+.lg-zona { width: 100%; border: 1px solid var(--linea); border-radius: var(--t-raggio-tasto); background: var(--t-campo); } .lg-lotto { cursor: pointer; }
+.lg-scelta { border-top: 2px solid var(--accento); padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+.lg-scelta h4 { margin: 0; display: flex; align-items: center; gap: 6px; } .lg-scelta textarea { min-height: 70px; font: inherit; }
+.lg-etic { font-size: 12px; border-radius: 20px; padding: 0 7px; border: 1px solid var(--linea); font-weight: 600; } .lg-etic.auto { color: var(--tenue); } .lg-etic.tuo { color: #fff; background: var(--tuo); border-color: var(--tuo); }
+@media (max-width: 900px) { .lg-richieste { display: none; } }
+@media (max-width: 720px) {
+  .lg-barra { right: 8px; } .lg-pannello { left: 8px; right: 8px; top: auto; height: 46%; width: auto; } .lg-cartellino { display: none; }
+}

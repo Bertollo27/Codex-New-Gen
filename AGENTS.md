@@ -16,7 +16,7 @@ passaporto) sta nella skill `viberight` e non si copia qui (R1). Si apre il mest
 | Macchina di collaudo | pc2, da una copia del ramo in una cartella a parte |
 | Programma precedente | Codex Mundi (`Bertollo27/codex-mundi`): pezzi ripresi ripuliti, uno alla volta (`docs/pezzi.md`) |
 | Livelli attivi | Core, moduli, distretti (sei), installazione, pezzi ripresi, costituzione, cruscotto |
-| Macchina minima e obiettivi | PC Windows 10, GTX 1060 6 GB, 16 GB di RAM; telefono minimo, tempi e righe per file da fissare con Nico |
+| Macchina minima e obiettivi | PC Windows 10, GTX 1060 6 GB, 16 GB di RAM; telefono medio-basso: Android del 2021 da 4 GB di RAM, schermo 720 × 1600, Chrome recente, rete 4G (si prova con Chrome rallentato 4× e «Fast 4G»); tempi (Nico 16/12): clic che risponde entro 0,1 s, azioni entro 0,2 s, caricamenti lunghi col sigillo d'attesa dopo 0,6 s (`docs/schede/attesa.md`); righe per file da fissare |
 
 ## Documenti (leggere prima di lavorare, aggiornare nella stessa PR: C6)
 
@@ -24,7 +24,7 @@ passaporto) sta nella skill `viberight` e non si copia qui (R1). Si apre il mest
 |---|---|
 | Libro delle regole | Doc «Regole NG» https://claude.ai/artifact/5qLU8CkKtLrGArD89VYhvP (Regola 0 in testa) |
 | Metodo e schede dei pezzi | `docs/metodo.md`, `docs/schede/` |
-| Core e procedura di modifica | `docs/core.md`, `core.json` |
+| Core e procedura di modifica | `docs/core.md`, `core.json`, `docs/schede/passaporto.md`, `docs/dipendenze.md` |
 | Lingua comune, distretti e cantieri | `docs/cantieri.md` |
 | Mappa di progetto e cruscotto | https://claude.ai/artifact/4BtSA943dytEVWwYik9Smu · https://claude.ai/artifact/5v7nkbLrrujVfoypdvvTL5 |
 | Pilastri del programma | `docs/pilastri.md` |
@@ -35,7 +35,7 @@ passaporto) sta nella skill `viberight` e non si copia qui (R1). Si apre il mest
 ## Regole di sempre di NG
 
 - Le pagine (`client/src/`) non hanno logica e parlano solo da `client/src/server.ts`; le simulazioni stanno solo in `client/src/simulazioni/`; un'azione non è mai vera e simulata insieme (`test/pagine-senza-logica.test.ts`).
-- Il core è ciò che elenca `core.json`: si cambia solo con demo, analisi e conferma di Nico in chat, col riquadro «Approvazione del core»; mai core e prova nella stessa PR (`docs/core.md`).
+- Il core è ciò che elenca `core.json`: si cambia solo con demo, analisi, passaporto verde (`docs/schede/passaporto.md`) e conferma di Nico in chat, coi riquadri «Passaporto» e «Approvazione del core»; mai core e prova nella stessa PR (`docs/core.md`).
 - Fuori dal core le PR con prove verdi si uniscono da sole; si chiede prima se cancellano dati o cambiano una regola decisa.
 - Un cantiere lavora nella sua cartella e sul suo ramo, parla solo dalla porta; al `main` arriva solo col sì di Nico (`docs/cantieri.md`).
 - Il programma non conosce nessun gioco né la campagna di Nico: tutto ciò che dipende da un gioco sta nel suo pacchetto.

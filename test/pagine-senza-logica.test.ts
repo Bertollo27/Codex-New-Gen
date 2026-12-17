@@ -9,13 +9,14 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, dirname, sep } from 'node:path'
 import { catalogo } from '../server/azioni/indice.ts'
 import { catalogoSimulato } from '../client/src/simulazioni/indice.ts'
+import { LIBRERIE_KIT } from './kit-librerie.ts'
 
 const RADICE = join(import.meta.dirname, '..', 'client', 'src')
 const SIMULAZIONI = join(RADICE, 'simulazioni')
 const PONTE = join(RADICE, 'server.ts')
 const CONDIVISO = join(import.meta.dirname, '..', 'condiviso')
 // opensheetmusicdisplay (BSD-3): disegna le partiture MusicXML, un rigo per strumento (Nico 15/12: la partitura è la base dell'ambiente musicale)
-const LIBRERIE_AMMESSE = new Set(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'opensheetmusicdisplay'])
+const LIBRERIE_AMMESSE = new Set(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'opensheetmusicdisplay', ...LIBRERIE_KIT])
 
 function file(d: string): string[] {
   return readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? file(p) : /\.(ts|tsx)$/.test(n) ? [p] : [] })
@@ -63,7 +64,7 @@ test("un'azione passata al back non ha più la sua simulazione", () => {
 test('la legenda delle icone è un dato unico del back: codici fissi, nessun doppione', async () => {
   const { esegui } = await import('../server/azioni/indice.ts')
   const l = esegui({ dati: '' }, 'legenda.leggi', null) as { id: string; codice: string; svg: string; matrioska: boolean }[]
-  assert.equal(l.length, 50)
+  assert.equal(l.length, 55)
   assert.equal(new Set(l.map((i) => i.codice)).size, l.length, 'una cosa = un\'icona: niente codici doppi')
   assert.equal(new Set(l.map((i) => i.id)).size, l.length)
   assert.ok(l.every((i) => /^gi-\d{4}$/.test(i.codice) && i.svg.startsWith('<')))

@@ -7,6 +7,7 @@
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { networkInterfaces } from 'node:os'
 import { Errore, type Contesto } from '../azioni/catalogo.ts'
+import { codiceDi } from '../../condiviso/errori.ts'
 import { campagna } from '../db/campagna.ts'
 import * as anagrafe from '../nucleo/anagrafe.ts'
 import * as rubrica from './rubrica.ts'
@@ -162,7 +163,7 @@ function apriServer(l: LuogoAccoglienza): Server {
       return testo(404, 'Qui c\'è solo la porta dei giocatori')
     } catch (e) {
       if (url.pathname.startsWith('/conferma/')) return testo(400, (e as Error).message)
-      return json(e instanceof Errore || e instanceof SyntaxError ? 400 : 500, { ok: false, errore: (e as Error).message })
+      return json(e instanceof Errore || e instanceof SyntaxError ? 400 : 500, { ok: false, errore: (e as Error).message, codice: codiceDi(e) })
     }
   })
 }
