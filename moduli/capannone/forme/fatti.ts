@@ -55,5 +55,19 @@ export interface FiltroFatti {
   limite?: number
 }
 
+/** Un fatto in forma leggera, senza dati né luogo: per scorrere tanti fatti di una persona e poi prendere interi solo
+ * quelli che servono con Giornale.fatti(codici). */
+export interface FattoLeggero {
+  codice: string
+  genere: string
+  quando: number
+  gravita: Gravita | null
+  segreto: boolean
+  da: string
+  chi: string[]
+  a: string[]
+  testimoni: string[]
+}
+
 /** Perché qualcuno conosce un fatto: «fatto», «visto», «subito», oppure il motore che gliel'ha fatto sapere (es. «voci»). */
 export type Fonte = string

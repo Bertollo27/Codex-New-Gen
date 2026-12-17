@@ -7,7 +7,7 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { DatabaseSync, type StatementSync } from 'node:sqlite'
-import type { Fatto, FattoNuovo, FiltroFatti, Fonte, Gravita, Origine } from '../../forme/fatti.ts'
+import type { Fatto, FattoLeggero, FattoNuovo, FiltroFatti, Fonte, Gravita, Origine } from '../../forme/fatti.ts'
 
 /** Come il giornale scarica il WAL sul file (per le prove sul pc2): ogni quante pagine, o a ogni scrittura. */
 export interface OpzioniGiornale { walPagine?: number; checkpointOgniScrittura?: boolean }
@@ -73,6 +73,8 @@ export class Giornale {
   private q: Record<string, StatementSync>
   /** Righe in attesa nella tabella delle nuove (si travasano a TRAVASO). */
   private nuove = 0
+  /** Le istruzioni delle letture leggere, preparate una volta per forma del filtro. */
+  private leggeriSql = new Map<string, StatementSync>()
 
   /** Apre (o crea) il giornale nel file indicato; «:memory:» per un giornale che non resta. */
   private opzioni: OpzioniGiornale
@@ -210,6 +212,40 @@ export class Giornale {
     const visti = new Set<number>()
     const righe = (this.db.prepare(sql).all(...par) as unknown as Riga[]).filter((r) => !visti.has(r.id) && !!visti.add(r.id)).slice(0, limite)
     return this.daRighe(righe)
+  }
+
+  /**
+   * I fatti di una persona in forma leggera (senza dati né luogo, mai gli annullati), i più recenti per primi: costa
+   * molto meno di leggi() quando poi se ne tengono pochi. Stessi filtri di leggi() tranne «annullati».
+   */
+  leggeri(filtro: FiltroFatti & { persona: string }): FattoLeggero[] {
+    const persona = valida(filtro.persona)
+    const dove = ['p.persona = ?', 'f.annullato = 0']
+    const par: (string | number)[] = [persona]
+    if (filtro.ruolo) { dove.push('p.ruolo = ?'); par.push(filtro.ruolo) }
+    if (filtro.generi?.length) { dove.push(`f.genere IN (${filtro.generi.map(() => '?').join(', ')})`); par.push(...filtro.generi) }
+    if (filtro.dal != null) { dove.push('p.quando >= ?'); par.push(filtro.dal) }
+    if (filtro.al != null) { dove.push('p.quando < ?'); par.push(filtro.al) }
+    const limite = Math.max(1, Math.min(filtro.limite ?? 1000, 100_000))
+    const sql = `SELECT DISTINCT f.id, f.genere, f.quando, f.gravita, f.segreto, f.da, f.persone FROM fatti_persone_tutte p JOIN fatti f ON f.id = p.fatto
+      WHERE ${dove.join(' AND ')} ORDER BY f.quando DESC, f.id DESC LIMIT ${limite}`
+    let st = this.leggeriSql.get(sql)
+    if (!st) { st = this.db.prepare(sql); this.leggeriSql.set(sql, st) }
+    return (st.all(...par) as unknown as { id: number; genere: string; quando: number; gravita: Gravita | null; segreto: number; da: string; persone: string }[]).map((r) => {
+      const x = JSON.parse(r.persone) as { chi: string[]; a: string[]; testimoni: string[] }
+      return { codice: `FT-${r.id}`, genere: r.genere, quando: Number(r.quando), gravita: r.gravita, segreto: !!r.segreto, da: r.da, chi: x.chi, a: x.a, testimoni: x.testimoni }
+    })
+  }
+
+  /** Più fatti interi per codice, in una lettura sola, nell'ordine dato (quelli che non ci sono più si saltano). */
+  fatti(codici: string[]): Fatto[] {
+    const ids = codici.map(id)
+    const righe = new Map<number, Riga>()
+    for (let i = 0; i < ids.length; i += 500) {
+      const pezzo = ids.slice(i, i + 500)
+      for (const r of this.db.prepare(`SELECT * FROM fatti WHERE id IN (${pezzo.map(() => '?').join(', ')})`).all(...pezzo) as unknown as Riga[]) righe.set(r.id, r)
+    }
+    return this.daRighe(ids.filter((n) => righe.has(n)).map((n) => righe.get(n)!))
   }
 
   /** Una persona viene a sapere un fatto (dalle voci, da un'indagine…). Torna falso se lo sapeva già. */

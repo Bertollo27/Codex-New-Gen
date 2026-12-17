@@ -23,7 +23,7 @@ serve. Così i motori restano separati e parlano solo per fatti.
 ## Cosa offre
 
 `new Giornale(file)`, poi: `scrivi` / `scriviTanti` (una transazione), `ascolta(chi, generi | '*', fn)`, `fatto`,
-`leggi(filtro)` (persona e ruolo, generi, dal/al in minuti, annullati, limite; i più recenti prima), `impara`,
+`leggi(filtro)` (persona e ruolo, generi, dal/al in minuti, annullati, limite; i più recenti prima), `leggeri(filtro con persona)` (stessi fatti senza dati né luogo, per scorrerne tanti) e `fatti(codici)` (interi, in una lettura), `impara`,
 `conosce`, `conosciuti` (anche solo quelli in cui c'entra un'altra persona: la lettura per coppia delle relazioni), `annulla`, `conti`, `errori`, `chiudi`. Forme in `forme/fatti.ts`. Codici fissi `FT-1`,
 `FT-2`… in ordine di scrittura. Un ascoltatore che sbaglia non ferma gli altri né chi scrive: l'errore resta in
 `errori()`.
