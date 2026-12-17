@@ -124,7 +124,7 @@ export function contoScambio(r: Regole, base: number, normale: number | null, sc
 export function vantaggioMercante(r: Regole, grado: number): { sconto: number; quota: number } {
   const g = Math.max(0, Number.isFinite(grado) ? grado : 0)
   const base = Math.max(0, Math.min(1, num(r, 'vendita.quota', 0.5)))
-  const sconto = Math.max(0, Math.min(num(r, 'mercante.scontoMassimo', 0.2), g * num(r, 'mercante.scontoPerGrado', 0.02)))
-  const quota = Math.max(base, Math.min(Math.max(base, num(r, 'mercante.quotaMassima', 0.9)), base + g * num(r, 'mercante.quotaPerGrado', 0.05)))
+  const sconto = Math.max(0, Math.min(num(r, 'mercante.scontoMassimo', 0.2), g * num(r, 'mercante.scontoPerGrado', 0.05)))
+  const quota = Math.max(base, Math.min(Math.max(base, num(r, 'mercante.quotaMassima', 0.9)), base + g * num(r, 'mercante.quotaPerGrado', 0.1)))
   return { sconto: Math.round(sconto * 1e6) / 1e6, quota: Math.round(quota * 1e6) / 1e6 }
 }
