@@ -84,7 +84,10 @@ export function motoreMercato(): MotoreBanco {
       adesso = s.a
       salite = null
       scritti = []
+      const cxs: Record<string, ReturnType<Mercato['contesto']>> = {}
       for (const k of CHIAVI) {
+        // regole e piazza lette una volta per luogo e per scatto (solo se serve), come farebbe il Tavolo
+        const cx = () => (cxs[k] ??= mm.contesto(luoghi[k]))
         for (const [merce, normale] of Object.entries(normali[k])) {
           // domanda media = il recupero di un giorno (10% del normale), sparsa sui 96 scatti; si vende la metà
           const compra = d.numero() < (normale * 0.1 * (0.5 + d.numero())) / 96
@@ -93,10 +96,9 @@ export function motoreMercato(): MotoreBanco {
           const n = compra ? 1 + (normale > 50 && d.numero() < 0.3 ? 1 : 0) : -(1 + d.intero(0, 2))
           const chi = [persone[d.intero(0, persone.length - 1)]]
           try {
-            const prima = compra ? mm.offerta(luoghi[k], merce, s.a).prezzo : null
-            const e = mm.scambia({ luogo: luoghi[k], merce, quantita: n, chi, quando: s.a, origine: 'banco' })
+            const e = mm.scambia({ luogo: luoghi[k], merce, quantita: n, chi, quando: s.a, origine: 'banco' }, cx())
             scritti.push(e.fatto); scrittiTot++
-            const dopo = compra ? mm.offerta(luoghi[k], merce, s.a).prezzo : null
+            const prima = compra ? e.prezzoPrima : null, dopo = compra ? e.prezzoDopo : null
             if (prima !== null && dopo !== null && dopo + 1e-9 < prima) salite = `${merce} a ${k}: comprato e il prezzo è sceso (${prima} → ${dopo})`
           } catch (err) {
             if (!(err instanceof Error) || !/non si trova|solo su richiesta|ce ne sono solo/.test(err.message)) throw err
@@ -104,13 +106,19 @@ export function motoreMercato(): MotoreBanco {
           }
         }
       }
-      // una pagina che legge il mercato: due letture uguali, e la lettura non cambia le scorte
+      // una pagina che legge il mercato a ogni scatto; ogni ora la prova: una seconda lettura uguale, e leggere non
+      // cambia le scorte (il controllo costa quanto la lettura, non serve a ogni scatto)
       const k = CHIAVI[s.numero % 2]
-      const impr = () => impronta(JSON.stringify(mm.scorte(luoghi[k])))
-      const prima = impr()
-      const a = JSON.stringify(mm.mercatoDi(luoghi[k], s.a).merci), b = JSON.stringify(mm.mercatoDi(luoghi[k], s.a).merci)
-      letture += 2
-      lettura = a !== b ? `due letture di fila a ${k} danno risposte diverse` : impr() !== prima ? `leggere il mercato a ${k} ha cambiato le scorte` : null
+      const prova = s.numero % 4 === 0
+      const prima = prova ? impronta(JSON.stringify(mm.scorte(luoghi[k]))) : 0
+      const a = JSON.stringify(mm.mercatoDi(luoghi[k], s.a, '', cxs[k]).merci)
+      letture++
+      lettura = null
+      if (prova) {
+        const b = JSON.stringify(mm.mercatoDi(luoghi[k], s.a).merci)
+        letture++
+        lettura = a !== b ? `due letture di fila a ${k} danno risposte diverse` : impronta(JSON.stringify(mm.scorte(luoghi[k]))) !== prima ? `leggere il mercato a ${k} ha cambiato le scorte` : null
+      }
       if (s.numero % 24 === 0) {
         const ultimo = mm.giornale.leggi({ generi: ['scambio'], limite: 20 }).find((f) => f.da === 'mercato')
         if (ultimo) { mm.giornale.annulla(ultimo.codice, 'prova dell\'Annulla'); annullati.add(ultimo.codice) }

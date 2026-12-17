@@ -63,6 +63,8 @@ interface Riga { id: number; genere: string; quando: number; dove: string | null
 export class Giornale {
   readonly db: DatabaseSync
   private ascolti: { chi: string; generi: Set<string> | null; fn: Ascoltatore }[] = []
+  /** Millisecondi spesi da ogni ascoltatore (per chi ascolta): il banco li toglie a chi scrive e li dà a chi ascolta. */
+  private cronometro = new Map<string, number>()
   private sbagli: ErroreAscolto[] = []
   /** Sale a ogni cambio (fatto scritto, annullato, imparato): chi tiene una memoria dei calcoli sa quando rifarli. */
   versione = 0
@@ -329,6 +331,11 @@ export class Giornale {
       .map((r) => ({ mese: Number(r.mese), genere: r.genere, ruolo: r.ruolo, quanti: Number(r.quanti) }))
   }
 
+  /** Millisecondi spesi finora da ogni ascoltatore, per nome di chi ascolta (misura del banco). */
+  tempiAscolto(): Record<string, number> {
+    return Object.fromEntries(this.cronometro)
+  }
+
   /** Gli errori degli ascoltatori: uno che sbaglia non ferma gli altri né chi scrive. */
   errori(): ErroreAscolto[] {
     return [...this.sbagli]
@@ -342,11 +349,13 @@ export class Giornale {
   private annuncia(f: Fatto, cosa: Cosa): void {
     for (const a of this.ascolti) {
       if (a.generi && !a.generi.has(f.genere)) continue
+      const t = performance.now()
       try {
         a.fn(f, cosa)
       } catch (e) {
         if (this.sbagli.length < MAX_ERRORI) this.sbagli.push({ chi: a.chi, fatto: f.codice, errore: e instanceof Error ? e.message : String(e) })
       }
+      this.cronometro.set(a.chi, (this.cronometro.get(a.chi) ?? 0) + performance.now() - t)
     }
   }
 
