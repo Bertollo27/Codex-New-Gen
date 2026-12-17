@@ -1,6 +1,9 @@
 // Il controllo della pianta e le richieste delle quest (Storia ↔ mappa). Un obbligato che manca si segnala, mai
 // bloccante. Profilo dei controlli a matrioska: «leggero» = solo quello che rompe il gioco; «severo» anche le misure.
-import type { BloccoLuogo, ControlloLuogo, ElementoLuogo, RichiestaLuogo } from '../../../../condiviso/luogo.ts'
+import type { ElementoLuogo, LuogoBM, RichiestaLuogo } from '../../../../condiviso/luogo.ts'
+
+type ControlloLuogo = LuogoBM['controlli'][number]
+type BloccoLuogo = LuogoBM['blocchi'][number]
 import { PORTE, box, dentro, lati, vicinoSegmento, type Richiesta, type Stato } from './pianta.ts'
 
 const nome = (s: ElementoLuogo) => s.nome || s.tipo || 'stanza'

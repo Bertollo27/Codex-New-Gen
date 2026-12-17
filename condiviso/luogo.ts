@@ -15,12 +15,12 @@ export interface ElementoLuogo {
   /** Riquadro [x0, y0, x1, y1] e colore di riempimento, calcolati dal programma per la pagina. */
   box?: [number, number, number, number]; colore?: string
 }
-export interface ControlloLuogo { grado: 'errore' | 'avviso'; testo: string; id?: string; arredo?: boolean }
+interface ControlloLuogo { grado: 'errore' | 'avviso'; testo: string; id?: string; arredo?: boolean }
 export interface RichiestaLuogo {
   id: string; cosa: string; dove: string; proprieta: string; passo: string
   stato: 'posare' | 'incongrua' | 'dubbio' | 'posata'; perche?: string; elemento?: string; correggibile: boolean; posabile: boolean
 }
-export interface BloccoLuogo { id: 'pianta' | 'arredo' | 'resa' | 'aggancio'; nome: string; stato: 'ok' | 'manca' | ''; testo: string }
+interface BloccoLuogo { id: 'pianta' | 'arredo' | 'resa' | 'aggancio'; nome: string; stato: 'ok' | 'manca' | ''; testo: string }
 export interface LuogoBM {
   nome: string; larghezza: number; altezza: number; metriCasella: number
   piani: { id: string; nome: string }[]; elementi: ElementoLuogo[]
