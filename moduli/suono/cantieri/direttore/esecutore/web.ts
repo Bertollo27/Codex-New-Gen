@@ -20,6 +20,7 @@ export class Orchestra {
   private strumenti = new Map<string, Caricato>()
   private ingresso: GainNode
   private r = seme(7)
+  private attive = new Set<AudioBufferSourceNode>()
   constructor(ctx = new AudioContext({ latencyHint: 'playback' })) {
     this.ctx = ctx
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 30
@@ -45,6 +46,14 @@ export class Orchestra {
     this.strumenti.set(nome, { s, buffer, m, uscita, pan })
   }
   caricati(): string[] { return [...this.strumenti.keys()] }
+  /** Carica quelli che mancano (gli errori si saltano: quello strumento resta muto). */
+  async caricaTutti(url: string, nomi: string[]) { await Promise.all(nomi.filter((n) => !this.strumenti.has(n)).map((n) => this.carica(`${url}/${n}`, n).catch(() => undefined))) }
+  /** Muto e solo per strumento: con almeno un solo acceso suonano solo i soli. */
+  isola(muti: string[], soli: string[]) {
+    for (const nome of this.strumenti.keys()) this.volume(nome, muti.includes(nome) || (soli.length > 0 && !soli.includes(nome)) ? 0 : 1)
+  }
+  /** Zittisce subito tutte le note già messe in coda. */
+  taci() { for (const s of this.attive) { try { s.stop() } catch { /* già ferma */ } } this.attive.clear() }
   volume(nome: string, v: number) { const c = this.strumenti.get(nome); if (c) c.uscita.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05) }
   /** Suona le note (tempi in secondi dall'orologio dell'AudioContext). */
   suona(nome: string, note: NotaDaSuonare[]) {
@@ -59,6 +68,7 @@ export class Orchestra {
         g.gain.setValueAtTime(s.volume[0][1], t0)
         for (const [t, v] of s.volume.slice(1)) g.gain.linearRampToValueAtTime(v, p.inizio + t)
         src.connect(g); g.connect(c.uscita)
+        this.attive.add(src); src.onended = () => this.attive.delete(src)
         src.start(t0, s.offset + Math.max(0, t0 - p.inizio - s.da) * p.rate); src.stop(p.inizio + s.a)
       }
     }
@@ -66,17 +76,34 @@ export class Orchestra {
 }
 
 /** Una battuta da suonare: note con tempi in secondi dall'inizio della battuta (dall'improvvisatore). */
-export interface BattutaDaSuonare { durata: number; note: { strumento: string; midi: number; t: number; d: number; vel: number; articolazione: NotaDaSuonare['articolazione']; accordo?: number }[] }
+export interface BattutaDaSuonare { n?: number; durata: number; note: { strumento: string; midi: number; t: number; d: number; vel: number; articolazione: NotaDaSuonare['articolazione']; accordo?: number; tolta?: boolean }[] }
 
 /** IL CONCERTO: tiene l'orchestra sempre qualche secondo avanti. Chiede le battute quando servono, carica gli
  *  strumenti che mancano (le loro note aspettano la battuta dopo, mai un buco nel tempo) e le mette in coda. */
 export class Concerto {
   private prossima = 0; private attivo = false; private timer: ReturnType<typeof setInterval> | null = null; private chiede = false
+  /** quando comincia ogni battuta messa in coda (orologio dell'AudioContext) e il suo numero */
+  private coda: { t: number; n: number; strumenti: string[] }[] = []
   constructor(private o: Orchestra, private url: string, private prossime: (quante: number) => Promise<{ battute: BattutaDaSuonare[]; strumenti: string[] }>, private avanti = 3) {}
   async avvia() {
     await this.o.ctx.resume(); this.attivo = true; this.prossima = this.o.ctx.currentTime + 0.3
     this.timer = setInterval(() => void this.giro(), 250); await this.giro()
   }
+  /** Il numero della battuta che si sente adesso (null se nessuna è ancora suonata). */
+  inAscolto(): number | null {
+    const ora = this.o.ctx.currentTime
+    let n: number | null = null
+    for (const x of this.coda) if (x.t <= ora) n = x.n; else break
+    return n
+  }
+  /** Gli strumenti che suonano nella battuta che si sente adesso. */
+  inUso(): string[] {
+    const ora = this.o.ctx.currentTime
+    let s: string[] = []
+    for (const x of this.coda) if (x.t <= ora) s = x.strumenti; else break
+    return s
+  }
+  get suona() { return this.attivo }
   ferma() { this.attivo = false; if (this.timer) clearInterval(this.timer); this.timer = null; void this.o.ctx.suspend() }
   private async giro() {
     if (!this.attivo || this.chiede || this.prossima > this.o.ctx.currentTime + this.avanti) return
@@ -94,8 +121,55 @@ export class Concerto {
           const l = per.get(n.strumento) ?? []; l.push({ midi: n.midi, inizio: this.prossima + n.t, durata: n.d, forza: n.vel, articolazione: n.articolazione, accordo: n.accordo }); per.set(n.strumento, l)
         }
         for (const [s, note] of per) this.o.suona(s, note)
+        if (b.n !== undefined) { this.coda.push({ t: this.prossima, n: b.n, strumenti: [...per.keys()] }); if (this.coda.length > 64) this.coda.shift() }
         this.prossima += b.durata
       }
     } finally { this.chiede = false }
+  }
+}
+
+/** IL RIASCOLTO di una sezione già suonata (card del voto): stesse battute, dalla battuta scelta, anche a ciclo; muto e
+ *  solo per strumento con Orchestra.isola. Mentre riascolta il concerto dal vivo va fermato. */
+export class Riascolto {
+  private timer: ReturnType<typeof setInterval> | null = null
+  private inizi: { t: number; i: number; durata: number }[] = []
+  private i = 0; private prossima = 0
+  private da = 0; private a = 0; private ciclo = false
+  constructor(private o: Orchestra, private url: string, private battute: BattutaDaSuonare[]) {}
+  /** Le battute cambiate (una nota corretta): valgono dal prossimo giro di coda. */
+  aggiorna(battute: BattutaDaSuonare[]) { this.battute = battute }
+  async suona(da = 0, a = this.battute.length - 1, ciclo = false) {
+    this.ferma()
+    await this.o.caricaTutti(this.url, [...new Set(this.battute.flatMap((b) => b.note.map((n) => n.strumento)))])
+    await this.o.ctx.resume()
+    this.da = Math.max(0, da); this.a = Math.min(this.battute.length - 1, Math.max(this.da, a)); this.ciclo = ciclo
+    this.i = this.da; this.prossima = this.o.ctx.currentTime + 0.15; this.inizi = []
+    this.timer = setInterval(() => this.giro(), 200); this.giro()
+  }
+  get attivo() { return this.timer !== null }
+  ferma() { if (this.timer) clearInterval(this.timer); this.timer = null; this.o.taci(); this.inizi = [] }
+  /** Dove siamo: indice della battuta (da 0) e frazione già suonata; null se fermo o finito. */
+  posizione(): { battuta: number; frazione: number } | null {
+    const ora = this.o.ctx.currentTime
+    let p: { battuta: number; frazione: number } | null = null
+    for (const x of this.inizi) if (x.t <= ora) p = { battuta: x.i, frazione: Math.min(1, (ora - x.t) / x.durata) }; else break
+    if (p && p.frazione >= 1 && !this.timer) return null
+    return p
+  }
+  private giro() {
+    while (this.timer && this.prossima < this.o.ctx.currentTime + 2) {
+      if (this.i > this.a) {
+        if (!this.ciclo) { const fine = this.prossima - this.o.ctx.currentTime; clearInterval(this.timer!); this.timer = null; setTimeout(() => { this.inizi = [] }, Math.max(0, fine * 1000)); return }
+        this.i = this.da
+      }
+      const b = this.battute[this.i], per = new Map<string, NotaDaSuonare[]>()
+      for (const n of b.note) {
+        if (n.tolta) continue
+        const l = per.get(n.strumento) ?? []; l.push({ midi: n.midi, inizio: this.prossima + n.t, durata: n.d, forza: n.vel, articolazione: n.articolazione, accordo: n.accordo }); per.set(n.strumento, l)
+      }
+      for (const [s, note] of per) this.o.suona(s, note)
+      this.inizi.push({ t: this.prossima, i: this.i, durata: b.durata }); if (this.inizi.length > 32) this.inizi.shift()
+      this.prossima += b.durata; this.i++
+    }
   }
 }

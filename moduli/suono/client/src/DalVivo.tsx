@@ -4,8 +4,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { azione, LIBRERIA } from './server.ts'
 import { Concerto, Orchestra, type BattutaDaSuonare } from '../../cantieri/direttore/esecutore/web.ts'
+import { Valuta } from './Valuta.tsx'
 
 interface Mood { codice: string; nome: string; tensione: number }
+interface Strumento { nome: string; titolo: string; tipo: string; usabile: boolean }
 interface Stato { mood: string; brano: string; sezione: string; battuta: number; tensione: number; fase: string; chiesto: string | null }
 const FASE: Record<string, string> = { suona: '', avvicina: 'la regia si avvicina a', ponte: 'ponte verso', assesta: 'si assesta su' }
 interface Risposta { battute: (BattutaDaSuonare & { perche: string[]; brano: string; sezione: string })[]; strumenti: string[]; stato: Stato }
@@ -20,11 +22,19 @@ export function DalVivo() {
   const [stato, setStato] = useState<Stato | null>(null)
   const [registro, setRegistro] = useState<string[]>([])
   const [errore, setErrore] = useState('')
+  const [strumenti, setStrumenti] = useState<Strumento[]>([])
+  const [inUso, setInUso] = useState<string[]>([])
   const concerto = useRef<Concerto | null>(null)
+  const orchestra = useRef<Orchestra | null>(null)
+  const prendiOrchestra = () => (orchestra.current ??= new Orchestra())
   useEffect(() => {
     azione<{ mood: Mood[]; mancano: string[] }>('suono.vivo.mood').then((x) => { setMoods(x.mood); setMancano(x.mancano) }).catch((e) => setErrore((e as Error).message))
-    return () => concerto.current?.ferma()
+    azione<Strumento[]>('suono.vivo.strumenti').then(setStrumenti).catch((e) => setErrore((e as Error).message))
+    // gli strumenti che si sentono adesso, per accenderli nell'elenco
+    const t = setInterval(() => setInUso(concerto.current?.suona ? concerto.current.inUso() : []), 400)
+    return () => { clearInterval(t); concerto.current?.ferma() }
   }, [])
+  const cambiaUsabile = (nome: string, usabile: boolean) => { azione<Strumento[]>('suono.vivo.usabile', { strumento: nome, usabile }).then(setStrumenti).catch((e) => setErrore((e as Error).message)) }
   const scegli = async (codice: string, t?: number, modo: 'graduale' | 'netto' = netto ? 'netto' : 'graduale') => {
     setScelto(codice)
     const m = moods.find((x) => x.codice === codice), tt = t ?? m?.tensione ?? 30
@@ -41,9 +51,10 @@ export function DalVivo() {
         if (nuove.length) setRegistro((x) => [...nuove.reverse(), ...x].slice(0, 60))
         return r
       }
-      concerto.current = new Concerto(new Orchestra(), LIBRERIA, prossime)
+      concerto.current = new Concerto(prendiOrchestra(), LIBRERIA, prossime)
       await scegli(scelto, tensione, 'netto')
     }
+    orchestra.current?.isola([], [])
     await concerto.current.avvia(); setSuona(true)
   }
   const ferma = () => { concerto.current?.ferma(); setSuona(false) }
@@ -60,6 +71,14 @@ export function DalVivo() {
     <label className="vv-netto"><input type="checkbox" checked={netto} onChange={(e) => setNetto(e.target.checked)} /> Cambio netto (sigla fissa e brano nuovo subito); spento = la regia lo porta dentro piano piano</label>
     <label className="vv-tensione">Tensione <input type="range" min={0} max={100} value={tensione}
       onChange={(e) => setTensione(Number(e.target.value))} onPointerUp={() => void scegli(scelto, tensione, 'graduale')} onKeyUp={() => void scegli(scelto, tensione, 'graduale')} /> {tensione}</label>
+    <Valuta battuta={() => concerto.current?.inAscolto() ?? null} orchestra={prendiOrchestra} libreria={LIBRERIA}
+      fermaDalVivo={() => { if (concerto.current?.suona) ferma() }} />
+    <section className="vv-strumenti" aria-label="Strumenti">
+      <h2>Strumenti <span className="vv-quieto">clic per accendere o spegnere; in evidenza quelli che suonano adesso</span></h2>
+      <div>{strumenti.map((s) => <button key={s.nome} className={inUso.includes(s.nome) ? 'vv-suona' : ''} aria-pressed={s.usabile}
+        title={s.usabile ? 'Usabile: clic per spegnerlo' : 'Spento: clic per renderlo usabile'} onClick={() => cambiaUsabile(s.nome, !s.usabile)}>
+        {inUso.includes(s.nome) ? '♪ ' : ''}{s.titolo}</button>)}</div>
+    </section>
     <section className="vv-registro" aria-label="Perché">
       <h2>Cosa fa l'orchestra e perché</h2>
       <ol>{registro.map((r, i) => <li key={i}>{r}</li>)}</ol>
