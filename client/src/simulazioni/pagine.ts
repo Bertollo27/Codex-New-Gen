@@ -21,6 +21,7 @@ const SCHELETRO: Record<string, { nodo: string; cosa: string; tool?: Tool; tab?:
   'officina-editor': { nodo: 'pEditor', cosa: 'Contenitore degli editor: Manichini, Suono, Effetti grafici, Superfici.' },
   'officina-manichini': { nodo: 'pManichini', cosa: 'Manichini per taglia e categoria, con il loro segnalino e le animazioni.' },
   'officina-suono': { nodo: 'pSuono', cosa: "L'editor del suono: l'orchestra col direttore (strumenti, spartiti, carattere), gli effetti sonori sulle entità, i momenti clou coi brani e i crediti.", tool: 'suono' },
+  'officina-suono-brani': { nodo: 'pSuono', cosa: "Far entrare l'audio: porta dentro (cerca online, cartelle del PC), ascolta e smista (brano, effetto o scarta), in libreria con la revisione.", tool: 'suono' },
   'officina-effetti': { nodo: 'pEffetti', cosa: 'Libreria degli effetti e editor a strati con anteprima.' },
   'officina-superfici': { nodo: 'pSuperfici', cosa: 'La libreria delle superfici: per ora «Importa asset», una scheda di variante alla volta, con le texture a colori del Codex di prima.', tool: 'superfici' },
   'officina-glifo': { nodo: 'pGlifoOff', cosa: 'Il Glifo in Officina: in bianco, da discutere.' },

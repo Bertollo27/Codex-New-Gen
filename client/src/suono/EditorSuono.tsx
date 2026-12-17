@@ -9,10 +9,9 @@ import { Icona } from '../Icona.tsx'
 import { Guida, Nota } from '../Guida.tsx'
 import { Strumenti, Spartiti, Direttore } from './Orchestra.tsx'
 import { Effetti, Momenti } from './Strati.tsx'
-import { IngressoAudio } from './IngressoAudio.tsx'
 import type { NotaProva, Revisione, StratoSuono, Suono } from '../../../condiviso/tipi.ts'
 
-type Linguetta = 'strumenti' | 'spartiti' | 'direttore' | 'effetti' | 'momenti' | 'ingresso' | 'crediti'
+type Linguetta = 'strumenti' | 'spartiti' | 'direttore' | 'effetti' | 'momenti' | 'crediti'
 const ZONE: { nome: string; linguette: [Linguetta, string][] }[] = [
   { nome: 'Musica dal vivo', linguette: [['strumenti', 'Strumenti'], ['spartiti', 'Spartiti'], ['direttore', 'Direttore']] },
   { nome: 'Effetti', linguette: [['effetti', 'Effetti sonori']] },
@@ -58,9 +57,10 @@ export function suonaProva(note: NotaProva[], ogni: (n: NotaProva | null) => voi
   p.timer.push(setTimeout(() => { ogni(null); if (prova === p) prova = null }, ((ultima?.inizio ?? 0) + (ultima?.durata ?? 0)) * 1000 + 300))
 }
 
-export function EditorSuono({ avvisa }: { avvisa: (t: string) => void }) {
+export function EditorSuono({ avvisa, vai }: { avvisa: (t: string) => void; vai: (s: string) => void }) {
   const [s, setS] = useState<Suono | null>(null)
-  const [vista, setVista] = useState<Linguetta>(() => (localStorage.getItem('ng.suono.vista') as Linguetta) || 'strumenti')
+  // l'Ingresso audio è passato nella pagina «Brani ed effetti» (17/12): chi l'aveva aperto per ultimo riparte dagli strumenti
+  const [vista, setVista] = useState<Linguetta>(() => { const x = localStorage.getItem('ng.suono.vista'); return x && x !== 'ingresso' ? x as Linguetta : 'strumenti' })
   const errore = useCallback((e: Error) => avvisa(e.message), [avvisa])
   useEffect(() => { azione<Suono>('suono.leggi').then(setS, errore) }, [errore])
   useEffect(() => { localStorage.setItem('ng.suono.vista', vista) }, [vista])
@@ -80,14 +80,13 @@ export function EditorSuono({ avvisa }: { avvisa: (t: string) => void }) {
           {ZONE.map((z) => <div key={z.nome} className="su-zona"><small>{z.nome}</small><div>
             {z.linguette.map(([id, nome]) => <button key={id} type="button" aria-pressed={vista === id} className={pulsa[id] ? 'pulsa' : ''} onClick={() => setVista(id)}>{nome}</button>)}
           </div></div>)}
-          <div className="su-zona"><small>&nbsp;</small><div><button type="button" aria-pressed={vista === 'ingresso'} onClick={() => setVista('ingresso')}>Ingresso audio</button><button type="button" aria-pressed={vista === 'crediti'} onClick={() => setVista('crediti')}>Crediti</button></div></div>
+          <div className="su-zona"><small>&nbsp;</small><div><button type="button" onClick={() => vai('officina-suono-brani')} title="La pagina per far entrare brani ed effetti">Brani ed effetti ›</button><button type="button" aria-pressed={vista === 'crediti'} onClick={() => setVista('crediti')}>Crediti</button></div></div>
         </nav>
         {vista === 'strumenti' && <Strumenti {...p} />}
         {vista === 'spartiti' && <Spartiti {...p} />}
         {vista === 'direttore' && <Direttore {...p} />}
         {vista === 'effetti' && <Effetti {...p} />}
         {vista === 'momenti' && <Momenti {...p} />}
-        {vista === 'ingresso' && <IngressoAudio avvisa={p.avvisa} />}
         {vista === 'crediti' && <Crediti s={s} />}
       </Guida></div></div>
       <footer className="su-mixer" aria-label="Mixer dei tre strati">

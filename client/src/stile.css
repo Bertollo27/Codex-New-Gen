@@ -721,3 +721,12 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 @media (max-width: 720px) {
   .lg-barra { right: 8px; } .lg-pannello { left: 8px; right: 8px; top: auto; height: 46%; width: auto; } .lg-cartellino { display: none; }
 }
+/* Brani ed effetti (Officina › Suono › Brani ed effetti): i tre passi dell'import e le fonti */
+.su-passi { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.su-passo-tappa { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 180px; }
+.su-passo-tappa > button { flex: 1; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 6px 10px; }
+.su-passo-tappa > button b { font-size: 12px; color: var(--tenue); } .su-passo-tappa > button small { color: var(--tenue); font-size: 12px; }
+.su-fonti { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.su-fonti > article { border: 1px solid var(--linea); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.su-fonti p { margin: 0; }
+.su-passo-tappa > button[aria-pressed="true"] b, .su-passo-tappa > button[aria-pressed="true"] small { color: inherit; opacity: .8; }
