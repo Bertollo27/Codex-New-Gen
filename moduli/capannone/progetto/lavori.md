@@ -17,4 +17,7 @@
 ## Chi lavora
 
 - Dirigente: thread «Dirigere il capannone dei motori».
+- Relazioni: thread «Costruire il motore delle relazioni nel capannone», ramo cantiere/capannone-relazioni.
+- Crescita dei PNG: thread «Costruire la crescita dei PNG nel capannone», ramo cantiere/capannone-crescita.
+- Mercato: thread «Costruire il mercato nel capannone», ramo cantiere/capannone-mercato.
 - Misure notturne sul pc2: reparto Collaudo.
