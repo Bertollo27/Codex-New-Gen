@@ -4,12 +4,14 @@ import { motoreCrescita } from './crescita.ts'
 import { motoreGiornale } from './giornale.ts'
 import { motoreMercato } from './mercato.ts'
 import { motoreMestieri } from './mestieri.ts'
+import { motorePaese } from './paese.ts'
 import { motorePolitica } from './politica.ts'
 import { motoreRelazioni } from './relazioni.ts'
 import { motoreVuoto } from './vuoto.ts'
 
 export const MOTORI: Record<string, () => MotoreBanco> = {
   vuoto: motoreVuoto,
+  paese: motorePaese,
   giornale: motoreGiornale,
   relazioni: motoreRelazioni,
   crescita: motoreCrescita,

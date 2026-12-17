@@ -18,6 +18,7 @@ const CATALOGO: [string, number, Gravita, boolean][] = [
 export function motoreGiornale(): MotoreBanco {
   let g: Giornale | null = null
   let file = ''
+  let mio = false
   let d: Dado = dado(0)
   let persone: string[] = []
   let dentro = new Set<string>()
@@ -39,9 +40,12 @@ export function motoreGiornale(): MotoreBanco {
   return {
     id: 'giornale', nome: 'Giornale dei fatti',
     prepara(ctx, mondo, seme) {
-      g?.chiudi()
+      if (mio) g?.chiudi()
       file = fileDelGiornale(ctx.dati, mondo.campagna)
-      g = new Giornale(file)
+      // Col giornale condiviso del giro (passo 6) scrive lì, così gli altri motori vedono i suoi fatti
+      // nello stesso istante (stessa connessione, stessa `versione`); da solo apre il suo.
+      mio = !mondo.giornale
+      g = mondo.giornale ?? new Giornale(file)
       d = dado(figlio(seme, 'chiacchiere'))
       persone = mondo.persone.map((p) => p.chiave)
       dentro = new Set(persone)
@@ -124,6 +128,6 @@ export function motoreGiornale(): MotoreBanco {
       for (const x of [file, `${file}-wal`]) { try { kb += statSync(x).size } catch { /* il file -wal c'è solo a volte */ } }
       return { generi: { ...perGenere }, giornale: { kb: Math.round(kb / 1024), letture, conoscenze: giornale().conti().conoscenze, riassunti: tolti } }
     },
-    fine() { g?.chiudi(); g = null },
+    fine() { if (mio) g?.chiudi(); g = null },
   }
 }

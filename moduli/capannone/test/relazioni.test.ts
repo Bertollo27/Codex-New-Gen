@@ -11,6 +11,7 @@ import { chiama } from '../../../server/porta.ts'
 import { Giornale, fileDelGiornale } from '../motori/giornale/giornale.ts'
 import { Relazioni, gradinoDi, iscriviRelazioni, valoriBase } from '../motori/relazioni/relazioni.ts'
 import { motoreRelazioni } from '../banco/motori/relazioni.ts'
+import { motorePaese } from '../banco/motori/paese.ts'
 import { SCALE } from '../banco/scenario.ts'
 import { gira } from '../banco/giro.ts'
 import type { FattoNuovo } from '../forme/fatti.ts'
@@ -236,7 +237,7 @@ test('il motore si iscrive al nucleo dalla porta e legge la matrioska; legami e 
 
 test('sul banco: sonde verdi, stesso seme stesso stato, seme diverso stato diverso', () => {
   let n = 0
-  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 200, motori: [motoreRelazioni()] })
+  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 200, motori: [motorePaese(), motoreRelazioni()] })
   const a = giro(5), b = giro(5), c = giro(6)
   assert.deepEqual(a.problemi, [])
   assert.equal(a.impronta, b.impronta)

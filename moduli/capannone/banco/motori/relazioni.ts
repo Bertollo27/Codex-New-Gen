@@ -1,24 +1,19 @@
-// LE RELAZIONI SUL BANCO. Lo scenario dà famiglie e mestieri; qui il motore scrive sul giornale i legami di famiglia,
-// qualche alleanza e i tratti di partenza (dal seme), poi a ogni scatto un «paese che vive» scrive fatti del catalogo
-// (cortesie, insulti, aiuti, tradimenti…) con testimoni, spesso parenti. Il motore legge le stime come farebbero il
-// Tavolo e le condizioni dei nodi. Ogni 6 ore si annulla un fatto, ogni giorno c'è un ritocco veloce del master che
-// mezza giornata dopo si chiude. Le sonde controllano scala, somme, che conti solo ciò che si sa, Annulla e tratti.
+// LE RELAZIONI SUL BANCO. Lo scenario dà famiglie e mestieri; qui il motore scrive sul giornale condiviso del giro i
+// legami di famiglia, qualche alleanza e i tratti di partenza (dal seme). I fatti del villaggio li scrive il paese di
+// prova (banco/motori/paese.ts, il carico comune): giro «paese + relazioni». Il motore misura solo il suo lavoro: legge le
+// stime come farebbero il Tavolo e le condizioni dei nodi, ogni 6 ore annulla un fatto del paese, ogni giorno fa un
+// ritocco veloce del master che mezza giornata dopo si chiude, e riassume i fatti lievi sbiaditi. Senza il paese legge
+// coppie a caso. Le sonde controllano scala, somme, che conti solo ciò che si sa, Annulla e tratti.
 
 import { chiama } from '../../../../server/porta.ts'
 import type { Fatto, FattoNuovo } from '../../forme/fatti.ts'
 import type { Stima } from '../../forme/relazioni.ts'
-import { Giornale, fileDelGiornale } from '../../motori/giornale/giornale.ts'
+import type { Giornale } from '../../motori/giornale/giornale.ts'
+import { FIRMA_PAESE } from './paese.ts'
 import { GRADINI, Relazioni, gradinoDi, iscriviRelazioni } from '../../motori/relazioni/relazioni.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
 
-/** Quanto spesso succede ogni genere nel paese di prova (solo banco, non è una taratura del gioco). */
-const FREQUENZE: Record<string, number> = {
-  cortesia: 30, pagamento: 20, dono: 6, 'lavoro-commissione': 10, aiuto: 5, difesa: 2, salvataggio: 1,
-  insulto: 12, 'promessa-mancata': 5, imbroglio: 4, minaccia: 3, rissa: 2, tradimento: 0.5, rapina: 0.5,
-  'ferimento-grave': 0.3, uccisione: 0.1, 'sconfitto-vivo': 0.3, 'costretto-fuga': 0.3,
-}
-const SEGRETI = new Set(['imbroglio', 'tradimento', 'rapina'])
 const ESTREMI = new Set<string>([GRADINI[0].nome, GRADINI[GRADINI.length - 1].nome])
 
 export function motoreRelazioni(): MotoreBanco {
@@ -36,7 +31,8 @@ export function motoreRelazioni(): MotoreBanco {
   let coppia: [string, string] | null = null
   let riassunti = 0
   const rel = () => { if (!r) throw new Error('Relazioni non preparate'); return r }
-  const generi = Object.keys(FREQUENZE), pesi = generi.map((x) => FREQUENZE[x])
+  let smetti: (() => void) | null = null
+  let dalPaese: Fatto[] = []
   const aCaso = () => persone[d.intero(0, persone.length - 1)]
 
   const leggi = (da: string, verso: string) => {
@@ -48,12 +44,15 @@ export function motoreRelazioni(): MotoreBanco {
   return {
     id: 'relazioni', nome: 'Relazioni (stima e tratti)',
     prepara(ctx, mondo, seme) {
-      r?.chiudi(); g?.chiudi()
+      r?.chiudi(); smetti?.()
+      if (!mondo.giornale) throw new Error('Le relazioni leggono il giornale condiviso del giro (mondo.giornale)')
       iscriviRelazioni()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'relazioni' }).valori
-      g = new Giornale(fileDelGiornale(ctx.dati, mondo.campagna))
+      g = mondo.giornale
       r = new Relazioni(g, { regole: () => valori })
-      d = dado(figlio(seme, 'paese'))
+      dalPaese = []
+      smetti = g.ascolta('banco-relazioni', '*', (f, cosa) => { if (cosa === 'scritto' && f.da === FIRMA_PAESE) dalPaese.push(f) })
+      d = dado(figlio(seme, 'letture'))
       persone = mondo.persone.map((p) => p.chiave)
       famigliaDi = new Map()
       for (const p of mondo.persone) (famigliaDi.get(p.famiglia) ?? famigliaDi.set(p.famiglia, []).get(p.famiglia)!).push(p.chiave)
@@ -75,27 +74,15 @@ export function motoreRelazioni(): MotoreBanco {
       const rr = rel(), gg = g!
       adesso = s.a
       letti = []
-      const nuovi: FattoNuovo[] = []
-      for (let i = 0; i < Math.max(1, Math.round(persone.length / 20)); i++) {
-        const genere = d.scegli(generi, pesi)
-        const chi = aCaso()
-        let a = aCaso()
-        while (a === chi && persone.length > 1) a = aCaso()
-        const testimoni = new Set<string>()
-        for (let k = d.intero(0, 3); k > 0; k--) testimoni.add(aCaso())
-        // spesso c'è un parente della vittima: così i legami lavorano
-        const fam = [...famigliaDi.values()].find((m) => m.includes(a))
-        if (fam && fam.length > 1 && d.numero() < 0.5) testimoni.add(d.scegli(fam.filter((x) => x !== a)))
-        testimoni.delete(chi); testimoni.delete(a)
-        nuovi.push({ genere, chi: [chi], a: [a], testimoni: [...testimoni], gravita: rr.generi.get(genere)!.gravita, segreto: SEGRETI.has(genere) && d.numero() < 0.5, quando: s.a, origine: 'banco', da: 'paese', dati: { scatto: s.numero } })
-      }
-      ultimi = gg.scriviTanti(nuovi)
+      // i fatti che il paese ha scritto in questo scatto (se il paese non c'è, coppie a caso)
+      ultimi = dalPaese
+      dalPaese = []
       // prima l'Annulla di prova, poi le letture: una stima letta conta solo fatti ancora validi
-      if (s.numero % 24 === 0) {
+      if (s.numero % 24 === 0 && ultimi.length) {
         annullato = gg.annulla(ultimi.at(-1)!.codice, 'prova dell\'Annulla')
       }
       // le letture del Tavolo e delle condizioni: la vittima verso chi l'ha fatto, un testimone, una coppia a caso
-      const f = ultimi[0]
+      const f = ultimi[0] ?? { a: [aCaso()], chi: [aCaso()], testimoni: [] as string[] }
       leggi(f.a[0], f.chi[0])
       if (f.testimoni[0]) leggi(f.testimoni[0], f.chi[0])
       leggi(aCaso(), aCaso())
@@ -182,6 +169,6 @@ export function motoreRelazioni(): MotoreBanco {
       for (const p of persone) for (const t of rr.trattiDi(p, adesso)) tratti[t.tratto] = (tratti[t.tratto] ?? 0) + 1
       return { gradini: tutte, letti: { ...gradini }, tratti, stime: { campione: conti, riassunti } }
     },
-    fine() { r?.chiudi(); g?.chiudi(); r = null; g = null },
+    fine() { r?.chiudi(); smetti?.(); smetti = null; r = null; g = null },
   }
 }

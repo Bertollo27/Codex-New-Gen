@@ -4,6 +4,7 @@
 // le relazioni di partenza, questa ricetta provvisoria lascia il posto alla sua.
 
 import { chiama, type Contesto } from '../../../server/porta.ts'
+import type { Giornale } from '../motori/giornale/giornale.ts'
 import { dado, figlio } from './seme.ts'
 
 export interface Ricetta {
@@ -16,7 +17,11 @@ export interface Ricetta {
 }
 
 export interface Persona { chiave: string; codice: string; famiglia: string; mestiere: string; eta: number }
-export interface Mondo { campagna: string; seme: number; ricetta: Ricetta; luogo: string; persone: Persona[] }
+export interface Mondo {
+  campagna: string; seme: number; ricetta: Ricetta; luogo: string; persone: Persona[]
+  /** Il giornale dei fatti condiviso del giro: lo apre gira(), i motori lo leggono e ci scrivono, nessuno lo chiude. */
+  giornale?: Giornale
+}
 
 const MESTIERI = { contadino: 40, artigiano: 15, mercante: 8, servo: 12, guardia: 6, oste: 3, sacerdote: 2, pescatore: 10, bracciante: 14 }
 

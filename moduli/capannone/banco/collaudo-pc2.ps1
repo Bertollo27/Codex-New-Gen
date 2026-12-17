@@ -31,7 +31,7 @@ New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
 $giorniMese = if ($Breve) { "3" } else { "30" }
 $prove = @(
   @{ nome = "giornale da solo, 500 PNG, un mese";   arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale") },
-  @{ nome = "relazioni, 500 PNG, un mese";          arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,relazioni") },
+  @{ nome = "relazioni (col paese), 500 PNG, un mese"; arg = @("--scala","500","--giorni",$giorniMese,"--motori","paese,relazioni") },
   @{ nome = "crescita, 500 PNG, un mese";           arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,crescita") },
   @{ nome = "mercato, 500 PNG, un mese";            arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,mercato") },
   @{ nome = "mestieri, 500 PNG, un mese";           arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,mercato,mestieri") },
