@@ -4,7 +4,7 @@
   "prefisso": "vivo",
   "stato": "demo",
   "titolo": "Effetti grafici",
-  "adesso": "Punti comuni EF fissati; carta di resa EF1 da chiedere al core.",
+  "adesso": "Demo in attesa del parere di Nico; carta di resa EF1 resta nel distretto (forme/) finché la pagina non è approvata.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere degli effetti grafici del distretto Mondo vivo.",
   "offre": {
@@ -32,6 +32,11 @@
       }
     }
   ],
-  "thread": [],
+  "thread": [
+    {
+      "titolo": "Progettare l'editor degli effetti grafici di NG",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCG8zgwLDf85s48147vkkyQm"
+    }
+  ],
   "collaudo": null
 }
