@@ -1,0 +1,41 @@
+{
+  "nome": "dungeon",
+  "distretto": "mappe",
+  "prefisso": "mappe",
+  "stato": "approvato",
+  "adesso": "Demo approvata da Nico (17/12): si porta nel front, sullo stesso impianto dell'editor di zone.",
+  "versione_lingua": 1,
+  "spiegazione": "Cantiere dei dungeon del distretto Mappe: caverne, cripte, templi, fogne, miniere, labirinti; generatore a grafo (regole D1-D30) e ritocchi a mano.",
+  "offre": {
+    "azioni": [],
+    "eventi": [],
+    "codici": [],
+    "forme": []
+  },
+  "usa": {
+    "azioni": [],
+    "eventi": [],
+    "moduli": []
+  },
+  "chiede": [],
+  "programmi": [],
+  "progetto": "progetto/",
+  "demo": [
+    {
+      "titolo": "Editor dei dungeon",
+      "link": "https://claude.ai/artifact/G9vWVMEr9PduiwKQ3ULAwc",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare l'editor di zone delle BM unificate",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCBuySzrKv6NaHbmXm9eZAUf"
+      }
+    }
+  ],
+  "thread": [
+    {
+      "titolo": "Progettare l'editor di zone delle BM unificate",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCBuySzrKv6NaHbmXm9eZAUf"
+    }
+  ],
+  "collaudo": null
+}

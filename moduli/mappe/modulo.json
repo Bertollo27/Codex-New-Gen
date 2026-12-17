@@ -3,7 +3,7 @@
   "prefisso": "mappe",
   "stato": "sviluppo",
   "versione_lingua": 1,
-  "spiegazione": "Distretto Mappe di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri atlante, zona, luogo, tela (e dungeon, proposto). Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
+  "spiegazione": "Distretto Mappe di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri atlante, zona, luogo, tela, dungeon. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
   "offre": {
     "azioni": [],
     "eventi": [],
