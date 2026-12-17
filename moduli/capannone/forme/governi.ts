@@ -14,6 +14,8 @@ export interface Carica {
   reggente?: boolean
   /** Per la successione «nomina»: la carica che sceglie il successore. */
   nominataDa?: string
+  /** Il rango sociale che la carica dà finché la si tiene (Nico 17/12 domanda 8); di base nessuno. */
+  rango?: number
 }
 
 /** Un governo da istituire su un'area politica. */

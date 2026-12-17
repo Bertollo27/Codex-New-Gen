@@ -80,9 +80,47 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 - Fuori dal capannone, per ora funzioni da sostituire: `legatoAStoria` e `trama` (Storia), `stima` (relazioni delle
   persone, per voti e nomine), `linea` (casate, tappa 3).
 
+## Tappa 3: casate e genealogie
+
+- Una **casata** è una fazione (tipo dal pacchetto, di base «casata») più un fatto `casata`: rilievo (**maggiore** o
+  **minore**), titolo, feudo, motto, colori, regola della linea e origine (storia, lore, seme). Il **titolo lo tiene il
+  capo** della fazione: alla sua morte passa con lui al successore, senza fatti in più.
+- **Prima storia e lore, poi il seme** (Nico 17/12): `genera(area, { abitanti, note, famiglie, fattore })` prende prima le
+  casate di storia, poi quelle di lore, con le loro persone, i loro avi noti e le loro voci; il seme fa le altre con le
+  famiglie vive che il mondo offre, fino a una casata ogni `casate.abitanti` abitanti (250, per il `fattore` della forma
+  che dà il pacchetto), e mette ogni voce mancante (nome, titolo, motto, colori, sesso, anno, parentele dalle età). Un
+  terzo sono maggiori (`casate.maggiori`). Un'area che ha già le sue casate non si rigenera.
+- **Albero sul giornale**: un fatto `genealogia` per persona (anno di nascita rispetto all'inizio della campagna, sesso,
+  nome, `storico` per gli avi con anno di morte, titolo, impresa o macchia) e i legami di famiglia (`legame` con
+  `tipo: famiglia`, `ruolo: genitore | coniuge`), gli stessi che le relazioni pesano a metà: un torto al figlio pesa
+  sul padre senza codice nuovo.
+- **Avi** (Nico 17/12 domanda 4A): la linea del capo all'indietro per 3 generazioni nelle maggiori, 1 nelle minori; il
+  genitore di sangue è del sesso che la linea preferisce, l'altro entra come coniuge. Nelle maggiori, con probabilità
+  `casate.cadetti`, un ramo cadetto (un fratello del nonno). Gli avi sono morti prima della campagna e non costano al
+  giro del tempo. **Avi al bisogno**: `apriAvo` fa nascere i genitori di un avo in cima, sempre uguali dal seme.
+- **Linea di successione** (`linea`): i discendenti nell'ordine della regola (**assoluta** il più vecchio, **maschile** i
+  maschi prima, **femminile** le femmine prima), poi i fratelli con la loro discendenza, poi i rami più su; gli avi si
+  attraversano ma non ereditano. Governi la usa per i governi ereditari (`linea`) e per il capo morto di una casata
+  (`erede`, opzione nuova di Governi: di base resta il più alto in rango).
+- **Matrimoni** (`sposa`): legame di coniugi e, fra casate diverse, un legame `alleanza` fra le due fazioni (le loro
+  stime si passano un quarto). Annullato il matrimonio, spariscono tutti e due.
+- **Rango sociale** (Nico 17/12 domanda 8A): `rangoSociale(persona, rangoMestiere)` = il più alto fra mestiere, nobile
+  di una casata (`casate.rangoNobile`, 6), titolo (6 + posizione dal basso nella lista del pacchetto), carica tenuta
+  (`Carica.rango`, nuovo, finché la si tiene). Titoli concessi a una persona: `concedi`.
+- **Annulla**: tutto ciò che la generazione scrive porta `dati.per` = il fatto `casata`; annullato quello, sparisce la
+  casata intera (fazione, membri, albero). Ritorno da un'uscita annullata o da un cambio di rango annullato: passa da
+  `entra`, così se nel frattempo c'è un altro capo torna dignitario (un capo solo).
+- **Parole del pacchetto** (`parole`): tipo, titoli dal più alto, nomi di casata, nomi per sesso, motti, colori,
+  imprese, macchie. Quelle di base sono neutre.
+- Da fare nella tappa 3b: casate vive (Nico 6A: nascite, morti di vecchiaia, matrimoni combinati come eventi a
+  stagione; card solo per i cambi grossi) e tratti che passano di padre in figlio.
+
 ## Cosa offre
 
-`new Governi(politica, { legatoAStoria?, trama?, stima?, linea? })`, poi `istituisci`, `cambiaGovernante`,
+`new Casate(politica, { seme, parole?, annoDi?, rangoCariche? })`, poi `genera`, `apriAvo`, `sposa`, `alleate`, `concedi`,
+`casata`, `casate`, `ramo`, `albero`, `linea`, `erede`, `titoliDi`, `rangoSociale`, `chiudi`. Forme in `forme/casate.ts`.
+
+`new Governi(politica, { legatoAStoria?, trama?, stima?, linea?, erede? })`, poi `istituisci`, `cambiaGovernante`,
 `cambiaForma`, `nomina`, `governo`, `aree`, `titolare`, `cariche`, `caricheDi`, `successore`, `proposte`, `conferma`,
 `scarta`, `vivo`, `presente`, `segnalazioni`; `formaDi` per la forma. Forme in `forme/governi.ts`.
 
@@ -99,6 +137,10 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | pc2, SSD (Collaudo) | 809f1e3, come sopra | 26 ms | 3502 ms (rosso, giorno 15) | 31,6 s (rosso) |
 | container | tappa 2 + memoria delle coppie + letture come al tavolo | 4,6 ms | 326 ms | 7,6 s |
 | container | giro «paese + politica» sul giornale condiviso (politica da sola 3,6 s del mese) | 5,2 ms | 377 ms | 8,6 s |
+| container | tappa 3: 5 casate generate, un matrimonio a settimana, un avo aperto al giorno (politica 3,7 s) | 4,9 ms | 397 ms | 8,8 s |
+
+Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
+(obiettivo: meno di 1 s).
 
 Ottimizzazioni: la fazione non scrive una conoscenza per fatto, la calcola; della persona stimata si leggono solo i
 fatti in cui ha agito (e i pochi generi «al contrario», come i ritocchi); una **memoria delle coppie** (fazione →

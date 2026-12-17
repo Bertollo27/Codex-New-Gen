@@ -1,5 +1,6 @@
-// LA POLITICA SUL BANCO (tappe 1 e 2: fazioni, membri, governi e successioni). Dallo scenario nascono il governo del
-// villaggio, una gilda per mestiere, le casate delle famiglie più grandi e una banda segreta, coi ranghi tirati dal seme.
+// LA POLITICA SUL BANCO (tappe 1-3: fazioni, membri, governi e successioni, casate). Dallo scenario nascono il governo
+// del villaggio, una gilda per mestiere, le casate (generate dal motore con le famiglie più grandi, avi compresi) e una
+// banda segreta, coi ranghi tirati dal seme. Ogni settimana un matrimonio fra due casate, ogni giorno un avo aperto.
 // I fatti fra persone li scrive il paese di prova (banco/motori/paese.ts, il carico comune) sul giornale condiviso del
 // giro: giro «paese + politica». Il motore aggiunge solo il suo: ogni 8 ore un fatto fra due fazioni, ogni giorno un
 // cambio di capo, un'uscita, l'Annulla dell'uscita del giorno prima e una morte; il master decide le proposte e ogni tanto
@@ -14,15 +15,25 @@ import type { Stima } from '../../forme/relazioni.ts'
 import type { Giornale } from '../../motori/giornale/giornale.ts'
 import { Politica, iscriviPolitica } from '../../motori/politica/politica.ts'
 import { Governi } from '../../motori/politica/governi.ts'
+import { Casate } from '../../motori/politica/casate.ts'
 import { gradinoDi } from '../../motori/relazioni/relazioni.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { FIRMA_PAESE } from './paese.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
 
+/** Le parole di un pacchetto di prova (solo banco): titoli dal più alto, nomi. */
+const PAROLE = {
+  titoli: ['duca', 'conte', 'barone', 'cavaliere'],
+  nomiCasata: ['Alberi', 'Corvi', 'Fonti', 'Lame', 'Torri', 'Ponti', 'Querce', 'Venti', 'Rocche', 'Spighe'],
+  nomi: { m: ['Aldo', 'Bruno', 'Carlo', 'Dario', 'Enzo', 'Furio'], f: ['Anna', 'Bice', 'Clara', 'Dora', 'Elsa', 'Flora'] },
+}
+
 export function motorePolitica(): MotoreBanco {
   let g: Giornale | null = null
   let p: Politica | null = null
   let gv: Governi | null = null
+  let cs: Casate | null = null
+  let matrimoni = 0, aperti = 0
   let ultimaMorte: string | null = null
   let morti = 0, scomparsi = 0, confermate = 0, scartate = 0
   let d: Dado = dado(0)
@@ -45,7 +56,7 @@ export function motorePolitica(): MotoreBanco {
   return {
     id: 'politica', nome: 'Politica e fazioni',
     prepara(ctx, mondo, seme) {
-      gv?.chiudi(); p?.chiudi(); smetti?.()
+      cs?.chiudi(); gv?.chiudi(); p?.chiudi(); smetti?.()
       if (!mondo.giornale) throw new Error('La politica legge il giornale condiviso del giro (mondo.giornale)')
       iscriviPolitica()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'politica' }).valori
@@ -55,7 +66,12 @@ export function motorePolitica(): MotoreBanco {
       smetti = g.ascolta('banco-politica', '*', (f, cosa) => { if (cosa === 'scritto' && f.da === FIRMA_PAESE) dalPaese.push(f) })
       // i primi cinque abitanti sono «legati alla storia»; la stima per i voti è un numero fisso dal seme della coppia
       const legati = new Set(mondo.persone.slice(0, 5).map((x) => x.chiave))
-      gv = new Governi(p, { legatoAStoria: (x) => legati.has(x), trama: (x) => (legati.has(x) ? [`N-${x}`] : []), stima: (da, verso) => figlio(seme, `${da}>${verso}`) % 101 - 50 })
+      gv = new Governi(p, {
+        legatoAStoria: (x) => legati.has(x), trama: (x) => (legati.has(x) ? [`N-${x}`] : []), stima: (da, verso) => figlio(seme, `${da}>${verso}`) % 101 - 50,
+        linea: (x) => cs!.linea(x), erede: (fz, morto, vivo) => cs!.erede(fz, morto, vivo),
+      })
+      cs = new Casate(p, { seme, parole: PAROLE, rangoCariche: (x) => (gv!.caricheDi(x).length ? 8 : 0) })
+      matrimoni = 0; aperti = 0
       morti = 0; scomparsi = 0; confermate = 0; scartate = 0
       d = dado(figlio(seme, 'paese'))
       persone = mondo.persone.map((x) => x.chiave)
@@ -77,26 +93,23 @@ export function motorePolitica(): MotoreBanco {
         pol().fonda({ codice: `FZ-G-${mestiere}`, nome: `Gilda dei ${mestiere}`, tipo: 'gilda', segretezza: 'discreta' }, 0, 'banco')
         metti(`FZ-G-${mestiere}`, membri, membri[r.intero(0, membri.length - 1)])
       }
-      // le casate: le famiglie più grandi, capo il più anziano
+      // le casate: le genera il motore (tappa 3) offrendogli le famiglie più grandi; niente storia né lore sul banco
       const famiglie = new Map<string, typeof mondo.persone>()
       for (const x of mondo.persone) (famiglie.get(x.famiglia) ?? famiglie.set(x.famiglia, []).get(x.famiglia)!).push(x)
-      const grandi = [...famiglie].sort(([a, x], [b, y]) => y.length - x.length || (a < b ? -1 : 1)).slice(0, Math.max(1, Math.ceil(persone.length / 100)))
-      for (const [fam, membri] of grandi) {
-        pol().fonda({ codice: `FZ-C-${fam}`, nome: `Casata ${fam}`, tipo: 'casata' }, 0, 'banco')
-        const capo = [...membri].sort((a, b) => b.eta - a.eta || (a.chiave < b.chiave ? -1 : 1))[0].chiave
-        metti(`FZ-C-${fam}`, membri.map((x) => x.chiave), capo)
-      }
+      const grandi = [...famiglie].sort(([a, x], [b, y]) => y.length - x.length || (a < b ? -1 : 1))
+        .map(([, membri]) => membri.map((x) => ({ codice: x.chiave, anno: -x.eta, sesso: (figlio(seme, `sesso/${x.chiave}`) % 2 ? 'm' : 'f') as 'm' | 'f' })))
+      const casate = cs.genera('A-VILLAGGIO', { abitanti: persone.length, famiglie: grandi, fattore: 2.5, sede: mondo.luogo, origine: 'banco' })
       // il governo del villaggio: consiglio elettivo; il feudo della casata più grande: signoria ereditaria
       const g1 = gv!
       g1.istituisci({ area: 'A-VILLAGGIO', forma: 'consiglio', origineForma: 'libera', successione: 'elettiva', fazione: 'FZ-GOV',
         cariche: [{ id: 'presidente', nome: 'Presidente', reggente: true }, { id: 'tesoriere', nome: 'Tesoriere', nominataDa: 'presidente' }, { id: 'capitano', nome: 'Capitano della guardia' }] }, 0, 'banco')
       for (const [i, c] of ['presidente', 'tesoriere', 'capitano'].entries()) if (consiglio[i]) g1.nomina('A-VILLAGGIO', c, consiglio[i], 0, 'banco')
-      const [famFeudo] = grandi[0]
-      g1.istituisci({ area: `feudo-${famFeudo}`, forma: 'signoria', origineForma: 'libera', successione: 'ereditaria', fazione: `FZ-C-${famFeudo}`,
-        cariche: [{ id: 'signore', nome: 'Signore', reggente: true }, { id: 'castellano', nome: 'Castellano', nominataDa: 'signore' }] }, 0, 'banco')
-      const casa = pol().membri(`FZ-C-${famFeudo}`)
-      g1.nomina(`feudo-${famFeudo}`, 'signore', casa[0].persona, 0, 'banco')
-      if (casa[1]) g1.nomina(`feudo-${famFeudo}`, 'castellano', casa[1].persona, 0, 'banco')
+      const feudo = casate[0].codice
+      g1.istituisci({ area: `feudo-${feudo}`, forma: 'signoria', origineForma: 'libera', successione: 'ereditaria', fazione: feudo,
+        cariche: [{ id: 'signore', nome: 'Signore', reggente: true, rango: 9 }, { id: 'castellano', nome: 'Castellano', nominataDa: 'signore', rango: 7 }] }, 0, 'banco')
+      const casa = pol().membri(feudo)
+      g1.nomina(`feudo-${feudo}`, 'signore', casa[0].persona, 0, 'banco')
+      if (casa[1]) g1.nomina(`feudo-${feudo}`, 'castellano', casa[1].persona, 0, 'banco')
       // una banda segreta
       pol().fonda({ codice: 'FZ-BANDA', nome: 'La Mano', tipo: 'banda', segretezza: 'segreta' }, 0, 'banco')
       const banda = [...new Set(Array.from({ length: Math.max(2, Math.round(persone.length * 0.03)) }, () => persone[r.intero(0, persone.length - 1)]))]
@@ -132,6 +145,21 @@ export function motorePolitica(): MotoreBanco {
           if (gg.fatto(m.codice)?.annullato) scomparsi++; else morti++
           ultimaMorte = m.codice
         }
+      }
+      // le casate: ogni settimana un matrimonio fra due casate (due vivi senza coniuge), ogni giorno il master apre un avo
+      const cc = cs!
+      if (s.numero % 672 === 300) {
+        const tutte = cc.casate()
+        const liberi = (c: string) => cc.albero(c).filter((r) => !r.storico && !r.coniugi.length && gv!.vivo(r.persona) && r.casata === c).map((r) => r.persona)
+        if (tutte.length > 1) {
+          const a = d.scegli(tutte).codice, b = d.scegli(tutte.filter((c) => c.codice !== a)).codice
+          const la = liberi(a), lb = liberi(b)
+          if (la.length && lb.length) { cc.sposa(d.scegli(la), d.scegli(lb), s.a, 'banco'); matrimoni++ }
+        }
+      }
+      if (s.numero % 96 === 40) {
+        const cima = cc.casate().flatMap((c) => cc.albero(c.codice)).filter((r) => r.storico && !r.genitori.length)
+        if (cima.length) { cc.apriAvo(d.scegli(cima).persona, s.a); aperti++ }
       }
       // il master: ogni due giorni decide la proposta più vecchia (una su tre la scarta); ogni cinque annulla una morte
       if (s.numero % 192 === 80) {
@@ -202,6 +230,25 @@ export function motorePolitica(): MotoreBanco {
         for (const x of persone.slice(0, 5)) if (!gv!.vivo(x) && !g!.leggi({ persona: x, generi: ['morte'], limite: 5 }).some((f) => f.dati.storia === true)) return `${x} è legato alla storia ma è morto fuori dalla storia`
         return null
       } },
+      { id: 'titolo-al-capo', famiglia: 'coerenza', controlla: () => {
+        for (const c of cs!.casate()) {
+          const capo = pol().capo(c.codice)
+          if (capo && !cs!.titoliDi(capo.persona).includes(c.titolo)) return `${c.codice}: il capo ${capo.persona} non ha il titolo ${c.titolo}`
+          if (capo && cs!.rangoSociale(capo.persona).rango <= 6) return `${c.codice}: il capo ${capo.persona} ha rango ${cs!.rangoSociale(capo.persona).rango}, non sopra i mestieri`
+        }
+        return null
+      } },
+      { id: 'albero-in-ordine', famiglia: 'coerenza', controlla: () => {
+        for (const c of cs!.casate()) for (const r of cs!.albero(c.codice)) {
+          if (r.storico && (r.morto === null || r.morto < r.nato)) return `${r.persona}: avo morto ${r.morto} prima di nascere (${r.nato})`
+          for (const f of r.figli) { const fr = cs!.ramo(f)!; if (fr.nato - r.nato < 14) return `${r.persona} (${r.nato}) genitore di ${f} (${fr.nato})` }
+        }
+        return null
+      } },
+      { id: 'linea-di-vivi', famiglia: 'confini', controlla: () => {
+        for (const c of cs!.casate()) { const capo = pol().capo(c.codice); if (!capo) continue; const l = cs!.linea(capo.persona); const s = l.find((x) => cs!.ramo(x)?.storico); if (s) return `${c.codice}: l'avo ${s} è nella linea di successione` }
+        return null
+      } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
         const e = g!.errori()
         return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
@@ -210,14 +257,16 @@ export function motorePolitica(): MotoreBanco {
     stato() {
       const pp = pol()
       const righe = pp.fazioni().map((f) => `${f.codice}:${pp.membri(f.codice).map((m) => `${m.persona}=${m.rango}`).join(',')}:${persone.slice(0, 5).map((x) => pp.stimaVerso(f.codice, x, adesso).punti).join(',')}`)
+      for (const c of cs!.casate()) righe.push(`${c.codice}:${c.nome}:${c.titolo}:${cs!.albero(c.codice).map((r) => `${r.persona}@${r.nato}`).join(',')}`)
       for (const a of gv!.aree()) righe.push(`${a}:${gv!.governo(a)!.fazione}:${gv!.cariche(a).map((t) => `${t.carica}=${t.persona}`).join(',')}`)
       return `${g!.conti().fatti}/${impronta(righe.join('|')).toString(16)}`
     },
     distribuzioni() {
       const ranghi: Record<string, number> = {}
       for (const f of pol().fazioni()) for (const m of pol().membri(f.codice)) ranghi[m.rango] = (ranghi[m.rango] ?? 0) + 1
-      return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length } }
+      return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length },
+        casate: { quante: cs!.casate().length, maggiori: cs!.casate().filter((c) => c.rilievo === 'maggiore').length, persone: cs!.casate().reduce((n, c) => n + cs!.albero(c.codice).length, 0), matrimoni, aperti } }
     },
-    fine() { gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
+    fine() { cs?.chiudi(); cs = null; gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
   }
 }
