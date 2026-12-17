@@ -259,15 +259,25 @@ export class Patrimoni {
   settimana(adesso: number): { settimana: number; bilanci: number; arruolati: number; disertori: number; comprati: number; venduti: number } | null {
     const v = this.politica.regoleDi('')
     if (v.acceso === false || v['patrimoni.acceso'] === false) return null
-    const n = Math.floor(adesso / (Math.max(1, this.regola('giorni', 7)) * GIORNO))
-    if (n <= this.ultima) return null
-    const K = this.giornale.scrivi({ genere: SETTIMANA, chi: [this.firma], quando: adesso, origine: 'motore', da: this.firma, dati: { settimana: n } }).codice
+    const giorni = Math.max(1, Math.round(this.regola('giorni', 7)))
+    const n = Math.floor(adesso / (giorni * GIORNO))
+    const giro = this.giroDi(n, adesso)
+    if (!giro) return null
+    // a rotazione (di base): ogni fazione fa il bilancio nel suo giorno della settimana, dal seme
+    const oggi = Math.floor(adesso / GIORNO) - n * giorni
+    // una volta al giorno basta: chi diventa attivo a metà giornata muove dal giorno dopo
+    if (oggi === giro.giorno && !giro.nuovo) return null
+    giro.giorno = oggi
+    const rotazione = v['patrimoni.rotazione'] !== false
     const vivo = (p: string) => this.o.governi?.vivo(p) ?? true
+    const tocca = this.politica.fazioni().filter((fz) => { const c = this.politica.capo(fz.codice); return c && vivo(c.persona) && !giro.fatte.has(fz.codice) && (!rotazione || figlio(this.seme, `turno/${fz.codice}`) % giorni <= oggi) })
+    if (!tocca.length && !giro.nuovo) return null
+    giro.nuovo = false
+    const K = giro.K
     const out = { settimana: n, bilanci: 0, arruolati: 0, disertori: 0, comprati: 0, venduti: 0 }
     const riserva = this.regola('riserva', 4)
-    for (const fz of this.politica.fazioni()) {
-      const c = this.politica.capo(fz.codice)
-      if (!c || !vivo(c.persona)) continue
+    for (const fz of tocca) {
+      giro.fatte.add(fz.codice)
       const { entrate, spese } = this.entrate(fz.codice, adesso)
       const soldati = this.soldati(fz.codice)
       const mant = this.mantenimento(fz.codice, soldati)
@@ -307,6 +317,21 @@ export class Patrimoni {
     return out
   }
 
+  /** La settimana n: il suo fatto e le fazioni che hanno già fatto il bilancio (dopo un riavvio, dal giornale). */
+  private giro: { n: number; K: string; fatte: Set<string>; nuovo: boolean; giorno: number; chiuso: boolean } | null = null
+  private giroDi(n: number, adesso: number): { n: number; K: string; fatte: Set<string>; nuovo: boolean; giorno: number; chiuso: boolean } | null {
+    if (this.giro?.n === n) return this.giro.chiuso ? null : this.giro
+    if (n < this.ultima) return null
+    if (n === this.ultima) {
+      const k = this.giornale.leggi({ generi: [SETTIMANA], annullati: true, limite: 5 }).find((f) => num(f.dati.settimana, -1) === n)
+      if (!k || k.annullato) return null
+      const fatte = new Set(this.giornale.leggi({ generi: [BILANCIO], annullati: true, dal: k.quando, limite: 10_000 }).filter((f) => f.dati.per === k.codice).map((f) => f.chi[0]))
+      return (this.giro = { n, K: k.codice, fatte, nuovo: false, giorno: -1, chiuso: false })
+    }
+    const K = this.giornale.scrivi({ genere: SETTIMANA, chi: [this.firma], quando: adesso, origine: 'motore', da: this.firma, dati: { settimana: n } }).codice
+    return (this.giro = { n, K, fatte: new Set(), nuovo: true, giorno: -1, chiuso: false })
+  }
+
   // ---------- giornale ----------
 
   private nasce(causa: string, figlio_: string): void { (this.nati.get(causa) ?? this.nati.set(causa, []).get(causa)!).push(figlio_) }
@@ -333,6 +358,7 @@ export class Patrimoni {
 
   private alFatto(f: Fatto, cosa: 'scritto' | 'annullato'): void {
     if (cosa === 'annullato') {
+      if (this.giro && f.codice === this.giro.K) this.giro.chiuso = true
       if (PROPRI.includes(f.genere) || f.genere === RISORSA) this.togli(f)
       const figli = this.nati.get(f.codice) ?? []
       this.nati.delete(f.codice)

@@ -17,7 +17,7 @@ const SETTIMANA = 7 * 1440
 const AREE = ['A-CITTA', 'A-PORTO']
 function mondo(o: { seme?: number; regole?: Record<string, unknown>; prezzo?: (a: string, m: string) => number | null; attitudini?: Record<string, string[]> } = {}) {
   const g = new Giornale(':memory:')
-  const regole = { ...(o.regole ?? {}) }
+  const regole: Record<string, unknown> = { 'patrimoni.rotazione': false, ...(o.regole ?? {}) }
   const p = new Politica(g, { regole: () => regole })
   const gv = new Governi(p, {})
   const inf = new Influenza(p, { padre: (a) => (a === 'A-PORTO' ? 'A-CITTA' : null) })
@@ -142,4 +142,14 @@ test('le mosse leggono ricchezza e forza dai patrimoni, e le loro risorse divent
   regole['patrimoni.acceso'] = false
   assert.equal(pa.settimana(SETTIMANA), null)
   mo.chiudi()
+})
+
+test('a rotazione (di base): ogni fazione fa il bilancio nel suo giorno della settimana', () => {
+  const { pa, g } = mondo({ regole: { 'patrimoni.rotazione': true } })
+  pa.semina(0)
+  let n = 0
+  for (let gg = 7; gg < 14; gg++) { const e = pa.settimana(gg * 1440 + 30); n += e?.bilanci ?? 0 }
+  assert.equal(n, 3)
+  assert.equal(g.leggi({ generi: ['bilancio'] }).length, 3)
+  assert.equal(new Set(g.leggi({ generi: ['bilancio'] }).map((f) => f.quando)).size > 1, true)
 })

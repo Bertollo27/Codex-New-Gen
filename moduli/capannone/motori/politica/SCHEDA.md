@@ -211,6 +211,16 @@ tengono un corpo armato, il cui costo cresce in modo esponenziale così che ness
 - **Profili**: Fermo e Spento spengono il bilancio (`patrimoni.acceso`); i beni e i soldati scritti restano.
 - **Giocatori** (7A): bilanci, oro e soldati sono segreti; i beni sono fatti pubblici di un luogo.
 
+## Lavoro settimanale a rotazione (17/12, richiesta del dirigente)
+
+Le mosse e i bilanci restano una volta a settimana per fazione, ma **a rotazione** (`mosse.rotazione` e
+`patrimoni.rotazione`, di base accese): ogni fazione ha il suo giorno della settimana dal seme (`turno/<fazione>`), così
+il lavoro si spalma sui giorni invece di cadere tutto il primo giorno della settimana (sul pc2 i giorni 7, 14, 21, 28
+spiccavano). `settimana(adesso)` si può chiamare a ogni scatto: guarda una volta al giorno chi tocca; dopo un salto di
+tempo dentro la settimana recupera chi non ha ancora mosso; una fazione che diventa attiva a metà giornata muove dal
+giorno dopo. Il fatto della settimana resta uno (lo scrive la prima chiamata) e l'Annulla funziona come prima.
+Rotazione spenta: tutte insieme il primo giorno, come prima.
+
 ## Cosa offre
 
 `new Patrimoni(politica, { influenza, governi?, seme, aree, abitanti, prezzo?, attitudini?, catalogo? })`, poi `semina`, `settimana`,
@@ -251,6 +261,7 @@ tengono un corpo armato, il cui costo cresce in modo esponenziale così che ness
 | container | tappa 5: mosse delle fazioni, una settimana ogni scatto del banco, il master decide le grosse ogni 2 giorni (77 mosse in 30 giorni) | 8,9 ms | 410 ms | 8,3 s |
 | container | tappa 6: beni ed eserciti, un bilancio a settimana per fazione (59 beni, 52 soldati in 30 giorni; politica 2,7 s, dal giorno 1° all'ultimo 97 → 106 ms) | 1,7 ms (politica) | 408 ms | 9,2 s |
 | container | lettura leggera + lettura a freddo una all'ora, giro intero (6 motori): politica 1,7 s del mese, piatta (giorno 1° 74 → ultimo 73 ms; prima 90 → 173) | 2,0 ms (politica) | 767 ms (giro intero) | 14,6 s (giro intero) |
+| container | mosse e bilanci a rotazione, giro intero (6 motori): nessun picco ai giorni 7, 14, 21, 28 (prima 66, 83, 95, 96 ms contro 30-60 dei vicini), politica 1,7 s del mese come prima, scatto massimo 20 ms (prima 38-88) | 2,1 ms (politica) | 590 ms (giro intero) | 13,1 s (giro intero) |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).
