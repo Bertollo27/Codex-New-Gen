@@ -62,9 +62,12 @@ test('nella card: note corrette, commenti a ogni livello e partitura MusicXML', 
   const ctx = prepara(); await nuovo(ctx)
   await esegui(ctx, 'suono.vivo.imposta', { mood: 'nobile', tensione: 100, modo: 'netto' })
   await esegui(ctx, 'suono.gusto.inizia', { battuta: 1 })
-  const r = await esegui(ctx, 'suono.vivo.battute', { quante: 6 }) as { battute: { n: number; note: { midi: number }[] }[] }
-  await esegui(ctx, 'suono.gusto.ferma', { battuta: 6 })
-  const b = r.battute.find((x) => x.note.length >= 2)!
+  // l'improvvisatore parte da un seme che cambia: si scrivono battute finché una ha almeno due note
+  type R = { battute: { n: number; note: { midi: number }[] }[] }
+  let b: R['battute'][number] | undefined, ultima = 0
+  for (let k = 0; k < 64 && (!b || ultima < 6); k++) { const x = (await esegui(ctx, 'suono.vivo.battute', { quante: 1 }) as R).battute[0]; ultima = x.n; b ??= x.note.length >= 2 ? x : undefined }
+  assert.ok(b, 'nessuna battuta con due note')
+  await esegui(ctx, 'suono.gusto.ferma', { battuta: ultima })
   type V = { battute: { n: number; note: { midi: number; originale: number; corretta: boolean; tolta: boolean }[] }[]; commenti: { id: number; da: number | null; nota: number | null; voto: number | null }[]; partitura: string; correzioni: number }
   let v = await esegui(ctx, 'suono.gusto.correggi', { battuta: b.n, nota: 0, midi: b.note[0].midi + 2 }) as V
   let n = v.battute.find((x) => x.n === b.n)!.note[0]
@@ -82,7 +85,7 @@ test('nella card: note corrette, commenti a ogni livello e partitura MusicXML', 
   v = await esegui(ctx, 'suono.gusto.togli', { id: 1 }) as V
   assert.equal(v.commenti.length, 2)
   assert.match(v.partitura, /<score-partwise/); assert.match(v.partitura, /<part-name>Violino<\/part-name>/)
-  assert.equal((v.partitura.match(/<measure /g) ?? []).length, 6)
+  assert.equal((v.partitura.match(/<measure /g) ?? []).length, ultima)
   await esegui(ctx, 'suono.gusto.vota', { voto: 6, nota: 'ok' })
   const dir = join(ctx.dati, 'suono', 'gusto', 'valutazioni')
   const file = JSON.parse(readFileSync(join(dir, readdirSync(dir)[0]), 'utf8')) as Valutazione
