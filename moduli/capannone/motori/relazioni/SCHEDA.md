@@ -62,6 +62,13 @@ stessa stima (sonda `veloce-uguale-al-pieno`).
 | container, 17/12 prima versione | 5,2 ms | 389 ms | 11,7 s | prima della lettura per coppia: p95 25,8 ms, mese 40,8 s |
 | pc2 (Collaudo), 17/12, e1cd43d | 11,2 ms | 746 ms | 22,4 s | giorno e mese rossi, file 25,5 MB |
 | container, 17/12 ottimizzato | 3,2 ms | 219 ms | 6,6 s | −31% sul mese rispetto alla stessa macchina prima |
+| pc2 (Collaudo), 17/12, dopo PR 167/170 | — | 784 ms (giorno 16), 560-680 dal 20° | 16,1 s | mese verde, giorno rosso |
+
+Al 30° giorno nel container, per giorno: scrittura dei fatti del paese di prova 113-126 ms, letture delle stime
+96 ms prima del 2° giro e 57 ms dopo (lettura della coppia: i fatti che sa la prima persona diventano un indice in
+memoria e si scorrono una volta sola quelli della seconda, 2 volte più veloce). Il resto del giorno è il tempo del
+core. La parte più grossa è quindi il carico del paese (2.400 fatti al giorno), che nel giro «tutto insieme» c'è una
+volta sola.
 
 Ottimizzazioni (cancello «ottimizzazione», 1° giro):
 - lettura della coppia sul giornale come incrocio di due letture sugli indici delle persone, invece di due controlli

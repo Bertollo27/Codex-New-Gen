@@ -92,10 +92,10 @@ export class Giornale {
       uno: this.db.prepare('SELECT * FROM fatti WHERE id = ?'),
       annulla: this.db.prepare('UPDATE fatti SET annullato = 1, motivo = ? WHERE id = ? AND annullato = 0'),
       // I fatti in cui c'entra «con» (?2) e che «persona» (?1) sa (per esserci stata, sa = 1, o per averlo saputo dopo):
-      // incrocio di due letture sugli indici delle persone, senza controlli riga per riga (4 volte più veloce).
-      conosciutiCon: this.db.prepare(`SELECT f.* FROM fatti f WHERE f.annullato = 0 AND f.id IN (
-        SELECT fatto FROM (SELECT fatto FROM fatti_persone WHERE persona = ?1 AND sa = 1 UNION SELECT fatto FROM conoscenze WHERE persona = ?1)
-        INTERSECT SELECT fatto FROM fatti_persone WHERE persona = ?2) ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
+      // i fatti che sa la prima diventano un indice in memoria e si scorrono una volta sola quelli della seconda.
+      conosciutiCon: this.db.prepare(`SELECT f.* FROM fatti_persone b JOIN fatti f ON f.id = b.fatto WHERE b.persona = ?2 AND f.annullato = 0
+        AND b.fatto IN (SELECT fatto FROM fatti_persone WHERE persona = ?1 AND sa = 1 UNION ALL SELECT fatto FROM conoscenze WHERE persona = ?1)
+        GROUP BY f.id ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
       daRiassumere: this.db.prepare(`SELECT id, genere, quando, da, persone, annullato FROM fatti WHERE gravita = 'lieve' AND quando < ?
         AND origine <> 'master' AND NOT EXISTS (SELECT 1 FROM json_each(?) WHERE value = fatti.genere) ORDER BY id LIMIT 1000`),
