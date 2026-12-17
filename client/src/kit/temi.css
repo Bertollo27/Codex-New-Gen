@@ -1,0 +1,57 @@
+/* I TEMI DI NG (Nico 17/12/2026, docs/schede/temi.md): un tema cambia solo la PELLE, mai la disposizione.
+   Ogni tema dà gli stessi token (test/kit.test.ts lo controlla); i pezzi dell'interfaccia usano solo i token.
+   - rpg: Cornici RPG, il tema GUIDA (si ottimizza su questo)
+   - pergamena: Pergamena e ceralacca, il COLLAUDO sempre acceso (molto diverso dal guida)
+   - fantascienza: il terzo, per i pacchetti di fantascienza
+   --t-carta = il colore pieno del pannello (dove serve un colore e non uno sfondo).
+   Lanterna resta lo stile di TV e telefoni. «Leggero» (data-leggero) è il posto per il telefono e i PC deboli:
+   niente sfocature, ombre semplici, animazioni più corte. Non si cambiano qui le disposizioni. */
+
+:root, :root[data-tema=rpg] {
+  /* colori dei pannelli */
+  --t-pannello: #2a221d; --t-pannello-testa: linear-gradient(#7a2f22, #5a1f17); --t-testa-ink: #f3d79a;
+  --t-inchiostro: #eadcc3; --t-tenue: #b9a68a; --t-linea: #7a5a26; --t-accento: #d9a94e; --t-su-accento: #2a221d;
+  --t-campo: #1a1411; --t-tasto: linear-gradient(#5b4a3c, #3b2f26); --t-tasto-ink: #f3e3c3; --t-tasto-bordo: #b8893a;
+  --t-velo: rgba(10, 6, 4, .45); --t-carta: #2a221d;
+  /* caratteri */
+  --t-font: "Alegreya Sans", system-ui, sans-serif; --t-font-titolo: 700 14px "Cinzel", Georgia, serif;
+  /* cornici */
+  --t-raggio: 3px; --t-raggio-tasto: 3px; --t-bordo: 2px solid #b8893a;
+  --t-cornice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect x='1' y='1' width='34' height='34' fill='%232a221d' stroke='%23b8893a' stroke-width='2'/%3E%3Crect x='5' y='5' width='26' height='26' fill='none' stroke='%237a5a26' stroke-width='1.5'/%3E%3Crect x='0' y='0' width='9' height='9' fill='%23d9a94e'/%3E%3Crect x='27' y='0' width='9' height='9' fill='%23d9a94e'/%3E%3Crect x='0' y='27' width='9' height='9' fill='%23d9a94e'/%3E%3Crect x='27' y='27' width='9' height='9' fill='%23d9a94e'/%3E%3C/svg%3E") 12 stretch;
+  --t-cornice-spessore: 8px; --t-taglio: none;
+  /* ombre */
+  --t-ombra: 0 8px 20px rgba(0, 0, 0, .5); --t-ombra-interna: inset 0 1px 0 rgba(255, 255, 255, .2); --t-sfocatura: none;
+  /* movimento */
+  --t-durata-breve: .12s; --t-durata: .2s; --t-durata-lunga: .35s; --t-curva: cubic-bezier(.2, .8, .2, 1); --t-curva-rimbalzo: cubic-bezier(.3, 1.4, .5, 1);
+  --t-schema: dark;
+}
+
+:root[data-tema=pergamena] {
+  --t-pannello: radial-gradient(circle at 30% 20%, #f6ead0, #e8d4a6 60%, #d8bd84); --t-pannello-testa: transparent; --t-testa-ink: #3b2a17;
+  --t-inchiostro: #3b2a17; --t-tenue: #6f5a3c; --t-linea: #6b4a24; --t-accento: #8b1e15; --t-su-accento: #f6ead0;
+  --t-campo: #f8efd9; --t-tasto: transparent; --t-tasto-ink: #3b2a17; --t-tasto-bordo: #6b4a24;
+  --t-velo: rgba(40, 25, 10, .35); --t-carta: #ecdcb5;
+  --t-font: "IM Fell English", Georgia, serif; --t-font-titolo: 400 19px "IM Fell English", Georgia, serif;
+  --t-raggio: 4px; --t-raggio-tasto: 3px; --t-bordo: 1px solid rgba(107, 74, 36, .6);
+  --t-cornice: none; --t-cornice-spessore: 1px; --t-taglio: none;
+  --t-ombra: 0 8px 22px rgba(0, 0, 0, .4); --t-ombra-interna: inset 0 0 30px rgba(120, 80, 30, .35); --t-sfocatura: none;
+  --t-durata-breve: .15s; --t-durata: .28s; --t-durata-lunga: .5s; --t-curva: cubic-bezier(.4, 0, .2, 1); --t-curva-rimbalzo: cubic-bezier(.4, 1.2, .5, 1);
+  --t-schema: light;
+}
+
+:root[data-tema=fantascienza] {
+  --t-pannello: rgba(3, 28, 34, .86); --t-pannello-testa: rgba(41, 211, 230, .08); --t-testa-ink: #29d3e6;
+  --t-inchiostro: #bff6ff; --t-tenue: #6fb7c2; --t-linea: rgba(41, 211, 230, .5); --t-accento: #29d3e6; --t-su-accento: #03181c;
+  --t-campo: rgba(41, 211, 230, .06); --t-tasto: rgba(41, 211, 230, .08); --t-tasto-ink: #bff6ff; --t-tasto-bordo: #29d3e6;
+  --t-velo: rgba(0, 10, 14, .5); --t-carta: #061f25;
+  --t-font: "Chakra Petch", system-ui, sans-serif; --t-font-titolo: 600 14px "Chakra Petch", system-ui, sans-serif;
+  --t-raggio: 0; --t-raggio-tasto: 0; --t-bordo: 1px solid #29d3e6;
+  --t-cornice: none; --t-cornice-spessore: 1px; --t-taglio: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  --t-ombra: 0 0 0 transparent; --t-ombra-interna: inset 0 0 18px rgba(41, 211, 230, .25); --t-sfocatura: blur(8px);
+  --t-durata-breve: .1s; --t-durata: .16s; --t-durata-lunga: .3s; --t-curva: cubic-bezier(.7, 0, .3, 1); --t-curva-rimbalzo: cubic-bezier(.7, 0, .3, 1);
+  --t-schema: dark;
+}
+
+/* Leggero: lo stesso tema, più facile da disegnare (telefono, PC deboli) */
+:root[data-leggero] { --t-sfocatura: none; --t-ombra: 0 2px 6px rgba(0, 0, 0, .35); --t-durata-breve: .06s; --t-durata: .1s; --t-durata-lunga: .16s; }
+@media (prefers-reduced-motion: reduce) { :root { --t-durata-breve: 0s; --t-durata: 0s; --t-durata-lunga: 0s; } }

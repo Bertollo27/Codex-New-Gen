@@ -8,6 +8,7 @@ import { createServer, type IncomingMessage } from 'node:http'
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, renameSync, createReadStream } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
 import { catalogo, esegui, Errore, type Contesto } from './azioni/indice.ts'
+import { codiceDi } from '../condiviso/errori.ts'
 import { termina } from './accoglienza/porta.ts'
 import { connessioni } from './centralino/centralino.ts'
 import { fileDaServire, AUDIO } from './centralino/librerie.ts'
@@ -74,7 +75,7 @@ const server = createServer(async (req, res) => {
       }
     }
   } catch (e) {
-    return json(e instanceof Errore ? 400 : 500, { ok: false, errore: (e as Error).message } satisfies Risposta)
+    return json(e instanceof Errore ? 400 : 500, { ok: false, errore: (e as Error).message, codice: codiceDi(e) } satisfies Risposta)
   }
   // l'interfaccia costruita: ogni percorso che non è un file torna alla pagina
   let f = join(PAGINA, decodeURIComponent(url.pathname))
