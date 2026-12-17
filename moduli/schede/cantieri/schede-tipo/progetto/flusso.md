@@ -2,7 +2,7 @@
 
 Il modello di ogni tipo (campi, obbligati, chi li vede), la scheda singola e la ricetta dei petali.
 
-Demo: da fare (nel censimento c'è solo la descrizione).
+Demo: https://claude.ai/artifact/PThpWXDYCA3jvB1eHhTBTG (blocchi approvati da Nico il 14/12, v7 in lavori).
 
 **In ideazione**: passi proposti, da approvare con la demo. Il flusso comune sta in `../../../progetto/flusso.md`; i codici F sono quelli del distretto.
 
