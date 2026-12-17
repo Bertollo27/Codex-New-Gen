@@ -83,6 +83,10 @@ export class Giornale {
       saDopo: this.db.prepare('SELECT fatto, quando FROM conoscenze WHERE persona = ? ORDER BY quando DESC LIMIT ?'),
       uno: this.db.prepare('SELECT * FROM fatti WHERE id = ?'),
       annulla: this.db.prepare('UPDATE fatti SET annullato = 1, motivo = ? WHERE id = ? AND annullato = 0'),
+      // I fatti in cui c'entra «con» (?2) e che «persona» (?1) sa: per esserci stata (sa = 1) o per averlo saputo dopo.
+      conosciutiCon: this.db.prepare(`SELECT DISTINCT f.* FROM fatti_persone p JOIN fatti f ON f.id = p.fatto WHERE p.persona = ?2 AND f.annullato = 0 AND (
+        EXISTS (SELECT 1 FROM fatti_persone q WHERE q.persona = ?1 AND q.quando = f.quando AND q.fatto = f.id AND q.sa = 1)
+        OR EXISTS (SELECT 1 FROM conoscenze c WHERE c.persona = ?1 AND c.fatto = f.id)) ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
     }
   }
@@ -171,9 +175,13 @@ export class Giornale {
     return !!this.q.conosce.get(persona, id(codice))
   }
 
-  /** I fatti che una persona conosce, i più recenti per primi. Legge solo la coda più recente dei suoi indici. */
-  conosciuti(persona: string, limite = 1000): Fatto[] {
+  /**
+   * I fatti che una persona conosce, i più recenti per primi. Legge solo la coda più recente dei suoi indici. Con «con»
+   * solo quelli in cui c'entra anche l'altra persona: si parte dai fatti dell'altra e si guarda se la prima li sa.
+   */
+  conosciuti(persona: string, limite = 1000, con?: string): Fatto[] {
     const quanti = Math.max(1, Math.min(limite, 100_000))
+    if (con) return this.daRighe(this.q.conosciutiCon.all(persona, con, quanti) as unknown as Riga[])
     for (let finestra = quanti * 2 + 16; ; finestra *= 4) {
       const presenti = this.q.saPresente.all(persona, finestra) as { fatto: number; quando: number }[]
       const saputi = this.q.saDopo.all(persona, finestra) as { fatto: number; quando: number }[]
