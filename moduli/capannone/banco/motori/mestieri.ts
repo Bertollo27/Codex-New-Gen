@@ -4,14 +4,13 @@
 // mercante compra e vende (sconti, guadagni, merce rara); ogni giorno due PNG prendono un premio fisso da un evento; ogni 6 ore si annulla un lavoro; ogni giorno il master ritocca
 // un mestiere a mano; ogni domenica conferma tutte le crescite pronte. Le sonde controllano gradi nei limiti e tetti,
 // che ogni punto dato sia contato una volta, che il grado scritto sul giornale sia quello vero e che l'Annulla tolga.
-// Il banco dei mestieri ha un giornale suo (file a parte), come quello del mercato; il giro «tutto insieme» userà il
-// giornale comune.
+// Il banco dei mestieri scrive sul giornale condiviso del giro (mondo.giornale, passo 6 «tutto insieme»): firma i suoi
+// fatti «banco-mestieri» e le sonde contano solo quelli (Giornale.conti(da)) e gli errori dei suoi ascoltatori.
 
-import { join } from 'node:path'
 import { chiama } from '../../../../server/porta.ts'
 import type { FattoNuovo } from '../../forme/fatti.ts'
 import type { MestiereCatalogo, PersonaMestieri } from '../../forme/mestieri.ts'
-import { Giornale } from '../../motori/giornale/giornale.ts'
+import type { Giornale } from '../../motori/giornale/giornale.ts'
 import { GRADO, GRADO_MAX, LAVORO, Mestieri, SCAMBIO, fileDeiMestieri, iscriviMestieri } from '../../motori/mestieri/mestieri.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
@@ -23,6 +22,8 @@ const PRIMARI = ['dormiente', 'comprimario', 'importante', 'principale'], QUOTE_
 const QUOTE_GRADI = [40, 35, 20, 5, 0]
 const TETTI: Record<string, number> = { dormiente: -1, comprimario: 2, importante: 3, principale: 4 }
 const ORA = 60, GIORNO = 1440
+const FIRMA = 'banco-mestieri'
+const MIEI = new Set(['mestieri', FIRMA])
 
 export function motoreMestieri(): MotoreBanco {
   let g: Giornale | null = null
@@ -39,15 +40,16 @@ export function motoreMestieri(): MotoreBanco {
   return {
     id: 'mestieri', nome: 'Mestieri (professioni)',
     prepara(ctx, mondo, seme) {
-      m?.chiudi(); g?.chiudi()
+      m?.chiudi()
+      if (!mondo.giornale) throw new Error('I mestieri scrivono sul giornale condiviso del giro (mondo.giornale)')
       iscriviMestieri()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'mestieri' }).valori
-      g = new Giornale(join(ctx.dati, 'capannone', `${mondo.campagna}-banco-mestieri.db`))
+      g = mondo.giornale
       m = new Mestieri({ file: fileDeiMestieri(ctx.dati, mondo.campagna), giornale: g, catalogo: CATALOGO, regole: () => valori })
       d = dado(figlio(seme, 'lavori'))
       scambi = annullati = lavori = premi = ritocchi = confermati = 0; adesso = 0
       ultimoGrado = new Map(); toccati = new Set()
-      g.ascolta('banco-mestieri', [GRADO], (f, cosa) => {
+      g.ascolta(FIRMA, [GRADO], (f, cosa) => {
         if (cosa !== 'scritto') return
         const k = `${f.chi[0]}|${String(f.dati.mestiere)}`
         ultimoGrado.set(k, Number(f.dati.grado)); toccati.add(k)
@@ -76,21 +78,21 @@ export function motoreMestieri(): MotoreBanco {
           const grado = mm.grado(p.codice, mestiere)
           const dati: Record<string, number | string> = { mestiere, ore: 8, qualita: d.intero(10, 100), difficolta: Math.max(0, Math.min(4, grado + d.intero(-1, 1))) }
           if (d.numero() < 0.05) dati.mentore = aCaso().codice
-          return { genere: LAVORO, chi: [p.codice], quando: s.a, origine: 'banco', da: 'banco', dati }
+          return { genere: LAVORO, chi: [p.codice], quando: s.a, origine: 'banco', da: FIRMA, dati }
         })
         // i mercanti commerciano: una vendita (guadagno o perdita, a volte merce rara) e un acquisto (sconto strappato)
         for (const p of persone) {
           if (p.mestieri[0].mestiere !== 'mercante') continue
           const costo = d.intero(5, 50), guadagno = Math.round(costo * (d.numero() - 0.3)), listino = d.intero(5, 50)
-          nuovi.push({ genere: SCAMBIO, chi: [p.codice], quando: s.a, origine: 'banco', da: 'banco', dati: { merce: 'M-1', quantita: -1, totale: costo + guadagno, costo, guadagno, pezziPropri: 1, rarita: d.scegli([0, 1, 2, 3, 4], [70, 15, 8, 5, 2]) } })
-          nuovi.push({ genere: SCAMBIO, chi: [p.codice], quando: s.a, origine: 'banco', da: 'banco', dati: { merce: 'M-1', quantita: 1, totale: Math.round(listino * (0.7 + d.numero() * 0.4)), listino } })
+          nuovi.push({ genere: SCAMBIO, chi: [p.codice], quando: s.a, origine: 'banco', da: FIRMA, dati: { merce: 'M-1', quantita: -1, totale: costo + guadagno, costo, guadagno, pezziPropri: 1, rarita: d.scegli([0, 1, 2, 3, 4], [70, 15, 8, 5, 2]) } })
+          nuovi.push({ genere: SCAMBIO, chi: [p.codice], quando: s.a, origine: 'banco', da: FIRMA, dati: { merce: 'M-1', quantita: 1, totale: Math.round(listino * (0.7 + d.numero() * 0.4)), listino } })
           scambi += 2
         }
         gg.scriviTanti(nuovi)
         lavori += persone.length
         for (let i = 0; i < 2; i++) {
           const p = aCaso()
-          mm.lavora([p.codice], { mestiere: p.mestieri[0].mestiere, xp: 100 }, s.a, { origine: 'banco', da: 'banco' })
+          mm.lavora([p.codice], { mestiere: p.mestieri[0].mestiere, xp: 100 }, s.a, { origine: 'banco', da: FIRMA })
           premi++
         }
         const r = aCaso()
@@ -99,7 +101,7 @@ export function motoreMestieri(): MotoreBanco {
         if (Math.floor(s.a / GIORNO) % 7 === 6) confermati += mm.conferma(mm.pronti().map((x) => x.id), s.a)
       }
       if (s.numero % 24 === 0) {
-        const ultimo = gg.leggi({ generi: [LAVORO], limite: 1 })[0]
+        const ultimo = gg.leggi({ generi: [LAVORO], limite: 50 }).find((f) => f.da === FIRMA)
         if (ultimo) { gg.annulla(ultimo.codice, 'prova dell\'Annulla'); annullati++ }
       }
       mm.alTempo(s.da, s.a)
@@ -133,7 +135,9 @@ export function motoreMestieri(): MotoreBanco {
       } },
       { id: 'annulla-toglie', famiglia: 'coerenza', controlla: () => {
         const c = mes().conti()
-        return annullati && c.tolti + c.scartati === 0 ? `${annullati} lavori annullati e niente tolto` : null
+        if (annullati && c.tolti + c.scartati === 0) return `${annullati} lavori annullati e niente tolto`
+        const miei = g!.conti(FIRMA).annullati
+        return miei === annullati ? null : `annullati ${annullati}, sul giornale col mio nome ${miei}`
       } },
       { id: 'niente-maestri-in-massa', famiglia: 'derive', controlla: () => {
         const tutte = mes().tutte()
@@ -141,14 +145,14 @@ export function motoreMestieri(): MotoreBanco {
         return tutte.length >= 50 && alti / tutte.length > 0.1 ? `${alti} Gran Maestri su ${tutte.length}` : null
       } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
-        const e = g!.errori()
+        const e = g!.errori().filter((x) => MIEI.has(x.chi))
         return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
       } },
     ],
     stato() {
       const righe = mes().tutte().map((r) => `${r.persona}:${r.mestiere}:${r.xp}`).join('|')
       const c = mes().conti()
-      return `${c.dati}/${c.pronti}/${c.tolti}/${c.scartati}/${c.gradi}/${impronta(righe).toString(16)}`
+      return `${g!.conti(FIRMA).fatti}/${c.dati}/${c.pronti}/${c.tolti}/${c.scartati}/${c.gradi}/${impronta(righe).toString(16)}`
     },
     distribuzioni() {
       const gradi: Record<string, number> = {}
@@ -156,6 +160,6 @@ export function motoreMestieri(): MotoreBanco {
       const c = mes().conti()
       return { gradi, mestieri: { lavori, scambi, premi, ritocchi, confermati, annullati, pronti: c.pronti, gradiScritti: c.gradi, giorni: Math.floor(adesso / GIORNO) } }
     },
-    fine() { m?.chiudi(); g?.chiudi(); m = null; g = null },
+    fine() { m?.chiudi(); m = null; g = null }, // il giornale è del giro: lo chiude gira()
   }
 }
