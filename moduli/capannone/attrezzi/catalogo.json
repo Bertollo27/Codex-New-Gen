@@ -1,6 +1,6 @@
 {
   "aggiornato": "2026-12-17",
-  "regole": "/mnt/project-files/skill-ufficio/ufficio/manifesto/08-attrezzeria.md",
+  "regole": "manifesto VibeRight, sezione «Strumenti e Attrezzeria» (23-strumenti.md), regole R19 e R20",
   "stati": [
     "idea",
     "in prova",
@@ -8,13 +8,17 @@
     "ritirato"
   ],
   "forme": [
-    "istruzione",
-    "skill",
+    "metodo",
     "script",
-    "comando",
-    "pulsante",
     "banco",
+    "revisione",
     "servizio"
+  ],
+  "scopi": [
+    "produrre",
+    "controllare",
+    "organizzare",
+    "servire"
   ],
   "famiglie": {
     "metodo": "Metodo e skill",
@@ -33,12 +37,13 @@
       "cosa": "Metodo e mestieri per portare un'idea fino al codice",
       "chi": "tutti i thread di NG",
       "dove": "skill viberight; originale nel Doc del manifesto, generata da /mnt/project-files/schema-vergine/genera.py",
-      "forma": "skill",
+      "forma": "metodo",
       "stato": "in uso",
       "padrone": "core",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0001/SCHEDA.md"
+      "scheda": "ATT-0001/SCHEDA.md",
+      "scopo": "organizzare"
     },
     {
       "codice": "ATT-0002",
@@ -47,12 +52,13 @@
       "cosa": "Organigramma, catena dei rapporti, taglio, tavoli e Attrezzeria",
       "chi": "coordinatore e dirigenti",
       "dove": "bozza in /mnt/project-files/skill-ufficio/ufficio/, zip da caricare",
-      "forma": "skill",
+      "forma": "metodo",
       "stato": "in prova",
       "padrone": "core",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0002/SCHEDA.md"
+      "scheda": "ATT-0002/SCHEDA.md",
+      "scopo": "organizzare"
     },
     {
       "codice": "ATT-0003",
@@ -61,12 +67,13 @@
       "cosa": "Specifica, piano e compiti di un lavoro",
       "chi": "thread di sviluppo di NG",
       "dove": "specs/, .specify/, comandi /speckit-*",
-      "forma": "skill",
+      "forma": "metodo",
       "stato": "in uso",
       "padrone": "core",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0003/SCHEDA.md"
+      "scheda": "ATT-0003/SCHEDA.md",
+      "scopo": "organizzare"
     },
     {
       "codice": "ATT-0004",
@@ -75,12 +82,13 @@
       "cosa": "Impara uno stile da un gruppo di immagini e lo salva come lezione (LEZ-0001 FA, LEZ-0002 Ghibli, LEZ-0003 blueprint)",
       "chi": "thread della pittura pixel",
       "dove": "pc2 C:\\Users\\nicob\\Desktop\\DOUNGEON MASTER\\pixelall (SKILL.md, metodo/, strumenti/)",
-      "forma": "skill",
+      "forma": "metodo",
       "stato": "in prova",
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0004/SCHEDA.md"
+      "scheda": "ATT-0004/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0005",
@@ -89,12 +97,13 @@
       "cosa": "Dipinge forme, rese 3D o immagini con una lezione PixelAll",
       "chi": "thread della pittura pixel",
       "dove": "skill sul pc2, da verificare se caricata",
-      "forma": "skill",
+      "forma": "metodo",
       "stato": "in prova",
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0005/SCHEDA.md"
+      "scheda": "ATT-0005/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0006",
@@ -103,12 +112,13 @@
       "cosa": "Crea, adatta o importa effetti grafici animati",
       "chi": "distretto Mondo vivo",
       "dove": "skill ng-effetti",
-      "forma": "skill",
+      "forma": "metodo",
       "stato": "in uso",
       "padrone": "mondo-vivo",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0006/SCHEDA.md"
+      "scheda": "ATT-0006/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0007",
@@ -122,7 +132,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0007/SCHEDA.md"
+      "scheda": "ATT-0007/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0008",
@@ -136,7 +147,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0008/SCHEDA.md"
+      "scheda": "ATT-0008/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0009",
@@ -150,7 +162,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0009/SCHEDA.md"
+      "scheda": "ATT-0009/SCHEDA.md",
+      "scopo": "servire"
     },
     {
       "codice": "ATT-0010",
@@ -164,7 +177,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0010/SCHEDA.md"
+      "scheda": "ATT-0010/SCHEDA.md",
+      "scopo": "servire"
     },
     {
       "codice": "ATT-0011",
@@ -178,7 +192,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0011/SCHEDA.md"
+      "scheda": "ATT-0011/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0012",
@@ -192,7 +207,8 @@
       "padrone": "suono",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0012/SCHEDA.md"
+      "scheda": "ATT-0012/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0013",
@@ -206,7 +222,8 @@
       "padrone": "suono",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0013/SCHEDA.md"
+      "scheda": "ATT-0013/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0014",
@@ -220,7 +237,8 @@
       "padrone": "suono",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0014/SCHEDA.md"
+      "scheda": "ATT-0014/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0015",
@@ -234,7 +252,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0015/SCHEDA.md"
+      "scheda": "ATT-0015/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0016",
@@ -248,7 +267,8 @@
       "padrone": "mondo-3d",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0016/SCHEDA.md"
+      "scheda": "ATT-0016/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0017",
@@ -262,7 +282,8 @@
       "padrone": "mondo-3d",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0017/SCHEDA.md"
+      "scheda": "ATT-0017/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0018",
@@ -276,7 +297,8 @@
       "padrone": "mondo-3d",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0018/SCHEDA.md"
+      "scheda": "ATT-0018/SCHEDA.md",
+      "scopo": "servire"
     },
     {
       "codice": "ATT-0019",
@@ -290,7 +312,8 @@
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0019/SCHEDA.md"
+      "scheda": "ATT-0019/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0020",
@@ -304,7 +327,8 @@
       "padrone": "mondo-3d",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0020/SCHEDA.md"
+      "scheda": "ATT-0020/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0021",
@@ -313,12 +337,13 @@
       "cosa": "Aprono i programmi portabili di NG-3D",
       "chi": "Mondo 3D",
       "dove": "D:\\NG-3D, PRG-0003, PRG-0004",
-      "forma": "comando",
+      "forma": "script",
       "stato": "in uso",
       "padrone": "mondo-3d",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0021/SCHEDA.md"
+      "scheda": "ATT-0021/SCHEDA.md",
+      "scopo": "servire"
     },
     {
       "codice": "ATT-0022",
@@ -332,7 +357,8 @@
       "padrone": "mondo-3d",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0022/SCHEDA.md"
+      "scheda": "ATT-0022/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0023",
@@ -346,7 +372,8 @@
       "padrone": "capannone",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0023/SCHEDA.md"
+      "scheda": "ATT-0023/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0024",
@@ -360,7 +387,8 @@
       "padrone": "capannone",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0024/SCHEDA.md"
+      "scheda": "ATT-0024/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0025",
@@ -369,12 +397,13 @@
       "cosa": "Dieci prove in fila sul pc2 con resoconto; si lancia solo su ordine di Nico",
       "chi": "Collaudo",
       "dove": "moduli/capannone/banco/collaudo-pc2.ps1",
-      "forma": "comando",
+      "forma": "script",
       "stato": "in uso",
       "padrone": "collaudo",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0025/SCHEDA.md"
+      "scheda": "ATT-0025/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0026",
@@ -388,7 +417,8 @@
       "padrone": "collaudo",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0026/SCHEDA.md"
+      "scheda": "ATT-0026/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0027",
@@ -397,12 +427,13 @@
       "cosa": "Voto 1-10 (7-9 ok, 4-6 da rifare, 1-3 si toglie), nota ancorata, coda di cosa rifare; sostituisce i pallini sì/no",
       "chi": "Asset, Suono",
       "dove": "demo libreria 3D (anteprime/libreria-3d-ng), pagina revisione strumenti (db revisione-strumenti)",
-      "forma": "pulsante",
+      "forma": "revisione",
       "stato": "in prova",
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0027/SCHEDA.md"
+      "scheda": "ATT-0027/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0028",
@@ -416,7 +447,8 @@
       "padrone": "interfaccia",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0028/SCHEDA.md"
+      "scheda": "ATT-0028/SCHEDA.md",
+      "scopo": "controllare"
     },
     {
       "codice": "ATT-0029",
@@ -430,7 +462,8 @@
       "padrone": "core",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0029/SCHEDA.md"
+      "scheda": "ATT-0029/SCHEDA.md",
+      "scopo": "organizzare"
     },
     {
       "codice": "ATT-0030",
@@ -444,7 +477,8 @@
       "padrone": "interfaccia",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0030/SCHEDA.md"
+      "scheda": "ATT-0030/SCHEDA.md",
+      "scopo": "produrre"
     },
     {
       "codice": "ATT-0031",
@@ -453,12 +487,13 @@
       "cosa": "Avvio, arresto e riavvio di Forge, coda, Codex e casella",
       "chi": "coordinatore, Asset",
       "dove": "pc2 DOUNGEON MASTER\\comandi-fissi\\ (9 ps1)",
-      "forma": "comando",
+      "forma": "script",
       "stato": "in uso",
       "padrone": "asset",
       "versione": 1,
       "verificato": "2026-12-17",
-      "scheda": "ATT-0031/SCHEDA.md"
+      "scheda": "ATT-0031/SCHEDA.md",
+      "scopo": "servire"
     }
   ]
 }

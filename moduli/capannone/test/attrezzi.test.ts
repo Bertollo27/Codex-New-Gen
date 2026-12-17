@@ -8,7 +8,7 @@ import { join } from 'node:path'
 
 const BASE = join(import.meta.dirname, '..', 'attrezzi')
 const catalogo = JSON.parse(readFileSync(join(BASE, 'catalogo.json'), 'utf8'))
-const CAMPI = ['codice', 'nome', 'famiglia', 'cosa', 'chi', 'dove', 'forma', 'stato', 'padrone', 'versione', 'verificato', 'scheda']
+const CAMPI = ['codice', 'nome', 'famiglia', 'cosa', 'chi', 'dove', 'forma', 'scopo', 'stato', 'padrone', 'versione', 'verificato', 'scheda']
 
 test('ogni attrezzo ha codice fisso unico, campi completi e la sua scheda', () => {
   const visti = new Set<string>()
@@ -19,6 +19,7 @@ test('ogni attrezzo ha codice fisso unico, campi completi e la sua scheda', () =
     visti.add(a.codice)
     assert.ok(catalogo.stati.includes(a.stato), `${a.codice}: stato ${a.stato}`)
     assert.ok(catalogo.forme.includes(a.forma), `${a.codice}: forma ${a.forma}`)
+    assert.ok(catalogo.scopi.includes(a.scopo), `${a.codice}: scopo ${a.scopo}`)
     assert.ok(a.famiglia in catalogo.famiglie, `${a.codice}: famiglia ${a.famiglia}`)
     assert.ok(existsSync(join(BASE, a.scheda)), `${a.codice}: manca ${a.scheda}`)
   }

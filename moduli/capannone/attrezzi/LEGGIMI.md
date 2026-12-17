@@ -10,15 +10,17 @@ il distretto di quella pagina, con la sua strada normale.
 
 ## Regole
 
-Un solo originale: il manifesto della skill ufficio, `08-attrezzeria.md` (tredici regole: studio, progettazione,
-sviluppo, manutenzione), il mestiere `attrezzo` e le regole U14 e U15. Qui non si copiano. In breve: prima si cerca
+Un solo originale: il manifesto di VibeRight, sezione «Strumenti e Attrezzeria» (`23-strumenti.md`: metodo in
+tredici punti, forma e scopo), con le regole R19 e R20; la skill ufficio ne ha una copia generata (`08-attrezzeria.md`)
+e il mestiere `attrezzo`. Qui non si copiano. In breve: prima si cerca
 nel catalogo, poi fuori, solo dopo si costruisce; un attrezzo fa una cosa sola e non decide regole; una prova
 ripetibile lo dichiara funzionante; codice fisso che non cambia e non si riusa.
 
 ## Catalogo
 
 `catalogo.json` è l'elenco unico: codice fisso `ATT-0001` e seguenti, nome, famiglia, cosa fa, chi lo usa, dove sta,
-forma, stato (idea, in prova, in uso, ritirato), reparto padrone, versione, ultima verifica. Ogni attrezzo ha la sua
+forma (metodo, script, banco, revisione, servizio), scopo (produrre, controllare, organizzare, servire), stato
+(idea, in prova, in uso, ritirato), reparto padrone, versione, ultima verifica. Ogni attrezzo ha la sua
 cartella `<codice>/SCHEDA.md`. Il file dell'attrezzo resta dove vive (D:\NG-3D, il pacchetto delle skill,
 `strumenti/` di main, il pc2, `banco/`): la scheda punta lì. Gli script 3D di D:\NG-3D tengono anche il loro codice
 SCR o PRG del sotto-catalogo `indice.csv`.
