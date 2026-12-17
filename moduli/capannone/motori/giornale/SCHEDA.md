@@ -41,6 +41,13 @@ persona (`sa`), non in una seconda tabella; le persone del fatto stanno anche ne
 seconda ricerca); i punti di controllo del WAL ogni 4000 pagine. Scritture dimezzate, stesso comportamento (stessa
 impronta sul banco). Restano possibili: fatti lievi che sbiadiscono e si riassumono, conoscenze di massa.
 
+Ottimizzazione 2 (17/12, misure del Collaudo sul pc2 col «paese» da solo, 500 PNG per 30 giorni): con lo scarico del
+WAL ogni 4000 pagine arrivavano raffiche di giorni da 1,3 a 3,3 s (giorni 21-27) e lo stesso giro oscillava fra 11 e
+21 s al mese; ogni 1000 pagine (quello di base di SQLite) le raffiche spariscono (massimo dello scatto 142 ms, mese
+16,3 s); a ogni scrittura il mese sale a 29,7 s. Di base ora 1000 pagine, con il WAL tenuto sotto i 6 MB. Il WAL di
+16,6 MB visto sul pc2 era la sua dimensione massima, che SQLite non accorcia da solo: nessun lettore bloccato. Resta da
+guardare la crescita del giorno con la storia (sul pc2 da 225 a 680 ms in un mese).
+
 ## Fatti lievi sbiaditi: si riassumono
 
 Deciso da Nico il 17/12/2026 (card «Cosa facciamo dei fatti lievi già sbiaditi nel giornale?», risposta
