@@ -63,6 +63,9 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
   dall'esito di un nodo (`nodo`) o dalla mano del master. Chi governa cambia con `cambiaGovernante`, dentro la forma.
 - Le cariche hanno un titolare (o sono vacanti); la storia di ogni carica resta sul giornale (genere `carica`), quindi
   annullare una nomina rimette il titolare di prima.
+- Se il successore proposto muore prima della conferma, la card e la conferma passano al successivo vivo (calcolato
+  al momento); un successore scelto a mano ma morto è rifiutato (giro «tutto insieme» del 17/12, sonda
+  `titolari-vivi`).
 - **Successione** alla morte (genere `morte`, `dati.storia` se viene da un esito di storia): ereditaria = primo vivo
   della linea di successione (le casate della tappa 3; finché non ci sono, il più alto in rango della fazione che
   governa); elettiva = il collegio (capo e dignitari) vota chi stima di più, nessuno vota sé stesso; acclamazione =
@@ -176,6 +179,7 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | container | tappa 3: 5 casate generate, un matrimonio a settimana, un avo aperto al giorno (politica 3,7 s) | 4,9 ms | 397 ms | 8,8 s |
 | container | tappa 3b: casate vive con una stagione a settimana (solo banco), fatti del banco firmati «banco-politica» (politica 4,4 s) | 5,9 ms | 467 ms | 10,1 s |
 | container | tappa 4: influenza su 5 aree con quartieri ereditati, uno spostamento al giorno, controllo letto ogni scatto (politica 4,3 s; container carico: la base senza tappa 4 nello stesso momento 4,5 s) | 10,1 ms | 448 ms | 10,6 s |
+| container | 3° giro: le coppie già lette non rileggono il giornale (l'ascolto aggiunge i fatti nuovi), Annulla mirato, seconda lettura solo per chi ha subito fatti «al contrario» (politica 2,6-2,8 s, stessa impronta) | 1,9 ms (politica) | — | — |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).

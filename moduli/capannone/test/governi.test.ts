@@ -68,6 +68,20 @@ test('morte del reggente fuori dalla storia: proposta per la card con successore
   assert.deepEqual(gv.proposte(), [])
 })
 
+test('il successore proposto muore prima della conferma: la card e la conferma passano al successivo vivo', () => {
+  const { g, gv } = mondo('ereditaria')
+  muori(g, 'P-re')
+  assert.equal(gv.proposte()[0].successore, 'P-a')
+  muori(g, 'P-a', 15, true)
+  const [pr] = gv.proposte()
+  assert.notEqual(pr.successore, 'P-a')
+  assert.match(pr.perche, /è morto/)
+  assert.throws(() => gv.conferma(pr.codice, 20, 'P-a'), /morto/)
+  const t = gv.conferma(pr.codice, 20)
+  assert.equal(t.persona, pr.successore)
+  assert.equal(gv.vivo(t.persona!), true)
+})
+
 test('morte del reggente dalla storia: la successione parte da sola', () => {
   const { g, p, gv } = mondo('elettiva', { stima: (_da, verso) => (verso === 'P-b' ? 30 : 0) })
   p.entra('P-d', 'FZ-1', 'dignitario', 0)

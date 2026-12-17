@@ -132,7 +132,7 @@ export class Governi {
   proposte(): Proposta[] {
     return [...this.proposteAperte.values()].sort((a, b) => n(a.codice) - n(b.codice)).map((f) => ({
       codice: f.codice, tipo: 'successione', area: f.dove ?? '', carica: String(f.dati.carica), defunto: String(f.dati.defunto),
-      successore: typeof f.dati.successore === 'string' ? f.dati.successore : null, perche: String(f.dati.perche ?? ''),
+      ...this.successoreDi(f, f.quando),
       trama: String(f.dati.trama ?? '').split('|').filter(Boolean), quando: f.quando,
     }))
   }
@@ -141,11 +141,23 @@ export class Governi {
   conferma(proposta: string, quando: number, successore?: string): Titolare {
     const f = this.proposteAperte.get(proposta)
     if (!f) throw new Error(`Proposta inesistente o già decisa: ${proposta}`)
-    const chi = successore ?? (typeof f.dati.successore === 'string' ? f.dati.successore : null)
+    if (successore && !this.vivo(successore)) throw new Error(`${successore} è morto`)
+    const chi = successore ?? this.successoreDi(f, quando).successore
     const esito = this.giornale.scrivi({ genere: ESITO, chi: [f.chi[0]], dove: f.dove ?? undefined, quando, origine: 'master', da: this.firma, dati: { proposta, esito: 'confermata', per: proposta } })
     const area = f.dove!, carica = String(f.dati.carica)
     this.giornale.scrivi(chi ? this.fattoCarica(area, carica, chi, quando, 'master', esito.codice) : this.fattoVacante(area, carica, quando, 'master', esito.codice))
     return this.titolare(area, carica)
+  }
+
+  /**
+   * Il successore di una proposta: quello calcolato alla morte, o, se nel frattempo è morto anche lui, quello di adesso
+   * (la card mostra sempre un vivo; il giro «tutto insieme» del 17/12 dava la carica a un morto).
+   */
+  private successoreDi(f: Fatto, adesso: number): { successore: string | null; perche: string } {
+    const s = typeof f.dati.successore === 'string' ? f.dati.successore : null
+    if (!s || this.vivo(s)) return { successore: s, perche: String(f.dati.perche ?? '') }
+    const nuovo = this.successore(f.dove ?? '', String(f.dati.carica), String(f.dati.defunto), adesso)
+    return { successore: nuovo.persona, perche: `${nuovo.perche} (il successore proposto, ${s}, è morto)` }
   }
 
   /** Il master scarta la proposta: la carica resta vacante finché non la assegna a mano. */

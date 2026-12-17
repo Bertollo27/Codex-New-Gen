@@ -271,30 +271,62 @@ export class Politica {
   private conosciuti(persona: string, limite: number, con?: string): Fatto[] {
     if (!this.tutte.has(persona) || !con) return this.giornale.conosciuti(persona, limite, con)
     // la stima va verso chi ha fatto il fatto, o verso chi l'ha subito per i pochi generi «al contrario» (ritocchi
-    // compresi): si leggono solo quelle righe della persona, non i fatti in cui era testimone. Una coppia già letta
-    // legge solo i fatti nuovi (memoria delle coppie, svuotata a ogni Annulla e a ogni cambio di membri).
+    // compresi): si leggono solo quelle righe della persona, non i fatti in cui era testimone. Una coppia già letta non
+    // rilegge il giornale: i fatti nuovi glieli aggiunge l'ascolto (memoria delle coppie, che perde una coppia quando un
+    // Annulla tocca un suo fatto e tutte quelle di una fazione quando cambiano i suoi membri).
     const chiave = `${persona}>${con}`
-    const gia = this.coppie.get(chiave)
-    const dal = gia ? gia.quando : undefined
-    const alContrario = this.alContrario ??= [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
-    const righe = [...this.giornale.leggi({ persona: con, ruolo: 'chi', dal, limite: 100_000 }), ...this.giornale.leggi({ persona: con, ruolo: 'a', generi: alContrario, dal, limite: 100_000 })]
-    const visti = gia?.codici ?? new Set<string>()
-    const nuovi = righe.filter((f) => !visti.has(f.codice) && this.sa(persona, f))
-    const fatti = gia ? [...nuovi, ...gia.fatti] : nuovi
-    const codici = gia ? gia.codici : new Set<string>()
-    for (const f of nuovi) codici.add(f.codice)
-    const quando = righe.reduce((m, f) => Math.max(m, f.quando), gia?.quando ?? 0)
-    this.coppie.delete(chiave)
-    this.coppie.set(chiave, { fatti, codici, quando })
-    if (this.coppie.size > MAX_COPPIE) this.coppie.delete(this.coppie.keys().next().value!)
-    return fatti.length > limite ? [...fatti].sort((a, b) => b.quando - a.quando).slice(0, limite) : fatti
+    let c = this.coppie.get(chiave)
+    if (c) { this.coppie.delete(chiave); this.coppie.set(chiave, c) } else {
+      const alContrario = this.alContrario ??= [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
+      // la seconda lettura solo per chi ha subito almeno uno di quei fatti (sono pochi: lo si sa dall'ascolto)
+      const righe = [...this.giornale.leggi({ persona: con, ruolo: 'chi', limite: 100_000 }), ...(this.subiti().has(con) ? this.giornale.leggi({ persona: con, ruolo: 'a', generi: alContrario, limite: 100_000 }) : [])]
+      const visti = new Set<string>()
+      const fatti = righe.filter((f) => !visti.has(f.codice) && !!visti.add(f.codice) && this.sa(persona, f)).sort((a, b) => b.quando - a.quando || Number(b.codice.slice(3)) - Number(a.codice.slice(3)))
+      c = { fatti, codici: new Set(fatti.map((f) => f.codice)) }
+      this.coppie.set(chiave, c)
+      ;(this.perCon.get(con) ?? this.perCon.set(con, new Set()).get(con)!).add(chiave)
+      if (this.coppie.size > MAX_COPPIE) this.scorda(this.coppie.keys().next().value!)
+    }
+    return c.fatti.length > limite ? c.fatti.slice(0, limite) : c.fatti
   }
-  private coppie = new Map<string, { fatti: Fatto[]; codici: Set<string>; quando: number }>()
+  private coppie = new Map<string, { fatti: Fatto[]; codici: Set<string> }>()
+  /** persona stimata → chiavi delle coppie che la leggono (per l'ascolto) */
+  private perCon = new Map<string, Set<string>>()
   private alContrario: string[] | null = null
-  private svuota(fazione?: string): void {
-    if (!fazione) { this.coppie.clear(); return }
-    for (const k of this.coppie.keys()) if (k.startsWith(`${fazione}>`)) this.coppie.delete(k)
+  /** chi ha subito almeno un fatto dei generi «al contrario» (riletto una volta, poi tenuto dall'ascolto) */
+  private subitiDa: Set<string> | null = null
+  private subiti(): Set<string> {
+    if (!this.subitiDa) {
+      const alContrario = this.alContrario ??= [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
+      this.subitiDa = new Set(this.giornale.leggi({ generi: alContrario, limite: 100_000 }).flatMap((f) => f.a))
+    }
+    return this.subitiDa
   }
+  /** Un fatto nuovo entra nelle coppie già lette che lo riguardano, se la fazione lo sa. */
+  private aggiungi(f: Fatto): void {
+    if (this.subitiDa && this.alContrario?.includes(f.genere)) for (const x of f.a) this.subitiDa.add(x)
+    if (!this.coppie.size) return
+    const chi = this.alContrario?.includes(f.genere) ? [...f.chi, ...f.a] : f.chi
+    for (const x of chi) for (const k of this.perCon.get(x) ?? []) {
+      const c = this.coppie.get(k)
+      if (!c || c.codici.has(f.codice) || !this.sa(k.slice(0, k.indexOf('>')), f)) continue
+      c.fatti.unshift(f)
+      c.codici.add(f.codice)
+    }
+  }
+  private scorda(chiave: string): void {
+    this.coppie.delete(chiave)
+    this.perCon.get(chiave.slice(chiave.indexOf('>') + 1))?.delete(chiave)
+  }
+  private dimentica(f: Fatto): void {
+    if (f.genere === FAZIONE || f.genere === LEGAME || f.genere === USCITA) { for (const x of [...f.chi, ...f.a]) if (this.tutte.has(x)) this.svuota(x); if (f.genere === FAZIONE) this.svuota() }
+    for (const [k, c] of this.coppie) if (c.codici.has(f.codice)) this.scorda(k)
+  }
+  private svuota(fazione?: string): void {
+    if (!fazione) { this.coppie.clear(); this.perCon.clear(); return }
+    for (const k of [...this.coppie.keys()]) if (k.startsWith(`${fazione}>`)) this.scorda(k)
+  }
+
 
   // ---------- ascoltare il giornale ----------
 
@@ -337,8 +369,12 @@ export class Politica {
   }
 
   private alFatto(f: Fatto, cosa: 'scritto' | 'annullato'): void {
-    if (cosa === 'annullato') this.svuota()
-    else if (f.genere === LEGAME || f.genere === USCITA) for (const x of [...f.chi, ...f.a]) if (this.tutte.has(x)) this.svuota(x)
+    // annullato un fatto: si tolgono solo le coppie che lo avevano letto (o tutte, se toccava i membri di una fazione)
+    if (cosa === 'annullato') this.dimentica(f)
+    else {
+      if (f.genere === LEGAME || f.genere === USCITA) for (const x of [...f.chi, ...f.a]) if (this.tutte.has(x)) this.svuota(x)
+      this.aggiungi(f)
+    }
     if (cosa === 'annullato') {
       if (f.genere === FAZIONE) {
         // una fazione annullata non è mai esistita: via i suoi membri
