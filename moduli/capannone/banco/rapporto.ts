@@ -42,7 +42,11 @@ export function testo(r: Rapporto, c: Confronto[]): string {
     `Scatto: medio ${r.scatto.medio} ms · p95 ${r.scatto.p95} ms · massimo ${r.scatto.massimo} ms · totale ${r.scatto.totale} ms`,
     ...(r.giorni.length > 1 ? [`Giorni: 1° ${r.giorni[0]} ms · a metà ${r.giorni[Math.floor(r.giorni.length / 2)]} ms · ultimo ${r.giorni.at(-1)} ms · peggiore ${Math.max(...r.giorni)} ms (giorno ${r.giorni.indexOf(Math.max(...r.giorni)) + 1})`] : []),
     ...(r.walKB?.length ? [`WAL del giornale a fine giorno: massimo ${Math.max(...r.walKB)} KB · ultimo ${r.walKB.at(-1)} KB`] : []),
-    ...Object.entries(r.perMotore).map(([id, t]) => `  ${id}: medio ${t.medio} ms · p95 ${t.p95} ms · massimo ${t.massimo} ms · totale ${t.totale} ms`),
+    ...Object.entries(r.perMotore).map(([id, t]) => {
+      const g = r.giorniPerMotore?.[id] ?? []
+      const crescita = g.length > 1 ? ` · giorno 1° ${g[0]} → ultimo ${g.at(-1)} ms` : ''
+      return `  ${id}: medio ${t.medio} ms · p95 ${t.p95} ms · massimo ${t.massimo} ms · totale ${t.totale} ms${crescita}`
+    }),
     `Memoria: ${r.memoriaMB.inizio} → ${r.memoriaMB.massima} MB (fine ${r.memoriaMB.fine}) · file su disco ${r.pesoKB} KB · impronta ${r.impronta}`,
     ...c.map((x) => `${x.verde ? 'VERDE' : 'ROSSO'} ${x.voce}: ${x.ms} ms su ${x.obiettivo} ms${x.stimato ? ' (stimato dallo scatto medio)' : ''} · ${x.cosa}`),
     r.problemi.length ? `Sonde: ${r.problemi.length} problemi` : 'Sonde: tutte verdi',

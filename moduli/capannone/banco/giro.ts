@@ -16,6 +16,8 @@ export interface Problema { sonda: string; famiglia: string; scatto: number; pro
 export interface Rapporto {
   scenario: string; abitanti: number; seme: number; codiceMondo: string; scatti: number; minuti: number; motori: string[]
   nascitaMs: number; scatto: Tempi; perMotore: Record<string, Tempi>
+  /** Millisecondi di ogni motore giorno per giorno: dice chi cresce con la storia. */
+  giorniPerMotore: Record<string, number[]>
   /** Il tempo di ogni giorno intero di gioco (96 scatti da 15 minuti), in ms: mostra se il costo cresce con la storia. */
   giorni: number[]
   /** Il file -wal del giornale a fine di ogni giorno, in KB: dice se i picchi sul disco vengono dal suo scarico. */
@@ -97,6 +99,7 @@ export function gira(o: Opzioni): Rapporto {
   return {
     scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
     nascitaMs, scatto: tempi(perScatto), giorni: perGiorno(perScatto, Math.round(1440 / minuti)), walKB, perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
+    giorniPerMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, perGiorno(v, Math.round(1440 / minuti))])),
     memoriaMB: { inizio: MB(mem0), massima: MB(memMax), fine: MB(process.memoryUsage().heapUsed) }, pesoKB: peso(o.dati, o.campagna),
     problemi, impronta: impronta(`${mondo.persone.map((x) => `${x.chiave}:${x.famiglia}:${x.mestiere}:${x.eta}`).join('|')}\n${stato}`).toString(16).padStart(8, '0'),
     distribuzioni,
