@@ -28,6 +28,10 @@ crescita e relazioni (https://claude.ai/artifact/1buAbffnPXopymopmQ5uPh), decisi
   `conferma` / `scarta`). I premi fissi della storia partono da soli. Profilo «Tutto automatico» per spegnere la card.
 - **A mano non blocca** (11/12 14:43): grado o esperienza messi dal master sono il nuovo punto di partenza, la crescita
   continua da lì. Il ritocco è un fatto `mestiere-mano`: si annulla dal giornale.
+- **Solo da PNG o anche da PG** (Nico 17/12 09:28): il catalogo divide i mestieri di sfondo (`soloPng`: un PG non li
+  prende né li impara lavorando) da quelli anche da PG, che hanno una meccanica di **minigioco** (`minigioco`) e degli
+  **spunti** per incarichi ed eventi (`spunti`, ognuno da un grado in su). Lista proposta nel Doc «Lista dei mestieri di
+  NG» (https://claude.ai/artifact/VJW3zXYtf2ZkQDfsLoGHMS), in attesa di ritocchi di Nico; sta nel pacchetto del gioco.
 - **Mercante** (17/12, card «Tempo più guadagno» e messaggio delle 9:15): il mercante deve andare in profitto; sale
   **commerciando** (ogni compravendita conta come tempo di lavoro), **strappando prezzi più bassi** (in acquisto la
   qualità è lo sconto sul prezzo pieno), con **quest ed eventi mirati** (premi fissi) e un **bonus per la merce rara**
@@ -55,7 +59,7 @@ primario. Ruggine spenta di base (profilo «Lento»).
 ## Cosa offre
 
 `new Mestieri({ file, giornale, catalogo, regole?, gradoPrimario? })`, poi: `nasce`, `imposta` (reclutato, tag),
-`mestieri`, `grado` (la domanda del mercato), `sottotitolo`, `artigiani`, `tetto`, `conto` (anteprima della formula),
+`mestieri`, `grado` (la domanda del mercato), `spunti` (incarichi ed eventi al grado della persona), `mestieriDaPg`, `sottotitolo`, `artigiani`, `tetto`, `conto` (anteprima della formula),
 `lavora`, `ritocca`, `pronti`, `contaPronti`, `conferma`, `scarta`, `alTempo` (ruggine), `conti`, `somme`, `tutte`,
 `chiudi`. Regole dal nucleo (motore `mestieri`) con `regoleDallaPorta(ctx, campagna, voceDi)`; profili Normale, Fermo,
 Lento, Rapido, Tutto automatico. Forme in `forme/mestieri.ts`. Dati in `dati/capannone/<campagna>-mestieri.db`; nel
