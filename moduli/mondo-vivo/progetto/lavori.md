@@ -13,6 +13,7 @@ Coordinatore del distretto (dal 17/12/2026): thread «Coordinare il distretto Mo
 |---|---|---|---|
 | Progettare l'editor degli effetti grafici di NG | effetti | F1-F5 | demo AhPnMgr2RaVuihsFHbB3ch (4 blocchi decisi il 14/12, prova di peso approvata il 15/12), aspetta il parere di Nico; nessun codice |
 | Progettare l'editor delle recite di NG | recite | F6-F9 | demo 1iB711M65BzvwokTxHNXWS del 15/12 (fatta sulle risposte consigliate a D1-D3), aspetta il parere di Nico; specifica in bozza sul ramo `claude/editor-recite` |
+| Studiare i semi controllati in tutto NG | (studio, nessun cantiere ancora) | — | studio della dinamica dei semi controllati a tutti i livelli, appena avviato |
 
 ## Regole del campo
 
@@ -22,6 +23,7 @@ Reazioni ai PG, adattamento e routine dei PNG sono tre livelli dello stesso mond
 
 - 16/12/2026: tre livelli core > distretto > cantiere (CA7-CA9); nasce il distretto Mondo vivo con i cantieri Effetti grafici, Recite.
 - 17/12/2026: il distretto ha un coordinatore (thread «Coordinare il distretto Mondo vivo di NG»), come Mondo 3D, Suono e Mappe.
+- 17/12/2026: lo studio dei semi controllati entra nel distretto: «è la dinamica che deve automatizzare la creazione di tutti i dettagli che renderanno vivo il mondo».
 
 ## Decisioni in attesa
 
