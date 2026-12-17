@@ -67,16 +67,21 @@ export function gira(o: Opzioni): Rapporto {
   const nascitaMs = Math.round(performance.now() - t0)
   const perScatto: number[] = []
   const per: Record<string, number[]> = { tempo: [], ...Object.fromEntries(ids.map((id) => [id, []])) }
+  // il tempo degli ascoltatori non è di chi scrive: si toglie al motore che scrive e va alla riga «ascolto <chi>»
+  const g = mondo.giornale
+  const ascoltato = () => Object.values(g.tempiAscolto()).reduce((x, y) => x + y, 0)
   const problemi: Problema[] = []
   for (let n = 1; n <= o.scatti; n++) {
     const inizio = performance.now()
+    const prima = g.tempiAscolto()
     const p = chiama<{ da: { minuti: number }; a: { minuti: number } }>(ctx, 'tempo.scorri', { campagna: o.campagna, minuti, genere: 'libero', motivo: 'banco' })
     per.tempo.push(performance.now() - inizio)
     for (const m of o.motori) {
-      const t = performance.now()
+      const t = performance.now(), a0 = ascoltato()
       m.scatto(ctx, { numero: n, da: p.da.minuti, a: p.a.minuti })
-      per[m.id].push(performance.now() - t)
+      per[m.id].push(performance.now() - t - (ascoltato() - a0))
     }
+    for (const [chi, ms] of Object.entries(g.tempiAscolto())) (per[`ascolto ${chi}`] ??= Array(n - 1).fill(0)).push(ms - (prima[chi] ?? 0))
     perScatto.push(performance.now() - inizio)
     for (const m of o.motori) for (const s of m.sonde()) {
       const esito = s.controlla()
