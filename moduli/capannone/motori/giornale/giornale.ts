@@ -132,13 +132,16 @@ export class Giornale {
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone_tutte WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
       daRiassumere: this.db.prepare(`SELECT id, genere, quando, da, persone, annullato FROM fatti WHERE gravita = 'lieve' AND quando < ?
         AND origine <> 'master' AND NOT EXISTS (SELECT 1 FROM json_each(?) WHERE value = fatti.genere) ORDER BY id LIMIT 1000`),
-      riassunto: this.db.prepare('INSERT INTO riassunti (persona, mese, genere, ruolo, quanti) VALUES (?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET quanti = quanti + 1'),
-      togliPersona: this.db.prepare('DELETE FROM fatti_persone WHERE persona = ? AND quando = ? AND fatto = ? AND ruolo = ?'),
-      togliPersonaNuova: this.db.prepare('DELETE FROM fatti_persone_nuove WHERE persona = ? AND quando = ? AND fatto = ? AND ruolo = ?'),
+      riassunto: this.db.prepare('INSERT INTO riassunti (persona, mese, genere, ruolo, quanti) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET quanti = quanti + excluded.quanti'),
+      // a blocchi: le chiavi arrivano come JSON [[persona, quando, fatto, ruolo], …], i fatti come [id, …]
+      togliPersone: this.db.prepare(`DELETE FROM fatti_persone WHERE (persona, quando, fatto, ruolo) IN
+        (SELECT value ->> 0, value ->> 1, value ->> 2, value ->> 3 FROM json_each(?))`),
+      togliPersoneNuove: this.db.prepare(`DELETE FROM fatti_persone_nuove WHERE (persona, quando, fatto, ruolo) IN
+        (SELECT value ->> 0, value ->> 1, value ->> 2, value ->> 3 FROM json_each(?))`),
       quanteNuove: this.db.prepare('SELECT count(*) AS n FROM fatti_persone_nuove'),
-      togliConoscenze: this.db.prepare('DELETE FROM conoscenze WHERE fatto = ?'),
+      togliConoscenze: this.db.prepare('DELETE FROM conoscenze WHERE fatto IN (SELECT value FROM json_each(?))'),
       chiSaDopo: this.db.prepare('SELECT persona FROM conoscenze WHERE fatto = ?'),
-      togliFatto: this.db.prepare('DELETE FROM fatti WHERE id = ?'),
+      togliFatti: this.db.prepare('DELETE FROM fatti WHERE id IN (SELECT value FROM json_each(?))'),
       riassuntiDi: this.db.prepare('SELECT mese, genere, ruolo, quanti FROM riassunti WHERE persona = ? AND mese >= ? ORDER BY mese, genere, ruolo'),
       contiDi: this.db.prepare('SELECT count(*) AS fatti, coalesce(sum(annullato), 0) AS annullati FROM fatti WHERE da = ?'),
     }
@@ -385,26 +388,31 @@ export class Giornale {
     return this.daRighe(righe)
   }
 
-  /** Toglie le righe in una transazione e conta chi c'era. */
+  /** Toglie le righe in una transazione e conta chi c'era: cancellazioni a blocchi e un conteggio per riga di riassunto. */
   private togli(righe: RigaDaRiassumere[], tolti: Record<string, { fatti: number; annullati: number }>): void {
+    const persone: [string, number, number, string][] = []
+    const conti = new Map<string, number>()
+    for (const r of righe) {
+      const x = JSON.parse(r.persone) as Record<'chi' | 'a' | 'testimoni', string[]>
+      const mese = Math.floor(Number(r.quando) / MESE)
+      for (const [chiave, ruolo] of [['chi', 'chi'], ['a', 'a'], ['testimoni', 'testimone']] as const) {
+        for (const p of x[chiave]) {
+          persone.push([p, Number(r.quando), r.id, ruolo])
+          if (!r.annullato) { const k = JSON.stringify([p, mese, r.genere, ruolo]); conti.set(k, (conti.get(k) ?? 0) + 1) }
+        }
+      }
+      const t = (tolti[r.da] ??= { fatti: 0, annullati: 0 })
+      t.fatti++
+      if (r.annullato) t.annullati++
+    }
+    const ids = JSON.stringify(righe.map((r) => r.id)), chiavi = JSON.stringify(persone)
     this.db.exec('BEGIN')
     try {
-      for (const r of righe) {
-        const x = JSON.parse(r.persone) as Record<'chi' | 'a' | 'testimoni', string[]>
-        const mese = Math.floor(Number(r.quando) / MESE)
-        for (const [chiave, ruolo] of [['chi', 'chi'], ['a', 'a'], ['testimoni', 'testimone']] as const) {
-          for (const p of x[chiave]) {
-            this.q.togliPersona.run(p, r.quando, r.id, ruolo)
-            this.q.togliPersonaNuova.run(p, r.quando, r.id, ruolo)
-            if (!r.annullato) this.q.riassunto.run(p, mese, r.genere, ruolo)
-          }
-        }
-        this.q.togliConoscenze.run(r.id)
-        this.q.togliFatto.run(r.id)
-        const t = (tolti[r.da] ??= { fatti: 0, annullati: 0 })
-        t.fatti++
-        if (r.annullato) t.annullati++
-      }
+      this.q.togliPersone.run(chiavi)
+      this.q.togliPersoneNuove.run(chiavi)
+      for (const [k, n] of conti) { const [p, mese, genere, ruolo] = JSON.parse(k) as [string, number, string, string]; this.q.riassunto.run(p, mese, genere, ruolo, n) }
+      this.q.togliConoscenze.run(ids)
+      this.q.togliFatti.run(ids)
       this.db.exec('COMMIT')
     } catch (e) {
       this.db.exec('ROLLBACK')
