@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | Banco di prova (attrezzo) | decise 17/12 | superato | — | — | — | resta qui |
 | Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | container ok, pc2 da fare | — | — |
-| Personaggi e relazioni | decise (3 domande aperte) | — | — | — | — | — |
+| Personaggi e relazioni | decise (domande 3, 4, 7 risposte da Nico il 13/12) | superato | superato (sonde verdi, 50 e 500 PNG) | container ok, pc2 da fare | — | — |
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
 | Crescita dei PNG | decise in gran parte | — | — | — | — | — |
 | Mestieri e apprendimento | decise (tarature aperte) | — | — | — | — | — |
@@ -17,4 +17,5 @@
 ## Chi lavora
 
 - Dirigente: thread «Dirigere il capannone dei motori».
+- Relazioni: thread «Costruire il motore delle relazioni nel capannone», ramo `cantiere/capannone-relazioni`.
 - Misure notturne sul pc2: reparto Collaudo.

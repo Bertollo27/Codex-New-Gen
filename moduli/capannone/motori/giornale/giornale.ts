@@ -79,6 +79,9 @@ export class Giornale {
       conosce: this.db.prepare('SELECT 1 FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND c.fatto = ? AND f.annullato = 0'),
       uno: this.db.prepare('SELECT * FROM fatti WHERE id = ?'),
       annulla: this.db.prepare('UPDATE fatti SET annullato = 1, motivo = ? WHERE id = ? AND annullato = 0'),
+      conosciuti: this.db.prepare('SELECT f.* FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND f.annullato = 0 ORDER BY c.quando DESC, c.fatto DESC LIMIT ?'),
+      conosciutiCon: this.db.prepare(`SELECT DISTINCT f.* FROM fatti_persone p JOIN conoscenze c ON c.persona = ? AND c.fatto = p.fatto JOIN fatti f ON f.id = p.fatto
+        WHERE p.persona = ? AND f.annullato = 0 ORDER BY f.quando DESC, f.id DESC LIMIT ?`),
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM conoscenze) AS conoscenze'),
     }
   }
@@ -170,10 +173,15 @@ export class Giornale {
     return !!this.q.conosce.get(persona, id(codice))
   }
 
-  /** I fatti che una persona conosce, i più recenti per primi. */
-  conosciuti(persona: string, limite = 1000): Fatto[] {
-    const righe = this.db.prepare('SELECT f.* FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND f.annullato = 0 ORDER BY c.quando DESC, c.fatto DESC LIMIT ?')
-      .all(persona, Math.max(1, Math.min(limite, 100_000))) as unknown as Riga[]
+  /**
+   * I fatti che una persona conosce, i più recenti per primi. Con «con» solo quelli in cui c'entra anche l'altra persona
+   * (in qualunque ruolo): si parte dai fatti dell'altra, che sono pochi, e si guarda se la prima li conosce.
+   */
+  conosciuti(persona: string, limite = 1000, con?: string): Fatto[] {
+    const n = Math.max(1, Math.min(limite, 100_000))
+    const righe = (con
+      ? this.q.conosciutiCon.all(persona, con, n)
+      : this.q.conosciuti.all(persona, n)) as unknown as Riga[]
     return this.daRighe(righe)
   }
 
