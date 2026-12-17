@@ -4,6 +4,8 @@
 // riquadro «Approvazione del core» completo: demo, analisi (perché, cosa tocca, rischi, alternative), il riferimento
 // alla conferma di Nico in chat e la versione esatta che ha approvato. Un commit arrivato dopo la conferma cambia la
 // versione e la PR torna bloccata finché Nico non riconferma.
+// RIALLINEAMENTO (reparto Collaudo, 17/12/2026): un file del core che nella PR è identico a quello del ramo main non è
+// una modifica nuova, è core già approvato che arriva su un ramo di distretto o di cantiere: non chiede il riquadro.
 
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -39,11 +41,17 @@ export function leggiRiquadro(descrizione: string, titolo: string): Record<strin
 /** Le voci del riquadro «## Approvazione del core». */
 export const leggiApprovazione = (descrizione: string) => leggiRiquadro(descrizione, 'Approvazione del core')
 
-/** Il giudizio, senza rete: file della PR, descrizione e commit in cima. */
-export function giudica({ confini, file, descrizione, versione }: { confini: Confini; file: FilePR[]; descrizione: string; versione: string }) {
-  const percorsi = file.flatMap((f) => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]))
-  const core = percorsi.filter((p) => eCore(p, confini))
-  if (!core.length) return { stato: 'success', descrizione: 'Il core non è toccato.', core }
+/** I percorsi del core che la PR tocca (anche il nome di prima di uno spostamento). */
+export function percorsiCore(file: FilePR[], confini: Confini) {
+  return file.flatMap((f) => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename])).filter((p) => eCore(p, confini))
+}
+
+/** Il giudizio, senza rete: file della PR, descrizione, commit in cima e i file del core identici a main. */
+export function giudica({ confini, file, descrizione, versione, ugualiAMain = [] }: { confini: Confini; file: FilePR[]; descrizione: string; versione: string; ugualiAMain?: string[] }) {
+  const tutti = percorsiCore(file, confini)
+  const core = tutti.filter((p) => !ugualiAMain.includes(p))
+  if (!tutti.length) return { stato: 'success', descrizione: 'Il core non è toccato.', core }
+  if (!core.length) return { stato: 'success', descrizione: `Riallineamento: i ${tutti.length} file del core sono identici a main, già approvati.`, core }
   // Mai mescolare: una PR al core non cambia le simulazioni, può solo cancellarle (il processo entra nel back).
   const prova = file.filter((f) => [f.filename, f.previous_filename].some((p) => p && dentro(p, confini.prova ?? [])) && f.status !== 'removed')
   if (prova.length) return { stato: 'failure', descrizione: `PR mista: tocca il core e cambia ${prova.length} file in prova. Separale (docs/core.md).`, core }
@@ -78,6 +86,24 @@ async function tutte(percorso: string) {
   }
 }
 
+/** L'impronta (sha del blob) di un file a un commit, o null se lì il file non c'è. */
+async function impronta(repo: string, percorso: string, ref: string): Promise<string | null> {
+  try {
+    const voce = await gh(`/repos/${repo}/contents/${percorso.split('/').map(encodeURIComponent).join('/')}?ref=${ref}`)
+    return Array.isArray(voce) ? null : voce.sha
+  } catch (e) {
+    if (String(e).includes(': 404 ')) return null
+    throw e
+  }
+}
+
+/** I file del core della PR che in cima alla PR sono identici (o assenti allo stesso modo) al ramo main. */
+async function identiciAMain(repo: string, percorsi: string[], cima: string, main: string) {
+  const uguali: string[] = []
+  for (const p of percorsi) if ((await impronta(repo, p, cima)) === (await impronta(repo, p, main))) uguali.push(p)
+  return uguali
+}
+
 async function principale() {
   const repo = process.env.GITHUB_REPOSITORY!
   const evento = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, 'utf8'))
@@ -87,7 +113,9 @@ async function principale() {
   if (pr.state !== 'open') return console.log('PR chiusa: niente da fare.')
   const confini = JSON.parse(readFileSync('core.json', 'utf8'))
   const file = await tutte(`/repos/${repo}/pulls/${numero}/files`)
-  const esito = giudica({ confini, file, descrizione: pr.body ?? '', versione: pr.head.sha })
+  const main = (await gh(`/repos/${repo}/branches/${encodeURIComponent(evento.repository.default_branch)}`)).commit.sha
+  const ugualiAMain = await identiciAMain(repo, percorsiCore(file, confini), pr.head.sha, main)
+  const esito = giudica({ confini, file, descrizione: pr.body ?? '', versione: pr.head.sha, ugualiAMain })
   console.log(JSON.stringify(esito, null, 2))
   await gh(`/repos/${repo}/statuses/${pr.head.sha}`, {
     method: 'POST',
