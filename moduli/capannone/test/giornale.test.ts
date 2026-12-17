@@ -153,6 +153,23 @@ test('travaso delle righe nuove all\'archivio: letture, conoscenze, annulli e ri
   g.chiudi()
 })
 
+test('letture leggere: stessi fatti di leggi() senza dati, poi interi solo quelli scelti', () => {
+  const g = new Giornale(':memory:')
+  const scritti = g.scriviTanti(Array.from({ length: 30 }, (_, i) => base({ quando: i * 15, chi: [`P-${i % 3}`], a: [`P-${(i + 1) % 3}`], testimoni: [], dati: { n: i } })))
+  g.annulla(scritti[3].codice, 'prova')
+  g.travasa()
+  g.scriviTanti([base({ quando: 1000, chi: ['P-0'], a: ['P-1'], testimoni: ['P-2'] })])
+  for (const filtro of [{ persona: 'P-0' }, { persona: 'P-0', ruolo: 'chi' as const }, { persona: 'P-1', dal: 100, al: 300 }, { persona: 'P-2', limite: 4 }]) {
+    const interi = g.leggi(filtro), leggeri = g.leggeri(filtro)
+    assert.deepEqual(leggeri.map((f) => f.codice), interi.map((f) => f.codice))
+    assert.deepEqual(leggeri.map(({ codice, chi, a, testimoni, quando }) => ({ codice, chi, a, testimoni, quando })), interi.map(({ codice, chi, a, testimoni, quando }) => ({ codice, chi, a, testimoni, quando })))
+  }
+  const scelti = g.leggeri({ persona: 'P-0' }).filter((_, i) => i % 2 === 0).map((f) => f.codice)
+  assert.deepEqual(g.fatti([...scelti, 'FT-99999']).map((f) => f.codice), scelti)
+  assert.equal(g.fatti([scritti[5].codice])[0].dati.n, 5)
+  g.chiudi()
+})
+
 test('il file del giornale resta: si riapre con gli stessi fatti', () => {
   const file = fileDelGiornale(radice, 'riapri')
   const g = new Giornale(file)
