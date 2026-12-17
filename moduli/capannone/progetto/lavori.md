@@ -8,7 +8,7 @@
 | Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | superato sul pc2, SSD (giorno 424 ms, mese 12,7 s) | superato (1° giro, PR 154) | attende il giro «tutto insieme» |
 | Personaggi e relazioni | decise (domande 3, 4, 7 risposte da Nico il 13/12) | superato | superato (sonde verdi, 50 e 500 PNG) | container ok, pc2 da fare | — | — |
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
-| Crescita dei PNG | decise in gran parte | — | — | — | — | — |
+| Crescita dei PNG | decise (11/12, scatti pronti 17/12) | superato | superato (un anno a 50 e 500 PNG, sonde verdi) | container ok, pc2 da fare | — | — |
 | Mestieri e apprendimento | decise (11/12; mercante 17/12; tarature aperte) | superato | superato (sonde verdi, 500 PNG 30 giorni, 5.000 PNG 1 giorno) | container ok (mese 1,6 s), pc2 da fare | — | — |
 | Mercato | Spento e Semplice decisi; scorte spente di base (Mercato 3/3 aperta); Realistico fuori | superato | superato (sonde verdi, 30 giorni) | container ok (mese 4,6 s), pc2 da fare | — | — |
 | Routine dei PNG | in attesa (recite D1-D3) | — | — | — | — | — |

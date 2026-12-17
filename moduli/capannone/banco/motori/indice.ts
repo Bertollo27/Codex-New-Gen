@@ -1,5 +1,6 @@
 // I motori iscritti al banco, in ordine di giro. Ogni motore nuovo del capannone si aggiunge qui.
 import type { MotoreBanco } from '../motore.ts'
+import { motoreCrescita } from './crescita.ts'
 import { motoreGiornale } from './giornale.ts'
 import { motoreMercato } from './mercato.ts'
 import { motoreMestieri } from './mestieri.ts'
@@ -10,6 +11,7 @@ export const MOTORI: Record<string, () => MotoreBanco> = {
   vuoto: motoreVuoto,
   giornale: motoreGiornale,
   relazioni: motoreRelazioni,
+  crescita: motoreCrescita,
   mercato: motoreMercato,
   mestieri: motoreMestieri,
 }

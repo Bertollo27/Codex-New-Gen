@@ -433,6 +433,11 @@ export class Mestieri {
       const sc = 1 - totale / num(d.listino, 1)
       qualita = 50 + sc * 100 * num(r['mercante.sconto'], 1)
       perche.push(`acquisto con sconto del ${Math.round(sc * 100)}%`)
+    } else if (quantita < 0 && num(d.listino, 0) > 0 && Number.isFinite(totale)) {
+      // vendita di pezzi non comprati al mercato: conta quanto ha strappato sopra il prezzo di base
+      const sc = totale / num(d.listino, 1) - 1
+      qualita = 50 + sc * 100 * num(r['mercante.sconto'], 1)
+      perche.push(`vendita a ${Math.round(sc * 100)}% sopra il prezzo di base`)
     } else perche.push(quantita < 0 ? 'vendita' : 'acquisto')
     const l: DatiLavoro = { mestiere, ore: num(r['mercante.orePerScambio'], 1), qualita: Math.max(0, Math.min(100, Math.round(qualita))) }
     if (quantita < 0 && num(d.rarita, 0) > 0) l.rarita = Math.min(4, Math.round(num(d.rarita, 0)))

@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { chiama } from '../../../server/porta.ts'
 import { Giornale } from '../motori/giornale/giornale.ts'
 import { Mercato } from '../motori/mercato/mercato.ts'
-import { contoScambio, fattorePrezzo, scortaAdesso, scortaNormale, segnoDi, valuta } from '../motori/mercato/calcoli.ts'
+import { contoScambio, fattorePrezzo, scortaAdesso, scortaNormale, segnoDi, valuta, vantaggioMercante } from '../motori/mercato/calcoli.ts'
 import { motoreMercato } from '../banco/motori/mercato.ts'
 import { SCALE } from '../banco/scenario.ts'
 import { gira } from '../banco/giro.ts'
@@ -136,6 +136,57 @@ test('scorte accese: comprare toglie pezzi e alza il prezzo, l\'Annulla li rimet
   assert.equal(w.m.offerta(w.citta, 'M-1', 0).scorta!.scorta, 5)
   assert.equal(w.g.errori().length, 0)
   w.m.chiudi(); w.g.chiudi()
+})
+
+test('il mercante guadagna fra luoghi, non nello stesso mercato; il grado dà sconti e quota più alta (Nico 17/12)', () => {
+  assert.deepEqual(vantaggioMercante({}, 0), { sconto: 0, quota: 0.5 })
+  assert.deepEqual(vantaggioMercante({}, -1), { sconto: 0, quota: 0.5 }, 'senza il mestiere')
+  assert.deepEqual(vantaggioMercante({}, 2), { sconto: 0.1, quota: 0.7 })
+  assert.deepEqual(vantaggioMercante({}, 4), { sconto: 0.2, quota: 0.9 }, 'Gran Maestro: i tetti')
+  const w = mondo('mercante')
+  w.profilo('mercato', 'mercato-semplice')
+  const g = (x: number) => ({ genere: 'mestiere-grado', chi: ['png-7'], quando: x, origine: 'motore' as const, da: 'mestieri', dati: { mestiere: 'mercante', grado: x } })
+  // stesso mercato: comprare e rivendere subito non rende, nemmeno a un buon grado
+  w.g.scrivi(g(2))
+  const c = w.m.scambia({ luogo: w.borgo, merce: 'M-2', quantita: 20, chi: ['png-7'], quando: 0, origine: 'gioco' })
+  const v = w.m.scambia({ luogo: w.borgo, merce: 'M-2', quantita: -10, chi: ['png-7'], quando: 0, origine: 'gioco' })
+  assert.deepEqual([c.grado, c.sconto, v.quota], [2, 0.1, 0.7])
+  assert.ok(v.totale < c.totale / 2, 'nello stesso mercato si perde')
+  const fv = w.g.fatto(v.fatto)!
+  assert.ok(Number(fv.dati.guadagno) < 0 && fv.dati.pezziPropri === 10, 'il fatto dice quanto ha perso')
+  const fc = w.g.fatto(c.fatto)!
+  assert.deepEqual([fc.dati.rarita, fc.dati.listino], [0, Math.round((c.totale / 0.9) * 100) / 100], 'a prezzo pieno, senza lo sconto del 10%')
+  assert.equal(fv.dati.listino, Math.round((v.totale / 0.7) * 0.5 * 100) / 100, 'vendendo: con la quota di base')
+  // fra luoghi: il ferro abbonda nel borgo e scarseggia nella città
+  const venduto = w.m.scambia({ luogo: w.citta, merce: 'M-2', quantita: -10, chi: ['png-7'], quando: 0, origine: 'gioco' })
+  assert.ok(venduto.totale > c.totale / 2, `guadagno: comprato ${c.totale / 2}, venduto ${venduto.totale}`)
+  const fg = w.g.fatto(venduto.fatto)!
+  assert.equal(fg.dati.costo, Math.round((c.totale / 2) * 100) / 100)
+  assert.ok(Number(fg.dati.guadagno) > 0, 'il fatto dice quanto ha guadagnato')
+  assert.deepEqual(w.m.magazzino('png-7'), [], 'venduto tutto')
+  w.g.annulla(venduto.fatto, 'prova')
+  assert.equal(w.m.magazzino('png-7')[0].pezzi, 10, 'l\'Annulla rimette i pezzi nel magazzino')
+  const principiante = w.m.scambia({ luogo: w.citta, merce: 'M-2', quantita: -10, chi: ['png-8'], quando: 0, origine: 'gioco' })
+  assert.ok(principiante.totale < venduto.totale, 'chi non è mercante prende meno')
+  // l'Annulla del fatto di grado riporta al grado di prima
+  const su = w.g.scrivi(g(4))
+  assert.equal(w.m.gradoDi('png-7', 'mercante'), 4)
+  w.g.annulla(su.codice, 'sbagliato')
+  assert.equal(w.m.gradoDi('png-7', 'mercante'), 2)
+  chiama(ctx, 'motore.profilo', { campagna: 'mercante', motore: 'mercato', blocco: 'mercante', profilo: 'mercante-nessuno' })
+  assert.equal(w.m.scambia({ luogo: w.citta, merce: 'M-2', quantita: -1, chi: ['png-7'], quando: 0, origine: 'gioco' }).quota, 0.5)
+  assert.equal(w.g.errori().length, 0)
+  w.m.chiudi(); w.g.chiudi()
+})
+
+test('il grado si può leggere da fuori: il motore dei mestieri sostituisce la lettura', () => {
+  const campagna = 'grado-da-fuori'
+  const luogo = chiama<{ codice: string }>(ctx, 'entita.crea', { campagna, tipo: 'luogo', nome: 'Porto' }).codice
+  const g = new Giornale(':memory:')
+  const m = new Mercato(ctx, campagna, g, ':memory:', (p) => (p === 'png-1' ? 2 : 0))
+  m.listino([merce({ grado: 0 })])
+  assert.equal(m.scambia({ luogo, merce: 'M-1', quantita: 1, chi: ['png-1'], quando: 0, origine: 'gioco' }).totale, 13.5)
+  m.chiudi(); g.chiudi()
 })
 
 test('un fatto «scambio» senza merce o luogo finisce negli errori, non ferma chi scrive', () => {
