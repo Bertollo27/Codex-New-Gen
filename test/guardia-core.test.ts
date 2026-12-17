@@ -70,3 +70,14 @@ test('passaporto (VibeRight, 17/12): senza il riquadro o con una voce non verde,
   assert.equal(giudica({ ...base, file: core, descrizione: riquadro({}, passaporto({ Lunghezza: 'eccezione approvata da Nico, card del 17/12' })) }).stato, 'success')
   assert.equal(giudica({ ...base, file: [f('client/src/App.tsx')], descrizione: '' }).stato, 'success', 'fuori dal core il passaporto non serve')
 })
+
+test('riallineamento (17/12): file del core identici a main passano senza riquadro; uno diverso no', () => {
+  const file = [f('server/avvio.ts'), f('condiviso/tipi.ts'), f('client/src/simulazioni/x.ts')]
+  const tutti = giudica({ ...base, file, descrizione: '', ugualiAMain: ['server/avvio.ts', 'condiviso/tipi.ts'] })
+  assert.equal(tutti.stato, 'success')
+  assert.match(tutti.descrizione, /Riallineamento/)
+  const uno = giudica({ ...base, file, descrizione: '', ugualiAMain: ['server/avvio.ts'] })
+  assert.equal(uno.stato, 'failure')
+  assert.deepEqual(uno.core, ['condiviso/tipi.ts'])
+  assert.equal(giudica({ ...base, file: [{ filename: 'docs/x.ts', status: 'renamed', previous_filename: 'server/x.ts' }], descrizione: '', ugualiAMain: [] }).stato, 'failure')
+})

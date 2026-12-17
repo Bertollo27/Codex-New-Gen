@@ -24,6 +24,8 @@ Il codice in prova **usa** il core, cioè chiama le sue azioni dal catalogo e le
   modello e debito di prima in `docs/schede/passaporto.md`.
 - **Mai mescolare**: una PR che tocca il core e cambia anche file in `client/src/simulazioni/` viene bloccata. Si
   può solo cancellare la simulazione quando il suo processo entra nel back.
+- **Riallineamento** (17/12/2026): un file del core identico a quello di `main` non è una modifica nuova (è core già
+  approvato che arriva su un ramo di distretto o cantiere): la guardia lo lascia passare senza riquadro.
 - Lo script della guardia e `core.json` si prendono sempre dal ramo `main`, quindi una PR non può spostare i confini
   né cambiare il giudizio. Cambiare il flusso stesso in `.github/` è una modifica al core.
 - La guardia non può verificare da sola la conferma, che vive in chat: ferma le modifiche fatte per sbaglio o saltando
