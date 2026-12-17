@@ -10,7 +10,7 @@
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
 | Crescita dei PNG | decise in gran parte | — | — | — | — | — |
 | Mestieri e apprendimento | decise (tarature aperte) | — | — | — | — | — |
-| Mercato | Spento e Semplice decisi; Realistico solo schema | — | — | — | — | — |
+| Mercato | Spento e Semplice decisi; scorte spente di base (Mercato 3/3 aperta); Realistico fuori | superato | superato (sonde verdi, 30 giorni) | container ok (mese 4,6 s), pc2 da fare | — | — |
 | Routine dei PNG | in attesa (recite D1-D3) | — | — | — | — | — |
 | Politica e fazioni | idea | — | — | — | — | — |
 
