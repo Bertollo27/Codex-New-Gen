@@ -27,7 +27,6 @@ flowchart LR
     F21["F21 · Limiti dei giunti"]:::insieme
     F29["F29 · Chi c'è e cosa fa"]:::codex
     F32["F32 · Fotogrammi delle figure"]:::codex
-    F36["F36 · Figurina dipinta"]:::codex
     F41["F41 · Figure in movimento"]:::codex
   end
   subgraph X["Fuori dal cantiere (altri cantieri, distretto, core)"]
@@ -49,8 +48,7 @@ flowchart LR
   F21 -- "manichino con limiti" --> F23
   F23 -- "manichino, clip" --> F32
   F29 -- "chi e cosa fa" --> F32
-  F32 -- "fotogrammi" --> F36
-  F36 -- "figurine" --> F41
+  F32 -- "fotogrammi" --> F41
   F41 -- "figure" --> F40
   classDef utente fill:#e2a72e,stroke:#e2a72e,color:#1b1508
   classDef insieme fill:#e2a72e,stroke:#111,stroke-width:3px,color:#1b1508
@@ -69,9 +67,9 @@ flowchart LR
 | F20 | Scheda della creatura (creature) | 3 · Scheda e verifiche (cosa sa fare) | Non esiste ancora: oggi le creature hanno solo un codice in D:\NG-3D. Servirebbe come la scheda del pezzo: misura vera, scheletro, vestiti ammessi, materiali vivi, stati (in piedi, a terra, morto). | F13 (creatura accolta) | F21 (scheletro); F22 (creatura verificata) | Utente + Codex: Il Codex compila dai dati dello scheletro; l'utente completa e approva. | da fare | di massima | Creare una libreria 3D coerente di creature |
 | F21 | Limiti dei giunti (creature) | 3 · Scheda e verifiche (cosa sa fare) | I limiti anatomici veri sulle ossa, così nessun movimento piega un arto oltre il possibile. Card «applico i limiti?» in attesa; Profili matrioska: realistico, cartone, acrobata, spento. | F20 (scheletro) | F23 (manichino con limiti) | Utente + Codex: Il Codex applica i limiti; l'utente sceglie il profilo (realistico, cartone, acrobata, spento). | da fare | proposto, in attesa di Nico | Ordinare la libreria 3D di NG su D |
 | F29 | Chi c'è e cosa fa (creature) | 5 · Progetto e arredo (cosa c'è nel luogo) | Le figure nel luogo vengono dalle recite dei PNG; la libreria dà i posti d'uso dove sedersi, lavorare, dormire. | — | F32 (chi e cosa fa) | Codex: Le figure arrivano dalle recite dei PNG. | da fare | di massima | Flusso 3D (questo cantiere) |
-| F32 | Fotogrammi delle figure (creature) | 6 · Montaggio e cottura (Blender, camera 80°) | Ogni clip ripresa nelle direzioni con la stessa camera e luce del luogo, fondo trasparente. Pool di 35 clip in 4 direzioni già girato; Maschere fronte/retro, mani e piedi per la pittura. | F23 (manichino, clip); F29 (chi e cosa fa) | F36 (fotogrammi) | Codex: Il Codex riprende ogni clip in tutte le direzioni. | in corso | in prova sul pc2 | Creare una libreria 3D coerente di creature |
-| F36 | Figurina dipinta (creature) | 7 · Pittura e veli (lo stile) | La stessa pittura dello sfondo sulle figure, così non sembrano incollate. Ombra stirata calcolata al Tavolo. | F32 (fotogrammi) | F41 (figurine) | Codex: La stessa pittura dello sfondo, da sola. | da fare | proposto, in attesa di Nico | Creare una libreria 3D coerente di creature |
-| F41 | Figure in movimento (creature) | 8 · Uso (nel programma) | Le figure si muovono fra gli ostacoli, si siedono sui posti d'uso e passano dietro le cose giuste. Nella demo: A* sugli ostacoli e occlusione per pezzo. | F36 (figurine) | F40 (figure) | Codex: Le figure si muovono e si siedono da sole; il master le prende quando vuole. | da fare | di massima | Progettare le BM costruite in 3D |
+| F32 | Fotogrammi delle figure (creature) | 6 · Montaggio e cottura (Blender, camera 80°) | Ogni clip ripresa nelle direzioni con la stessa camera e luce del luogo, fondo trasparente. Pool di 35 clip in 4 direzioni già girato; Le figure si fotografano dal modello con le stesse luci della scena, senza pittura (Nico 17/12/2026). | F23 (manichino, clip); F29 (chi e cosa fa) | F41 (fotogrammi) | Codex: Il Codex riprende ogni clip in tutte le direzioni. | in corso | in prova sul pc2 | Creare una libreria 3D coerente di creature |
+| F36 | Figurina dipinta (creature) | 7 · Pittura e veli (lo stile) | La stessa pittura dello sfondo sulle figure, così non sembrano incollate. Ombra stirata calcolata al Tavolo. | F32 (fotogrammi) | F41 (figurine) | Codex: La stessa pittura dello sfondo, da sola. | tolto | tolto da Nico il 17/12/2026: figure fotografate dal modello | Creare una libreria 3D coerente di creature |
+| F41 | Figure in movimento (creature) | 8 · Uso (nel programma) | Le figure si muovono fra gli ostacoli, si siedono sui posti d'uso e passano dietro le cose giuste. Nella demo: A* sugli ostacoli e occlusione per pezzo. | F32 (fotogrammi) | F40 (figure) | Codex: Le figure si muovono e si siedono da sole; il master le prende quando vuole. | da fare | di massima | Progettare le BM costruite in 3D |
 
 ## Con chi scambia
 
