@@ -92,6 +92,17 @@ test('annullare: il fatto resta scritto ma nessuno lo conta e nessuno lo sa', ()
   g.chiudi()
 })
 
+test('conosciuti: salta gli annullati anche quando sono tanti, e mette insieme presenti e saputi dopo', () => {
+  const g = new Giornale(':memory:')
+  for (let i = 1; i <= 60; i++) g.scrivi(base({ quando: i }))
+  for (let i = 11; i <= 60; i++) g.annulla(`FT-${i}`, 'prova')
+  assert.deepEqual(g.conosciuti('P-1', 3).map((f) => f.codice), ['FT-10', 'FT-9', 'FT-8'])
+  const x = g.scrivi(base({ chi: ['P-7'], a: [], testimoni: [], quando: 5 }))
+  g.impara('P-1', x.codice, 100, 'voci')
+  assert.deepEqual(g.conosciuti('P-1', 2).map((f) => f.codice), [x.codice, 'FT-10'], 'conta quando l\'ha saputo')
+  g.chiudi()
+})
+
 test('il file del giornale resta: si riapre con gli stessi fatti', () => {
   const file = fileDelGiornale(radice, 'riapri')
   const g = new Giornale(file)

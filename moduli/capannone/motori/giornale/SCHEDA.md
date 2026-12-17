@@ -28,16 +28,18 @@ serve. Così i motori restano separati e parlano solo per fatti.
 `FT-2`… in ordine di scrittura. Un ascoltatore che sbaglia non ferma gli altri né chi scrive: l'errore resta in
 `errori()`.
 
-## Misure (container, 17/12, banco a 500 PNG, 25 fatti ogni 15 minuti, sotto carico)
+## Misure (banco a 500 PNG, 25 fatti ogni 15 minuti, sotto carico)
 
-| Giro | Scatto p95 | Giorno | Mese | File |
+| Dove | Versione | Scatto p95 | Giorno | Mese |
 |---|---|---|---|---|
-| 1 giorno | 4,4 ms | 152 ms | — | 5 MB |
-| 30 giorni | 4,6 ms | 356 ms | 10,7 s | 74 MB (con il WAL) |
+| container | prima (PR 152) | 4,6 ms | 356 ms | 10,7 s |
+| pc2, SSD | prima (PR 152) | 11,4 ms | 1037 ms (rosso) | 31,1 s (rosso), picchi fino a 1,4 s |
+| container | ottimizzata | 3,4 ms | 228 ms | 6,8 s |
 
-Il costo viene quasi tutto dalle scritture su disco (i punti di controllo del WAL): in memoria la scrittura scende a
-1 ms. Restano per il cancello «ottimizzazione», dopo la misura sul pc2: peso del file (fatti lievi che sbiadiscono e si
-riassumono), lettura per persona e luogo, conoscenze di massa (un luogo intero che sa).
+Il costo è nelle scritture su disco. Ottimizzazione 1 (17/12): chi conosce un fatto perché c'era sta nella riga della
+persona (`sa`), non in una seconda tabella; le persone del fatto stanno anche nella riga del fatto (si legge senza
+seconda ricerca); i punti di controllo del WAL ogni 4000 pagine. Scritture dimezzate, stesso comportamento (stessa
+impronta sul banco). Restano possibili: fatti lievi che sbiadiscono e si riassumono, conoscenze di massa.
 
 ## Da decidere più avanti
 

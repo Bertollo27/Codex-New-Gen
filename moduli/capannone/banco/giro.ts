@@ -27,10 +27,12 @@ const tempi = (v: number[]): Tempi => {
   const totale = v.reduce((a, b) => a + b, 0)
   return { totale: r(totale), medio: r(totale / v.length), p95: r(o[Math.min(o.length - 1, Math.floor(o.length * 0.95))]), massimo: r(o.at(-1)!) }
 }
+/** Il peso su disco della prova: file della campagna e file del capannone (giornale e motori in prova), WAL compreso. */
 function peso(dati: string, campagna: string): number {
-  const f = join(dati, 'campagne', `${campagna}.codex`)
   let b = 0
-  for (const x of [f, `${f}-wal`]) { try { b += statSync(x).size } catch { /* il file -wal c'è solo a volte */ } }
+  for (const f of [join(dati, 'campagne', `${campagna}.codex`), join(dati, 'capannone', `${campagna}.db`)]) {
+    for (const x of [f, `${f}-wal`]) { try { b += statSync(x).size } catch { /* il file -wal (o del capannone) c'è solo a volte */ } }
+  }
   return Math.round(b / 1024)
 }
 
