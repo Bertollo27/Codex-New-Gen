@@ -9,6 +9,9 @@ import { dirname, join } from 'node:path'
 import { DatabaseSync, type StatementSync } from 'node:sqlite'
 import type { Fatto, FattoNuovo, FiltroFatti, Fonte, Gravita, Origine } from '../../forme/fatti.ts'
 
+/** Come il giornale scarica il WAL sul file (per le prove sul pc2): ogni quante pagine, o a ogni scrittura. */
+export interface OpzioniGiornale { walPagine?: number; checkpointOgniScrittura?: boolean }
+
 export type Cosa = 'scritto' | 'annullato'
 export type Ascoltatore = (f: Fatto, cosa: Cosa) => void
 export interface ErroreAscolto { chi: string; fatto: string; errore: string }
@@ -60,11 +63,14 @@ export class Giornale {
   private q: Record<string, StatementSync>
 
   /** Apre (o crea) il giornale nel file indicato; «:memory:» per un giornale che non resta. */
-  constructor(file: string) {
+  private opzioni: OpzioniGiornale
+
+  constructor(file: string, opzioni: OpzioniGiornale = {}) {
+    this.opzioni = opzioni
     if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
     this.db = new DatabaseSync(file)
     this.db.exec(`
-      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = 4000;
+      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = ${Math.max(0, Math.floor(opzioni.walPagine ?? 4000))};
       CREATE TABLE IF NOT EXISTS fatti (id INTEGER PRIMARY KEY AUTOINCREMENT, genere TEXT NOT NULL, quando INTEGER NOT NULL, dove TEXT,
         gravita TEXT, segreto INTEGER NOT NULL, origine TEXT NOT NULL, da TEXT NOT NULL, dati TEXT NOT NULL,
         persone TEXT NOT NULL, annullato INTEGER NOT NULL DEFAULT 0, motivo TEXT);
@@ -139,6 +145,7 @@ export class Giornale {
       this.db.exec('ROLLBACK')
       throw e
     }
+    if (this.opzioni.checkpointOgniScrittura) this.db.exec('PRAGMA wal_checkpoint(PASSIVE)')
     this.versione++
     for (const f of scritti) this.annuncia(f, 'scritto')
     return scritti
