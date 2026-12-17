@@ -1,8 +1,6 @@
 {
   "spiegazione": "Debito del passaporto congelato il 17/12/2026 (test/passaporto.test.ts): può solo scendere. Si toglie una voce quando il pezzo si rifinisce, mai se ne aggiunge una.",
-  "lunghi": {
-    "condiviso/tipi.ts": 420
-  },
+  "lunghi": {},
   "ingoiati": {
     "server/accoglienza/porta.ts": 2,
     "server/centralino/librerie.ts": 1,
@@ -18,29 +16,11 @@
     "server/sistema/aggiorna.ts": 1
   },
   "morti": [
-    "condiviso/tipi.ts#AcquaBM",
-    "condiviso/tipi.ts#AperturaBM",
     "condiviso/tipi.ts#Correzione",
-    "condiviso/tipi.ts#EdificioBM",
     "condiviso/tipi.ts#EsclusioneMateriale",
     "condiviso/tipi.ts#FormaSigillo",
-    "condiviso/tipi.ts#IsolaBM",
-    "condiviso/tipi.ts#MuroBM",
-    "condiviso/tipi.ts#NaturaBM",
-    "condiviso/tipi.ts#OrigineBM",
     "condiviso/tipi.ts#PezzoStrumento",
-    "condiviso/tipi.ts#PiantaBM",
-    "condiviso/tipi.ts#PortaBM",
-    "condiviso/tipi.ts#PresetBM",
-    "condiviso/tipi.ts#ProgettoBM",
-    "condiviso/tipi.ts#PuntoM",
     "condiviso/tipi.ts#RigaDirettore",
-    "condiviso/tipi.ts#StanzaBM",
-    "condiviso/tipi.ts#StradaBM",
-    "condiviso/tipi.ts#TipoZonaBM",
-    "condiviso/tipi.ts#TorreBM",
-    "condiviso/tipi.ts#VoceZonaBM",
-    "condiviso/tipi.ts#ZonaBM",
     "server/accoglienza/porta.ts#catalogoGiocatore",
     "server/accoglienza/porta.ts#eseguiGiocatore",
     "server/centralino/centralino.ts#SPINE",

@@ -1,6 +1,7 @@
+// FORME PROVVISORIE (regola CA11, Nico 17/12/2026: restano nel distretto finché il processo non passa nel back).
 // Le forme dell'editor del Luogo (battle map dettagliata; distretto Mappe, cantiere Luogo, passi F10-F13; demo approvata
 // da Nico il 17/12/2026): quello che la pagina riceve dalle azioni mappe.luogo.* e quello che manda.
-import type { LivelloMatrioska, PuntoM } from './tipi.ts'
+import type { LivelloMatrioska, PuntoM } from '../../../condiviso/tipi.ts'
 
 /** Che cosa è un elemento della pianta di un luogo. Una casella = 1,5 m; coordinate in caselle dall'angolo in alto a sinistra. */
 export type CosaLuogo = 'terreno' | 'stanza' | 'muro' | 'porta' | 'passaggio' | 'oggetto' | 'luce' | 'nota'

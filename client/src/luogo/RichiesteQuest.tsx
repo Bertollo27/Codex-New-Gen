@@ -2,7 +2,7 @@
 // delle quest chiedono a questo luogo, diviso in Da posare, Incongrue, Dubbi e Posate. Mostra e manda azioni.
 
 import { Nota } from '../Guida.tsx'
-import type { LuogoBM, RichiestaLuogo } from '../../../condiviso/luogo.ts'
+import type { LuogoBM, RichiestaLuogo } from '../../../moduli/mappe/forme/luogo.ts'
 import type { Scelta } from './EditorLuogo.tsx'
 
 const GRUPPI: [RichiestaLuogo['stato'], string, string][] = [['posare', 'Da posare', 'Da posare'], ['incongrua', 'Incongrue', 'Incongrua'], ['dubbio', 'Dubbi', 'Dubbio'], ['posata', 'Posate', 'Posata']]

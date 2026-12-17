@@ -1,0 +1,31 @@
+{
+  "spiegazione": "Forme di condiviso/ che il back non usa, ammesse il 17/12/2026 (test/forme.test.ts, regola CA11): contratti dell'interfaccia già approvati e debito da rifinire. L'elenco può solo diminuire: una forma nuova per una pagina in prova va in moduli/<distretto>/forme/.",
+  "forme": [
+    "condiviso/attesa.ts#Attesa",
+    "condiviso/tipi.ts#Bolla",
+    "condiviso/tipi.ts#Candidato",
+    "condiviso/tipi.ts#CartaPrep",
+    "condiviso/tipi.ts#ContestoPetali",
+    "condiviso/tipi.ts#Correzione",
+    "condiviso/tipi.ts#FasePassaggio",
+    "condiviso/tipi.ts#FormaRaggiere",
+    "condiviso/tipi.ts#FormaSigillo",
+    "condiviso/tipi.ts#Fuoco",
+    "condiviso/tipi.ts#Importo",
+    "condiviso/tipi.ts#LegameBolle",
+    "condiviso/tipi.ts#LibreriaImporto",
+    "condiviso/tipi.ts#LivelloMatrioska",
+    "condiviso/tipi.ts#MondoBolle",
+    "condiviso/tipi.ts#Navigazione",
+    "condiviso/tipi.ts#NotaProva",
+    "condiviso/tipi.ts#Pagina",
+    "condiviso/tipi.ts#Preparazione",
+    "condiviso/tipi.ts#ProvaStrumento",
+    "condiviso/tipi.ts#PuntoM",
+    "condiviso/tipi.ts#SchedaVariante",
+    "condiviso/tipi.ts#TagProposto",
+    "condiviso/tipi.ts#Tool",
+    "condiviso/tipi.ts#VoceCensimento",
+    "condiviso/tipi.ts#VoceNavigazione"
+  ]
+}

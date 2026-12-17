@@ -33,6 +33,11 @@ https://claude.ai/artifact/G2iiey9a1m6VX32SuHC7fU.
 - **Eventi**: `server/nucleo/eventi.ts` (`dichiaraEvento`, `ascolta`). Primo evento: `tempo.stagione.cambiata`
   (`{ chi, da, a, minuti }`, `chi` vuoto = il mondo).
 - **Prefissi**: elenco unico `condiviso/prefissi.json`; un prefisso entra lì prima di essere usato.
+- **Forme provvisorie** (regola CA11, Nico 17/12/2026): le forme dei dati di una pagina in prova stanno in
+  `moduli/<distretto>/forme/` (solo tipi), e pagine e simulazioni le usano con `import type`. Entrano in `condiviso/`
+  (core) una volta sola, rifinite, quando la pagina è approvata e il processo passa nel back: solo allora c'è la card
+  del core. `test/forme.test.ts` blocca le forme di `condiviso/` che il back non usa (eccezioni di prima in
+  `test/forme-condiviso.json`, solo in discesa) e il core che importa dalle forme dei distretti.
 - Valgono anche nei cantieri: programmi esterni dal centralino col manifesto, cambi nel registro del nucleo con
   Annulla, regole iscritte al nucleo dei motori, parole di stato dalla scheda delle variabili, nessun gioco nel motore.
 
