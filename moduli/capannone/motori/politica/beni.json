@@ -1,0 +1,23 @@
+{
+  "_nota": "Catalogo di partenza dei beni delle fazioni (tappa 6, provvisorio: da rifinire con Nico; un pacchetto o una campagna lo sostituiscono). resa = oro a settimana senza mercato; con il mercato la resa è pezzi × prezzo del luogo × margine. spesa = oro a settimana per tenerlo. attitudini = chi lo compra più volentieri.",
+  "beni": [
+    { "id": "campi", "nome": "Campi", "genere": "produttivo", "costo": 120, "resa": 10, "spesa": 2, "merce": "grano", "pezzi": 40, "attitudini": ["prudente", "devota", "generosa"] },
+    { "id": "pascoli", "nome": "Pascoli", "genere": "produttivo", "costo": 110, "resa": 9, "spesa": 2, "merce": "lana", "pezzi": 20, "attitudini": ["prudente", "generosa"] },
+    { "id": "vigna", "nome": "Vigna", "genere": "produttivo", "costo": 160, "resa": 13, "spesa": 3, "merce": "vino", "pezzi": 25, "attitudini": ["mercantile", "devota"] },
+    { "id": "bosco", "nome": "Bosco da taglio", "genere": "produttivo", "costo": 100, "resa": 8, "spesa": 1, "merce": "legname", "pezzi": 30, "attitudini": ["prudente", "marziale"] },
+    { "id": "cava", "nome": "Cava di pietra", "genere": "produttivo", "costo": 180, "resa": 14, "spesa": 4, "merce": "pietra", "pezzi": 30, "attitudini": ["ambiziosa", "prudente"] },
+    { "id": "miniera", "nome": "Miniera", "genere": "produttivo", "costo": 400, "resa": 34, "spesa": 10, "merce": "ferro", "pezzi": 20, "attitudini": ["ambiziosa", "marziale", "spietata"] },
+    { "id": "peschiera", "nome": "Peschiera", "genere": "produttivo", "costo": 90, "resa": 7, "spesa": 1, "merce": "pesce", "pezzi": 30, "attitudini": ["prudente", "generosa"] },
+    { "id": "mulino", "nome": "Mulino", "genere": "produttivo", "costo": 200, "resa": 16, "spesa": 4, "merce": "farina", "pezzi": 40, "attitudini": ["prudente", "mercantile"] },
+    { "id": "fucina", "nome": "Fucina", "genere": "produttivo", "costo": 220, "resa": 17, "spesa": 5, "merce": "attrezzi", "pezzi": 10, "attitudini": ["marziale", "ambiziosa"] },
+    { "id": "birrificio", "nome": "Birrificio", "genere": "produttivo", "costo": 150, "resa": 12, "spesa": 3, "merce": "birra", "pezzi": 30, "attitudini": ["generosa", "mercantile"] },
+    { "id": "bottega", "nome": "Bottega", "genere": "commerciale", "costo": 130, "resa": 11, "spesa": 2, "attitudini": ["mercantile", "prudente"] },
+    { "id": "fondaco", "nome": "Fondaco", "genere": "commerciale", "costo": 260, "resa": 22, "spesa": 5, "attitudini": ["mercantile", "ambiziosa"] },
+    { "id": "locanda", "nome": "Locanda", "genere": "commerciale", "costo": 140, "resa": 11, "spesa": 3, "attitudini": ["generosa", "intrigante"] },
+    { "id": "nave", "nome": "Nave mercantile", "genere": "commerciale", "costo": 380, "resa": 32, "spesa": 9, "attitudini": ["mercantile", "ambiziosa"] },
+    { "id": "banco", "nome": "Banco di cambio", "genere": "commerciale", "costo": 450, "resa": 36, "spesa": 8, "attitudini": ["mercantile", "intrigante"] },
+    { "id": "pedaggio", "nome": "Diritto di pedaggio", "genere": "commerciale", "costo": 240, "resa": 19, "spesa": 2, "controllo": true, "attitudini": ["ambiziosa", "spietata"] },
+    { "id": "mercato", "nome": "Diritti di mercato", "genere": "commerciale", "costo": 300, "resa": 24, "spesa": 3, "controllo": true, "attitudini": ["mercantile", "ambiziosa"] },
+    { "id": "bisca", "nome": "Bisca", "genere": "commerciale", "costo": 160, "resa": 15, "spesa": 4, "attitudini": ["intrigante", "spietata"] }
+  ]
+}

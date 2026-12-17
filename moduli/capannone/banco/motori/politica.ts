@@ -1,4 +1,4 @@
-// LA POLITICA SUL BANCO (tappe 1-5, con l'influenza sulle aree e le mosse a settimana: fazioni, membri, governi e successioni, casate). Dallo scenario nascono il governo
+// LA POLITICA SUL BANCO (tappe 1-6, con l'influenza sulle aree, le mosse e il bilancio di beni ed eserciti a settimana: fazioni, membri, governi e successioni, casate). Dallo scenario nascono il governo
 // del villaggio, una gilda per mestiere, le casate (generate dal motore con le famiglie più grandi, avi compresi) e una
 // banda segreta, coi ranghi tirati dal seme. Ogni settimana un matrimonio fra due casate, ogni giorno un avo aperto.
 // I fatti fra persone li scrive il paese di prova (banco/motori/paese.ts, il carico comune) sul giornale condiviso del
@@ -18,6 +18,7 @@ import { Governi } from '../../motori/politica/governi.ts'
 import { Casate } from '../../motori/politica/casate.ts'
 import { Influenza } from '../../motori/politica/influenza.ts'
 import { Mosse } from '../../motori/politica/mosse.ts'
+import { Patrimoni } from '../../motori/politica/patrimoni.ts'
 import { gradinoDi } from '../../motori/relazioni/relazioni.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { FIRMA_PAESE } from './paese.ts'
@@ -26,7 +27,7 @@ import { dado, figlio, impronta, type Dado } from '../seme.ts'
 /** La firma dei fatti che scrive il banco della politica (il suo carico, contato a parte da quello del paese). */
 const FIRMA = 'banco-politica'
 /** Le firme del motore politico e del suo banco: il suo lavoro, senza il paese né gli altri motori del giro. */
-const FIRME = [FIRMA, 'politica', 'politica-governi', 'politica-casate', 'politica-stime', 'politica-influenza', 'politica-mosse']
+const FIRME = [FIRMA, 'politica', 'politica-governi', 'politica-casate', 'politica-stime', 'politica-influenza', 'politica-mosse', 'politica-patrimoni']
 
 /** Le parole di un pacchetto di prova (solo banco): titoli dal più alto, nomi. */
 const PAROLE = {
@@ -42,6 +43,8 @@ export function motorePolitica(): MotoreBanco {
   let cs: Casate | null = null
   let inf: Influenza | null = null
   let mo: Mosse | null = null
+  let pa: Patrimoni | null = null
+  const conti = { arruolati: 0, disertori: 0, comprati: 0, venduti: 0 }
   const esiti: Record<string, number> = {}
   let ultimoSpostamento: string | null = null
   const AREE = ['A-VILLAGGIO', 'A-Q1', 'A-Q2', 'A-Q3', 'A-Q4']
@@ -137,7 +140,14 @@ export function motorePolitica(): MotoreBanco {
       // l'influenza di partenza: il consiglio governa il villaggio (quartieri ereditati), la casata del feudo il feudo
       inf.semina('A-VILLAGGIO', pol().fazioni().filter((f) => f.codice !== 'FZ-GOV').map((f) => ({ fazione: f.codice })).concat([{ fazione: 'FZ-GOV', governa: true } as { fazione: string; governa?: boolean }]), 0, seme, 'banco')
       inf.semina(`feudo-${feudo}`, [{ fazione: feudo, governa: true }, { fazione: 'FZ-BANDA' }], 0, seme, 'banco')
-      mo = new Mosse(p, { influenza: inf, governi: gv!, seme, aree: () => [...AREE, `feudo-${feudo}`] })
+      // beni ed eserciti (tappa 6): gli abitanti stanno nel villaggio (i quartieri ereditano l'influenza, non si contano
+      // due volte) e nel feudo; le mosse leggono ricchezza e forza da oro e soldati
+      const aree = () => [...AREE, `feudo-${feudo}`]
+      const abitanti = (a: string) => (a === 'A-VILLAGGIO' ? persone.length : a.startsWith('feudo-') ? 100 : 0)
+      pa = new Patrimoni(p, { influenza: inf, governi: gv!, seme, aree, abitanti, attitudini: (f) => mo!.attitudini(f) })
+      mo = new Mosse(p, { influenza: inf, governi: gv!, seme, aree, risorse: (f, r) => pa!.valore(f, r) })
+      pa.semina(0, 'banco')
+      for (const k of Object.keys(conti) as (keyof typeof conti)[]) conti[k] = 0
       for (const k of Object.keys(esiti)) delete esiti[k]
     },
     scatto(_ctx, s) {
@@ -184,6 +194,8 @@ export function motorePolitica(): MotoreBanco {
       }
       // le mosse della settimana (il motore controlla da sé se la settimana è cambiata)
       const sett = mo!.settimana(s.a)
+      const bil = pa!.settimana(s.a)
+      if (bil) { conti.arruolati += bil.arruolati; conti.disertori += bil.disertori; conti.comprati += bil.comprati; conti.venduti += bil.venduti }
       if (sett) for (const m of mo!.fatte(s.a)) esiti[m.esito] = (esiti[m.esito] ?? 0) + 1
       // la stagione delle casate vive (il motore controlla da sé se è cambiata); i neonati hanno una chiave fissa
       const st = cc.stagione(s.a, { vivo: (x) => gv!.vivo(x), nuovaPersona: (chiave) => `N-${impronta(chiave).toString(36)}` })
@@ -315,6 +327,17 @@ export function motorePolitica(): MotoreBanco {
         for (const f of pol().fazioni()) for (const r of ['ricchezza', 'forza'] as const) { const v = mo!.risorsa(f.codice, r); if (v < 0 || v > 100) return `${f.codice}: ${r} ${v}` }
         return null
       } },
+      { id: 'patrimoni-coerenti', famiglia: 'confini', controlla: () => {
+        for (const f of pol().fazioni()) {
+          const s = pa!.soldati(f.codice), ab = pa!.abitantiDi(f.codice)
+          if (s < 0 || !Number.isFinite(pa!.oro(f.codice))) return `${f.codice}: ${s} soldati, ${pa!.oro(f.codice)} oro`
+          // il tetto naturale: il mantenimento esponenziale non lascia superare un quinto degli abitanti tenuti
+          if (s > ab * 0.2) return `${f.codice}: ${s} soldati su ${ab} abitanti`
+          const b = pa!.bilancio(f.codice)
+          if (b && b.netto !== b.entrate - b.spese - b.mantenimento) return `${f.codice}: bilancio che non torna`
+        }
+        return null
+      } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
         const e = g!.errori()
         return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
@@ -325,6 +348,7 @@ export function motorePolitica(): MotoreBanco {
       const righe = pp.fazioni().map((f) => `${f.codice}:${pp.membri(f.codice).map((m) => `${m.persona}=${m.rango}`).join(',')}:${persone.slice(0, 5).map((x) => pp.stimaVerso(f.codice, x, adesso).punti).join(',')}`)
       for (const c of cs!.casate()) righe.push(`${c.codice}:${c.nome}:${c.titolo}:${cs!.albero(c.codice).map((r) => `${r.persona}@${r.nato}`).join(',')}`)
       for (const a of AREE) righe.push(`${a}:${inf!.influenze(a).map((x) => `${x.fazione}=${x.valore}`).join(',')}`)
+      for (const f of pp.fazioni()) righe.push(`${f.codice}:${pa!.oro(f.codice)}:${pa!.soldati(f.codice)}:${pa!.beni(f.codice).map((b) => b.tipo).join(',')}`)
       for (const a of gv!.aree()) righe.push(`${a}:${gv!.governo(a)!.fazione}:${gv!.cariche(a).map((t) => `${t.carica}=${t.persona}`).join(',')}`)
       return `${miei()}/${impronta(righe.join('|')).toString(16)}`
     },
@@ -334,8 +358,10 @@ export function motorePolitica(): MotoreBanco {
       return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length, fatti: miei() }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length },
         casate: { quante: cs!.casate().length, maggiori: cs!.casate().filter((c) => c.rilievo === 'maggiore').length, persone: cs!.casate().reduce((n, c) => n + cs!.albero(c.codice).length, 0), matrimoni, aperti, nati, vecchi, decise, aperte: cs!.proposte().length },
         controllo: { ...stati },
-        mosse: { ...esiti, fatte: mo!.fatte().length, aperte: mo!.proposte().length } }
+        mosse: { ...esiti, fatte: mo!.fatte().length, aperte: mo!.proposte().length },
+        patrimoni: { ...conti, beni: pol().fazioni().reduce((n, f) => n + pa!.beni(f.codice).length, 0), soldati: pol().fazioni().reduce((n, f) => n + pa!.soldati(f.codice), 0),
+          oro: pol().fazioni().reduce((n, f) => n + pa!.oro(f.codice), 0) } }
     },
-    fine() { mo?.chiudi(); mo = null; inf?.chiudi(); inf = null; cs?.chiudi(); cs = null; gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
+    fine() { pa?.chiudi(); pa = null; mo?.chiudi(); mo = null; inf?.chiudi(); inf = null; cs?.chiudi(); cs = null; gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
   }
 }

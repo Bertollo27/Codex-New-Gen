@@ -57,6 +57,8 @@ export interface OpzioniMosse {
   /** Le aree in cui le fazioni si muovono (dall'Atlante). */
   aree: () => string[]
   catalogo?: Catalogo
+  /** Ricchezza e forza 0-100 da oro e soldati (tappa 6, i patrimoni); senza, una partenza dal seme più gli spostamenti. */
+  risorse?: (fazione: string, r: Risorsa) => number
   da?: string
 }
 
@@ -77,8 +79,10 @@ export class Mosse {
   private nati = new Map<string, string[]>()
   private memo = new Map<string, number>()
   private smetti: () => void
+  private fonte: ((fazione: string, r: Risorsa) => number) | null
 
   constructor(politica: Politica, o: OpzioniMosse) {
+    this.fonte = o.risorse ?? null
     this.politica = politica
     this.giornale = politica.giornale
     this.catalogo = o.catalogo ?? (CATALOGO as Catalogo)
@@ -120,8 +124,9 @@ export class Mosse {
     return this.giornale.scrivi({ genere: ATTITUDINE, chi: [fazione], quando, origine, da: this.firma, dati: { attitudini: attitudini.join('|') } })
   }
 
-  /** Ricchezza o forza di una fazione, 0-100: una partenza dal seme (20-60) più gli spostamenti scritti. */
+  /** Ricchezza o forza di una fazione, 0-100: dai patrimoni se ci sono (i fatti «risorsa» li leggono loro), altrimenti una partenza dal seme (20-60) più gli spostamenti scritti. */
   risorsa(fazione: string, r: Risorsa): number {
+    if (this.fonte) return tieniIn(this.fonte(fazione, r))
     const k = `${fazione}|${r}`
     const m = this.memo.get(k)
     if (m !== undefined) return m

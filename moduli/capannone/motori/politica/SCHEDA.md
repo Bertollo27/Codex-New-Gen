@@ -180,9 +180,44 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 - **Giocatori** (7A): le mosse segrete non sono conoscenza di nessuno finché non sono scoperte; `fatte(dal)` è la
   cronaca del master, con lo spunto per il tavolo.
 
+## Tappa 6: beni ed eserciti
+
+Idea di Nico del 17/12: le casate (e ogni fazione) sviluppano beni produttivi e commerciali che rendono oro; con l'oro
+tengono un corpo armato, il cui costo cresce in modo esponenziale così che nessuna fazione soverchi gli equilibri.
+
+- **Beni** dal catalogo `beni.json` (provvisorio, da rifinire con Nico): 10 produttivi (campi, pascoli, vigna, bosco,
+  cava, miniera, peschiera, mulino, fucina, birrificio) e 8 commerciali (bottega, fondaco, locanda, nave, banco di
+  cambio, pedaggio, diritti di mercato, bisca). Ognuno ha costo, resa e spesa a settimana e le attitudini di chi lo
+  compra più volentieri; pedaggio e diritti di mercato solo dove la fazione **controlla** l'area. Un bene ripaga il suo
+  costo in 8-30 settimane.
+- **Col mercato**: se il motore ha il prezzo del luogo (`prezzo(area, merce)`), un bene produttivo rende pezzi × prezzo
+  × `patrimoni.margine` (0,3); altrimenti la resa fissa del catalogo.
+- **Esercito**: mantenimento a settimana = soldati × `costoSoldato` × e^(`k` × soldati / abitanti tenuti), con k = 20:
+  al 5% degli abitanti ogni soldato costa 2,7 volte, al 10% 7,4 volte, al 20% 54 volte. Gli abitanti tenuti sono quelli
+  delle aree pesati dall'influenza della fazione. `tetto(fazione)` dice quanti soldati pagano le entrate nette dei beni.
+- **Partenza** (`semina`): chi non ha beni ne riceve da 1 a 3 dal seme, scelti dalle attitudini, dove ha influenza; chi
+  non ha mai avuto soldati un corpo dallo 0 al 3% degli abitanti tenuti. Prima storia, lore e master (`acquista`,
+  `arruola`): chi ha già beni o soldati resta com'è. L'oro di partenza viene dal seme (50-300).
+- **Settimana** (`settimana`, una volta per settimana, tutte scelte piccole che partono da sole): per ogni fazione con un
+  capo vivo un **bilancio** segreto (entrate − spese dei beni − mantenimento). In rosso i soldati disertano
+  (`diserzione`, 20%), e se non ce ne sono si vende il bene che rende meno. Con l'oro in avanzo le fazioni marziali,
+  spietate o ambiziose arruolano fino all'1% degli abitanti a settimana, finché il mantenimento sta nelle entrate e resta
+  la riserva di 4 settimane; le altre comprano un bene. Nessuna card: non ci sono cambi grossi (Nico 2B).
+- **Mosse** (tappa 5): con i patrimoni ricchezza e forza 0-100 nascono da oro e soldati su una curva che si satura
+  (100 × (1 − e^(−oro/400)), lo stesso coi soldati su 60); gli spostamenti delle mosse diventano oro (10 a punto) e
+  soldati (2 a punto); un valore fissato dal master fissa oro o soldati.
+- **Annulla**: ogni fatto porta `dati.per` (la settimana, il bene): annullata la settimana si annulla tutto il suo
+  bilancio e la settimana non si rifà; annullato un bene si annulla anche il suo prezzo.
+- **Profili**: Fermo e Spento spengono il bilancio (`patrimoni.acceso`); i beni e i soldati scritti restano.
+- **Giocatori** (7A): bilanci, oro e soldati sono segreti; i beni sono fatti pubblici di un luogo.
+
 ## Cosa offre
 
-`new Mosse(politica, { influenza, governi?, seme, aree, catalogo? })`, poi `settimana`, `attitudini`, `imposta`, `risorsa`,
+`new Patrimoni(politica, { influenza, governi?, seme, aree, abitanti, prezzo?, attitudini?, catalogo? })`, poi `semina`, `settimana`,
+`acquista`, `cedi`, `versa`, `arruola`, `beni`, `oro`, `soldati`, `abitantiDi`, `mantenimento`, `tetto`, `entrate`, `valore`,
+`bilancio`, `chiudi`. Catalogo in `beni.json`.
+
+`new Mosse(politica, { influenza, governi?, seme, aree, catalogo?, risorse? })`, poi `settimana`, `attitudini`, `imposta`, `risorsa`,
 `fissa`, `probabilita`, `proposte`, `conferma`, `scarta`, `fatte`, `chiudi`. Catalogo in `mosse.json`.
 
 `new Influenza(politica, { padre? })`, poi `imposta`, `sposta`, `semina`, `valore`, `influenze`, `controllo`, `controlla`,
@@ -214,6 +249,7 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | container | tappa 4: influenza su 5 aree con quartieri ereditati, uno spostamento al giorno, controllo letto ogni scatto (politica 4,3 s; container carico: la base senza tappa 4 nello stesso momento 4,5 s) | 10,1 ms | 448 ms | 10,6 s |
 | container | 3° giro: le coppie già lette non rileggono il giornale (l'ascolto aggiunge i fatti nuovi), Annulla mirato, seconda lettura solo per chi ha subito fatti «al contrario» (politica 2,6-2,8 s, stessa impronta) | 1,9 ms (politica) | — | — |
 | container | tappa 5: mosse delle fazioni, una settimana ogni scatto del banco, il master decide le grosse ogni 2 giorni (77 mosse in 30 giorni) | 8,9 ms | 410 ms | 8,3 s |
+| container | tappa 6: beni ed eserciti, un bilancio a settimana per fazione (59 beni, 52 soldati in 30 giorni; politica 2,7 s, dal giorno 1° all'ultimo 97 → 106 ms) | 1,7 ms (politica) | 408 ms | 9,2 s |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).
