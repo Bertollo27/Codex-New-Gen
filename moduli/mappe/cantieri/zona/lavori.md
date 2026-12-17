@@ -9,7 +9,7 @@ Chi sta facendo cosa nel cantiere (CA6). Regole del campo e decisioni di Nico: `
 | Thread | Passi | Adesso |
 |---|---|---|
 | Progettare l'editor di zone delle BM unificate | F6, F7 | front costruito (simulazioni), prova sul pc2 |
-| Progettare l'editor di zone delle BM unificate | F19, F20, F21, F22 (sezione Dungeon) | demo approvata (17/12), si porta nel front dentro l'editor di zone |
+| Progettare l'editor di zone delle BM unificate | F19, F20, F21, F22 (sezione Dungeon) | front costruito dentro l'editor di zone («Dungeon ↓», simulazioni); forme al core nella PR 137 |
 | da assegnare | F8, F9 | ideazione |
 
 ## Riguarda questo cantiere

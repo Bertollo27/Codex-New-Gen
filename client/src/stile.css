@@ -1,27 +1,37 @@
-/* Codex New Gen: Officina chiara, Tavolo di notte. Solo aspetto: niente logica qui. */
+/* Codex New Gen: solo aspetto, niente logica qui. LO STILE VIENE DAI TOKEN (Nico 17/12/2026, docs/schede/temi.md):
+   --t-… del tema (kit/temi.css) e --a-… dell'ambiente (kit/ambienti.css). Nelle pagine niente colori scritti a mano:
+   così ogni pagina nuova segue da sola tema, ambiente e Leggero. Le variabili brevi qui sotto (--fondo, --pannello…)
+   sono solo alias dei token, per le pagine scritte prima. */
 * { box-sizing: border-box; }
 html, body, #radice { margin: 0; height: 100%; }
-body { font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+body { font: 15px/1.4 var(--t-font, system-ui), system-ui, "Segoe UI", sans-serif; background: var(--t-carta); color-scheme: var(--t-schema); }
 [hidden] { display: none !important; }
-button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linea); background: var(--pannello); color: var(--inchiostro); }
-button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento); }
+button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--t-raggio-tasto); border: 1px solid var(--t-tasto-bordo); background: var(--t-tasto); color: var(--t-tasto-ink);
+  box-shadow: var(--t-ombra-interna); transition: transform var(--t-durata-breve) var(--t-curva), background-color var(--t-durata) var(--t-curva), box-shadow var(--t-durata) var(--t-curva); }
+/* micro-interazioni dei tasti (Nico 17/12): si schiaccia al clic; il bagliore segue il puntatore (kit/movimento.ts) */
+button:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+button:not([class]):hover:not(:disabled) { background: radial-gradient(64px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--t-accento) 30%, transparent), transparent 70%), var(--t-tasto); }
+button[aria-pressed="true"] { background: var(--t-accento); color: var(--t-su-accento); border-color: var(--t-accento); }
+input, select, textarea { font: inherit; color: var(--t-inchiostro); background: var(--t-campo); border: 1px solid var(--t-linea); border-radius: var(--t-raggio-tasto); }
+:focus-visible { outline: 2px solid var(--t-accento); outline-offset: 2px; }
+h1, h2, h3 { font: var(--t-font-titolo); }
+h1 { font-size: 28px; } h2 { font-size: 22px; } h3 { font-size: 17px; }
 button:disabled { opacity: .45; cursor: default; }
 
-.ng { --fondo: #f4f1ea; --pannello: #fffdf8; --linea: #cfc5b0; --inchiostro: #2a2620; --tenue: #7a7264; --accento: #8b2a22; --su-accento: #fff;
-  height: 100%; display: flex; flex-direction: column; background: var(--fondo); color: var(--inchiostro); position: relative; }
-.ng.tavolo { --fondo: #171b26; --pannello: #222838; --linea: #3a4257; --inchiostro: #ece6d8; --tenue: #9aa0b0; --accento: #c9a24a; --su-accento: #171b26; }
+.ng { --fondo: var(--a-tinta, var(--t-carta)); --pannello: var(--t-carta); --linea: var(--t-linea); --inchiostro: var(--t-inchiostro); --tenue: var(--t-tenue); --accento: var(--t-accento); --su-accento: var(--t-su-accento);
+  height: 100%; display: flex; flex-direction: column; background: var(--a-fondo, var(--t-carta)); color: var(--inchiostro); font-family: var(--t-font); position: relative; color-scheme: var(--t-schema); }
 
-.ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--linea); background: var(--pannello); }
+.ng-testa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 26px 6px 10px; border-bottom: 1px solid var(--t-linea); background: transparent; position: relative; z-index: 13; }
 .ng-spazio { flex: 1; }
 
 .ng-tela { flex: 1; position: relative; overflow: hidden; }
 .ng-vuoto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); margin: 0; pointer-events: none; }
 
 
-.ng-ispettore { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(320px, calc(100% - 20px)); overflow: auto; background: var(--pannello); border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 10; }
+.ng-ispettore { position: absolute; right: 10px; top: 56px; bottom: 10px; width: min(320px, calc(100% - 20px)); overflow: auto; background: var(--t-pannello); border: var(--t-bordo); border-radius: var(--t-raggio); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 10; }
 .ng-ispettore header { display: flex; justify-content: space-between; align-items: center; text-transform: capitalize; }
 .ng-ispettore label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--tenue); }
-.ng-ispettore input, .ng-ispettore select, .ng-ispettore textarea { font: inherit; color: var(--inchiostro); background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 7px; }
+.ng-ispettore input, .ng-ispettore select, .ng-ispettore textarea { padding: 5px 7px; }
 .ng-ispettore h4 { margin: 6px 0 0; }
 .ng-togli { color: #b3402f; }
 .ng-note { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -33,23 +43,34 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-note small, .ng-tenue { color: var(--tenue); font-size: 12px; }
 .ng-note button { min-height: 26px; font-size: 12px; padding: 0 8px; }
 .ng-riga { display: flex; gap: 6px; flex-wrap: wrap; }
-.ng-avviso { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--inchiostro); color: var(--fondo); padding: 8px 16px; border-radius: 999px; z-index: 20; max-width: calc(100% - 24px); }
+/* avviso che entra (micro-interazione, Nico 17/12): sale con un piccolo rimbalzo, pelle dal tema */
+.ng-avviso { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--t-pannello); color: var(--t-inchiostro); border: var(--t-bordo); border-radius: var(--t-raggio);
+  clip-path: var(--t-taglio); box-shadow: var(--t-ombra), var(--t-ombra-interna); padding: 9px 18px; z-index: 20; max-width: calc(100% - 300px); animation: ng-avviso-entra var(--t-durata-lunga) var(--t-curva-rimbalzo) both; }
+@keyframes ng-avviso-entra { from { transform: translate(-50%, 30px); opacity: 0; } }
+/* scossa d'errore (micro-interazione): una pagina la mette su ciò che non va con la classe ng-scossa */
+.ng-scossa { animation: ng-scossa .38s; }
+@keyframes ng-scossa { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 /* telefono: l'ispettore diventa un foglio dal basso, la testata resta libera */
 @media (max-width: 700px) { .ng-ispettore { top: auto; left: 10px; right: 10px; width: auto; height: 62%; } }
 
-/* Storia: pergamena calda */
-.ng.storia { --fondo: #efe4cf; --pannello: #f8f0de; --linea: #c9b48c; --inchiostro: #33261a; --tenue: #7d6a52; --accento: #6e3b1f; --su-accento: #fff; }
-/* Il telecomando (specs/012-telecomando): un oggetto scuro a sé, uguale in Storia, Officina e Tavolo, come nella demo
-   approvata. Ridotto 236 px, aperto 300 px sopra la pagina. Solo animazioni CSS (trasformazioni e opacità). */
-.ng { padding-left: 256px; }
-.ng-tc { --guscio: #1d2130; --tasto: #2b3245; --linea-tc: #3a4257; --ink: #ece6d8; --tenue-tc: #9aa0b0; --oro: #c9a24a; --lcd: #0f1a17; --lcd-ink: #b9e3c6;
-  position: absolute; left: 10px; top: 10px; bottom: 10px; width: 236px; z-index: 15; display: flex; flex-direction: column; gap: 9px; padding: 12px 10px;
-  border-radius: 28px; color: var(--ink); background: linear-gradient(180deg, #2a3043, var(--guscio) 14%); border: 1px solid var(--linea-tc);
-  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden auto; scrollbar-width: none;
-  transition: width .2s ease; cursor: pointer; color-scheme: dark; }
+
+/* Il telecomando (specs/012-telecomando): un oggetto a sé, uguale in Storia, Officina e Tavolo, come nella demo
+   approvata. Ridotto 236 px, aperto 300 px sopra la pagina. Solo animazioni CSS (trasformazioni e opacità).
+   Restyling (Nico 17/12): stessa forma, pelle dal tema; la pagina lascia libera la fascia del bordo d'ambiente. */
+.ng { padding: 16px 16px 16px 272px; }
+.ng-tc { --guscio: var(--t-carta); --tasto: var(--t-campo); --linea-tc: var(--t-linea); --ink: var(--t-inchiostro); --tenue-tc: var(--t-tenue); --oro: var(--t-accento); --lcd: #0f1a17; --lcd-ink: #b9e3c6;
+  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 236px; z-index: 15; display: flex; flex-direction: column; gap: 9px; padding: 12px 10px;
+  border-radius: 28px; color: var(--ink); background: var(--t-pannello); border: var(--t-bordo);
+  box-shadow: var(--t-ombra), var(--t-ombra-interna); overflow: hidden auto; scrollbar-width: none;
+  transition: width var(--t-durata) var(--t-curva); cursor: pointer; color-scheme: var(--t-schema); }
+:root[data-tema=rpg] .ng-tc { background: linear-gradient(180deg, #3a2f27, #211a15 16%); border: 2px solid #8a6a32; box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 0 0 3px #1a1411, inset 0 0 0 4px #5a4422; }
+:root[data-tema=pergamena] .ng-tc { --lcd: transparent; --lcd-ink: var(--t-inchiostro); }
+:root[data-tema=fantascienza] .ng-tc { border-radius: 0; clip-path: var(--t-taglio); backdrop-filter: var(--t-sfocatura); --lcd: rgba(41, 211, 230, .08); --lcd-ink: #29d3e6; }
+:root[data-tema=pergamena] .ng-tc [data-amb=storia] { --c: #5b3c8f; } :root[data-tema=pergamena] .ng-tc [data-amb=officina] { --c: #2f5f8a; } :root[data-tema=pergamena] .ng-tc [data-amb=tavolo] { --c: #8b5a12; }
 .ng-tc::-webkit-scrollbar { display: none; }
 .ng-tc.largo { width: 300px; cursor: default; }
-.ng-tc button { cursor: pointer; color: var(--ink); background: var(--tasto); border: 1px solid var(--linea-tc); font: inherit; }
+.ng-tc button { cursor: pointer; color: var(--ink); background: var(--tasto); border: 1px solid var(--linea-tc); font: inherit; box-shadow: none; }
+:root[data-tema=fantascienza] .ng-tc button { border-radius: 0; }
 .ng-tc button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
 .ng-tc button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .ng-tc [data-amb=storia] { --c: #9b7fd1; } .ng-tc [data-amb=officina] { --c: #6fa8dc; } .ng-tc [data-amb=tavolo] { --c: #c9a24a; }
@@ -204,9 +225,11 @@ button:disabled { opacity: .45; cursor: default; }
 
 
 /* le impostazioni: pannello a centro schermo sopra un velo (clic fuori o Esc per chiudere) */
-.ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(20, 12, 8, .35); }
-.ng-impostazioni { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto; background: var(--pannello); border: 1px solid var(--linea);
-  border-radius: 10px; padding: 14px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.ng-velo { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--t-velo); }
+.ng-impostazioni { width: min(560px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto; background: var(--t-pannello); color: var(--t-inchiostro); border: var(--t-bordo);
+  border-radius: var(--t-raggio); clip-path: var(--t-taglio); padding: 14px 18px; box-shadow: var(--t-ombra), var(--t-ombra-interna); animation: ng-entra-zoom var(--t-durata) var(--t-curva-rimbalzo); }
+:root[data-tema=rpg] .ng-impostazioni, :root[data-tema=rpg] .ng-campagna { border: var(--t-cornice-spessore) solid transparent; border-image: var(--t-cornice); }
+.ng-impostazioni header b { font: var(--t-font-titolo); color: var(--t-accento); }
 .ng-impostazioni header { display: flex; justify-content: space-between; align-items: center; }
 .ng-impostazioni p { margin: 8px 0 2px; }
 
@@ -222,7 +245,8 @@ button:disabled { opacity: .45; cursor: default; }
 .ng-ingresso h1 { margin: 0; font-size: 28px; }
 .ng-ingresso h2 { margin: 0 0 8px; font-size: 17px; color: var(--tenue); }
 .ng-campagne { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.ng-campagna { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; min-height: 110px; background: var(--pannello); border: 1px solid var(--linea); border-radius: 10px; }
+.ng-campagna { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; min-height: 110px; background: var(--t-pannello); color: var(--t-inchiostro); border: var(--t-bordo); border-radius: var(--t-raggio); box-shadow: var(--t-ombra), var(--t-ombra-interna); transition: transform var(--t-durata) var(--t-curva); }
+.ng-campagna:hover { transform: translateY(-2px); }
 .ng-campagna small { color: var(--tenue); }
 .ng-campagna.da-progettare { border-style: dashed; color: var(--tenue); justify-content: center; }
 
@@ -587,14 +611,17 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .ng-attesa::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid transparent; border-top-color: #c9952e; animation: ng-gira 1s linear infinite; }
 .ng-attesa > span { position: relative; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pannello); font-size: 11px; font-weight: 700; line-height: 1; }
 @keyframes ng-gira { to { transform: rotate(1turn); } }
+/* Oltre la soglia d'avviso del suo tipo il sigillo diventa ambra: avviso leggero, mai bloccante. */
+.ng-attesa.lenta { background: conic-gradient(#d08a1a calc(var(--p, 0) * 1turn), #fbe7c4 0); } /* significato: ambra = sta rallentando, uguale in ogni tema */
+.ng-attesa.lenta::before { border-top-color: #d08a1a; } /* significato: ambra = sta rallentando */
 @media (prefers-reduced-motion: reduce) { .ng-attesa::before { animation: none; border-right-color: #c9952e; } button:not(:disabled):active { transform: none; } }
 
 /* ---------- editor di zone delle BM unificate (Officina › Zona) ---------- */
-.zb { position: absolute; inset: 0; --tuo: #d9822b; --madre: #2f63a8; }
-.zb-mappa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #b9c48f; cursor: grab; }
+.zb { position: absolute; inset: 0; --tuo: #d9822b; --madre: #2f63a8; } /* significato: colori dell'editor delle BM */
+.zb-mappa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #b9c48f; cursor: grab; } /* scena: colori dell'editor delle BM */
 .zb-mappa.zona, .zb-mappa.strada, .zb-mappa.acqua, .zb-mappa.muro, .zb-mappa.porta, .zb-mappa.posa { cursor: crosshair; }
 .zb-mappa.gomma { cursor: not-allowed; }
-.zb-etichetta { fill: #2a2620; paint-order: stroke; stroke: #fffdf8; stroke-width: .25em; font-weight: 600; pointer-events: none; }
+.zb-etichetta { fill: #2a2620; paint-order: stroke; stroke: #fffdf8; stroke-width: .25em; font-weight: 600; pointer-events: none; } /* scena: colori dell'editor delle BM */
 .zb-attrezzi { position: absolute; left: 100px; top: 8px; right: 370px; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .zb-attrezzi button, .zb-attrezzi select { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 .zb-attrezzi select { font: inherit; min-height: 34px; border-radius: 6px; border: 1px solid var(--linea); background: var(--pannello); }
@@ -614,7 +641,7 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .zb-corpo .ng-tenue { margin: 0; font-size: 13px; color: var(--tenue); }
 .zb-albero { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .zb-voce { width: 100%; text-align: left; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-color: transparent; background: none; min-height: 30px; }
-.zb-voce.scelta { border-color: var(--tuo); background: #fbefe2; }
+.zb-voce.scelta { border-color: var(--tuo); background: #fbefe2; } /* significato: colori dell'editor delle BM */
 .zb-campione { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); flex: none; }
 .zb-riga { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .zb-due { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -622,18 +649,18 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .zb-cursore span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .zb-cursore.qui input { accent-color: var(--tuo); } .zb-cursore.madre input { accent-color: var(--madre); }
 .zb-estremi { display: flex; justify-content: space-between; font-size: 11px; }
-.zb-fonte { font-size: 11px; padding: 0 5px; border-radius: 8px; background: #eee6d8; color: var(--tenue); }
-.zb-fonte.qui { background: #fbe3c8; color: #8a4a10; } .zb-fonte.madre { background: #dbe6f5; color: var(--madre); }
-.zb-chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #eee6d8; }
-.zb-chip.tuo { background: #fbe3c8; color: #8a4a10; } .zb-chip.isola { background: #dbe2f0; color: #1d3f73; } .zb-chip.atlante { background: #e3ecd9; color: #3b5a2b; }
+.zb-fonte { font-size: 11px; padding: 0 5px; border-radius: 8px; background: #eee6d8; color: var(--tenue); } /* significato: colori dell'editor delle BM */
+.zb-fonte.qui { background: #fbe3c8; color: #8a4a10; } .zb-fonte.madre { background: #dbe6f5; color: var(--madre); } /* significato: colori dell'editor delle BM */
+.zb-chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #eee6d8; } /* significato: colori dell'editor delle BM */
+.zb-chip.tuo { background: #fbe3c8; color: #8a4a10; } .zb-chip.isola { background: #dbe2f0; color: #1d3f73; } .zb-chip.atlante { background: #e3ecd9; color: #3b5a2b; } /* significato: colori dell'editor delle BM */
 .zb-conta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tenue); }
 .zb-conta span { flex: 1; } .zb-conta b { min-width: 18px; text-align: center; color: var(--inchiostro); }
 .zb-spunta { flex-direction: row !important; align-items: center; gap: 6px !important; }
-.zb-pianta svg { width: 100%; aspect-ratio: 1; background: #fbf8f1; border: 1px solid var(--linea); border-radius: 6px; }
+.zb-pianta svg { width: 100%; aspect-ratio: 1; background: #fbf8f1; border: 1px solid var(--linea); border-radius: 6px; } /* scena: colori dell'editor delle BM */
 .zb-livelli { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
 .zb-livelli button { min-height: 28px; padding: 0 7px; font-size: 12px; } .zb-livelli button.sotto { border-style: dashed; }
 .zb-isola, .zb-preset { border: 1px solid var(--linea); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; }
-.zb-isola.scelta { border-color: #1d3f73; }
+.zb-isola.scelta { border-color: #1d3f73; } /* significato: colori dell'editor delle BM */
 .zb-preset { flex-direction: row; justify-content: space-between; align-items: center; gap: 6px; } .zb-preset span { display: flex; flex-direction: column; }
 .zb-porte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .zb-porte li { display: flex; align-items: center; gap: 6px; } .zb-porte small { flex: 1; color: var(--tenue); }
@@ -713,7 +740,7 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 .lg-lista li small { color: var(--tenue); } .lg-lista li.errore span { color: #b0301e; } .lg-lista li.avviso span { color: #b06a10; }
 .lg-profilo { border-top: 1px solid var(--linea); padding-top: 4px; display: flex; flex-direction: column; gap: 6px; }
 .lg-livello { font-weight: 600; font-size: 12px; } .lg-livello.gioco { color: #8a8478; } .lg-livello.campagna { color: #2d6fa8; } .lg-livello.scheda { color: #2f7d4f; } .lg-livello.permanente, .lg-livello.veloce { color: #d9822b; }
-.lg-zona { width: 100%; border: 1px solid var(--linea); border-radius: 6px; background: #efe9dc; } .lg-lotto { cursor: pointer; }
+.lg-zona { width: 100%; border: 1px solid var(--linea); border-radius: var(--t-raggio-tasto); background: var(--t-campo); } .lg-lotto { cursor: pointer; }
 .lg-scelta { border-top: 2px solid var(--accento); padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
 .lg-scelta h4 { margin: 0; display: flex; align-items: center; gap: 6px; } .lg-scelta textarea { min-height: 70px; font: inherit; }
 .lg-etic { font-size: 12px; border-radius: 20px; padding: 0 7px; border: 1px solid var(--linea); font-weight: 600; } .lg-etic.auto { color: var(--tenue); } .lg-etic.tuo { color: #fff; background: var(--tuo); border-color: var(--tuo); }
@@ -721,3 +748,17 @@ button:not(:disabled):active { transform: scale(.95); filter: brightness(.9); }
 @media (max-width: 720px) {
   .lg-barra { right: 8px; } .lg-pannello { left: 8px; right: 8px; top: auto; height: 46%; width: auto; } .lg-cartellino { display: none; }
 }
+
+/* ---------- editor dei dungeon (cantiere Dungeon; riusa i pezzi zb- dell'editor di zone) ---------- */
+.dg { position: absolute; inset: 0; overflow: hidden; --tuo: #d9822b; --madre: #2f63a8; } /* significato: colori dell'editor delle BM */
+.dg-mappa { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; background: #2a2622; cursor: grab; } /* scena: colori dell'editor delle BM */
+.dg-mappa.stanza, .dg-mappa.grotta, .dg-mappa.collega { cursor: crosshair; } .dg-mappa.gomma { cursor: not-allowed; } .dg-mappa.porta { cursor: pointer; }
+.dg-etichetta, .dg-num { fill: #2a2620; font-weight: 600; pointer-events: none; } /* scena: colori dell'editor delle BM */
+.dg-grafo { fill: #e8e1cf; pointer-events: none; } /* scena: colori dell'editor delle BM */
+.dg-barre { position: absolute; left: 100px; top: 8px; right: 370px; z-index: 5; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.dg-attrezzi, .dg-livelli { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; pointer-events: auto; width: fit-content; max-width: 100%; }
+.dg-attrezzi button { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.dg-livelli button { min-height: 30px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.dg-richiesta { border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+.dg-richiesta small { color: var(--tenue); } .dg-richiesta .zb-chip { color: #2a2620; } .dg-richiesta.ok { border-color: #3c7a3a; } .dg-richiesta.no { border-color: var(--tuo); } /* significato: colori dell'editor delle BM */
+@media (max-width: 720px) { .dg-barre { left: 96px; right: 8px; } .dg-attrezzi button, .dg-livelli button { min-height: 30px; padding: 0 7px; font-size: 13px; } }

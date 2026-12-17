@@ -119,7 +119,7 @@ function Piantina({ pianta: q, scegli, edificio, fai, avvisa, aggiorna, bloccata
   const [scelta, setScelta] = useState<number | null>(null)
   useEffect(() => setScelta(null), [edificio, q.livello])
   const M = Math.max(q.larghezza, q.profondita) + 4, ox = (M - q.larghezza) / 2, oy = (M - q.profondita) / 2 - 1
-  const col = (id: string) => q.pavimenti.find((p) => p.id === id)?.colore ?? '#efe3cc'
+  const col = (id: string) => q.pavimenti.find((p) => p.id === id)?.colore ?? '#efe3cc' // scena
   const st = scelta === null ? null : q.stanze[scelta]
   const stanza = async (d: Record<string, unknown>) => {
     try { aggiorna(await azione<PiantaBM>('mappe.stanza.modifica', { id: edificio, livello: q.livello, stanza: scelta, ...d }, { attesa: 'pianta' })); void fai('mappe.progetto.leggi') } catch (x) { avvisa((x as Error).message) }
@@ -127,20 +127,20 @@ function Piantina({ pianta: q, scegli, edificio, fai, avvisa, aggiorna, bloccata
   const rifai = async () => {
     try { aggiorna(await azione<PiantaBM>('mappe.pianta.rifai', { id: edificio, livello: q.livello }, { attesa: 'pianta' })); setScelta(null); void fai('mappe.progetto.leggi') } catch (x) { avvisa((x as Error).message) }
   }
-  const colApertura = { porta: '#8a5a2e', finestra: '#7fb0d0', varco: 'none', ingresso: '#c8371e' }
+  const colApertura = { porta: '#8a5a2e', finestra: '#7fb0d0', varco: 'none', ingresso: '#c8371e' } // scena
   return <div className="zb-pianta">
     <h4>Piantina <small>dall'alto in basso · clic su una stanza per cambiarla</small></h4>
     <div className="zb-livelli">{q.livelli.map((l) => <button key={l} type="button" aria-pressed={l === q.livello} className={/Cantina|Sotterraneo/.test(l) ? 'sotto' : ''} onClick={() => scegli(l)}>{l}</button>)}</div>
     <svg viewBox={`${-ox} ${-oy} ${M} ${M}`} role="img" aria-label={q.riassunto}>
       {q.stanze.map((s) => s.celle.length ? s.celle.map(([x, y], i) => <rect key={`${s.indice}-${i}`} x={x} y={y} width={1} height={1} fill={col(s.pavimento)} onClick={() => setScelta(s.indice)} />)
-        : <rect key={s.indice} className="zb-stanza" x={s.x} y={s.y} width={s.w} height={s.h} fill={col(s.pavimento)} stroke={scelta === s.indice ? '#e08a2c' : 'none'} strokeWidth={.25} onClick={() => setScelta(s.indice)} />)}
-      {q.buchi.map(([x, y], i) => <rect key={'b' + i} x={x + .1} y={y + .1} width={.8} height={.8} fill="#3a3128" opacity={.75} />)}
-      {q.impronta && <rect x={q.impronta.x} y={q.impronta.y} width={q.impronta.w} height={q.impronta.h} fill="none" stroke="#5b4a8a" strokeWidth={.12} strokeDasharray=".5 .3" pointerEvents="none" />}
-      {q.muri.map((m, i) => <polyline key={'m' + i} points={m.map((p) => p.join(',')).join(' ')} fill="none" stroke="#2c2620" strokeWidth={q.sotto ? .3 : .22} strokeLinecap="square" pointerEvents="none" />)}
+        : <rect key={s.indice} className="zb-stanza" x={s.x} y={s.y} width={s.w} height={s.h} fill={col(s.pavimento)} stroke={scelta === s.indice ? '#e08a2c' : 'none'} strokeWidth={.25} onClick={() => setScelta(s.indice)} />)}{/* scena */}
+      {q.buchi.map(([x, y], i) => <rect key={'b' + i} x={x + .1} y={y + .1} width={.8} height={.8} fill="#3a3128" opacity={.75} />)}{/* scena */}
+      {q.impronta && <rect x={q.impronta.x} y={q.impronta.y} width={q.impronta.w} height={q.impronta.h} fill="none" stroke="#5b4a8a" strokeWidth={.12} strokeDasharray=".5 .3" pointerEvents="none" />}{/* scena */}
+      {q.muri.map((m, i) => <polyline key={'m' + i} points={m.map((p) => p.join(',')).join(' ')} fill="none" stroke="#2c2620" strokeWidth={q.sotto ? .3 : .22} strokeLinecap="square" pointerEvents="none" />)}{/* scena */}
       {q.aperture.filter((a) => a.tipo !== 'varco').map((a, i) => <line key={'a' + i} x1={a.da[0]} y1={a.da[1]} x2={a.a[0]} y2={a.a[1]} stroke={colApertura[a.tipo]} strokeWidth={a.tipo === 'finestra' ? .18 : .3} pointerEvents="none" />)}
-      {q.scala && <g pointerEvents="none"><rect x={q.scala.x} y={q.scala.y} width={q.scala.w} height={q.scala.h} fill="#fff" stroke="#2c2620" strokeWidth={.1} />{[.5, 1, 1.5, 2, 2.5].map((t) => <line key={t} x1={q.scala!.x} x2={q.scala!.x + q.scala!.w} y1={q.scala!.y + t} y2={q.scala!.y + t} stroke="#2c2620" strokeWidth={.06} />)}</g>}
-      {q.stanze.filter((s) => !s.celle.length).map((s) => <text key={'t' + s.indice} x={s.x + s.w / 2} y={s.y + s.h / 2} fontSize={Math.max(.4, Math.min(.85, s.w / (s.nome.length * .6), s.h / 2.5))} textAnchor="middle" dominantBaseline="middle" fill={s.tua ? '#8a4a10' : '#2c2620'} pointerEvents="none">{s.nome}</text>)}
-      {q.aperture.some((a) => a.tipo === 'ingresso') && <text x={q.larghezza / 2} y={q.profondita + 1.2} fontSize={.7} textAnchor="middle" fill="#c8371e">ingresso · strada ↓</text>}
+      {q.scala && <g pointerEvents="none"><rect x={q.scala.x} y={q.scala.y} width={q.scala.w} height={q.scala.h} fill="#fff" stroke="#2c2620" strokeWidth={.1} />{[.5, 1, 1.5, 2, 2.5].map((t) => <line key={t} x1={q.scala!.x} x2={q.scala!.x + q.scala!.w} y1={q.scala!.y + t} y2={q.scala!.y + t} stroke="#2c2620" strokeWidth={.06} />)}</g>}{/* scena */}
+      {q.stanze.filter((s) => !s.celle.length).map((s) => <text key={'t' + s.indice} x={s.x + s.w / 2} y={s.y + s.h / 2} fontSize={Math.max(.4, Math.min(.85, s.w / (s.nome.length * .6), s.h / 2.5))} textAnchor="middle" dominantBaseline="middle" fill={s.tua ? '#8a4a10' : '#2c2620'} pointerEvents="none">{s.nome}</text>)}{/* scena */}
+      {q.aperture.some((a) => a.tipo === 'ingresso') && <text x={q.larghezza / 2} y={q.profondita + 1.2} fontSize={.7} textAnchor="middle" fill="#c8371e">ingresso · strada ↓</text>}{/* scena */}
     </svg>
     <p className="ng-tenue">{q.riassunto}</p>
     {!bloccata && <div className="zb-riga"><button type="button" onClick={() => void rifai()} title="Stanze, porte e finestre nuove per questo livello">🎲 Rifai la pianta</button></div>}
@@ -162,7 +162,7 @@ function Acque({ p, sel, scegli, fai }: Props) {
   return <section>
     <h4>Acque <small>si dipingono con l'attrezzo «Acqua»</small></h4>
     <p className="ng-tenue">Fiumi, ruscelli e canali sono linee con una larghezza; laghi e stagni sono aree. Le strade che le attraversano fanno da sole un ponte; case e alberi stanno a riva.</p>
-    <ul className="zb-albero">{p.acque.map((q) => <li key={q.id}><button type="button" className={`zb-voce ${sel?.id === q.id ? 'scelta' : ''}`} onClick={() => scegli({ t: 'acqua', id: q.id })}><i className="zb-campione" style={{ background: '#6f9fbf' }} />{q.nome}<small>{q.tipo}{q.origine === 'atlante' ? " · dall'Atlante" : ''}</small></button></li>)}</ul>
+    <ul className="zb-albero">{p.acque.map((q) => <li key={q.id}><button type="button" className={`zb-voce ${sel?.id === q.id ? 'scelta' : ''}`} onClick={() => scegli({ t: 'acqua', id: q.id })}><i className="zb-campione" style={{ background: '#6f9fbf' }} />{q.nome}<small>{q.tipo}{q.origine === 'atlante' ? " · dall'Atlante" : ''}</small></button></li>)}</ul>{/* scena */}
     {a && <div className="zb-zona">
       <div className="zb-riga"><Origine o={a.origine} /></div>
       <p className="ng-tenue">Trascina i pallini per ridisegnarla{a.origine === 'atlante' ? ": diventa tua (l'Atlante resta com'è)" : ''}.</p>
