@@ -50,6 +50,7 @@ export function motoreGiornale(): MotoreBanco {
       ultimoAnnullato = null
       for (const k of Object.keys(perGenere)) delete perGenere[k]
       g.ascolta('lettore', '*', (f, cosa) => {
+        if (f.da !== 'giornale') return
         if (cosa === 'annullato') { annullatiVisti++; return }
         ascoltati++
         perGenere[f.genere] = (perGenere[f.genere] ?? 0) + 1
@@ -75,7 +76,8 @@ export function motoreGiornale(): MotoreBanco {
     },
     sonde: () => [
       { id: 'niente-perso', famiglia: 'conservazione', controlla: () => {
-        const c = giornale().conti()
+        // Conta solo i fatti scritti da questo banco: sullo stesso file scrivono anche gli altri motori del giro.
+        const c = giornale().conti('giornale')
         if (c.fatti !== scritti) return `scritti ${scritti}, sul giornale ${c.fatti}`
         if (ascoltati !== scritti) return `scritti ${scritti}, ascoltati ${ascoltati}`
         if (c.annullati !== annullati || annullatiVisti !== annullati) return `annullati ${annullati}, sul giornale ${c.annullati}, ascoltati ${annullatiVisti}`

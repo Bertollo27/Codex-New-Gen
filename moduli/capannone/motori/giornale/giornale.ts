@@ -88,6 +88,7 @@ export class Giornale {
         EXISTS (SELECT 1 FROM fatti_persone q WHERE q.persona = ?1 AND q.quando = f.quando AND q.fatto = f.id AND q.sa = 1)
         OR EXISTS (SELECT 1 FROM conoscenze c WHERE c.persona = ?1 AND c.fatto = f.id)) ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
+      contiDi: this.db.prepare('SELECT count(*) AS fatti, coalesce(sum(annullato), 0) AS annullati FROM fatti WHERE da = ?'),
     }
   }
 
@@ -206,9 +207,13 @@ export class Giornale {
     return f
   }
 
-  conti(): Conti {
+  /** Quanti fatti, annullati e conoscenze; con «da», solo fatti e annullati scritti da quel motore (le conoscenze sono di tutti). */
+  conti(da?: string): Conti {
     const r = this.q.conti.get() as Record<string, number>
-    return { fatti: Number(r.fatti), annullati: Number(r.annullati), conoscenze: Number(r.conoscenze) }
+    const c = { fatti: Number(r.fatti), annullati: Number(r.annullati), conoscenze: Number(r.conoscenze) }
+    if (da == null) return c
+    const d = this.q.contiDi.get(da) as Record<string, number>
+    return { ...c, fatti: Number(d.fatti), annullati: Number(d.annullati) }
   }
 
   /** Gli errori degli ascoltatori: uno che sbaglia non ferma gli altri né chi scrive. */
