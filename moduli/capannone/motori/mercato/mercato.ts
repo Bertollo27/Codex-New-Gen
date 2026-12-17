@@ -243,13 +243,17 @@ export class Mercato {
     const mestiere = String(rm['mercante.mestiere'] ?? 'mercante')
     const grado = Math.max(0, ...s.chi.map((c) => this.gradoDi(c, mestiere)))
     const { sconto, quota } = vantaggioMercante(rm, grado)
-    const base = (o.prezzo / (o.scorta?.fattore || 1)) * (n > 0 ? 1 - sconto : 1)
-    const conto = contoScambio(rs, base, o.scorta && o.scorta.normale > 0 ? o.scorta.normale : null, o.scorta?.scorta ?? 0, n, quota)
+    const pieno = o.prezzo / (o.scorta?.fattore || 1)
+    const normale = o.scorta && o.scorta.normale > 0 ? o.scorta.normale : null
+    const conto = contoScambio(rs, pieno * (n > 0 ? 1 - sconto : 1), normale, o.scorta?.scorta ?? 0, n, quota)
+    // lo stesso scambio a prezzo pieno, senza il vantaggio del mercante: serve alle professioni per misurare quanto ha strappato
+    const listino = grado > 0 ? contoScambio(rs, pieno, normale, o.scorta?.scorta ?? 0, n, vantaggioMercante(rm, 0).quota).totale : conto.totale
+    const rarita = this.merce(o.merce).grado
     // chi vende ciò che aveva comprato al mercato: costo di quei pezzi e guadagno (per il motore delle professioni)
     const resa = n < 0 ? this.resa(s.chi[0], o.merce, -n, conto.totale) : null
     const [f] = this.giornale.scriviTanti([{
       genere: GENERE_SCAMBIO, chi: s.chi, a: s.con ?? [], dove: s.luogo, quando: s.quando, origine: s.origine, da: 'mercato',
-      dati: { merce: o.merce, quantita: n, totale: conto.totale, ...(grado ? { grado } : {}), ...(resa ?? {}), ...(s.forza ? { forza: true } : {}) },
+      dati: { merce: o.merce, quantita: n, totale: conto.totale, listino, rarita, ...(grado ? { grado } : {}), ...(resa ?? {}), ...(s.forza ? { forza: true } : {}) },
     }])
     const dopo = o.scorta ? this.offerta(s.luogo, o.merce, s.quando, { rm, rs, p }).scorta!.scorta : null
     return { fatto: f.codice, merce: o.merce, quantita: n, totale: conto.totale, prezzoMedio: Math.round((conto.totale / Math.abs(n)) * 100) / 100, scortaPrima: o.scorta?.scorta ?? null, scortaDopo: dopo, grado, sconto: n > 0 ? sconto : 0, quota: n < 0 ? quota : 1 }

@@ -154,6 +154,9 @@ test('il mercante guadagna fra luoghi, non nello stesso mercato; il grado dà sc
   assert.ok(v.totale < c.totale / 2, 'nello stesso mercato si perde')
   const fv = w.g.fatto(v.fatto)!
   assert.ok(Number(fv.dati.guadagno) < 0 && fv.dati.pezziPropri === 10, 'il fatto dice quanto ha perso')
+  const fc = w.g.fatto(c.fatto)!
+  assert.deepEqual([fc.dati.rarita, fc.dati.listino], [0, Math.round((c.totale / 0.9) * 100) / 100], 'a prezzo pieno, senza lo sconto del 10%')
+  assert.equal(fv.dati.listino, Math.round((v.totale / 0.7) * 0.5 * 100) / 100, 'vendendo: con la quota di base')
   // fra luoghi: il ferro abbonda nel borgo e scarseggia nella città
   const venduto = w.m.scambia({ luogo: w.citta, merce: 'M-2', quantita: -10, chi: ['png-7'], quando: 0, origine: 'gioco' })
   assert.ok(venduto.totale > c.totale / 2, `guadagno: comprato ${c.totale / 2}, venduto ${venduto.totale}`)

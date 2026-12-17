@@ -62,7 +62,8 @@ ritorno, lore), coi profili di sopra. Forme in `forme/mercato.ts`.
 ## Il fatto «scambio»
 
 `genere: 'scambio'`, `chi` = chi compra o vende, `a` = il mercante o la bottega se c'è, `dove` = il luogo, `dati` =
-`{ merce, quantita, totale }`, più `grado` se chi scambia è mercante, `pezziPropri`, `costo` e `guadagno` quando vende
+`{ merce, quantita, totale, listino, rarita }` (`listino` = lo stesso scambio a prezzo pieno, senza sconto né quota del
+mercante; `rarita` = grado di rarità della merce), più `grado` se chi scambia è mercante, `pezziPropri`, `costo` e `guadagno` quando vende
 ciò che aveva comprato, `forza` se è la Mano del master. Il mercato ascolta gli scambi di **chiunque**: un
 fatto scritto dal Tavolo o da un altro motore toglie o aggiunge i pezzi come uno suo. Un fatto annullato rimette i
 pezzi (le scorte non scendono mai sotto zero). Con le scorte spente lo scambio è solo annotato.
