@@ -163,6 +163,20 @@ export class Relazioni {
   /** La stima di una persona verso un'altra, coi suoi motivi. */
   stimaVerso(da: string, verso: string, adesso: number): Stima {
     if (da === verso) return { punti: 0, gradino: gradinoDi(0), motivi: [] }
+    // la stessa domanda nello stesso momento, senza cambi sul giornale né nelle regole, ha la stessa risposta
+    const regole = this.regole(da)
+    if (this.memo.versione !== this.giornale.versione || this.memo.adesso !== adesso) this.memo = { versione: this.giornale.versione, adesso, stime: new Map() }
+    const chiave = `${da}>${verso}`
+    const gia = this.memo.stime.get(chiave)
+    if (gia && gia.regole === regole) return gia.stima
+    const stima = this.stimaNuova(da, verso, adesso)
+    if (this.memo.stime.size < 1000) this.memo.stime.set(chiave, { regole, stima })
+    return stima
+  }
+
+  private memo: { versione: number; adesso: number; stime: Map<string, { regole: ValoriRelazioni; stima: Stima }> } = { versione: -1, adesso: -1, stime: new Map() }
+
+  private stimaNuova(da: string, verso: string, adesso: number): Stima {
     // ogni motivo verso qualcuno nasce da un fatto in cui c'entra lui: bastano quelli (pochi), non tutti quelli che so
     const tutte = this.calcola(da, adesso, this.giornale.conosciuti(da, MAX_LETTI, verso), verso)
     if (tutte === null) return { punti: 0, gradino: gradinoDi(0), motivi: [], spento: true }

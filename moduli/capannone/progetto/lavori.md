@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | Banco di prova (attrezzo) | decise 17/12 | superato | — | — | — | resta qui |
 | Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | superato sul pc2, SSD (giorno 424 ms, mese 12,7 s) | superato (1° giro, PR 154) | attende il giro «tutto insieme» |
-| Personaggi e relazioni | decise (domande 3, 4, 7 risposte da Nico il 13/12) | superato | superato (sonde verdi, 50 e 500 PNG) | container ok, pc2 da fare | — | — |
+| Personaggi e relazioni | decise (domande 3, 4, 7 risposte da Nico il 13/12) | superato | superato (sonde verdi, 50 e 500 PNG) | pc2 rosso (giorno 746 ms, mese 22,4 s) | 1° giro: mese −31% nel container (6,6 s), da rimisurare sul pc2 | — |
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
 | Crescita dei PNG | decise (11/12, scatti pronti 17/12) | superato | superato (un anno a 50 e 500 PNG, sonde verdi) | container ok, pc2 da fare | — | — |
 | Mestieri e apprendimento | decise (tarature aperte) | — | — | — | — | — |

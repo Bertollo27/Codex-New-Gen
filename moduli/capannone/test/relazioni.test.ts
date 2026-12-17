@@ -151,6 +151,20 @@ test('ritocchi del master: si sommano, i flussi continuano sopra; i veloci si ch
   assert.throws(() => r.ritocca('P-1', 'PG-1', 0, 3), /quanti punti/)
 })
 
+test('la memoria dei calcoli: stessa domanda stessa risposta, ma ogni cambio del giornale la rifà', () => {
+  const { g, r } = nuovo()
+  const furto = g.scrivi(fatto('imbroglio', 'PG-1', 'P-1', { segreto: true }))
+  const prima = r.stimaVerso('P-1', 'PG-1', 5)
+  assert.equal(prima.punti, 0)
+  assert.equal(r.stimaVerso('P-1', 'PG-1', 5), prima, 'la seconda volta risponde dalla memoria')
+  g.impara('P-1', furto.codice, 5, 'indagine')
+  assert.equal(r.stimaVerso('P-1', 'PG-1', 5).punti, -15, 'imparare un fatto rifà il calcolo')
+  g.annulla(furto.codice, 'sbagliato')
+  assert.equal(r.stimaVerso('P-1', 'PG-1', 5).punti, 0, 'annullare rifà il calcolo')
+  r.ritocca('P-1', 'PG-1', 10, 5)
+  assert.equal(r.stimaVerso('P-1', 'PG-1', 5).punti, 10)
+})
+
 test('regole: spento, profili e la scala resta dentro −100..+100', () => {
   const spento = nuovo({ acceso: false })
   spento.g.scrivi(fatto('aiuto', 'PG-1', 'P-1'))
