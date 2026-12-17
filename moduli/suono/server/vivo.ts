@@ -1,12 +1,13 @@
 // LA MUSICA DAL VIVO nel back del modulo: la libreria degli strumenti (cartella SFZ sul PC del master), le capacità
 // che servono all'improvvisatore e l'improvvisatore stesso, uno per il master. La pagina chiede le battute qualche
 // secondo prima di suonarle; il mood scelto cambia il brano al primo inizio di sezione e la tensione subito.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { leggiSfz, type Indice } from '../cantieri/direttore/esecutore/sfz.ts'
-import { Improvvisatore, MANCANO, MOOD, type Battuta, type Capacita } from '../cantieri/compositore/improvvisatore/improvvisatore.ts'
+import { Improvvisatore, MANCANO, MOOD, type Capacita } from '../cantieri/compositore/improvvisatore/improvvisatore.ts'
 import { Regia, type Modo } from '../cantieri/direttore/regia/regia.ts'
 import { Errore, type Contesto } from './catalogo.ts'
+import { annota, annotaRichiesta, type BattutaDiario } from './valuta.ts'
 
 /** Dove sta la libreria: SUONO_LIBRERIA, altrimenti <dati>/suono/libreria-sfz. */
 export const cartellaLibreria = (ctx: Contesto) => resolve(process.env.SUONO_LIBRERIA ?? join(ctx.dati, 'suono', 'libreria-sfz'))
@@ -35,21 +36,54 @@ export function fileLibreria(ctx: Contesto, percorso: string): string | null {
   return f.startsWith(base + sep) && existsSync(f) ? f : null
 }
 
+// GLI STRUMENTI USABILI (Nico 17/12/2026): il master spegne gli strumenti che non vuole sentire; l'improvvisatore
+// scrive solo per quelli accesi. La scelta resta sul PC in <dati>/suono/strumenti-usabili.json.
+const fileUsabili = (ctx: Contesto) => join(ctx.dati, 'suono', 'strumenti-usabili.json')
+function spenti(ctx: Contesto): string[] {
+  try { return (JSON.parse(readFileSync(fileUsabili(ctx), 'utf8')) as { spenti?: string[] }).spenti ?? [] } catch { return [] }
+}
+/** Le capacità che l'improvvisatore vede: lo stesso oggetto per tutta la sua vita, aggiornato quando si accende o spegne. */
+let usabili: Record<string, Capacita> = {}
+function aggiornaUsabili(ctx: Contesto) {
+  const tutte = libreria(ctx).cap, via = new Set(spenti(ctx))
+  for (const k of Object.keys(usabili)) delete usabili[k]
+  for (const [k, v] of Object.entries(tutte)) if (!via.has(k)) usabili[k] = v
+}
+export function strumenti(ctx: Contesto) {
+  const via = new Set(spenti(ctx))
+  return libreria(ctx).voci.map((v) => ({ ...v, usabile: !via.has(v.nome) }))
+}
+export function usabile(ctx: Contesto, x: Record<string, unknown>) {
+  const nome = String(x.strumento ?? '')
+  if (!libreria(ctx).cap[nome]) throw new Errore(`Strumento sconosciuto: ${nome}`)
+  const via = new Set(spenti(ctx)); if (x.usabile === false) via.add(nome); else via.delete(nome)
+  mkdirSync(join(ctx.dati, 'suono'), { recursive: true })
+  writeFileSync(fileUsabili(ctx), JSON.stringify({ spenti: [...via].sort() }, null, 1))
+  aggiornaUsabili(ctx)
+  return strumenti(ctx)
+}
+
 // L'improvvisatore suona, la regia media le richieste del master (graduale o netto) e decide quando cambiare.
 let regia: Regia | null = null
-const improvvisatore = (ctx: Contesto) => (regia ??= new Regia(new Improvvisatore(libreria(ctx).cap, Date.now() % 100000)))
+const improvvisatore = (ctx: Contesto) => {
+  if (!regia) { usabili = {}; aggiornaUsabili(ctx); regia = new Regia(new Improvvisatore(usabili, Date.now() % 100000)) }
+  return regia
+}
 
 export function moods() { return { mood: Object.entries(MOOD).map(([codice, m]) => ({ codice, nome: m.nome, tensione: m.tensione })), mancano: MANCANO } }
 export function imposta(ctx: Contesto, x: Record<string, unknown>) {
   const mood = String(x.mood ?? ''), t = x.tensione === undefined || x.tensione === null ? undefined : Math.max(0, Math.min(100, Number(x.tensione)))
   const modo: Modo = x.modo === 'netto' ? 'netto' : 'graduale'
   if (!MOOD[mood]) throw new Errore(`Mood sconosciuto: ${mood}`)
-  return improvvisatore(ctx).chiedi(mood, { tensione: t, modo })
+  const s = improvvisatore(ctx).chiedi(mood, { tensione: t, modo })
+  annotaRichiesta({ mood, tensione: t ?? null, modo })
+  return s
 }
 export function riparti(ctx: Contesto) { regia = null; return improvvisatore(ctx).stato() }
 /** Le prossime battute (da 1 a 8), con gli strumenti che servono per suonarle. */
-export function battute(ctx: Contesto, x: Record<string, unknown>): { battute: Battuta[]; strumenti: string[]; stato: ReturnType<Regia['stato']> } {
+/** Ogni battuta ha il suo numero (n): la pagina lo usa per dire quale battuta si sente quando si vota. */
+export function battute(ctx: Contesto, x: Record<string, unknown>): { battute: BattutaDiario[]; strumenti: string[]; stato: ReturnType<Regia['stato']> } {
   const n = Math.max(1, Math.min(8, Number(x.quante ?? 1))), i = improvvisatore(ctx)
-  const b = Array.from({ length: n }, () => i.battuta())
+  const b = Array.from({ length: n }, () => annota(i.battuta(), i.stato()))
   return { battute: b, strumenti: [...new Set(b.flatMap((y) => y.note.map((z) => z.strumento)))], stato: i.stato() }
 }

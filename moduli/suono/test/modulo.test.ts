@@ -1,5 +1,5 @@
 // Prove del modulo Suono: le pagine mostrano e mandano azioni (regola di NG) e il back improvvisa davvero.
-// Eccezione dichiarata: la pagina usa il MOTORE DI RESA audio dell'esecutore (cantieri/direttore/esecutore/web.ts),
+// Eccezioni dichiarate: opensheetmusicdisplay disegna la partitura (come nella pagina Orchestra); la pagina usa il MOTORE DI RESA audio dell'esecutore (cantieri/direttore/esecutore/web.ts),
 // come la pagina del Mondo 3D usa Three.js per disegnare; le scelte musicali stanno tutte nel back.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -11,7 +11,7 @@ import { Improvvisatore, MOOD, LIBRERIA_BRANI, STRUMENTO } from '../cantieri/com
 
 const PAGINE = join(import.meta.dirname, '..', 'client', 'src')
 const file = readdirSync(PAGINE).filter((n) => /\.(ts|tsx)$/.test(n))
-const AMMESSE = new Set(['react', 'react-dom/client', '../../cantieri/direttore/esecutore/web.ts'])
+const AMMESSE = new Set(['react', 'react-dom/client', 'opensheetmusicdisplay', '../../cantieri/direttore/esecutore/web.ts'])
 
 test('le pagine importano solo pagine, React e il motore di resa', () => {
   const sbagli: string[] = []

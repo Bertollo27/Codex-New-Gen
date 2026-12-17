@@ -18,3 +18,50 @@ button[aria-pressed='true'] { background: #2b2722; color: #fffdf8; border-color:
 .vv-quieto { color: #7a7060; font-size: 12px; }
 .vv-pericolo { color: #8b2e25; }
 .vv-netto { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.vv-valuta { background: #fffdf8; border: 1px solid #c9bfa9; border-radius: 8px; padding: 8px 12px; }
+.vv-valuta h2 { font-size: 15px; margin: 4px 0 8px; }
+.vv-valuta h3 { font-size: 13px; margin: 12px 0 6px; }
+.vv-valuta p { margin: 6px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.vv-in-corso span { color: #8b2e25; font-weight: 600; }
+.vv-dieci { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.vv-valuta textarea { width: 100%; font: inherit; border: 1px solid #c9bfa9; border-radius: 6px; padding: 6px; margin-top: 8px; background: #fff; }
+.vv-leggero { background: transparent; border-color: transparent; color: #7a7060; }
+.vv-voti { list-style: none; margin: 0; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+.vv-voti b { display: inline-block; min-width: 22px; text-align: center; background: #2b2722; color: #fffdf8; border-radius: 4px; margin-right: 6px; }
+button:disabled { opacity: .5; cursor: default; }
+.vv-strumenti { background: #fbf7ee; border: 1px solid #d8cfbb; border-radius: 8px; padding: 8px 12px; }
+.vv-strumenti h2 { font-size: 14px; margin: 4px 0 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.vv-strumenti div { display: flex; flex-wrap: wrap; gap: 6px; }
+.vv-strumenti button { padding: 3px 9px; font-size: 13px; background: #efe8da; color: #9a8f7c; text-decoration: line-through; }
+.vv-strumenti button[aria-pressed='true'] { background: #fffdf8; color: #2b2722; border-color: #c9bfa9; text-decoration: none; }
+.vv-strumenti button.vv-suona { background: #c98a2b; color: #fff; border-color: #a06a16; font-weight: 600; }
+.vv-voto { display: flex; flex-direction: column; gap: 4px; }
+.vv-sezione { border-top: 1px solid #d8cfbb; margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.vv-lettore { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.vv-lettore label { display: flex; gap: 4px; align-items: center; font-size: 13px; }
+.vv-schede { margin-left: auto; display: flex; gap: 4px; }
+.vv-rullo { display: flex; border: 1px solid #d8cfbb; border-radius: 6px; background: #fff; outline: none; }
+.vv-rullo:focus { border-color: #c98a2b; }
+.vv-nomi { flex: 0 0 150px; border-right: 1px solid #d8cfbb; }
+.vv-righello-vuoto { height: 22px; border-bottom: 1px solid #e6dfcf; }
+.vv-nome { display: flex; align-items: center; gap: 2px; padding: 0 4px; border-bottom: 1px solid #f0eadc; }
+.vv-nome.scelto { background: #f6e6c6; }
+.vv-nome-testo { flex: 1; text-align: left; background: none; border: none; padding: 2px; font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vv-ms { padding: 0 5px; font-size: 11px; line-height: 18px; }
+.vv-tela { overflow-x: auto; flex: 1; }
+.vv-battuta { position: absolute; top: 0; height: 22px; padding: 0 3px; border: none; border-left: 1px solid #c9bfa9; border-radius: 0; background: #f7f2e6; font-size: 11px; text-align: left; overflow: hidden; white-space: nowrap; }
+.vv-battuta.scelta { background: #f0d9a8; }
+.vv-sbarra { position: absolute; top: 22px; border-left: 1px solid #ebe4d4; pointer-events: none; }
+.vv-sbarra.scelta { background: rgba(240, 217, 168, .25); }
+.vv-nota { position: absolute; height: 7px; padding: 0; border: none; border-radius: 2px; background: #6a5a3c; cursor: pointer; }
+.vv-nota:hover { background: #2b2722; }
+.vv-nota.muta { opacity: .25; }
+.vv-nota.corretta { background: #2e6f8b; }
+.vv-nota.tolta { background: transparent; outline: 1px dashed #8b2e25; }
+.vv-nota.scelta { background: #c0392b; outline: 2px solid #f0b400; }
+.vv-testa-lettura { position: absolute; top: 0; width: 2px; background: #c0392b; pointer-events: none; }
+.vv-spartito { background: #fff; border: 1px solid #d8cfbb; border-radius: 6px; padding: 6px; max-height: 60vh; overflow: auto; }
+.vv-commento { background: #fbf7ee; border: 1px solid #d8cfbb; border-radius: 6px; padding: 6px 10px; }
+.vv-correggi { display: inline-flex; gap: 4px; margin-left: 8px; }
+.vv-correggi button { padding: 1px 8px; }
+.vv-dieci.piccolo button { padding: 2px 0; font-size: 12px; }
