@@ -87,3 +87,18 @@ test('il rapporto: giorno e mese sono i peggiori del giro, non la media', () => 
   assert.equal(c.mese.ms, 29 * 100 + 700, 'gli ultimi 30 giorni, che sono i peggiori')
   assert.equal(c.mese.stimato, false)
 })
+
+test('salto di un giorno con più motori insieme (Nico 17/12): nessun limite, verde, sopra 1,5 s un avviso nella lista', () => {
+  const base = { abitanti: 500, scatti: 96 * 30, minuti: 15, scatto: { totale: 0, medio: 1, p95: 2, massimo: 3 }, giorni: [...Array(29).fill(500), 1600], impronta: 'x', giorniPerMotore: {}, problemi: [], memoriaMB: { massima: 1 } }
+  const solo = Object.fromEntries(confronta({ ...base, motori: ['paese', 'relazioni'] } as unknown as Parameters<typeof confronta>[0]).map((x) => [x.voce, x]))
+  assert.equal(solo.giorno.verde, false, 'un motore solo: resta 0,6 s')
+  const insieme = confronta({ ...base, motori: ['paese', 'relazioni', 'mercato'] } as unknown as Parameters<typeof confronta>[0])
+  const g = insieme.filter((x) => x.voce === 'giorno')
+  assert.equal(g.length, 1)
+  assert.deepEqual([g[0].verde, g[0].avviso, g[0].sopra, g[0].obiettivo], [true, true, true, 1500])
+  const cartella = mkdtempSync(join(tmpdir(), 'avvisi-'))
+  scriviEsito({ ...base, scenario: 'v', motori: ['paese', 'relazioni', 'mercato'] } as unknown as Parameters<typeof scriviEsito>[0], insieme, cartella)
+  const note = readFileSync(join(cartella, 'da-ottimizzare.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+  assert.deepEqual(note.map((n) => [n.voce, n.ms, n.soglia]), [['giorno', 1600, 1500]])
+  rmSync(cartella, { recursive: true, force: true })
+})

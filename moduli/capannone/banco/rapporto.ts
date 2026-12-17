@@ -6,8 +6,12 @@ import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Rapporto } from './giro.ts'
 
-interface Obiettivo { voce: 'scatto' | 'giorno' | 'mese'; abitanti: number; misura?: 'p95' | 'medio'; ms: number; cosa: string }
-export interface Confronto { voce: string; cosa: string; ms: number; obiettivo: number; stimato: boolean; verde: boolean }
+/** giro: «un-motore» vale solo per paese + un motore, «insieme» solo con più motori; avviso: non fa rosso, scrive una nota. */
+interface Obiettivo { voce: 'scatto' | 'giorno' | 'mese'; abitanti: number; misura?: 'p95' | 'medio'; ms: number; cosa: string; giro?: 'un-motore' | 'insieme'; avviso?: boolean }
+export interface Confronto { voce: string; cosa: string; ms: number; obiettivo: number; stimato: boolean; verde: boolean; avviso?: boolean; sopra?: boolean }
+
+/** Quanti motori veri ha il giro (il paese è il carico, non conta). */
+const motoriVeri = (r: Rapporto) => (r.motori ?? []).filter((m) => m !== 'paese').length
 
 const SCATTI: Record<string, number> = { giorno: 96, mese: 2880 }
 
@@ -24,13 +28,14 @@ function peggiore(giorni: number[], quanti: number): number {
 
 /** Gli obiettivi che valgono per questo giro (stessa taglia di villaggio), con la misura e se è verde. */
 export function confronta(r: Rapporto, elenco = obiettivi()): Confronto[] {
-  return elenco.filter((o) => o.abitanti === r.abitanti && r.scatti > 0 && r.minuti === 15).map((o) => {
+  return elenco.filter((o) => o.abitanti === r.abitanti && r.scatti > 0 && r.minuti === 15)
+    .filter((o) => !o.giro || (o.giro === 'insieme') === (motoriVeri(r) > 1)).map((o) => {
     const n = SCATTI[o.voce]
     const stimato = !!n && r.scatti < n
     // Giorno e mese sono i PEGGIORI del giro (il costo può crescere con la storia); se il giro è più corto si stimano.
     const ms = o.voce === 'scatto' ? r.scatto[o.misura ?? 'p95'] : stimato ? r.scatto.medio * n : peggiore(r.giorni, n / 96)
     const v = Math.round(ms * 10) / 10
-    return { voce: o.voce, cosa: o.cosa, ms: v, obiettivo: o.ms, stimato, verde: v <= o.ms }
+    return o.avviso ? { voce: o.voce, cosa: o.cosa, ms: v, obiettivo: o.ms, stimato, verde: true, avviso: true, sopra: v > o.ms } : { voce: o.voce, cosa: o.cosa, ms: v, obiettivo: o.ms, stimato, verde: v <= o.ms }
   })
 }
 
@@ -49,7 +54,7 @@ export function testo(r: Rapporto, c: Confronto[]): string {
       return `  ${id}: medio ${t.medio} ms · p95 ${t.p95} ms · massimo ${t.massimo} ms · totale ${t.totale} ms${crescita}`
     }),
     `Memoria: ${r.memoriaMB.inizio} → ${r.memoriaMB.massima} MB (fine ${r.memoriaMB.fine}) · file su disco ${r.pesoKB} KB · impronta ${r.impronta}`,
-    ...c.map((x) => `${x.verde ? 'VERDE' : 'ROSSO'} ${x.voce}: ${x.ms} ms su ${x.obiettivo} ms${x.stimato ? ' (stimato dallo scatto medio)' : ''} · ${x.cosa}`),
+    ...c.map((x) => `${x.avviso ? (x.sopra ? 'AVVISO (verde, da ottimizzare)' : 'VERDE (misura)') : x.verde ? 'VERDE' : 'ROSSO'} ${x.voce}: ${x.ms} ms ${x.avviso ? 'soglia d\'avviso' : 'su'} ${x.obiettivo} ms${x.stimato ? ' (stimato dallo scatto medio)' : ''} · ${x.cosa}`),
     r.problemi.length ? `Sonde: ${r.problemi.length} problemi` : 'Sonde: tutte verdi',
     ...r.problemi.slice(0, 20).map((p) => `  scatto ${p.scatto} · ${p.sonda} (${p.famiglia}): ${p.problema}`),
   ]
@@ -67,8 +72,12 @@ export function scriviEsito(r: Rapporto, c: Confronto[], cartella = join(import.
     cosa: `banco ${r.scenario} ${r.motori.join('+') || 'tempo'}`, durataMs: Math.round(r.scatto.totale), quando: adesso.toISOString(),
     png: r.abitanti, scatti: r.scatti, giorniMs: r.giorni, giorniPerMotore: r.giorniPerMotore, sondeMs: r.sondeMs, walKB: r.walKB, scattoMedioMs: r.scatto.medio, scattoP95Ms: r.scatto.p95, nascitaMs: r.nascitaMs,
     memoriaMB: r.memoriaMB.massima, pesoKB: r.pesoKB, seme: r.codiceMondo, impronta: r.impronta,
-    sondeFallite: r.problemi.length, obiettivi: c.map((x) => ({ voce: x.voce, ms: x.ms, obiettivo: x.obiettivo, verde: x.verde, stimato: x.stimato })),
+    sondeFallite: r.problemi.length, obiettivi: c.map((x) => ({ voce: x.voce, ms: x.ms, obiettivo: x.obiettivo, verde: x.verde, stimato: x.stimato, ...(x.avviso ? { avviso: true, sopra: !!x.sopra } : {}) })),
   }
   appendFileSync(file, `${JSON.stringify(riga)}\n`)
+  // Avvisi (Nico 17/12/2026): la prova resta verde, ma una nota va nella lista delle ottimizzazioni da fare.
+  for (const x of c.filter((y) => y.avviso && y.sopra)) {
+    appendFileSync(join(cartella, 'da-ottimizzare.jsonl'), `${JSON.stringify({ quando: adesso.toISOString(), cosa: riga.cosa, voce: x.voce, ms: x.ms, soglia: x.obiettivo, impronta: r.impronta, giorniPerMotore: r.giorniPerMotore })}\n`)
+  }
   return file
 }

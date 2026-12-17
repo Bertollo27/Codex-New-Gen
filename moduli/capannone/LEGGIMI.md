@@ -63,6 +63,11 @@ testimoni, metà con un familiare della vittima fra chi sa, metà dei generi gra
    misura solo il proprio lavoro: la riga col suo nome nel rapporto); alla fine conta il giro **tutto insieme**;
 2. il carico del paese non si alleggerisce per far passare un motore: se cambia, si scrive qui con la PR.
 
+**Salto di un giorno** (Nico, 17/12/2026 sera): l'obiettivo di 0,6 s vale per il **singolo motore** (giro paese +
+motore). Con più motori insieme non c'è limite: il banco lo misura sempre e cerchiamo di tenerlo basso; sopra 1,5 s
+la prova resta verde ma scrive una nota in `banco/esiti/da-ottimizzare.jsonl` (con i giorni per motore), che il
+dirigente porta in lista in `progetto/lavori.md`. Scatto (50 ms) e mese (20 s) restano obiettivi veri anche insieme.
+
 Cambi del carico dei motori sul banco (si scrivono qui e nella SCHEDA del motore):
 - **politica, 17/12** (accordo col dirigente, PR della lettura leggera): la lettura a freddo di una coppia nuova
   (fazione → persona) passa da una a ogni scatto a **una all'ora**; le letture dei «PG» e fra fazioni restano a ogni
