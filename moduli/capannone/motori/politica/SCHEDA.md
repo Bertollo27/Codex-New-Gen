@@ -150,7 +150,40 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 - **Giocatori** (Nico 17/12 domanda 7A): `perGiocatori(persona, area)` dà lo stato (controllata, contesa, libera) e il
   nome di chi controlla solo se la conoscono; mai numeri.
 
+## Tappa 5: le mosse delle fazioni
+
+- **Una mossa a settimana** per ogni fazione attiva (con un capo vivo) (Nico 17/12 domanda 3): `settimana(adesso)` la
+  fa una volta sola per settimana (`mosse.giorni`, 7); chiamarla di nuovo non fa niente. Impatto **moderato** per
+  cominciare (`mosse.impatto` 1, moltiplica gli effetti).
+- **Catalogo grosso** in `mosse.json` (provvisorio, da rifinire con Nico): 37 mosse, dalle donazioni e dai commerci agli
+  intrighi, ai ricatti, ai rapimenti e agli assassinii. Ogni mossa dice per quali **attitudini** è tipica, su chi cade
+  (l'area, sé, un rivale, un nemico, un alleato, il governo, il capo di un rivale), cosa spende (ricchezza, forza,
+  influenza), quanto riesce, se è segreta, se è **grossa** e cosa cambia.
+- **Attitudini** (il modo tipico di comportarsi, Nico 17/12): 8 nel catalogo (ambiziosa, intrigante, spietata,
+  mercantile, marziale, prudente, devota, generosa). Valgono per tutte le fazioni, casate comprese: prima quelle scritte
+  (fatto `attitudine`, dalla storia o dal master con `imposta`), altrimenti due dal seme della fazione. Una mossa
+  tipica pesa 4, le altre 0,5; le mosse grosse solo con l'attitudine giusta.
+- **Risorse** ricchezza e forza 0-100: base dal seme (20-60) più gli spostamenti (fatto `risorsa`); il master le fissa
+  con `fissa`. Nella tappa 6 le sostituiscono i beni e gli eserciti.
+- **Bersagli** scelti dalla stima fra fazioni (nemico = stima sotto zero, alleato = sopra), dai governi e
+  dall'influenza nelle aree.
+- **Riuscita**: probabilità della mossa più (risorsa mia − risorsa del bersaglio)/200, fra 0,1 e 0,9. Una mossa fallita
+  costa 2 punti di quello che spende; una mossa **segreta** fallita può essere **scoperta** (`mosse.scoperta`, 0,5):
+  allora il fatto fra le fazioni diventa pubblico e la stima del bersaglio cala.
+- **Card solo per le grosse** (Nico 17/12 domanda 2B): complotto, rapimento, assassinio, scaramuccia diventano
+  proposte (`proposte`, `conferma`, `scarta`) con la probabilità e lo spunto di trama; il dado è già fissato nella
+  proposta. Un assassinio riuscito scrive la morte del capo rivale: se è un PNG legato alla storia scompare per un mese
+  (tappa 2) e la successione segue le regole dei governi.
+- **Annulla**: ogni effetto porta `dati.per` = la mossa, ogni mossa porta la settimana: annullata la settimana si
+  annulla tutto e la settimana non si rifà.
+- **Profili**: Vivo (tutto acceso), Fermo (mosse e casate vive spente), Spento.
+- **Giocatori** (7A): le mosse segrete non sono conoscenza di nessuno finché non sono scoperte; `fatte(dal)` è la
+  cronaca del master, con lo spunto per il tavolo.
+
 ## Cosa offre
+
+`new Mosse(politica, { influenza, governi?, seme, aree, catalogo? })`, poi `settimana`, `attitudini`, `imposta`, `risorsa`,
+`fissa`, `probabilita`, `proposte`, `conferma`, `scarta`, `fatte`, `chiudi`. Catalogo in `mosse.json`.
 
 `new Influenza(politica, { padre? })`, poi `imposta`, `sposta`, `semina`, `valore`, `influenze`, `controllo`, `controlla`,
 `perGiocatori`, `chiudi`. Forme in `forme/influenza.ts`.
@@ -180,6 +213,7 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | container | tappa 3b: casate vive con una stagione a settimana (solo banco), fatti del banco firmati «banco-politica» (politica 4,4 s) | 5,9 ms | 467 ms | 10,1 s |
 | container | tappa 4: influenza su 5 aree con quartieri ereditati, uno spostamento al giorno, controllo letto ogni scatto (politica 4,3 s; container carico: la base senza tappa 4 nello stesso momento 4,5 s) | 10,1 ms | 448 ms | 10,6 s |
 | container | 3° giro: le coppie già lette non rileggono il giornale (l'ascolto aggiunge i fatti nuovi), Annulla mirato, seconda lettura solo per chi ha subito fatti «al contrario» (politica 2,6-2,8 s, stessa impronta) | 1,9 ms (politica) | — | — |
+| container | tappa 5: mosse delle fazioni, una settimana ogni scatto del banco, il master decide le grosse ogni 2 giorni (77 mosse in 30 giorni) | 8,9 ms | 410 ms | 8,3 s |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).
