@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex-new-gen/schemi/lentezza.schema.json",
+  "title": "Lentezza",
+  "description": "Una riga del registro delle lentezze: un'attesa che ha superato la soglia d'avviso del suo tipo (docs/schede/attesa.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cosa", "tipo", "durataMs", "dispositivo", "quando"],
+  "properties": {
+    "cosa": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\n\\r]+$", "description": "Il nome dell'azione o l'id del pezzo che aspettava" },
+    "tipo": { "enum": ["azione", "anteprima", "grosso"], "description": "Il tipo d'attesa: decide la soglia d'avviso" },
+    "durataMs": { "type": "integer", "minimum": 0, "maximum": 3600000, "description": "Quanto è durata l'attesa, in millisecondi" },
+    "dispositivo": { "enum": ["pc", "telefono"], "description": "Dove è successo" },
+    "quando": { "type": "string", "format": "date-time", "description": "Quando è finita l'attesa (ISO 8601, lo scrive il server)" }
+  }
+}

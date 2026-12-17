@@ -3,6 +3,7 @@
    - rpg: Cornici RPG, il tema GUIDA (si ottimizza su questo)
    - pergamena: Pergamena e ceralacca, il COLLAUDO sempre acceso (molto diverso dal guida)
    - fantascienza: il terzo, per i pacchetti di fantascienza
+   --t-carta = il colore pieno del pannello (dove serve un colore e non uno sfondo).
    Lanterna resta lo stile di TV e telefoni. «Leggero» (data-leggero) è il posto per il telefono e i PC deboli:
    niente sfocature, ombre semplici, animazioni più corte. Non si cambiano qui le disposizioni. */
 
@@ -11,7 +12,7 @@
   --t-pannello: #2a221d; --t-pannello-testa: linear-gradient(#7a2f22, #5a1f17); --t-testa-ink: #f3d79a;
   --t-inchiostro: #eadcc3; --t-tenue: #b9a68a; --t-linea: #7a5a26; --t-accento: #d9a94e; --t-su-accento: #2a221d;
   --t-campo: #1a1411; --t-tasto: linear-gradient(#5b4a3c, #3b2f26); --t-tasto-ink: #f3e3c3; --t-tasto-bordo: #b8893a;
-  --t-velo: rgba(10, 6, 4, .45);
+  --t-velo: rgba(10, 6, 4, .45); --t-carta: #2a221d;
   /* caratteri */
   --t-font: "Alegreya Sans", system-ui, sans-serif; --t-font-titolo: 700 14px "Cinzel", Georgia, serif;
   /* cornici */
@@ -29,7 +30,7 @@
   --t-pannello: radial-gradient(circle at 30% 20%, #f6ead0, #e8d4a6 60%, #d8bd84); --t-pannello-testa: transparent; --t-testa-ink: #3b2a17;
   --t-inchiostro: #3b2a17; --t-tenue: #6f5a3c; --t-linea: #6b4a24; --t-accento: #8b1e15; --t-su-accento: #f6ead0;
   --t-campo: #f8efd9; --t-tasto: transparent; --t-tasto-ink: #3b2a17; --t-tasto-bordo: #6b4a24;
-  --t-velo: rgba(40, 25, 10, .35);
+  --t-velo: rgba(40, 25, 10, .35); --t-carta: #ecdcb5;
   --t-font: "IM Fell English", Georgia, serif; --t-font-titolo: 400 19px "IM Fell English", Georgia, serif;
   --t-raggio: 4px; --t-raggio-tasto: 3px; --t-bordo: 1px solid rgba(107, 74, 36, .6);
   --t-cornice: none; --t-cornice-spessore: 1px; --t-taglio: none;
@@ -42,7 +43,7 @@
   --t-pannello: rgba(3, 28, 34, .86); --t-pannello-testa: rgba(41, 211, 230, .08); --t-testa-ink: #29d3e6;
   --t-inchiostro: #bff6ff; --t-tenue: #6fb7c2; --t-linea: rgba(41, 211, 230, .5); --t-accento: #29d3e6; --t-su-accento: #03181c;
   --t-campo: rgba(41, 211, 230, .06); --t-tasto: rgba(41, 211, 230, .08); --t-tasto-ink: #bff6ff; --t-tasto-bordo: #29d3e6;
-  --t-velo: rgba(0, 10, 14, .5);
+  --t-velo: rgba(0, 10, 14, .5); --t-carta: #061f25;
   --t-font: "Chakra Petch", system-ui, sans-serif; --t-font-titolo: 600 14px "Chakra Petch", system-ui, sans-serif;
   --t-raggio: 0; --t-raggio-tasto: 0; --t-bordo: 1px solid #29d3e6;
   --t-cornice: none; --t-cornice-spessore: 1px; --t-taglio: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
