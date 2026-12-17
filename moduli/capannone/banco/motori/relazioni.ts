@@ -34,6 +34,7 @@ export function motoreRelazioni(): MotoreBanco {
   const gradini: Record<string, number> = {}
   let campioni = 0
   let coppia: [string, string] | null = null
+  let riassunti = 0
   const rel = () => { if (!r) throw new Error('Relazioni non preparate'); return r }
   const generi = Object.keys(FREQUENZE), pesi = generi.map((x) => FREQUENZE[x])
   const aCaso = () => persone[d.intero(0, persone.length - 1)]
@@ -56,7 +57,7 @@ export function motoreRelazioni(): MotoreBanco {
       persone = mondo.persone.map((p) => p.chiave)
       famigliaDi = new Map()
       for (const p of mondo.persone) (famigliaDi.get(p.famiglia) ?? famigliaDi.set(p.famiglia, []).get(p.famiglia)!).push(p.chiave)
-      letti = []; ultimi = []; annullato = null; adesso = 0; campioni = 0; coppia = null
+      letti = []; ultimi = []; annullato = null; adesso = 0; campioni = 0; coppia = null; riassunti = 0
       for (const k of Object.keys(gradini)) delete gradini[k]
       // la storia di partenza: famiglie, qualche alleanza, i tratti tirati dal seme di ogni persona
       const nuovi: FattoNuovo[] = []
@@ -105,6 +106,8 @@ export function motoreRelazioni(): MotoreBanco {
       coppia = s.numero % 96 === 1 ? [f.a[0], f.chi[0]] : null
       if (s.numero % 96 === 0) { const a = aCaso(), b = aCaso(); if (a !== b) rr.ritocca(a, b, 20, s.a, { veloce: true, motivo: 'scena al tavolo' }) }
       if (s.numero % 96 === 48) rr.chiudiVeloci()
+      // una volta al giorno, a metà mattina: i fatti lievi già dimenticati da tutti diventano conti (Nico 17/12)
+      if (s.numero % 96 === 40) riassunti += rr.riassumiSbiaditi(adesso)
     },
     sonde: () => [
       { id: 'scala', famiglia: 'confini', controlla: () => {
@@ -177,7 +180,7 @@ export function motoreRelazioni(): MotoreBanco {
       for (const p of persone.slice(0, 100)) for (const s of rr.stimeDi(p, adesso)?.values() ?? []) { tutte[s.gradino] = (tutte[s.gradino] ?? 0) + 1; conti++ }
       const tratti: Record<string, number> = {}
       for (const p of persone) for (const t of rr.trattiDi(p, adesso)) tratti[t.tratto] = (tratti[t.tratto] ?? 0) + 1
-      return { gradini: tutte, letti: { ...gradini }, tratti, stime: { campione: conti } }
+      return { gradini: tutte, letti: { ...gradini }, tratti, stime: { campione: conti, riassunti } }
     },
     fine() { r?.chiudi(); g?.chiudi(); r = null; g = null },
   }

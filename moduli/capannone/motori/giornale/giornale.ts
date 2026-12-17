@@ -48,6 +48,7 @@ function controlla(f: FattoNuovo): void {
   if (JSON.stringify(f.dati ?? {}).length > MAX_DATI) throw new Error('Dettagli del fatto troppo lunghi')
 }
 
+interface RigaDaRiassumere { id: number; genere: string; quando: number; da: string; persone: string; annullato: number }
 interface Riga { id: number; genere: string; quando: number; dove: string | null; gravita: Gravita | null; segreto: number; origine: Origine; da: string; dati: string; persone: string; annullato: number }
 
 export class Giornale {
@@ -101,6 +102,7 @@ export class Giornale {
       riassunto: this.db.prepare('INSERT INTO riassunti (persona, mese, genere, ruolo, quanti) VALUES (?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET quanti = quanti + 1'),
       togliPersona: this.db.prepare('DELETE FROM fatti_persone WHERE persona = ? AND quando = ? AND fatto = ? AND ruolo = ?'),
       togliConoscenze: this.db.prepare('DELETE FROM conoscenze WHERE fatto = ?'),
+      chiSaDopo: this.db.prepare('SELECT persona FROM conoscenze WHERE fatto = ?'),
       togliFatto: this.db.prepare('DELETE FROM fatti WHERE id = ?'),
       riassuntiDi: this.db.prepare('SELECT mese, genere, ruolo, quanti FROM riassunti WHERE persona = ? AND mese >= ? ORDER BY mese, genere, ruolo'),
       contiDi: this.db.prepare('SELECT count(*) AS fatti, coalesce(sum(annullato), 0) AS annullati FROM fatti WHERE da = ?'),
@@ -244,33 +246,65 @@ export class Giornale {
   riassumi(prima: number, salvo: string[] = []): Record<string, { fatti: number; annullati: number }> {
     const tolti: Record<string, { fatti: number; annullati: number }> = {}
     for (;;) {
-      const righe = this.q.daRiassumere.all(prima, JSON.stringify(salvo)) as { id: number; genere: string; quando: number; da: string; persone: string; annullato: number }[]
+      const righe = this.q.daRiassumere.all(prima, JSON.stringify(salvo)) as unknown as RigaDaRiassumere[]
       if (!righe.length) break
-      this.db.exec('BEGIN')
-      try {
-        for (const r of righe) {
-          const x = JSON.parse(r.persone) as Record<'chi' | 'a' | 'testimoni', string[]>
-          const mese = Math.floor(Number(r.quando) / MESE)
-          for (const [chiave, ruolo] of [['chi', 'chi'], ['a', 'a'], ['testimoni', 'testimone']] as const) {
-            for (const p of x[chiave]) {
-              this.q.togliPersona.run(p, r.quando, r.id, ruolo)
-              if (!r.annullato) this.q.riassunto.run(p, mese, r.genere, ruolo)
-            }
-          }
-          this.q.togliConoscenze.run(r.id)
-          this.q.togliFatto.run(r.id)
-          const t = (tolti[r.da] ??= { fatti: 0, annullati: 0 })
-          t.fatti++
-          if (r.annullato) t.annullati++
-        }
-        this.db.exec('COMMIT')
-      } catch (e) {
-        this.db.exec('ROLLBACK')
-        throw e
-      }
+      this.togli(righe, tolti)
     }
     if (Object.keys(tolti).length) this.versione++
     return tolti
+  }
+
+  /**
+   * Riassume proprio questi fatti (qualunque gravità), per il motore che sa quali sono sbiaditi per tutti quelli che li
+   * sanno (le relazioni: un rancoroso ricorda i torti per sempre). Stessi conteggi di riassumi; i fatti del master restano.
+   */
+  riassumiFatti(codici: string[]): Record<string, { fatti: number; annullati: number }> {
+    const tolti: Record<string, { fatti: number; annullati: number }> = {}
+    const righe = codici.map((c) => this.q.uno.get(id(c)) as unknown as RigaDaRiassumere | undefined)
+      .filter((r): r is RigaDaRiassumere => !!r && (r as unknown as Riga).origine !== 'master')
+    for (let i = 0; i < righe.length; i += 500) this.togli(righe.slice(i, i + 500), tolti)
+    if (Object.keys(tolti).length) this.versione++
+    return tolti
+  }
+
+  /** Chi sa un fatto: chi c'era e lo sa (chi l'ha fatto, i testimoni, chi l'ha subito se non è segreto) e chi l'ha saputo dopo. */
+  chiSa(f: Fatto): string[] {
+    const dopo = (this.q.chiSaDopo.all(id(f.codice)) as { persona: string }[]).map((r) => r.persona)
+    return [...new Set([...f.chi, ...f.testimoni, ...(f.segreto ? [] : f.a), ...dopo])].sort()
+  }
+
+  /** I fatti validi dei generi indicati, dal minuto «dal» (compreso) a «prima» (escluso), dal più vecchio. */
+  vecchi(generi: string[], prima: number, limite = 5000, dal = 0): Fatto[] {
+    if (!generi.length) return []
+    const righe = this.db.prepare(`SELECT * FROM fatti WHERE annullato = 0 AND quando >= ? AND quando < ? AND genere IN (${generi.map(() => '?').join(', ')}) ORDER BY quando, id LIMIT ?`)
+      .all(dal, prima, ...generi, Math.max(1, Math.min(limite, 100_000))) as unknown as Riga[]
+    return this.daRighe(righe)
+  }
+
+  /** Toglie le righe in una transazione e conta chi c'era. */
+  private togli(righe: RigaDaRiassumere[], tolti: Record<string, { fatti: number; annullati: number }>): void {
+    this.db.exec('BEGIN')
+    try {
+      for (const r of righe) {
+        const x = JSON.parse(r.persone) as Record<'chi' | 'a' | 'testimoni', string[]>
+        const mese = Math.floor(Number(r.quando) / MESE)
+        for (const [chiave, ruolo] of [['chi', 'chi'], ['a', 'a'], ['testimoni', 'testimone']] as const) {
+          for (const p of x[chiave]) {
+            this.q.togliPersona.run(p, r.quando, r.id, ruolo)
+            if (!r.annullato) this.q.riassunto.run(p, mese, r.genere, ruolo)
+          }
+        }
+        this.q.togliConoscenze.run(r.id)
+        this.q.togliFatto.run(r.id)
+        const t = (tolti[r.da] ??= { fatti: 0, annullati: 0 })
+        t.fatti++
+        if (r.annullato) t.annullati++
+      }
+      this.db.exec('COMMIT')
+    } catch (e) {
+      this.db.exec('ROLLBACK')
+      throw e
+    }
   }
 
   /** I conteggi dei fatti lievi riassunti di una persona, dal mese indicato (mesi di 30 giorni dall'inizio). */

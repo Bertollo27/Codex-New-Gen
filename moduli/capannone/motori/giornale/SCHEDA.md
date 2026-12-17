@@ -49,3 +49,9 @@ ogni persona lascia un conteggio per mese, genere e ruolo, che si legge con `ria
 sempre i fatti del master e i generi in `salvo` (quelli che nel catalogo non sbiadiscono). Gli annullati lievi si
 tolgono senza conteggio. Dopo il riassunto l'Annulla di quei fatti non c'è più. I codici `FT-` non si riusano. Sul
 banco il riassunto gira una volta al giorno: a 500 PNG il file smette di crescere dopo il primo mese.
+
+Per un motore che deve scegliere lui (le relazioni: un fatto resta finché qualcuno che lo sa lo ricorda, e un
+rancoroso ricorda i torti per sempre) c'è `riassumiFatti(codici)`, con gli stessi conteggi; aiuti `vecchi(generi,
+prima, limite, dal)` per i candidati e `chiSa(fatto)` per chi lo sa. Se nel giro «tutto insieme» si chiama anche
+`riassumi(prima, salvo)`, nei `salvo` vanno i generi delle relazioni (`insulto`, `minaccia`, `imbroglio`…), altrimenti i
+torti dei rancorosi si perdono: le relazioni li riassumono da sole con `riassumiSbiaditi`.

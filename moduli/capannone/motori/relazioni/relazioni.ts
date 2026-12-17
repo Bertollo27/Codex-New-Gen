@@ -151,6 +151,50 @@ export class Relazioni {
     return veloci.length
   }
 
+  // ---------- riassumere i fatti sbiaditi ----------
+
+  /**
+   * I fatti lievi già sbiaditi per tutti quelli che li sanno escono dal giornale e resta il conto per persona (Nico
+   * 17/12/2026, «Riassumerli»). Un fatto resta finché anche uno solo lo ricorda: memoria più lunga nella sua scheda, o un
+   * tratto che non dimentica (rancoroso). Alle stime non cambia niente: un fatto sbiadito vale già zero. Torna quanti.
+   */
+  riassumiSbiaditi(adesso: number, limite = 5000): number {
+    const sbiadenti = [...this.generi.values()].filter((g) => g.sbiadisce).map((g) => g.id)
+    const base = this.regole('')
+    const prima = adesso - Math.max(0, num(base['memoria.giorni'], 30)) * GIORNO
+    // si guarda solo il tratto nuovo dall'ultima volta; ogni 30 volte tutto, per i fatti trattenuti da memorie lunghe
+    const dal = ++this.giriRiassunto % 30 === 0 ? 0 : this.riassuntoFino
+    const ricorda = new Map<string, { giorni: number; negativiMai: boolean; positiviMai: boolean; ideali: Set<string> }>()
+    const memoriaDi = (p: string) => {
+      let m = ricorda.get(p)
+      if (!m) {
+        const miei = this.trattiDi(p, adesso).map((t) => this.tratti.get(t.tratto)).filter((t): t is Tratto => !!t)
+        const ef = unisci(miei.map((t) => t.effetti ?? {}))
+        m = { giorni: ef.giorni ?? Math.max(0, num(this.regole(p)['memoria.giorni'], 30)), negativiMai: ef.negativiMai, positiviMai: ef.positiviMai, ideali: new Set(miei.filter((t) => t.famiglia === 'ideale').map((t) => t.id)) }
+        ricorda.set(p, m)
+      }
+      return m
+    }
+    // chi lo ricorda ancora: memoria più lunga, oppure un tratto che non dimentica quel segno (per chi giudica da un
+    // ideale il segno è quello dell'ideale)
+    const loRicorda = (p: string, f: Fatto) => {
+      const m = memoriaDi(p)
+      if (f.quando + m.giorni * GIORNO > adesso) return true
+      if (!m.negativiMai && !m.positiviMai) return false
+      const g = this.generi.get(f.genere)
+      const base = typeof f.dati.punti === 'number' ? f.dati.punti : g?.punti ?? 0
+      const ideale = g?.ideali ? [...m.ideali].find((i) => g.ideali![i]) : undefined
+      const segno = ideale && !f.a.includes(p) && !f.chi.includes(p) ? g!.ideali![ideale] : Math.sign(base)
+      return (segno < 0 && m.negativiMai) || (segno > 0 && m.positiviMai)
+    }
+    const candidati = this.giornale.vecchi(sbiadenti, prima, limite, dal)
+    this.riassuntoFino = candidati.length === limite ? candidati.at(-1)!.quando : prima
+    const via = candidati.filter((f) => f.genere !== RITOCCO && !this.giornale.chiSa(f).some((p) => loRicorda(p, f))).map((f) => f.codice)
+    return via.length ? Object.values(this.giornale.riassumiFatti(via)).reduce((n, t) => n + t.fatti, 0) : 0
+  }
+  private riassuntoFino = 0
+  private giriRiassunto = 0
+
   // ---------- leggere ----------
 
   legami(persona: string): Legame[] { return [...(this.legamiDi.get(persona) ?? [])] }

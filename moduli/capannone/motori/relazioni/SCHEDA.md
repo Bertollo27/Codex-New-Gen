@@ -35,6 +35,10 @@ Proposta di partenza: doc del motore delle relazioni https://claude.ai/artifact/
   motore `relazioni`) con profili Spento, Normale, Permalosi, Indulgenti; le regole si leggono con `motore.regole`, anche
   per la singola scheda.
 
+- Fatti lievi già sbiaditi (Nico 17/12, card, «Riassumerli»): dopo 30 giorni escono dal giornale e per ogni persona
+  resta il conto per mese di 30 giorni, genere e ruolo. Resta il fatto che anche una persona sola ricorda ancora (memoria
+  più lunga nella sua scheda, o un tratto che non dimentica quel segno, come il rancoroso coi torti).
+
 ## Come calcola
 
 Per ogni fatto conosciuto, in ordine di tempo: punti del fatto (`dati.punti`, se no il catalogo, se no segno × peso
@@ -48,7 +52,7 @@ stessa stima (sonda `veloce-uguale-al-pieno`).
 ## Cosa offre
 
 `new Relazioni(giornale, { regole?, catalogo? })`, poi `stimaVerso`, `stimeDi`, `almeno`, `perGiocatori`, `legami`,
-`trattiDi`, `lega` / `fattoLegame`, `daiTratto` / `fattoTratto`, `ritocca`, `chiudiVeloci`, `chiudi`. Forme in
+`trattiDi`, `lega` / `fattoLegame`, `daiTratto` / `fattoTratto`, `ritocca`, `chiudiVeloci`, `riassumiSbiaditi`, `chiudi`. Forme in
 `forme/relazioni.ts`.
 
 ## Misure (banco a 500 PNG, 25 fatti ogni 15 minuti, sotto carico)
@@ -68,13 +72,11 @@ Ottimizzazioni (cancello «ottimizzazione», 1° giro):
 Il picco da 0,4-0,8 s in un solo scatto verso il 30° giorno sta nel passo del tempo del core, non nel motore, e non si
 ripete a ogni lancio: è un'attesa del disco mentre il file del giornale cresce (il tempo da solo con 500 PNG non ce
 l'ha). Il peso del file viene dai fatti del paese di prova (74.000 in un mese, 2.400 al giorno), non da tabelle del
-motore: il motore scrive solo legami, tratti e ritocchi. Si alleggerisce decidendo cosa fare dei fatti lievi già
-sbiaditi (sotto). Il costo delle letture cresce ancora piano con la storia di ogni persona.
+motore: il motore scrive solo legami, tratti e ritocchi. Con i riassunti (`riassumiSbiaditi`, che sceglie i fatti e li passa a `giornale.riassumiFatti`,
+una volta al giorno sul banco) a 60 giorni il file pesa 32 MB invece di 46 (55.000 fatti diventati conti), con le stime identiche. Il costo delle letture cresce ancora piano con la storia di ogni persona.
 
 ## Da decidere più avanti
 
-- Fatti lievi già sbiaditi (regola del giornale «lo decide Nico al primo motore che lo usa»): domanda fatta a Nico il
-  17/12.
 
 - «Gradini alti più cari» (modificatore del catalogo, 11/12): manca di quanto. Finché Nico non lo dice non c'è.
 - Fiducia delle voci (quanto pesa un fatto sentito dire): arriva col motore di voci e fama.
