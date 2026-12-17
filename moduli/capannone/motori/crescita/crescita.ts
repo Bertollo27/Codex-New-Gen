@@ -678,7 +678,11 @@ export class Crescita {
   // ---------- i fatti del giornale ----------
   private alFatto(f: Fatto) {
     if (!this.acceso(this.regole())) return
-    const scena = (FATTI_DI_SCENA as readonly string[]).includes(f.genere)
+    // una scena conta solo coi PG (Nico 11/12 13:45): sul giornale condiviso anche i PNG fra loro scrivono fughe e sconfitte.
+    // Se il motore non conosce il gruppo, conta ogni scena (chi scrive sa già che c'erano i PG).
+    const pg = new Set(this.pg().map((x) => x.codice))
+    const conPg = !pg.size || [...f.chi, ...(f.a ?? [])].some((x) => pg.has(x))
+    const scena = conPg && (FATTI_DI_SCENA as readonly string[]).includes(f.genere)
     const scatti = (this.db.prepare('SELECT * FROM scatti WHERE genere = ? AND chiuso = 0').all(f.genere) as { n: number; dati: string }[])
       .map((r) => ({ n: Number(r.n), s: JSON.parse(r.dati) as ScattoNuovo }))
       .filter(({ s }) => Object.entries(s.quando.fatto?.dati ?? {}).every(([k, v]) => f.dati[k] === v))
@@ -702,7 +706,9 @@ export class Crescita {
       p = this.mettiTag(a, p, 'umiliato', { motivo: f.codice })
       const nome = f.genere === 'costretto-fuga' ? 'costretto alla fuga' : 'sconfitto e lasciato vivo'
       p = this.oPronto(a, p, 'megaboost', 'megaboost', `megaboost-${f.codice}`, `Megaboost: ${nome} (${f.codice})`, { livelli: this.num(r, 'scene.megaboost.livelli'), oltreTetto: true }, f.codice)
-      for (const pg of f.a) {
+      const delGruppo = new Set(this.pg().map((x) => x.codice))
+      for (const pg of f.a ?? []) {
+        if (delGruppo.size && !delGruppo.has(pg)) continue
         if (!this.nelGradino(this.gradino(p.codice, pg), { fino: 'Ostile' })) continue
         p = this.mettiTag(a, p, 'nemesi', { su: pg, motivo: f.codice })
         p = this.oPronto(a, p, 'scene', 'scena', `nemesi-${pg}`, `Nemesi di ${pg}: una Nemesi è almeno Importante (${f.codice})`, { grado: 'importante', soloSu: true }, f.codice)
