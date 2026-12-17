@@ -6,7 +6,8 @@ import { azione, LIBRERIA } from './server.ts'
 import { Concerto, Orchestra, type BattutaDaSuonare } from '../../cantieri/direttore/esecutore/web.ts'
 
 interface Mood { codice: string; nome: string; tensione: number }
-interface Stato { mood: string; brano: string; sezione: string; battuta: number; tensione: number }
+interface Stato { mood: string; brano: string; sezione: string; battuta: number; tensione: number; fase: string; chiesto: string | null }
+const FASE: Record<string, string> = { suona: '', avvicina: 'la regia si avvicina a', ponte: 'ponte verso', assesta: 'si assesta su' }
 interface Risposta { battute: (BattutaDaSuonare & { perche: string[]; brano: string; sezione: string })[]; strumenti: string[]; stato: Stato }
 
 export function DalVivo() {
@@ -14,6 +15,7 @@ export function DalVivo() {
   const [mancano, setMancano] = useState<string[]>([])
   const [scelto, setScelto] = useState('sereno')
   const [tensione, setTensione] = useState(30)
+  const [netto, setNetto] = useState(false)
   const [suona, setSuona] = useState(false)
   const [stato, setStato] = useState<Stato | null>(null)
   const [registro, setRegistro] = useState<string[]>([])
@@ -23,11 +25,11 @@ export function DalVivo() {
     azione<{ mood: Mood[]; mancano: string[] }>('suono.vivo.mood').then((x) => { setMoods(x.mood); setMancano(x.mancano) }).catch((e) => setErrore((e as Error).message))
     return () => concerto.current?.ferma()
   }, [])
-  const scegli = async (codice: string, t?: number) => {
+  const scegli = async (codice: string, t?: number, modo: 'graduale' | 'netto' = netto ? 'netto' : 'graduale') => {
     setScelto(codice)
     const m = moods.find((x) => x.codice === codice), tt = t ?? m?.tensione ?? 30
     setTensione(tt)
-    try { setStato(await azione<Stato>('suono.vivo.imposta', { mood: codice, tensione: tt })) } catch (e) { setErrore((e as Error).message) }
+    try { setStato(await azione<Stato>('suono.vivo.imposta', { mood: codice, tensione: tt, modo })) } catch (e) { setErrore((e as Error).message) }
   }
   const avvia = async () => {
     setErrore('')
@@ -40,7 +42,7 @@ export function DalVivo() {
         return r
       }
       concerto.current = new Concerto(new Orchestra(), LIBRERIA, prossime)
-      await scegli(scelto, tensione)
+      await scegli(scelto, tensione, 'netto')
     }
     await concerto.current.avvia(); setSuona(true)
   }
@@ -49,14 +51,15 @@ export function DalVivo() {
     <header className="vv-testa">
       <h1>Musica dal vivo</h1>
       <button onClick={() => (suona ? ferma() : void avvia())} aria-pressed={suona}>{suona ? '■ Ferma' : '▶ Suona'}</button>
-      {stato && <span className="vv-quieto">«{stato.brano}» · sezione {stato.sezione} · tensione {stato.tensione}</span>}
+      {stato && <span className="vv-quieto">«{stato.brano}» · sezione {stato.sezione} · tensione {Math.round(stato.tensione)}{stato.chiesto && FASE[stato.fase] ? ` · ${FASE[stato.fase]} ${stato.chiesto.toLowerCase()}` : ''}</span>}
       {errore && <span className="vv-pericolo">{errore}</span>}
     </header>
     <section className="vv-mood" aria-label="Mood">
       {moods.map((m) => <button key={m.codice} aria-pressed={m.codice === scelto} onClick={() => void scegli(m.codice)}>{m.nome}</button>)}
     </section>
+    <label className="vv-netto"><input type="checkbox" checked={netto} onChange={(e) => setNetto(e.target.checked)} /> Cambio netto (sigla fissa e brano nuovo subito); spento = la regia lo porta dentro piano piano</label>
     <label className="vv-tensione">Tensione <input type="range" min={0} max={100} value={tensione}
-      onChange={(e) => setTensione(Number(e.target.value))} onPointerUp={() => void scegli(scelto, tensione)} onKeyUp={() => void scegli(scelto, tensione)} /> {tensione}</label>
+      onChange={(e) => setTensione(Number(e.target.value))} onPointerUp={() => void scegli(scelto, tensione, 'graduale')} onKeyUp={() => void scegli(scelto, tensione, 'graduale')} /> {tensione}</label>
     <section className="vv-registro" aria-label="Perché">
       <h2>Cosa fa l'orchestra e perché</h2>
       <ol>{registro.map((r, i) => <li key={i}>{r}</li>)}</ol>

@@ -9,7 +9,7 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 | Thread | Passi | Adesso |
 |---|---|---|
 | Progettare il gusto musicale del direttore d'orchestra (modello) | F30, F31 | demo approvata, niente codice |
-| Suonare dal vivo la libreria musicale | F33 (esecutore dal vivo, `esecutore/`) | regole della resa e musicisti in TypeScript, collaudate su «Verso la breccia»; Concerto (orchestra sempre qualche secondo avanti) e pagina «Musica dal vivo» del modulo (porta 4520) |
+| Suonare dal vivo la libreria musicale | F33 (esecutore dal vivo, `esecutore/`) | regole della resa e musicisti in TypeScript, collaudate su «Verso la breccia»; Concerto (orchestra sempre qualche secondo avanti) e pagina «Musica dal vivo» del modulo (porta 4520); F31 regia dei cambi di mood (`regia/`: graduale col ponte, netto con sigla fissa, Nico 17/12) |
 
 ## Riguarda questo cantiere
 

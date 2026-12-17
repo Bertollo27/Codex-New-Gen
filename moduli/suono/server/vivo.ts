@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { leggiSfz, type Indice } from '../cantieri/direttore/esecutore/sfz.ts'
 import { Improvvisatore, MANCANO, MOOD, type Battuta, type Capacita } from '../cantieri/compositore/improvvisatore/improvvisatore.ts'
+import { Regia, type Modo } from '../cantieri/direttore/regia/regia.ts'
 import { Errore, type Contesto } from './catalogo.ts'
 
 /** Dove sta la libreria: SUONO_LIBRERIA, altrimenti <dati>/suono/libreria-sfz. */
@@ -34,18 +35,20 @@ export function fileLibreria(ctx: Contesto, percorso: string): string | null {
   return f.startsWith(base + sep) && existsSync(f) ? f : null
 }
 
-let imp: Improvvisatore | null = null
-const improvvisatore = (ctx: Contesto) => (imp ??= new Improvvisatore(libreria(ctx).cap, Date.now() % 100000))
+// L'improvvisatore suona, la regia media le richieste del master (graduale o netto) e decide quando cambiare.
+let regia: Regia | null = null
+const improvvisatore = (ctx: Contesto) => (regia ??= new Regia(new Improvvisatore(libreria(ctx).cap, Date.now() % 100000)))
 
 export function moods() { return { mood: Object.entries(MOOD).map(([codice, m]) => ({ codice, nome: m.nome, tensione: m.tensione })), mancano: MANCANO } }
 export function imposta(ctx: Contesto, x: Record<string, unknown>) {
   const mood = String(x.mood ?? ''), t = x.tensione === undefined || x.tensione === null ? undefined : Math.max(0, Math.min(100, Number(x.tensione)))
+  const modo: Modo = x.modo === 'netto' ? 'netto' : 'graduale'
   if (!MOOD[mood]) throw new Errore(`Mood sconosciuto: ${mood}`)
-  improvvisatore(ctx).imposta(mood, t); return improvvisatore(ctx).stato()
+  return improvvisatore(ctx).chiedi(mood, { tensione: t, modo })
 }
-export function riparti(ctx: Contesto) { imp = null; return improvvisatore(ctx).stato() }
+export function riparti(ctx: Contesto) { regia = null; return improvvisatore(ctx).stato() }
 /** Le prossime battute (da 1 a 8), con gli strumenti che servono per suonarle. */
-export function battute(ctx: Contesto, x: Record<string, unknown>): { battute: Battuta[]; strumenti: string[]; stato: ReturnType<Improvvisatore['stato']> } {
+export function battute(ctx: Contesto, x: Record<string, unknown>): { battute: Battuta[]; strumenti: string[]; stato: ReturnType<Regia['stato']> } {
   const n = Math.max(1, Math.min(8, Number(x.quante ?? 1))), i = improvvisatore(ctx)
   const b = Array.from({ length: n }, () => i.battuta())
   return { battute: b, strumenti: [...new Set(b.flatMap((y) => y.note.map((z) => z.strumento)))], stato: i.stato() }

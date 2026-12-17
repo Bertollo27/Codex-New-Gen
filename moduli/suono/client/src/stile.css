@@ -17,3 +17,4 @@ button[aria-pressed='true'] { background: #2b2722; color: #fffdf8; border-color:
 .vv-registro ol { margin: 0; padding-left: 18px; font-size: 13px; }
 .vv-quieto { color: #7a7060; font-size: 12px; }
 .vv-pericolo { color: #8b2e25; }
+.vv-netto { display: flex; gap: 8px; align-items: center; font-size: 13px; }
