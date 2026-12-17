@@ -22,7 +22,6 @@
     { "prefisso": "br", "di": "core", "cosa": "libreria Brani" },
     { "prefisso": "ms", "di": "core", "cosa": "schede dei materiali" },
     { "prefisso": "mv", "di": "core", "cosa": "valori dei materiali" },
-    { "prefisso": "cap", "di": "capannone", "cosa": "codici fissi dei motori del capannone" },
     { "prefisso": "p3", "di": "mondo-3d", "cosa": "progetti 3D" },
     { "prefisso": "fo", "di": "mondo-3d", "cosa": "forme dei progetti 3D" },
     { "prefisso": "pv", "di": "mondo-3d", "cosa": "valori del vocabolario delle proprietà" },
