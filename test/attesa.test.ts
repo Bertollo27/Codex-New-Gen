@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { TEMPI, entra, parte, avanza, esce, leggi, lunghe, inAttesa } from '../client/src/attesa.ts'
+import { TEMPI, entra, parte, avanza, esce, leggi, lunghe, inAttesa, impostaSoglie, alLento, type AttesaLenta } from '../client/src/attesa.ts'
 
 test('i tempi sono quelli decisi da Nico', () => {
   assert.deepEqual(TEMPI, { rispostaClicMs: 100, rispostaAzioneMs: 200, indicatoreDopoMs: 600, aggiornamentiAlSecondo: 5, massimoPerRiquadro: 8 })
@@ -33,4 +33,17 @@ test('ogni bottone risponde al clic e il sigillo gira solo con lo stile', () => 
   assert.match(css, /button:not\(:disabled\):active\s*\{/)
   assert.match(css, /@keyframes ng-gira\s*\{\s*to\s*\{\s*transform: rotate/)
   assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.ng-attesa::before\s*\{\s*animation: none/)
+})
+
+test('oltre la soglia del suo tipo l\'attesa è lenta e a fine attesa si segnala, una volta', () => {
+  const visti: AttesaLenta[] = [], via = alLento((a) => visti.push(a))
+  entra('m', 0, 'mappa.leggi', 'anteprima'); esce('m', 9000)
+  assert.deepEqual(visti, [], 'senza soglie dal server nessuna attesa è lenta')
+  impostaSoglie({ azione: 2000, anteprima: 5000, grosso: 20000 })
+  entra('m', 0, 'mappa.leggi', 'anteprima')
+  assert.equal(leggi('m', 4999)?.lenta, false); assert.equal(leggi('m', 5000)?.lenta, true)
+  esce('m', 6000); esce('m', 7000)
+  entra('v', 0, 'nota.lascia'); esce('v', 1500)
+  assert.deepEqual(visti, [{ cosa: 'mappa.leggi', tipo: 'anteprima', durataMs: 6000 }])
+  via(); impostaSoglie(null)
 })
