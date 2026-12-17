@@ -22,8 +22,6 @@
 | Suono | `suono` | `suono` | `accordatore`, `compositore`, `direttore`, `regia` |
 | Mondo vivo | `mondo-vivo` | `vivo` | `effetti`, `recite` |
 
-Capannone dei motori: `moduli/capannone/` (regole nel suo `LEGGIMI.md`).
-
 Cartella del distretto `moduli/<distretto>/` sul ramo `distretto/<distretto>`; cantiere in
 `moduli/<distretto>/cantieri/<cantiere>/` sul ramo `cantiere/<distretto>-<cantiere>`. Importa asset, Revisione con i
 voti, le librerie, profili e Annulla, Situazione e Mano del master restano nel core. Censimento da cui nascono:
