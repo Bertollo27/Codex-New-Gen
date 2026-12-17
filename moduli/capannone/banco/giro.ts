@@ -15,6 +15,8 @@ export interface Problema { sonda: string; famiglia: string; scatto: number; pro
 export interface Rapporto {
   scenario: string; abitanti: number; seme: number; codiceMondo: string; scatti: number; minuti: number; motori: string[]
   nascitaMs: number; scatto: Tempi; perMotore: Record<string, Tempi>
+  /** Il tempo di ogni giorno intero di gioco (96 scatti da 15 minuti), in ms: mostra se il costo cresce con la storia. */
+  giorni: number[]
   memoriaMB: { inizio: number; massima: number; fine: number }; pesoKB: number
   problemi: Problema[]; impronta: string; distribuzioni: Record<string, Record<string, Record<string, number>>>
 }
@@ -34,6 +36,12 @@ function peso(dati: string, campagna: string): number {
     for (const x of [f, `${f}-wal`]) { try { b += statSync(x).size } catch { /* il file -wal (o del capannone) c'è solo a volte */ } }
   }
   return Math.round(b / 1024)
+}
+
+function perGiorno(scatti: number[], quanti: number): number[] {
+  const g: number[] = []
+  for (let i = 0; i + quanti <= scatti.length; i += quanti) g.push(Math.round(scatti.slice(i, i + quanti).reduce((a, b) => a + b, 0)))
+  return g
 }
 
 /** Un giro completo: nascita, scatti, sonde, misure. Al primo problema di una sonda il giro continua e lo annota. */
@@ -72,7 +80,7 @@ export function gira(o: Opzioni): Rapporto {
   for (const m of o.motori) m.fine?.()
   return {
     scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
-    nascitaMs, scatto: tempi(perScatto), perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
+    nascitaMs, scatto: tempi(perScatto), giorni: perGiorno(perScatto, Math.round(1440 / minuti)), perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
     memoriaMB: { inizio: MB(mem0), massima: MB(memMax), fine: MB(process.memoryUsage().heapUsed) }, pesoKB: peso(o.dati, o.campagna),
     problemi, impronta: impronta(`${mondo.persone.map((x) => `${x.chiave}:${x.famiglia}:${x.mestiere}:${x.eta}`).join('|')}\n${stato}`).toString(16).padStart(8, '0'),
     distribuzioni,

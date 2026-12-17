@@ -78,3 +78,12 @@ test('gli obiettivi: valgono solo per la loro taglia; giorno e mese si stimano d
   const c = confronta(finto)
   assert.deepEqual(c.map((x) => [x.voce, x.ms, x.verde, x.stimato]), [['scatto', 12, true, false], ['giorno', 960, false, true], ['mese', 28800, false, true]])
 })
+
+test('il rapporto: giorno e mese sono i peggiori del giro, non la media', () => {
+  const r = { abitanti: 500, scatti: 96 * 31, minuti: 15, scatto: { totale: 0, medio: 1, p95: 2, massimo: 3 }, giorni: [...Array(30).fill(100), 700] } as unknown as Parameters<typeof confronta>[0]
+  const c = Object.fromEntries(confronta(r).map((x) => [x.voce, x]))
+  assert.equal(c.giorno.ms, 700)
+  assert.equal(c.giorno.verde, false)
+  assert.equal(c.mese.ms, 29 * 100 + 700, 'gli ultimi 30 giorni, che sono i peggiori')
+  assert.equal(c.mese.stimato, false)
+})
