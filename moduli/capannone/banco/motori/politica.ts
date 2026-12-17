@@ -1,25 +1,23 @@
-// LA POLITICA SUL BANCO (tappa 1: fazioni e membri). Dallo scenario nascono il governo del villaggio, una gilda per
-// mestiere, le casate delle famiglie più grandi e una banda segreta, coi ranghi tirati dal seme. A ogni scatto il paese
-// scrive fatti del catalogo delle relazioni fra persone (e ogni tanto fra fazioni); il motore legge come farebbero il
-// Tavolo e le condizioni dei nodi la stima della fazione della vittima verso chi ha fatto il fatto. Ogni giorno un cambio
-// di capo, un'uscita e l'Annulla di un'uscita. Le sonde controllano scala, capo unico, ranghi coerenti, che la fazione
-// conti solo ciò che sa e l'Annulla. Usa un giornale suo, finché il giro «tutto insieme» non porta quello condiviso.
+// LA POLITICA SUL BANCO (tappe 1 e 2: fazioni, membri, governi e successioni). Dallo scenario nascono il governo del
+// villaggio, una gilda per mestiere, le casate delle famiglie più grandi e una banda segreta, coi ranghi tirati dal seme.
+// I fatti fra persone li scrive il paese di prova (banco/motori/paese.ts, il carico comune) sul giornale condiviso del
+// giro: giro «paese + politica». Il motore aggiunge solo il suo: ogni 8 ore un fatto fra due fazioni, ogni giorno un
+// cambio di capo, un'uscita, l'Annulla dell'uscita del giorno prima e una morte; il master decide le proposte e ogni tanto
+// annulla una morte. Poi legge come farebbero il Tavolo e le condizioni dei nodi: una fazione verso un «PG», una fazione
+// verso un'altra, e a freddo la fazione della vittima verso chi ha fatto il primo fatto del paese nello scatto (senza il
+// paese, una coppia a caso). Le sonde controllano scala, capo unico, ranghi coerenti, che la fazione conti solo ciò che
+// sa, l'Annulla, titolari vivi, proposte e immortali.
 
-import { join } from 'node:path'
 import { chiama } from '../../../../server/porta.ts'
-import type { Fatto, FattoNuovo, Gravita } from '../../forme/fatti.ts'
+import type { Fatto, FattoNuovo } from '../../forme/fatti.ts'
 import type { Stima } from '../../forme/relazioni.ts'
-import { Giornale } from '../../motori/giornale/giornale.ts'
+import type { Giornale } from '../../motori/giornale/giornale.ts'
 import { Politica, iscriviPolitica } from '../../motori/politica/politica.ts'
 import { Governi } from '../../motori/politica/governi.ts'
 import { gradinoDi } from '../../motori/relazioni/relazioni.ts'
-import CATALOGO from '../../motori/relazioni/catalogo.json' with { type: 'json' }
 import type { MotoreBanco } from '../motore.ts'
+import { FIRMA_PAESE } from './paese.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
-
-/** Quanto spesso succede ogni genere fra persone (solo banco, non è una taratura del gioco). */
-const FREQUENZE: Record<string, number> = { cortesia: 30, pagamento: 20, dono: 6, aiuto: 5, insulto: 12, imbroglio: 4, minaccia: 3, rissa: 2, tradimento: 0.5 }
-const GRAVITA = new Map(CATALOGO.generi.map((g) => [g.id, g.gravita as Gravita]))
 
 export function motorePolitica(): MotoreBanco {
   let g: Giornale | null = null
@@ -34,7 +32,8 @@ export function motorePolitica(): MotoreBanco {
   let uscita: { fatto: Fatto; persona: string; fazione: string; rango: string } | null = null
   const gradini: Record<string, number> = {}
   const pol = () => { if (!p) throw new Error('Politica non preparata'); return p }
-  const generi = Object.keys(FREQUENZE), pesi = generi.map((x) => FREQUENZE[x])
+  let smetti: (() => void) | null = null
+  let dalPaese: Fatto[] = []
   const aCaso = () => persone[d.intero(0, persone.length - 1)]
 
   const leggi = (fazione: string, verso: string) => {
@@ -46,11 +45,14 @@ export function motorePolitica(): MotoreBanco {
   return {
     id: 'politica', nome: 'Politica e fazioni',
     prepara(ctx, mondo, seme) {
-      gv?.chiudi(); p?.chiudi(); g?.chiudi()
+      gv?.chiudi(); p?.chiudi(); smetti?.()
+      if (!mondo.giornale) throw new Error('La politica legge il giornale condiviso del giro (mondo.giornale)')
       iscriviPolitica()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'politica' }).valori
-      g = new Giornale(join(ctx.dati, 'capannone', `${mondo.campagna}-banco-politica.db`))
+      g = mondo.giornale
       p = new Politica(g, { regole: () => valori })
+      dalPaese = []
+      smetti = g.ascolta('banco-politica', '*', (f, cosa) => { if (cosa === 'scritto' && f.da === FIRMA_PAESE) dalPaese.push(f) })
       // i primi cinque abitanti sono «legati alla storia»; la stima per i voti è un numero fisso dal seme della coppia
       const legati = new Set(mondo.persone.slice(0, 5).map((x) => x.chiave))
       gv = new Governi(p, { legatoAStoria: (x) => legati.has(x), trama: (x) => (legati.has(x) ? [`N-${x}`] : []), stima: (da, verso) => figlio(seme, `${da}>${verso}`) % 101 - 50 })
@@ -104,22 +106,17 @@ export function motorePolitica(): MotoreBanco {
       const pp = pol(), gg = g!
       adesso = s.a
       letti = []
+      // i fatti fra persone di questo scatto li ha scritti il paese (se c'è)
+      const delPaese = dalPaese
+      dalPaese = []
       const nuovi: FattoNuovo[] = []
-      for (let i = 0; i < Math.max(1, Math.round(persone.length / 20)); i++) {
-        const genere = d.scegli(generi, pesi)
-        const chi = aCaso()
-        let a = aCaso()
-        while (a === chi && persone.length > 1) a = aCaso()
-        const t = aCaso()
-        nuovi.push({ genere, chi: [chi], a: [a], testimoni: t === chi || t === a ? [] : [t], gravita: GRAVITA.get(genere), segreto: genere === 'imbroglio' && d.numero() < 0.5, quando: s.a, origine: 'banco', da: 'paese' })
-      }
       // ogni 8 ore un fatto fra due fazioni
       const fazioni = pp.fazioni().map((f) => f.codice)
       if (s.numero % 32 === 0 && fazioni.length > 1) {
         const x = d.scegli(fazioni), y = d.scegli(fazioni.filter((f) => f !== x))
         nuovi.push({ genere: d.scegli(['aiuto', 'insulto', 'imbroglio', 'dono']), chi: [x], a: [y], quando: s.a, origine: 'banco', da: 'paese' })
       }
-      const scritti = gg.scriviTanti(nuovi)
+      if (nuovi.length) gg.scriviTanti(nuovi)
       // una volta al giorno: un cambio di capo in una fazione a caso, un'uscita, e l'Annulla dell'uscita del giorno prima
       if (s.numero % 96 === 10) {
         const fz = d.scegli(fazioni), membri = pp.membri(fz)
@@ -156,8 +153,9 @@ export function motorePolitica(): MotoreBanco {
       let fb = fazioni[(s.numero * 7 + 1) % fazioni.length]
       if (fb === fa) fb = fazioni[(s.numero + 1) % fazioni.length]
       if (fb !== fa) leggi(fa, fb)
-      const f0 = scritti[0], fz0 = pp.fazioniDi(f0.a[0])[0]
-      if (fz0) leggi(fz0.fazione, f0.chi[0])
+      const f0 = delPaese.find((f) => f.a.length) ?? { a: [aCaso()], chi: [aCaso()] }
+      const fz0 = pp.fazioniDi(f0.a[0])[0]
+      if (fz0 && fz0.fazione !== f0.chi[0]) leggi(fz0.fazione, f0.chi[0])
     },
     sonde: () => [
       { id: 'scala', famiglia: 'confini', controlla: () => {
@@ -220,6 +218,6 @@ export function motorePolitica(): MotoreBanco {
       for (const f of pol().fazioni()) for (const m of pol().membri(f.codice)) ranghi[m.rango] = (ranghi[m.rango] ?? 0) + 1
       return { gradini: { ...gradini }, ranghi, fazioni: { quante: pol().fazioni().length }, governi: { morti, scomparsi, confermate, scartate, aperte: gv!.proposte().length, segnalati: gv!.segnalazioni(adesso).length } }
     },
-    fine() { gv?.chiudi(); p?.chiudi(); g?.chiudi(); gv = null; p = null; g = null },
+    fine() { gv?.chiudi(); p?.chiudi(); smetti?.(); smetti = null; gv = null; p = null; g = null },
   }
 }

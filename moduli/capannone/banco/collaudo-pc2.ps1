@@ -35,7 +35,7 @@ $prove = @(
   @{ nome = "crescita, 500 PNG, un mese";           arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,crescita") },
   @{ nome = "mercato, 500 PNG, un mese";            arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,mercato") },
   @{ nome = "mestieri, 500 PNG, un mese";           arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,mercato,mestieri") },
-  @{ nome = "politica, 500 PNG, un mese";           arg = @("--scala","500","--giorni",$giorniMese,"--motori","giornale,politica") },
+  @{ nome = "politica (col paese), 500 PNG, un mese"; arg = @("--scala","500","--giorni",$giorniMese,"--motori","paese,politica") },
   @{ nome = "tutti insieme, 500 PNG, un mese";      arg = @("--scala","500","--giorni",$giorniMese) },
   @{ nome = "tutti insieme, 5000 PNG, un giorno";   arg = @("--scala","5000","--giorni","1") },
   @{ nome = "ripetibilità A, 50 PNG, 7 giorni";     arg = @("--scala","50","--giorni","7","--seme","ripeti") },
