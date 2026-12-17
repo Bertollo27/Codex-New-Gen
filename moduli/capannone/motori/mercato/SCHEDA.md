@@ -26,6 +26,17 @@ per NG: le merci arrivano da un listino del pacchetto, non dai dettagli delle sc
   approvato il 17/12 dice «mercato Semplice e scorte»: qui le scorte sono un **motore a parte, spento di base**, che vale
   solo sopra il Semplice. **Accenderle nella campagna resta la domanda Mercato 3/3 di Nico.**
 - I motori parlano solo per fatti (piano del 17/12): ogni compravendita è un fatto `scambio` sul giornale.
+- **Il mercante** (Nico 17/12/2026 09:08): «uno dei mestieri può essere il mercante, compra e vende convenientemente,
+  deve portare a profitto»; salendo di livello nella professione ottiene più facilmente sconti, fino a sbloccare rotte
+  di commercio automatizzabili aprendo un punto di scambio. Come lo fa il motore (proposta accolta dal dirigente):
+  - il profitto nasce dalla **differenza fra luoghi** (abbonda qui, scarseggia là; scorte piene qui, vuote là), mai
+    dentro lo stesso mercato: comprare e rivendere sul posto fa sempre perdere, se no chiunque guadagnerebbe all'infinito;
+  - il **grado** di mercante dà uno sconto quando compra (2% a grado, al massimo 20%) e una parte più grande del prezzo
+    quando vende (da 0,5 più 0,05 a grado, al massimo 0,9); numeri da tarare nel blocco `mercante`, profilo «Nessun
+    vantaggio» per spegnerlo. Vale il grado più alto fra chi compra o vende;
+  - il grado arriva dal giornale come fatto `mestiere.grado` (chi = la persona, dati `{ mestiere, grado }`, vale l'ultimo
+    non annullato); finché il motore dei mestieri non c'è, chi lo vuole passa una sua lettura (`gradoDi`);
+  - **rotte automatiche e punto di scambio** appartengono al Realistico: si fanno quando Nico lo decide.
 - Il master non è mai bloccato: con `forza` la Mano del master compra anche ciò che qui non c'è o è finito.
 
 ## Cosa offre
@@ -38,6 +49,7 @@ per NG: le merci arrivano da un listino del pacchetto, non dai dettagli delle sc
 | `piazza(luogo, { abitanti, abbonda, scarseggia })` | Cosa sa il mercato di un luogo; si eredita dai luoghi sopra (abitanti del più vicino, segni di tutti, il più vicino vince) |
 | `offerta(luogo, merce, adesso)` · `mercatoDi(luogo, adesso, cerca?)` | La risposta di sempre: disponibile (sì, su richiesta, no), prezzo, il perché in parole semplici, e le scorte se accese. Leggere non scrive mai |
 | `scambia({ luogo, merce, quantita, chi, con?, quando, origine, forza? })` | Compra (quantità positiva) o vende (negativa): scrive il fatto `scambio` e torna totale e prezzo medio |
+| `gradoDi(persona, mestiere)` | Il grado di mestiere usato per sconti e quota; di base dai fatti `mestiere.grado`, sostituibile dal motore dei mestieri |
 | `azzera(luogo?)` | «↺ Togli le prove»: scorte di nuovo normali; gli scambi restano sul giornale |
 | `conti()` · `scorte()` · `scambi()` | Per il banco e le prove |
 
@@ -73,4 +85,5 @@ cancello «ottimizzazione» se il pc2 lo chiede (il giornale sul pc2 è stato ci
 
 - Mercato 3/3: accendere le scorte nella campagna, e da dove parte il Realistico (risorse e rotte, o scorte di un luogo).
 - La quota di chi vende (0,5, presa dalla prova del 13/12) vale anche senza scorte?
+- Sconto e quota del mercante per grado (2% e 0,05 a grado, tetti 20% e 0,9): da tarare sul banco con le rotte.
 - I segni di lore restano parole («+ legno») o diventano tag del pacchetto?

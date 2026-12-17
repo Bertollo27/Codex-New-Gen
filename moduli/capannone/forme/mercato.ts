@@ -53,4 +53,8 @@ export interface Scambio {
   forza?: boolean
 }
 
-export interface EsitoScambio { fatto: string; merce: string; quantita: number; totale: number; prezzoMedio: number; scortaPrima: number | null; scortaDopo: number | null }
+export interface EsitoScambio {
+  fatto: string; merce: string; quantita: number; totale: number; prezzoMedio: number; scortaPrima: number | null; scortaDopo: number | null
+  /** Il grado di mercante usato, lo sconto avuto comprando e la parte del prezzo presa vendendo (1 = comprando). */
+  grado: number; sconto: number; quota: number
+}
