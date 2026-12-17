@@ -50,3 +50,10 @@ Opzioni: `--scala` (50, 500, 5000, 50000 PNG), `--giorni` o `--scatti`, `--seme`
 `--motori` (elenco separato da virgole, di base tutti quelli iscritti al banco). Il rapporto si legge a schermo e
 finisce in `banco/esiti/AAAA-MM-GG.jsonl` (sul pc2, non nel repository). Le misure pesanti (5000 PNG e oltre, un
 mese) si fanno solo sul pc2, la macchina minima; su GitHub girano le prove veloci di `test/`.
+
+**Collaudo sul pc2** (reparto Collaudo, si lancia quando lo dice Nico): `banco/collaudo-pc2.ps1` prepara una copia
+pulita di `distretto/capannone` in `C:\Users\nicob\Desktop\DOUNGEON MASTER\prove-collaudo\capannone` (SSD) e lancia
+in ordine: ogni motore da solo col giornale (500 PNG, un mese), tutti insieme (500 PNG, un mese), tutti insieme
+(5000 PNG, un giorno) e la ripetibilità (stesso seme due volte, stessa impronta). Il resoconto finisce in
+`banco/esiti/collaudo-<data>.json`; `-Breve` fa la stessa cosa con tre giorni invece di un mese. Un motore nuovo
+iscritto al banco va aggiunto anche all'elenco delle prove dello script.
