@@ -136,6 +136,7 @@ export function scorri(db: DatabaseSync, d: Richiesta): AnteprimaTempo {
   scrivi(db, ant.chi, ant.a.minuti, `${ant.testo} (${ant.genere}${typeof d.motivo === 'string' && d.motivo.trim() ? `: ${d.motivo.trim()}` : ''})`)
   const p: Passaggio = { chi: ant.chi, da: ant.da.minuti, a: ant.a.minuti, genere: ant.genere, prova: false, fasce: ant.fasce }
   for (const fn of GANCI.values()) fn(db, p)
+  annuncia('tempo.passato.avanti', { chi: ant.chi, da: ant.da.minuti, a: ant.a.minuti, genere: ant.genere, fasce: ant.fasce })
   if (ant.stagioni.length) stagioneCambiata(ant.chi, ant.stagioni[0], ant.stagioni.at(-1)!, ant.a.minuti)
   return ant
 }
@@ -177,6 +178,7 @@ function scrivi(db: DatabaseSync, chi: string[], a: number, descrizione: string)
 }
 
 // ---------- quello che il tempo dà agli altri ----------
+dichiaraEvento('tempo.passato.avanti', 'Il tempo è passato in avanti per il mondo (chi vuoto) o per alcuni PG in differita, dopo i ganci: { chi, da, a, genere, fasce }. Lo ascoltano i motori fuori dal core (capannone, Nico 17/12/2026); la Mano del master che mette l\'ora a mano non lo manda')
 dichiaraEvento('tempo.stagione.cambiata', 'La stagione è cambiata per il mondo (chi vuoto) o per alcuni PG in differita: { chi, da, a, minuti }')
 registraScadenza('giorno', (db) => String(Math.floor(mondo(db) / GIORNO)))
 registraFonteTempo((db, per) => { const d = data(calendario(db), minutiDiChi(db, per)); return { stagione: d.stagione, ora: d.fascia } })
