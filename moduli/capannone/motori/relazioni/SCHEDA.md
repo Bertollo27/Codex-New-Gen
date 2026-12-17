@@ -1,0 +1,67 @@
+# Motore delle relazioni
+
+> Quando leggerla: prima di toccare stima, tratti, legami o ritocchi della stima dei PNG, o prima di scrivere un motore
+> che li usa (crescita dei PNG, voci e fama, mercato con gli sconti per gradino, routine).
+
+Filone sociale del piano del capannone (approvato da Nico il 17/12/2026). Il motore calcola la **stima** di una
+persona verso un'altra e tiene i suoi **tratti**, leggendo e scrivendo solo sul giornale dei fatti: legami, tratti e
+ritocchi del master sono fatti anche loro (generi `legame`, `tratto`, `ritocco-stima`), così l'Annulla vale per tutto.
+Proposta di partenza: doc del motore delle relazioni https://claude.ai/artifact/D5fneNv8nuGQ48efd3oeNk
+
+## Regole decise da cui nasce
+
+- Scala −100..+100 in 9 gradini da 20 punti, Neutrale largo il doppio (Nico 11/12): Nemico giurato, Ostile,
+  Diffidente, Freddo, Neutrale, Cordiale, Amichevole, Fidato, Devoto.
+- Catalogo predefinito dei fatti con i punti per gravità come base degli automatismi, da tarare al tavolo (Nico 11/12):
+  `catalogo.json`; i lievi e i medi sbiadiscono in 30 giorni, i seri e gli enormi restano finché il master non li
+  toglie. Fatti di scontro «Sconfitto e lasciato vivo» −30 e «Costretto alla fuga» −20, dal PNG sconfitto verso i PG.
+- I fatti contano solo se visti, scoperti o noti, e se si sa chi è stato (Nico 11/12): la stima si calcola dai fatti
+  che la persona conosce sul giornale; un furto segreto aspetta la scoperta.
+- Chi segna i fatti (domanda 3, Nico 13/12: risposta A): gli esiti automatizzati di quest, eventi e altri motori, più
+  il master. Il motore non inventa fatti da solo.
+- Quota ai legami per tipo (domanda 4, Nico 13/12): famiglia metà, alleanza e fazione un quarto, lavoro niente; un
+  tipo nuovo vale 0 finché la campagna non lo regola.
+- PNG fra loro (domanda 7, Nico 13/12): solo legami e fatti segnati, niente proposte automatiche di fatti fra PNG.
+- Ai giocatori solo la parola del gradino, mai i punti né i motivi (Nico 13/12): `perGiocatori`.
+- Condizioni per gradino, mai per numero (accordo col motore della crescita dei PNG, 11/12): `almeno`.
+- Ripetizione decrescente fra i modificatori del catalogo (Nico 11/12): lo stesso fatto alla stessa persona vale metà
+  la seconda volta, un quarto la terza.
+- Tratti: «ottima intuizione, da sviluppare» (Nico 11/12); la parte del doc che usa questo motore: carattere (pesi e
+  memoria), ideale da testimone (un quarto dei punti), difetti come sensibilità per tema (avido, orgoglioso), affinità
+  di partenza ±10, tratti che cambiano (tradito → Diffidente per 90 giorni). I numeri sono una prima taratura.
+- Il master non è mai bloccato (Nico 11/12): il ritocco è un fatto «ritocco del master» che si somma e lo sa solo chi
+  stima; i flussi automatici continuano sopra. **Veloce** = fino a fine scena (`chiudiVeloci`), **permanente** = resta.
+- Impostazioni a matrioska (istruzioni di progetto): il motore si iscrive al nucleo dalla porta (`iscriviRelazioni`,
+  motore `relazioni`) con profili Spento, Normale, Permalosi, Indulgenti; le regole si leggono con `motore.regole`, anche
+  per la singola scheda.
+
+## Come calcola
+
+Per ogni fatto conosciuto, in ordine di tempo: punti del fatto (`dati.punti`, se no il catalogo, se no segno × peso
+della gravità) × parte (1 se l'ha subito, la quota del legame se è toccato a un legato, un quarto se un suo ideale è
+toccato da testimone) × tratti (positivi, negativi, tutti, temi; non sul ritocco) × memoria × ripetizione. Poi la stima
+di partenza scritta sul legame, l'affinità dei tratti e i tratti «verso tutti», solo verso chi conosce già (legame o
+fatto). Somma chiusa fra −100 e +100. `stimaVerso` legge solo i fatti in cui c'entra l'altra persona
+(`giornale.conosciuti(persona, limite, con)`); `stimeDi` legge tutto ciò che la persona sa. Le due letture danno la
+stessa stima (sonda `veloce-uguale-al-pieno`).
+
+## Cosa offre
+
+`new Relazioni(giornale, { regole?, catalogo? })`, poi `stimaVerso`, `stimeDi`, `almeno`, `perGiocatori`, `legami`,
+`trattiDi`, `lega` / `fattoLegame`, `daiTratto` / `fattoTratto`, `ritocca`, `chiudiVeloci`, `chiudi`. Forme in
+`forme/relazioni.ts`.
+
+## Misure (container, 17/12, banco a 500 PNG, 25 fatti ogni 15 minuti, sotto carico)
+
+| Giro | Scatto p95 | Giorno | Mese | Note |
+|---|---|---|---|---|
+| 30 giorni | 5,2 ms | 389 ms | 11,7 s | prima della lettura per coppia: p95 25,8 ms, mese 40,8 s (rosso) |
+
+Gran parte del costo è la scrittura dei fatti sul giornale (paese che vive), non il calcolo.
+
+## Da decidere più avanti
+
+- «Gradini alti più cari» (modificatore del catalogo, 11/12): manca di quanto. Finché Nico non lo dice non c'è.
+- Fiducia delle voci (quanto pesa un fatto sentito dire): arriva col motore di voci e fama.
+- Gruppi e fazioni con stima propria, Atteggiamento del PNG come gradino verso il gruppo: tappe successive.
+- Umore momentaneo (spunto di Nico del 17/12): tag temporanei per caratterizzare un PNG in un dialogo. Solo idea.
