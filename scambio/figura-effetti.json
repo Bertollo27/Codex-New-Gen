@@ -1,0 +1,108 @@
+{
+ "file": "figura-effetti.js (window.FIGURA_GLB = base64 del GLB)",
+ "glb_byte": 2635788,
+ "assi": "y-up, metri; la figura guarda verso +Z (glTF), piedi a y=0",
+ "altezza_m": 1.844,
+ "clip": [
+  {
+   "nome": "riposo",
+   "durata_s": 2.5,
+   "ciclo": true,
+   "ual": "Idle_Loop",
+   "codice": "MOV-0001-010"
+  },
+  {
+   "nome": "camminata",
+   "durata_s": 1.333,
+   "ciclo": true,
+   "ual": "Walk_Loop",
+   "codice": "MOV-0001-043"
+  },
+  {
+   "nome": "colpo_spada",
+   "durata_s": 1.5,
+   "ciclo": false,
+   "ual": "Sword_Attack",
+   "codice": "MOV-0001-040"
+  },
+  {
+   "nome": "colpito",
+   "durata_s": 0.333,
+   "ciclo": false,
+   "ual": "Hit_Chest",
+   "codice": "MOV-0001-008"
+  },
+  {
+   "nome": "incantesimo",
+   "durata_s": 0.5,
+   "ciclo": false,
+   "ual": "Spell_Simple_Shoot",
+   "codice": "MOV-0001-036"
+  },
+  {
+   "nome": "morte",
+   "durata_s": 2.375,
+   "ciclo": false,
+   "ual": "Death01",
+   "codice": "MOV-0001-005"
+  },
+  {
+   "nome": "parata",
+   "durata_s": 1.208,
+   "ciclo": false,
+   "ual": "Sword_Block",
+   "codice": "MOV-0002-029"
+  }
+ ],
+ "clip_note": "tutte sullo stesso scheletro NG_Scheletro_Vestiti; animazioni sul posto (UAL standard, non _RM)",
+ "perni": {
+  "mano_destra": "hand_r",
+  "mano_sinistra": "hand_l",
+  "testa": "Head",
+  "petto": "spine_03",
+  "piede_sinistro": "foot_l",
+  "piede_destro": "foot_r",
+  "punta_piede_sinistro": "ball_l",
+  "punta_piede_destro": "ball_r",
+  "bacino": "pelvis",
+  "radice": "root"
+ },
+ "spada": {
+  "nodo": "Spada_Bronzo",
+  "figlia_di": "hand_r"
+ },
+ "trame": "512 px, JPEG (qualità 82), niente Draco, niente estensioni glTF",
+ "codici": {
+  "COR": [
+   "COR-0001 (scheletro di riferimento; mesh del corpo esclusa: nella prova PRV-0001 è nascosta sotto il completo)"
+  ],
+  "VES": [
+   "VES-0037",
+   "VES-0039",
+   "VES-0040",
+   "VES-0041",
+   "VES-0043",
+   "VES-0044",
+   "VES-0046",
+   "VES-0074 (trame)"
+  ],
+  "MOV": [
+   "MOV-0001",
+   "MOV-0002",
+   "MOV-0001-010",
+   "MOV-0001-043",
+   "MOV-0001-040",
+   "MOV-0001-008",
+   "MOV-0001-036",
+   "MOV-0001-005",
+   "MOV-0002-029"
+  ],
+  "OGG": [
+   "OGG-0001"
+  ],
+  "PRV": [
+   "PRV-0001"
+  ]
+ },
+ "licenza": "CC0 1.0, Quaternius (Universal Base Characters, Modular Character Outfits Fantasy, Universal Animation Library 1-2, Fantasy Props MegaKit)"
+}
