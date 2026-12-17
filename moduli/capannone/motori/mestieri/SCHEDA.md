@@ -42,7 +42,7 @@ crescita e relazioni (https://claude.ai/artifact/1buAbffnPXopymopmQ5uPh), decisi
 
 | Genere | Chi | Cosa fa qui |
 |---|---|---|
-| `lavoro` | `chi` = chi lavora (anche più persone) | `dati` {mestiere, ore o giorni, difficolta 0-4, qualita 0-100, mentore, xp}: con `xp` è un premio fisso, altrimenti la formula |
+| `lavoro` | `chi` = chi lavora (anche più persone) | `dati` {mestiere, ore o giorni, difficolta 0-4, qualita 0-100, mentore, xp}: con `xp` è un premio fisso, altrimenti la formula; senza `mestiere` vale il principale di ognuno (chi non ne ha lo ignora), senza ore non dà niente |
 | `scambio` (dal mercato) | `chi[0]` = chi compra o vende | solo se fa il mercante: vendita con {costo, guadagno} → qualità = 50 + guadagno sul costo (senza costo: quanto sopra il `listino`); acquisto con {listino} → qualità = 50 + sconto strappato; `rarita` 1-4 in vendita → bonus |
 | `mestiere-mano` (suo) | il master | esperienza scelta a mano |
 | `crescita-grado` (della crescita) | il PNG | aggiorna il grado primario per il tetto |
