@@ -33,7 +33,7 @@ export function testo(r: Rapporto, c: Confronto[]): string {
     `Motori: ${r.motori.length ? r.motori.join(', ') : 'nessuno (solo tempo)'} · nascita del mondo ${r.nascitaMs} ms`,
     `Scatto: medio ${r.scatto.medio} ms · p95 ${r.scatto.p95} ms · massimo ${r.scatto.massimo} ms · totale ${r.scatto.totale} ms`,
     ...Object.entries(r.perMotore).map(([id, t]) => `  ${id}: medio ${t.medio} ms · p95 ${t.p95} ms · totale ${t.totale} ms`),
-    `Memoria: ${r.memoriaMB.inizio} → ${r.memoriaMB.massima} MB (fine ${r.memoriaMB.fine}) · file di campagna ${r.pesoKB} KB · impronta ${r.impronta}`,
+    `Memoria: ${r.memoriaMB.inizio} → ${r.memoriaMB.massima} MB (fine ${r.memoriaMB.fine}) · file su disco ${r.pesoKB} KB · impronta ${r.impronta}`,
     ...c.map((x) => `${x.verde ? 'VERDE' : 'ROSSO'} ${x.voce}: ${x.ms} ms su ${x.obiettivo} ms${x.stimato ? ' (stimato dallo scatto medio)' : ''} · ${x.cosa}`),
     r.problemi.length ? `Sonde: ${r.problemi.length} problemi` : 'Sonde: tutte verdi',
     ...r.problemi.slice(0, 20).map((p) => `  scatto ${p.scatto} · ${p.sonda} (${p.famiglia}): ${p.problema}`),

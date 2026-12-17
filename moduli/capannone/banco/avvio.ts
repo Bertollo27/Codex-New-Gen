@@ -33,5 +33,8 @@ try {
   if (r.problemi.length || c.some((x) => !x.verde)) process.exitCode = 1
 } finally {
   if (a.tieni) console.log(`Campagna di prova tenuta in ${dati}`)
-  else rmSync(dati, { recursive: true, force: true })
+  else {
+    // Su Windows il file della campagna resta aperto fino alla fine del processo: se non si cancella si avvisa e basta.
+    try { rmSync(dati, { recursive: true, force: true }) } catch { console.log(`Cartella di prova non cancellata (file ancora aperti): ${dati}`) }
+  }
 }
