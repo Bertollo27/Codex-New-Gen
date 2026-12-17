@@ -4,7 +4,8 @@
 
 | Motore | Regole | Test | Funzionamento | Misura | Ottimizzazione | Core |
 |---|---|---|---|---|---|---|
-| Banco di prova (attrezzo) | decise 17/12 | in corso | — | — | — | resta qui |
+| Banco di prova (attrezzo) | decise 17/12 | superato | — | — | — | resta qui |
+| Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | container ok, pc2 da fare | — | — |
 | Personaggi e relazioni | decise (3 domande aperte) | — | — | — | — | — |
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
 | Crescita dei PNG | decise in gran parte | — | — | — | — | — |

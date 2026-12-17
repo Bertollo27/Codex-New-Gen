@@ -27,4 +27,6 @@ export interface MotoreBanco {
   stato(): string
   /** Per le derive: quante voci per fascia (es. PNG per gradino di stima), letto a fine giro. */
   distribuzioni?(): Record<string, Record<string, number>>
+  /** A fine giro: chiude file e risorse del motore. */
+  fine?(): void
 }

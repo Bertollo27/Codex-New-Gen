@@ -1,0 +1,229 @@
+// IL GIORNALE DEI FATTI (capannone, passo 2 del piano approvato da Nico il 17/12/2026). È la bacheca comune dei motori:
+// chi fa qualcosa lo scrive qui, ogni motore ascolta solo i generi che gli servono e legge quello che gli serve. Non è
+// un motore: non decide niente, tiene i fatti, chi li conosce e l'Annulla. Regole in SCHEDA.md.
+// Sta in un file del capannone (dati/capannone/<campagna>.db), non nel file della campagna: finché i motori sono in
+// prova non servono migrazioni del core (Nico 17/12).
+
+import { mkdirSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { DatabaseSync, type StatementSync } from 'node:sqlite'
+import type { Fatto, FattoNuovo, FiltroFatti, Fonte, Gravita, Origine } from '../../forme/fatti.ts'
+
+export type Cosa = 'scritto' | 'annullato'
+export type Ascoltatore = (f: Fatto, cosa: Cosa) => void
+export interface ErroreAscolto { chi: string; fatto: string; errore: string }
+export interface Conti { fatti: number; annullati: number; conoscenze: number }
+
+const GENERE = /^[a-z][a-z0-9.-]{0,39}$/
+const CODICE_PERSONA = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}$/
+const GRAVITA: readonly Gravita[] = ['lieve', 'serio', 'enorme']
+const ORIGINI: readonly Origine[] = ['motore', 'master', 'gioco', 'banco']
+const MAX_DATI = 2048
+const MAX_ERRORI = 100
+
+/** Il file del giornale di una campagna, accanto ai dati del programma. */
+export const fileDelGiornale = (dati: string, campagna: string) => join(dati, 'capannone', `${campagna}.db`)
+
+const id = (codice: string) => {
+  const m = /^FT-(\d+)$/.exec(codice)
+  if (!m) throw new Error(`Codice di fatto non valido: ${codice}`)
+  return Number(m[1])
+}
+
+function controlla(f: FattoNuovo): void {
+  if (!GENERE.test(f.genere ?? '')) throw new Error(`Genere di fatto non valido: ${f.genere}`)
+  if (!Array.isArray(f.chi) || !f.chi.length) throw new Error('Un fatto vuole almeno chi l\'ha fatto')
+  for (const p of [...f.chi, ...(f.a ?? []), ...(f.testimoni ?? [])]) {
+    if (!CODICE_PERSONA.test(p)) throw new Error(`Codice di persona non valido: ${p}`)
+  }
+  if (!Number.isInteger(f.quando) || f.quando < 0) throw new Error('Il momento del fatto è in minuti interi dall\'inizio')
+  if (f.gravita != null && !GRAVITA.includes(f.gravita)) throw new Error(`Gravità non valida: ${f.gravita}`)
+  if (!ORIGINI.includes(f.origine)) throw new Error(`Origine non valida: ${f.origine}`)
+  if (!f.da) throw new Error('Un fatto dice chi l\'ha scritto (da)')
+  for (const v of Object.values(f.dati ?? {})) {
+    if (!['string', 'number', 'boolean'].includes(typeof v)) throw new Error('I dettagli di un fatto sono solo valori semplici')
+  }
+  if (JSON.stringify(f.dati ?? {}).length > MAX_DATI) throw new Error('Dettagli del fatto troppo lunghi')
+}
+
+interface Riga { id: number; genere: string; quando: number; dove: string | null; gravita: Gravita | null; segreto: number; origine: Origine; da: string; dati: string; annullato: number }
+
+export class Giornale {
+  readonly db: DatabaseSync
+  private ascolti: { chi: string; generi: Set<string> | null; fn: Ascoltatore }[] = []
+  private sbagli: ErroreAscolto[] = []
+  private q: Record<string, StatementSync>
+
+  /** Apre (o crea) il giornale nel file indicato; «:memory:» per un giornale che non resta. */
+  constructor(file: string) {
+    if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
+    this.db = new DatabaseSync(file)
+    this.db.exec(`
+      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = 10000;
+      CREATE TABLE IF NOT EXISTS fatti (id INTEGER PRIMARY KEY, genere TEXT NOT NULL, quando INTEGER NOT NULL, dove TEXT,
+        gravita TEXT, segreto INTEGER NOT NULL, origine TEXT NOT NULL, da TEXT NOT NULL, dati TEXT NOT NULL,
+        annullato INTEGER NOT NULL DEFAULT 0, motivo TEXT);
+      CREATE INDEX IF NOT EXISTS fatti_genere ON fatti (genere, quando);
+      CREATE INDEX IF NOT EXISTS fatti_quando ON fatti (quando);
+      CREATE TABLE IF NOT EXISTS fatti_persone (persona TEXT NOT NULL, quando INTEGER NOT NULL, fatto INTEGER NOT NULL,
+        ruolo TEXT NOT NULL, PRIMARY KEY (persona, quando, fatto, ruolo)) WITHOUT ROWID;
+      CREATE INDEX IF NOT EXISTS fatti_persone_fatto ON fatti_persone (fatto);
+      CREATE TABLE IF NOT EXISTS conoscenze (persona TEXT NOT NULL, fatto INTEGER NOT NULL, quando INTEGER NOT NULL,
+        fonte TEXT NOT NULL, PRIMARY KEY (persona, fatto)) WITHOUT ROWID;
+      CREATE INDEX IF NOT EXISTS conoscenze_quando ON conoscenze (persona, quando);
+    `)
+    this.q = {
+      fatto: this.db.prepare('INSERT INTO fatti (genere, quando, dove, gravita, segreto, origine, da, dati) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
+      persona: this.db.prepare('INSERT OR IGNORE INTO fatti_persone (persona, quando, fatto, ruolo) VALUES (?, ?, ?, ?)'),
+      impara: this.db.prepare('INSERT OR IGNORE INTO conoscenze (persona, fatto, quando, fonte) VALUES (?, ?, ?, ?)'),
+      conosce: this.db.prepare('SELECT 1 FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND c.fatto = ? AND f.annullato = 0'),
+      uno: this.db.prepare('SELECT * FROM fatti WHERE id = ?'),
+      annulla: this.db.prepare('UPDATE fatti SET annullato = 1, motivo = ? WHERE id = ? AND annullato = 0'),
+      conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM conoscenze) AS conoscenze'),
+    }
+  }
+
+  /** Scrive un fatto: chi l'ha fatto e i testimoni lo sanno subito, chi l'ha subito anche (se non è segreto). */
+  scrivi(f: FattoNuovo): Fatto {
+    return this.scriviTanti([f])[0]
+  }
+
+  /** Scrive più fatti in una volta sola (una transazione), poi li annuncia in ordine. */
+  scriviTanti(nuovi: FattoNuovo[]): Fatto[] {
+    nuovi.forEach(controlla)
+    const ordina = (v?: string[]) => [...new Set(v ?? [])].sort()
+    const scritti: Fatto[] = []
+    this.db.exec('BEGIN')
+    try {
+      for (const f of nuovi) {
+        const dati = f.dati ?? {}
+        const r = this.q.fatto.run(f.genere, f.quando, f.dove ?? null, f.gravita ?? null, f.segreto ? 1 : 0, f.origine, f.da, JSON.stringify(dati))
+        const n = Number(r.lastInsertRowid)
+        const chi = ordina(f.chi), a = ordina(f.a), testimoni = ordina(f.testimoni)
+        const ruoli: [string[], 'chi' | 'a' | 'testimone', Fonte | null][] = [[chi, 'chi', 'fatto'], [a, 'a', f.segreto ? null : 'subito'], [testimoni, 'testimone', 'visto']]
+        for (const [persone, ruolo, fonte] of ruoli) {
+          for (const p of persone) {
+            this.q.persona.run(p, f.quando, n, ruolo)
+            if (fonte) this.q.impara.run(p, n, f.quando, fonte)
+          }
+        }
+        scritti.push({
+          codice: `FT-${n}`, genere: f.genere, chi, a, testimoni, dove: f.dove ?? null,
+          quando: f.quando, gravita: f.gravita ?? null, segreto: !!f.segreto, origine: f.origine, da: f.da, dati: { ...dati }, annullato: false,
+        })
+      }
+      this.db.exec('COMMIT')
+    } catch (e) {
+      this.db.exec('ROLLBACK')
+      throw e
+    }
+    for (const f of scritti) this.annuncia(f, 'scritto')
+    return scritti
+  }
+
+  /** Ascolta i fatti dei generi indicati ('*' = tutti). Torna la funzione che smette di ascoltare. */
+  ascolta(chi: string, generi: string[] | '*', fn: Ascoltatore): () => void {
+    const a = { chi, generi: generi === '*' ? null : new Set(generi), fn }
+    this.ascolti.push(a)
+    return () => { this.ascolti = this.ascolti.filter((x) => x !== a) }
+  }
+
+  /** Un fatto per codice. */
+  fatto(codice: string): Fatto | null {
+    const r = this.q.uno.get(id(codice)) as Riga | undefined
+    return r ? this.daRighe([r])[0] : null
+  }
+
+  /** I fatti che rispondono al filtro, i più recenti per primi. Con la persona si legge dal suo indice per tempo. */
+  leggi(filtro: FiltroFatti = {}): Fatto[] {
+    const dove: string[] = []
+    const par: (string | number)[] = []
+    const limite = Math.max(1, Math.min(filtro.limite ?? 1000, 100_000))
+    const t = filtro.persona ? 'p' : 'f'
+    if (filtro.persona) {
+      dove.push('p.persona = ?')
+      par.push(filtro.persona)
+      if (filtro.ruolo) { dove.push('p.ruolo = ?'); par.push(filtro.ruolo) }
+    }
+    if (filtro.generi?.length) { dove.push(`f.genere IN (${filtro.generi.map(() => '?').join(', ')})`); par.push(...filtro.generi) }
+    if (filtro.dal != null) { dove.push(`${t}.quando >= ?`); par.push(filtro.dal) }
+    if (filtro.al != null) { dove.push(`${t}.quando < ?`); par.push(filtro.al) }
+    if (!filtro.annullati) dove.push('f.annullato = 0')
+    // Una persona sta al massimo in tre ruoli dello stesso fatto: se ne prendono il triplo e si tolgono i doppioni.
+    const da = filtro.persona ? 'fatti_persone p JOIN fatti f ON f.id = p.fatto' : 'fatti f'
+    const quanti = filtro.persona && !filtro.ruolo ? limite * 3 : limite
+    const sql = `SELECT f.* FROM ${da}${dove.length ? ` WHERE ${dove.join(' AND ')}` : ''} ORDER BY ${t}.quando DESC, ${t === 'p' ? 'p.fatto' : 'f.id'} DESC LIMIT ${quanti}`
+    const visti = new Set<number>()
+    const righe = (this.db.prepare(sql).all(...par) as unknown as Riga[]).filter((r) => !visti.has(r.id) && !!visti.add(r.id)).slice(0, limite)
+    return this.daRighe(righe)
+  }
+
+  /** Una persona viene a sapere un fatto (dalle voci, da un'indagine…). Torna falso se lo sapeva già. */
+  impara(persona: string, codice: string, quando: number, fonte: Fonte): boolean {
+    if (!CODICE_PERSONA.test(persona)) throw new Error(`Codice di persona non valido: ${persona}`)
+    if (!this.fatto(codice)) throw new Error(`Fatto sconosciuto: ${codice}`)
+    return Number(this.q.impara.run(persona, id(codice), quando, fonte).changes) > 0
+  }
+
+  /** Se una persona conosce un fatto (gli annullati non li conosce nessuno). */
+  conosce(persona: string, codice: string): boolean {
+    return !!this.q.conosce.get(persona, id(codice))
+  }
+
+  /** I fatti che una persona conosce, i più recenti per primi. */
+  conosciuti(persona: string, limite = 1000): Fatto[] {
+    const righe = this.db.prepare('SELECT f.* FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND f.annullato = 0 ORDER BY c.quando DESC, c.fatto DESC LIMIT ?')
+      .all(persona, Math.max(1, Math.min(limite, 100_000))) as unknown as Riga[]
+    return this.daRighe(righe)
+  }
+
+  /** Annulla un fatto (registro con Annulla): resta scritto, ma nessuno lo conta più; gli ascoltatori lo sanno. */
+  annulla(codice: string, motivo: string): Fatto {
+    if (!this.q.annulla.run(motivo, id(codice)).changes) throw new Error(`Fatto inesistente o già annullato: ${codice}`)
+    const f = this.fatto(codice)!
+    this.annuncia(f, 'annullato')
+    return f
+  }
+
+  conti(): Conti {
+    const r = this.q.conti.get() as Record<string, number>
+    return { fatti: Number(r.fatti), annullati: Number(r.annullati), conoscenze: Number(r.conoscenze) }
+  }
+
+  /** Gli errori degli ascoltatori: uno che sbaglia non ferma gli altri né chi scrive. */
+  errori(): ErroreAscolto[] {
+    return [...this.sbagli]
+  }
+
+  chiudi(): void {
+    this.ascolti = []
+    this.db.close()
+  }
+
+  private annuncia(f: Fatto, cosa: Cosa): void {
+    for (const a of this.ascolti) {
+      if (a.generi && !a.generi.has(f.genere)) continue
+      try {
+        a.fn(f, cosa)
+      } catch (e) {
+        if (this.sbagli.length < MAX_ERRORI) this.sbagli.push({ chi: a.chi, fatto: f.codice, errore: e instanceof Error ? e.message : String(e) })
+      }
+    }
+  }
+
+  /** Dalle righe ai fatti, con le persone di tutti in una sola lettura. */
+  private daRighe(righe: Riga[]): Fatto[] {
+    if (!righe.length) return []
+    const ruoli = new Map<number, Record<string, string[]>>(righe.map((r) => [r.id, { chi: [], a: [], testimone: [] }]))
+    const persone = this.db.prepare(`SELECT fatto, persona, ruolo FROM fatti_persone WHERE fatto IN (${righe.map(() => '?').join(', ')}) ORDER BY persona`)
+      .all(...righe.map((r) => r.id)) as { fatto: number; persona: string; ruolo: string }[]
+    for (const p of persone) ruoli.get(Number(p.fatto))![p.ruolo].push(p.persona)
+    return righe.map((r) => {
+      const x = ruoli.get(r.id)!
+      return {
+        codice: `FT-${r.id}`, genere: r.genere, chi: x.chi, a: x.a, testimoni: x.testimone, dove: r.dove, quando: Number(r.quando),
+        gravita: r.gravita, segreto: !!r.segreto, origine: r.origine, da: r.da, dati: JSON.parse(r.dati), annullato: !!r.annullato,
+      }
+    })
+  }
+}
