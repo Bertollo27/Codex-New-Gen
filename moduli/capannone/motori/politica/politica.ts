@@ -25,6 +25,8 @@ export const ALBERO_POLITICA = {
   anomalia: { _nome: 'Morti ripetute da segnalare', volte: 3, giorni: 365 },
   // card solo per i cambi grossi (Nico 17/12): la morte del reggente fuori dalla storia
   conferma: { _nome: 'Cosa chiede conferma', reggente: true },
+  // influenza sulle aree (tappa 4): controlla chi supera la soglia con un margine sulla seconda, altrimenti è contesa
+  influenza: { _nome: 'Influenza e controllo', soglia: 50, margine: 15 },
   // le casate (tappa 3, Nico 17/12): prima storia e lore, il seme genera ciò che manca; 3 generazioni di avi per le
   // maggiori, 1 per le minori (domanda 4); titoli sopra i ranghi dei mestieri (domanda 8). Numeri da tarare sul banco.
   casate: {

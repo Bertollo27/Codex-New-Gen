@@ -130,7 +130,27 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 - **Profili**: di base acceso; il profilo **Fermo** lo spegne (`casate.vive.acceso: false`), come vuole «si muovono solo
   con la storia e la mano del master». Senza anagrafe (`nuovaPersona`) niente nascite.
 
+## Tappa 4: influenza e controllo delle aree
+
+- Per ogni area e ogni fazione un'**influenza 0-100** (fatto `influenza` sul giornale: un valore fissato con `imposta`
+  o uno spostamento con `sposta`); più fazioni convivono nella stessa area.
+- **Controllo**: controlla l'area la fazione sopra `influenza.soglia` (50) con almeno `influenza.margine` (15) punti
+  sulla seconda; altrimenti l'area è **contesa**, o **libera** se nessuno ha influenza. `controlla(fazione, area)` è la
+  condizione per nodi ed eventi («se la Gilda controlla il Porto…») e il dato per voci e mercato.
+- **Matrioska**: un'area senza valore scritto per una fazione eredita quello dell'area madre (`padre`, dall'Atlante:
+  quartiere → città → regione). Scriverla (master, esito, mossa) la **stacca** per quella fazione: il primo spostamento
+  scrive la base ereditata, così l'Annulla torna esattamente lì.
+- **Partenza** (`semina`): chi governa l'area 55-75, le altre fazioni 3-30, dal seme dell'area; chi ha già un valore
+  resta com'è.
+- **Annulla**: annullato uno spostamento torna il valore di prima; un fatto con `dati.per` (una mossa, un esito) si
+  annulla con la sua causa.
+- **Giocatori** (Nico 17/12 domanda 7A): `perGiocatori(persona, area)` dà lo stato (controllata, contesa, libera) e il
+  nome di chi controlla solo se la conoscono; mai numeri.
+
 ## Cosa offre
+
+`new Influenza(politica, { padre? })`, poi `imposta`, `sposta`, `semina`, `valore`, `influenze`, `controllo`, `controlla`,
+`perGiocatori`, `chiudi`. Forme in `forme/influenza.ts`.
 
 `new Casate(politica, { seme, parole?, annoDi?, rangoCariche?, relazioni? })`, poi `genera`, `apriAvo`, `stagione`,
 `proposte`, `conferma`, `scarta`, `sposa`, `alleate`, `concedi`,
@@ -155,6 +175,7 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 | container | giro «paese + politica» sul giornale condiviso (politica da sola 3,6 s del mese) | 5,2 ms | 377 ms | 8,6 s |
 | container | tappa 3: 5 casate generate, un matrimonio a settimana, un avo aperto al giorno (politica 3,7 s) | 4,9 ms | 397 ms | 8,8 s |
 | container | tappa 3b: casate vive con una stagione a settimana (solo banco), fatti del banco firmati «banco-politica» (politica 4,4 s) | 5,9 ms | 467 ms | 10,1 s |
+| container | tappa 4: influenza su 5 aree con quartieri ereditati, uno spostamento al giorno, controllo letto ogni scatto (politica 4,3 s; container carico: la base senza tappa 4 nello stesso momento 4,5 s) | 10,1 ms | 448 ms | 10,6 s |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).
