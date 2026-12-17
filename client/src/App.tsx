@@ -15,7 +15,7 @@ import { EditorSuono } from './suono/EditorSuono.tsx'
 import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import { ImportaAsset } from './importa/ImportaAsset.tsx'
 import { EditorLuogo } from './luogo/EditorLuogo.tsx'
-import { Comandi, Pannello, scorciatoie, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
+import { Bordo, Comandi, Pannello, scorciatoie, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
 import type { Campagna, Pagina, Navigazione, Nota, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 /** Ogni pagina dell'albero, con la sua strada scritta per esteso: le voci «Vai a…» della tavolozza dei comandi. */
@@ -77,7 +77,8 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   ]
 
   return (
-    <div className={`ng ${pagina?.ambiente ?? ''}`}>
+    <div className={`ng ${pagina?.ambiente ?? ''}`} data-amb={pagina?.ambiente}>
+      <Bordo ambiente={pagina?.ambiente} />
       <header className="ng-testa">
         <span className="ng-spazio" />
         <AttesaGenerale />

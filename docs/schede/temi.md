@@ -12,8 +12,33 @@ Deciso da Nico il 17/12/2026. Tre temi fin dalla versione base, decisi nella vet
 - **Leggero** (`data-leggero`): il posto per telefono e PC deboli, niente sfocature, ombre semplici, animazioni corte.
 - Scelta: Impostazioni › Tema, su questo dispositivo (`ng.tema`, `ng.leggero`); diventerà uno strato dello stile dato
   dal server. I caratteri (Google Fonts, licenza OFL, dentro il programma) si caricano solo col loro tema.
-- Oggi seguono il tema il pannello libero e Ctrl+K; il resto delle pagine passa ai token man mano che si ottimizza
-  l'interfaccia sul tema guida.
+- Seguono il tema (restyling del 17/12, demo https://claude.ai/artifact/SgoELWsnJ6XnC1uYqKpPuF): la cornice del
+  programma, il telecomando (stessa forma, pelle dal tema), tasti, campi, titoli, pannello libero, Ctrl+K, impostazioni,
+  avvisi e l'ingresso. Le pagine scritte prima usano gli alias brevi (`--fondo`, `--pannello`…) che ora puntano ai token.
+
+## Pagine nuove: lo stile arriva da solo
+
+Una pagina nuova **non sceglie colori**: usa i pezzi comuni (tasti, campi, `Pannello`, avvisi) e i token `--t-…` e
+`--a-…`. Così prende da sola tema, ambiente, bordo e Leggero. Un colore scritto a mano si ammette solo per un
+**significato** (stato verde/arancio/rosso, il viola dell'IA) o per il **contenuto di una scena** (la carta della
+mappa, la pianta del Luogo): la scena è contenuto, non interfaccia.
+
+## Gli ambienti e il bordo della pagina
+
+Deciso da Nico il 17/12/2026: Storia, Officina e Tavolo si riconoscono già **dal bordo della pagina**. Token d'ambiente
+in `kit/ambienti.css` (tema × ambiente): `--a-col` (viola, azzurro, oro), `--a-fondo` e `--a-tinta`. Il bordo è
+`kit/Bordo.tsx`, montato una volta nella cornice del programma (`data-amb` sulla `.ng`): uno strato **solo nei
+margini**, senza clic, sotto il telecomando e i pannelli. La pagina lascia libera la fascia (16 px).
+
+| Ambiente | Comunica | Bordo (Cornici RPG) | Luce e movimento |
+|---|---|---|---|
+| Storia | il tempo lungo del racconto | filetto d'oro miniato, racemi agli angoli, taglio delle pagine | ferma; entrando si gira la pagina |
+| Officina | costruire, misurare, preparare | righelli d'ottone graduati, squadre, cornice di ferro | fredda; entrando scorrono i righelli |
+| Tavolo | si gioca adesso | legno scuro, torcia ai margini | respira piano; rossa e veloce con `data-stato="scontro"` |
+
+Pergamena: margini a matita, carta bruciacchiata con la brace, filetto rosso e nero da manoscritto. Fantascienza:
+griglia da progetto, linee di scansione ambra, archivio col tempo ai margini. Leggero e «riduci movimento»: il bordo
+resta (è un'informazione) ma fermo.
 
 ## Movimento
 

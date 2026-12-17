@@ -28,3 +28,14 @@ export function useElencoAnimato<T extends HTMLElement>() {
   })
   return ref
 }
+
+/** Il «bagliore che segue il dito» (micro-interazione votata da Nico il 17/12): un solo ascoltatore per tutto il
+ *  programma scrive dove sta il puntatore sul tasto (--x, --y); il disegno sta tutto nel CSS (stile.css). */
+export function accendiBagliore() {
+  addEventListener('pointermove', (e) => {
+    const t = (e.target as Element | null)?.closest?.('button') as HTMLElement | null
+    if (!t) return
+    const r = t.getBoundingClientRect()
+    t.style.setProperty('--x', `${e.clientX - r.left}px`); t.style.setProperty('--y', `${e.clientY - r.top}px`)
+  }, { passive: true })
+}
