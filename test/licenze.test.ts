@@ -4,7 +4,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const AMMESSE = new Set(['MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'CC0-1.0', 'CC-BY-4.0', 'Zlib', 'BlueOak-1.0.0', 'Python-2.0', 'Unlicense'])
+// OFL-1.1: i caratteri dei temi (Nico 17/12), dentro il programma; la licenza permette di distribuirli con un programma
+// venduto, purché non si vendano da soli e restino col loro nome.
+const AMMESSE = new Set(['OFL-1.1', 'MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'CC0-1.0', 'CC-BY-4.0', 'Zlib', 'BlueOak-1.0.0', 'Python-2.0', 'Unlicense'])
 
 /** Una espressione SPDX semplice: con OR basta una licenza ammessa, con AND servono tutte. */
 function ammessa(l: string): boolean {

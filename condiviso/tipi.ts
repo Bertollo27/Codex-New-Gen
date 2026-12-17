@@ -30,7 +30,7 @@ export interface Navigazione { versione: number; albero: VoceNavigazione[]; form
  *  il nodo della mappa di progetto a cui rimanda e se è ancora da progettare. */
 export interface Pagina { schermata: Schermata; nome: string; percorso: string[]; ambiente: string; stato: 'da-progettare' | 'in-prova'; cosa: string; nodo?: string; tool?: Tool; tab?: Schermata; bacheca?: Schermata } // tab: dove porta il tasto Tab (la vista dopo dello stesso tool); bacheca: la Bacheca dove portano i gesti (per la preparazione in Officina, quella del Tavolo)
 /** I tool che una pagina può mostrare (il resto della pagina sono i tasselli di Plasma). */
-export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici' | 'zone-bm'
+export type Tool = 'bolle-mappa' | 'bolle-glifo' | 'bacheca' | 'preparazione' | 'suono' | 'superfici' | 'zone-bm' | 'luogo'
 
 // ---------- tool a bolle (Mappa, Glifo, Bacheca) ----------
 export type FamigliaBolla = 'pg' | 'png' | 'quest' | 'luogo' | 'ogg'

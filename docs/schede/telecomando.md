@@ -18,9 +18,10 @@ rimasto del sigillo), l'orologio, la barra di stato.
   e Tavolo.
 - **Barra di stato** (icone della legenda ri-meteo, ri-musica, ri-tv): Meteo, Musica, Calendario portano alla loro schermata della **pulsantiera** (da progettare, per
   ambiente e momento); TV apre il **pannello libero**.
-- **Pannello libero** (`Pannello.tsx`), lo stesso per tutti i pannelli in sovraimpressione: si trascina dalla barra,
-  ricorda posizione e modo su quel dispositivo; 📌 fisso, ▭ si riduce alla barra quando il cursore esce, ⇤ si nasconde
-  nel bordo lasciando una striscia di 14 px; ✕ chiude.
+- **Pannello libero** (`client/src/kit/Pannello.tsx`, kit comune: `docs/schede/kit-editor.md`), lo stesso per tutti i
+  pannelli in sovraimpressione: si trascina dalla barra, si allarga dall'angolo, ricorda posizione, dimensione e modo su
+  quel dispositivo; 📌 fisso, ▭ si riduce alla barra quando il cursore esce, ⇤ si nasconde nel bordo lasciando una
+  striscia di 14 px; ✕ chiude.
 - **Giocatori** (solo al Tavolo, solo con giocatori collegati; simulazione `tavolo.giocatori`): token, PF, Scheda,
   zaino (ri-zaino), cosa vede (ri-vista-giocatore, da collegare), connessione. Il token brilla rosso (bloccato: clic = la richiesta e il fuoco sull'entità)
   o giallo (mano alzata); il rosso vince sempre. Scheda e Zaino mettono il PG in fuoco: la Bacheca prepara la scheda e

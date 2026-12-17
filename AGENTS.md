@@ -24,7 +24,7 @@ passaporto) sta nella skill `viberight` e non si copia qui (R1). Si apre il mest
 |---|---|
 | Libro delle regole | Doc «Regole NG» https://claude.ai/artifact/5qLU8CkKtLrGArD89VYhvP (Regola 0 in testa) |
 | Metodo e schede dei pezzi | `docs/metodo.md`, `docs/schede/` |
-| Core e procedura di modifica | `docs/core.md`, `core.json` |
+| Core e procedura di modifica | `docs/core.md`, `core.json`, `docs/schede/passaporto.md`, `docs/dipendenze.md` |
 | Lingua comune, distretti e cantieri | `docs/cantieri.md` |
 | Mappa di progetto e cruscotto | https://claude.ai/artifact/4BtSA943dytEVWwYik9Smu · https://claude.ai/artifact/5v7nkbLrrujVfoypdvvTL5 |
 | Pilastri del programma | `docs/pilastri.md` |
@@ -35,7 +35,7 @@ passaporto) sta nella skill `viberight` e non si copia qui (R1). Si apre il mest
 ## Regole di sempre di NG
 
 - Le pagine (`client/src/`) non hanno logica e parlano solo da `client/src/server.ts`; le simulazioni stanno solo in `client/src/simulazioni/`; un'azione non è mai vera e simulata insieme (`test/pagine-senza-logica.test.ts`).
-- Il core è ciò che elenca `core.json`: si cambia solo con demo, analisi e conferma di Nico in chat, col riquadro «Approvazione del core»; mai core e prova nella stessa PR (`docs/core.md`).
+- Il core è ciò che elenca `core.json`: si cambia solo con demo, analisi, passaporto verde (`docs/schede/passaporto.md`) e conferma di Nico in chat, coi riquadri «Passaporto» e «Approvazione del core»; mai core e prova nella stessa PR (`docs/core.md`).
 - Fuori dal core le PR con prove verdi si uniscono da sole; si chiede prima se cancellano dati o cambiano una regola decisa.
 - Un cantiere lavora nella sua cartella e sul suo ramo, parla solo dalla porta; al `main` arriva solo col sì di Nico (`docs/cantieri.md`).
 - Il programma non conosce nessun gioco né la campagna di Nico: tutto ciò che dipende da un gioco sta nel suo pacchetto.

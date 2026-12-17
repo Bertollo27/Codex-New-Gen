@@ -20,6 +20,8 @@ Il codice in prova **usa** il core, cioè chiama le sue azioni dal catalogo e le
 - Se lo tocca, passa solo quando la descrizione ha il riquadro **«Approvazione del core»** completo (modello sotto),
   scritto dal thread **dopo** la conferma di Nico in chat. La **Versione** è il commit che Nico ha approvato: se dopo
   arriva un altro commit, la PR torna bloccata finché Nico non riconferma.
+- Passa anche solo col riquadro **«Passaporto»** verde (13 controlli anti vibe coding di VibeRight, Nico 17/12):
+  modello e debito di prima in `docs/schede/passaporto.md`.
 - **Mai mescolare**: una PR che tocca il core e cambia anche file in `client/src/simulazioni/` viene bloccata. Si
   può solo cancellare la simulazione quando il suo processo entra nel back.
 - Lo script della guardia e `core.json` si prendono sempre dal ramo `main`, quindi una PR non può spostare i confini
@@ -30,12 +32,13 @@ Il codice in prova **usa** il core, cioè chiama le sue azioni dal catalogo e le
 
 ## Richiesta di modifica al core
 
-Una richiesta di modifica al core non si rifiuta mai. Segue tre passi:
+Una richiesta di modifica al core non si rifiuta mai. Segue quattro passi:
 
 1. **Demo**: il cambiamento funziona in prova (pagina, simulazione o pagina-demo), così Nico lo vede all'opera.
 2. **Analisi**: perché conviene, cosa tocca del core (file, azioni, dati, migrazioni), rischi e come si torna
    indietro, alternative considerate (compresa quella di non cambiarlo).
-3. **Conferma in chat**: il thread manda a Nico demo, analisi e il link alla PR (già con le prove che passano) e una
+3. **Passaporto**: le prove (`test/passaporto.test.ts` e le altre) sono verdi e il riquadro «Passaporto» è scritto.
+4. **Conferma in chat**: il thread manda a Nico demo, analisi e il link alla PR (già con le prove che passano) e una
    card di conferma «Approvi la modifica al core …?». Solo dopo il suo sì scrive il riquadro con la versione
    approvata e unisce la PR.
 
