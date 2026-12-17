@@ -231,16 +231,20 @@ export function motorePolitica(): MotoreBanco {
         if (m.length) { const x = d.scegli(m); uscita = { fatto: pp.esce(x.persona, fz, s.a, { cacciato: d.numero() < 0.3, origine: 'banco' }), persona: x.persona, fazione: fz, rango: x.rango } }
       }
       // le letture come al tavolo, a fine scatto (dopo i cambi di membri): una fazione verso uno dei quattro «PG» del
-      // paese (P-00006…P-00009, letti di continuo), una fazione verso un'altra (le mosse), e una lettura a freddo: la
-      // fazione della vittima verso chi ha fatto il primo fatto dello scatto
+      // paese (P-00006…P-00009, letti di continuo), una fazione verso un'altra (le mosse), e una volta all'ora una lettura a
+      // freddo: la fazione della vittima verso chi ha fatto il primo fatto dello scatto. Carico cambiato dalla PR della
+      // lettura leggera (accordo col dirigente, 17/12): prima la lettura a freddo era a ogni scatto; al tavolo quasi tutte
+      // le letture passano dalla memoria delle coppie
       const fa = fazioni[s.numero % fazioni.length]
       leggi(fa, persone[5 + (s.numero % 4)] ?? aCaso())
       let fb = fazioni[(s.numero * 7 + 1) % fazioni.length]
       if (fb === fa) fb = fazioni[(s.numero + 1) % fazioni.length]
       if (fb !== fa) leggi(fa, fb)
-      const f0 = delPaese.find((f) => f.a.length) ?? { a: [aCaso()], chi: [aCaso()] }
-      const fz0 = pp.fazioniDi(f0.a[0])[0]
-      if (fz0 && fz0.fazione !== f0.chi[0]) leggi(fz0.fazione, f0.chi[0])
+      if (s.numero % 4 === 0) {
+        const f0 = delPaese.find((f) => f.a.length) ?? { a: [aCaso()], chi: [aCaso()] }
+        const fz0 = pp.fazioniDi(f0.a[0])[0]
+        if (fz0 && fz0.fazione !== f0.chi[0]) leggi(fz0.fazione, f0.chi[0])
+      }
     },
     sonde: () => [
       { id: 'scala', famiglia: 'confini', controlla: () => {

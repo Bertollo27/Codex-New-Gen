@@ -63,6 +63,11 @@ testimoni, metà con un familiare della vittima fra chi sa, metà dei generi gra
    misura solo il proprio lavoro: la riga col suo nome nel rapporto); alla fine conta il giro **tutto insieme**;
 2. il carico del paese non si alleggerisce per far passare un motore: se cambia, si scrive qui con la PR.
 
+Cambi del carico dei motori sul banco (si scrivono qui e nella SCHEDA del motore):
+- **politica, 17/12** (accordo col dirigente, PR della lettura leggera): la lettura a freddo di una coppia nuova
+  (fazione → persona) passa da una a ogni scatto a **una all'ora**; le letture dei «PG» e fra fazioni restano a ogni
+  scatto. Al tavolo quasi tutte le letture passano dalla memoria delle coppie; la lettura a freddo resta per misurarla.
+
 **Collaudo sul pc2** (reparto Collaudo, si lancia quando lo dice Nico): `banco/collaudo-pc2.ps1` prepara una copia
 pulita di `distretto/capannone` in `C:\Users\nicob\Desktop\DOUNGEON MASTER\prove-collaudo\capannone` (SSD) e lancia
 in ordine: ogni motore da solo col giornale (500 PNG, un mese), tutti insieme (500 PNG, un mese), tutti insieme
