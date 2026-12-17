@@ -3,9 +3,9 @@
   "distretto": "mappe",
   "prefisso": "mappe",
   "stato": "sviluppo",
-  "adesso": "Editor di zone delle BM unificate costruito nel front (pagina + simulazioni mappe.*): zone, strade, acque, mura con torri e porte, edifici con piantine casuali personalizzabili. Prossimo: prova sul pc2, poi editor dungeon.",
+  "adesso": "Editor di zone delle BM unificate nel front (zone, strade, acque, mura, edifici con piantine): da provare sul pc2. Sezione Dungeon (demo approvata 17/12) da portare nel front dentro lo stesso editor.",
   "versione_lingua": 1,
-  "spiegazione": "Cantiere della Zona del distretto Mappe, con «Genera un centro abitato».",
+  "spiegazione": "Cantiere della Zona del distretto Mappe, con «Genera un centro abitato» e la sezione Dungeon dell'editor di zone.",
   "offre": {
     "azioni": [
       "mappe.progetto.leggi",
@@ -71,6 +71,15 @@
     {
       "titolo": "Editor delle zone delle BM unificate",
       "link": "https://claude.ai/artifact/2znPPK13NSNCnduN7ABWkM",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare l'editor di zone delle BM unificate",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCBuySzrKv6NaHbmXm9eZAUf"
+      }
+    },
+    {
+      "titolo": "Sezione Dungeon dell'editor di zone",
+      "link": "https://claude.ai/artifact/G9vWVMEr9PduiwKQ3ULAwc",
       "stato": "approvata",
       "thread": {
         "titolo": "Progettare l'editor di zone delle BM unificate",

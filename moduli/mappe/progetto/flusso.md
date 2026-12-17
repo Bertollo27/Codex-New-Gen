@@ -1,6 +1,6 @@
 # Flusso del distretto Mappe
 
-Distretto nato il 16/12/2026 (CA7-CA9, Nico; censimento degli editor https://claude.ai/artifact/G2iiey9a1m6VX32SuHC7fU). Mondo e Atlante, Zona, Luogo, Dungeon (dal 17/12) e la tela comune con la scala: tre livelli della stessa mappa.
+Distretto nato il 16/12/2026 (CA7-CA9, Nico; censimento degli editor https://claude.ai/artifact/G2iiey9a1m6VX32SuHC7fU). Mondo e Atlante, Zona (con la sezione Dungeon), Luogo e la tela comune con la scala: tre livelli della stessa mappa.
 
 **In ideazione.** I passi sono una prima proposta ricavata dalle demo e dal censimento: si approvano con la demo di ogni cantiere (CA6). Passi nuovi, tolti o riordinati solo col sì di Nico. I codici F sono unici in tutto il distretto; ogni passo è descritto nel flusso del suo cantiere.
 
@@ -29,6 +29,10 @@ flowchart LR
     F7["F7 · Edifici"]:::codex
     F8["F8 · Vita"]:::codex
     F9["F9 · Resa"]:::codex
+    F19["F19 · Dungeon: programma"]:::insieme
+    F20["F20 · Dungeon: generazione"]:::codex
+    F21["F21 · Dungeon: ritocco a mano"]:::insieme
+    F22["F22 · Dungeon: livelli e ingressi"]:::insieme
   end
   subgraph C_luogo["Cantiere Luogo"]
     F10["F10 · Pianta"]:::insieme
@@ -42,12 +46,6 @@ flowchart LR
     F16(["F16 · Scegli punto o stanza"]):::utente
     F17["F17 · Scala e tempi di viaggio"]:::codex
     F18["F18 · Maschere di taglia"]:::codex
-  end
-  subgraph C_dungeon["Cantiere Dungeon"]
-    F19["F19 · Programma"]:::insieme
-    F20["F20 · Generazione"]:::codex
-    F21["F21 · Ritocco a mano"]:::insieme
-    F22["F22 · Livelli e ingressi"]:::insieme
   end
   F1 --> F2
   F2 --> F3
@@ -101,7 +99,7 @@ flowchart LR
 | F16 | Scegli punto o stanza | `tela` |
 | F17 | Scala e tempi di viaggio | `tela` |
 | F18 | Maschere di taglia | `tela` |
-| F19 | Programma | `dungeon` |
-| F20 | Generazione | `dungeon` |
-| F21 | Ritocco a mano | `dungeon` |
-| F22 | Livelli e ingressi | `dungeon` |
+| F19 | Dungeon: programma | `zona` (sezione Dungeon) |
+| F20 | Dungeon: generazione | `zona` (sezione Dungeon) |
+| F21 | Dungeon: ritocco a mano | `zona` (sezione Dungeon) |
+| F22 | Dungeon: livelli e ingressi | `zona` (sezione Dungeon) |
