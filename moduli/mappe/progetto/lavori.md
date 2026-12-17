@@ -7,9 +7,16 @@ Chi sta facendo cosa, le regole del campo e le decisioni di Nico (CA6-CA8). Prim
 
 ## Chi lavora
 
-| Thread | Cantiere | Passi | Adesso |
+Coordinatore del distretto (dal 17/12/2026): thread «Coordinare il distretto Mappe di NG». Tiene allineati cantieri, manifesti e cruscotto, raccoglie le decisioni in attesa e riferisce a Nico.
+
+| Thread | Cantiere | Passi | Adesso (17/12) |
 |---|---|---|---|
-| da assegnare | tutti | tutti | ideazione |
+| Progettare l'editor dell'Atlante di NG | atlante | F1-F5 | demo v10 (rilievo 3D, aree a punti con tipologia regionale), aspetta il parere di Nico |
+| Progettare l'editor di zone delle BM unificate | zona | F6, F7 | editor nel programma (PR 119), da provare sul pc2; poi demo dell'editor dei dungeon |
+| Progettare l'editor della Zona di NG | zona | F6-F9 | demo del 14/12 superata dall'editor di zone delle BM unificate |
+| Progettare l'editor del Luogo di NG | luogo | F10-F13 | pagina e simulazioni nel programma (PR 128), da provare sul pc2 |
+| Progettare il tool di scala e tempi di viaggio | tela | F17 | demo pronta (17/12), aspetta il parere di Nico |
+| da assegnare | tela | F14, F15, F16, F18 | ideazione |
 
 ## Regole del campo
 
@@ -18,8 +25,12 @@ Tre livelli della stessa mappa: stessa tela, misure in metri (PC-ATL4), un centr
 ## Decisioni di Nico
 
 - 16/12/2026: tre livelli core > distretto > cantiere (CA7-CA9); nasce il distretto Mappe con i cantieri Mondo e Atlante, Zona, Luogo, Tela comune e scala.
+- 17/12/2026: il distretto ha un coordinatore (thread «Coordinare il distretto Mappe di NG»), come Mondo 3D e Suono.
 
 ## Decisioni in attesa
 
+- Editor dei dungeon (demo G9vWVMEr9PduiwKQ3ULAwc del 16/12): proposta di un cantiere nuovo `dungeon` nel distretto, da approvare con la demo.
+- Scala e tempi di viaggio: parere di Nico sulla demo CuJ11zqchY4u9vBwJjKiw7.
+- Atlante: parere sulla demo v10 e conferma di cosa intende con «tipologia regionale».
 - Il prefisso `mappe` va nell'elenco unico del core prima della prima parola interna.
 - Mappa del mondo (zoom continuo): proposta nel censimento, ancora senza demo.

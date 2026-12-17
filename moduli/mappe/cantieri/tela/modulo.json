@@ -4,7 +4,7 @@
   "prefisso": "mappe",
   "stato": "demo",
   "titolo": "Tela comune e scala",
-  "adesso": "Tool di scala e tempi di viaggio, aspetta Nico.",
+  "adesso": "Demo del tool di scala e tempi di viaggio pronta (17/12), punti comuni PC-VIA1-4 allineati con l'Atlante; aspetta il parere di Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere della tela comune delle piante e della scala del distretto Mappe.",
   "offre": {
@@ -21,7 +21,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": [],
+  "demo": [
+    {
+      "titolo": "Scala e tempi di viaggio",
+      "link": "https://claude.ai/artifact/CuJ11zqchY4u9vBwJjKiw7",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare il tool di scala e tempi di viaggio",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCTAnwxetzgLufN32wDjjMap"
+      }
+    }
+  ],
   "thread": [
     {
       "titolo": "Progettare il tool di scala e tempi di viaggio",
