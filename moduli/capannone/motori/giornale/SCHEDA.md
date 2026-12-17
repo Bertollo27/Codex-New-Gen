@@ -41,7 +41,11 @@ persona (`sa`), non in una seconda tabella; le persone del fatto stanno anche ne
 seconda ricerca); i punti di controllo del WAL ogni 4000 pagine. Scritture dimezzate, stesso comportamento (stessa
 impronta sul banco). Restano possibili: fatti lievi che sbiadiscono e si riassumono, conoscenze di massa.
 
-## Da decidere più avanti
+## Fatti lievi sbiaditi: si riassumono
 
-Quando un fatto lieve sbiadisce (30 giorni, regola delle relazioni) si cancella o si riassume? Lo decide Nico al primo
-motore che lo usa.
+Deciso da Nico il 17/12/2026 (card «Cosa facciamo dei fatti lievi già sbiaditi nel giornale?», risposta
+«Riassumerli»). `riassumi(prima, salvo)` toglie i fatti lievi scritti prima di `prima` (di solito un mese fa) e per
+ogni persona lascia un conteggio per mese, genere e ruolo, che si legge con `riassunti(persona, dalMese)`. Restano
+sempre i fatti del master e i generi in `salvo` (quelli che nel catalogo non sbiadiscono). Gli annullati lievi si
+tolgono senza conteggio. Dopo il riassunto l'Annulla di quei fatti non c'è più. I codici `FT-` non si riusano. Sul
+banco il riassunto gira una volta al giorno: a 500 PNG il file smette di crescere dopo il primo mese.

@@ -5,7 +5,7 @@
 
 import { statSync } from 'node:fs'
 import type { Fatto, FattoNuovo, Gravita } from '../../forme/fatti.ts'
-import { Giornale, fileDelGiornale } from '../../motori/giornale/giornale.ts'
+import { Giornale, MESE, fileDelGiornale } from '../../motori/giornale/giornale.ts'
 import type { MotoreBanco } from '../motore.ts'
 import { dado, figlio, impronta, type Dado } from '../seme.ts'
 
@@ -21,7 +21,7 @@ export function motoreGiornale(): MotoreBanco {
   let d: Dado = dado(0)
   let persone: string[] = []
   let dentro = new Set<string>()
-  let scritti = 0, ascoltati = 0, annullatiVisti = 0, annullati = 0, letture = 0
+  let scritti = 0, ascoltati = 0, annullatiVisti = 0, annullati = 0, letture = 0, tolti = 0, toltiAnnullati = 0, riassuntoFino = 0
   let ultimi: Fatto[] = []
   let ultimoAnnullato: Fatto | null = null
   const perGenere: Record<string, number> = {}
@@ -45,7 +45,7 @@ export function motoreGiornale(): MotoreBanco {
       d = dado(figlio(seme, 'chiacchiere'))
       persone = mondo.persone.map((p) => p.chiave)
       dentro = new Set(persone)
-      scritti = ascoltati = annullatiVisti = annullati = letture = 0
+      scritti = ascoltati = annullatiVisti = annullati = letture = tolti = toltiAnnullati = riassuntoFino = 0
       ultimi = []
       ultimoAnnullato = null
       for (const k of Object.keys(perGenere)) delete perGenere[k]
@@ -72,15 +72,21 @@ export function motoreGiornale(): MotoreBanco {
       gg.leggi({ persona: p, dal: Math.max(0, s.a - 1440), limite: 50 })
       gg.conosciuti(p, 50)
       letture += 2
+      // Una volta al giorno si riassumono i fatti lievi sbiaditi da più di un mese (decisione di Nico del 17/12).
+      if (s.numero % 96 === 0 && s.a > MESE) {
+        riassuntoFino = s.a - MESE
+        const t = gg.riassumi(riassuntoFino).giornale
+        if (t) { tolti += t.fatti; toltiAnnullati += t.annullati }
+      }
       if (s.numero % 24 === 0) { ultimoAnnullato = gg.annulla(ultimi.at(-1)!.codice, 'prova dell\'Annulla'); annullati++ }
     },
     sonde: () => [
       { id: 'niente-perso', famiglia: 'conservazione', controlla: () => {
         // Conta solo i fatti scritti da questo banco: sullo stesso file scrivono anche gli altri motori del giro.
         const c = giornale().conti('giornale')
-        if (c.fatti !== scritti) return `scritti ${scritti}, sul giornale ${c.fatti}`
+        if (c.fatti + tolti !== scritti) return `scritti ${scritti}, sul giornale ${c.fatti} e riassunti ${tolti}`
         if (ascoltati !== scritti) return `scritti ${scritti}, ascoltati ${ascoltati}`
-        if (c.annullati !== annullati || annullatiVisti !== annullati) return `annullati ${annullati}, sul giornale ${c.annullati}, ascoltati ${annullatiVisti}`
+        if (c.annullati + toltiAnnullati !== annullati || annullatiVisti !== annullati) return `annullati ${annullati}, sul giornale ${c.annullati}, ascoltati ${annullatiVisti}`
         return null
       } },
       { id: 'chi-sa', famiglia: 'coerenza', controlla: () => {
@@ -92,6 +98,11 @@ export function motoreGiornale(): MotoreBanco {
         }
         if (ultimoAnnullato && ultimoAnnullato.chi.some((p) => gg.conosce(p, ultimoAnnullato!.codice))) return `${ultimoAnnullato.codice} annullato ma ancora conosciuto`
         return null
+      } },
+      { id: 'sbiaditi-riassunti', famiglia: 'derive', controlla: () => {
+        if (!riassuntoFino) return null
+        const resta = giornale().leggi({ al: riassuntoFino, annullati: true, limite: 200 }).find((f) => f.gravita === 'lieve' && f.origine !== 'master')
+        return resta ? `${resta.codice} è lieve, ha più di un mese e non è stato riassunto` : null
       } },
       { id: 'persone-del-mondo', famiglia: 'confini', controlla: () => {
         for (const f of ultimi) for (const p of [...f.chi, ...f.a, ...f.testimoni]) if (!dentro.has(p)) return `${f.codice} nomina ${p}, che non è nel mondo`
@@ -111,7 +122,7 @@ export function motoreGiornale(): MotoreBanco {
     distribuzioni() {
       let kb = 0
       for (const x of [file, `${file}-wal`]) { try { kb += statSync(x).size } catch { /* il file -wal c'è solo a volte */ } }
-      return { generi: { ...perGenere }, giornale: { kb: Math.round(kb / 1024), letture, conoscenze: giornale().conti().conoscenze } }
+      return { generi: { ...perGenere }, giornale: { kb: Math.round(kb / 1024), letture, conoscenze: giornale().conti().conoscenze, riassunti: tolti } }
     },
     fine() { g?.chiudi(); g = null },
   }
