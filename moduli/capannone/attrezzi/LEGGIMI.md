@@ -31,6 +31,7 @@ dati pesanti né asset che non siano CC0 o CC BY.
 
 ## Nell'ufficio
 
-La stazione «Attrezzeria» del piano Capannone legge `/mnt/project-files/ufficio/attrezzi.json`, nello stesso formato
-di `capannone.json` (in uso = main, in prova = test). La scrive il dirigente dell'Attrezzeria a ogni cambio del
-catalogo.
+Gli scaffali dell'Attrezzeria nel piano Capannone leggono `/mnt/project-files/ufficio/attrezzi.json`:
+`{aggiornato, attrezzi:[{codice, nome, forma, stato, reparto, dove}]}`, ricavato da `catalogo.json`. Lo riscrive il
+dirigente dell'Attrezzeria quando uno strumento entra, cambia stato o si ritira, poi rilancia `ufficio.py`
+(procedura in `/mnt/project-files/ufficio/LEGGIMI.md`).
