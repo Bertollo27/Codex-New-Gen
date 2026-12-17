@@ -37,6 +37,7 @@ parte): quando c'è, il cerchio 1 prepara anche quei dati.
 - Mercato: thread «Costruire il mercato nel capannone», ramo cantiere/capannone-mercato.
 - Mestieri: thread «Costruire il motore delle professioni nel capannone», ramo cantiere/capannone-professioni.
 - Politica e fazioni: thread «Costruire il motore politico nel capannone», ramo cantiere/capannone-politica.
+- Attrezzeria (catalogo degli strumenti, `attrezzi/`): thread «Coordinare il reparto Attrezzeria», ramo cantiere/capannone-attrezzeria.
 - Misure notturne sul pc2: reparto Collaudo.
 
 ## Dove si misura

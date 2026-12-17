@@ -20,6 +20,7 @@ Cartella `moduli/capannone/` sul ramo `distretto/capannone`; un motore in lavora
 | `banco/` | il banco di prova: seme, scenari, giro a scatti, sonde, misure, obiettivi, esiti |
 | `test/` | prove veloci (scenari piccoli) che girano su GitHub |
 | `forme/` | forme dei dati provvisorie, solo tipi (regola CA11) |
+| `attrezzi/` | l'Attrezzeria: catalogo unico degli strumenti e una scheda per attrezzo |
 | `progetto/` | flusso e cartellino di ogni motore coi suoi quattro cancelli (`lavori.md`) |
 
 ## Le otto regole verso main
@@ -39,6 +40,14 @@ Cartella `moduli/capannone/` sul ramo `distretto/capannone`; un motore in lavora
 7. `main` entra nel capannone solo con una PR di riallineamento a parte, mai mescolata al lavoro.
 8. I distretti chiedono i motori al capannone (le routine per le recite, il mercato per le botteghe…); il capannone
    non fa interfacce.
+
+## Attrezzeria
+
+Angolo del capannone per gli strumenti senza interfaccia (script, pittori, convertitori, banchi, skill), con un suo
+dirigente: il thread «Coordinare il reparto Attrezzeria» (Nico 17/12/2026). Catalogo e schede in `attrezzi/`
+(`attrezzi/LEGGIMI.md`). Valgono le regole 1-3 qui sopra; la differenza è l'uscita: un attrezzo non va al core ma
+alla **sua casa** (D:\NG-3D, il pacchetto delle skill, `strumenti/` di main, il pc2), e il file può restare dove già
+vive. Il volto nelle pagine lo fa il distretto della pagina.
 
 ## Il banco di prova
 
