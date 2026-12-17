@@ -18,8 +18,9 @@ import type { Giornale } from '../giornale/giornale.ts'
 import { PEZZI_BASE, classeDi, contoScambio, fattorePrezzo, scortaAdesso, scortaNormale, valuta, vantaggioMercante, type Regole } from './calcoli.ts'
 
 export const GENERE_SCAMBIO = 'scambio'
-/** Il grado di mestiere arriva sul giornale (proposta del 17/12 al filone dei mestieri): chi = la persona, dati { mestiere, grado }. */
-export const GENERE_GRADO = 'mestiere.grado'
+/** Il grado di mestiere arriva sul giornale dal motore delle professioni (accordo del 17/12): chi = la persona,
+ *  dati { mestiere, grado } con grado 0 Apprendista … 4 Gran Maestro, −1 se non ha il mestiere. */
+export const GENERE_GRADO = 'mestiere-grado'
 /** Il grado di una persona in un mestiere: di base lo dicono i fatti «mestiere.grado»; il motore dei mestieri può sostituirla. */
 export type GradoDi = (persona: string, mestiere: string) => number
 const MAX_PEZZI = 5000
@@ -39,7 +40,7 @@ export const MERCATO_BASE = {
   },
   vendita: { _nome: 'Vendere al mercato', quota: 0.5 }, // chi vende prende questa parte del prezzo (Patrician, PR 517)
   // Nico 17/12: il mercante deve poter guadagnare; salendo di grado nel mestiere ottiene più facilmente sconti (numeri da tarare)
-  mercante: { _nome: 'Mestiere del mercante', mestiere: 'mercante', scontoPerGrado: 0.02, scontoMassimo: 0.2, quotaPerGrado: 0.05, quotaMassima: 0.9 },
+  mercante: { _nome: 'Mestiere del mercante', mestiere: 'mercante', scontoPerGrado: 0.05, scontoMassimo: 0.2, quotaPerGrado: 0.1, quotaMassima: 0.9 },
 }
 
 /** Le regole delle scorte (PR 517 del Codex di prima, valori uguali; «acceso» nuovo: di base spente). */
@@ -106,6 +107,8 @@ export class Mercato {
       CREATE TABLE IF NOT EXISTS merci (codice TEXT PRIMARY KEY, nome TEXT NOT NULL, prezzo REAL, grado INTEGER NOT NULL, categoria TEXT NOT NULL DEFAULT '');
       CREATE TABLE IF NOT EXISTS piazze (luogo TEXT PRIMARY KEY, abitanti INTEGER, abbonda TEXT NOT NULL, scarseggia TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS scorte (luogo TEXT NOT NULL, merce TEXT NOT NULL, q REAL NOT NULL, dal INTEGER NOT NULL, PRIMARY KEY (luogo, merce)) WITHOUT ROWID;
+      CREATE TABLE IF NOT EXISTS magazzino (persona TEXT NOT NULL, merce TEXT NOT NULL, pezzi REAL NOT NULL, costo REAL NOT NULL, PRIMARY KEY (persona, merce)) WITHOUT ROWID;
+      CREATE TABLE IF NOT EXISTS movimenti (fatto TEXT PRIMARY KEY, persona TEXT NOT NULL, merce TEXT NOT NULL, pezzi REAL NOT NULL, costo REAL NOT NULL) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS gradi (persona TEXT NOT NULL, mestiere TEXT NOT NULL, grado REAL NOT NULL, fatto TEXT NOT NULL, PRIMARY KEY (persona, mestiere)) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS scambi (fatto TEXT PRIMARY KEY, luogo TEXT NOT NULL, merce TEXT NOT NULL, quantita INTEGER NOT NULL, stato TEXT NOT NULL) WITHOUT ROWID;
     `)
@@ -242,9 +245,11 @@ export class Mercato {
     const { sconto, quota } = vantaggioMercante(rm, grado)
     const base = (o.prezzo / (o.scorta?.fattore || 1)) * (n > 0 ? 1 - sconto : 1)
     const conto = contoScambio(rs, base, o.scorta && o.scorta.normale > 0 ? o.scorta.normale : null, o.scorta?.scorta ?? 0, n, quota)
+    // chi vende ciò che aveva comprato al mercato: costo di quei pezzi e guadagno (per il motore delle professioni)
+    const resa = n < 0 ? this.resa(s.chi[0], o.merce, -n, conto.totale) : null
     const [f] = this.giornale.scriviTanti([{
       genere: GENERE_SCAMBIO, chi: s.chi, a: s.con ?? [], dove: s.luogo, quando: s.quando, origine: s.origine, da: 'mercato',
-      dati: { merce: o.merce, quantita: n, totale: conto.totale, ...(grado ? { grado } : {}), ...(s.forza ? { forza: true } : {}) },
+      dati: { merce: o.merce, quantita: n, totale: conto.totale, ...(grado ? { grado } : {}), ...(resa ?? {}), ...(s.forza ? { forza: true } : {}) },
     }])
     const dopo = o.scorta ? this.offerta(s.luogo, o.merce, s.quando, { rm, rs, p }).scorta!.scorta : null
     return { fatto: f.codice, merce: o.merce, quantita: n, totale: conto.totale, prezzoMedio: Math.round((conto.totale / Math.abs(n)) * 100) / 100, scortaPrima: o.scorta?.scorta ?? null, scortaDopo: dopo, grado, sconto: n > 0 ? sconto : 0, quota: n < 0 ? quota : 1 }
@@ -280,7 +285,28 @@ export class Mercato {
     this.db.close()
   }
 
-  /** Un fatto «mestiere.grado»: vale l'ultimo non annullato, così l'Annulla riporta il grado di prima. */
+  /** Quanto rende una vendita: i pezzi venduti che erano nel magazzino di chi vende, il loro costo medio e il guadagno. */
+  private resa(persona: string, merce: string, pezzi: number, totale: number): { pezziPropri: number; costo: number; guadagno: number } | null {
+    const r = this.db.prepare('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(persona, merce) as { pezzi: number; costo: number } | undefined
+    const coperti = Math.min(pezzi, Number(r?.pezzi ?? 0))
+    if (!r || coperti <= 0) return null
+    const costo = Math.round((Number(r.costo) / Number(r.pezzi)) * coperti * 100) / 100
+    return { pezziPropri: coperti, costo, guadagno: Math.round((totale * (coperti / pezzi) - costo) * 100) / 100 }
+  }
+
+  /** Il magazzino di chi compra e vende al mercato (il primo di «chi»): pezzi comprati e quanto sono costati. */
+  magazzino(persona: string): { merce: string; pezzi: number; costo: number }[] {
+    return (this.db.prepare('SELECT merce, pezzi, costo FROM magazzino WHERE persona = ? AND pezzi > 0 ORDER BY merce').all(persona) as { merce: string; pezzi: number; costo: number }[])
+      .map((r) => ({ merce: r.merce, pezzi: Number(r.pezzi), costo: Math.round(Number(r.costo) * 100) / 100 }))
+  }
+
+  private muovi(persona: string, merce: string, pezzi: number, costo: number): void {
+    const r = this.db.prepare('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(persona, merce) as { pezzi: number; costo: number } | undefined
+    const p = Math.max(0, Number(r?.pezzi ?? 0) + pezzi), c = p > 0 ? Math.max(0, Number(r?.costo ?? 0) + costo) : 0
+    this.db.prepare('INSERT INTO magazzino (persona, merce, pezzi, costo) VALUES (?, ?, ?, ?) ON CONFLICT (persona, merce) DO UPDATE SET pezzi = excluded.pezzi, costo = excluded.costo').run(persona, merce, p, c)
+  }
+
+  /** Un fatto «mestiere-grado»: vale l'ultimo non annullato, così l'Annulla riporta il grado di prima. */
   private aggiornaGrado(f: Fatto): void {
     const mestiere = String(f.dati.mestiere ?? '')
     if (!mestiere) throw new Error(`Il fatto ${f.codice} non dice il mestiere`)
@@ -307,6 +333,17 @@ export class Mercato {
       }
     }
     this.q.mettiScambio.run(f.codice, f.dove, merce, n, stato)
+    // il magazzino di chi compra o vende: comprando entrano pezzi e costo, vendendo escono al costo medio
+    const chi = f.chi[0], totale = Number(f.dati.totale)
+    if (chi && Number.isFinite(totale)) {
+      const r = this.db.prepare('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(chi, merce) as { pezzi: number; costo: number } | undefined
+      const pezzi = n > 0 ? n : -Math.min(-n, Number(r?.pezzi ?? 0))
+      const costo = n > 0 ? totale : r && Number(r.pezzi) > 0 ? (Number(r.costo) / Number(r.pezzi)) * pezzi : 0
+      if (pezzi) {
+        this.muovi(chi, merce, pezzi, costo)
+        this.db.prepare('INSERT INTO movimenti (fatto, persona, merce, pezzi, costo) VALUES (?, ?, ?, ?, ?)').run(f.codice, chi, merce, pezzi, costo)
+      }
+    }
   }
 
   /** Un fatto «scambio» annullato: i pezzi tornano dove erano (le scorte non vanno mai sotto zero). */
@@ -318,5 +355,10 @@ export class Mercato {
       if (r) this.q.mettiScorta.run(s.luogo, s.merce, Math.max(0, Number(r.q) + Number(s.quantita)), Number(r.dal))
     }
     this.q.statoScambio.run('tolto', f.codice)
+    const mv = this.db.prepare('SELECT persona, merce, pezzi, costo FROM movimenti WHERE fatto = ?').get(f.codice) as { persona: string; merce: string; pezzi: number; costo: number } | undefined
+    if (mv) {
+      this.muovi(mv.persona, mv.merce, -Number(mv.pezzi), -Number(mv.costo))
+      this.db.prepare('DELETE FROM movimenti WHERE fatto = ?').run(f.codice)
+    }
   }
 }

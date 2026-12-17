@@ -31,11 +31,14 @@ per NG: le merci arrivano da un listino del pacchetto, non dai dettagli delle sc
   di commercio automatizzabili aprendo un punto di scambio. Come lo fa il motore (proposta accolta dal dirigente):
   - il profitto nasce dalla **differenza fra luoghi** (abbonda qui, scarseggia là; scorte piene qui, vuote là), mai
     dentro lo stesso mercato: comprare e rivendere sul posto fa sempre perdere, se no chiunque guadagnerebbe all'infinito;
-  - il **grado** di mercante dà uno sconto quando compra (2% a grado, al massimo 20%) e una parte più grande del prezzo
-    quando vende (da 0,5 più 0,05 a grado, al massimo 0,9); numeri da tarare nel blocco `mercante`, profilo «Nessun
-    vantaggio» per spegnerlo. Vale il grado più alto fra chi compra o vende;
-  - il grado arriva dal giornale come fatto `mestiere.grado` (chi = la persona, dati `{ mestiere, grado }`, vale l'ultimo
-    non annullato); finché il motore dei mestieri non c'è, chi lo vuole passa una sua lettura (`gradoDi`);
+  - il **grado** di mercante (0 Apprendista … 4 Gran Maestro, −1 senza il mestiere: motore delle professioni) dà uno
+    sconto quando compra (5% a grado, Gran Maestro 20%) e una parte più grande del prezzo quando vende (0,5 più 0,1 a
+    grado, Gran Maestro 0,9); numeri da tarare nel blocco `mercante`, profilo «Nessun vantaggio» per spegnerlo. Vale il
+    grado più alto fra chi compra o vende;
+  - il grado arriva dal giornale come fatto `mestiere-grado` del motore delle professioni (chi = la persona, dati
+    `{ mestiere, grado }`, vale l'ultimo non annullato), oppure da una lettura passata al mercato (`gradoDi`);
+  - il mercato tiene il **magazzino** di chi compra (pezzi e costo); quando vende, il fatto `scambio` porta `pezziPropri`,
+    `costo` e `guadagno`, che il motore delle professioni usa per far salire di grado (proposta in attesa di Nico);
   - **rotte automatiche e punto di scambio** appartengono al Realistico: si fanno quando Nico lo decide.
 - Il master non è mai bloccato: con `forza` la Mano del master compra anche ciò che qui non c'è o è finito.
 
@@ -59,7 +62,8 @@ ritorno, lore), coi profili di sopra. Forme in `forme/mercato.ts`.
 ## Il fatto «scambio»
 
 `genere: 'scambio'`, `chi` = chi compra o vende, `a` = il mercante o la bottega se c'è, `dove` = il luogo, `dati` =
-`{ merce, quantita, totale }` (più `forza` se è la Mano del master). Il mercato ascolta gli scambi di **chiunque**: un
+`{ merce, quantita, totale }`, più `grado` se chi scambia è mercante, `pezziPropri`, `costo` e `guadagno` quando vende
+ciò che aveva comprato, `forza` se è la Mano del master. Il mercato ascolta gli scambi di **chiunque**: un
 fatto scritto dal Tavolo o da un altro motore toglie o aggiunge i pezzi come uno suo. Un fatto annullato rimette i
 pezzi (le scorte non scendono mai sotto zero). Con le scorte spente lo scambio è solo annotato.
 
@@ -85,5 +89,5 @@ cancello «ottimizzazione» se il pc2 lo chiede (il giornale sul pc2 è stato ci
 
 - Mercato 3/3: accendere le scorte nella campagna, e da dove parte il Realistico (risorse e rotte, o scorte di un luogo).
 - La quota di chi vende (0,5, presa dalla prova del 13/12) vale anche senza scorte?
-- Sconto e quota del mercante per grado (2% e 0,05 a grado, tetti 20% e 0,9): da tarare sul banco con le rotte.
+- Sconto e quota del mercante per grado (5% e 0,1 a grado, Gran Maestro 20% e 0,9): da tarare sul banco con le rotte.
 - I segni di lore restano parole («+ legno») o diventano tag del pacchetto?
