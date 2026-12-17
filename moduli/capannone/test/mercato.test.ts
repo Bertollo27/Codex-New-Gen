@@ -189,11 +189,14 @@ test('il grado si può leggere da fuori: il motore dei mestieri sostituisce la l
   m.chiudi(); g.chiudi()
 })
 
-test('un fatto «scambio» senza merce o luogo finisce negli errori, non ferma chi scrive', () => {
-  const w = mondo('rotto')
+test('i fatti «scambio» che il mercato non può mettere in una piazza (senza luogo, merce fuori listino) si lasciano stare', () => {
+  const w = mondo('scambi-altrui')
   w.g.scrivi({ genere: 'scambio', chi: ['png-1'], quando: 0, origine: 'gioco', da: 'prova', dati: {} })
-  assert.equal(w.g.errori()[0].chi, 'mercato')
+  w.g.scrivi({ genere: 'scambio', chi: ['png-1'], quando: 0, origine: 'banco', da: 'mestieri', dati: { merce: 'M-1', quantita: -1, totale: 10, costo: 8, guadagno: 2, pezziPropri: 1, rarita: 0 } })
+  w.g.scrivi({ genere: 'scambio', chi: ['png-1'], dove: w.citta, quando: 0, origine: 'gioco', da: 'prova', dati: { merce: 'X-99', quantita: 1, totale: 3 } })
+  assert.deepEqual(w.g.errori(), [])
   assert.equal(w.m.conti().scambi, 0)
+  assert.deepEqual(w.m.magazzino('png-1'), [])
   w.m.chiudi(); w.g.chiudi()
 })
 

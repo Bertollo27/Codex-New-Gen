@@ -59,14 +59,30 @@ per NG: le merci arrivano da un listino del pacchetto, non dai dettagli delle sc
 Regole dal nucleo: motori `mercato` (modo, prezzi, semplice, vendita) e `scorte` (acceso, classi, fasce, curva,
 ritorno, lore), coi profili di sopra. Forme in `forme/mercato.ts`.
 
-## Il fatto «scambio»
+## Il fatto «scambio» (formato unico, accordo con i mestieri del 17/12)
 
-`genere: 'scambio'`, `chi` = chi compra o vende, `a` = il mercante o la bottega se c'è, `dove` = il luogo, `dati` =
-`{ merce, quantita, totale, listino, rarita }` (`listino` = lo stesso scambio a prezzo pieno, senza sconto né quota del
-mercante; `rarita` = grado di rarità della merce), più `grado` se chi scambia è mercante, `pezziPropri`, `costo` e `guadagno` quando vende
-ciò che aveva comprato, `forza` se è la Mano del master. Il mercato ascolta gli scambi di **chiunque**: un
-fatto scritto dal Tavolo o da un altro motore toglie o aggiunge i pezzi come uno suo. Un fatto annullato rimette i
-pezzi (le scorte non scendono mai sotto zero). Con le scorte spente lo scambio è solo annotato.
+Uno solo per tutti i motori: chi scrive uno scambio usa questi campi, chi lo legge prende quelli che gli servono.
+
+| Campo | Cosa | Chi lo scrive |
+|---|---|---|
+| `genere` | `'scambio'` | sempre |
+| `chi` | chi compra o vende (il primo è quello del magazzino) | sempre |
+| `a` | il mercante o la bottega dall'altra parte | se c'è |
+| `dove` | il codice del luogo | sempre, se lo scambio passa da un mercato |
+| `dati.merce` | il codice della merce nel listino | sempre |
+| `dati.quantita` | pezzi: positivo compra, negativo vende | sempre |
+| `dati.totale` | quanto è passato di mano, nella moneta di conto | sempre |
+| `dati.listino` | lo stesso scambio a prezzo pieno, senza sconto né quota del mercante | il mercato |
+| `dati.rarita` | grado di rarità della merce (0 … 4) | il mercato |
+| `dati.grado` | grado di mercante di chi scambia | il mercato, se > 0 |
+| `dati.pezziPropri`, `costo`, `guadagno` | vendendo ciò che aveva comprato: quanti pezzi, a che costo, quanto ha reso | il mercato |
+| `dati.forza` | la Mano del master | il mercato |
+
+Il mercato ascolta gli scambi di **chiunque**, ma conta solo quelli che può mettere in una sua piazza: con `dove`, una
+merce del suo listino e una quantità. Gli altri (es. uno scambio fuori dal mercato o di prova dei mestieri) li lascia
+stare senza errori: sul giornale condiviso un ascoltatore non si rompe sui fatti degli altri. Uno scambio contato toglie
+o aggiunge i pezzi come uno suo; annullato li rimette (le scorte non scendono mai sotto zero). Con le scorte spente lo
+scambio è solo annotato.
 
 ## Dove stanno i dati
 
