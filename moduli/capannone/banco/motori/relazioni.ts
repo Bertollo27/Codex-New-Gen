@@ -51,7 +51,8 @@ export function motoreRelazioni(): MotoreBanco {
       g = mondo.giornale
       r = new Relazioni(g, { regole: () => valori })
       dalPaese = []
-      smetti = g.ascolta('banco-relazioni', '*', (f, cosa) => { if (cosa === 'scritto' && f.da === FIRMA_PAESE) dalPaese.push(f) })
+      // solo i fatti del paese fra due persone (chi e a): gli altri, anche firmati «paese», non hanno una coppia da leggere
+      smetti = g.ascolta('banco-relazioni', '*', (f, cosa) => { if (cosa === 'scritto' && f.da === FIRMA_PAESE && f.chi[0] && f.a[0]) dalPaese.push(f) })
       d = dado(figlio(seme, 'letture'))
       persone = mondo.persone.map((p) => p.chiave)
       famigliaDi = new Map()
