@@ -26,13 +26,14 @@ export const ALBERO_POLITICA = {
   // card solo per i cambi grossi (Nico 17/12): la morte del reggente fuori dalla storia
   conferma: { _nome: 'Cosa chiede conferma', reggente: true },
   // mosse delle fazioni (tappa 5, Nico 17/12): una a settimana, impatto moderato per cominciare, grosse con card
-  mosse: { _nome: 'Mosse delle fazioni', acceso: true, giorni: 7, impatto: 1, scoperta: 0.5 },
+  mosse: { _nome: 'Mosse delle fazioni', acceso: true, giorni: 7, rotazione: true, impatto: 1, scoperta: 0.5 },
   // beni ed eserciti (tappa 6, idea di Nico 17/12): i beni rendono oro ogni settimana; il mantenimento dei soldati è
   // soldati × costoSoldato × e^(k × soldati / abitanti tenuti), così cresce in modo esponenziale e fa da tetto naturale
   patrimoni: {
     _nome: 'Beni ed eserciti',
     acceso: true,
     giorni: 7,
+    rotazione: true,
     costoSoldato: 1,
     k: 20,
     reclutamento: 5,

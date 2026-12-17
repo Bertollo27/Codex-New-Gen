@@ -16,7 +16,7 @@ const SETTIMANA = 7 * 1440
 const AREE = ['A-CITTA', 'A-PORTO']
 function mondo(o: { seme?: number; legati?: string[]; regole?: Record<string, unknown> } = {}) {
   const g = new Giornale(':memory:')
-  const regole = { 'mosse.acceso': true, ...(o.regole ?? {}) }
+  const regole = { 'mosse.acceso': true, 'mosse.rotazione': false, ...(o.regole ?? {}) }
   const p = new Politica(g, { regole: () => regole })
   const legati = new Set(o.legati ?? [])
   const gv = new Governi(p, { legatoAStoria: (x) => legati.has(x) })
@@ -124,4 +124,21 @@ test('probabilità: dal catalogo, spostata dalle risorse, sempre fra 0,1 e 0,9; 
   assert.equal(mo.probabilita('FZ-RE', m, 'FZ-OMBRE', 'A-CITTA'), 0.1)
   const fermo = mondo({ regole: { 'mosse.acceso': false } })
   assert.equal(fermo.mo.settimana(0), null)
+})
+
+test('a rotazione (di base): ogni fazione muove nel suo giorno, una volta a settimana, e il lavoro si spalma sui giorni', () => {
+  const { mo, g } = mondo({ regole: { 'mosse.rotazione': true } })
+  const perGiorno: number[] = []
+  for (let gg = 0; gg < 7; gg++) {
+    const e = mo.settimana(gg * 1440 + 30)
+    perGiorno.push(e ? e.mosse + e.proposte : 0)
+    assert.equal(mo.settimana(gg * 1440 + 60), null, 'due volte lo stesso giorno non fa niente')
+  }
+  assert.equal(perGiorno.reduce((a, b) => a + b, 0), 4, 'una mossa per fazione nella settimana')
+  assert.ok(Math.max(...perGiorno) < 4, `non tutte lo stesso giorno: ${perGiorno}`)
+  assert.equal(g.leggi({ generi: ['mosse-settimana'] }).length, 1)
+  // un salto di tempo dentro la settimana recupera chi non ha ancora mosso
+  const { mo: m2 } = mondo({ regole: { 'mosse.rotazione': true } })
+  const e = m2.settimana(6 * 1440)!
+  assert.equal(e.mosse + e.proposte, 4)
 })
