@@ -20,7 +20,11 @@ export const ALBERO_POLITICA = {
   acceso: true,
   // quanto pesa sulla fazione un fatto toccato a un suo membro, per rango (Nico 17/12; affiliato da tarare)
   ranghi: { _nome: 'Peso dei membri per rango', capo: 1, dignitario: 0.5, membro: 0.25, affiliato: 0.1 },
-  memoria: { _nome: 'Memoria delle fazioni', giorni: 90 },
+  // PNG legati a quest o eventi (Nico 17/12): invece di morire scompaiono; chi «muore» spesso si segnala al master
+  immortali: { _nome: 'PNG legati alla storia', scompare: 30 },
+  anomalia: { _nome: 'Morti ripetute da segnalare', volte: 3, giorni: 365 },
+  // card solo per i cambi grossi (Nico 17/12): la morte del reggente fuori dalla storia
+  conferma: { _nome: 'Cosa chiede conferma', reggente: true },
 }
 export const PROFILI_POLITICA = [
   { codice: 'politica-spento', nome: 'Spento', blocco: '', descrizione: 'Fazioni e membri restano scritti, ma nessuna stima delle fazioni.', valori: { acceso: false } },
@@ -57,6 +61,7 @@ const rangoDi = (tipo: unknown): Rango | null => {
   return (RANGHI as readonly string[]).includes(r) ? (r as Rango) : null
 }
 const CODICE_FAZIONE = /^FZ-[A-Za-z0-9_.-]{1,36}$/
+const MAX_COPPIE = 5000
 const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d)
 
 export interface OpzioniPolitica {
@@ -105,7 +110,8 @@ export class Politica {
         const quote: ValoriRelazioni = {}
         for (const r of RANGHI) quote[`legami.${tipoDi(r)}`] = Math.max(0, Math.min(1, num(v[`ranghi.${r}`], 0)))
         // i tratti che cambiano li scrive già il motore delle relazioni delle persone: qui mai, per non scriverli due volte
-        return { ...rel(p), ...quote, 'memoria.giorni': num(v['memoria.giorni'], 90), acceso: v.acceso !== false, 'tratti.cambiano': false }
+        // la memoria è quella delle relazioni: la fazione ricorda ciò che ricordano i suoi membri
+        return { ...rel(p), ...quote, acceso: v.acceso !== false, 'tratti.cambiano': false }
       },
     })
     for (const f of giornale.leggi({ generi: [FAZIONE, LEGAME, USCITA], limite: 100_000 }).reverse()) this.tieni(f)
@@ -138,7 +144,7 @@ export class Politica {
    * Una persona entra in una fazione col suo rango, o cambia rango se c'è già. Il capo è uno solo: chi lo era diventa
    * dignitario, nella stessa transazione.
    */
-  entra(persona: string, fazione: string, rango: Rango, quando: number, origine: Origine = 'motore'): Membro {
+  entra(persona: string, fazione: string, rango: Rango, quando: number, origine: Origine = 'motore', per?: string): Membro {
     if (!this.tutte.has(fazione)) throw new Error(`Fazione sconosciuta: ${fazione}`)
     if (!RANGHI.includes(rango)) throw new Error(`Rango sconosciuto: ${rango}`)
     if (persona === fazione) throw new Error('Una fazione non entra in sé stessa')
@@ -147,7 +153,7 @@ export class Politica {
     const vecchio = rango === 'capo' ? this.capo(fazione) : null
     const nuovi: FattoNuovo[] = []
     if (vecchio && vecchio.persona !== persona) nuovi.push(this.legame(vecchio.persona, fazione, 'dignitario', quando, origine, vecchio.fatto))
-    nuovi.push(this.legame(persona, fazione, rango, quando, origine, ora?.fatto))
+    nuovi.push(this.legame(persona, fazione, rango, quando, origine, ora?.fatto, per))
     // il legame vecchio si chiude dopo: chi cambia rango non resta mai fuori nemmeno per un attimo
     const prima = [vecchio && vecchio.persona !== persona ? vecchio.fatto : null, ora?.fatto ?? null].filter((x): x is string => !!x)
     this.giornale.scriviTanti(nuovi)
@@ -156,13 +162,16 @@ export class Politica {
   }
 
   /** Una persona lascia la fazione (o ne è cacciata): resta il fatto dell'uscita, il legame si chiude. */
-  esce(persona: string, fazione: string, quando: number, o: { cacciato?: boolean; origine?: Origine } = {}): Fatto {
+  esce(persona: string, fazione: string, quando: number, o: { cacciato?: boolean; morte?: boolean; per?: string; origine?: Origine } = {}): Fatto {
+    return this.giornale.scrivi(this.fattoUscita(persona, fazione, quando, o))
+  }
+  /** Il fatto dell'uscita, pronto da scrivere; «per» è il fatto che l'ha causata (una morte): annullato lui, si torna dentro. */
+  fattoUscita(persona: string, fazione: string, quando: number, o: { cacciato?: boolean; morte?: boolean; per?: string; origine?: Origine } = {}): FattoNuovo {
     const m = this.dentro.get(fazione)?.get(persona)
     if (!m) throw new Error(`${persona} non è nella fazione ${fazione}`)
-    return this.giornale.scrivi({
-      genere: USCITA, chi: [persona], a: [fazione], quando, origine: o.origine ?? 'motore', da: this.firma,
-      dati: { legame: m.fatto, rango: m.rango, motivo: o.cacciato ? 'cacciato' : 'uscita' },
-    })
+    const dati: Record<string, string> = { legame: m.fatto, rango: m.rango, motivo: o.morte ? 'morte' : o.cacciato ? 'cacciato' : 'uscita' }
+    if (o.per) dati.per = o.per
+    return { genere: USCITA, chi: [persona], a: [fazione], quando, origine: o.origine ?? 'motore', da: this.firma, dati }
   }
 
   /** Una persona viene a sapere che la fazione esiste (conoscenza comune proposta al master, indagini, voci). */
@@ -180,6 +189,8 @@ export class Politica {
 
   // ---------- leggere ----------
 
+  /** Le regole del motore valide per una fazione ('' = quelle della campagna). */
+  regoleDi(fazione: string): ValoriPolitica { return this.regole(fazione) }
   fazione(codice: string): Fazione | null { return this.tutte.get(codice) ?? null }
   fazioni(): Fazione[] { return [...this.tutte.values()].sort((a, b) => (a.codice < b.codice ? -1 : 1)) }
   membri(fazione: string): Membro[] {
@@ -231,22 +242,37 @@ export class Politica {
   private conosciuti(persona: string, limite: number, con?: string): Fatto[] {
     if (!this.tutte.has(persona) || !con) return this.giornale.conosciuti(persona, limite, con)
     // la stima va verso chi ha fatto il fatto, o verso chi l'ha subito per i pochi generi «al contrario» (ritocchi
-    // compresi): si leggono solo quelle righe della persona, non i fatti in cui era testimone
-    const alContrario = [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
-    const righe = [...this.giornale.leggi({ persona: con, ruolo: 'chi', limite: 100_000 }), ...this.giornale.leggi({ persona: con, ruolo: 'a', generi: alContrario, limite: 100_000 })]
-    const out: Fatto[] = []
-    for (const f of righe) {
-      if (this.sa(persona, f)) out.push(f)
-      if (out.length >= limite) break
-    }
-    return out
+    // compresi): si leggono solo quelle righe della persona, non i fatti in cui era testimone. Una coppia già letta
+    // legge solo i fatti nuovi (memoria delle coppie, svuotata a ogni Annulla e a ogni cambio di membri).
+    const chiave = `${persona}>${con}`
+    const gia = this.coppie.get(chiave)
+    const dal = gia ? gia.quando : undefined
+    const alContrario = this.alContrario ??= [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
+    const righe = [...this.giornale.leggi({ persona: con, ruolo: 'chi', dal, limite: 100_000 }), ...this.giornale.leggi({ persona: con, ruolo: 'a', generi: alContrario, dal, limite: 100_000 })]
+    const visti = gia?.codici ?? new Set<string>()
+    const nuovi = righe.filter((f) => !visti.has(f.codice) && this.sa(persona, f))
+    const fatti = gia ? [...nuovi, ...gia.fatti] : nuovi
+    const codici = gia ? gia.codici : new Set<string>()
+    for (const f of nuovi) codici.add(f.codice)
+    const quando = righe.reduce((m, f) => Math.max(m, f.quando), gia?.quando ?? 0)
+    this.coppie.delete(chiave)
+    this.coppie.set(chiave, { fatti, codici, quando })
+    if (this.coppie.size > MAX_COPPIE) this.coppie.delete(this.coppie.keys().next().value!)
+    return fatti.length > limite ? [...fatti].sort((a, b) => b.quando - a.quando).slice(0, limite) : fatti
+  }
+  private coppie = new Map<string, { fatti: Fatto[]; codici: Set<string>; quando: number }>()
+  private alContrario: string[] | null = null
+  private svuota(fazione?: string): void {
+    if (!fazione) { this.coppie.clear(); return }
+    for (const k of this.coppie.keys()) if (k.startsWith(`${fazione}>`)) this.coppie.delete(k)
   }
 
   // ---------- ascoltare il giornale ----------
 
-  private legame(persona: string, fazione: string, rango: Rango, quando: number, origine: Origine, prima?: string): FattoNuovo {
+  private legame(persona: string, fazione: string, rango: Rango, quando: number, origine: Origine, prima?: string, per?: string): FattoNuovo {
     const dati: Record<string, string> = { tipo: tipoDi(rango) }
     if (prima) dati.prima = prima
+    if (per) dati.per = per
     return { genere: LEGAME, chi: [persona], a: [fazione], quando, origine, da: this.firma, dati }
   }
 
@@ -282,6 +308,8 @@ export class Politica {
   }
 
   private alFatto(f: Fatto, cosa: 'scritto' | 'annullato'): void {
+    if (cosa === 'annullato') this.svuota()
+    else if (f.genere === LEGAME || f.genere === USCITA) for (const x of [...f.chi, ...f.a]) if (this.tutte.has(x)) this.svuota(x)
     if (cosa === 'annullato') {
       if (f.genere === FAZIONE) {
         // una fazione annullata non è mai esistita: via i suoi membri
@@ -304,7 +332,7 @@ export class Politica {
     if (f.genere === USCITA) {
       const l = String(f.dati.legame ?? '')
       this.tieni(f)
-      if (l && !this.giornale.fatto(l)?.annullato) this.giornale.annulla(l, f.dati.motivo === 'cacciato' ? 'cacciato dalla fazione' : 'uscito dalla fazione')
+      if (l && !this.giornale.fatto(l)?.annullato) this.giornale.annulla(l, f.dati.motivo === 'cacciato' ? 'cacciato dalla fazione' : f.dati.motivo === 'morte' ? 'morto' : 'uscito dalla fazione')
       return
     }
   }
