@@ -1,9 +1,11 @@
 # Le prove di NG (npm test e controllo dei tipi) su ogni PR: le vede anche Nico, oltre ai thread che le lanciano.
+# Girano anche a ogni push sui rami dei distretti e dei cantieri (Nico 17/12/2026, reparto Collaudo): così un ramo
+# che resta indietro o si rompe si vede subito, non solo quando arriva a main.
 name: Prove
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'distretto/**', 'cantiere/**']
 permissions:
   contents: read
 jobs:

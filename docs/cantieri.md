@@ -9,6 +9,7 @@
 - **Cantiere** = modulo di VibeRight; **programma esterno** = un programma che NG lancia, col suo manifesto
   `SIS-`/`PRG-` (`docs/moduli.md`).
 - Collaudo sul **pc2**, da una copia del ramo in una cartella a parte con la sua porta («Prova cantiere»).
+- Le **Prove** su GitHub girano a ogni push sui rami `distretto/**` e `cantiere/**`, oltre che sulle PR e su `main` (Nico 17/12/2026): un ramo rotto o rimasto indietro si vede subito nella pagina Actions.
 
 ## I sei distretti
 
