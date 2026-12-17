@@ -1,0 +1,755 @@
+{
+ "spiegazione": "Catalogo provvisorio delle mosse delle fazioni (capannone, tappa 5; Nico 17/12: una a settimana, impatto moderato per cominciare, grosso catalogo legato alle attitudini). Nel programma vero sta nel pacchetto gioco. Bersagli: area, se, rivale (la fazione che stima meno), nemico (rivale sotto Ostile), alleato/amico (che stima di più), governo (chi governa un'area dove agisce), capo-rivale (il capo del rivale). Grossa = proposta con card del master; le altre partono da sole. Numeri da tarare sul banco.",
+ "attitudini": [
+  {
+   "id": "ambiziosa",
+   "nome": "Ambiziosa",
+   "descrizione": "vuole crescere: più aree, più cariche, più gente"
+  },
+  {
+   "id": "intrigante",
+   "nome": "Intrigante",
+   "descrizione": "lavora nell'ombra: spie, ricatti, calunnie, complotti"
+  },
+  {
+   "id": "spietata",
+   "nome": "Spietata",
+   "descrizione": "usa la paura e la violenza, fino all'assassinio"
+  },
+  {
+   "id": "mercantile",
+   "nome": "Mercantile",
+   "descrizione": "pensa all'oro: commerci, monopoli, prestiti, dazi"
+  },
+  {
+   "id": "marziale",
+   "nome": "Marziale",
+   "descrizione": "conta sulle armi: addestra, sfila, combatte"
+  },
+  {
+   "id": "prudente",
+   "nome": "Prudente",
+   "descrizione": "difende quello che ha, cerca alleanze, mette da parte"
+  },
+  {
+   "id": "devota",
+   "nome": "Devota",
+   "descrizione": "agisce per la fede: predica, benedice, condanna"
+  },
+  {
+   "id": "generosa",
+   "nome": "Generosa",
+   "descrizione": "si fa amare: carità, feste, doni, opere per tutti"
+  }
+ ],
+ "mosse": [
+  {
+   "id": "espandersi",
+   "nome": "Allargarsi in un'area",
+   "attitudini": [
+    "ambiziosa",
+    "mercantile",
+    "marziale"
+   ],
+   "bersaglio": "area",
+   "usa": "influenza",
+   "riuscita": 0.6,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 5,
+    "ricchezza": -3
+   },
+   "spunto": "{fazione} vuole contare di più in {area}"
+  },
+  {
+   "id": "comprare-favori",
+   "nome": "Comprare favori",
+   "attitudini": [
+    "ambiziosa",
+    "mercantile",
+    "intrigante"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.65,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 4,
+    "ricchezza": -6
+   },
+   "spunto": "{fazione} paga chi conta in {area}",
+   "richiede": {
+    "ricchezza": 20
+   }
+  },
+  {
+   "id": "reclutare",
+   "nome": "Reclutare nuovi membri",
+   "attitudini": [
+    "ambiziosa",
+    "marziale",
+    "devota"
+   ],
+   "bersaglio": "se",
+   "usa": "influenza",
+   "riuscita": 0.7,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "forza": 4,
+    "ricchezza": -2
+   },
+   "spunto": "{fazione} cerca gente nuova"
+  },
+  {
+   "id": "piazzare-un-uomo",
+   "nome": "Piazzare un proprio uomo",
+   "attitudini": [
+    "ambiziosa",
+    "intrigante"
+   ],
+   "bersaglio": "area",
+   "usa": "influenza",
+   "riuscita": 0.5,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "influenza": 6,
+    "influenzaBersaglio": -2
+   },
+   "spunto": "{fazione} ha un suo uomo dentro {bersaglio} in {area}"
+  },
+  {
+   "id": "chiedere-una-carica",
+   "nome": "Chiedere una carica",
+   "attitudini": [
+    "ambiziosa",
+    "prudente"
+   ],
+   "bersaglio": "area",
+   "usa": "influenza",
+   "riuscita": 0.4,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 4
+   },
+   "spunto": "{fazione} chiede un posto nel governo di {area}"
+  },
+  {
+   "id": "aprire-un-commercio",
+   "nome": "Aprire un commercio",
+   "attitudini": [
+    "mercantile",
+    "prudente"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.7,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": 6,
+    "influenza": 2
+   },
+   "spunto": "{fazione} apre un nuovo affare in {area}"
+  },
+  {
+   "id": "monopolio",
+   "nome": "Tentare un monopolio",
+   "attitudini": [
+    "mercantile",
+    "ambiziosa",
+    "spietata"
+   ],
+   "bersaglio": "rivale",
+   "usa": "ricchezza",
+   "riuscita": 0.4,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": 8,
+    "ricchezzaBersaglio": -6,
+    "influenza": 3,
+    "fatto": "imbroglio"
+   },
+   "spunto": "{fazione} vuole togliere il mercato a {bersaglio}",
+   "richiede": {
+    "ricchezza": 30
+   }
+  },
+  {
+   "id": "prestito",
+   "nome": "Prestare denaro",
+   "attitudini": [
+    "mercantile",
+    "generosa"
+   ],
+   "bersaglio": "alleato",
+   "usa": "ricchezza",
+   "riuscita": 0.75,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": -4,
+    "ricchezzaBersaglio": 4,
+    "fatto": "aiuto"
+   },
+   "spunto": "{fazione} presta denaro a {bersaglio}",
+   "richiede": {
+    "ricchezza": 25
+   }
+  },
+  {
+   "id": "dazi",
+   "nome": "Imporre pedaggi",
+   "attitudini": [
+    "mercantile",
+    "spietata"
+   ],
+   "bersaglio": "area",
+   "usa": "forza",
+   "riuscita": 0.55,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": 6,
+    "influenza": -1
+   },
+   "spunto": "{fazione} fa pagare il passaggio in {area}"
+  },
+  {
+   "id": "contrabbando",
+   "nome": "Contrabbando",
+   "attitudini": [
+    "mercantile",
+    "intrigante"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.55,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": 7,
+    "fattoSeScoperta": "imbroglio"
+   },
+   "spunto": "merci di {fazione} passano di nascosto in {area}"
+  },
+  {
+   "id": "spiare",
+   "nome": "Spiare un rivale",
+   "attitudini": [
+    "intrigante",
+    "prudente"
+   ],
+   "bersaglio": "rivale",
+   "usa": "influenza",
+   "riuscita": 0.6,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "influenza": 1
+   },
+   "spunto": "{fazione} spia {bersaglio}"
+  },
+  {
+   "id": "ricatto",
+   "nome": "Ricattare",
+   "attitudini": [
+    "intrigante",
+    "spietata"
+   ],
+   "bersaglio": "rivale",
+   "usa": "influenza",
+   "riuscita": 0.45,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "influenza": 4,
+    "influenzaBersaglio": -4,
+    "fatto": "minaccia"
+   },
+   "spunto": "{fazione} ha in mano un segreto di {bersaglio}"
+  },
+  {
+   "id": "calunnia",
+   "nome": "Spargere calunnie",
+   "attitudini": [
+    "intrigante",
+    "ambiziosa"
+   ],
+   "bersaglio": "rivale",
+   "usa": "influenza",
+   "riuscita": 0.55,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "influenzaBersaglio": -5,
+    "fatto": "insulto"
+   },
+   "spunto": "in giro si parla male di {bersaglio}"
+  },
+  {
+   "id": "corrompere",
+   "nome": "Corrompere un funzionario",
+   "attitudini": [
+    "intrigante",
+    "mercantile"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.5,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "influenza": 5,
+    "ricchezza": -5
+   },
+   "spunto": "un funzionario di {area} prende soldi da {fazione}",
+   "richiede": {
+    "ricchezza": 20
+   }
+  },
+  {
+   "id": "seminare-zizzania",
+   "nome": "Seminare zizzania fra due rivali",
+   "attitudini": [
+    "intrigante"
+   ],
+   "bersaglio": "rivale",
+   "usa": "influenza",
+   "riuscita": 0.45,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "influenzaBersaglio": -3,
+    "forzaBersaglio": -2,
+    "fatto": "imbroglio"
+   },
+   "spunto": "qualcuno mette {bersaglio} contro i suoi alleati"
+  },
+  {
+   "id": "complotto",
+   "nome": "Complottare contro chi governa",
+   "attitudini": [
+    "intrigante",
+    "ambiziosa",
+    "spietata"
+   ],
+   "bersaglio": "governo",
+   "usa": "influenza",
+   "riuscita": 0.3,
+   "segreta": true,
+   "grossa": true,
+   "effetti": {
+    "influenza": 8,
+    "influenzaBersaglio": -8,
+    "fatto": "tradimento"
+   },
+   "spunto": "{fazione} complotta contro {bersaglio}",
+   "richiede": {
+    "forza": 30
+   }
+  },
+  {
+   "id": "intimidire",
+   "nome": "Intimidire",
+   "attitudini": [
+    "spietata",
+    "marziale"
+   ],
+   "bersaglio": "rivale",
+   "usa": "forza",
+   "riuscita": 0.6,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 3,
+    "influenzaBersaglio": -3,
+    "fatto": "minaccia"
+   },
+   "spunto": "uomini di {fazione} minacciano quelli di {bersaglio}"
+  },
+  {
+   "id": "sabotaggio",
+   "nome": "Sabotare",
+   "attitudini": [
+    "spietata",
+    "intrigante"
+   ],
+   "bersaglio": "rivale",
+   "usa": "forza",
+   "riuscita": 0.5,
+   "segreta": true,
+   "grossa": false,
+   "effetti": {
+    "ricchezzaBersaglio": -6,
+    "fatto": "rapina"
+   },
+   "spunto": "qualcuno ha sabotato gli affari di {bersaglio}"
+  },
+  {
+   "id": "rappresaglia",
+   "nome": "Rappresaglia",
+   "attitudini": [
+    "spietata",
+    "marziale"
+   ],
+   "bersaglio": "nemico",
+   "usa": "forza",
+   "riuscita": 0.5,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "forzaBersaglio": -5,
+    "forza": -2,
+    "fatto": "rissa"
+   },
+   "spunto": "{fazione} si vendica su {bersaglio}"
+  },
+  {
+   "id": "rapimento",
+   "nome": "Rapire un membro",
+   "attitudini": [
+    "spietata",
+    "intrigante"
+   ],
+   "bersaglio": "rivale",
+   "usa": "forza",
+   "riuscita": 0.35,
+   "segreta": true,
+   "grossa": true,
+   "effetti": {
+    "influenza": 3,
+    "forzaBersaglio": -3,
+    "fatto": "rapina"
+   },
+   "spunto": "un membro di {bersaglio} è sparito",
+   "richiede": {
+    "forza": 30
+   }
+  },
+  {
+   "id": "assassinio",
+   "nome": "Assassinare un capo",
+   "attitudini": [
+    "spietata",
+    "intrigante"
+   ],
+   "bersaglio": "capo-rivale",
+   "usa": "forza",
+   "riuscita": 0.25,
+   "segreta": true,
+   "grossa": true,
+   "effetti": {
+    "morte": true,
+    "forza": -3,
+    "fatto": "uccisione"
+   },
+   "spunto": "{fazione} vuole morto il capo di {bersaglio}",
+   "richiede": {
+    "forza": 40
+   }
+  },
+  {
+   "id": "addestrare",
+   "nome": "Addestrare i propri uomini",
+   "attitudini": [
+    "marziale",
+    "prudente"
+   ],
+   "bersaglio": "se",
+   "usa": "forza",
+   "riuscita": 0.8,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "forza": 5,
+    "ricchezza": -3
+   },
+   "spunto": "{fazione} si addestra"
+  },
+  {
+   "id": "mostrare-la-forza",
+   "nome": "Mostrare la forza",
+   "attitudini": [
+    "marziale",
+    "ambiziosa"
+   ],
+   "bersaglio": "area",
+   "usa": "forza",
+   "riuscita": 0.6,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 4
+   },
+   "spunto": "{fazione} sfila armata per {area}"
+  },
+  {
+   "id": "scorta",
+   "nome": "Scortare carovane",
+   "attitudini": [
+    "marziale",
+    "mercantile"
+   ],
+   "bersaglio": "alleato",
+   "usa": "forza",
+   "riuscita": 0.7,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": 4,
+    "fatto": "aiuto"
+   },
+   "spunto": "{fazione} scorta le carovane di {bersaglio}"
+  },
+  {
+   "id": "scaramuccia",
+   "nome": "Scaramuccia",
+   "attitudini": [
+    "marziale",
+    "spietata"
+   ],
+   "bersaglio": "nemico",
+   "usa": "forza",
+   "riuscita": 0.45,
+   "segreta": false,
+   "grossa": true,
+   "effetti": {
+    "forzaBersaglio": -6,
+    "forza": -3,
+    "influenza": 3,
+    "fatto": "ferimento-grave"
+   },
+   "spunto": "scontro fra {fazione} e {bersaglio}",
+   "richiede": {
+    "forza": 35
+   }
+  },
+  {
+   "id": "difendersi",
+   "nome": "Rafforzare le difese",
+   "attitudini": [
+    "prudente",
+    "marziale"
+   ],
+   "bersaglio": "se",
+   "usa": "forza",
+   "riuscita": 0.8,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "forza": 3
+   },
+   "spunto": "{fazione} si chiude a riccio"
+  },
+  {
+   "id": "cercare-alleanza",
+   "nome": "Cercare un'alleanza",
+   "attitudini": [
+    "prudente",
+    "generosa",
+    "ambiziosa"
+   ],
+   "bersaglio": "amico",
+   "usa": "influenza",
+   "riuscita": 0.55,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "fatto": "dono",
+    "influenza": 1
+   },
+   "spunto": "{fazione} cerca l'amicizia di {bersaglio}"
+  },
+  {
+   "id": "proteggere-un-membro",
+   "nome": "Proteggere un membro",
+   "attitudini": [
+    "prudente",
+    "generosa"
+   ],
+   "bersaglio": "se",
+   "usa": "influenza",
+   "riuscita": 0.75,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "forza": 2
+   },
+   "spunto": "{fazione} protegge uno dei suoi"
+  },
+  {
+   "id": "risparmiare",
+   "nome": "Mettere da parte",
+   "attitudini": [
+    "prudente",
+    "mercantile"
+   ],
+   "bersaglio": "se",
+   "usa": "ricchezza",
+   "riuscita": 0.85,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": 4
+   },
+   "spunto": "{fazione} accumula"
+  },
+  {
+   "id": "predicare",
+   "nome": "Predicare",
+   "attitudini": [
+    "devota",
+    "generosa"
+   ],
+   "bersaglio": "area",
+   "usa": "influenza",
+   "riuscita": 0.65,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 4
+   },
+   "spunto": "{fazione} predica in {area}"
+  },
+  {
+   "id": "benedire",
+   "nome": "Benedire chi governa",
+   "attitudini": [
+    "devota",
+    "prudente"
+   ],
+   "bersaglio": "governo",
+   "usa": "influenza",
+   "riuscita": 0.6,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 2,
+    "fatto": "aiuto"
+   },
+   "spunto": "{fazione} benedice {bersaglio}"
+  },
+  {
+   "id": "scomunica",
+   "nome": "Condannare un rivale",
+   "attitudini": [
+    "devota",
+    "spietata"
+   ],
+   "bersaglio": "rivale",
+   "usa": "influenza",
+   "riuscita": 0.45,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenzaBersaglio": -5,
+    "fatto": "insulto"
+   },
+   "spunto": "{fazione} condanna {bersaglio} davanti a tutti"
+  },
+  {
+   "id": "pellegrinaggio",
+   "nome": "Guidare un pellegrinaggio",
+   "attitudini": [
+    "devota"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.7,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 3,
+    "ricchezza": 2
+   },
+   "spunto": "pellegrini di {fazione} verso {area}"
+  },
+  {
+   "id": "elemosina",
+   "nome": "Fare la carità",
+   "attitudini": [
+    "generosa",
+    "devota"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.8,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 4,
+    "ricchezza": -4
+   },
+   "spunto": "{fazione} sfama i poveri di {area}",
+   "richiede": {
+    "ricchezza": 15
+   }
+  },
+  {
+   "id": "festa",
+   "nome": "Offrire una festa",
+   "attitudini": [
+    "generosa",
+    "ambiziosa"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.75,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 3,
+    "ricchezza": -5
+   },
+   "spunto": "{fazione} dà una festa in {area}",
+   "richiede": {
+    "ricchezza": 20
+   }
+  },
+  {
+   "id": "dono-a-un-rivale",
+   "nome": "Dono di pace a un rivale",
+   "attitudini": [
+    "generosa",
+    "prudente"
+   ],
+   "bersaglio": "rivale",
+   "usa": "ricchezza",
+   "riuscita": 0.6,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "ricchezza": -3,
+    "fatto": "dono"
+   },
+   "spunto": "{fazione} manda doni a {bersaglio}"
+  },
+  {
+   "id": "opere",
+   "nome": "Costruire per tutti",
+   "attitudini": [
+    "generosa",
+    "mercantile"
+   ],
+   "bersaglio": "area",
+   "usa": "ricchezza",
+   "riuscita": 0.65,
+   "segreta": false,
+   "grossa": false,
+   "effetti": {
+    "influenza": 5,
+    "ricchezza": -7
+   },
+   "spunto": "{fazione} costruisce un'opera in {area}",
+   "richiede": {
+    "ricchezza": 30
+   }
+  }
+ ]
+}

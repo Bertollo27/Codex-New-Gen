@@ -25,6 +25,8 @@ export const ALBERO_POLITICA = {
   anomalia: { _nome: 'Morti ripetute da segnalare', volte: 3, giorni: 365 },
   // card solo per i cambi grossi (Nico 17/12): la morte del reggente fuori dalla storia
   conferma: { _nome: 'Cosa chiede conferma', reggente: true },
+  // mosse delle fazioni (tappa 5, Nico 17/12): una a settimana, impatto moderato per cominciare, grosse con card
+  mosse: { _nome: 'Mosse delle fazioni', acceso: true, giorni: 7, impatto: 1, scoperta: 0.5 },
   // influenza sulle aree (tappa 4): controlla chi supera la soglia con un margine sulla seconda, altrimenti è contesa
   influenza: { _nome: 'Influenza e controllo', soglia: 50, margine: 15 },
   // le casate (tappa 3, Nico 17/12): prima storia e lore, il seme genera ciò che manca; 3 generazioni di avi per le
@@ -56,7 +58,8 @@ export const ALBERO_POLITICA = {
 }
 export const PROFILI_POLITICA = [
   { codice: 'politica-spento', nome: 'Spento', blocco: '', descrizione: 'Fazioni e membri restano scritti, ma nessuna stima delle fazioni.', valori: { acceso: false } },
-  { codice: 'politica-fermo', nome: 'Fermo', blocco: '', descrizione: 'Fazioni, ranghi e stime; si muovono solo con la storia e la mano del master.', valori: { 'casate.vive.acceso': false } },
+  { codice: 'politica-fermo', nome: 'Fermo', blocco: '', descrizione: 'Fazioni, ranghi e stime; si muovono solo con la storia e la mano del master.', valori: { 'casate.vive.acceso': false, 'mosse.acceso': false } },
+  { codice: 'politica-vivo', nome: 'Vivo', blocco: '', descrizione: 'Come Fermo, più le mosse delle fazioni a settimana e le casate vive a stagione.', valori: {} },
 ]
 
 let iscritto = false
