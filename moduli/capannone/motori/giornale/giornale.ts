@@ -29,6 +29,12 @@ export const MESE = 30 * 1440
 /** Il file del giornale di una campagna, accanto ai dati del programma. */
 export const fileDelGiornale = (dati: string, campagna: string) => join(dati, 'capannone', `${campagna}.db`)
 
+/** Un codice di persona passato da un motore: se manca o è sbagliato, un errore che dice cosa, non quello di SQLite. */
+function valida(persona: unknown): string {
+  if (typeof persona !== 'string' || !CODICE_PERSONA.test(persona)) throw new Error(`Codice di persona non valido: ${String(persona)}`)
+  return persona
+}
+
 const id = (codice: string) => {
   const m = /^FT-(\d+)$/.exec(codice)
   if (!m) throw new Error(`Codice di fatto non valido: ${codice}`)
@@ -200,6 +206,7 @@ export class Giornale {
 
   /** Se una persona conosce un fatto (gli annullati non li conosce nessuno). */
   conosce(persona: string, codice: string): boolean {
+    persona = valida(persona)
     return !!this.q.conosce.get(persona, id(codice))
   }
 
@@ -208,6 +215,8 @@ export class Giornale {
    * solo quelli in cui c'entra anche l'altra persona: si parte dai fatti dell'altra e si guarda se la prima li sa.
    */
   conosciuti(persona: string, limite = 1000, con?: string): Fatto[] {
+    persona = valida(persona)
+    if (con !== undefined) valida(con)
     const quanti = Math.max(1, Math.min(limite, 100_000))
     if (con) return this.daRighe(this.q.conosciutiCon.all(persona, con, quanti) as unknown as Riga[])
     for (let finestra = quanti * 2 + 16; ; finestra *= 4) {
