@@ -2,7 +2,7 @@
 
 L'editor dei PG: regole, chi è, legami ⚓ con la trama.
 
-Demo: da fare (nel censimento c'è solo la descrizione).
+Demo: https://claude.ai/artifact/Cqn793enMcvAXdpktovrzy (fasi approvate da Nico il 14/12).
 
 **In ideazione**: passi proposti, da approvare con la demo. Il flusso comune sta in `../../../progetto/flusso.md`; i codici F sono quelli del distretto.
 

@@ -3,7 +3,7 @@
   "distretto": "schede",
   "prefisso": "schede",
   "stato": "demo",
-  "adesso": "Fasi dell'editor dei PG approvate; Tavolo › Giocatori da proporre.",
+  "adesso": "Fasi e demo dell'editor dei PG approvate (Nico 14/12); da portare nel programma. Tavolo › Giocatori da proporre.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere dell'editor dei PG del distretto Schede.",
   "offre": {
@@ -32,5 +32,6 @@
     }
   ],
   "thread": [],
-  "collaudo": null
+  "collaudo": null,
+  "titolo": "Giocatori"
 }
