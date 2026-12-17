@@ -22,6 +22,7 @@ test('clima → mood: umore, colore e tensione scelgono la parola giusta', () =>
 test('una sezione intera, con TUTTI gli strati e la loro soglia, anche a tensione bassa', () => {
   const c = new Compositore(cap, 7), s = c.sezione({ umore: 70, tensione: 10, colore: 'rustico' })
   assert.equal(s.brano, 'taverna'); assert.ok(s.battute.length >= 4)
+  assert.equal(s.tonica, 7); assert.equal(s.modo, 'maggiore'); assert.ok(Math.abs(s.battito * 2 - s.battute[0].durata) < 1e-9, 'due battiti (semiminime puntate) nel 6/8')
   assert.ok(s.battute.every((b) => b.sezione === s.sezione && b.brano === 'taverna'))
   const scritti = new Set(s.battute.flatMap((b) => b.note.map((n) => n.strato)))
   const sopra = s.strati.filter((l) => l.soglia > 10)

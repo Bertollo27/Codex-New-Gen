@@ -59,7 +59,7 @@ export const MOOD: Record<string, Mood> = {
   epico: { nome: 'Epico', brano: 'pericolo', tensione: 90, tempo: 1.03, varia: 1.1 },
 }
 
-const METRI: Record<string, { tpb: number; beat: number }> = { '6/8': { tpb: 6, beat: 3 }, '3/4': { tpb: 6, beat: 2 }, '4/4': { tpb: 8, beat: 2 }, '4/4s': { tpb: 16, beat: 4 } }
+export const METRI: Record<string, { tpb: number; beat: number }> = { '6/8': { tpb: 6, beat: 3 }, '3/4': { tpb: 6, beat: 2 }, '4/4': { tpb: 8, beat: 2 }, '4/4s': { tpb: 16, beat: 4 } }
 const REG: Record<string, [number, number]> = { bordone: [36, 50], basso: [36, 52], accordi: [55, 69], arpeggio: [50, 81], gocce: [74, 93], contro: [60, 76], lunghe: [48, 62], tensione: [67, 84], ostinato: [45, 57] }
 const pc = (m: number) => ((m % 12) + 12) % 12
 const NOME: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }

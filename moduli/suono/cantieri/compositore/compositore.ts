@@ -3,13 +3,14 @@
 // (una parola). Il compositore sceglie il mood più vicino, quindi il brano e le sue variazioni, e scrive TUTTI gli
 // strati della sezione: la tensione la applica chi suona, strato per strato, con la soglia che ogni strato porta.
 // Il direttore decide quando chiedere la sezione dopo; qui c'è solo la scrittura.
-import { Improvvisatore, MOOD, type Battuta, type Capacita } from './improvvisatore/improvvisatore.ts'
+import { Improvvisatore, MOOD, METRI, type Battuta, type Capacita } from './improvvisatore/improvvisatore.ts'
 
 export const COLORI = ['rustico', 'naturale', 'sacro', 'arcano', 'marziale', 'nobile', 'cupo'] as const
 export type Colore = (typeof COLORI)[number]
 export interface Clima { umore: number; tensione: number; colore: Colore }
 export interface Strato { nome: string; soglia: number; ruolo: string; strumento: string }
-export interface Sezione { brano: string; nome_brano: string; sezione: string; mood: string; metro: string; battute: Battuta[]; strati: Strato[]; perche: string[] }
+/** tonica = classe di nota 0-11 (0 = do), modo dalla terza della scala; battito = durata in secondi di un tempo del metro. */
+export interface Sezione { brano: string; nome_brano: string; sezione: string; mood: string; metro: string; tonica: number; modo: 'maggiore' | 'minore'; battito: number; battute: Battuta[]; strati: Strato[]; perche: string[] }
 
 // Dove sta ogni mood nel clima: il suo umore e i colori che gli si addicono.
 const POSTO: Record<string, { umore: number; colori: Colore[] }> = {
@@ -54,7 +55,8 @@ export class Compositore {
     const br = this.imp.branoInCorso(), cap = this.imp.cap
     const strati = br.strati.map((l) => ({ nome: l.id, soglia: l.soglia, ruolo: l.ruolo, strumento: strumentoDi(battute, l.id) ?? l.str }))
       .filter((s) => cap[s.strumento] !== undefined || battute.some((b) => b.note.some((n) => n.strato === s.nome)))
-    return { brano: br.id, nome_brano: br.nome, sezione: battute[0].sezione, mood, metro: br.metro, battute, strati, perche: [...new Set(spiega)] }
+    const M = METRI[br.metro], modo = ((br.scala[2] - br.scala[0] + 12) % 12) === 3 ? 'minore' as const : 'maggiore' as const
+    return { brano: br.id, nome_brano: br.nome, sezione: battute[0].sezione, mood, metro: br.metro, tonica: br.scala[0], modo, battito: battute[0].durata * M.beat / M.tpb, battute, strati, perche: [...new Set(spiega)] }
   }
 }
 const strumentoDi = (bb: Battuta[], strato: string) => { for (const b of bb) for (const n of b.note) if (n.strato === strato) return n.strumento; return undefined }
