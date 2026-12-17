@@ -15,7 +15,7 @@ import { impronta } from './seme.ts'
 const { values: a } = parseArgs({ options: {
   scala: { type: 'string', default: '500' }, giorni: { type: 'string' }, scatti: { type: 'string' },
   seme: { type: 'string', default: 'banco' }, motori: { type: 'string' }, tieni: { type: 'boolean', default: false },
-  // Prove sul disco del pc2: ogni quante pagine il giornale scarica il WAL (di base 4000), o a ogni scrittura.
+  // Prove sul disco del pc2: ogni quante pagine il giornale scarica il WAL (di base 1000), o a ogni scrittura.
   wal: { type: 'string' }, 'checkpoint-ogni-scrittura': { type: 'boolean', default: false },
 } })
 const ricetta = SCALE[a.scala!]

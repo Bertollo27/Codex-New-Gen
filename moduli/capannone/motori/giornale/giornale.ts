@@ -76,7 +76,7 @@ export class Giornale {
     if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
     this.db = new DatabaseSync(file)
     this.db.exec(`
-      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = ${Math.max(0, Math.floor(opzioni.walPagine ?? 4000))};
+      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = ${Math.max(0, Math.floor(opzioni.walPagine ?? 1000))}; PRAGMA journal_size_limit = 6291456;
       CREATE TABLE IF NOT EXISTS fatti (id INTEGER PRIMARY KEY AUTOINCREMENT, genere TEXT NOT NULL, quando INTEGER NOT NULL, dove TEXT,
         gravita TEXT, segreto INTEGER NOT NULL, origine TEXT NOT NULL, da TEXT NOT NULL, dati TEXT NOT NULL,
         persone TEXT NOT NULL, annullato INTEGER NOT NULL DEFAULT 0, motivo TEXT);
