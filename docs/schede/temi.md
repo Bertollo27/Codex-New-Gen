@@ -23,6 +23,10 @@ Una pagina nuova **non sceglie colori**: usa i pezzi comuni (tasti, campi, `Pann
 **significato** (stato verde/arancio/rosso, il viola dell'IA) o per il **contenuto di una scena** (la carta della
 mappa, la pianta del Luogo): la scena è contenuto, non interfaccia.
 
+Il controllo è `test/colori.test.ts`: conta i colori scritti a mano in `client/src/` (fuori da `kit/` e
+`simulazioni/`) e salta le righe con un commento «significato» o «scena». Le pagine di prima hanno il loro conto in
+`test/colori-debito.json`, che **può solo scendere**: un colore nuovo fa fallire le prove.
+
 ## Gli ambienti e il bordo della pagina
 
 Deciso da Nico il 17/12/2026: Storia, Officina e Tavolo si riconoscono già **dal bordo della pagina**. Token d'ambiente
