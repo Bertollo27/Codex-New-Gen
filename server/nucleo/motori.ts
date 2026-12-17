@@ -12,7 +12,7 @@ import { Errore } from '../azioni/catalogo.ts'
 import { nuovoCodice } from './codici.ts'
 import { leggi as leggiEntita } from './anagrafe.ts'
 import { annida, dentro, erroreValore, etichette, risolvi, spiana } from './matrioska.ts'
-import type { FamigliaMotore, OrigineRegola as Origine, ProfiloRegole as Profilo, RegoleMotore, RitoccoVeloce, VoceRegistroMotori } from '../../condiviso/tipi.ts'
+import type { FamigliaMotore, OrigineRegola as Origine, ProfiloRegole as Profilo, RegoleMotore, RitoccoVeloce, VoceRegistroMotori, EsitoAnnulla } from '../../condiviso/tipi.ts'
 
 export interface Motore { id: string; nome: string; famiglia: FamigliaMotore; albero: Record<string, unknown>; profili?: Omit<Profilo, 'predefinito'>[] }
 
@@ -143,7 +143,7 @@ function scriviRiga(db: DatabaseSync, t: Tabella, chiave: (string | number)[], r
 }
 
 /** Fa i cambi in una transazione e li annota come un'azione sola del registro (motore = chi cambia: un motore o un modulo del nucleo). */
-export function cambia(db: DatabaseSync, motoreId: string, voce: string | null, descrizione: string, righe: { tabella: Tabella; chiave: (string | number)[]; dopo: Riga | null }[]) {
+export function cambia(db: DatabaseSync, motoreId: string, voce: string | null, descrizione: string, righe: { tabella: Tabella; chiave: (string | number)[]; dopo: Riga | null }[], annullaDi: number | null = null) {
   db.exec('BEGIN')
   try {
     const cambi: Cambio[] = righe.map((r) => {
@@ -151,7 +151,7 @@ export function cambia(db: DatabaseSync, motoreId: string, voce: string | null, 
       scriviRiga(db, r.tabella, r.chiave, r.dopo)
       return { ...r, prima, dopo: leggiRiga(db, r.tabella, r.chiave) }
     })
-    db.prepare('INSERT INTO mondo_registro (quando, motore, voce, descrizione, righe) VALUES (?, ?, ?, ?, ?)').run(new Date().toISOString(), motoreId, voce ?? '', descrizione, JSON.stringify(cambi))
+    db.prepare('INSERT INTO mondo_registro (quando, motore, voce, descrizione, righe, annulla_di) VALUES (?, ?, ?, ?, ?, ?)').run(new Date().toISOString(), motoreId, voce ?? '', descrizione, JSON.stringify(cambi), annullaDi)
     db.exec('COMMIT')
   } catch (e) { db.exec('ROLLBACK'); throw e }
   dimentica(db, motoreId)
@@ -272,12 +272,12 @@ export function togliVeloce(db: DatabaseSync, d: { codice?: unknown }) {
 const uguale = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 export function registro(db: DatabaseSync, d: { motore?: unknown; voce?: unknown; limite?: unknown } = {}): VoceRegistroMotori[] {
-  const dove: string[] = [], par: string[] = []
-  if (d.motore) { dove.push('motore = ?'); par.push(String(d.motore)) }
-  if (d.voce) { dove.push('voce = ?'); par.push(String(d.voce)) }
+  const filtri: string[] = [], par: string[] = []
+  if (d.motore) { filtri.push('motore = ?'); par.push(String(d.motore)) }
+  if (d.voce) { filtri.push('voce = ?'); par.push(String(d.voce)) }
   const limite = Math.min(Math.max(Number(d.limite) || 50, 1), 500)
-  return (db.prepare(`SELECT numero, quando, motore, voce, descrizione, annullata FROM mondo_registro ${dove.length ? `WHERE ${dove.join(' AND ')}` : ''} ORDER BY numero DESC LIMIT ${limite}`).all(...par) as (Omit<VoceRegistroMotori, 'voce'> & { voce: string })[])
-    .map((r) => ({ ...r, voce: r.voce || null, annullata: r.annullata ?? null }))
+  return (db.prepare(`SELECT numero, quando, motore, voce, descrizione, annullata, dove FROM mondo_registro ${filtri.length ? `WHERE ${filtri.join(' AND ')}` : ''} ORDER BY numero DESC LIMIT ${limite}`).all(...par) as (Omit<VoceRegistroMotori, 'voce' | 'dove'> & { voce: string; dove: string })[])
+    .map((r) => ({ ...r, voce: r.voce || null, annullata: r.annullata ?? null, dove: r.dove || null }))
 }
 
 /** Annulla un'azione del registro: le righe tornano com'erano, se nessuno le ha cambiate dopo. L'Annulla stesso finisce nel registro. */
@@ -288,7 +288,26 @@ export function annulla(db: DatabaseSync, d: { numero?: unknown }) {
   const cambi = JSON.parse(r.righe) as Cambio[]
   const cambiate = cambi.filter((c) => !uguale(leggiRiga(db, c.tabella, c.chiave), c.dopo))
   if (cambiate.length) throw new Errore('Dopo questa azione le stesse regole sono cambiate ancora: annulla prima i cambi più recenti')
-  cambia(db, r.motore, r.voce || null, `Annulla: ${r.descrizione}`, [...cambi].reverse().map((c) => ({ tabella: c.tabella, chiave: c.chiave, dopo: c.prima })))
+  cambia(db, r.motore, r.voce || null, `Annulla: ${r.descrizione}`, [...cambi].reverse().map((c) => ({ tabella: c.tabella, chiave: c.chiave, dopo: c.prima })), r.numero)
   db.prepare('UPDATE mondo_registro SET annullata = ? WHERE numero = ?').run(new Date().toISOString(), r.numero)
   return MOTORI.has(r.motore) ? regoleDi(db, r.motore, { voce: r.voce || undefined }) : true
+}
+
+// ---------- Indietro e Annulla comuni (Nico 17/12/2026, docs/schede/indietro-annulla.md) ----------
+const ultimoNumero = (db: DatabaseSync) => (db.prepare('SELECT COALESCE(MAX(numero), 0) AS n FROM mondo_registro').get() as { n: number }).n
+
+/** Esegue un'azione e segna sulle righe del registro nate intanto la schermata da cui è partita (dove = '' non segna). */
+export async function segnaDove<T>(db: DatabaseSync, dove: string, fai: () => T | Promise<T>): Promise<T> {
+  const prima = ultimoNumero(db)
+  const esito = await fai()
+  if (dove) db.prepare("UPDATE mondo_registro SET dove = ? WHERE numero > ? AND dove = ''").run(dove, prima)
+  return esito
+}
+
+/** Maiusc+⌫: annulla l'ultima azione ancora attiva (mai un Annulla) e dice da quale schermata era partita. */
+export function annullaUltima(db: DatabaseSync): EsitoAnnulla {
+  const r = db.prepare('SELECT numero, descrizione, dove FROM mondo_registro WHERE annullata IS NULL AND annulla_di IS NULL ORDER BY numero DESC LIMIT 1').get() as { numero: number; descrizione: string; dove: string } | undefined
+  if (!r) throw new Errore('Niente da annullare', 'NG-0005')
+  annulla(db, { numero: r.numero })
+  return { numero: r.numero, descrizione: r.descrizione, dove: r.dove || null }
 }

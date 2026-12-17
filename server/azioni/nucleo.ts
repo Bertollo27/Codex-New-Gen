@@ -2,7 +2,7 @@
 // matrioska con profili, ritocchi della campagna, della scheda (permanenti) e del tavolo (veloci), registro con Annulla.
 // Le userà il pannello dei motori nelle Impostazioni e la Mano del master al Tavolo.
 
-import { registraAzione } from './catalogo.ts'
+import { esegui, registraAzione, type Contesto } from './catalogo.ts'
 import { campagna } from '../db/campagna.ts'
 import * as nucleo from '../nucleo/motori.ts'
 
@@ -22,3 +22,12 @@ registraAzione({ nome: 'motore.veloce', area, descrizione: 'Ritocco veloce al ta
 registraAzione({ nome: 'motore.programma', area, descrizione: '↺ Torna al programma: toglie un ritocco veloce: { campagna, codice }', esegui: (ctx, x) => nucleo.togliVeloce(db(ctx.dati, x), d(x)) })
 registraAzione({ nome: 'motore.registro', area, descrizione: 'Il registro dei cambi dei motori: { campagna, motore?, voce?, limite? }', esegui: (ctx, x) => nucleo.registro(db(ctx.dati, x), d(x)) })
 registraAzione({ nome: 'motore.annulla', area, descrizione: 'Annulla un\'azione del registro: { campagna, numero }', esegui: (ctx, x) => nucleo.annulla(db(ctx.dati, x), d(x)) })
+registraAzione({ nome: 'motore.annulla.ultima', area, descrizione: 'Maiusc+⌫: annulla l\'ultima azione attiva e dice da quale schermata era partita: { campagna }', esegui: (ctx, x) => nucleo.annullaUltima(db(ctx.dati, x)) })
+
+/** Un'azione chiesta da una pagina: se porta una campagna, le righe che scrive nel registro ricordano la schermata
+ *  da cui è partita (dove), così Maiusc+⌫ ci riporta lì. Una schermata non valida non si segna. */
+export function eseguiDa(ctx: Contesto, nome: string, dati: unknown, dove: unknown): unknown {
+  const c = d(dati).campagna
+  if (typeof dove !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(dove) || typeof c !== 'string') return esegui(ctx, nome, dati)
+  return nucleo.segnaDove(campagna(ctx.dati, c), dove, () => esegui(ctx, nome, dati))
+}

@@ -20,9 +20,15 @@ const banco: Banco = {
 let vere: Promise<VoceCatalogo[]> | null = null
 const catalogoVero = () => vere ??= fetch('/api/catalogo').then((r) => r.json() as Promise<VoceCatalogo[]>)
 
+// La schermata aperta: viaggia con ogni azione vera, così il registro sa da dove è partito ogni cambio e Maiusc+⌫
+// (Annulla) riporta lì (docs/schede/indietro-annulla.md).
+let dove = ''
+/** La cornice dice qual è la schermata aperta, a ogni cambio. */
+export const impostaDove = (schermata: string) => { dove = schermata }
+
 /** Un'azione vera, diretta al server, senza passare dalla coda (la usano anche il registro e le soglie). */
 async function vera<T>(nome: string, dati?: unknown): Promise<T> {
-  const r = await fetch('/api/azione', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nome, dati }) })
+  const r = await fetch('/api/azione', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nome, dati, dove }) })
   const x = await r.json() as Risposta
   if (!x.ok) throw new Error(x.errore)
   return x.esito as T

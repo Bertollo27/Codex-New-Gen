@@ -165,7 +165,7 @@ export function EditorLuogo({ avvisa }: { avvisa: (t: string) => void }) {
       if (ctrl && t === 'g') { ev.preventDefault(); comando(ev.shiftKey ? 'separa' : 'raggruppa'); return }
       if (ev.key === 'Escape') { if (scegliendo) { scegliendo.fatto(null); setScegliendo(null) } setDisegno([]); if (dentroGruppo) setDentroGruppo(null); else if (attrezzo !== 'scegli') usa('scegli'); else setSel([]) }
       if (ev.key === 'Enter' && disegno.length) void chiudiSpezzata(disegno)
-      if (ev.key === 'Delete' || ev.key === 'Backspace') comando('togli')
+      if (ev.key === 'Delete') comando('togli') // ⌫ è «indietro» in tutto NG (docs/schede/indietro-annulla.md)
       if (t === 'r' && !ctrl) comando('ruota')
       if (t === 'm' && !ctrl) comando('specchia')
       const frecce: Record<string, [number, number]> = { ArrowLeft: [-.5, 0], ArrowRight: [.5, 0], ArrowUp: [0, -.5], ArrowDown: [0, .5] }

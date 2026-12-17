@@ -1,8 +1,8 @@
 // La cornice del programma: il telecomando di navigazione (Storia, Officina, Tavolo e le loro pagine), la pagina
 // scelta e le note e la chat con Claude sulla pagina che Nico sta provando (passo 6 della strada).
 
-import { Suspense, useCallback, useEffect, useState } from 'react'
-import { azione } from './server.ts'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { azione, impostaDove } from './server.ts'
 import { Telecomando } from './telecomando/Telecomando.tsx'
 import { AttesaGenerale } from './Attesa.tsx'
 import { Ingresso } from './Ingresso.tsx'
@@ -15,8 +15,8 @@ import { EditorSuono } from './suono/EditorSuono.tsx'
 import { AggiornaNG, AvvisoAggiornato } from './AggiornaNG.tsx'
 import { ImportaAsset } from './importa/ImportaAsset.tsx'
 import { EditorLuogo } from './luogo/EditorLuogo.tsx'
-import { Bordo, Comandi, Pannello, scorciatoie, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
-import type { Campagna, Pagina, Navigazione, Nota, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
+import { Bordo, Comandi, Pannello, scorciatoie, scrivendo, TEMI, accendiTema, temaSalvato, leggeroSalvato, useElencoAnimato, type Tema, type VoceComando } from './kit/indice.ts'
+import type { Campagna, EsitoAnnulla, Pagina, Navigazione, Nota, Schermata, VoceNavigazione } from '../../condiviso/tipi.ts'
 
 /** Ogni pagina dell'albero, con la sua strada scritta per esteso: le voci «Vai a…» della tavolozza dei comandi. */
 const tuttePagine = (albero: VoceNavigazione[], sopra: string[] = []): { id: Schermata; strada: string }[] =>
@@ -57,6 +57,31 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
   const [giro, setGiro] = useState(0)
 
   const avvisa = useCallback((t: string) => { setAvviso(t); setTimeout(() => setAvviso((x) => x === t ? null : x), 3500) }, [])
+
+  // INDIETRO E ANNULLA COMUNI (Nico 17/12/2026, docs/schede/indietro-annulla.md): ⌫ torna alla schermata di prima
+  // senza annullare niente; Maiusc+⌫ annulla l'ultima azione (registro del server) e riporta dove era stata fatta.
+  // Mai mentre si scrive in un campo.
+  const ora = useRef(schermata)
+  const prima = useRef<Schermata[]>([])
+  useEffect(() => { ora.current = schermata; impostaDove(schermata) }, [schermata])
+  const vai = useCallback((s: Schermata) => {
+    if (s === ora.current) return
+    prima.current.push(ora.current); if (prima.current.length > 50) prima.current.shift()
+    setSchermata(s)
+  }, [])
+  const indietro = useCallback(() => {
+    const p = prima.current.pop()
+    if (!p) { avvisa('Niente prima di qui'); return }
+    setSchermata(p); avvisa('← Schermata di prima (nessuna azione annullata)')
+  }, [avvisa])
+  const annullaUltima = useCallback(() => azione<EsitoAnnulla>('motore.annulla.ultima', { campagna: campagna.id }).then((x) => {
+    if (x.dove) vai(x.dove)
+    setGiro((g) => g + 1); avvisa(`↶ Annullato: ${x.descrizione}`)
+  }, (e) => avvisa(e.message)), [campagna.id, vai, avvisa])
+  useEffect(() => scorciatoie({
+    Backspace: (e: KeyboardEvent) => { if (scrivendo(e)) return; e.preventDefault(); indietro() },
+    'Shift+Backspace': (e: KeyboardEvent) => { if (scrivendo(e)) return; e.preventDefault(); annullaUltima() },
+  }), [indietro, annullaUltima])
   const ricaricaNote = useCallback(() => azione<Nota[]>('nota.elenco', { schermata }).then(setNote, (e) => avvisa(e.message)), [schermata, avvisa])
   // si legge la schermata solo quando l'albero dice che esiste (una ricordata da prima può non esserci più)
   const esiste = !!nav && !!cercaVoce(nav.albero, schermata)
@@ -67,10 +92,10 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
 
   const aperte = note.filter((n) => !n.fatta).length
   // il PG (o l'entità) in fuoco: la Bacheca prepara la scheda e la sua bolla si apre sulla Mappa del Tavolo
-  const mostra = useCallback((id: string) => azione('fuoco.metti', { id }).then(() => { setSchermata('tavolo-mappa'); setGiro((g) => g + 1) }, (e) => avvisa(e.message)), [avvisa])
+  const mostra = useCallback((id: string) => azione('fuoco.metti', { id }).then(() => { vai('tavolo-mappa'); setGiro((g) => g + 1) }, (e) => avvisa(e.message)), [avvisa, vai])
 
   const voci: VoceComando[] = [
-    ...tuttePagine(albero).map((p) => ({ gruppo: 'Vai a', nome: p.strada, fai: () => setSchermata(p.id) })),
+    ...tuttePagine(albero).map((p) => ({ gruppo: 'Vai a', nome: p.strada, fai: () => vai(p.id) })),
     { gruppo: 'Apri', nome: 'Note e chat con Claude', fai: () => setPannelloNote(true) },
     { gruppo: 'Apri', nome: 'Impostazioni', fai: () => setImpostazioni(true) },
     { gruppo: 'Apri', nome: 'Le mie campagne', fai: esci },
@@ -82,14 +107,16 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
       <header className="ng-testa">
         <span className="ng-spazio" />
         <AttesaGenerale />
+        <button type="button" onClick={indietro} title="Torna alla schermata di prima, senza annullare niente (⌫)">← Indietro</button>
+        <button type="button" onClick={annullaUltima} title="Annulla l'ultima azione e torna dove l'hai fatta (Maiusc+⌫)">↶ Annulla</button>
         <button type="button" onClick={() => setComandi(true)} title="Cerca una pagina o un comando (Ctrl+K)">⌕ Comandi</button>
         <button type="button" aria-pressed={pannelloNote} onClick={() => setPannelloNote(!pannelloNote)} title="Note e chat con Claude su questa pagina">Note{aperte ? ` · ${aperte}` : ''}</button>
       </header>
       <main className="ng-tela">
         {(pagina?.tool === 'bolle-mappa' || pagina?.tool === 'bolle-glifo') && <ToolBolle key={`${pagina.schermata}-${giro}`} vista={pagina.tool === 'bolle-mappa' ? 'mappa' : 'glifo'}
-          ambiente={pagina.ambiente} tab={pagina.tab} bacheca={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
-        {pagina?.tool === 'bacheca' && <Bacheca key={pagina.schermata} ambiente={pagina.ambiente} tab={pagina.tab} vai={setSchermata} avvisa={avvisa} />}
-        {pagina?.tool === 'preparazione' && pagina.bacheca && <Preparazione tavolo={pagina.bacheca} vai={setSchermata} avvisa={avvisa} />}
+          ambiente={pagina.ambiente} tab={pagina.tab} bacheca={pagina.bacheca} vai={vai} avvisa={avvisa} />}
+        {pagina?.tool === 'bacheca' && <Bacheca key={pagina.schermata} ambiente={pagina.ambiente} tab={pagina.tab} vai={vai} avvisa={avvisa} />}
+        {pagina?.tool === 'preparazione' && pagina.bacheca && <Preparazione tavolo={pagina.bacheca} vai={vai} avvisa={avvisa} />}
         {pagina?.tool === 'suono' && <EditorSuono avvisa={avvisa} />}
         {pagina?.tool === 'superfici' && <ImportaAsset libreria="superfici" avvisa={avvisa} />}
         {pagina?.tool === 'luogo' && <EditorLuogo avvisa={avvisa} />}
@@ -104,7 +131,7 @@ function Programma({ campagna, esci }: { campagna: Campagna; esci: () => void })
       {pannelloNote && <PannelloNote note={note} chiudi={() => setPannelloNote(false)}
         manda={(testo, tipo) => azione('nota.lascia', { schermata, testo, tipo }).then(ricaricaNote, (e) => avvisa(e.message))}
         fatta={(id, f) => azione('nota.fatta', { id, fatta: f }).then(ricaricaNote)} />}
-      {nav && <Telecomando albero={albero} schermata={schermata} pagina={pagina} campagna={campagna.id} scegli={setSchermata} mostra={mostra}
+      {nav && <Telecomando albero={albero} schermata={schermata} pagina={pagina} campagna={campagna.id} scegli={vai} mostra={mostra}
         impostazioni={impostazioni} apriImpostazioni={() => setImpostazioni(!impostazioni)} avvisa={avvisa} />}
       {impostazioni && <div className="ng-velo" onPointerDown={(e) => { if (e.target === e.currentTarget) setImpostazioni(false) }}
         onKeyDown={(e) => { if (e.key === 'Escape') setImpostazioni(false) }}>

@@ -40,6 +40,7 @@ stessa PR che cambia il pezzo.
 | [Cassaforte e centralino](schede/cassaforte-centralino.md) | quando si collega un servizio esterno o un programma locale |
 | [Database e anagrafe delle entità](schede/database-anagrafe.md) | quando si tocca il file della campagna, le migrazioni o i codici delle entità |
 | [Nucleo comune dei motori](schede/nucleo-motori.md) | quando si scrive o si iscrive un motore |
+| [Indietro e Annulla comuni](schede/indietro-annulla.md) | quando si tocca la navigazione fra le schermate, un tasto rapido o il registro con Annulla |
 | [Telefoni al tavolo, profili e amici](schede/telefoni-e-profili.md) | quando si toccano giocatori, dispositivi, inviti o la sessione |
 | [Scheda delle variabili (Situazione)](schede/situazione.md) | quando si toccano assi, parole di stato o forzature |
 | [Motore del tempo](schede/tempo.md) | quando si tocca l'orologio, il calendario o lo scorrere del tempo |
