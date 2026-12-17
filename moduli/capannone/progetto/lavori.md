@@ -12,7 +12,7 @@
 | Mestieri e apprendimento | decise (11/12; mercante 17/12; tarature aperte) | superato | superato (sonde verdi, 500 PNG 30 giorni, 5.000 PNG 1 giorno) | container ok (mese 1,6 s), pc2 da fare | — | — |
 | Mercato | Spento e Semplice decisi; scorte spente di base (Mercato 3/3 aperta); Realistico fuori | superato | superato (sonde verdi, 30 giorni) | container ok (mese 4,6 s), pc2 da fare | — | — |
 | Routine dei PNG | in attesa (recite D1-D3) | — | — | — | — | — |
-| Politica e fazioni | decise 17/12 (8 domande + forma di governo, casate da storia, beni ed eserciti) | tappe 1-2 superato (fazioni, membri, governi, successioni) | tappe 1-2 superato (sonde verdi, 500 PNG un mese) | pc2 rosso su 809f1e3 (giorno 3,5 s, mese 31,6 s); container ora giorno 326 ms, mese 7,6 s: da rimisurare | 2° giro (memoria delle coppie, letture come al tavolo) | — |
+| Politica e fazioni | decise 17/12 (8 domande + forma di governo, casate da storia, beni ed eserciti) | tappe 1-5 superato (fazioni, governi, successioni, casate, influenza, mosse) | tappe 1-5 superato (sonde verdi, anche nel giro «tutto insieme») | giro intero pc2 su a60b440: politica 3,3 s al mese ma cresce con la storia (55 → 194 ms al giorno); paese,politica container mese 8,5 s | 3° giro unito (PR 200); prossimo: crescita con la storia | — |
 
 ## Chi lavora
 
