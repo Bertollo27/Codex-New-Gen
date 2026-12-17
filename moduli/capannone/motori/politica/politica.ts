@@ -25,6 +25,19 @@ export const ALBERO_POLITICA = {
   anomalia: { _nome: 'Morti ripetute da segnalare', volte: 3, giorni: 365 },
   // card solo per i cambi grossi (Nico 17/12): la morte del reggente fuori dalla storia
   conferma: { _nome: 'Cosa chiede conferma', reggente: true },
+  // le casate (tappa 3, Nico 17/12): prima storia e lore, il seme genera ciò che manca; 3 generazioni di avi per le
+  // maggiori, 1 per le minori (domanda 4); titoli sopra i ranghi dei mestieri (domanda 8). Numeri da tarare sul banco.
+  casate: {
+    _nome: 'Casate e genealogie',
+    abitanti: 250,
+    maggiori: 0.34,
+    generazioni: { _nome: 'Generazioni di avi', maggiore: 3, minore: 1 },
+    linea: 'maschile',
+    cadetti: 0.5,
+    imprese: 0.3,
+    macchie: 0.15,
+    rangoNobile: 6,
+  },
 }
 export const PROFILI_POLITICA = [
   { codice: 'politica-spento', nome: 'Spento', blocco: '', descrizione: 'Fazioni e membri restano scritti, ma nessuna stima delle fazioni.', valori: { acceso: false } },
@@ -124,7 +137,7 @@ export class Politica {
   // ---------- scrivere ----------
 
   /** Il fatto di nascita di una fazione, pronto da scrivere (anche in una transazione sola con altri fatti). */
-  fattoFazione(n: FazioneNuova, quando: number, origine: Origine = 'motore'): FattoNuovo {
+  fattoFazione(n: FazioneNuova, quando: number, origine: Origine = 'motore', per?: string): FattoNuovo {
     if (!CODICE_FAZIONE.test(n.codice)) throw new Error(`Codice di fazione non valido: ${n.codice} (vuole FZ-…)`)
     if (this.tutte.has(n.codice)) throw new Error(`La fazione ${n.codice} esiste già`)
     const nome = n.nome?.trim(), tipo = n.tipo?.trim()
@@ -133,6 +146,7 @@ export class Politica {
     if (!SEGRETEZZE.includes(segretezza)) throw new Error(`Segretezza sconosciuta: ${segretezza}`)
     const dati: Record<string, string> = { nome: nome.slice(0, 120), tipo: tipo.slice(0, 40), segretezza }
     if (n.sede) dati.sede = n.sede
+    if (per) dati.per = per
     return { genere: FAZIONE, chi: [n.codice], quando, dove: n.sede, segreto: segretezza !== 'pubblica', origine, da: this.firma, dati }
   }
   fonda(n: FazioneNuova, quando: number, origine: Origine = 'motore'): Fazione {
@@ -320,11 +334,12 @@ export class Politica {
         // annullato un cambio di rango: torna il rango di prima (se quel legame era stato chiuso dal cambio)
         const prima = typeof f.dati.prima === 'string' ? this.giornale.fatto(f.dati.prima) : null
         const rango = prima?.annullato ? rangoDi(prima.dati.tipo) : null
-        if (prima && rango && this.tutte.has(prima.a[0]) && !this.dentro.get(prima.a[0])?.has(prima.chi[0])) this.giornale.scrivi(this.legame(prima.chi[0], prima.a[0], rango, f.quando, 'motore'))
+        if (prima && rango && this.tutte.has(prima.a[0]) && !this.dentro.get(prima.a[0])?.has(prima.chi[0])) this.entra(prima.chi[0], prima.a[0], rango, f.quando, 'motore')
       } else if (f.genere === USCITA) {
         // annullata l'uscita, la persona torna dentro col rango di prima (legame nuovo: l'Annulla non si annulla)
         const persona = f.chi[0], fazione = f.a[0], rango = rangoDi(`fazione-${f.dati.rango}`)
-        if (rango && this.tutte.has(fazione) && !this.dentro.get(fazione)?.has(persona)) this.giornale.scrivi(this.legame(persona, fazione, rango, f.quando, 'motore'))
+        // con entra: se nel frattempo c'è un altro capo, torna dignitario (il capo è uno solo)
+        if (rango && this.tutte.has(fazione) && !this.dentro.get(fazione)?.has(persona)) this.entra(persona, fazione, rango, f.quando, 'motore')
       }
       return
     }

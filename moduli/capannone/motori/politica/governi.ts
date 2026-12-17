@@ -43,13 +43,15 @@ export interface OpzioniGoverni {
   stima?: (da: string, verso: string, adesso: number) => number
   /** La linea di successione di una persona per i governi ereditari (le casate, tappa 3). Di base: la fazione per rango. */
   linea?: (persona: string) => string[]
+  /** Chi prende il posto del capo morto in una fazione (le casate: il primo vivo della linea). Di base il più alto in rango. */
+  erede?: (fazione: string, defunto: string, vivo: (p: string) => boolean) => string | null
   da?: string
 }
 
 export class Governi {
   readonly giornale: Giornale
   readonly politica: Politica
-  private o: Required<Omit<OpzioniGoverni, 'linea' | 'da'>> & { linea?: (p: string) => string[] }
+  private o: Required<Omit<OpzioniGoverni, 'linea' | 'erede' | 'da'>> & Pick<OpzioniGoverni, 'linea' | 'erede'>
   private firma: string
   /** area → fatti di governo e forma, in ordine */
   private storiaArea = new Map<string, Fatto[]>()
@@ -66,7 +68,7 @@ export class Governi {
     this.politica = politica
     this.giornale = politica.giornale
     this.firma = o.da ?? 'politica-governi'
-    this.o = { legatoAStoria: o.legatoAStoria ?? (() => false), trama: o.trama ?? (() => []), stima: o.stima ?? (() => 0), linea: o.linea }
+    this.o = { legatoAStoria: o.legatoAStoria ?? (() => false), trama: o.trama ?? (() => []), stima: o.stima ?? (() => 0), linea: o.linea, erede: o.erede }
     const tutti = this.giornale.leggi({ generi: GENERI, limite: 100_000 }).reverse()
     for (const f of tutti) this.tieni(f)
     // le cause valgono anche per uscite e legami scritti per una morte
@@ -332,8 +334,9 @@ export class Governi {
     }
     this.giornale.scriviTanti([...nuovi, ...proposte])
     for (const fz of capoDi) {
-      const nuovo = this.politica.membri(fz).find((m) => m.persona !== p && this.vivo(m.persona))
-      if (nuovo) this.politica.entra(nuovo.persona, fz, 'capo', f.quando, 'motore', f.codice)
+      const erede = this.o.erede?.(fz, p, (x) => x !== p && this.vivo(x)) ?? null
+      const nuovo = erede ?? this.politica.membri(fz).find((m) => m.persona !== p && this.vivo(m.persona))?.persona
+      if (nuovo) this.politica.entra(nuovo, fz, 'capo', f.quando, 'motore', f.codice)
     }
   }
 }
