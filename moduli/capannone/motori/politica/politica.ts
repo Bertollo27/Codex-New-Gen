@@ -230,8 +230,12 @@ export class Politica {
   /** I fatti che una fazione sa (per le relazioni); per una persona, quelli del giornale. */
   private conosciuti(persona: string, limite: number, con?: string): Fatto[] {
     if (!this.tutte.has(persona) || !con) return this.giornale.conosciuti(persona, limite, con)
+    // la stima va verso chi ha fatto il fatto, o verso chi l'ha subito per i pochi generi «al contrario» (ritocchi
+    // compresi): si leggono solo quelle righe della persona, non i fatti in cui era testimone
+    const alContrario = [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
+    const righe = [...this.giornale.leggi({ persona: con, ruolo: 'chi', limite: 100_000 }), ...this.giornale.leggi({ persona: con, ruolo: 'a', generi: alContrario, limite: 100_000 })]
     const out: Fatto[] = []
-    for (const f of this.giornale.leggi({ persona: con, limite: 100_000 })) {
+    for (const f of righe) {
       if (this.sa(persona, f)) out.push(f)
       if (out.length >= limite) break
     }

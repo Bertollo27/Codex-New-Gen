@@ -66,6 +66,9 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 |---|---|---|---|---|
 | container, 17/12, prima versione | 26,9 ms | 2185 ms | 34,4 s | una conoscenza scritta per fatto e fazione |
 | container, 17/12, cosa sa calcolato | 10,3 ms | 947 ms (rosso) | 15,8 s | nessuna conoscenza scritta |
+| container, 17/12, solo le righe che contano | 5,3 ms | 470 ms | 9,7 s | stessa impronta: stesse stime |
 
-Il costo che resta è la lettura della storia intera della persona stimata (`giornale.leggi` per persona), che cresce
-coi giorni. Prossima ottimizzazione: un indice in memoria fazione → persona → fatti, tenuto ascoltando il giornale.
+Ottimizzazioni (1° giro): la fazione non scrive una conoscenza per fatto, la calcola; della persona stimata si leggono
+solo i fatti in cui ha agito (e, per i pochi generi «al contrario» come i ritocchi, quelli che ha subito), non quelli in
+cui era testimone. Il costo che resta cresce piano con la storia della persona stimata: se sul pc2 il giorno è rosso,
+il passo dopo è un indice in memoria fazione → persona → fatti, tenuto ascoltando il giornale.
