@@ -2,7 +2,9 @@
 // di ottobre 2026 su 57 mappe (regole D1-D30, Doc «Regole dei dungeon»): misure in caselle da 1,5 m (D14), programma
 // per tipo (D13), corridoi (D4-D5), porte (D20-D22), acqua e luci (D23-D24). Fogne, miniere e labirinti vengono dai
 // manuali e sono «da verificare» (D27-D29).
-import type { FormaStanzaD, PortaD } from '../../../../condiviso/dungeon.ts'
+/** Forme delle stanze e porte dei passaggi (le stesse parole della pagina, client/src/dungeon/forme.ts). */
+export type FormaStanzaD = 'rett' | 'tonda' | 'ott' | 'grotta'
+export type PortaD = 'varco' | 'arco' | 'porta' | 'chiusa' | 'cancello' | 'segreta' | 'crollo' | 'strozzatura'
 
 export const W = 64, H = 46, METRI_CASELLA = 1.5
 

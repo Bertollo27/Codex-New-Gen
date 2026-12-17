@@ -1,9 +1,8 @@
 // Il generatore dei dungeon (regola D30): tipo → programma delle stanze → grafo dei collegamenti (rami, giri, stanze
 // importanti in fondo) → forme e misure → porte, acqua, luci, crolli, trappole → arredo (pareti o centro, D15-D19).
 // Seme fisso per livello: stesso seme, stesso dungeon. Le stanze e i passaggi «tuoi» restano e il resto nasce attorno.
-import type { FormaStanzaD, PortaD } from '../../../../condiviso/dungeon.ts'
 import type { PuntoM } from '../../../../condiviso/tipi.ts'
-import { ABITATE, ASCIUTTE, FUN, H, PROFILI, QUEST, TIPI, TRAPPOLE, VOCI, W, type TipoD } from './tabelle.ts'
+import { ABITATE, ASCIUTTE, FUN, H, PROFILI, QUEST, TIPI, TRAPPOLE, VOCI, W, type FormaStanzaD, type PortaD, type TipoD } from './tabelle.ts'
 
 export interface Stanza {
   id: number; fun: string; nome?: string; x: number; y: number; w: number; h: number; forma: FormaStanzaD; sg: number

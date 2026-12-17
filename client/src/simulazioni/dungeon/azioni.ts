@@ -1,10 +1,10 @@
 // Le azioni dell'editor dei dungeon (distretto Mappe, cantiere Dungeon, passi F19-F22; demo approvata da Nico il
 // 17/12/2026). Ogni azione risponde col dungeon intero (DungeonBM) del livello in vista e quelle che cambiano si
 // possono annullare. Il dungeon sta nel banco sotto «dungeon»; lo storico per Annulla resta in memoria.
-import type { DungeonBM, FormaStanzaD, PassaggioD, PortaD, StanzaD } from '../../../../condiviso/dungeon.ts'
 import { Errore, simula, type Banco } from '../catalogo.ts'
 import { aggiungiLivello, arreda, contorno, esempio, genera, percorso, profondita, stanza, toccano, uscita, vicina, type Livello, type Stato } from './genera.ts'
-import { FORME, FUN, H, INGRESSI, METRI_CASELLA, PORTE, PROFILI, QUEST, TIPI, TRAPPOLE, VOCI, W } from './tabelle.ts'
+import { FORME, FUN, H, INGRESSI, METRI_CASELLA, PORTE, PROFILI, QUEST, TIPI, TRAPPOLE, VOCI, W, type FormaStanzaD, type PortaD } from './tabelle.ts'
+import type { PuntoM } from '../../../../condiviso/tipi.ts'
 
 const CHIAVE = 'dungeon'
 interface Tenuto extends Stato { corrente?: number }
@@ -15,7 +15,7 @@ async function carica(b: Banco): Promise<Tenuto> {
   if (!S) { S = (await b.leggi(CHIAVE) as Tenuto | null) ?? esempio(); stati.set(b, S) }
   return S
 }
-async function cambia(b: Banco, fai: (S: Tenuto, l: Livello) => void): Promise<DungeonBM> {
+async function cambia(b: Banco, fai: (S: Tenuto, l: Livello) => void): Promise<unknown> {
   const S = await carica(b), st = storici.get(b) ?? [], prima = JSON.stringify(S)
   fai(S, liv(S))
   st.push(prima); if (st.length > 50) st.shift(); storici.set(b, st)
@@ -33,21 +33,21 @@ function trovaPassaggio(l: Livello, d: Record<string, unknown>) {
 const r1 = (v: number) => Math.round(v * 10) / 10
 
 // ---------- la vista che la pagina disegna ----------
-function vista(S: Tenuto, annullabili: number): DungeonBM {
+function vista(S: Tenuto, annullabili: number) {
   const l = liv(S), iLiv = S.livelli.indexOf(l), pr = profondita(l), ultimo = S.livelli[S.livelli.length - 1]
   const massima = Math.max(0, ...Object.values(pr))
-  const stanze: StanzaD[] = l.stanze.map((s, i) => ({
+  const stanze = l.stanze.map((s, i) => ({
     id: s.id, num: i + 1, fun: s.fun, nome: s.nome ?? '', nomeFun: FUN[s.fun]?.nome ?? s.fun, x: s.x, y: s.y, w: s.w, h: s.h, forma: s.forma,
-    contorno: contorno(s)?.map(([x, y]) => [r1(x), r1(y)]) ?? null, tua: !!s.tua, radice: !!s.radice, importante: !!FUN[s.fun]?.importante,
+    contorno: contorno(s)?.map(([x, y]): PuntoM => [r1(x), r1(y)]) ?? null, tua: !!s.tua, radice: !!s.radice, importante: !!FUN[s.fun]?.importante,
     segreta: !!s.segreta, luce: !!s.luce, acqua: !!s.acqua, crollo: !!s.crollo, nota: s.nota ?? '', richiesta: s.richiesta ?? null,
     scala: s.scala ?? null, profondita: pr[s.id] ?? -1, arredo: s.arredo.map((o) => ({ ...o, x: r1(o.x), y: r1(o.y) })),
   }))
-  const passaggi: PassaggioD[] = l.passaggi.flatMap((g) => {
+  const passaggi = l.passaggi.flatMap((g) => {
     const a = stanza(l, g.a), b = stanza(l, g.b); if (!a || !b) return []
     const p = percorso(l, a, b, g), u = uscita(p, b, true), t = l.trappole.find((x) => toccano(g, x.a) && toccano(g, x.b))
     const k = Math.max(1, Math.floor((p.length - 1) * (t?.t ?? 0)))
-    return [{ a: g.a, b: g.b, porta: g.porta ?? 'varco', percorso: p.map(([x, y]) => [r1(x), r1(y)]), uscita: { x: r1(u.x), y: r1(u.y), angolo: Math.round(u.angolo) },
-      largo: g.largo ?? 1, giro: !!g.giro, tuo: !!g.tuo, canale: !!g.canale, trappola: t?.tipo ?? null, trappolaIn: t ? [r1(p[k][0]), r1(p[k][1])] : null }]
+    return [{ a: g.a, b: g.b, porta: g.porta ?? 'varco', percorso: p.map(([x, y]): PuntoM => [r1(x), r1(y)]), uscita: { x: r1(u.x), y: r1(u.y), angolo: Math.round(u.angolo) },
+      largo: g.largo ?? 1, giro: !!g.giro, tuo: !!g.tuo, canale: !!g.canale, trappola: t?.tipo ?? null, trappolaIn: t ? [r1(p[k][0]), r1(p[k][1])] as PuntoM : null }]
   })
   const prU = profondita(ultimo), maxU = Math.max(0, ...Object.values(prU))
   const richieste = QUEST.richieste.map((q) => {

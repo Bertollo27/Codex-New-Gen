@@ -274,6 +274,61 @@ test('i giocatori al tavolo: il blocco porta l\'entità che aspetta il master', 
   assert.ok(blocchi.length && blocchi.every((r) => r.entita))
 })
 
+// ---------- editor di zone delle BM unificate (distretto Mappe, cantiere Zona; Nico 16/12/2026) ----------
+import type { ProgettoBM, PiantaBM } from '../condiviso/tipi.ts'
+
+test('il progetto di prova nasce pieno: zone, strade, edifici, natura, il fiume e le mura con torri e porte', async () => {
+  const p = await esegui(nuovo(), 'mappe.progetto.leggi', null) as ProgettoBM; assert.ok(p.zone.length >= 8 && p.edifici.length > 40 && p.natura.length > 200); assert.equal(p.acque[0].origine, 'atlante')
+  assert.ok(p.strade.find((s) => s.tipo === 'maestra')!.ponti.length >= 1, 'la maestra passa il fiume su un ponte')
+  const m = p.muri[0]; assert.ok(m.torri.length > 5 && m.porte.length >= 2 && m.porte.every((q) => q.tipo === 'porta fortificata'))
+})
+
+test('una zona dentro un\'altra diventa sotto-zona; Annulla torna indietro', async () => {
+  const c = nuovo(), pts = [[120, 130], [160, 130], [160, 170], [120, 170]]; const t = await esegui(c, 'mappe.zona.tipi', { punti: pts }) as { nomePadre: string; tipi: string[] }
+  assert.equal(t.nomePadre, 'Borgo del Guado'); assert.ok(t.tipi.includes('mercato') && !t.tipi.includes('bosco'))
+  await assert.rejects(() => esegui(c, 'mappe.zona.crea', { punti: pts, tipo: 'bosco' }), /non ammesso/); const p = await esegui(c, 'mappe.zona.crea', { punti: pts, tipo: 'mercato' }) as ProgettoBM
+  const z = p.zone.find((q) => q.tipo === 'mercato')!; assert.ok(z.padre && z.edifici > 5); const q = await esegui(c, 'mappe.progetto.annulla', null) as ProgettoBM
+  assert.equal(q.zone.some((x) => x.tipo === 'mercato'), false)
+})
+
+test('le voci della zona ereditano, si cambiano qui e tornano; un edificio toccato diventa del master e Rigenera non lo tocca', async () => {
+  const c = nuovo(), p = await esegui(c, 'mappe.progetto.leggi', null) as ProgettoBM; const alto = p.zone.find((z) => z.tipo === 'alto')!
+  assert.equal(alto.ceto, 'ricco'); assert.equal(alto.fonteCeto, 'tipo'); let q = await esegui(c, 'mappe.zona.modifica', { id: alto.id, voce: 'dens', valore: 1 }) as ProgettoBM
+  assert.equal(q.zone.find((z) => z.id === alto.id)!.voci.find((v) => v.voce === 'dens')!.fonte, 'qui')
+  q = await esegui(c, 'mappe.zona.modifica', { id: alto.id, voce: 'dens', valore: null }) as ProgettoBM
+  assert.equal(q.zone.find((z) => z.id === alto.id)!.voci.find((v) => v.voce === 'dens')!.fonte, 'tipo'); const e = q.edifici.find((x) => x.zona === alto.id)!
+  q = await esegui(c, 'mappe.edificio.modifica', { id: e.id, piani: 4, sotterranei: 2 }) as ProgettoBM; assert.equal(q.edifici.find((x) => x.id === e.id)!.origine, 'tuo')
+  q = await esegui(c, 'mappe.progetto.rigenera', { zona: alto.id }) as ProgettoBM; assert.equal(q.edifici.find((x) => x.id === e.id)!.piani, 4)
+  const pi = await esegui(c, 'mappe.edificio.pianta', { id: e.id, livello: 'Sotterraneo 2' }) as PiantaBM
+  assert.deepEqual(pi.livelli.slice(0, 4), ['Piano 3 (ultimo)', 'Piano 2', 'Piano 1', 'Piano terra'])
+  assert.ok(pi.impronta && pi.larghezza > q.edifici.find((x) => x.id === e.id)!.fronte, 'il secondo sotterraneo va oltre l\'impronta')
+})
+
+test('acque dipinte e mura disegnate: niente case sull\'acqua né sui muri, porte dove passano le strade', async () => {
+  const c = nuovo(), lago = [[130, 200], [180, 196], [184, 236], [132, 240]]; let p = await esegui(c, 'mappe.acqua.disegna', { tipo: 'lago', punti: lago }) as ProgettoBM
+  assert.equal(p.edifici.some((e) => e.x > 135 && e.x < 178 && e.y > 202 && e.y < 234), false)
+  p = await esegui(c, 'mappe.muro.disegna', { punti: [[330, 100], [330, 200]], materiale: 'palizzata' }) as ProgettoBM; const m = p.muri.at(-1)!
+  assert.equal(m.materiale, 'palizzata'); assert.ok(m.porte.some((q) => q.strada === 's-maestra'))
+  p = await esegui(c, 'mappe.muro.porta', { muro: m.id, punto: [330, 120], tipo: 'postierla' }) as ProgettoBM; assert.ok(p.muri.at(-1)!.porte.some((q) => q.tipo === 'postierla' && q.origine === 'tuo'))
+  await assert.rejects(() => esegui(c, 'mappe.strada.togli', { id: 's-maestra' }), /Atlante/)
+})
+
+test("un'isola di quest si posa con i suoi raccordi e si toglie", async () => {
+  const c = nuovo(); let p = await esegui(c, 'mappe.isola.posa', { preset: 'q-locanda', x: 200, y: 250 }) as ProgettoBM; const is = p.isole.find((i) => i.posata)!
+  assert.equal(p.strade.filter((s) => s.isola === is.id).length, 2); p = await esegui(c, 'mappe.isola.togli', { id: is.id }) as ProgettoBM; assert.equal(p.strade.some((s) => s.isola), false)
+})
+
+test('la piantina casuale di ottobre: stanze, porte, ingresso e finestre; le stanze si personalizzano e la pianta si rifà', async () => {
+  const c = nuovo(), p = await esegui(c, 'mappe.progetto.leggi', null) as ProgettoBM; const e = p.edifici.find((x) => x.funzione === 'locanda') ?? p.edifici.find((x) => x.fronte * x.profondita > 90)!
+  let pi = await esegui(c, 'mappe.edificio.pianta', { id: e.id }) as PiantaBM; assert.ok(pi.stanze.length >= 2 && pi.muri.length > 0)
+  assert.equal(pi.aperture.filter((a) => a.tipo === 'ingresso').length, 1, 'un ingresso dalla strada'); assert.ok(pi.aperture.some((a) => a.tipo === 'finestra'))
+  pi = await esegui(c, 'mappe.stanza.modifica', { id: e.id, livello: 'Piano terra', stanza: 0, tipo: 'Biblioteca', pavimento: 'nobile' }) as PiantaBM
+  assert.equal(pi.stanze[0].nome, 'Biblioteca'); assert.equal(pi.stanze[0].pavimento, 'nobile'); assert.equal(pi.stanze[0].tua, true)
+  const prima = JSON.stringify(pi.stanze.map((s) => [s.x, s.y, s.w, s.h])); pi = await esegui(c, 'mappe.pianta.rifai', { id: e.id, livello: 'Piano terra' }) as PiantaBM
+  assert.equal(pi.stanze.some((s) => s.tua), false); assert.notEqual(JSON.stringify(pi.stanze.map((s) => [s.x, s.y, s.w, s.h])), prima)
+  await esegui(c, 'mappe.edificio.modifica', { id: e.id, condizione: 'diroccato' }); pi = await esegui(c, 'mappe.edificio.pianta', { id: e.id }) as PiantaBM; assert.equal(pi.condizione, 'diroccato')
+})
+
 import type { LuogoBM } from '../condiviso/luogo.ts' // editor del Luogo (demo approvata da Nico il 17/12/2026)
 const luogo = (c: Banco, nome: string, dati?: unknown) => esegui(c, nome, dati ?? null) as Promise<LuogoBM>, el = (L: LuogoBM, id: string) => L.elementi.find((e) => e.id === id)!
 
@@ -315,4 +370,30 @@ test('luogo: richieste delle quest (posa, dove, correggi; mai fuso), modelli, pi
   L = await luogo(c, 'mappe.luogo.piano', { dove: 'su' }); assert.equal(L.piani[0].id, L.nuovi![0])
   assert.equal((await luogo(c, 'mappe.luogo.imposta', { stile: 'ricco' })).elementi.find((e) => e.cosa === 'stanza')!.pavimento, 'pietra')
   assert.equal((await luogo(c, 'mappe.luogo.componi')).blocchi[2].stato, 'ok');   await luogo(c, 'mappe.luogo.aggancio.proponi'); assert.equal((await luogo(c, 'mappe.luogo.aggancio', { rot: 90 })).blocchi[3].testo, '✓ lotto L2'); await assert.rejects(() => esegui(c, 'mappe.luogo.aggancio', { rot: 45 }), /90°/)
+})
+
+import type { DungeonBM } from '../client/src/dungeon/forme.ts' // sezione Dungeon dell'editor delle BM unificate (cantiere Zona, F19-F22; Nico 17/12/2026)
+const dg = (c: Banco, nome: string, dati?: unknown) => esegui(c, 'mappe.dungeon.' + nome, dati ?? null) as Promise<DungeonBM>, unito = (d: DungeonBM, a: number, b: number) => d.passaggi.find((g) => (g.a === a && g.b === b) || (g.a === b && g.b === a))
+
+test('dungeon: ogni tipo nasce collegato e senza stanze sovrapposte; la scala è allineata e le richieste stanno in fondo', async () => {
+  for (const tipo of ['caverna', 'tana', 'cripta', 'tempio', 'sotterraneo', 'rovine', 'fogna', 'miniera', 'labirinto']) {
+    const d = await dg(nuovo(), 'imposta', { tipo }); assert.ok(d.stanze.length >= 3 && d.stanze.every((s) => s.profondita >= 0), tipo)
+    for (const a of d.stanze) for (const b of d.stanze) if (a.id < b.id) assert.ok(!(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h), `${tipo}: ${a.num}/${b.num}`)
+  }
+  const c = nuovo(), giu = (await dg(c, 'leggi')).stanze.find((s) => s.scala === 'giu')!, sotto = await dg(c, 'leggi', { livello: 1 }), su = sotto.stanze.find((s) => s.scala === 'su')!
+  assert.deepEqual([su.x, su.y], [giu.x, giu.y]); for (const r of sotto.quest.richieste.filter((x) => x.obbligata)) assert.ok(r.ok && r.inFondo, r.nome)
+})
+
+test('dungeon: la stanza tua resta quando rigeneri, ↺ la ridà al Codex, Annulla; passaggi, voci e livelli', async () => {
+  const c = nuovo(); let d = await dg(c, 'stanza.crea', { x: 2, y: 2, w: 5, h: 4 }); const mia = d.stanze.find((s) => s.tua)!
+  assert.ok(d.passaggi.some((g) => g.a === mia.id || g.b === mia.id)); await assert.rejects(dg(c, 'stanza.crea', { x: 2, y: 2, w: 2, h: 2 }), /3 × 3/)
+  await dg(c, 'stanza.modifica', { id: mia.id, nome: 'Tana del ladro', fun: 'tesoro' }); d = await dg(c, 'rigenera', { altro: true })
+  assert.equal(d.stanze.find((s) => s.id === mia.id)?.nome, 'Tana del ladro'); d = await dg(c, 'stanza.torna', { id: mia.id }); assert.ok(!d.stanze.some((s) => s.tua))
+  d = await dg(c, 'annulla'); assert.equal(d.stanze.find((s) => s.id === mia.id)?.nome, 'Tana del ladro')
+  const [a, b] = d.stanze.slice(-2); if (!unito(d, a.id, b.id)) await dg(c, 'passaggio.crea', { a: a.id, b: b.id })
+  d = await dg(c, 'passaggio.modifica', { a: a.id, b: b.id, porta: 'cancello', trappola: 'dardi' }); const g = unito(d, a.id, b.id)!
+  assert.ok(g.porta === 'cancello' && g.trappola === 'dardi' && g.tuo); assert.ok(!unito(await dg(c, 'passaggio.togli', { a: a.id, b: b.id }), a.id, b.id))
+  assert.equal((await dg(c, 'imposta', { voce: 'stanze', valore: 12 })).voci.find((v) => v.k === 'stanze')?.qui, true); d = await dg(c, 'livello.aggiungi'); assert.ok(d.livelli.length === 3 && d.livello === 2)
+  d = await dg(c, 'livello.imposta', { nome: 'Le cisterne', tipo: 'fogna' }); assert.equal(d.livelli[2].tipo, 'fogna')
+  d = await dg(c, 'livello.togli'); assert.equal(d.livelli.length, 2); await assert.rejects(dg(c, 'stanza.togli', { id: d.stanze.find((s) => s.radice)!.id }), /ingresso/)
 })
