@@ -42,6 +42,7 @@ export function testo(r: Rapporto, c: Confronto[]): string {
     `Scatto: medio ${r.scatto.medio} ms · p95 ${r.scatto.p95} ms · massimo ${r.scatto.massimo} ms · totale ${r.scatto.totale} ms`,
     ...(r.giorni.length > 1 ? [`Giorni: 1° ${r.giorni[0]} ms · a metà ${r.giorni[Math.floor(r.giorni.length / 2)]} ms · ultimo ${r.giorni.at(-1)} ms · peggiore ${Math.max(...r.giorni)} ms (giorno ${r.giorni.indexOf(Math.max(...r.giorni)) + 1})`] : []),
     ...(r.walKB?.length ? [`WAL del giornale a fine giorno: massimo ${Math.max(...r.walKB)} KB · ultimo ${r.walKB.at(-1)} KB`] : []),
+    ...(r.sondeMs ? [`Sonde (fuori dagli scatti, non negli obiettivi): totale ${Object.values(r.sondeMs).reduce((x, y) => x + y, 0)} ms · ${Object.entries(r.sondeMs).map(([id, ms]) => `${id} ${ms}`).join(' · ')}`] : []),
     ...Object.entries(r.perMotore).map(([id, t]) => {
       const g = r.giorniPerMotore?.[id] ?? []
       const crescita = g.length > 1 ? ` · giorno 1° ${g[0]} → ultimo ${g.at(-1)} ms` : ''
