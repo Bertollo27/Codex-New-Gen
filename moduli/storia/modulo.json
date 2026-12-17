@@ -1,7 +1,7 @@
 {
   "nome": "storia",
   "prefisso": "storia",
-  "stato": "idea",
+  "stato": "demo",
   "versione_lingua": 1,
   "spiegazione": "Distretto Storia di NG (Nico 16/12/2026, CA7-CA9): coordina i cantieri trama, quest, scena, scontri. Flusso comune in progetto/, cantieri in cantieri/. Bozza del contratto del distretto.",
   "offre": {
@@ -23,5 +23,9 @@
   "programmi": [],
   "progetto": "progetto/",
   "demo": null,
-  "collaudo": null
+  "collaudo": null,
+  "coordinatore": {
+    "titolo": "Coordinare il distretto Storia di NG",
+    "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCGiK4qk6Db7ks3YHB4XwgzU"
+  }
 }

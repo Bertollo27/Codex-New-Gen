@@ -2,8 +2,8 @@
   "nome": "quest",
   "distretto": "storia",
   "prefisso": "storia",
-  "stato": "idea",
-  "adesso": "Sostanza del Codex di prima censita, nessuna demo ancora.",
+  "stato": "demo",
+  "adesso": "Demo v6 sulle tre lenti (Percorso, Al tavolo, Meccanica), aspetta il parere di Nico.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere delle quest del distretto Storia: nodi, foglie, tracce e condizioni.",
   "offre": {
@@ -20,12 +20,17 @@
   "chiede": [],
   "programmi": [],
   "progetto": "progetto/",
-  "demo": [],
-  "thread": [
+  "demo": [
     {
-      "titolo": "Progettare l'editor delle quest di NG",
-      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC3kXJLYoLTDFb1coJjzkvEg"
+      "titolo": "Editor delle quest",
+      "link": "https://claude.ai/artifact/QbJQKAdwjf34Z7K1N3goRc",
+      "stato": "lavori",
+      "thread": {
+        "titolo": "Progettare l'editor delle quest di NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC3kXJLYoLTDFb1coJjzkvEg"
+      }
     }
   ],
+  "thread": [],
   "collaudo": null
 }
