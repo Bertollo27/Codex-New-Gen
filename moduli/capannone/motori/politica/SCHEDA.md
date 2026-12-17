@@ -52,23 +52,60 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 - Ai giocatori (`perGiocatori`): le fazioni che conoscono, la parola del gradino verso di loro, il loro rango. Mai i
   punti né i motivi.
 - Matrioska: motore `politica` con i profili **Spento** (fazioni e ranghi restano, nessuna stima) e **Fermo** (di base).
-  **Vivo** arriva con le mosse (tappa 5). Numeri da tarare: peso dell'affiliato 0,1, memoria delle fazioni 90 giorni.
+  **Vivo** arriva con le mosse (tappa 5). Numero da tarare: peso dell'affiliato 0,1. La memoria è quella delle
+  relazioni: la fazione ricorda ciò che ricordano i suoi membri.
+
+## Tappa 2: governi, cariche, successioni, PNG legati alla storia
+
+- Ogni area politica ha un **governo**: forma (parola del pacchetto, scelta con `formaDi`: lore, poi campagna, poi
+  libera), successione (**ereditaria**, **elettiva**, **nomina**, **acclamazione**), fazione che governa e cariche, una
+  sola delle quali è il **reggente**. Cambiare la forma con `istituisci` è vietato: si cambia solo con `cambiaForma`
+  dall'esito di un nodo (`nodo`) o dalla mano del master. Chi governa cambia con `cambiaGovernante`, dentro la forma.
+- Le cariche hanno un titolare (o sono vacanti); la storia di ogni carica resta sul giornale (genere `carica`), quindi
+  annullare una nomina rimette il titolare di prima.
+- **Successione** alla morte (genere `morte`, `dati.storia` se viene da un esito di storia): ereditaria = primo vivo
+  della linea di successione (le casate della tappa 3; finché non ci sono, il più alto in rango della fazione che
+  governa); elettiva = il collegio (capo e dignitari) vota chi stima di più, nessuno vota sé stesso; acclamazione =
+  votano tutti i membri, fra capo, dignitari e membri; nomina = sceglie il titolare della carica che nomina (di base il
+  reggente). Parità: rango, poi anzianità, poi codice.
+- **Card solo per i cambi grossi**: la morte del reggente fuori dalla storia lascia una **proposta** (genere
+  `proposta`) col successore, il perché e i collegamenti di trama del defunto; il master **conferma** (anche con un
+  altro successore) o **scarta** (carica vacante). Ogni altra successione parte da sola. Morto dalla storia, anche il
+  reggente passa da solo. Dentro una fazione, alla morte del capo sale da solo il più alto in rango.
+- **PNG legati alla storia** (lo dice la Storia, `legatoAStoria`): morti fuori dalla storia non muoiono, scompaiono per
+  30 giorni (genere `scomparsa`; la morte resta annullata nel registro). Chi scompare 3 volte in 365 giorni finisce in
+  `segnalazioni` per l'attenzione del master. Numeri da tarare nella matrioska (`immortali`, `anomalia`).
+- **Annulla a cascata**: ogni fatto nato da una morte (uscite, promozioni, successioni, proposte, conferme) porta
+  `dati.per`; annullata la morte, si annulla tutto, dall'ultimo, e torna lo stato di prima.
+- Fuori dal capannone, per ora funzioni da sostituire: `legatoAStoria` e `trama` (Storia), `stima` (relazioni delle
+  persone, per voti e nomine), `linea` (casate, tappa 3).
 
 ## Cosa offre
+
+`new Governi(politica, { legatoAStoria?, trama?, stima?, linea? })`, poi `istituisci`, `cambiaGovernante`,
+`cambiaForma`, `nomina`, `governo`, `aree`, `titolare`, `cariche`, `caricheDi`, `successore`, `proposte`, `conferma`,
+`scarta`, `vivo`, `presente`, `segnalazioni`; `formaDi` per la forma. Forme in `forme/governi.ts`.
 
 `new Politica(giornale, { regole?, regoleRelazioni? })`, poi `fonda` / `fattoFazione`, `entra` (anche cambio di rango),
 `esce`, `faConoscere`, `ritocca`, `fazione`, `fazioni`, `membri`, `capo`, `rango`, `fazioniDi`, `conosce`, `sa`,
 `stimaVerso`, `almeno`, `perGiocatori`, `chiudi`. Forme in `forme/politica.ts`.
 
-## Misure (banco a 500 PNG, 16 fazioni, 25 fatti ogni 15 minuti, 4 stime di fazione per scatto)
+## Misure (banco a 500 PNG, 16 fazioni, 2 governi, 25 fatti ogni 15 minuti)
 
-| Dove | Scatto p95 | Giorno peggiore | Mese | Note |
+| Dove | Versione | Scatto p95 | Giorno peggiore | Mese |
 |---|---|---|---|---|
-| container, 17/12, prima versione | 26,9 ms | 2185 ms | 34,4 s | una conoscenza scritta per fatto e fazione |
-| container, 17/12, cosa sa calcolato | 10,3 ms | 947 ms (rosso) | 15,8 s | nessuna conoscenza scritta |
-| container, 17/12, solo le righe che contano | 5,3 ms | 470 ms | 9,7 s | stessa impronta: stesse stime |
+| container | prima versione (4 letture a freddo per scatto) | 26,9 ms | 2185 ms | 34,4 s |
+| container | cosa sa calcolato, solo le righe che contano | 5,3 ms | 470 ms | 9,7 s |
+| pc2, SSD (Collaudo) | 809f1e3, come sopra | 26 ms | 3502 ms (rosso, giorno 15) | 31,6 s (rosso) |
+| container | tappa 2 + memoria delle coppie + letture come al tavolo | 4,6 ms | 326 ms | 7,6 s |
 
-Ottimizzazioni (1° giro): la fazione non scrive una conoscenza per fatto, la calcola; della persona stimata si leggono
-solo i fatti in cui ha agito (e, per i pochi generi «al contrario» come i ritocchi, quelli che ha subito), non quelli in
-cui era testimone. Il costo che resta cresce piano con la storia della persona stimata: se sul pc2 il giorno è rosso,
-il passo dopo è un indice in memoria fazione → persona → fatti, tenuto ascoltando il giornale.
+Ottimizzazioni: la fazione non scrive una conoscenza per fatto, la calcola; della persona stimata si leggono solo i
+fatti in cui ha agito (e i pochi generi «al contrario», come i ritocchi); una **memoria delle coppie** (fazione →
+persona, fino a 5.000) tiene i fatti già letti e legge solo i nuovi, svuotata a ogni Annulla e a ogni cambio di membri
+della fazione. **Carico del banco cambiato dalla PR 180** (accordo col dirigente del capannone, 17/12): le letture sono quelle del tavolo: a ogni scatto una fazione verso uno dei quattro «PG» del
+paese (letti di continuo), una fazione verso un'altra (le mosse) e una lettura a freddo. Prima erano quattro letture a
+freddo di PNG a caso, ognuna con la storia intera: non è il modo in cui il gioco legge le stime delle fazioni. Le
+righe della tabella prima della PR 180 hanno il carico vecchio: il confronto col pc2 (3502 ms) va fatto sapendolo. La
+lettura a freddo per scatto resta, apposta. Il picco del giorno 15 sul pc2 non è ancora spiegato: la rimisura col
+massimo per motore dirà chi lo ha. Il costo che resta cresce piano con la storia (lettura a freddo e scritture del
+giornale).
