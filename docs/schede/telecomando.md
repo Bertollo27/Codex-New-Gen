@@ -18,6 +18,7 @@ rimasto del sigillo), l'orologio, la barra di stato.
   e Tavolo.
 - **Barra di stato** (icone della legenda ri-meteo, ri-musica, ri-tv): Meteo, Musica, Calendario portano alla loro schermata della **pulsantiera** (da progettare, per
   ambiente e momento); TV apre il **pannello libero**.
+- **Pulsantiera · Musica** (al Tavolo variazioni, in Officina tool rapidi): scheda `docs/schede/suono-telecomando.md`.
 - **Pannello libero** (`client/src/kit/Pannello.tsx`, kit comune: `docs/schede/kit-editor.md`), lo stesso per tutti i
   pannelli in sovraimpressione: si trascina dalla barra, si allarga dall'angolo, ricorda posizione, dimensione e modo su
   quel dispositivo; 📌 fisso, ▭ si riduce alla barra quando il cursore esce, ⇤ si nasconde nel bordo lasciando una

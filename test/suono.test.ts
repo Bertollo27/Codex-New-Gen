@@ -133,3 +133,61 @@ test('il test dello strumento è lo stesso brano per tutti, spostato nell\'esten
   const timpani = s.strumenti.find((x) => x.famiglia === 'percussioni')!
   assert.equal((await prova(timpani.codice)).note[0].parte, 'Colpi')
 })
+
+// ---------- il suono adesso: la schermata Musica della pulsantiera (specs/013-suono-telecomando) ----------
+type Adesso = import('../moduli/suono/forme/adesso.ts').SuonoAdesso
+const ora = (b: Banco, nome: string, dati?: unknown) => eseguiSimulata(b, nome, dati ?? null) as Promise<Adesso>
+
+test('suono adesso: la Mano sposta il clima con la sua durata, «tienilo» lo fa programma, ↺ torna al programma', async () => {
+  const b = bancoInMemoria()
+  let s = await ora(b, 'suono.adesso.leggi')
+  assert.equal(s.origine, 'programma'); assert.equal(s.suona.strato, 'orchestra')
+  s = await ora(b, 'suono.adesso.clima', { tensione: 250 })
+  assert.equal(s.clima.tensione, 100); assert.equal(s.origine, 'mano'); assert.deepEqual(s.mano, { durata: 'fine-scena' })
+  s = await ora(b, 'suono.adesso.mano', { durata: 'solo-ora' })
+  assert.equal(s.mano?.durata, 'solo-ora')
+  s = await ora(b, 'suono.adesso.ritorna')
+  assert.equal(s.clima.tensione, s.programma.tensione); assert.equal(s.origine, 'programma'); assert.equal(s.mano, null)
+  await assert.rejects(() => ora(b, 'suono.adesso.mano', { durata: 'fine-scena' }), /ritocco/)
+  await ora(b, 'suono.adesso.clima', { umore: -40 })
+  s = await ora(b, 'suono.adesso.mano', { durata: 'tienilo' })
+  assert.equal(s.programma.umore, -40); assert.equal(s.origine, 'programma')
+})
+
+test('suono adesso: il momento pronto parte, rientra o si rimanda; il silenzio tace tutto', async () => {
+  const b = bancoInMemoria()
+  let s = await ora(b, 'suono.adesso.momento', { scelta: 'fine-frase' })
+  assert.equal(s.momento?.stato, 'suona'); assert.equal(s.suona.strato, 'momento')
+  await assert.rejects(() => ora(b, 'suono.adesso.momento', { scelta: 'non-ora' }), /rientro/)
+  s = await ora(b, 'suono.adesso.silenzio', { acceso: true })
+  assert.equal(s.suona.strato, 'silenzio')
+  s = await ora(b, 'suono.adesso.silenzio', { acceso: false })
+  assert.equal(s.suona.strato, 'momento')
+  s = await ora(b, 'suono.adesso.momento', { scelta: 'rientra' })
+  assert.equal(s.momento, null); assert.equal(s.suona.strato, 'orchestra')
+  await assert.rejects(() => ora(b, 'suono.adesso.momento', { scelta: 'subito' }), /Nessun momento/)
+  s = await ora(b, 'suono.adesso.strato', { strato: 'effetti', livello: 33 })
+  assert.equal(s.strati.effetti, 33)
+  await assert.rejects(() => ora(b, 'suono.adesso.strato', { strato: 'letto', livello: 3 }), /Strato/)
+})
+
+test('tool rapidi in Officina: abbina, mood (max 2) con annulla, prova d\'ascolto, «Non va»', async () => {
+  type Rapido = import('../moduli/suono/forme/adesso.ts').SuonoRapido
+  const b = bancoInMemoria(), r = (nome: string, dati?: unknown) => eseguiSimulata(b, nome, dati ?? null) as Promise<Rapido>
+  let s = await r('suono.rapido.leggi')
+  const e = s.recenti[0].codice
+  s = await r('suono.rapido.abbina', { effetto: e, dove: 'tipo', quando: 'sempre' })
+  assert.match(s.fatti[0].testo, /tutte le taverna/)
+  await assert.rejects(() => r('suono.rapido.abbina', { effetto: 'es-XXXX', dove: 'tipo', quando: 'sempre' }), /effetto/)
+  await assert.rejects(() => r('suono.rapido.mood', { parole: ['mo_teso', 'mo_triste', 'mo_eroico'] }), /due/)
+  const prima = s.mood
+  s = await r('suono.rapido.mood', { parole: ['mo_teso'], colore: 'cupo' })
+  assert.deepEqual(s.mood, { parole: ['mo_teso'], colore: 'cupo' })
+  s = await r('suono.rapido.annulla', { id: s.fatti[0].id })
+  assert.deepEqual(s.mood, prima)
+  const calmo = (await r('suono.rapido.prova', { pericolo: 0 })).prova.tensione
+  s = await r('suono.rapido.prova', { pericolo: 100, meteo: 'temporale' })
+  assert.ok(s.prova.tensione > calmo)
+  s = await r('suono.rapido.nonva', { cosa: 'Folla in taverna', motivo: 'troppo forte' })
+  assert.equal(s.fatti[0].tool, 'nonva')
+})

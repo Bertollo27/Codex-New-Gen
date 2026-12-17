@@ -7,7 +7,9 @@
 // - APERTO (clic sulla colonna; si riduce col clic fuori o «◂ Riduci»): orologio analogico, barra di stato, le FASCE
 //   (1 ambienti, 2 pagine, 3 sotto-pagine…): clic = sceglie la casella e mostra le sue voci nella fascia sotto, doppio
 //   clic = apre la schermata. Il percorso acceso resta evidenziato; il clic su un passaggio acceso torna alla sua
-//   fascia. Le fasce in più si stringono, l'orologio non si sposta. Poi la pulsantiera (da progettare) e i giocatori.
+//   fascia. Le fasce in più si stringono, l'orologio non si sposta. Poi la pulsantiera e i giocatori.
+// - PULSANTIERA: la schermata scelta dalla barra di stato. Musica è fatta (specs/013-suono-telecomando, Musica.tsx);
+//   al Tavolo variazioni sul programma, in Officina tool rapidi (Rapidi.tsx). Meteo e Calendario da progettare. L'icona Musica della barra pulsa col momento pronto e si fa rossa col silenzio.
 // - Tab = la schermata gemella (Mappa → Glifo → Bacheca); Maiusc+Tab = la stessa pagina fra Officina e Tavolo.
 
 import { useEffect, useRef, useState } from 'react'
@@ -15,6 +17,10 @@ import { icona } from '../icone.ts'
 import { Icona } from '../Icona.tsx'
 import { Orologio } from './Orologio.tsx'
 import { Giocatori } from './Giocatori.tsx'
+import { Musica } from './Musica.tsx'
+import { Rapidi } from './Rapidi.tsx'
+import { azione } from '../server.ts'
+import type { SuonoAdesso } from '../../../moduli/suono/forme/adesso.ts'
 import { Pannello } from '../kit/Pannello.tsx'
 import type { DataGioco, Pagina, Schermata, VoceNavigazione } from '../../../condiviso/tipi.ts'
 
@@ -47,9 +53,13 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
   const [linguetta, setLinguetta] = useState<Linguetta | null>(null)
   const [tv, setTv] = useState(false)
   const [data, setData] = useState<DataGioco | null>(null)
+  const [adesso, setAdesso] = useState<SuonoAdesso | null>(null) // il suono adesso: per la schermata Musica e l'icona della barra
   const el = useRef<HTMLElement>(null), ultimo = useRef<{ id: string; t: number } | null>(null)
   const percorso = strada(albero, schermata)
   const acceso = (id: string) => percorso.some((v) => v.id === id)
+
+  // il suono adesso, una volta all'apertura (poi lo aggiornano le azioni della schermata Musica)
+  useEffect(() => { azione<SuonoAdesso>('suono.adesso.leggi').then(setAdesso, (e: Error) => console.warn('Suono adesso non letto:', e)) }, [])
 
   // le fasce e i cilindri seguono la schermata aperta
   const chiave = percorso.map((v) => v.id).join('/')
@@ -141,7 +151,8 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
       <Orologio campagna={campagna} largo={largo} avvisa={avvisa} alData={setData} />
       <div className="ng-barra-stato" role="toolbar" aria-label="Barra di stato">
         {PULSANTIERA.map(([id, nome, ico]) => <button key={id} type="button" aria-pressed={largo && linguetta === id} onClick={() => linguettaScelta(id)}
-          title={id === 'calendario' && data ? `${data.giorno} ${data.nomeMese} · ${data.stagione}` : `${nome}: la sua schermata nella pulsantiera`}>{id === 'calendario' ? (data ? `Giorno ${data.giorno}` : nome) : <Icona codice={ico} titolo={nome} />}</button>)}
+          className={id === 'musica' && adesso ? `${adesso.silenzio ? 'zitto' : ''}${adesso.momento?.stato === 'pronto' ? ' pulsa' : ''}` : undefined}
+          title={id === 'calendario' && data ? `${data.giorno} ${data.nomeMese} · ${data.stagione}` : id === 'musica' && adesso ? `Musica: ${adesso.suona.nome}${adesso.momento?.stato === 'pronto' ? ' · momento pronto' : ''}` : `${nome}: la sua schermata nella pulsantiera`}>{id === 'calendario' ? (data ? `Giorno ${data.giorno}` : nome) : <Icona codice={ico} titolo={nome} />}</button>)}
         <button type="button" aria-pressed={tv} onClick={() => setTv(!tv)} title="Cosa mostra la TV: pannello libero"><Icona codice="gi-3885" titolo="TV" /></button>
       </div>
       {largo
@@ -155,8 +166,12 @@ export function Telecomando({ albero, schermata, pagina, campagna, scegli, mostr
           </div>
         : <div className="ng-cilindri" ref={cilindri} onPointerLeave={() => { setFuoco({}); setScatto(null) }}>{righe.map((_, k) => cilindro(k))}</div>}
       {largo && <section className="ng-pulsantiera" aria-label="Pulsantiera">
-        <b>{PULSANTIERA.find(([id]) => id === linguetta)?.[1] ?? 'Pulsantiera'}</b>
-        <p className="ng-tenue">Da progettare: si costruisce piano piano, per ambiente e momento.</p>
+        <b>{linguetta === 'musica' && pagina?.ambiente === 'officina' ? 'Suono · tool rapidi' : PULSANTIERA.find(([id]) => id === linguetta)?.[1] ?? 'Pulsantiera'}</b>
+        {linguetta === 'musica' && pagina?.ambiente === 'officina'
+          ? <Rapidi apriSuono={() => scegli('officina-suono')} avvisa={avvisa} />
+          : linguetta === 'musica'
+          ? <Musica adesso={adesso} cambia={setAdesso} ambiente={pagina?.ambiente} avvisa={avvisa} apriSuono={() => scegli('officina-suono')} />
+          : <p className="ng-tenue">Da progettare: si costruisce piano piano, per ambiente e momento.</p>}
       </section>}
       {pagina?.ambiente === 'tavolo' && <Giocatori largo={largo} mostra={mostra} avvisa={avvisa} />}
       {tv && <Pannello id="tv" titolo="TV" chiudi={() => setTv(false)}>
