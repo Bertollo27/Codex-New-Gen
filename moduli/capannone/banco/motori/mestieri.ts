@@ -23,6 +23,10 @@ const QUOTE_GRADI = [40, 35, 20, 5, 0]
 const TETTI: Record<string, number> = { dormiente: -1, comprimario: 2, importante: 3, principale: 4 }
 const ORA = 60, GIORNO = 1440
 const FIRMA = 'banco-mestieri'
+// merci del listino di prova del banco del mercato (codice, prezzo pieno, grado di rarità): uno scambio deve nominare
+// una merce che il mercato conosce, quando i due motori girano insieme
+const MERCI: readonly (readonly [string, number, number])[] = [['M-02', 0.5, 0], ['M-05', 2, 0], ['M-06', 8, 1], ['M-09', 15, 1], ['M-10', 75, 2], ['M-14', 50, 2], ['M-13', 1500, 3], ['M-15', 5000, 4]]
+const PESI_MERCI = [30, 20, 15, 12, 8, 7, 5, 3]
 const MIEI = new Set(['mestieri', FIRMA])
 
 export function motoreMestieri(): MotoreBanco {
@@ -34,6 +38,7 @@ export function motoreMestieri(): MotoreBanco {
   let ultimoGrado = new Map<string, number>() // persona|mestiere → grado dell'ultimo fatto «mestiere-grado»
   let toccati = new Set<string>()
   let adesso = 0
+  let luogo = ''
   const mes = () => { if (!m) throw new Error('Mestieri non preparati'); return m }
   const aCaso = () => persone[d.intero(0, persone.length - 1)]
 
@@ -45,6 +50,7 @@ export function motoreMestieri(): MotoreBanco {
       iscriviMestieri()
       const valori = chiama<{ valori: Record<string, unknown> }>(ctx, 'motore.regole', { campagna: mondo.campagna, motore: 'mestieri' }).valori
       g = mondo.giornale
+      luogo = mondo.luogo
       m = new Mestieri({ file: fileDeiMestieri(ctx.dati, mondo.campagna), giornale: g, catalogo: CATALOGO, regole: () => valori })
       d = dado(figlio(seme, 'lavori'))
       scambi = annullati = lavori = premi = ritocchi = confermati = 0; adesso = 0
@@ -80,12 +86,17 @@ export function motoreMestieri(): MotoreBanco {
           if (d.numero() < 0.05) dati.mentore = aCaso().codice
           return { genere: LAVORO, chi: [p.codice], quando: s.a, origine: 'banco', da: FIRMA, dati }
         })
-        // i mercanti commerciano: una vendita (guadagno o perdita, a volte merce rara) e un acquisto (sconto strappato)
+        // i mercanti commerciano: una vendita (guadagno o perdita, a volte merce rara) e un acquisto (sconto strappato).
+        // Formato unico del fatto «scambio», quello della SCHEDA del mercato: dove, merce del listino di prova, quantita,
+        // totale, listino, rarita (e costo, guadagno, pezziPropri in vendita)
         for (const p of persone) {
           if (p.mestieri[0].mestiere !== 'mercante') continue
-          const costo = d.intero(5, 50), guadagno = Math.round(costo * (d.numero() - 0.3)), listino = d.intero(5, 50)
-          nuovi.push({ genere: SCAMBIO, chi: [p.codice], quando: s.a, origine: 'banco', da: FIRMA, dati: { merce: 'M-1', quantita: -1, totale: costo + guadagno, costo, guadagno, pezziPropri: 1, rarita: d.scegli([0, 1, 2, 3, 4], [70, 15, 8, 5, 2]) } })
-          nuovi.push({ genere: SCAMBIO, chi: [p.codice], quando: s.a, origine: 'banco', da: FIRMA, dati: { merce: 'M-1', quantita: 1, totale: Math.round(listino * (0.7 + d.numero() * 0.4)), listino } })
+          const [mv, pv, rv] = d.scegli(MERCI, PESI_MERCI), [ma, pa, ra] = d.scegli(MERCI, PESI_MERCI)
+          const costo = Math.round(pv * (0.6 + d.numero() * 0.4) * 100) / 100
+          const totale = Math.round(pv * (0.5 + d.numero() * 0.6) * 100) / 100, guadagno = Math.round((totale - costo) * 100) / 100
+          const acquisto = Math.round(pa * (0.7 + d.numero() * 0.4) * 100) / 100
+          nuovi.push({ genere: SCAMBIO, chi: [p.codice], dove: luogo, quando: s.a, origine: 'banco', da: FIRMA, dati: { merce: mv, quantita: -1, totale, listino: pv, rarita: rv, costo, guadagno, pezziPropri: 1 } })
+          nuovi.push({ genere: SCAMBIO, chi: [p.codice], dove: luogo, quando: s.a, origine: 'banco', da: FIRMA, dati: { merce: ma, quantita: 1, totale: acquisto, listino: pa, rarita: ra } })
           scambi += 2
         }
         gg.scriviTanti(nuovi)
