@@ -83,6 +83,7 @@ registraMotore({
 /** Il file del mercato di una campagna, accanto al giornale del capannone. */
 export const fileDelMercato = (dati: string, campagna: string) => join(dati, 'capannone', `${campagna}-mercato.db`)
 
+type Contesto3 = { rm: Regole; rs: Regole; p: Piazza }
 const lista = (x: unknown): string[] => (Array.isArray(x) ? x.map(String).map((s) => s.trim()).filter(Boolean) : [])
 
 export class Mercato {
@@ -91,10 +92,23 @@ export class Mercato {
   readonly giornale: Giornale
   private ctx: Contesto
   private q: Record<string, StatementSync>
+  private preparate = new Map<string, StatementSync>()
+  /** Un'istruzione preparata una volta sola e poi riusata. */
+  private st(sql: string): StatementSync {
+    let x = this.preparate.get(sql)
+    if (!x) this.preparate.set(sql, x = this.db.prepare(sql))
+    return x
+  }
   private smetti: () => void
   private smettiGradi: () => void
   /** Il grado di mestiere di una persona: si sostituisce quando il motore dei mestieri offre la sua lettura. */
   gradoDi: GradoDi
+  /** Le merci già lette (il listino cambia solo da listino()). */
+  private merci = new Map<string, Merce>()
+  /** Le piazze già lette (null = il luogo non ne ha una): cambiano solo da piazza(). */
+  private piazze = new Map<string, { abitanti: number | null; abbonda: string[]; scarseggia: string[] } | null>()
+  /** Il contesto dello scambio che il mercato sta scrivendo: il suo ascoltatore lo riusa invece di rileggerlo. */
+  private inCorso: { luogo: string; c: Contesto3 } | null = null
 
   constructor(ctx: Contesto, campagna: string, giornale: Giornale, file = fileDelMercato(ctx.dati, campagna), gradoDi?: GradoDi) {
     this.ctx = ctx
@@ -126,7 +140,7 @@ export class Mercato {
     }
     this.smetti = giornale.ascolta('mercato', [GENERE_SCAMBIO], (f, cosa) => (cosa === 'scritto' ? this.registra(f) : this.rimetti(f)))
     this.smettiGradi = giornale.ascolta('mercato-gradi', [GENERE_GRADO], (f) => this.aggiornaGrado(f))
-    this.gradoDi = gradoDi ?? ((persona, mestiere) => Number((this.db.prepare('SELECT grado FROM gradi WHERE persona = ? AND mestiere = ?').get(persona, mestiere) as { grado: number } | undefined)?.grado ?? 0))
+    this.gradoDi = gradoDi ?? ((persona, mestiere) => Number((this.st('SELECT grado FROM gradi WHERE persona = ? AND mestiere = ?').get(persona, mestiere) as { grado: number } | undefined)?.grado ?? 0))
   }
 
   // ---------- contenuto: listino e piazze ----------
@@ -142,14 +156,23 @@ export class Mercato {
     try {
       for (const m of merci) this.q.metti.run(m.codice, m.nome, m.prezzo, m.grado, m.categoria ?? '')
       this.db.exec('COMMIT')
+      this.merci.clear()
     } catch (e) { this.db.exec('ROLLBACK'); throw e }
     return merci.length
   }
 
   merce(codice: string): Merce {
+    const gia = this.merci.get(codice)
+    if (gia) return gia
     const r = this.q.merce.get(codice) as unknown as Merce | undefined
     if (!r) throw new Error(`Merce sconosciuta: ${codice}`)
-    return { ...r, prezzo: r.prezzo === null ? null : Number(r.prezzo), grado: Number(r.grado) }
+    const m = { ...r, prezzo: r.prezzo === null ? null : Number(r.prezzo), grado: Number(r.grado) }
+    this.merci.set(codice, m)
+    return m
+  }
+
+  private haMerce(codice: string): boolean {
+    return this.merci.has(codice) || !!this.q.merce.get(codice)
   }
 
   /** Cosa sa il mercato di un luogo (contenuto della campagna): abitanti e segni di lore. */
@@ -157,6 +180,7 @@ export class Mercato {
     chiama(this.ctx, 'entita.leggi', { campagna: this.campagna, codice: luogo })
     if (p.abitanti != null && !(Number.isInteger(p.abitanti) && p.abitanti >= 0)) throw new Error('Gli abitanti sono un intero da 0 in su')
     this.q.mettiPiazza.run(luogo, p.abitanti ?? null, JSON.stringify(lista(p.abbonda)), JSON.stringify(lista(p.scarseggia)))
+    this.piazze.delete(luogo)
   }
 
   /** La piazza che vale per un luogo: abitanti del più vicino che li ha (anche i luoghi sopra), segni di tutti, il più vicino prima. */
@@ -165,11 +189,16 @@ export class Mercato {
     const visti = new Set<string>()
     for (let c: string | null = luogo; c && !visti.has(c);) {
       visti.add(c)
-      const r = this.q.piazza.get(c) as { abitanti: number | null; abbonda: string; scarseggia: string } | undefined
+      let r = this.piazze.get(c)
+      if (r === undefined) {
+        const x = this.q.piazza.get(c) as { abitanti: number | null; abbonda: string; scarseggia: string } | undefined
+        r = x ? { abitanti: x.abitanti === null ? null : Number(x.abitanti), abbonda: JSON.parse(x.abbonda), scarseggia: JSON.parse(x.scarseggia) } : null
+        this.piazze.set(c, r)
+      }
       if (r) {
-        if (out.abitanti === undefined && r.abitanti !== null) out.abitanti = Number(r.abitanti)
-        for (const w of JSON.parse(r.abbonda) as string[]) if (!out.abbonda.includes(w) && !out.scarseggia.includes(w)) out.abbonda.push(w)
-        for (const w of JSON.parse(r.scarseggia) as string[]) if (!out.abbonda.includes(w) && !out.scarseggia.includes(w)) out.scarseggia.push(w)
+        if (out.abitanti === undefined && r.abitanti !== null) out.abitanti = r.abitanti
+        for (const w of r.abbonda) if (!out.abbonda.includes(w) && !out.scarseggia.includes(w)) out.abbonda.push(w)
+        for (const w of r.scarseggia) if (!out.abbonda.includes(w) && !out.scarseggia.includes(w)) out.scarseggia.push(w)
       }
       c = chiama<{ dentro: string | null }>(this.ctx, 'entita.leggi', { campagna: this.campagna, codice: c }).dentro
     }
@@ -178,12 +207,20 @@ export class Mercato {
 
   // ---------- la risposta di sempre ----------
 
+  /**
+   * Regole e piazza di un luogo, lette una volta: chi fa molte domande di fila sullo stesso luogo (un giro di scatto, una
+   * pagina che mostra il mercato) le legge qui e le passa, così le regole non si rileggono a ogni merce.
+   */
+  contesto(luogo: string): Contesto3 {
+    return { rm: this.regole('mercato', luogo), rs: this.regole('scorte', luogo), p: this.piazzaDi(luogo) }
+  }
+
   private regole(motore: 'mercato' | 'scorte', luogo: string): Regole {
     return chiama<{ valori: Regole }>(this.ctx, 'motore.regole', { campagna: this.campagna, motore, voce: luogo }).valori
   }
 
   /** Cosa si trova qui e a che prezzo, per una merce, al minuto indicato (serve alle scorte che tornano col tempo). */
-  offerta(luogo: string, merce: string | Merce, adesso: number, cache?: { rm: Regole; rs: Regole; p: Piazza }): Offerta {
+  offerta(luogo: string, merce: string | Merce, adesso: number, cache?: Contesto3): Offerta {
     const m = typeof merce === 'string' ? this.merce(merce) : merce
     const rm = cache?.rm ?? this.regole('mercato', luogo), rs = cache?.rs ?? this.regole('scorte', luogo)
     const p = cache?.p ?? this.piazzaDi(luogo)
@@ -217,8 +254,8 @@ export class Mercato {
   }
 
   /** Il mercato di un luogo: tutte le merci del listino (cerca = parte del nome), con disponibilità e prezzo. */
-  mercatoDi(luogo: string, adesso: number, cerca = ''): { luogo: string; modo: string; scorte: boolean; piazza: Piazza; merci: Offerta[] } {
-    const rm = this.regole('mercato', luogo), rs = this.regole('scorte', luogo), p = this.piazzaDi(luogo)
+  mercatoDi(luogo: string, adesso: number, cerca = '', c?: Contesto3): { luogo: string; modo: string; scorte: boolean; piazza: Piazza; merci: Offerta[] } {
+    const { rm, rs, p } = c ?? this.contesto(luogo)
     const q = cerca.trim().toLowerCase()
     const merci = (this.q.merci.all() as unknown as Merce[]).filter((m) => !q || m.nome.toLowerCase().includes(q))
       .map((m) => this.offerta(luogo, { ...m, prezzo: m.prezzo === null ? null : Number(m.prezzo), grado: Number(m.grado) }, adesso, { rm, rs, p }))
@@ -228,11 +265,11 @@ export class Mercato {
   // ---------- scambi: si scrivono sul giornale, le scorte cambiano ascoltando ----------
 
   /** Compra (quantità positiva) o vende (negativa). Scrive il fatto «scambio» sul giornale; le scorte seguono il fatto. */
-  scambia(s: Scambio): EsitoScambio {
+  scambia(s: Scambio, c?: Contesto3): EsitoScambio {
     const n = Math.round(Number(s.quantita) || 0)
     if (!n) throw new Error('Scrivi quanti pezzi (negativo per vendere)')
     if (Math.abs(n) > MAX_PEZZI) throw new Error(`Al massimo ${MAX_PEZZI} pezzi per scambio`)
-    const rm = this.regole('mercato', s.luogo), rs = this.regole('scorte', s.luogo), p = this.piazzaDi(s.luogo)
+    const { rm, rs, p } = c ?? this.contesto(s.luogo)
     const o = this.offerta(s.luogo, s.merce, s.quando, { rm, rs, p })
     if (o.prezzo === null) throw new Error(`${o.nome} non ha un prezzo: non si compra né si vende`)
     if (n > 0 && !s.forza) {
@@ -251,35 +288,39 @@ export class Mercato {
     const rarita = this.merce(o.merce).grado
     // chi vende ciò che aveva comprato al mercato: costo di quei pezzi e guadagno (per il motore delle professioni)
     const resa = n < 0 ? this.resa(s.chi[0], o.merce, -n, conto.totale) : null
-    const [f] = this.giornale.scriviTanti([{
+    this.inCorso = { luogo: s.luogo, c: { rm, rs, p } }
+    let scritto: Fatto[]
+    try { scritto = this.giornale.scriviTanti([{
       genere: GENERE_SCAMBIO, chi: s.chi, a: s.con ?? [], dove: s.luogo, quando: s.quando, origine: s.origine, da: 'mercato',
       dati: { merce: o.merce, quantita: n, totale: conto.totale, listino, rarita, ...(grado ? { grado } : {}), ...(resa ?? {}), ...(s.forza ? { forza: true } : {}) },
-    }])
-    const dopo = o.scorta ? this.offerta(s.luogo, o.merce, s.quando, { rm, rs, p }).scorta!.scorta : null
-    return { fatto: f.codice, merce: o.merce, quantita: n, totale: conto.totale, prezzoMedio: Math.round((conto.totale / Math.abs(n)) * 100) / 100, scortaPrima: o.scorta?.scorta ?? null, scortaDopo: dopo, grado, sconto: n > 0 ? sconto : 0, quota: n < 0 ? quota : 1 }
+    }]) } finally { this.inCorso = null }
+    const f = scritto[0]
+    const od = o.scorta ? this.offerta(s.luogo, o.merce, s.quando, { rm, rs, p }) : o
+    const dopo = od.scorta ? od.scorta.scorta : null
+    return { fatto: f.codice, merce: o.merce, quantita: n, totale: conto.totale, prezzoMedio: Math.round((conto.totale / Math.abs(n)) * 100) / 100, scortaPrima: o.scorta?.scorta ?? null, scortaDopo: dopo, prezzoPrima: o.prezzo, prezzoDopo: od.prezzo, grado, sconto: n > 0 ? sconto : 0, quota: n < 0 ? quota : 1 }
   }
 
   /** «↺ Togli le prove»: le scorte di un luogo (o di tutti) tornano normali. Gli scambi restano sul giornale. */
   azzera(luogo?: string): void {
-    if (luogo) this.db.prepare('DELETE FROM scorte WHERE luogo = ?').run(luogo)
+    if (luogo) this.st('DELETE FROM scorte WHERE luogo = ?').run(luogo)
     else this.db.exec('DELETE FROM scorte')
   }
 
   /** Lo stato delle scorte toccate, per il banco e le prove. */
   scorte(luogo?: string): { luogo: string; merce: string; q: number; dal: number }[] {
     const sql = `SELECT luogo, merce, q, dal FROM scorte${luogo ? ' WHERE luogo = ?' : ''} ORDER BY luogo, merce`
-    return (this.db.prepare(sql).all(...(luogo ? [luogo] : [])) as { luogo: string; merce: string; q: number; dal: number }[]).map((r) => ({ ...r, q: Number(r.q), dal: Number(r.dal) }))
+    return (this.st(sql).all(...(luogo ? [luogo] : [])) as { luogo: string; merce: string; q: number; dal: number }[]).map((r) => ({ ...r, q: Number(r.q), dal: Number(r.dal) }))
   }
 
   /** Gli scambi visti dal mercato: applicati alle scorte, solo annotati (scorte spente) o tolti (fatto annullato). */
   scambi(): { fatto: string; luogo: string; merce: string; quantita: number; stato: string }[] {
-    return (this.db.prepare('SELECT fatto, luogo, merce, quantita, stato FROM scambi ORDER BY rowid').all() as { fatto: string; luogo: string; merce: string; quantita: number; stato: string }[])
+    return (this.st('SELECT fatto, luogo, merce, quantita, stato FROM scambi ORDER BY rowid').all() as { fatto: string; luogo: string; merce: string; quantita: number; stato: string }[])
       .map((r) => ({ ...r, quantita: Number(r.quantita) }))
   }
 
   /** Quanti scambi ha visto il mercato, per stato. */
   conti(): { scambi: number; applicati: number; annotati: number; tolti: number } {
-    const r = this.db.prepare("SELECT count(*) AS n, sum(stato = 'applicato') AS a, sum(stato = 'annotato') AS o, sum(stato = 'tolto') AS t FROM scambi").get() as Record<string, number | null>
+    const r = this.st("SELECT count(*) AS n, sum(stato = 'applicato') AS a, sum(stato = 'annotato') AS o, sum(stato = 'tolto') AS t FROM scambi").get() as Record<string, number | null>
     return { scambi: Number(r.n ?? 0), applicati: Number(r.a ?? 0), annotati: Number(r.o ?? 0), tolti: Number(r.t ?? 0) }
   }
 
@@ -291,7 +332,7 @@ export class Mercato {
 
   /** Quanto rende una vendita: i pezzi venduti che erano nel magazzino di chi vende, il loro costo medio e il guadagno. */
   private resa(persona: string, merce: string, pezzi: number, totale: number): { pezziPropri: number; costo: number; guadagno: number } | null {
-    const r = this.db.prepare('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(persona, merce) as { pezzi: number; costo: number } | undefined
+    const r = this.st('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(persona, merce) as { pezzi: number; costo: number } | undefined
     const coperti = Math.min(pezzi, Number(r?.pezzi ?? 0))
     if (!r || coperti <= 0) return null
     const costo = Math.round((Number(r.costo) / Number(r.pezzi)) * coperti * 100) / 100
@@ -300,14 +341,14 @@ export class Mercato {
 
   /** Il magazzino di chi compra e vende al mercato (il primo di «chi»): pezzi comprati e quanto sono costati. */
   magazzino(persona: string): { merce: string; pezzi: number; costo: number }[] {
-    return (this.db.prepare('SELECT merce, pezzi, costo FROM magazzino WHERE persona = ? AND pezzi > 0 ORDER BY merce').all(persona) as { merce: string; pezzi: number; costo: number }[])
+    return (this.st('SELECT merce, pezzi, costo FROM magazzino WHERE persona = ? AND pezzi > 0 ORDER BY merce').all(persona) as { merce: string; pezzi: number; costo: number }[])
       .map((r) => ({ merce: r.merce, pezzi: Number(r.pezzi), costo: Math.round(Number(r.costo) * 100) / 100 }))
   }
 
   private muovi(persona: string, merce: string, pezzi: number, costo: number): void {
-    const r = this.db.prepare('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(persona, merce) as { pezzi: number; costo: number } | undefined
+    const r = this.st('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(persona, merce) as { pezzi: number; costo: number } | undefined
     const p = Math.max(0, Number(r?.pezzi ?? 0) + pezzi), c = p > 0 ? Math.max(0, Number(r?.costo ?? 0) + costo) : 0
-    this.db.prepare('INSERT INTO magazzino (persona, merce, pezzi, costo) VALUES (?, ?, ?, ?) ON CONFLICT (persona, merce) DO UPDATE SET pezzi = excluded.pezzi, costo = excluded.costo').run(persona, merce, p, c)
+    this.st('INSERT INTO magazzino (persona, merce, pezzi, costo) VALUES (?, ?, ?, ?) ON CONFLICT (persona, merce) DO UPDATE SET pezzi = excluded.pezzi, costo = excluded.costo').run(persona, merce, p, c)
   }
 
   /** Un fatto «mestiere-grado»: vale l'ultimo non annullato, così l'Annulla riporta il grado di prima. */
@@ -317,8 +358,8 @@ export class Mercato {
     for (const persona of f.chi) {
       const ultimo = this.giornale.leggi({ persona, ruolo: 'chi', generi: [GENERE_GRADO], limite: 1000 }).find((x) => x.dati.mestiere === mestiere)
       const g = Number(ultimo?.dati.grado)
-      if (ultimo && Number.isFinite(g)) this.db.prepare('INSERT INTO gradi (persona, mestiere, grado, fatto) VALUES (?, ?, ?, ?) ON CONFLICT (persona, mestiere) DO UPDATE SET grado = excluded.grado, fatto = excluded.fatto').run(persona, mestiere, g, ultimo.codice)
-      else this.db.prepare('DELETE FROM gradi WHERE persona = ? AND mestiere = ?').run(persona, mestiere)
+      if (ultimo && Number.isFinite(g)) this.st('INSERT INTO gradi (persona, mestiere, grado, fatto) VALUES (?, ?, ?, ?) ON CONFLICT (persona, mestiere) DO UPDATE SET grado = excluded.grado, fatto = excluded.fatto').run(persona, mestiere, g, ultimo.codice)
+      else this.st('DELETE FROM gradi WHERE persona = ? AND mestiere = ?').run(persona, mestiere)
     }
   }
 
@@ -328,11 +369,12 @@ export class Mercato {
     // Sul giornale condiviso anche altri scrivono «scambio» (es. il banco dei mestieri, uno scambio fuori dal mercato):
     // il mercato conta solo quelli che può mettere in una sua piazza, cioè con luogo, merce del listino e quantità.
     const merce = String(f.dati.merce ?? ''), n = Math.round(Number(f.dati.quantita) || 0)
-    if (!f.dove || !merce || !n || !this.q.merce.get(merce)) return
-    const rm = this.regole('mercato', f.dove), rs = this.regole('scorte', f.dove)
+    if (!f.dove || !merce || !n || !this.haMerce(merce)) return
+    const mio = this.inCorso?.luogo === f.dove ? this.inCorso.c : null
+    const rm = mio?.rm ?? this.regole('mercato', f.dove), rs = mio?.rs ?? this.regole('scorte', f.dove)
     let stato = 'annotato'
     if (rs.acceso === true && rm.modo === 'semplice') {
-      const o = this.offerta(f.dove, merce, f.quando, { rm, rs, p: this.piazzaDi(f.dove) })
+      const o = this.offerta(f.dove, merce, f.quando, { rm, rs, p: mio?.p ?? this.piazzaDi(f.dove) })
       if (o.scorta) {
         this.q.mettiScorta.run(f.dove, merce, Math.max(0, o.scorta.scorta - n), f.quando)
         stato = 'applicato'
@@ -342,12 +384,12 @@ export class Mercato {
     // il magazzino di chi compra o vende: comprando entrano pezzi e costo, vendendo escono al costo medio
     const chi = f.chi[0], totale = Number(f.dati.totale)
     if (chi && Number.isFinite(totale)) {
-      const r = this.db.prepare('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(chi, merce) as { pezzi: number; costo: number } | undefined
+      const r = this.st('SELECT pezzi, costo FROM magazzino WHERE persona = ? AND merce = ?').get(chi, merce) as { pezzi: number; costo: number } | undefined
       const pezzi = n > 0 ? n : -Math.min(-n, Number(r?.pezzi ?? 0))
       const costo = n > 0 ? totale : r && Number(r.pezzi) > 0 ? (Number(r.costo) / Number(r.pezzi)) * pezzi : 0
       if (pezzi) {
         this.muovi(chi, merce, pezzi, costo)
-        this.db.prepare('INSERT INTO movimenti (fatto, persona, merce, pezzi, costo) VALUES (?, ?, ?, ?, ?)').run(f.codice, chi, merce, pezzi, costo)
+        this.st('INSERT INTO movimenti (fatto, persona, merce, pezzi, costo) VALUES (?, ?, ?, ?, ?)').run(f.codice, chi, merce, pezzi, costo)
       }
     }
   }
@@ -361,10 +403,10 @@ export class Mercato {
       if (r) this.q.mettiScorta.run(s.luogo, s.merce, Math.max(0, Number(r.q) + Number(s.quantita)), Number(r.dal))
     }
     this.q.statoScambio.run('tolto', f.codice)
-    const mv = this.db.prepare('SELECT persona, merce, pezzi, costo FROM movimenti WHERE fatto = ?').get(f.codice) as { persona: string; merce: string; pezzi: number; costo: number } | undefined
+    const mv = this.st('SELECT persona, merce, pezzi, costo FROM movimenti WHERE fatto = ?').get(f.codice) as { persona: string; merce: string; pezzi: number; costo: number } | undefined
     if (mv) {
       this.muovi(mv.persona, mv.merce, -Number(mv.pezzi), -Number(mv.costo))
-      this.db.prepare('DELETE FROM movimenti WHERE fatto = ?').run(f.codice)
+      this.st('DELETE FROM movimenti WHERE fatto = ?').run(f.codice)
     }
   }
 }
