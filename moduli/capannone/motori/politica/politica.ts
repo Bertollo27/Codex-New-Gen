@@ -27,6 +27,25 @@ export const ALBERO_POLITICA = {
   conferma: { _nome: 'Cosa chiede conferma', reggente: true },
   // mosse delle fazioni (tappa 5, Nico 17/12): una a settimana, impatto moderato per cominciare, grosse con card
   mosse: { _nome: 'Mosse delle fazioni', acceso: true, giorni: 7, impatto: 1, scoperta: 0.5 },
+  // beni ed eserciti (tappa 6, idea di Nico 17/12): i beni rendono oro ogni settimana; il mantenimento dei soldati è
+  // soldati × costoSoldato × e^(k × soldati / abitanti tenuti), così cresce in modo esponenziale e fa da tetto naturale
+  patrimoni: {
+    _nome: 'Beni ed eserciti',
+    acceso: true,
+    giorni: 7,
+    costoSoldato: 1,
+    k: 20,
+    reclutamento: 5,
+    recluta: 0.01,
+    riserva: 4,
+    diserzione: 0.2,
+    margine: 0.3,
+    abitantiMinimi: 50,
+    scalaOro: 400,
+    scalaSoldati: 60,
+    oroPerPunto: 10,
+    soldatiPerPunto: 2,
+  },
   // influenza sulle aree (tappa 4): controlla chi supera la soglia con un margine sulla seconda, altrimenti è contesa
   influenza: { _nome: 'Influenza e controllo', soglia: 50, margine: 15 },
   // le casate (tappa 3, Nico 17/12): prima storia e lore, il seme genera ciò che manca; 3 generazioni di avi per le
@@ -58,8 +77,8 @@ export const ALBERO_POLITICA = {
 }
 export const PROFILI_POLITICA = [
   { codice: 'politica-spento', nome: 'Spento', blocco: '', descrizione: 'Fazioni e membri restano scritti, ma nessuna stima delle fazioni.', valori: { acceso: false } },
-  { codice: 'politica-fermo', nome: 'Fermo', blocco: '', descrizione: 'Fazioni, ranghi e stime; si muovono solo con la storia e la mano del master.', valori: { 'casate.vive.acceso': false, 'mosse.acceso': false } },
-  { codice: 'politica-vivo', nome: 'Vivo', blocco: '', descrizione: 'Come Fermo, più le mosse delle fazioni a settimana e le casate vive a stagione.', valori: {} },
+  { codice: 'politica-fermo', nome: 'Fermo', blocco: '', descrizione: 'Fazioni, ranghi e stime; si muovono solo con la storia e la mano del master.', valori: { 'casate.vive.acceso': false, 'mosse.acceso': false, 'patrimoni.acceso': false } },
+  { codice: 'politica-vivo', nome: 'Vivo', blocco: '', descrizione: 'Come Fermo, più le mosse delle fazioni e il bilancio di beni ed eserciti a settimana, e le casate vive a stagione.', valori: {} },
 ]
 
 let iscritto = false
