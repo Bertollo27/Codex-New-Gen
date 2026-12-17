@@ -9,6 +9,7 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 | Thread | Passi | Adesso |
 |---|---|---|
 | Progettare il gusto musicale del direttore d'orchestra (fuori da NG, nei file del progetto) | F15, F26, F27 | ciclo misura-correggi da validare su più brani con Nico |
+| Suonare dal vivo la libreria musicale | F27 (improvvisatore dal vivo, `improvvisatore/`) | compositore del 13/12 portato in TypeScript sugli strumenti veri, 12 mood; si unisce quando Nico dice che è pronto |
 
 ## Riguarda questo cantiere
 
