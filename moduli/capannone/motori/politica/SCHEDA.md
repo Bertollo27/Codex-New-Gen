@@ -250,6 +250,7 @@ tengono un corpo armato, il cui costo cresce in modo esponenziale così che ness
 | container | 3° giro: le coppie già lette non rileggono il giornale (l'ascolto aggiunge i fatti nuovi), Annulla mirato, seconda lettura solo per chi ha subito fatti «al contrario» (politica 2,6-2,8 s, stessa impronta) | 1,9 ms (politica) | — | — |
 | container | tappa 5: mosse delle fazioni, una settimana ogni scatto del banco, il master decide le grosse ogni 2 giorni (77 mosse in 30 giorni) | 8,9 ms | 410 ms | 8,3 s |
 | container | tappa 6: beni ed eserciti, un bilancio a settimana per fazione (59 beni, 52 soldati in 30 giorni; politica 2,7 s, dal giorno 1° all'ultimo 97 → 106 ms) | 1,7 ms (politica) | 408 ms | 9,2 s |
+| container | lettura leggera + lettura a freddo una all'ora, giro intero (6 motori): politica 1,7 s del mese, piatta (giorno 1° 74 → ultimo 73 ms; prima 90 → 173) | 2,0 ms (politica) | 767 ms (giro intero) | 14,6 s (giro intero) |
 
 Generare le casate di un'area da 5.000 abitanti (container, giornale su file): 20 casate in 18 ms, 50 in 37 ms
 (obiettivo: meno di 1 s).
@@ -272,3 +273,9 @@ giornale condiviso del giro; la politica scrive solo i suoi fatti (fra fazioni, 
 vittima del primo fatto del paese nello scatto. Dalla tappa 3b i fatti del banco della politica (fra fazioni, morti)
 sono firmati `banco-politica`, non più `paese`: contano nel lavoro della politica e non svegliano gli ascoltatori del
 paese; lo stato del banco conta solo i fatti delle firme della politica.
+
+**Carico cambiato ancora (17/12, accordo col dirigente)**: la lettura a freddo di una coppia nuova passa da una a ogni
+scatto a **una all'ora** (scritto anche nel LEGGIMI del capannone). Nella stessa PR la lettura a freddo usa le righe
+leggere del giornale (`leggeri`, senza dati): tiene quelle che la fazione sa (circa un terzo) e prende intere solo
+quelle (`fatti(codici)`); stessa impronta di prima a parità di carico. Era l'85% della crescita della politica col
+passare dei giorni (da 12 a 122 righe lette per coppia in un mese).

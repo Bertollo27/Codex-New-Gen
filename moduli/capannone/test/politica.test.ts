@@ -121,7 +121,7 @@ test('giocatori: vedono solo le fazioni che conoscono, con la parola del gradino
 
 test('banco: sonde verdi e stesso stato a parità di seme', () => {
   let n = 0
-  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 200, motori: [motorePaese(), motorePolitica()] })
+  const giro = (seme: number) => gira({ dati: radice, campagna: `banco-${++n}`, ricetta: SCALE['50'], seme, scatti: 400, motori: [motorePaese(), motorePolitica()] })
   const a = giro(5), b = giro(5), c = giro(6)
   assert.deepEqual(a.problemi, [])
   assert.equal(a.impronta, b.impronta)

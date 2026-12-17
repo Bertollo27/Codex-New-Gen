@@ -4,7 +4,7 @@
 // delle relazioni (stesso codice), con la quota per rango al posto della quota del legame.
 
 import { registraMotore } from '../../../../server/porta.ts'
-import type { Fatto, FattoNuovo, Origine } from '../../forme/fatti.ts'
+import type { Fatto, FattoLeggero, FattoNuovo, Origine } from '../../forme/fatti.ts'
 import type { Fazione, FazioneNuova, FazionePerGiocatori, Membro, Rango, Segretezza, ValoriPolitica } from '../../forme/politica.ts'
 import type { Stima, ValoriRelazioni } from '../../forme/relazioni.ts'
 import type { Giornale } from '../giornale/giornale.ts'
@@ -289,6 +289,15 @@ export class Politica {
     return c(f.chi) || c(f.testimoni) || (!f.segreto && c(f.a))
   }
 
+  /** Come «sa», su una riga leggera del giornale (mai annullata). */
+  private saLeggero(fazione: string, f: FattoLeggero): boolean {
+    if (f.chi.includes(fazione) || f.testimoni.includes(fazione) || (!f.segreto && f.a.includes(fazione))) return true
+    const membri = this.dentro.get(fazione)
+    if (!membri?.size || this.regole(fazione).acceso === false) return false
+    const c = (v: string[]) => v.some((p) => membri.has(p))
+    return c(f.chi) || c(f.testimoni) || (!f.segreto && c(f.a))
+  }
+
   /** I fatti che una fazione sa (per le relazioni); per una persona, quelli del giornale. */
   private conosciuti(persona: string, limite: number, con?: string): Fatto[] {
     if (!this.tutte.has(persona) || !con) return this.giornale.conosciuti(persona, limite, con)
@@ -301,9 +310,11 @@ export class Politica {
     if (c) { this.coppie.delete(chiave); this.coppie.set(chiave, c) } else {
       const alContrario = this.alContrario ??= [...this.stime.generi.values()].filter((g) => g.chiStima === 'chi').map((g) => g.id)
       // la seconda lettura solo per chi ha subito almeno uno di quei fatti (sono pochi: lo si sa dall'ascolto)
-      const righe = [...this.giornale.leggi({ persona: con, ruolo: 'chi', limite: 100_000 }), ...(this.subiti().has(con) ? this.giornale.leggi({ persona: con, ruolo: 'a', generi: alContrario, limite: 100_000 }) : [])]
+      // prima le righe leggere (senza dati): si tengono quelle che la fazione sa, poi si prendono intere solo quelle
+      const righe = [...this.giornale.leggeri({ persona: con, ruolo: 'chi', limite: 100_000 }), ...(this.subiti().has(con) ? this.giornale.leggeri({ persona: con, ruolo: 'a', generi: alContrario, limite: 100_000 }) : [])]
       const visti = new Set<string>()
-      const fatti = righe.filter((f) => !visti.has(f.codice) && !!visti.add(f.codice) && this.sa(persona, f)).sort((a, b) => b.quando - a.quando || Number(b.codice.slice(3)) - Number(a.codice.slice(3)))
+      const saputi = righe.filter((f) => !visti.has(f.codice) && !!visti.add(f.codice) && this.saLeggero(persona, f)).sort((a, b) => b.quando - a.quando || Number(b.codice.slice(3)) - Number(a.codice.slice(3)))
+      const fatti = this.giornale.fatti(saputi.map((f) => f.codice))
       c = { fatti, codici: new Set(fatti.map((f) => f.codice)) }
       this.coppie.set(chiave, c)
       ;(this.perCon.get(con) ?? this.perCon.set(con, new Set()).get(con)!).add(chiave)
