@@ -7,7 +7,7 @@ Ogni thread che lavora nel distretto legge `flusso.md`, questo file e il progett
 - Ramo del distretto: `distretto/mondo-3d` (riprende `main`; a `main` solo al collegamento, dopo il sì di Nico). Il
   vecchio ramo `cantiere/mondo-3d` non si usa più. I rami dei cantieri (`cantiere/mondo-3d-<cantiere>`) nascono da qui.
 - Cantieri: `materiali` (F1, F17, F19), `oggetti` (F2-F4, F14-F16, F18, F25), `creature` (F5-F8, F20, F21, F29, F32,
-  F41), `cottura` (F26-F28, F30, F34, F43, F44). Tolti il 17/12/2026: F31, F33, F36. Comuni del distretto: F10, F23, F35, F37-F40. Del core: F9, F11-F13,
+  F41), `cottura` (F26-F28, F30, F31, F34, F43, F44). Tolti il 17/12/2026: F33, F36. Comuni del distretto: F10, F23, F35, F37-F40. Del core: F9, F11-F13,
   F22, F24.
 - Pagina interattiva del flusso: https://claude.ai/artifact/WV4ohNTDU5CLeFrLGnMzkd (ricavata da `flusso.md`).
 
@@ -16,7 +16,7 @@ Ogni thread che lavora nel distretto legge `flusso.md`, questo file e il progett
 | Thread | Ramo | Cantiere | Passi | Adesso |
 |---|---|---|---|---|
 | Disegnare il flusso completo del cantiere 3D | `claude/project-thread-a6ago5` | distretto | tutto il flusso, allineamento dei thread | costituzione del cantiere (questa PR) |
-| Completare la libreria dei materiali 3D di NG | suo | materiali, oggetti, cottura | F1, F2, F3, F4, F10, F13, F14-F19, F25, F26, F28, F30, F34, F42 | prove sul pc2 (PRV-0007): osteria e mappa giocabile fotografate dal modello, recita con Quaternius e UAL; messa in regola quando Nico conferma la decisione 6 |
+| Completare la libreria dei materiali 3D di NG | suo | materiali, oggetti, cottura | F1, F2, F3, F4, F10, F13, F14-F19, F25, F26, F28, F30, F31, F34, F42 | prove sul pc2 (PRV-0007): osteria e mappa giocabile fotografate dal modello, recita con Quaternius e UAL; messa in regola quando Nico conferma la decisione 6 |
 | Progettare le BM costruite in 3D | suo | cottura, creature, distretto | F27, F35, F37, F38, F40, F41 | fermo dopo l'ok alla camera per livello |
 | Ordinare la libreria 3D di NG su D | suo (lavora sul pc2, fuori dal repository) | creature, distretto | F5, F6, F7, F21, F23 | limiti dei giunti fatti; stato dei passi sotto |
 | Creare una libreria 3D coerente di creature | suo (lavora sul pc2) | creature | F8, F20, F32 | studio del viso, fonte per le bestie |
@@ -74,8 +74,8 @@ prefisso `mondo3d`.
   ambientali vere, Nico: «il livello grafico della locanda è altissimo così, non servono ulteriori cotture».
   Niente cottura in anticipo né pittura: si lavora direttamente su modelli e materiali (texture generiche per
   materiale, specifiche per un pezzo solo quando serve); l'editor si concentra sul creare bei pezzi, che si animano
-  e si fotografano direttamente sul modello. F30 diventa «Foto dal modello»; tolti F31 (cottura per variante), F33
-  (pittura dello sfondo) e F36 (figurina dipinta). La decisione 4 (pittura) è chiusa, la 5 resta solo per F16.
+  e si fotografano direttamente sul modello. F30 diventa «Foto dal modello»; tolti F33 (pittura dello sfondo) e F36 (figurina dipinta). La decisione 4
+  (pittura) è chiusa. F31 resta, rinominato «Foto in anticipo per variante» (Nico 17/12 10:47: «quella forse serve»).
 
 ## Decisioni in attesa
 
@@ -87,7 +87,7 @@ prefisso `mondo3d`.
 3. **Confine fra libreria e Mondo 3D** (F22, F27, F30): proposta: la libreria dà solo pezzi verificati, il Mondo 3D li
    usa attraverso le azioni del core e non ne tiene copie sue.
 4. **La pittura** (F33, F36): chiusa il 17/12/2026, niente pittura (foto dal modello).
-5. **Strato sfondo o entità (F16)**: cosa sta nella foto di fondo e cosa resta entità slegata al Tavolo (F31 tolto
-   il 17/12/2026).
+5. **Strato sfondo o entità (F16) e foto in anticipo per variante (F31)**: cosa sta nella foto di fondo, cosa resta
+   entità slegata al Tavolo e quali varianti si fotografano prima.
 6. **Ordine dei lavori**: la messa in regola del modulo prima di aggiungere pezzi nuovi.
 7. **Licenze da controllare** (F4, F9): Smith, Tools e RPG, prima che entri un loro pezzo.
