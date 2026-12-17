@@ -165,6 +165,31 @@ test('la memoria dei calcoli: stessa domanda stessa risposta, ma ogni cambio del
   assert.equal(r.stimaVerso('P-1', 'PG-1', 5).punti, 10)
 })
 
+test('fatti sbiaditi riassunti (Nico 17/12): via dal giornale, resta il conto, le stime non cambiano', () => {
+  const { g, r } = nuovo()
+  r.daiTratto('RANC', 'rancoroso', 0)
+  r.lega('P-1', 'P-2', 'famiglia', 0)
+  g.scriviTanti([
+    fatto('insulto', 'PG-1', 'P-1', { testimoni: ['P-3'] }),
+    fatto('cortesia', 'PG-1', 'P-2'),
+    fatto('insulto', 'PG-1', 'RANC'),
+    fatto('rissa', 'PG-1', 'P-1'),
+    fatto('cortesia', 'PG-2', 'P-1', { quando: 20 * GIORNO }),
+  ])
+  const adesso = 40 * GIORNO
+  const persone = ['P-1', 'P-2', 'P-3', 'RANC']
+  const prima = persone.map((p) => [...r.stimeDi(p, adesso)!].sort())
+  assert.equal(r.riassumiSbiaditi(adesso), 2, 'via l\'insulto e la cortesia del primo giorno; restano rissa, rancoroso e il recente')
+  assert.deepEqual(persone.map((p) => [...r.stimeDi(p, adesso)!].sort()), prima, 'le stime sono le stesse')
+  assert.deepEqual(g.leggi().map((f) => f.genere).filter((x) => x !== 'legame' && x !== 'tratto').sort(), ['cortesia', 'insulto', 'rissa'])
+  assert.equal(r.stimaVerso('RANC', 'PG-1', adesso).punti, -8, 'il rancoroso ricorda ancora')
+  assert.deepEqual(g.riassunti('P-1'), [{ mese: 0, genere: 'insulto', ruolo: 'a', quanti: 1 }])
+  assert.deepEqual(g.riassunti('PG-1').map((x) => [x.genere, x.quanti]), [['cortesia', 1], ['insulto', 1]])
+  assert.equal(r.riassumiSbiaditi(adesso), 0, 'la seconda volta non c\'è più niente')
+  assert.equal(g.conosciuti('P-3', 100).length, 0, 'il testimone non lo sa più: è un conto')
+  assert.deepEqual(r.stimaVerso('P-1', 'PG-2', 60 * GIORNO).punti, 0)
+})
+
 test('regole: spento, profili e la scala resta dentro −100..+100', () => {
   const spento = nuovo({ acceso: false })
   spento.g.scrivi(fatto('aiuto', 'PG-1', 'P-1'))
