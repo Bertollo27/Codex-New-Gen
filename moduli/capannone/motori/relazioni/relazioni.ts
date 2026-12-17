@@ -77,6 +77,12 @@ export interface OpzioniRelazioni {
   regole?: (persona: string) => ValoriRelazioni
   /** Il nome con cui il motore firma i fatti che scrive. */
   da?: string
+  /**
+   * Di base i fatti nati dopo l'apertura si tengono in memoria (letture che non crescono con la storia). false = ogni
+   * lettura della coppia passa da giornale.conosciuti(da, limite, verso): per chi ci mette davanti una sua vista del
+   * giornale (la politica, con la fazione che sa ciò che sanno i membri).
+   */
+  memoria?: boolean
 }
 
 export class Relazioni {
@@ -88,7 +94,21 @@ export class Relazioni {
   private addosso = new Map<string, TrattoAddosso[]>()
   private nati = new Map<string, string[]>() // fatto che ha cambiato qualcuno → i fatti «tratto» che ha fatto nascere
   private smetti: () => void
+  private smettiImparati: () => void
   readonly giornale: Giornale
+  /**
+   * I fatti che contano per le stime nati dopo l'apertura, tenuti in memoria dall'ascoltatore: per ogni persona coinvolta
+   * la sua lista, e chi li ha saputi dopo. Quelli di prima si leggono dal giornale entro il «confine» (letture limitate):
+   * così il costo di una lettura non cresce con la storia scritta mentre il motore lavora.
+   */
+  private confine: { id: number; quando: number }
+  private memoria: boolean
+  /** da → verso → i fatti nuovi in cui verso ha fatto o subito e che da sa (c'era, o l'ha saputo dopo) */
+  private coppie = new Map<string, Map<string, Fatto[]>>()
+  /** numero del fatto (FT-n → n: chiavi numeriche, più leggere) → fatto */
+  private inMemoria = new Map<number, Fatto>()
+  /** fatto → chi l'ha saputo dopo (per toglierlo dalle coppie) */
+  private saputiDi = new Map<string, Set<string>>()
 
   constructor(giornale: Giornale, o: OpzioniRelazioni = {}) {
     this.giornale = giornale
@@ -101,11 +121,76 @@ export class Relazioni {
     this.firma = o.da ?? 'relazioni'
     // legami e tratti si rileggono dal giornale (dal più vecchio), poi si tengono aggiornati ascoltando
     for (const f of giornale.leggi({ generi: [LEGAME, TRATTO], limite: 100_000 }).reverse()) this.tieni(f)
+    this.memoria = o.memoria !== false
+    this.confine = this.memoria ? giornale.confine() : { id: 0, quando: 0 }
     this.smetti = giornale.ascolta(this.firma, '*', (f, cosa) => this.alFatto(f, cosa))
+    this.smettiImparati = giornale.ascoltaImparati(this.firma, (p, codice) => this.saputo(p, codice))
   }
 
   /** Smette di ascoltare il giornale (il giornale resta aperto: è di tutti). */
-  chiudi(): void { this.smetti() }
+  chiudi(): void { this.smetti(); this.smettiImparati() }
+
+  /** Se il fatto può dare punti di stima (stessa prova di calcola()). */
+  private conta(f: Fatto): boolean {
+    if (PROPRI.has(f.genere)) return false
+    return this.generi.has(f.genere) || typeof f.dati.punti === 'number' || typeof f.dati.segno === 'number'
+  }
+
+  /** Chi c'era e lo sa: chi l'ha fatto, i testimoni, chi l'ha subito se non è segreto. */
+  private presenti(f: Fatto): string[] {
+    const v = f.segreto ? [...f.chi, ...f.testimoni] : [...f.chi, ...f.testimoni, ...f.a]
+    return v.length > 1 ? [...new Set(v)] : v
+  }
+  // le stime vanno sempre verso chi ha fatto o chi ha subito (mai verso un testimone): bastano quelle coppie
+  private coinvolti(f: Fatto): string[] { return f.a.length ? [...new Set([...f.chi, ...f.a])] : f.chi }
+  private metti(da: string, f: Fatto, verso: string[]): void {
+    let mie = this.coppie.get(da)
+    if (!mie) this.coppie.set(da, mie = new Map())
+    for (const v of verso) if (v !== da) { const l = mie.get(v); if (l) l.push(f); else mie.set(v, [f]) }
+  }
+
+  private ricorda(f: Fatto): void {
+    if (!this.memoria || !this.conta(f) || this.inMemoria.has(codiceN(f.codice))) return
+    this.inMemoria.set(codiceN(f.codice), f)
+    const verso = this.coinvolti(f)
+    for (const da of this.presenti(f)) this.metti(da, f, verso)
+  }
+
+  private saputo(p: string, codice: string): void {
+    const f = this.inMemoria.get(codiceN(codice))
+    if (!f || this.presenti(f).includes(p)) return
+    const chi = this.saputiDi.get(codice) ?? this.saputiDi.set(codice, new Set()).get(codice)!
+    if (chi.has(p)) return
+    chi.add(p)
+    this.metti(p, f, this.coinvolti(f))
+  }
+
+  private dimentica(codici: Iterable<string>): void {
+    const via = new Set<string>()
+    for (const c of codici) if (this.inMemoria.has(codiceN(c))) via.add(c)
+    if (!via.size) return
+    const toccate: [string, string][] = []
+    for (const c of via) {
+      const f = this.inMemoria.get(codiceN(c))!
+      for (const da of new Set([...this.presenti(f), ...(this.saputiDi.get(c) ?? [])])) for (const verso of this.coinvolti(f)) toccate.push([da, verso])
+      this.inMemoria.delete(codiceN(c))
+      this.saputiDi.delete(c)
+    }
+    for (const [da, verso] of toccate) {
+      const mie = this.coppie.get(da), l = mie?.get(verso)
+      if (!mie || !l) continue
+      const resto = l.filter((f) => !via.has(f.codice))
+      if (resto.length) mie.set(verso, resto); else mie.delete(verso)
+    }
+  }
+
+  /** I fatti in cui c'entra «verso» e che «da» sa: quelli di prima dal giornale, quelli nuovi dalla memoria. */
+  private fattiDellaCoppia(da: string, verso: string): Fatto[] {
+    if (!this.memoria) return this.giornale.conosciuti(da, MAX_LETTI, verso)
+    const vecchi = this.giornale.conosciutiFino(da, verso, this.confine, MAX_LETTI)
+    const nuovi = this.coppie.get(da)?.get(verso)
+    return nuovi?.length ? [...vecchi, ...nuovi] : vecchi
+  }
 
   // ---------- scrivere: legami, tratti, ritocchi ----------
 
@@ -190,7 +275,10 @@ export class Relazioni {
     const candidati = this.giornale.vecchi(sbiadenti, prima, limite, dal)
     this.riassuntoFino = candidati.length === limite ? candidati.at(-1)!.quando : prima
     const via = candidati.filter((f) => f.genere !== RITOCCO && !this.giornale.chiSa(f).some((p) => loRicorda(p, f))).map((f) => f.codice)
-    return via.length ? Object.values(this.giornale.riassumiFatti(via)).reduce((n, t) => n + t.fatti, 0) : 0
+    if (!via.length) return 0
+    const tolti = this.giornale.riassumiFatti(via)
+    this.dimentica(via)
+    return Object.values(tolti).reduce((n, t) => n + t.fatti, 0)
   }
   private riassuntoFino = 0
   private giriRiassunto = 0
@@ -222,7 +310,7 @@ export class Relazioni {
 
   private stimaNuova(da: string, verso: string, adesso: number): Stima {
     // ogni motivo verso qualcuno nasce da un fatto in cui c'entra lui: bastano quelli (pochi), non tutti quelli che so
-    const tutte = this.calcola(da, adesso, this.giornale.conosciuti(da, MAX_LETTI, verso), verso)
+    const tutte = this.calcola(da, adesso, this.fattiDellaCoppia(da, verso), verso)
     if (tutte === null) return { punti: 0, gradino: gradinoDi(0), motivi: [], spento: true }
     return tutte.get(verso) ?? { punti: 0, gradino: gradinoDi(0), motivi: [] }
   }
@@ -369,6 +457,8 @@ export class Relazioni {
 
   private alFatto(f: Fatto, cosa: 'scritto' | 'annullato'): void {
     if (PROPRI.has(f.genere)) { if (cosa === 'scritto') this.tieni(f); else this.togli(f); return }
+    if (cosa === 'scritto') this.ricorda(f)
+    else this.dimentica([f.codice])
     // annullato un fatto che aveva cambiato qualcuno: si tolgono anche i tratti che aveva fatto nascere
     if (cosa === 'annullato') {
       for (const c of this.nati.get(f.codice) ?? []) if (!this.giornale.fatto(c)?.annullato) this.giornale.annulla(c, `annullato ${f.codice}`)

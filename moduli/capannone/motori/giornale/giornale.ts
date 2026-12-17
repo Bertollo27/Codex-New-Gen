@@ -65,6 +65,7 @@ interface Riga { id: number; genere: string; quando: number; dove: string | null
 export class Giornale {
   readonly db: DatabaseSync
   private ascolti: { chi: string; generi: Set<string> | null; fn: Ascoltatore }[] = []
+  private ascoltiImparati: { chi: string; fn: (persona: string, codice: string) => void }[] = []
   /** Millisecondi spesi da ogni ascoltatore (per chi ascolta): il banco li toglie a chi scrive e li dà a chi ascolta. */
   private cronometro = new Map<string, number>()
   private sbagli: ErroreAscolto[] = []
@@ -122,6 +123,12 @@ export class Giornale {
       conosciutiCon: this.db.prepare(`SELECT f.* FROM fatti_persone_tutte b JOIN fatti f ON f.id = b.fatto WHERE b.persona = ?2 AND f.annullato = 0
         AND b.fatto IN (SELECT fatto FROM fatti_persone_tutte WHERE persona = ?1 AND sa = 1 UNION ALL SELECT fatto FROM conoscenze WHERE persona = ?1)
         GROUP BY f.id ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
+      // Gli stessi fatti, ma solo fino al confine dato (?4 = ultimo id, ?5 = ultimo minuto): letture sugli indici
+      // limitate, per chi tiene in memoria i fatti nati dopo il confine.
+      conosciutiConFino: this.db.prepare(`SELECT f.* FROM fatti_persone_tutte b JOIN fatti f ON f.id = b.fatto WHERE b.persona = ?2 AND b.quando <= ?5 AND b.fatto <= ?4 AND f.annullato = 0
+        AND b.fatto IN (SELECT fatto FROM fatti_persone_tutte WHERE persona = ?1 AND quando <= ?5 AND sa = 1 AND fatto <= ?4 UNION ALL SELECT fatto FROM conoscenze WHERE persona = ?1 AND fatto <= ?4)
+        GROUP BY f.id ORDER BY f.quando DESC, f.id DESC LIMIT ?3`),
+      confine: this.db.prepare('SELECT coalesce(max(id), 0) AS id, coalesce(max(quando), 0) AS quando FROM fatti'),
       conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone_tutte WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
       daRiassumere: this.db.prepare(`SELECT id, genere, quando, da, persone, annullato FROM fatti WHERE gravita = 'lieve' AND quando < ?
         AND origine <> 'master' AND NOT EXISTS (SELECT 1 FROM json_each(?) WHERE value = fatti.genere) ORDER BY id LIMIT 1000`),
@@ -254,8 +261,35 @@ export class Giornale {
     if (!this.fatto(codice)) throw new Error(`Fatto sconosciuto: ${codice}`)
     if (this.conosce(persona, codice)) return false
     const nuovo = Number(this.q.impara.run(persona, id(codice), quando, fonte).changes) > 0
-    if (nuovo) this.versione++
+    if (nuovo) {
+      this.versione++
+      for (const a of this.ascoltiImparati) {
+        const t0 = performance.now()
+        try { a.fn(persona, codice) } catch (e) { if (this.sbagli.length < MAX_ERRORI) this.sbagli.push({ chi: a.chi, fatto: codice, errore: e instanceof Error ? e.message : String(e) }) }
+        this.cronometro.set(a.chi, (this.cronometro.get(a.chi) ?? 0) + performance.now() - t0)
+      }
+    }
     return nuovo
+  }
+
+  /** Ascolta chi viene a sapere un fatto dopo (impara). Torna la funzione che smette di ascoltare. */
+  ascoltaImparati(chi: string, fn: (persona: string, codice: string) => void): () => void {
+    const a = { chi, fn }
+    this.ascoltiImparati.push(a)
+    return () => { this.ascoltiImparati = this.ascoltiImparati.filter((x) => x !== a) }
+  }
+
+  /** Il confine del giornale adesso: l'ultimo codice scritto (come numero) e il minuto più avanti fra i fatti. */
+  confine(): { id: number; quando: number } {
+    const r = this.q.confine.get() as { id: number; quando: number }
+    return { id: Number(r.id), quando: Number(r.quando) }
+  }
+
+  /** Come conosciuti(persona, limite, con), ma solo i fatti entro il confine dato (vedi confine()). */
+  conosciutiFino(persona: string, con: string, fino: { id: number; quando: number }, limite = 1000): Fatto[] {
+    persona = valida(persona); valida(con)
+    if (!fino.id) return []
+    return this.daRighe(this.q.conosciutiConFino.all(persona, con, Math.max(1, Math.min(limite, 100_000)), fino.id, fino.quando) as unknown as Riga[])
   }
 
   /** Se una persona conosce un fatto (gli annullati non li conosce nessuno). */

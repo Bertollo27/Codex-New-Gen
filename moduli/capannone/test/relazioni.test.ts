@@ -215,6 +215,33 @@ test('la lettura veloce della coppia dà la stessa stima del calcolo pieno', () 
   assert.deepEqual(g.conosciuti('P-1', 100, 'PG-2').map((f) => f.genere), ['cortesia'])
 })
 
+test('fatti di prima dal giornale, fatti nuovi dalla memoria: stessa stima del calcolo pieno (segreti, voci, Annulla, riassunti)', () => {
+  const g = new Giornale(':memory:')
+  // prima dell'apertura: due fatti, uno saputo dopo
+  g.scrivi(fatto('aiuto', 'PG-1', 'P-1', { testimoni: ['P-3'] }))
+  const vecchio = g.scrivi(fatto('insulto', 'PG-1', 'P-2', { segreto: true }))
+  const r = new Relazioni(g)
+  const pieno = (da: string, verso: string, t: number) => r.stimeDi(da, t)?.get(verso)?.punti ?? 0
+  const uguali = (t: number) => { for (const da of ['P-1', 'P-2', 'P-3', 'P-4']) assert.equal(r.stimaVerso(da, 'PG-1', t).punti, pieno(da, 'PG-1', t), `${da} al minuto ${t}`) }
+  uguali(0)
+  // dopo: un segreto, un fatto saputo per voce, uno con punti propri di un altro motore, uno annullato
+  const segreto = g.scrivi(fatto('imbroglio', 'PG-1', 'P-4', { segreto: true, quando: 10 }))
+  g.scrivi(fatto('dono', 'PG-1', 'P-2', { quando: 20 }))
+  g.scrivi({ genere: 'favore-strano', chi: ['PG-1'], a: ['P-3'], quando: 30, origine: 'banco', da: 'altro', dati: { punti: 7 } })
+  const via = g.scrivi(fatto('rissa', 'PG-1', 'P-1', { quando: 40 }))
+  uguali(50)
+  assert.equal(r.stimaVerso('P-4', 'PG-1', 50).punti, 0, 'il segreto non si sa')
+  g.impara('P-4', segreto.codice, 60, 'voce')
+  g.impara('P-2', vecchio.codice, 60, 'voce')
+  g.annulla(via.codice, 'prova')
+  uguali(70)
+  assert.ok(r.stimaVerso('P-4', 'PG-1', 70).punti < 0, 'saputo per voce, conta')
+  // dopo i riassunti la memoria non tiene fatti tolti dal giornale
+  r.riassumiSbiaditi(200 * GIORNO)
+  uguali(200 * GIORNO)
+  r.chiudi()
+})
+
 test('il motore si iscrive al nucleo dalla porta e legge la matrioska; legami e tratti si rileggono dal file', () => {
   iscriviRelazioni()
   iscriviRelazioni()

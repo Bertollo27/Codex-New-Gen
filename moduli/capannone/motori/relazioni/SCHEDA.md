@@ -67,6 +67,8 @@ giudica sul giro `--motori paese,relazioni` e la riga «relazioni» del rapporto
 | container, 17/12 ottimizzato | 3,2 ms | 219 ms | 6,6 s | −31% sul mese rispetto alla stessa macchina prima |
 | pc2 (Collaudo), 17/12, dopo PR 167/170 | — | 784 ms (giorno 16), 560-680 dal 20° | 16,1 s | mese verde, giorno rosso |
 | container, 17/12, giro paese + relazioni | 3,1 ms | 260 ms | 6,4 s | relazioni da sole 1,4 s al mese (0,49 ms a scatto), paese 3,6 s, tempo del core 1,3 s |
+| container, 17/12, giro intero (6 motori), prima del 3° giro | — | — | — | relazioni 61 → 115 ms al giorno (+ ascolto 5 → 4) |
+| container, 17/12, giro intero, dopo il 3° giro | — | — | — | relazioni 17 → 10 ms al giorno, ascolto 29 → 39 ms: 46 → 49 in tutto, stessa impronta |
 
 Al 30° giorno nel container, per giorno: scrittura dei fatti del paese di prova 113-126 ms, letture delle stime
 96 ms prima del 2° giro e 57 ms dopo (lettura della coppia: i fatti che sa la prima persona diventano un indice in
@@ -79,6 +81,17 @@ Ottimizzazioni (cancello «ottimizzazione», 1° giro):
   per ogni fatto dell'altra persona (4 volte più veloce in SQL, stesso risultato);
 - memoria dei calcoli: la stessa domanda nello stesso momento, senza cambi sul giornale (`giornale.versione`, che sale
   anche quando qualcuno impara un fatto) né nelle regole, risponde senza ricalcolare.
+
+3° giro (giro intero sul pc2 rosso, relazioni che crescevano con la storia ×1,85):
+- i fatti nati dopo l'apertura del motore stanno in memoria per coppia (chi sa → verso chi ha fatto o subito), tenuti
+  dall'ascolto dei fatti scritti, annullati e saputi dopo (`giornale.ascoltaImparati`) e tolti quando il motore li
+  riassume; quelli di prima si leggono dal giornale solo entro il confine dell'apertura (`giornale.confine()`,
+  `conosciutiFino`). La lettura non cresce più con la storia scritta mentre il motore lavora. Solo i fatti che possono
+  dare punti (generi del catalogo, o `dati.punti`/`dati.segno`), e i bersagli sono solo chi e a (mai un testimone).
+- costo: ~30 MB di memoria in più al 30° giorno a 500 PNG (poi i riassunti la tengono ferma).
+- la politica legge dalla sua vista del giornale (fazione = membri): per lei `memoria: false`, come prima.
+- dopo il 30° giorno pesa il riassunto quotidiano (~70 ms in un colpo a 60 giorni): quasi tutto nelle cancellazioni
+  del giornale (`togli`, una riga alla volta), non nella scelta dei fatti.
 
 Il picco da 0,4-0,8 s in un solo scatto verso il 30° giorno sta nel passo del tempo del core, non nel motore, e non si
 ripete a ogni lancio: è un'attesa del disco mentre il file del giornale cresce (il tempo da solo con 500 PNG non ce

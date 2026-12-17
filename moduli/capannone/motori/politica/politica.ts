@@ -155,6 +155,7 @@ export class Politica {
     })
     this.stime = new Relazioni(vista, {
       da: `${this.firma}-stime`,
+      memoria: false, // legge dalla vista qui sopra (fazione = i suoi membri)
       regole: (p) => {
         const v = this.regole(p)
         const quote: ValoriRelazioni = {}
