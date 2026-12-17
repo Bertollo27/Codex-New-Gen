@@ -98,9 +98,18 @@ sono contenuto (`mondo_*`), scorte e scambi stato di gioco (`gioco_*`).
 | 30 giorni | 2,4 ms | 152 ms | 4,6 s | verdi (7.539 scambi, 120 annullati) |
 | 5.000 PNG, 1 giorno | 3,6 ms | 198 ms | — | verdi |
 
-Il costo non cresce con i PNG (dipende da merci e piazze). Quasi tutto viene dalle letture delle regole e dei luoghi
-dalla porta a ogni offerta e dalle due letture complete del mercato a ogni scatto: sono il primo bersaglio del
-cancello «ottimizzazione» se il pc2 lo chiede (il giornale sul pc2 è stato circa 7 volte più lento del container).
+Il costo non cresce con i PNG (dipende da merci e piazze).
+
+**Ottimizzazione 1 (17/12, giro «tutto insieme»: paese, relazioni, crescita, mercato, mestieri, politica, 500 PNG,
+30 giorni).** Il mercato pesava 4,5 s sul mese. Ora pesa 2,5 s, cioè 0,87 ms a scatto, e include anche gli scambi scritti dai mestieri. Cosa è cambiato:
+- `contesto(luogo)`: regole e piazza si leggono una volta e si passano a `mercatoDi` e `scambia`;
+- l'ascoltatore riusa il contesto dello scambio che il mercato sta scrivendo;
+- listino e piazze restano in memoria e si rileggono solo quando cambiano;
+- le istruzioni SQL si preparano una volta sola;
+- l'esito dello scambio porta il prezzo prima e dopo;
+- sul banco la seconda lettura di prova si fa ogni ora invece che a ogni scatto.
+
+Resta, se servisse: gli scambi scritti da altri motori rileggono le regole del luogo a ogni fatto.
 
 ## Da decidere più avanti (Nico)
 
