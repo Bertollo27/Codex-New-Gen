@@ -18,6 +18,8 @@ export interface Rapporto {
   nascitaMs: number; scatto: Tempi; perMotore: Record<string, Tempi>
   /** Millisecondi di ogni motore giorno per giorno: dice chi cresce con la storia. */
   giorniPerMotore: Record<string, number[]>
+  /** Millisecondi spesi dalle sonde di ogni motore (fuori dagli scatti: non contano negli obiettivi, ma allungano il giro). */
+  sondeMs: Record<string, number>
   /** Il tempo di ogni giorno intero di gioco (96 scatti da 15 minuti), in ms: mostra se il costo cresce con la storia. */
   giorni: number[]
   /** Il file -wal del giornale a fine di ogni giorno, in KB: dice se i picchi sul disco vengono dal suo scarico. */
@@ -73,6 +75,7 @@ export function gira(o: Opzioni): Rapporto {
   const g = mondo.giornale
   const ascoltato = () => Object.values(g.tempiAscolto()).reduce((x, y) => x + y, 0)
   const problemi: Problema[] = []
+  const sondeMs: Record<string, number> = {}
   for (let n = 1; n <= o.scatti; n++) {
     const inizio = performance.now()
     const prima = g.tempiAscolto()
@@ -85,9 +88,13 @@ export function gira(o: Opzioni): Rapporto {
     }
     for (const [chi, ms] of Object.entries(g.tempiAscolto())) (per[`ascolto ${chi}`] ??= Array(n - 1).fill(0)).push(ms - (prima[chi] ?? 0))
     perScatto.push(performance.now() - inizio)
-    for (const m of o.motori) for (const s of m.sonde()) {
-      const esito = s.controlla()
-      if (esito) problemi.push({ sonda: `${m.id}.${s.id}`, famiglia: s.famiglia, scatto: n, problema: esito })
+    for (const m of o.motori) {
+      const t = performance.now()
+      for (const s of m.sonde()) {
+        const esito = s.controlla()
+        if (esito) problemi.push({ sonda: `${m.id}.${s.id}`, famiglia: s.famiglia, scatto: n, problema: esito })
+      }
+      sondeMs[m.id] = (sondeMs[m.id] ?? 0) + performance.now() - t
     }
     if (n % 96 === 0) walKB.push(wal())
     if (n % 96 === 0 || n === o.scatti) memMax = Math.max(memMax, process.memoryUsage().heapUsed)
@@ -99,6 +106,7 @@ export function gira(o: Opzioni): Rapporto {
   return {
     scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
     nascitaMs, scatto: tempi(perScatto), giorni: perGiorno(perScatto, Math.round(1440 / minuti)), walKB, perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
+    sondeMs: Object.fromEntries(Object.entries(sondeMs).map(([k, v]) => [k, Math.round(v)])),
     giorniPerMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, perGiorno(v, Math.round(1440 / minuti))])),
     memoriaMB: { inizio: MB(mem0), massima: MB(memMax), fine: MB(process.memoryUsage().heapUsed) }, pesoKB: peso(o.dati, o.campagna),
     problemi, impronta: impronta(`${mondo.persone.map((x) => `${x.chiave}:${x.famiglia}:${x.mestiere}:${x.eta}`).join('|')}\n${stato}`).toString(16).padStart(8, '0'),
