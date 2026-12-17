@@ -34,6 +34,7 @@ Le librerie (F2-F6, F8-F10, F14, F16, F17, F19-F25) stanno nel core: si cambiano
 - 16/12/2026: misure da qualunque registrazione, suoni negli strumenti solo da fonti libere o rifatti da noi.
 - 16/12/2026: si parte dagli strumenti di Iowa (uso libero, con credito); l'accordatore costruisce uno strumento alla volta.
 - 16/12/2026: tre livelli core > distretto > cantiere (CA7-CA9); Suono diventa distretto con quattro cantieri (accordatore, compositore e spartiti, direttore, regia). Chiude la D1.
+- 17/12/2026: Nico conferma la proposta della D1: una filiera unica del suono, con accordatore, compositore, direttore e regia come cantieri dello stesso distretto curati da thread diversi.
 
 ## Decisioni in attesa
 
