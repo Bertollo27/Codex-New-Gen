@@ -37,6 +37,8 @@ export function motoreMestieri(): MotoreBanco {
   let scambi = 0, annullati = 0, lavori = 0, premi = 0, ritocchi = 0, confermati = 0
   let ultimoGrado = new Map<string, number>() // persona|mestiere → grado dell'ultimo fatto «mestiere-grado»
   let toccati = new Set<string>()
+  // le sonde pesanti (scorrono tutta la tabella) girano una volta all'ora e dopo la sera, non a ogni scatto (dirigente 17/12)
+  let pesante = true, serale = true // serale: i controlli sul giornale intero e sulle somme, una volta al giorno
   let adesso = 0
   let luogo = ''
   const mes = () => { if (!m) throw new Error('Mestieri non preparati'); return m }
@@ -75,9 +77,12 @@ export function motoreMestieri(): MotoreBanco {
     scatto(_ctx, s) {
       const mm = mes(), gg = g!
       adesso = s.a
-      toccati = new Set()
+      if (pesante) toccati = new Set() // i toccati si accumulano fino al prossimo controllo pesante
       const sera = Math.floor(s.a / GIORNO) * GIORNO + 18 * ORA
-      if (s.da < sera && s.a >= sera) {
+      const eSera = s.da < sera && s.a >= sera
+      pesante = eSera || s.numero % 4 === 0
+      serale = eSera
+      if (eSera) {
         // la sera: un fatto «lavoro» a testa, tutti in una scrittura sola
         const nuovi: FattoNuovo[] = persone.map((p) => {
           const mestiere = p.mestieri[0].mestiere
@@ -109,7 +114,8 @@ export function motoreMestieri(): MotoreBanco {
         const r = aCaso()
         mm.ritocca(r.codice, r.mestieri[0].mestiere, { grado: d.intero(0, 3) }, s.a)
         ritocchi++
-        if (Math.floor(s.a / GIORNO) % 7 === 6) confermati += mm.conferma(mm.pronti().map((x) => x.id), s.a)
+        // il master conferma ogni sera le crescite pronte (prima una volta la settimana: un picco ogni 7 giorni)
+        confermati += mm.conferma(mm.pronti().map((x) => x.id), s.a)
       }
       if (s.numero % 24 === 0) {
         const ultimo = gg.leggi({ generi: [LAVORO], limite: 50 }).find((f) => f.da === FIRMA)
@@ -119,24 +125,29 @@ export function motoreMestieri(): MotoreBanco {
     },
     sonde: () => [
       { id: 'gradi-e-tetti', famiglia: 'confini', controlla: () => {
+        if (!pesante) return null
         const tutte = mes().tutte()
+        const righe = new Map(tutte.map((r) => [`${r.persona}|${r.mestiere}`, r]))
+        const partenze = new Map(persone.map((p) => [p.codice, p.mestieri[0].grado]))
         for (const r of tutte) {
           if (r.xp < 0 || r.grado < 0 || r.grado > GRADO_MAX) return `${r.persona} ${r.mestiere}: esperienza ${r.xp}, grado ${r.grado}`
         }
         for (const k of toccati) {
           const [persona, mestiere] = k.split('|')
           const t = mes().tetto(persona, mestiere)
-          const r = tutte.find((x) => x.persona === persona && x.mestiere === mestiere)!
-          const partenza = persone.find((p) => p.codice === persona)?.mestieri[0].grado ?? 0
+          const r = righe.get(k)!
+          const partenza = partenze.get(persona) ?? 0
           if (t !== undefined && !r.mano && r.grado > Math.max(t, partenza)) return `${persona} ${mestiere}: grado ${r.grado} oltre il tetto ${t}`
         }
         return null
       } },
       { id: 'punti-contati-una-volta', famiglia: 'conservazione', controlla: () => {
+        if (!serale) return null
         const s = mes().somme()
         return s.guadagni === s.dati ? null : `guadagni ${s.guadagni}, contributi dati ${s.dati}`
       } },
       { id: 'grado-sul-giornale', famiglia: 'coerenza', controlla: () => {
+        if (!pesante) return null
         for (const k of toccati) {
           const [persona, mestiere] = k.split('|')
           const vero = mes().grado(persona, mestiere)
@@ -145,17 +156,20 @@ export function motoreMestieri(): MotoreBanco {
         return null
       } },
       { id: 'annulla-toglie', famiglia: 'coerenza', controlla: () => {
+        if (!serale) return null
         const c = mes().conti()
         if (annullati && c.tolti + c.scartati === 0) return `${annullati} lavori annullati e niente tolto`
         const miei = g!.conti(FIRMA).annullati
         return miei === annullati ? null : `annullati ${annullati}, sul giornale col mio nome ${miei}`
       } },
       { id: 'niente-maestri-in-massa', famiglia: 'derive', controlla: () => {
+        if (!pesante) return null
         const tutte = mes().tutte()
         const alti = tutte.filter((r) => r.grado === GRADO_MAX && !r.mano).length
         return tutte.length >= 50 && alti / tutte.length > 0.1 ? `${alti} Gran Maestri su ${tutte.length}` : null
       } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
+        if (!serale) return null
         const e = g!.errori().filter((x) => MIEI.has(x.chi))
         return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
       } },
