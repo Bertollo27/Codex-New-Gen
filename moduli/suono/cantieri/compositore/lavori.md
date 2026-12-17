@@ -9,7 +9,7 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 | Thread | Passi | Adesso |
 |---|---|---|
 | Progettare il gusto musicale del direttore d'orchestra | F15, F26, F27 | F27: `compositore.ts` (clima → mood → sezione con tutti gli strati e la loro soglia) e `do11.ts` (partitura MusicXML + foglio del direttore); prove in `moduli/suono/test/compositore.test.ts`. Base: l'improvvisatore della PR 159. Ciclo misura-correggi da validare con Nico |
-| Suonare dal vivo la libreria musicale | (cantiere Direttore) | legge `new Compositore(cap).sezione(clima)` → `{ battute, strati }` e applica la tensione filtrando gli strati per soglia |
+| Suonare dal vivo la libreria musicale | F27 (improvvisatore dal vivo, `improvvisatore/`) e cantiere Direttore | compositore del 13/12 portato in TypeScript (PR 159); legge `new Compositore(cap).sezione(clima)` → `{ battute, strati }` e applica la tensione filtrando gli strati per soglia |
 
 ## Riguarda questo cantiere
 

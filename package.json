@@ -9,13 +9,16 @@
   },
   "scripts": {
     "dev": "node --watch server/avvio.ts & vite --config client/vite.config.ts",
-    "build": "vite build --config client/vite.config.ts && vite build --config moduli/mondo-3d/client/vite.config.ts",
+    "build": "vite build --config client/vite.config.ts && vite build --config moduli/mondo-3d/client/vite.config.ts && vite build --config moduli/suono/client/vite.config.ts",
     "start": "node --no-warnings server/avvio.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.json",
     "build:3d": "vite build --config moduli/mondo-3d/client/vite.config.ts",
     "start:3d": "node --no-warnings moduli/mondo-3d/server/avvio.ts",
-    "test:3d": "node --test moduli/mondo-3d/test/*.test.ts"
+    "test:3d": "node --test moduli/mondo-3d/test/*.test.ts",
+    "build:suono": "vite build --config moduli/suono/client/vite.config.ts",
+    "start:suono": "node --no-warnings moduli/suono/server/avvio.ts",
+    "test:suono": "node --test moduli/suono/test/*.test.ts"
   },
   "dependencies": {
     "opensheetmusicdisplay": "^3.0.0",
