@@ -8,7 +8,8 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 
 | Thread | Passi | Adesso |
 |---|---|---|
-| Progettare il gusto musicale del direttore d'orchestra (modello) | F30, F31, F33 | demo approvata, niente codice |
+| Progettare il gusto musicale del direttore d'orchestra (modello) | F30, F31 | demo approvata, niente codice |
+| Suonare dal vivo la libreria musicale | F33 (esecutore dal vivo, `esecutore/`) | regole della resa e musicisti in TypeScript, collaudate su «Verso la breccia»; prossimo: pagina Orchestra |
 
 ## Riguarda questo cantiere
 
