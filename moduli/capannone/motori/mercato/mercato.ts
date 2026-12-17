@@ -325,8 +325,10 @@ export class Mercato {
   /** Un fatto «scambio» (di chiunque): se le scorte valgono, i pezzi escono o entrano al momento del fatto. */
   private registra(f: Fatto): void {
     if (this.q.scambio.get(f.codice)) return
+    // Sul giornale condiviso anche altri scrivono «scambio» (es. il banco dei mestieri, uno scambio fuori dal mercato):
+    // il mercato conta solo quelli che può mettere in una sua piazza, cioè con luogo, merce del listino e quantità.
     const merce = String(f.dati.merce ?? ''), n = Math.round(Number(f.dati.quantita) || 0)
-    if (!f.dove || !merce || !n) throw new Error(`Lo scambio ${f.codice} non dice luogo, merce o quantità`)
+    if (!f.dove || !merce || !n || !this.q.merce.get(merce)) return
     const rm = this.regole('mercato', f.dove), rs = this.regole('scorte', f.dove)
     let stato = 'annotato'
     if (rs.acceso === true && rm.modo === 'semplice') {
