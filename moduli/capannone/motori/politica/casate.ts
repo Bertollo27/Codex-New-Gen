@@ -5,9 +5,11 @@
 // famiglia (genitore, coniuge), gli stessi che il motore delle relazioni pesa a metà. Gli avi sono 3 generazioni per le
 // maggiori e 1 per le minori; più su si generano quando il master apre un avo, sempre uguali dal seme. Il titolo della
 // casata lo tiene il suo capo; alla sua morte passa al primo vivo della linea. I matrimoni fra casate fanno un'alleanza.
-// Annullare il fatto «casata» annulla tutta la generazione.
+// Annullare il fatto «casata» annulla tutta la generazione. Le casate vivono (tappa 3b): una volta per stagione nascite,
+// morti di vecchiaia e matrimoni combinati; i piccoli partono da soli, morte del capo e matrimoni restano proposte.
 
 import type { Fatto, FattoNuovo, Origine } from '../../forme/fatti.ts'
+import type { Relazioni } from '../relazioni/relazioni.ts'
 import type { AvoNoto, Casata, CasataNota, OrigineCasata, PersonaNota, RangoSociale, RegolaLinea, Ramo, Rilievo, Sesso } from '../../forme/casate.ts'
 import type { Giornale } from '../giornale/giornale.ts'
 import { LEGAME } from '../relazioni/relazioni.ts'
@@ -18,9 +20,13 @@ export const CASATA = 'casata'
 export const GENEALOGIA = 'genealogia'
 export const MATRIMONIO = 'matrimonio'
 export const TITOLO = 'titolo'
+export const STAGIONE = 'casate-stagione'
+export const PROPOSTA = 'casata-proposta'
+export const ESITO = 'casata-esito'
 const FAMIGLIA = 'famiglia'
 const ALLEANZA = 'alleanza'
-const PROPRI = [CASATA, GENEALOGIA, MATRIMONIO, TITOLO]
+const PROPRI = [CASATA, GENEALOGIA, MATRIMONIO, TITOLO, STAGIONE, PROPOSTA, ESITO]
+const GIORNO = 1440
 const LINEE: readonly RegolaLinea[] = ['assoluta', 'maschile', 'femminile']
 const ADULTO = 16
 const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d)
@@ -60,7 +66,27 @@ export interface OpzioniCasate {
   annoDi?: (quando: number) => number
   /** Il rango sociale più alto che le cariche tenute danno a una persona (dai governi). Di base 0. */
   rangoCariche?: (persona: string) => number
+  /** Il motore delle relazioni: i tratti che passano di genitore in figlio (casate vive). Senza, non passano. */
+  relazioni?: Relazioni
   da?: string
+}
+
+/** Cosa serve alle casate vive dal resto del mondo, a ogni stagione. */
+export interface MondoVivo {
+  /** Se una persona è viva (dai governi). */
+  vivo: (persona: string) => boolean
+  /** Fa nascere una persona nell'anagrafe e ne dà il codice (la chiave è fissa: stessa chiave, stessa persona). Senza, niente nascite. */
+  nuovaPersona?: (chiave: string, o: { casata: string; sesso: Sesso; anno: number; nome: string | null }) => string
+}
+
+/** Una proposta delle casate vive per la card del master (solo i cambi grossi). */
+export interface PropostaCasata {
+  codice: string
+  tipo: 'morte' | 'matrimonio'
+  casata: string
+  persone: string[]
+  perche: string
+  quando: number
 }
 
 /** Una persona che la generazione mette nell'albero: nota o tirata dal seme. */
@@ -81,6 +107,9 @@ export class Casate {
   /** fatto causa → fatti nati da lui (si annullano con lui) */
   private nati = new Map<string, string[]>()
   private sporco = false
+  private ultimaStagione = -1
+  private aperte = new Map<string, Fatto>()
+  private relazioni: Relazioni | null
   private smetti: () => void
 
   constructor(politica: Politica, o: OpzioniCasate) {
@@ -91,6 +120,7 @@ export class Casate {
     this.annoDi = o.annoDi ?? ((q) => Math.floor(q / (1440 * 365)))
     this.rangoCariche = o.rangoCariche ?? (() => 0)
     this.firma = o.da ?? 'politica-casate'
+    this.relazioni = o.relazioni ?? null
     this.rileggi()
     this.smetti = this.giornale.ascolta(this.firma, '*', (f, cosa) => this.alFatto(f, cosa))
   }
@@ -298,13 +328,14 @@ export class Casate {
   // ---------- matrimoni e titoli ----------
 
   /** Due persone si sposano: legame di coniugi e, se sono di casate diverse, alleanza fra le casate. Annullabile. */
-  sposa(a: string, b: string, quando: number, origine: Origine = 'motore'): Fatto {
+  sposa(a: string, b: string, quando: number, origine: Origine = 'motore', per?: string): Fatto {
     if (a === b) throw new Error('Un matrimonio vuole due persone diverse')
     if (this.rami.get(a)?.coniugi.includes(b)) throw new Error(`${a} e ${b} sono già sposati`)
     const ca = this.rami.get(a)?.casata ?? null, cb = this.rami.get(b)?.casata ?? null
     const dati: Record<string, string> = {}
     if (ca) dati.casataA = ca
     if (cb) dati.casataB = cb
+    if (per) dati.per = per
     const m = this.giornale.scrivi({ genere: MATRIMONIO, chi: [a], a: [b], quando, origine, da: this.firma, dati })
     const nuovi: FattoNuovo[] = [this.legame(a, b, 'coniuge', quando, origine, m.codice)]
     if (ca && cb && ca !== cb && !this.alleate(ca, cb)) nuovi.push({ genere: LEGAME, chi: [ca], a: [cb], quando, origine, da: this.firma, dati: { tipo: ALLEANZA, per: m.codice } })
@@ -321,6 +352,115 @@ export class Casate {
   concedi(persona: string, titolo: string, quando: number, origine: Origine = 'master'): Fatto {
     if (!titolo.trim()) throw new Error('Un titolo vuole un nome')
     return this.giornale.scrivi({ genere: TITOLO, chi: [persona], quando, origine, da: this.firma, dati: { titolo: titolo.trim().slice(0, 60) } })
+  }
+
+  // ---------- casate vive (tappa 3b) ----------
+
+  /**
+   * Il giro della stagione (Nico 17/12 domanda 6A): una volta per stagione, per ogni casata, nascite fra le coppie
+   * fertili, morti di vecchiaia e matrimoni combinati con un'altra casata, tirati dal seme della stagione. Nascite e morti
+   * di chi non è capo partono da sole; la morte del capo e i matrimoni restano proposte per la card (2B). Tutto nasce dal
+   * fatto della stagione: annullato quello, si annulla la stagione intera. Chiamarlo più volte nella stessa stagione non
+   * fa niente; spento (profilo Fermo) non fa niente.
+   */
+  stagione(adesso: number, m: MondoVivo): { stagione: number; nati: number; morti: number; proposte: number } | null {
+    this.pulisci()
+    const v = this.politica.regoleDi('')
+    if (v.acceso === false || v['casate.vive.acceso'] === false) return null
+    const giorni = Math.max(1, this.regola('vive.stagione', 91))
+    const n = Math.floor(adesso / (giorni * GIORNO))
+    if (n <= this.ultimaStagione || !this.tutte.size) return null
+    const K = this.giornale.scrivi({ genere: STAGIONE, chi: [this.firma], quando: adesso, origine: 'motore', da: this.firma, dati: { stagione: n } }).codice
+    const anno = this.annoDi(adesso)
+    const eta = (p: string) => anno - (this.rami.get(p)?.nato ?? anno)
+    const occupati = new Set([...this.aperte.values()].flatMap((f) => String(f.dati.persone).split('|')))
+    const viva = (x: Ramo | undefined): x is Ramo => !!x && !x.storico && m.vivo(x.persona)
+    const libero = (r: Ramo) => viva(r) && !r.coniugi.some((c) => viva(this.rami.get(c))) && !occupati.has(r.persona)
+    let nati = 0, morti = 0, proposte = 0
+    for (const c of this.casate()) {
+      const d = dado(figlio(this.seme, `stagione/${n}/${c.codice}`))
+      const vivi = [...this.rami.values()].filter((r) => r.casata === c.codice && viva(r)).sort((a, b) => (a.persona < b.persona ? -1 : 1))
+      const capo = this.politica.capo(c.codice)?.persona ?? null
+      const sangue: Sesso = c.linea === 'femminile' ? 'f' : 'm'
+      // nascite: chi porta la linea con un coniuge vivo, se la madre è in età; il figlio è della casata della linea
+      if (m.nuovaPersona) for (const r of vivi) {
+        const coniuge = r.coniugi.map((x) => this.rami.get(x)).find(viva)
+        if (!coniuge) continue
+        if (r.sesso !== sangue && coniuge.casata === c.codice) continue // la coppia si conta una volta, da chi porta la linea
+        const madre = r.sesso === 'f' ? r : coniuge.sesso === 'f' ? coniuge : null
+        if (!madre || eta(r.persona) < ADULTO || eta(coniuge.persona) < ADULTO || eta(madre.persona) < ADULTO || eta(madre.persona) > this.regola('vive.fertile', 45)) continue
+        if (d.numero() >= this.regola('vive.nascita', 0.15)) continue
+        const sesso: Sesso = d.numero() < 0.5 ? 'm' : 'f'
+        const nomi = this.p.nomi[sesso]
+        const nome = nomi.length ? d.scegli(nomi) : null
+        const nuova = m.nuovaPersona(`${c.codice}/${r.persona}/${n}`, { casata: c.codice, sesso, anno, nome })
+        const nuovi: FattoNuovo[] = [this.fattoGenealogia(nuova, c.codice, adesso, 'motore', K, { anno, sesso, nome, storico: false })]
+        for (const g of [r.persona, coniuge.persona]) nuovi.push(this.legame(g, nuova, 'genitore', adesso, 'motore', K))
+        // i tratti di carattere (quelli per sempre) dei genitori passano con una probabilità del profilo
+        if (this.relazioni) for (const g of [r.persona, coniuge.persona]) for (const t of this.relazioni.trattiDi(g, adesso)) {
+          if (t.fino === null && d.numero() < this.regola('vive.tratti', 0.25) && !nuovi.some((x) => x.dati?.tratto === t.tratto)) nuovi.push(this.relazioni.fattoTratto(nuova, t.tratto, adesso, { per: K }))
+        }
+        this.giornale.scriviTanti(nuovi)
+        this.politica.entra(nuova, c.codice, 'membro', adesso, 'motore', K)
+        nati++
+      }
+      // morti di vecchiaia: dopo l'età del profilo, più probabili ogni cinque anni; il capo resta una proposta
+      for (const r of vivi) {
+        const e = eta(r.persona), da = this.regola('vive.vecchiaia', 60)
+        if (e < da || occupati.has(r.persona)) continue
+        if (d.numero() >= this.regola('vive.morte', 0.03) * (1 + (e - da) / 5)) continue
+        if (r.persona === capo) {
+          this.giornale.scrivi(this.fattoProposta('morte', c.codice, [r.persona], `vecchiaia, ${e} anni: muore il capo della casata`, adesso, K))
+          occupati.add(r.persona); proposte++
+        } else {
+          this.giornale.scrivi({ genere: 'morte', chi: [r.persona], quando: adesso, origine: 'motore', da: this.firma, dati: { vecchiaia: true, per: K } })
+          morti++
+        }
+      }
+      // matrimoni combinati: un adulto libero con uno di un'altra casata, sesso diverso, età vicine (decide la card)
+      for (const r of vivi) {
+        if (!libero(r) || eta(r.persona) < 18 || eta(r.persona) > 40 || d.numero() >= this.regola('vive.matrimonio', 0.2)) continue
+        const altri = [...this.rami.values()].filter((x) => x.casata && x.casata !== c.codice && x.sesso !== r.sesso && libero(x) && eta(x.persona) >= 18 && Math.abs(x.nato - r.nato) <= 15)
+          .sort((a, b) => Math.abs(a.nato - r.nato) - Math.abs(b.nato - r.nato) || (a.persona < b.persona ? -1 : 1))
+        const sposo = altri.find((x) => this.tutte.get(x.casata!)?.area === c.area) ?? altri[0]
+        if (!sposo) continue
+        this.giornale.scrivi(this.fattoProposta('matrimonio', c.codice, [r.persona, sposo.persona], `matrimonio combinato con la casata ${sposo.casata}`, adesso, K))
+        occupati.add(r.persona); occupati.add(sposo.persona); proposte++
+      }
+    }
+    return { stagione: n, nati, morti, proposte }
+  }
+
+  /** Le proposte aperte delle casate vive (morte del capo, matrimoni), per la card del master. */
+  proposte(): PropostaCasata[] {
+    this.pulisci()
+    return [...this.aperte.values()].sort((a, b) => Number(a.codice.slice(3)) - Number(b.codice.slice(3))).map((f) => ({
+      codice: f.codice, tipo: f.dati.tipo as 'morte' | 'matrimonio', casata: f.chi[0], persone: String(f.dati.persone).split('|'), perche: String(f.dati.perche ?? ''), quando: f.quando,
+    }))
+  }
+
+  /** Il master conferma: la morte avviene (i governi fanno il resto) o il matrimonio si fa. Annullabile dall'esito. */
+  conferma(proposta: string, quando: number): Fatto {
+    this.pulisci()
+    const f = this.aperte.get(proposta)
+    if (!f) throw new Error(`Proposta inesistente o già decisa: ${proposta}`)
+    const esito = this.giornale.scrivi({ genere: ESITO, chi: [f.chi[0]], quando, origine: 'master', da: this.firma, dati: { proposta, esito: 'confermata', per: proposta } })
+    const persone = String(f.dati.persone).split('|')
+    if (f.dati.tipo === 'morte') this.giornale.scrivi({ genere: 'morte', chi: [persone[0]], quando, origine: 'master', da: this.firma, dati: { vecchiaia: true, per: esito.codice } })
+    else this.sposa(persone[0], persone[1], quando, 'master', esito.codice)
+    return esito
+  }
+
+  /** Il master scarta la proposta: non succede niente. */
+  scarta(proposta: string, quando: number): Fatto {
+    this.pulisci()
+    const f = this.aperte.get(proposta)
+    if (!f) throw new Error(`Proposta inesistente o già decisa: ${proposta}`)
+    return this.giornale.scrivi({ genere: ESITO, chi: [f.chi[0]], quando, origine: 'master', da: this.firma, dati: { proposta, esito: 'scartata', per: proposta } })
+  }
+
+  private fattoProposta(tipo: 'morte' | 'matrimonio', casata: string, persone: string[], perche: string, quando: number, per: string): FattoNuovo {
+    return { genere: PROPOSTA, chi: [casata], a: persone, quando, segreto: true, origine: 'motore', da: this.firma, dati: { tipo, persone: persone.join('|'), perche, per } }
   }
 
   // ---------- leggere ----------
@@ -438,9 +578,11 @@ export class Casate {
   }
   private aggiungi(v: string[], x: string): void { if (!v.includes(x)) v.push(x) }
 
+  private nasce(causa: string, figlio_: string): void { (this.nati.get(causa) ?? this.nati.set(causa, []).get(causa)!).push(figlio_) }
+
   private tieni(f: Fatto): void {
     if (f.annullato) return
-    if (typeof f.dati.per === 'string') (this.nati.get(f.dati.per) ?? this.nati.set(f.dati.per, []).get(f.dati.per)!).push(f.codice)
+    if (typeof f.dati.per === 'string') this.nasce(f.dati.per, f.codice)
     if (f.genere === CASATA) {
       const c = f.chi[0]
       this.tutte.set(c, {
@@ -463,14 +605,22 @@ export class Casate {
       if (f.dati.ruolo === 'genitore') { this.aggiungi(a.figli, b.persona); this.aggiungi(b.genitori, a.persona) } else { this.aggiungi(a.coniugi, b.persona); this.aggiungi(b.coniugi, a.persona) }
     } else if (f.genere === TITOLO) (this.titoli.get(f.chi[0]) ?? this.titoli.set(f.chi[0], []).get(f.chi[0])!).push(f)
     else if (f.genere === MATRIMONIO) this.matrimoni.set(f.codice, f)
+    else if (f.genere === STAGIONE) this.ultimaStagione = Math.max(this.ultimaStagione, num(f.dati.stagione, -1))
+    else if (f.genere === PROPOSTA) this.aperte.set(f.codice, f)
+    else if (f.genere === ESITO) this.aperte.delete(String(f.dati.proposta))
   }
 
   /** Rilegge tutto dal giornale (all'avvio e dopo un Annulla che tocca l'albero: rari). */
   private rileggi(): void {
-    this.tutte.clear(); this.rami.clear(); this.titoli.clear(); this.matrimoni.clear(); this.nati.clear()
+    this.tutte.clear(); this.rami.clear(); this.titoli.clear(); this.matrimoni.clear(); this.nati.clear(); this.aperte.clear()
+    this.ultimaStagione = -1
     const fatti = this.giornale.leggi({ generi: [...PROPRI, FAZIONE, LEGAME], limite: 1_000_000 }).reverse()
     for (const f of fatti) if (f.genere !== FAZIONE && f.genere !== LEGAME) this.tieni(f)
     for (const f of fatti) if (f.genere === FAZIONE || (f.genere === LEGAME && (f.dati.tipo === FAMIGLIA || f.dati.tipo === ALLEANZA || typeof f.dati.per === 'string'))) this.tieni(f)
+    // una stagione annullata non si rifà (darebbe gli stessi eventi): conta anche lei
+    for (const f of this.giornale.leggi({ generi: [STAGIONE], annullati: true, limite: 1 })) this.ultimaStagione = Math.max(this.ultimaStagione, num(f.dati.stagione, -1))
+    // i fatti che scrivo per gli altri motori (morti, tratti) si annullano con la loro causa
+    for (const f of this.giornale.leggi({ generi: ['morte', 'tratto'], limite: 1_000_000 }).reverse()) if (typeof f.dati.per === 'string' && f.da === this.firma) this.nasce(f.dati.per, f.codice)
     this.sporco = false
   }
   private pulisci(): void { if (this.sporco) this.rileggi() }
@@ -487,6 +637,7 @@ export class Casate {
     }
     if (this.sporco) return // si rilegge tutto alla prossima lettura
     if (mio || f.genere === FAZIONE || (f.genere === LEGAME && typeof f.dati.per === 'string')) this.tieni(f)
+    else if (typeof f.dati.per === 'string' && f.da === this.firma) this.nasce(f.dati.per, f.codice)
   }
 }
 
