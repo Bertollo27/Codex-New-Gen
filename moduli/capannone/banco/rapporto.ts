@@ -65,7 +65,7 @@ export function scriviEsito(r: Rapporto, c: Confronto[], cartella = join(import.
   const file = join(cartella, `${adesso.toISOString().slice(0, 10)}.jsonl`)
   const riga = {
     cosa: `banco ${r.scenario} ${r.motori.join('+') || 'tempo'}`, durataMs: Math.round(r.scatto.totale), quando: adesso.toISOString(),
-    png: r.abitanti, scatti: r.scatti, giorniMs: r.giorni, walKB: r.walKB, scattoMedioMs: r.scatto.medio, scattoP95Ms: r.scatto.p95, nascitaMs: r.nascitaMs,
+    png: r.abitanti, scatti: r.scatti, giorniMs: r.giorni, giorniPerMotore: r.giorniPerMotore, sondeMs: r.sondeMs, walKB: r.walKB, scattoMedioMs: r.scatto.medio, scattoP95Ms: r.scatto.p95, nascitaMs: r.nascitaMs,
     memoriaMB: r.memoriaMB.massima, pesoKB: r.pesoKB, seme: r.codiceMondo, impronta: r.impronta,
     sondeFallite: r.problemi.length, obiettivi: c.map((x) => ({ voce: x.voce, ms: x.ms, obiettivo: x.obiettivo, verde: x.verde, stimato: x.stimato })),
   }
