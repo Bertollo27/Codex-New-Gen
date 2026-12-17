@@ -15,6 +15,13 @@ l'editor si concentra sul creare bei pezzi, che poi si animano e si fotografano 
 ambientali vere nella scena. F30 diventa «Foto dal modello»; F33 e F36 sono tolti. F31 resta come «Foto in anticipo per variante» (Nico 17/12: le foto
 richiedono tempo, quindi si preparano a PC libero prima della sessione).
 
+**Tutto per foto (Nico 17/12/2026, dopo la recita in taverna: il video pesa troppo, è lento da caricare e da fare).**
+Si torna a un ragionamento per foto. Fondo, tetti ed esterni delle case sono foto di ogni piano del modello SENZA gli
+oggetti interattivi, con la luce statica nella foto. Gli oggetti interattivi sono foto dalla libreria, una per stato.
+I movimenti si spezzano in fotogrammi. La luce che cambia al Tavolo si mima con linee di vista e zone di luce.
+Pochi punti di fuoco strategici, per le scene chiave, si fotografano apposta come varianti di luce. Niente Forge e
+niente altre cotture.
+
 ## Legenda: chi opera
 
 | Chi opera | Quando | Segno |
@@ -202,7 +209,7 @@ altri: Luogo, Zona e Atlante li usa il distretto Mappe, il Tavolo il core. Stato
 |---|---|---|---|---|---|---|---|---|---|
 | F10 | 2 · Analisi tecnica 3D (comune) | 2 · Accoglienza (5 passi RV8) | L'unico passo che cambia per tipo di asset. Per il 3D controlla misure vere, una parte per slot di materiale, mesh chiuse; per le creature ossa e scala. Il passo del kit (2 m) contro la casella (1,5 m); Colori in un atlante unico = fuori. | F1 (ricetta + campioni); F2 (sagoma .py); F5 (scheletro e pezzi); F6 (clip); F9 (asset con credito) | F11 (dati tecnici) | Codex: Il Codex misura il modello e lo scarta o lo accetta con regole fisse. | in corso | in prova sul pc2 | Completare la libreria dei materiali 3D |
 | F23 | Magazzino D:\NG-3D (comune) | 4 · Libreria (anagrafe e magazzino) | Programmi, manichini, movimenti e vestiti davvero usati, ognuno in un posto solo. Codici suoi: PRG, MAN, MOV, VES…; Entra solo ciò che Nico chiede o che si usa davvero; Vedi domanda 1: due indici. | F21 (manichino con limiti) | F30 (file .blend/.glb); F32 (manichino, clip) | Codex: Il Codex copia e cataloga i file usati davvero. | in corso | in prova sul pc2 | Ordinare la libreria 3D di NG su D |
-| F35 | Veli del momento (comune) | 7 · Pittura e veli (lo stile) | Non si cuociono: sono veli leggeri messi al Tavolo sopra lo sfondo. L'ora è solo un velo di colore (Nico 04/12). | — | F40 (veli) | Codex: Ora, meteo e luce arrivano dai motori; il master li cambia dal pannello Situazione. | da fare | approvato | Progettare le BM costruite in 3D |
+| F35 | Veli del momento (comune) | 7 · Pittura e veli (lo stile) | Non si cuociono: sono veli leggeri messi al Tavolo sopra lo sfondo. L'ora è solo un velo di colore (Nico 04/12). La luce che cambia al Tavolo (torce, porte aperte, fuochi accesi) non si rifotografa: si mima come linea di vista e zona di luce dalle maschere della foto (Nico 17/12/2026). | — | F40 (veli) | Codex: Ora, meteo e luce arrivano dai motori; il master li cambia dal pannello Situazione. | da fare | approvato | Progettare le BM costruite in 3D |
 | F37 | Luogo (BM) (ambienti) | 8 · Uso (nel programma) | La mappa dove si gioca: foto dal modello, tetto da togliere, entità sopra. | F30 (foto + maschere); F34 (rilievo leggibile); F43 (scena leggera a livelli) | F40 (sfondo + profondità) | Codex: Il Codex compone il Luogo dalle foto del modello. | da fare | di massima | Progettare le BM costruite in 3D |
 | F38 | Zona (ambienti) | 8 · Uso (nel programma) | Più luoghi insieme, fotografati a piastrelle con meno pixel per metro. | F31 (foto a piastrelle) | F39 (tasselli) | Codex: Il Codex compone la Zona a piastrelle. | da fare | di massima | Progettare le BM costruite in 3D |
 | F39 | Atlante (ambienti) | 8 · Uso (nel programma) | Il mondo intero non si cuoce: si materializza a tasselli dove si gioca. | F38 (tasselli) | — | Codex: Il Codex materializza i tasselli dove si gioca. | da fare | di massima | Flusso 3D (questo cantiere) |

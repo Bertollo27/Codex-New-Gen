@@ -76,6 +76,11 @@ prefisso `mondo3d`.
   materiale, specifiche per un pezzo solo quando serve); l'editor si concentra sul creare bei pezzi, che si animano
   e si fotografano direttamente sul modello. F30 diventa «Foto dal modello»; tolti F33 (pittura dello sfondo) e F36 (figurina dipinta). La decisione 4
   (pittura) è chiusa. F31 resta, rinominato «Foto in anticipo per variante» (Nico 17/12 10:47: «quella forse serve»).
+- 17/12/2026 (13:18): TUTTO PER FOTO. Dopo la recita in taverna (video troppo pesante, lento da caricare e da fare):
+  fondo, tetti ed esterni = foto di ogni piano del modello senza gli oggetti interattivi, con luce statica (F30);
+  oggetti interattivi = foto della libreria per stato; movimenti spezzati in fotogrammi (F32); luce che cambia al
+  Tavolo mimata come linea di vista e zona di luce (F35); pochi punti di fuoco strategici fotografati apposta come
+  varianti di luce (F31). Niente Forge, niente altre cotture.
 
 ## Decisioni in attesa
 
