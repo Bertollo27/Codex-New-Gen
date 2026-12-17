@@ -1,0 +1,154 @@
+// IL MERCATO SUL BANCO. Due piazze: il villaggio dello scenario (abitanti = le sue persone) e una città di prova venti
+// volte più grande, con un listino di prova (solo per il banco, non è il listino di un gioco). Mercato Semplice con le
+// scorte accese, così si prova tutto quello che il motore sa fare. A ogni scatto la gente compra e vende con una
+// domanda proporzionata alle scorte normali (in media quanto il mercato recupera), legge il mercato come farebbe una
+// pagina, e ogni 6 ore si annulla l'ultimo scambio. Le sonde controllano scorte e prezzi nei limiti, che ogni fatto
+// «scambio» sia contato una volta sola, che leggere non scriva e che il mercato non resti vuoto.
+// Il banco del mercato ha un giornale suo (file a parte), così le sonde del giornale restano esatte quando i due motori
+// girano insieme; il giro «tutto insieme» (tappa 6) userà il giornale comune.
+
+import { join } from 'node:path'
+import { chiama, type Contesto } from '../../../../server/porta.ts'
+import type { Merce } from '../../forme/mercato.ts'
+import { Giornale } from '../../motori/giornale/giornale.ts'
+import { Mercato, fileDelMercato } from '../../motori/mercato/mercato.ts'
+import type { MotoreBanco } from '../motore.ts'
+import { dado, figlio, impronta, type Dado } from '../seme.ts'
+
+/** Listino di prova: prezzi in tutte le fasce, gradi di rarità da 0 a 4, una merce che abbonda e una che scarseggia. */
+const LISTINO: Merce[] = [
+  ['M-01', 'Pane', 0.05, 0, 'cibo'], ['M-02', 'Sacco di grano', 0.5, 0, 'cibo'], ['M-03', 'Corda di canapa', 1, 0, 'attrezzo'],
+  ['M-04', 'Torcia', 0.01, 0, 'attrezzo'], ['M-05', 'Coltello', 2, 0, 'arma'], ['M-06', 'Ascia di ferro', 8, 1, 'arma'],
+  ['M-07', 'Lanterna', 5, 1, 'attrezzo'], ['M-08', 'Mantello di lana', 3, 0, 'vestito'], ['M-09', 'Spada lunga', 15, 1, 'arma'],
+  ['M-10', 'Cotta di maglia', 75, 2, 'armatura'], ['M-11', 'Cavallo da sella', 75, 2, 'animale'], ['M-12', 'Lingotto di ferro', 1, 1, 'metallo'],
+  ['M-13', 'Armatura di piastre', 1500, 3, 'armatura'], ['M-14', 'Pozione di cura', 50, 2, 'alchimia'], ['M-15', 'Gemma rara', 5000, 4, 'gioiello'],
+  ['M-16', 'Pergamena senza prezzo', null, 0, 'carta'],
+].map(([codice, nome, prezzo, grado, categoria]) => ({ codice, nome, prezzo, grado, categoria }) as Merce)
+
+const CHIAVI = ['villaggio', 'citta'] as const
+
+export function motoreMercato(): MotoreBanco {
+  let g: Giornale | null = null
+  let m: Mercato | null = null
+  let ctx: Contesto = { dati: '' }
+  let d: Dado = dado(0)
+  let persone: string[] = []
+  let luoghi: Record<string, string> = {}
+  let normali: Record<string, Record<string, number>> = {}
+  let scritti: string[] = []
+  let annullati = new Set<string>()
+  let rifiuti = 0, scrittiTot = 0, letture = 0
+  let salite: string | null = null
+  let lettura: string | null = null
+  let scattoN = 0, adesso = 0
+  const mer = () => { if (!m) throw new Error('Mercato non preparato'); return m }
+  const chiave = (luogo: string) => CHIAVI.find((k) => luoghi[k] === luogo) ?? luogo
+
+  return {
+    id: 'mercato', nome: 'Mercato',
+    prepara(c, mondo, seme) {
+      m?.chiudi(); g?.chiudi()
+      ctx = c
+      g = new Giornale(join(c.dati, 'capannone', `${mondo.campagna}-banco-mercato.db`))
+      m = new Mercato(c, mondo.campagna, g, fileDelMercato(c.dati, mondo.campagna))
+      d = dado(figlio(seme, 'compravendite'))
+      persone = mondo.persone.map((p) => p.chiave)
+      scritti = []; annullati = new Set(); rifiuti = scrittiTot = letture = 0; salite = lettura = null; scattoN = adesso = 0
+      const citta = chiama<{ codice: string }>(c, 'entita.crea', { campagna: mondo.campagna, tipo: 'luogo', nome: 'città di prova' }).codice
+      luoghi = { villaggio: mondo.luogo, citta }
+      m.listino(LISTINO)
+      m.piazza(mondo.luogo, { abitanti: persone.length, abbonda: ['grano'], scarseggia: ['ferro'] })
+      m.piazza(citta, { abitanti: persone.length * 20, abbonda: ['ferro'] })
+      chiama(c, 'motore.profilo', { campagna: mondo.campagna, motore: 'mercato', blocco: '', profilo: 'mercato-semplice' })
+      chiama(c, 'motore.profilo', { campagna: mondo.campagna, motore: 'scorte', blocco: '', profilo: 'scorte-normali' })
+      normali = {}
+      for (const k of CHIAVI) {
+        normali[k] = {}
+        for (const o of m.mercatoDi(luoghi[k], 0).merci) if (o.scorta) normali[k][o.merce] = o.scorta.normale
+      }
+    },
+    scatto(_c, s) {
+      const mm = mer()
+      scattoN = s.numero
+      adesso = s.a
+      salite = null
+      scritti = []
+      for (const k of CHIAVI) {
+        for (const [merce, normale] of Object.entries(normali[k])) {
+          // domanda media = il recupero di un giorno (10% del normale), sparsa sui 96 scatti; si vende la metà
+          const compra = d.numero() < (normale * 0.1 * (0.5 + d.numero())) / 96
+          const vende = !compra && d.numero() < (normale * 0.05) / 96
+          if (!compra && !vende) continue
+          const n = compra ? 1 + (normale > 50 && d.numero() < 0.3 ? 1 : 0) : -(1 + d.intero(0, 2))
+          const chi = [persone[d.intero(0, persone.length - 1)]]
+          try {
+            const prima = compra ? mm.offerta(luoghi[k], merce, s.a).prezzo : null
+            const e = mm.scambia({ luogo: luoghi[k], merce, quantita: n, chi, quando: s.a, origine: 'banco' })
+            scritti.push(e.fatto); scrittiTot++
+            const dopo = compra ? mm.offerta(luoghi[k], merce, s.a).prezzo : null
+            if (prima !== null && dopo !== null && dopo + 1e-9 < prima) salite = `${merce} a ${k}: comprato e il prezzo è sceso (${prima} → ${dopo})`
+          } catch (err) {
+            if (!(err instanceof Error) || !/non si trova|solo su richiesta|ce ne sono solo/.test(err.message)) throw err
+            rifiuti++
+          }
+        }
+      }
+      // una pagina che legge il mercato: due letture uguali, e la lettura non cambia le scorte
+      const k = CHIAVI[s.numero % 2]
+      const impr = () => impronta(JSON.stringify(mm.scorte(luoghi[k])))
+      const prima = impr()
+      const a = JSON.stringify(mm.mercatoDi(luoghi[k], s.a).merci), b = JSON.stringify(mm.mercatoDi(luoghi[k], s.a).merci)
+      letture += 2
+      lettura = a !== b ? `due letture di fila a ${k} danno risposte diverse` : impr() !== prima ? `leggere il mercato a ${k} ha cambiato le scorte` : null
+      if (s.numero % 24 === 0) {
+        const ultimo = mm.giornale.leggi({ generi: ['scambio'], limite: 1 })[0]
+        if (ultimo) { mm.giornale.annulla(ultimo.codice, 'prova dell\'Annulla'); annullati.add(ultimo.codice) }
+      }
+    },
+    sonde: () => [
+      { id: 'scorte-e-prezzi-nei-limiti', famiglia: 'confini', controlla: () => {
+        for (const r of mer().scorte()) if (!(Number.isFinite(r.q) && r.q >= 0)) return `scorta di ${r.merce} a ${chiave(r.luogo)}: ${r.q}`
+        for (const k of CHIAVI) for (const merce of Object.keys(normali[k])) {
+          const f = mer().offerta(luoghi[k], merce, adesso).scorta?.fattore ?? 1
+          if (f < 0.5 - 1e-9 || f > 2 + 1e-9) return `fattore di prezzo di ${merce} a ${k}: ${f}`
+        }
+        return null
+      } },
+      { id: 'scambi-contati-una-volta', famiglia: 'conservazione', controlla: () => {
+        const c = mer().conti()
+        if (c.scambi !== scrittiTot) return `scambi scritti ${scrittiTot}, visti dal mercato ${c.scambi}`
+        if (c.tolti !== annullati.size) return `scambi annullati ${annullati.size}, tolti dal mercato ${c.tolti}`
+        if (c.annotati) return `${c.annotati} scambi solo annotati con le scorte accese`
+        return null
+      } },
+      { id: 'comprare-alza-il-prezzo', famiglia: 'coerenza', controlla: () => salite },
+      { id: 'leggere-non-scrive', famiglia: 'coerenza', controlla: () => lettura },
+      { id: 'mercato-non-vuoto', famiglia: 'derive', controlla: () => {
+        if (scattoN < 96 * 3) return null
+        const grandi = CHIAVI.flatMap((k) => Object.entries(normali[k]).filter(([, n]) => n >= 5).map(([merce]) => [k, merce]))
+        const vuoti = grandi.filter(([k, merce]) => (mer().offerta(luoghi[k], merce, adesso).scorta?.scorta ?? 0) < 1)
+        return grandi.length && vuoti.length / grandi.length > 0.5 ? `${vuoti.length} merci su ${grandi.length} esaurite dopo ${Math.floor(scattoN / 96)} giorni` : null
+      } },
+      { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
+        const e = mer().giornale.errori()
+        return e.length ? `${e.length} errori degli ascoltatori, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
+      } },
+    ],
+    stato() {
+      // i codici dei luoghi sono casuali: si ordina per chiave fissa
+      const righe = mer().scorte().map((r) => `${chiave(r.luogo)}:${r.merce}:${r.q.toFixed(6)}:${r.dal}`).sort().join('|')
+      const c = mer().conti()
+      return `${c.scambi}/${c.applicati}/${c.tolti}/${rifiuti}/${impronta(righe).toString(16)}`
+    },
+    distribuzioni() {
+      const fasce: Record<string, number> = { vuoto: 0, basso: 0, pieno: 0, oltre: 0 }
+      for (const k of CHIAVI) for (const merce of Object.keys(normali[k])) {
+        const r = mer().offerta(luoghi[k], merce, adesso).scorta?.rapporto ?? 1
+        fasce[r < 0.33 ? 'vuoto' : r < 1 ? 'basso' : r <= 1.0001 ? 'pieno' : 'oltre']++
+      }
+      const c = mer().conti()
+      return { scorte: fasce, mercato: { scambi: c.scambi, tolti: c.tolti, rifiuti, letture } }
+    },
+    fine() { m?.chiudi(); g?.chiudi(); m = null; g = null },
+  }
+}

@@ -5,16 +5,26 @@
 | Motore | Regole | Test | Funzionamento | Misura | Ottimizzazione | Core |
 |---|---|---|---|---|---|---|
 | Banco di prova (attrezzo) | decise 17/12 | superato | — | — | — | resta qui |
-| Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | container ok, pc2 da fare | — | — |
+| Giornale dei fatti (bacheca) | decise (piano 17/12) | superato | superato (sonde verdi) | superato sul pc2, SSD (giorno 424 ms, mese 12,7 s) | superato (1° giro, PR 154) | attende il giro «tutto insieme» |
 | Personaggi e relazioni | decise (3 domande aperte) | — | — | — | — | — |
 | Voci e fama | decise 4 su 7 | — | — | — | — | — |
 | Crescita dei PNG | decise (11/12, scatti pronti 17/12) | superato | superato (un anno a 50 e 500 PNG, sonde verdi) | container ok, pc2 da fare | — | — |
 | Mestieri e apprendimento | decise (tarature aperte) | — | — | — | — | — |
-| Mercato | Spento e Semplice decisi; Realistico solo schema | — | — | — | — | — |
+| Mercato | Spento e Semplice decisi; scorte spente di base (Mercato 3/3 aperta); Realistico fuori | superato | superato (sonde verdi, 30 giorni) | container ok (mese 4,6 s), pc2 da fare | — | — |
 | Routine dei PNG | in attesa (recite D1-D3) | — | — | — | — | — |
 | Politica e fazioni | idea | — | — | — | — | — |
 
 ## Chi lavora
 
 - Dirigente: thread «Dirigere il capannone dei motori».
+- Relazioni: thread «Costruire il motore delle relazioni nel capannone», ramo cantiere/capannone-relazioni.
+- Crescita dei PNG: thread «Costruire la crescita dei PNG nel capannone», ramo cantiere/capannone-crescita.
+- Mercato: thread «Costruire il mercato nel capannone», ramo cantiere/capannone-mercato.
 - Misure notturne sul pc2: reparto Collaudo.
+
+## Dove si misura
+
+Nico 17/12/2026: i dati del mondo di NG (campagne, giornale, file del capannone) stanno sull'SSD del pc2 (C:), le
+librerie grosse (3D, suoni, immagini) sul D:. Gli obiettivi di `banco/obiettivi.json` si misurano sull'SSD. Sull'HDD
+(D:) il giornale e il motore del tempo vanno lenti (un giorno a 500 PNG in 6,4 s): caso limite da rendere usabile più
+avanti, con una richiesta al core a parte.

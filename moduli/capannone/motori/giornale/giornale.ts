@@ -46,7 +46,7 @@ function controlla(f: FattoNuovo): void {
   if (JSON.stringify(f.dati ?? {}).length > MAX_DATI) throw new Error('Dettagli del fatto troppo lunghi')
 }
 
-interface Riga { id: number; genere: string; quando: number; dove: string | null; gravita: Gravita | null; segreto: number; origine: Origine; da: string; dati: string; annullato: number }
+interface Riga { id: number; genere: string; quando: number; dove: string | null; gravita: Gravita | null; segreto: number; origine: Origine; da: string; dati: string; persone: string; annullato: number }
 
 export class Giornale {
   readonly db: DatabaseSync
@@ -59,27 +59,31 @@ export class Giornale {
     if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
     this.db = new DatabaseSync(file)
     this.db.exec(`
-      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = 10000;
+      PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32000; PRAGMA temp_store = MEMORY; PRAGMA wal_autocheckpoint = 4000;
       CREATE TABLE IF NOT EXISTS fatti (id INTEGER PRIMARY KEY, genere TEXT NOT NULL, quando INTEGER NOT NULL, dove TEXT,
         gravita TEXT, segreto INTEGER NOT NULL, origine TEXT NOT NULL, da TEXT NOT NULL, dati TEXT NOT NULL,
-        annullato INTEGER NOT NULL DEFAULT 0, motivo TEXT);
+        persone TEXT NOT NULL, annullato INTEGER NOT NULL DEFAULT 0, motivo TEXT);
       CREATE INDEX IF NOT EXISTS fatti_genere ON fatti (genere, quando);
       CREATE INDEX IF NOT EXISTS fatti_quando ON fatti (quando);
       CREATE TABLE IF NOT EXISTS fatti_persone (persona TEXT NOT NULL, quando INTEGER NOT NULL, fatto INTEGER NOT NULL,
-        ruolo TEXT NOT NULL, PRIMARY KEY (persona, quando, fatto, ruolo)) WITHOUT ROWID;
-      CREATE INDEX IF NOT EXISTS fatti_persone_fatto ON fatti_persone (fatto);
+        ruolo TEXT NOT NULL, sa INTEGER NOT NULL, PRIMARY KEY (persona, quando, fatto, ruolo)) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS conoscenze (persona TEXT NOT NULL, fatto INTEGER NOT NULL, quando INTEGER NOT NULL,
         fonte TEXT NOT NULL, PRIMARY KEY (persona, fatto)) WITHOUT ROWID;
       CREATE INDEX IF NOT EXISTS conoscenze_quando ON conoscenze (persona, quando);
     `)
     this.q = {
-      fatto: this.db.prepare('INSERT INTO fatti (genere, quando, dove, gravita, segreto, origine, da, dati) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
-      persona: this.db.prepare('INSERT OR IGNORE INTO fatti_persone (persona, quando, fatto, ruolo) VALUES (?, ?, ?, ?)'),
+      fatto: this.db.prepare('INSERT INTO fatti (genere, quando, dove, gravita, segreto, origine, da, dati, persone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'),
+      persona: this.db.prepare('INSERT OR IGNORE INTO fatti_persone (persona, quando, fatto, ruolo, sa) VALUES (?, ?, ?, ?, ?)'),
       impara: this.db.prepare('INSERT OR IGNORE INTO conoscenze (persona, fatto, quando, fonte) VALUES (?, ?, ?, ?)'),
-      conosce: this.db.prepare('SELECT 1 FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND c.fatto = ? AND f.annullato = 0'),
+      // Chi c'era lo sa dalla sua riga del fatto (sa = 1); chi l'ha saputo dopo, dalle conoscenze.
+      conosce: this.db.prepare(`SELECT 1 FROM fatti f WHERE f.id = ?2 AND f.annullato = 0 AND (
+        EXISTS (SELECT 1 FROM fatti_persone p WHERE p.persona = ?1 AND p.quando = f.quando AND p.fatto = f.id AND p.sa = 1)
+        OR EXISTS (SELECT 1 FROM conoscenze c WHERE c.persona = ?1 AND c.fatto = f.id))`),
+      saPresente: this.db.prepare('SELECT fatto, quando FROM fatti_persone WHERE persona = ? AND sa = 1 ORDER BY quando DESC, fatto DESC LIMIT ?'),
+      saDopo: this.db.prepare('SELECT fatto, quando FROM conoscenze WHERE persona = ? ORDER BY quando DESC LIMIT ?'),
       uno: this.db.prepare('SELECT * FROM fatti WHERE id = ?'),
       annulla: this.db.prepare('UPDATE fatti SET annullato = 1, motivo = ? WHERE id = ? AND annullato = 0'),
-      conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM conoscenze) AS conoscenze'),
+      conti: this.db.prepare('SELECT (SELECT count(*) FROM fatti) AS fatti, (SELECT count(*) FROM fatti WHERE annullato = 1) AS annullati, (SELECT count(*) FROM fatti_persone WHERE sa = 1) + (SELECT count(*) FROM conoscenze) AS conoscenze'),
     }
   }
 
@@ -97,16 +101,12 @@ export class Giornale {
     try {
       for (const f of nuovi) {
         const dati = f.dati ?? {}
-        const r = this.q.fatto.run(f.genere, f.quando, f.dove ?? null, f.gravita ?? null, f.segreto ? 1 : 0, f.origine, f.da, JSON.stringify(dati))
-        const n = Number(r.lastInsertRowid)
         const chi = ordina(f.chi), a = ordina(f.a), testimoni = ordina(f.testimoni)
-        const ruoli: [string[], 'chi' | 'a' | 'testimone', Fonte | null][] = [[chi, 'chi', 'fatto'], [a, 'a', f.segreto ? null : 'subito'], [testimoni, 'testimone', 'visto']]
-        for (const [persone, ruolo, fonte] of ruoli) {
-          for (const p of persone) {
-            this.q.persona.run(p, f.quando, n, ruolo)
-            if (fonte) this.q.impara.run(p, n, f.quando, fonte)
-          }
-        }
+        const r = this.q.fatto.run(f.genere, f.quando, f.dove ?? null, f.gravita ?? null, f.segreto ? 1 : 0, f.origine, f.da, JSON.stringify(dati), JSON.stringify({ chi, a, testimoni }))
+        const n = Number(r.lastInsertRowid)
+        // Una riga per persona coinvolta: serve a cercare per persona e dice se lo sa (chi l'ha subito non sa i segreti).
+        const ruoli: [string[], 'chi' | 'a' | 'testimone', number][] = [[chi, 'chi', 1], [a, 'a', f.segreto ? 0 : 1], [testimoni, 'testimone', 1]]
+        for (const [persone, ruolo, sa] of ruoli) for (const p of persone) this.q.persona.run(p, f.quando, n, ruolo, sa)
         scritti.push({
           codice: `FT-${n}`, genere: f.genere, chi, a, testimoni, dove: f.dove ?? null,
           quando: f.quando, gravita: f.gravita ?? null, segreto: !!f.segreto, origine: f.origine, da: f.da, dati: { ...dati }, annullato: false,
@@ -162,6 +162,7 @@ export class Giornale {
   impara(persona: string, codice: string, quando: number, fonte: Fonte): boolean {
     if (!CODICE_PERSONA.test(persona)) throw new Error(`Codice di persona non valido: ${persona}`)
     if (!this.fatto(codice)) throw new Error(`Fatto sconosciuto: ${codice}`)
+    if (this.conosce(persona, codice)) return false
     return Number(this.q.impara.run(persona, id(codice), quando, fonte).changes) > 0
   }
 
@@ -170,11 +171,23 @@ export class Giornale {
     return !!this.q.conosce.get(persona, id(codice))
   }
 
-  /** I fatti che una persona conosce, i più recenti per primi. */
+  /** I fatti che una persona conosce, i più recenti per primi. Legge solo la coda più recente dei suoi indici. */
   conosciuti(persona: string, limite = 1000): Fatto[] {
-    const righe = this.db.prepare('SELECT f.* FROM conoscenze c JOIN fatti f ON f.id = c.fatto WHERE c.persona = ? AND f.annullato = 0 ORDER BY c.quando DESC, c.fatto DESC LIMIT ?')
-      .all(persona, Math.max(1, Math.min(limite, 100_000))) as unknown as Riga[]
-    return this.daRighe(righe)
+    const quanti = Math.max(1, Math.min(limite, 100_000))
+    for (let finestra = quanti * 2 + 16; ; finestra *= 4) {
+      const presenti = this.q.saPresente.all(persona, finestra) as { fatto: number; quando: number }[]
+      const saputi = this.q.saDopo.all(persona, finestra) as { fatto: number; quando: number }[]
+      const visti = new Map<number, number>()
+      for (const k of [...presenti, ...saputi]) visti.set(Number(k.fatto), Math.max(visti.get(Number(k.fatto)) ?? -1, Number(k.quando)))
+      const ordine = [...visti].sort((x, y) => y[1] - x[1] || y[0] - x[0]).map(([f]) => f)
+      const righe = new Map<number, Riga>()
+      for (let i = 0; i < ordine.length; i += 500) {
+        const pezzo = ordine.slice(i, i + 500)
+        for (const r of this.db.prepare(`SELECT * FROM fatti WHERE annullato = 0 AND id IN (${pezzo.map(() => '?').join(', ')})`).all(...pezzo) as unknown as Riga[]) righe.set(r.id, r)
+      }
+      const vivi = ordine.filter((f) => righe.has(f)).slice(0, quanti)
+      if (vivi.length === quanti || (presenti.length < finestra && saputi.length < finestra)) return this.daRighe(vivi.map((f) => righe.get(f)!))
+    }
   }
 
   /** Annulla un fatto (registro con Annulla): resta scritto, ma nessuno lo conta più; gli ascoltatori lo sanno. */
@@ -211,17 +224,12 @@ export class Giornale {
     }
   }
 
-  /** Dalle righe ai fatti, con le persone di tutti in una sola lettura. */
+  /** Dalle righe ai fatti: le persone stanno già nella riga, nessuna lettura in più. */
   private daRighe(righe: Riga[]): Fatto[] {
-    if (!righe.length) return []
-    const ruoli = new Map<number, Record<string, string[]>>(righe.map((r) => [r.id, { chi: [], a: [], testimone: [] }]))
-    const persone = this.db.prepare(`SELECT fatto, persona, ruolo FROM fatti_persone WHERE fatto IN (${righe.map(() => '?').join(', ')}) ORDER BY persona`)
-      .all(...righe.map((r) => r.id)) as { fatto: number; persona: string; ruolo: string }[]
-    for (const p of persone) ruoli.get(Number(p.fatto))![p.ruolo].push(p.persona)
     return righe.map((r) => {
-      const x = ruoli.get(r.id)!
+      const x = JSON.parse(r.persone) as { chi: string[]; a: string[]; testimoni: string[] }
       return {
-        codice: `FT-${r.id}`, genere: r.genere, chi: x.chi, a: x.a, testimoni: x.testimone, dove: r.dove, quando: Number(r.quando),
+        codice: `FT-${r.id}`, genere: r.genere, chi: x.chi, a: x.a, testimoni: x.testimoni, dove: r.dove, quando: Number(r.quando),
         gravita: r.gravita, segreto: !!r.segreto, origine: r.origine, da: r.da, dati: JSON.parse(r.dati), annullato: !!r.annullato,
       }
     })
