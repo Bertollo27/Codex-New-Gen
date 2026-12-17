@@ -73,8 +73,18 @@ core: tabella dei mestieri di partenza = contenuto (`mondo_*`), guadagni, contri
 | 500 PNG, 30 giorni (15.000 lavori, 2.220 scambi, 60 premi, 30 ritocchi, 119 annullati) | motore 0,14 ms | 54 ms | 1,6 s | verdi |
 | 5.000 PNG, 1 giorno | 1,2 ms (sera: 104 ms, 5.000 lavori in un colpo) | — | — | verdi |
 
-Misura sul pc2 da fare (Collaudo). Primo bersaglio se serve ottimizzare: le letture delle regole a ogni lavoro quando
-arrivano dalla porta (sul banco sono già in memoria).
+Giro intero sul pc2 (dirigente 17/12, 6 motori, 500 PNG, 30 giorni): mese 18,5 s verde, ma le sonde dei mestieri
+costavano 81 s fuori dagli scatti e c'era un picco ogni 7 giorni. Corretto:
+
+- **sonde a ritmo**: i controlli che scorrono tutta la tabella (gradi e tetti, grado sul giornale, niente maestri in
+  massa) girano una volta all'ora di gioco e dopo il lavoro della sera; quelli sul giornale intero e sulle somme
+  (punti contati una volta, Annulla, errori degli ascoltatori) una volta al giorno, la sera. I gradi toccati si
+  accumulano fra un controllo e l'altro, così non se ne perde nessuno. Container, paese + mestieri, 500 PNG, 30
+  giorni: sonde da 48,7 s a 1,5 s, giro da 56 s a 7 s;
+- **niente lavoro settimanale**: il master di prova conferma le crescite pronte ogni sera, non la domenica.
+
+Primo bersaglio se serve ancora ottimizzare: le letture delle regole a ogni lavoro quando arrivano dalla porta (sul
+banco sono già in memoria).
 
 ## Da decidere più avanti (Nico)
 
