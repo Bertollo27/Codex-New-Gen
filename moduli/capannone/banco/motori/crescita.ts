@@ -5,9 +5,8 @@
 // tornino con il registro, che nessuno superi il tetto, che età e Anziano vadano d'accordo e che niente si rompa in
 // silenzio negli ascoltatori del giornale.
 
-import { join } from 'node:path'
 import type { FattoNuovo } from '../../forme/fatti.ts'
-import { Giornale } from '../../motori/giornale/giornale.ts'
+import type { Giornale } from '../../motori/giornale/giornale.ts'
 import { Crescita, fileDellaCrescita, regoleDallaPorta, type PgGruppo } from '../../motori/crescita/crescita.ts'
 import { GRADINI } from '../../motori/crescita/regole.ts'
 import type { MotoreBanco } from '../motore.ts'
@@ -40,14 +39,16 @@ export function motoreCrescita(): MotoreBanco {
   return {
     id: 'crescita', nome: 'Crescita dei PNG',
     prepara(ctx, mondo, s) {
-      c?.chiudi(); g?.chiudi()
+      c?.chiudi()
+      if (!mondo.giornale) throw new Error('La crescita legge il giornale condiviso del giro (mondo.giornale)')
       seme = s
       d = dado(figlio(s, 'tavolo'))
       for (const k of Object.keys(attivita)) delete attivita[k]
       sessioni = 0
       pg.length = 0
       for (let i = 1; i <= 4; i++) pg.push({ codice: `PG-${i}`, livello: 3, presente: true })
-      g = new Giornale(join(ctx.dati, 'capannone', `${mondo.campagna}-fatti-crescita.db`))
+      // il giornale condiviso del giro (passo 6): ci scrivono anche il paese e gli altri motori
+      g = mondo.giornale
       const voce = new Map(mondo.persone.map((p) => [p.chiave, p.codice]))
       c = new Crescita({
         file: fileDellaCrescita(ctx.dati, mondo.campagna), giornale: g, soglie: SOGLIE_DI_PROVA, seme: s,
@@ -94,6 +95,7 @@ export function motoreCrescita(): MotoreBanco {
         sessioni += passo === 0 ? 1 : 0
       }
       const scritti = fatti.length ? gg.scriviTanti(fatti) : []
+      piu('fattiTavolo', scritti.length)
       cc.alTempo(sc.da, sc.a)
       // il master di prova: ogni giorno apre le icone, conferma quattro su cinque e scarta il resto
       if (sc.numero % 96 === 0) {
@@ -114,6 +116,16 @@ export function motoreCrescita(): MotoreBanco {
         const k = motore().c.conti()
         return k.pe === k.pe0 + k.registro ? null : `PE ${k.pe}, partenza ${k.pe0} + registro ${k.registro}`
       } },
+      // sul giornale condiviso si contano solo i fatti firmati «crescita»: quelli del tavolo di prova più quelli del motore
+      { id: 'fatti-firmati', famiglia: 'conservazione', controlla: () => {
+        if (!giorno) return null
+        const { c: cc, g: gg } = motore()
+        const delMotore = (cc.db.prepare("SELECT scritti FROM registro WHERE scritti <> ''").all() as { scritti: string }[])
+          .reduce((n, r) => n + r.scritti.split(',').length, 0)
+        const k = gg.conti('crescita')
+        const attesi = (attivita.fattiTavolo ?? 0) + delMotore
+        return k.fatti === attesi ? null : `il giornale ha ${k.fatti} fatti della crescita, attesi ${attesi} (tavolo ${attivita.fattiTavolo ?? 0}, motore ${delMotore})`
+      } },
       { id: 'tetti', famiglia: 'confini', controlla: () => {
         for (const p of toccati) { const s = motore().c.stato(p); if (s?.sopraTetto) return `${p} al livello ${s.livello} oltre il tetto ${s.tetto} (+${s.oltre})` }
         return null
@@ -126,7 +138,8 @@ export function motoreCrescita(): MotoreBanco {
         return null
       } },
       { id: 'ascoltatori', famiglia: 'isolamento', controlla: () => {
-        const e = motore().g.errori()
+        // solo gli errori dei nostri ascoltatori: quelli degli altri motori li controllano le loro sonde
+        const e = motore().g.errori().filter((x) => x.chi === 'crescita')
         return e.length ? `${e.length} errori nel giornale, il primo: ${e[0].chi} su ${e[0].fatto}: ${e[0].errore}` : null
       } },
     ],
@@ -144,6 +157,6 @@ export function motoreCrescita(): MotoreBanco {
       const icone = Object.values(cc.contaPronti())
       return { gradi: x.gradi, livelli: x.livelli, tag: x.tag, attivita: { ...attivita, sessioni, righe: k.righe, inAttesa: icone.reduce((a, b) => a + b, 0), pngConIcona: icone.length } }
     },
-    fine() { c?.chiudi(); g?.chiudi(); c = g = null; void seme },
+    fine() { c?.chiudi(); c = g = null; void seme },
   }
 }

@@ -43,7 +43,9 @@ professioni e relazioni (https://claude.ai/artifact/1buAbffnPXopymopmQ5uPh), dec
 
 Il PNG sta in `chi`, i PG in `a`. Generi ascoltati da soli: `scena` (+1 Volto noto), `ruolo-nodo` (+2),
 `scontro-sopravvissuto` (+2, Temprato), `costretto-fuga` e `sconfitto-vivo` (+2, Umiliato, megaboost, Nemesi). In più
-il genere di ogni scatto di storia scritto (es. `nodo` con `dati.nodo`). Un fatto annullato sul giornale annulla quello
+il genere di ogni scatto di storia scritto (es. `nodo` con `dati.nodo`). Sul giornale condiviso una scena conta solo se
+un PG del gruppo sta in `chi` o in `a` (le fughe e le sconfitte fra PNG non danno Umiliato né megaboost); senza gruppo
+conta ogni scena. Sul banco la crescita usa il giornale del giro e le sonde contano solo i fatti firmati `crescita`. Un fatto annullato sul giornale annulla quello
 che aveva fatto qui e scarta i suoi scatti pronti. Scrive: `crescita-livello`, `crescita-grado`, `crescita-megaboost`.
 
 ## Cosa offre
