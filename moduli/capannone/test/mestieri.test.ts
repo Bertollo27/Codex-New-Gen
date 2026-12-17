@@ -198,6 +198,17 @@ test('un mestiere fuori catalogo nel fatto non ferma il giornale: finisce negli 
   assert.match(g.errori()[0].errore, /Mestiere sconosciuto/)
 })
 
+test('un «lavoro» senza mestiere vale per il mestiere principale; chi non ha mestieri lo ignora, senza errori', () => {
+  const { g, m } = nuovo()
+  m.nasce([pg('PG-1')])
+  const xp = () => m.mestieri('PG-1')[0].xp
+  const prima = xp()
+  g.scrivi({ genere: 'lavoro', chi: ['PG-1', 'P-ignoto'], quando: 0, origine: 'banco', da: 'paese', dati: { ore: 8 } })
+  g.scrivi({ genere: 'lavoro', chi: ['PG-1'], quando: 1, origine: 'banco', da: 'paese', dati: { scatto: 3 } })
+  assert.equal(g.errori().length, 0)
+  assert.ok(xp() > prima)
+})
+
 test('ruggine (spenta di base): chi smette un mestiere alto perde un po\' di esperienza ogni giorno', () => {
   const { m } = nuovo({ 'ruggine.attiva': true })
   m.nasce([pg('PG-1', 3)])

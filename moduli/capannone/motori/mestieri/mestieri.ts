@@ -179,6 +179,7 @@ export class Mestieri {
       righe: this.db.prepare('SELECT * FROM mestieri WHERE persona = ? ORDER BY mestiere'),
       tutte: this.db.prepare('SELECT * FROM mestieri ORDER BY persona, mestiere'),
       diMestiere: this.db.prepare('SELECT * FROM mestieri WHERE mestiere = ?'),
+      principale: this.db.prepare('SELECT mestiere FROM mestieri WHERE persona = ? ORDER BY principale DESC, partenza + guadagno + mano DESC, mestiere LIMIT 1'),
       partenza: this.db.prepare(`INSERT INTO mestieri (persona, mestiere, partenza, guadagno, mano, principale, bottega) VALUES (?, ?, ?, 0, 0, ?, ?)
         ON CONFLICT (persona, mestiere) DO UPDATE SET partenza = excluded.partenza, principale = excluded.principale, bottega = excluded.bottega`),
       guadagno: this.db.prepare('UPDATE mestieri SET guadagno = guadagno + ?, mano = MAX(mano, ?) WHERE persona = ? AND mestiere = ?'),
@@ -394,6 +395,7 @@ export class Mestieri {
     if (cosa === 'annullato') { this.togli(f); return }
     if (f.genere === SCAMBIO) { this.alloScambio(f); return }
     const mestiere = typeof f.dati.mestiere === 'string' ? f.dati.mestiere : ''
+    if (!mestiere && f.genere === LAVORO) { this.lavoroSenzaMestiere(f); return }
     if (!this.catalogo.has(mestiere)) throw new Error(`Mestiere sconosciuto nel fatto ${f.codice}: ${mestiere || '(manca)'}`)
     if (f.genere === MANO) {
       const persona = f.chi[0]
@@ -412,6 +414,22 @@ export class Mestieri {
         continue
       }
       this.impara(f, p, l)
+    }
+  }
+
+  /**
+   * Un «lavoro» che non dice il mestiere (scritto dal Tavolo, da un altro motore o dal paese): vale per il mestiere
+   * principale di ognuno; chi non ha mestieri non impara niente. Il master non è mai bloccato da un fatto incompleto.
+   */
+  private lavoroSenzaMestiere(f: Fatto): void {
+    for (const persona of f.chi) {
+      const r = this.q.principale.get(persona) as { mestiere: string } | undefined
+      if (!r || !this.catalogo.has(r.mestiere)) continue
+      const p = this.conosci(persona)
+      if (p.tipo === 'pg' && this.catalogo.get(r.mestiere)?.soloPng) continue
+      const l = { ...(f.dati as unknown as DatiLavoro), mestiere: r.mestiere }
+      if (typeof l.xp === 'number') { if (l.xp) this.dai(persona, r.mestiere, Math.round(l.xp), f.quando, f.codice, [`premio fisso: ${Math.round(l.xp)}`]); continue }
+      this.impara(f, p, l, ['mestiere principale (il fatto non lo dice)'])
     }
   }
 
