@@ -43,6 +43,7 @@ const LETTERE: Record<string, Record<string, string>> = {
 }
 
 // I MOOD (la parola che il master sceglie): brano per luogo, tensione, tempo, varietà. Dai «UMORI» della demo.
+export const MOOD_BRANO = (b: string) => LIBRERIA_BRANI.find((x) => x.id === b)
 export interface Mood { nome: string; brano: string; tensione: number; tempo: number; varia: number }
 export const MOOD: Record<string, Mood> = {
   allegro: { nome: 'Allegro', brano: 'taverna', tensione: 45, tempo: 1.06, varia: 1.2 },
@@ -92,6 +93,8 @@ export class Improvvisatore {
   private var: Record<string, Variazione> = {}; private storia: Record<string, string[]> = {}; private rip: Record<string, number> = {}
   private acceso: Record<string, boolean> = {}; private contaSez = 0
   private mood: Mood = MOOD.sereno; private tensione = 30; private prossimoBrano: string | null = null
+  /** Per la regia dei cambi: moltiplica il tempo (lo fa scivolare verso 1 battuta dopo battuta). */
+  fattoreTempo = 1
   constructor(cap: Record<string, Capacita>, seme = 13) { this.a = seme >>> 0 || 1; this.cap = cap; this.inizia(this.mood.brano) }
   private rnd() { let a = this.a; a ^= a << 13; a ^= a >>> 17; a ^= a << 5; this.a = a >>> 0; return (this.a % 1e9) / 1e9 }
   private scegli<T>(x: T[]): T { return x[Math.floor(this.rnd() * x.length)] }
@@ -105,6 +108,26 @@ export class Improvvisatore {
     const m = MOOD[mood]; if (!m) throw new Error(`Mood sconosciuto: ${mood}`)
     this.mood = m; this.tensione = tensione ?? m.tensione
     if (m.brano !== this.br.id) this.prossimoBrano = m.brano
+  }
+  /** Per la regia: solo la tensione, senza toccare mood né brano. */
+  tieni(tensione: number) { this.tensione = Math.max(0, Math.min(100, tensione)) }
+  /** Per la regia: cambia mood e brano SUBITO, dall'inizio di una sezione (dopo il ponte o la sigla). */
+  vaiA(mood: string, tensione: number) {
+    const m = MOOD[mood]; if (!m) throw new Error(`Mood sconosciuto: ${mood}`)
+    this.mood = m; this.tensione = tensione; this.prossimoBrano = null; if (m.brano !== this.br.id) this.inizia(m.brano); else { this.iB = 0 }
+  }
+  /** Per la regia: quanto dura un battito (s) a questa tensione, col fattore di tempo della regia. */
+  battito(mood = this.mood, brano = this.br, tensione = this.tensione, fattore = this.fattoreTempo) {
+    const M = METRI[brano.metro]; return (60 / (brano.tpm * (brano === this.br ? this.tempo : 1) * mood.tempo * (1 + 0.05 * tensione / 100) * fattore)) * M.beat
+  }
+  /** Per la regia: dove siamo nel brano e chi suona. */
+  posizione() {
+    const br = this.br, sez = this.forma[this.iS], lun = br.sezioni[sez].acc.trim().split(/\s+/).length, M = METRI[br.metro]
+    return {
+      brano: br.id, metro: br.metro, battiti: M.tpb / M.beat, battuta: this.iB, lunghezza: lun, tonica: br.scala[0], minore: pc(br.scala[2] - br.scala[0]) === 3,
+      mood: Object.keys(MOOD).find((k) => MOOD[k] === this.mood) ?? 'sereno', tensione: this.tensione,
+      suonano: br.strati.filter((l) => this.acceso[l.id]).map((l) => ({ ruolo: l.ruolo, strumento: STRUMENTO[this.var[l.id]?.voce ?? l.str] ?? l.str })),
+    }
   }
   stato() { return { mood: this.mood.nome, brano: this.br.nome, sezione: this.forma[this.iS], battuta: this.iB, tensione: this.tensione } }
   private reg(l: StratoBrano, ruolo: string, str: string): [number, number] {
@@ -140,7 +163,7 @@ export class Improvvisatore {
       }
     }
     const I = this.tensione / 100
-    const tick = 60 / (br.tpm * this.tempo * this.mood.tempo * (1 + 0.05 * I)), dur = M.tpb * tick
+    const tick = 60 / (br.tpm * this.tempo * this.mood.tempo * (1 + 0.05 * I) * this.fattoreTempo), dur = M.tpb * tick
     const note: NotaScritta[] = []
     for (const l of br.strati) {
       const v = this.var[l.id] ?? { firma: '' }, prima = this.acceso[l.id] ?? false
