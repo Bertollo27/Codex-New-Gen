@@ -15,6 +15,8 @@ import { impronta } from './seme.ts'
 const { values: a } = parseArgs({ options: {
   scala: { type: 'string', default: '500' }, giorni: { type: 'string' }, scatti: { type: 'string' },
   seme: { type: 'string', default: 'banco' }, motori: { type: 'string' }, tieni: { type: 'boolean', default: false },
+  // Prove sul disco del pc2: ogni quante pagine il giornale scarica il WAL (di base 4000), o a ogni scrittura.
+  wal: { type: 'string' }, 'checkpoint-ogni-scrittura': { type: 'boolean', default: false },
 } })
 const ricetta = SCALE[a.scala!]
 if (!ricetta) throw new Error(`Scala sconosciuta: ${a.scala} (ci sono: ${Object.keys(SCALE).join(', ')})`)
@@ -26,7 +28,8 @@ const seme = /^\d+$/.test(a.seme!) ? Number(a.seme) : impronta(a.seme!)
 
 const dati = mkdtempSync(join(tmpdir(), 'ng-banco-'))
 try {
-  const r = gira({ dati, campagna: 'banco', ricetta, seme, scatti, motori: nomi.map((n) => MOTORI[n]()) })
+  const r = gira({ dati, campagna: 'banco', ricetta, seme, scatti, motori: nomi.map((n) => MOTORI[n]()),
+    giornale: { walPagine: a.wal ? Number(a.wal) : undefined, checkpointOgniScrittura: a['checkpoint-ogni-scrittura'] } })
   const c = confronta(r)
   console.log(testo(r, c))
   console.log(`Esito scritto in ${scriviEsito(r, c)}`)

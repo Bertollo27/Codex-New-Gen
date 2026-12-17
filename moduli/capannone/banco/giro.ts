@@ -5,12 +5,12 @@
 import { statSync } from 'node:fs'
 import { join } from 'node:path'
 import { chiama, type Contesto } from '../../../server/porta.ts'
-import { Giornale, fileDelGiornale } from '../motori/giornale/giornale.ts'
+import { Giornale, fileDelGiornale, type OpzioniGiornale } from '../motori/giornale/giornale.ts'
 import type { MotoreBanco } from './motore.ts'
 import { nasce, type Ricetta } from './scenario.ts'
 import { codiceDelMondo, figlio, impronta } from './seme.ts'
 
-export interface Opzioni { dati: string; campagna: string; ricetta: Ricetta; seme: number; scatti: number; minuti?: number; motori: MotoreBanco[] }
+export interface Opzioni { dati: string; campagna: string; ricetta: Ricetta; seme: number; scatti: number; minuti?: number; motori: MotoreBanco[]; giornale?: OpzioniGiornale }
 export interface Tempi { totale: number; medio: number; p95: number; massimo: number }
 export interface Problema { sonda: string; famiglia: string; scatto: number; problema: string }
 export interface Rapporto {
@@ -18,6 +18,8 @@ export interface Rapporto {
   nascitaMs: number; scatto: Tempi; perMotore: Record<string, Tempi>
   /** Il tempo di ogni giorno intero di gioco (96 scatti da 15 minuti), in ms: mostra se il costo cresce con la storia. */
   giorni: number[]
+  /** Il file -wal del giornale a fine di ogni giorno, in KB: dice se i picchi sul disco vengono dal suo scarico. */
+  walKB: number[]
   memoriaMB: { inizio: number; massima: number; fine: number }; pesoKB: number
   problemi: Problema[]; impronta: string; distribuzioni: Record<string, Record<string, Record<string, number>>>
 }
@@ -58,7 +60,9 @@ export function gira(o: Opzioni): Rapporto {
   const t0 = performance.now()
   const mondo = nasce(ctx, o.campagna, o.ricetta, o.seme)
   // un giornale solo per tutto il giro: il paese ci scrive il carico, i motori lo leggono (passo 6, «tutto insieme»)
-  mondo.giornale = new Giornale(fileDelGiornale(o.dati, o.campagna))
+  mondo.giornale = new Giornale(fileDelGiornale(o.dati, o.campagna), o.giornale)
+  const walKB: number[] = []
+  const wal = () => { try { return Math.round(statSync(`${fileDelGiornale(o.dati, o.campagna)}-wal`).size / 1024) } catch { return 0 } }
   for (const m of o.motori) m.prepara(ctx, mondo, figlio(o.seme, `motore/${m.id}`))
   const nascitaMs = Math.round(performance.now() - t0)
   const perScatto: number[] = []
@@ -78,6 +82,7 @@ export function gira(o: Opzioni): Rapporto {
       const esito = s.controlla()
       if (esito) problemi.push({ sonda: `${m.id}.${s.id}`, famiglia: s.famiglia, scatto: n, problema: esito })
     }
+    if (n % 96 === 0) walKB.push(wal())
     if (n % 96 === 0 || n === o.scatti) memMax = Math.max(memMax, process.memoryUsage().heapUsed)
   }
   const stato = o.motori.map((m) => `${m.id}\n${m.stato()}`).join('\n')
@@ -86,7 +91,7 @@ export function gira(o: Opzioni): Rapporto {
   mondo.giornale.chiudi()
   return {
     scenario: o.ricetta.nome, abitanti: mondo.persone.length, seme: o.seme, codiceMondo: codiceDelMondo(o.seme), scatti: o.scatti, minuti, motori: ids,
-    nascitaMs, scatto: tempi(perScatto), giorni: perGiorno(perScatto, Math.round(1440 / minuti)), perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
+    nascitaMs, scatto: tempi(perScatto), giorni: perGiorno(perScatto, Math.round(1440 / minuti)), walKB, perMotore: Object.fromEntries(Object.entries(per).map(([k, v]) => [k, tempi(v)])),
     memoriaMB: { inizio: MB(mem0), massima: MB(memMax), fine: MB(process.memoryUsage().heapUsed) }, pesoKB: peso(o.dati, o.campagna),
     problemi, impronta: impronta(`${mondo.persone.map((x) => `${x.chiave}:${x.famiglia}:${x.mestiere}:${x.eta}`).join('|')}\n${stato}`).toString(16).padStart(8, '0'),
     distribuzioni,
