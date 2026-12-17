@@ -64,3 +64,38 @@ export class Orchestra {
     }
   }
 }
+
+/** Una battuta da suonare: note con tempi in secondi dall'inizio della battuta (dall'improvvisatore). */
+export interface BattutaDaSuonare { durata: number; note: { strumento: string; midi: number; t: number; d: number; vel: number; articolazione: NotaDaSuonare['articolazione']; accordo?: number }[] }
+
+/** IL CONCERTO: tiene l'orchestra sempre qualche secondo avanti. Chiede le battute quando servono, carica gli
+ *  strumenti che mancano (le loro note aspettano la battuta dopo, mai un buco nel tempo) e le mette in coda. */
+export class Concerto {
+  private prossima = 0; private attivo = false; private timer: ReturnType<typeof setInterval> | null = null; private chiede = false
+  constructor(private o: Orchestra, private url: string, private prossime: (quante: number) => Promise<{ battute: BattutaDaSuonare[]; strumenti: string[] }>, private avanti = 3) {}
+  async avvia() {
+    await this.o.ctx.resume(); this.attivo = true; this.prossima = this.o.ctx.currentTime + 0.3
+    this.timer = setInterval(() => void this.giro(), 250); await this.giro()
+  }
+  ferma() { this.attivo = false; if (this.timer) clearInterval(this.timer); this.timer = null; void this.o.ctx.suspend() }
+  private async giro() {
+    if (!this.attivo || this.chiede || this.prossima > this.o.ctx.currentTime + this.avanti) return
+    this.chiede = true
+    try {
+      const { battute, strumenti } = await this.prossime(2)
+      const mancano = strumenti.filter((s) => !this.o.caricati().includes(s))
+      // gli strumenti nuovi si caricano in parallelo; intanto le loro note di queste battute si saltano
+      for (const s of mancano) void this.o.carica(`${this.url}/${s}`, s).catch(() => undefined)
+      if (this.prossima < this.o.ctx.currentTime) this.prossima = this.o.ctx.currentTime + 0.1
+      for (const b of battute) {
+        const per = new Map<string, NotaDaSuonare[]>()
+        for (const n of b.note) {
+          if (!this.o.caricati().includes(n.strumento)) continue
+          const l = per.get(n.strumento) ?? []; l.push({ midi: n.midi, inizio: this.prossima + n.t, durata: n.d, forza: n.vel, articolazione: n.articolazione, accordo: n.accordo }); per.set(n.strumento, l)
+        }
+        for (const [s, note] of per) this.o.suona(s, note)
+        this.prossima += b.durata
+      }
+    } finally { this.chiede = false }
+  }
+}

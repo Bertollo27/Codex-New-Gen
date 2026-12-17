@@ -1,0 +1,1407 @@
+{
+ "brani": [
+  {
+   "id": "taverna",
+   "nome": "Taverna allegra",
+   "carattere": "Giga in 6/8, festa e boccali",
+   "metro": "6/8",
+   "tpm": 300,
+   "scala": [
+    7,
+    9,
+    11,
+    0,
+    2,
+    4,
+    6
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "G G D G G C D G",
+     "mel": "D5:2 B4:1 G4:2 B4:1 | A4:2 G4:1 F#4:2 G4:1 | A4:2 B4:1 C5:2 A4:1 | B4:3 G4:3 | D5:2 B4:1 G4:2 B4:1 | C5:2 E5:1 E5:2 C5:1 | B4:2 A4:1 G4:1 A4:1 B4:1 | G4:6"
+    },
+    "B": {
+     "acc": "Em Em C D G C D G",
+     "mel": "E5:2 D5:1 B4:2 G4:1 | E5:2 F#5:1 G5:3 | E5:2 D5:1 C5:2 E5:1 | D5:3 A4:3 | B4:2 C5:1 D5:2 B4:1 | E5:2 D5:1 C5:3 | D5:2 C5:1 B4:2 A4:1 | G4:6"
+    },
+    "C": {
+     "acc": "C D G Em C D G G",
+     "mel": "E5:3 C5:3 | F#5:3 D5:3 | G5:2 F#5:1 E5:2 D5:1 | E5:3 B4:3 | C5:2 D5:1 E5:2 C5:1 | D5:2 E5:1 F#5:2 D5:1 | G5:2 D5:1 B4:2 D5:1 | G4:6"
+    }
+   },
+   "forme": [
+    "A A B A",
+    "A B A C",
+    "A B C B",
+    "A C A B",
+    "B A C A"
+   ],
+   "strati": [
+    {
+     "id": "liuto",
+     "ruolo": "accordi",
+     "str": "liuto",
+     "soglia": 0,
+     "pan": -0.35,
+     "pat": [
+      "strappo",
+      "arpeggio",
+      "battiti"
+     ]
+    },
+    {
+     "id": "cornice",
+     "ruolo": "perc",
+     "str": "cornice",
+     "soglia": 15,
+     "pan": 0.1,
+     "pat": [
+      "B..s..",
+      "B.sB.s",
+      "B..BAs"
+     ],
+     "fill": "BssBAA"
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "flautodolce",
+     "soglia": 30,
+     "pan": 0.15,
+     "voci": {
+      "flautodolce": 5,
+      "violino": 3,
+      "zufolo": 2
+     }
+    },
+    {
+     "id": "basso",
+     "ruolo": "basso",
+     "str": "cellipizz",
+     "soglia": 45,
+     "pan": -0.1,
+     "pat": [
+      "radice-quinta",
+      "radice",
+      "camminata"
+     ]
+    },
+    {
+     "id": "salterio",
+     "ruolo": "contro",
+     "str": "salterio",
+     "soglia": 55,
+     "pan": 0.4,
+     "riposo": 0.2
+    },
+    {
+     "id": "tamburello",
+     "ruolo": "perc",
+     "str": "tamburello",
+     "soglia": 65,
+     "pan": 0.3,
+     "pat": [
+      "C..X..",
+      ".X..X.",
+      "C.XC.X"
+     ],
+     "riposo": 0.15
+    },
+    {
+     "id": "viole",
+     "ruolo": "accordi",
+     "str": "viole",
+     "soglia": 75,
+     "pan": 0.25,
+     "pat": [
+      "tappeto"
+     ],
+     "riposo": 0.2,
+     "vol": 0.7
+    },
+    {
+     "id": "sonagli",
+     "ruolo": "perc",
+     "str": "sonagli",
+     "soglia": 85,
+     "pan": -0.3,
+     "pat": [
+      ".C..C.",
+      "C....."
+     ],
+     "riposo": 0.25
+    }
+   ]
+  },
+  {
+   "id": "ballata",
+   "nome": "Ballata malinconica",
+   "carattere": "3/4 lento, taverna a tarda sera o ricordo triste",
+   "metro": "3/4",
+   "tpm": 200,
+   "scala": [
+    9,
+    11,
+    0,
+    2,
+    4,
+    5,
+    7
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Am G Am Em F G G Am",
+     "mel": "E5:3 D5:1 C5:2 | B4:4 G4:2 | A4:2 B4:2 C5:2 | B4:6 | A4:3 B4:1 C5:2 | D5:4 B4:2 | B4:2 A4:2 G4:2 | A4:6"
+    },
+    "B": {
+     "acc": "C G Am Em F C Dm E",
+     "mel": "G5:3 E5:1 C5:2 | D5:4 B4:2 | C5:2 E5:2 A5:2 | G5:6 | F5:3 E5:1 C5:2 | E5:4 G4:2 | F4:2 A4:2 D5:2 | E5:6"
+    }
+   },
+   "forme": [
+    "A A B A",
+    "A B",
+    "A B B A",
+    "B A"
+   ],
+   "strati": [
+    {
+     "id": "liuto",
+     "ruolo": "arpeggio",
+     "str": "liuto",
+     "soglia": 0,
+     "pan": -0.3,
+     "pat": [
+      "lento",
+      "onda",
+      "spezzato"
+     ]
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "flautodolce",
+     "soglia": 20,
+     "pan": 0.15,
+     "voci": {
+      "flautodolce": 5,
+      "violino": 3,
+      "ocarina": 2,
+      "voce": 2
+     }
+    },
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "celli",
+     "soglia": 35,
+     "pan": -0.2,
+     "pat": [
+      "radice",
+      "quinta"
+     ],
+     "vol": 0.8
+    },
+    {
+     "id": "arpa",
+     "ruolo": "arpeggio",
+     "str": "arpaceltica",
+     "soglia": 45,
+     "pan": 0.35,
+     "pat": [
+      "salita",
+      "lento"
+     ],
+     "riposo": 0.2
+    },
+    {
+     "id": "pianoforte",
+     "ruolo": "arpeggio",
+     "str": "pianoforte",
+     "soglia": 55,
+     "pan": -0.1,
+     "pat": [
+      "lento",
+      "onda"
+     ],
+     "riposo": 0.3,
+     "vol": 0.8
+    },
+    {
+     "id": "violino",
+     "ruolo": "contro",
+     "str": "violino",
+     "soglia": 60,
+     "pan": 0.3,
+     "riposo": 0.2
+    },
+    {
+     "id": "cornice",
+     "ruolo": "perc",
+     "str": "cornice",
+     "soglia": 70,
+     "pan": 0,
+     "pat": [
+      "M.....",
+      "M...m."
+     ],
+     "vol": 0.7
+    },
+    {
+     "id": "viole",
+     "ruolo": "accordi",
+     "str": "viole",
+     "soglia": 80,
+     "pan": 0.2,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "id": "viaggio",
+   "nome": "In cammino",
+   "carattere": "4/4 andante, strada e paesaggi aperti",
+   "metro": "4/4",
+   "tpm": 180,
+   "scala": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    0
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Dm C Dm Am Dm C Bb A",
+     "mel": "A4:3 D5:1 E5:2 F5:2 | E5:2 D5:2 C5:4 | D5:3 E5:1 F5:2 A5:2 | G5:2 E5:2 A4:4 | A4:3 D5:1 E5:2 F5:2 | G5:3 F5:1 E5:2 C5:2 | D5:2 F5:2 Bb4:2 C5:2 | A4:8"
+    },
+    "B": {
+     "acc": "F C Dm Am Bb C Dm Dm",
+     "mel": "C5:2 F5:2 A5:3 G5:1 | E5:4 C5:4 | D5:2 F5:2 E5:2 D5:2 | E5:8 | F5:3 E5:1 D5:2 C5:2 | E5:3 D5:1 C5:2 G4:2 | A4:2 C5:2 D5:4 | D5:8"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "B A B",
+    "A B B A"
+   ],
+   "strati": [
+    {
+     "id": "arpa",
+     "ruolo": "arpeggio",
+     "str": "arpaceltica",
+     "soglia": 0,
+     "pan": 0.3,
+     "pat": [
+      "onda",
+      "salita",
+      "spezzato"
+     ]
+    },
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "celli",
+     "soglia": 15,
+     "pan": -0.3,
+     "pat": [
+      "radice",
+      "quinta"
+     ]
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "flauto",
+     "soglia": 30,
+     "pan": 0.1,
+     "voci": {
+      "flauto": 5,
+      "flautodolce": 3,
+      "violini": 2
+     }
+    },
+    {
+     "id": "liuto",
+     "ruolo": "accordi",
+     "str": "liuto",
+     "soglia": 45,
+     "pan": -0.4,
+     "pat": [
+      "levare",
+      "battiti"
+     ],
+     "riposo": 0.15
+    },
+    {
+     "id": "cornice",
+     "ruolo": "perc",
+     "str": "cornice",
+     "soglia": 55,
+     "pan": 0,
+     "pat": [
+      "B...s.a.",
+      "B..aB.s."
+     ],
+     "fill": "B.ssB.AA"
+    },
+    {
+     "id": "viole",
+     "ruolo": "accordi",
+     "str": "viole",
+     "soglia": 65,
+     "pan": 0.4,
+     "pat": [
+      "tappeto"
+     ],
+     "riposo": 0.15,
+     "vol": 0.7
+    },
+    {
+     "id": "corno",
+     "ruolo": "lunghe",
+     "str": "corno",
+     "soglia": 80,
+     "pan": -0.15
+    },
+    {
+     "id": "tamburello",
+     "ruolo": "perc",
+     "str": "tamburello",
+     "soglia": 90,
+     "pan": 0.3,
+     "pat": [
+      "..C...X.",
+      "X.X.X.X."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foresta",
+   "nome": "Bosco antico",
+   "carattere": "Lento e sospeso, foreste e luoghi fatati",
+   "metro": "4/4",
+   "tpm": 150,
+   "scala": [
+    4,
+    6,
+    7,
+    9,
+    11,
+    1,
+    2
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Em D Em Bm C D Em Em",
+     "mel": "B4:6 E5:2 | F#5:4 D5:4 | E5:6 G5:2 | F#5:8 | E5:3 G5:1 A5:2 G5:2 | F#5:4 D5:4 | E5:2 F#5:2 G5:2 B5:2 | E5:8"
+    },
+    "B": {
+     "acc": "C G D Em Am D Bm Em",
+     "mel": "G5:4 E5:4 | D5:4 B4:4 | A4:2 D5:2 F#5:4 | G5:8 | E5:4 C5:4 | D5:2 F#5:2 A5:4 | B5:4 F#5:4 | E5:8"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "B A",
+    "A B A"
+   ],
+   "strati": [
+    {
+     "id": "gocce",
+     "ruolo": "gocce",
+     "str": "arpa",
+     "soglia": 0,
+     "pan": 0.45,
+     "vol": 0.8
+    },
+    {
+     "id": "salterio",
+     "ruolo": "accordi",
+     "str": "salterioarco",
+     "soglia": 10,
+     "pan": -0.3,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "arpa",
+     "ruolo": "arpeggio",
+     "str": "arpaceltica",
+     "soglia": 25,
+     "pan": 0.3,
+     "pat": [
+      "lento",
+      "salita"
+     ]
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "ocarina",
+     "soglia": 35,
+     "pan": 0.1,
+     "voci": {
+      "ocarina": 4,
+      "flauto": 3,
+      "flautodolce": 2
+     }
+    },
+    {
+     "id": "campanelle",
+     "ruolo": "perc",
+     "str": "campanelle",
+     "soglia": 45,
+     "pan": -0.4,
+     "pat": [
+      "C.......",
+      "........"
+     ],
+     "vol": 0.5
+    },
+    {
+     "id": "violini",
+     "ruolo": "tensione",
+     "str": "violinitrem",
+     "soglia": 55,
+     "pan": 0.35,
+     "vol": 0.45
+    },
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "celli",
+     "soglia": 65,
+     "pan": -0.2,
+     "pat": [
+      "radice"
+     ],
+     "vol": 0.7
+    },
+    {
+     "id": "cornice",
+     "ruolo": "perc",
+     "str": "cornice",
+     "soglia": 75,
+     "pan": 0,
+     "pat": [
+      "M...m...",
+      "M..m..m."
+     ],
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "id": "mercato",
+   "nome": "Mercato del porto",
+   "carattere": "Vivace, scala orientale, città e bazar",
+   "metro": "4/4",
+   "tpm": 220,
+   "scala": [
+    2,
+    3,
+    6,
+    7,
+    9,
+    10,
+    0
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "D D Gm D Gm Cm D D",
+     "mel": "D5:2 Eb5:1 F#5:1 G5:2 F#5:2 | Eb5:2 D5:2 C5:2 D5:2 | Bb4:2 C5:1 D5:1 G5:2 F#5:1 G5:1 | F#5:4 D5:4 | G5:2 A5:1 Bb5:1 A5:2 G5:2 | G5:2 F#5:1 Eb5:1 D5:2 C5:2 | D5:1 Eb5:1 F#5:2 Eb5:2 C5:2 | D5:8"
+    },
+    "B": {
+     "acc": "Gm Gm D D Cm Gm D D",
+     "mel": "Bb5:4 A5:2 G5:2 | A5:2 Bb5:2 G5:4 | F#5:2 A5:2 D5:4 | A4:2 D5:2 F#5:4 | G5:2 Eb5:2 C5:2 Eb5:2 | D5:2 Bb4:2 G4:4 | A4:2 C5:1 Bb4:1 A4:2 F#4:2 | D4:8"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "A B B A",
+    "B A"
+   ],
+   "strati": [
+    {
+     "id": "darbuka",
+     "ruolo": "perc",
+     "str": "darbuka",
+     "soglia": 0,
+     "pan": -0.1,
+     "pat": [
+      "D..T.DT.",
+      "D.KTD.T.",
+      "D..TDKT."
+     ],
+     "fill": "DKTKDKTT"
+    },
+    {
+     "id": "liuto",
+     "ruolo": "accordi",
+     "str": "liuto",
+     "soglia": 10,
+     "pan": -0.35,
+     "pat": [
+      "strappo",
+      "levare"
+     ]
+    },
+    {
+     "id": "basso",
+     "ruolo": "basso",
+     "str": "cellipizz",
+     "soglia": 25,
+     "pan": -0.1,
+     "pat": [
+      "radice-quinta",
+      "ottave"
+     ]
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "oboe",
+     "soglia": 35,
+     "pan": 0.15,
+     "voci": {
+      "oboe": 5,
+      "clarinetto": 3,
+      "flautodolce": 2
+     }
+    },
+    {
+     "id": "tamburello",
+     "ruolo": "perc",
+     "str": "tamburello",
+     "soglia": 50,
+     "pan": 0.3,
+     "pat": [
+      "..C...X.",
+      "X.C.X.C."
+     ]
+    },
+    {
+     "id": "clarinetto",
+     "ruolo": "contro",
+     "str": "clarinetto",
+     "soglia": 60,
+     "pan": 0.35,
+     "riposo": 0.2
+    },
+    {
+     "id": "legnetti",
+     "ruolo": "perc",
+     "str": "legnetti",
+     "soglia": 75,
+     "pan": 0.45,
+     "pat": [
+      ".C.C.C.C",
+      ".c.C..C."
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "sonagli",
+     "ruolo": "perc",
+     "str": "sonagli",
+     "soglia": 85,
+     "pan": -0.4,
+     "pat": [
+      "C...C...",
+      "X......."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tempio",
+   "nome": "Santuario",
+   "carattere": "Solenne in 3/4, templi e luoghi sacri",
+   "metro": "3/4",
+   "tpm": 140,
+   "scala": [
+    5,
+    7,
+    9,
+    11,
+    0,
+    2,
+    4
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "F G F C Dm G F F",
+     "mel": "A4:4 C5:2 | B4:4 D5:2 | C5:6 | G4:6 | A4:2 F4:2 A4:2 | B4:4 G4:2 | A4:4 G4:2 | F4:6"
+    },
+    "B": {
+     "acc": "Dm Am G C Am G C F",
+     "mel": "F5:4 E5:2 | E5:4 C5:2 | D5:4 B4:2 | C5:6 | A4:2 C5:2 E5:2 | D5:4 B4:2 | C5:4 E5:2 | F5:6"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "A B A",
+    "B A B"
+   ],
+   "strati": [
+    {
+     "id": "organo",
+     "ruolo": "accordi",
+     "str": "organo",
+     "soglia": 0,
+     "pan": 0,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.65
+    },
+    {
+     "id": "coro",
+     "ruolo": "accordi",
+     "str": "coroO",
+     "soglia": 20,
+     "pan": -0.15,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.8
+    },
+    {
+     "id": "vocalizzo",
+     "ruolo": "contro",
+     "str": "voce",
+     "soglia": 60,
+     "pan": 0.2,
+     "riposo": 0.35,
+     "vol": 0.7
+    },
+    {
+     "id": "campane",
+     "ruolo": "accento",
+     "str": "campane",
+     "soglia": 15,
+     "pan": -0.3
+    },
+    {
+     "id": "viole",
+     "ruolo": "accordi",
+     "str": "viole",
+     "soglia": 25,
+     "pan": 0.3,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "arpa",
+     "ruolo": "arpeggio",
+     "str": "arpa",
+     "soglia": 35,
+     "pan": 0.4,
+     "pat": [
+      "lento",
+      "salita"
+     ]
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "violini",
+     "soglia": 45,
+     "pan": 0.15,
+     "voci": {
+      "violini": 4,
+      "flautodolce": 3,
+      "corno": 3
+     }
+    },
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "contrabbasso",
+     "soglia": 55,
+     "pan": -0.2,
+     "pat": [
+      "radice"
+     ]
+    },
+    {
+     "id": "timpani",
+     "ruolo": "perc",
+     "str": "timpani",
+     "soglia": 70,
+     "pan": 0,
+     "pat": [
+      "c.....",
+      "C...c."
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "corno",
+     "ruolo": "contro",
+     "str": "corno",
+     "soglia": 80,
+     "pan": -0.25
+    }
+   ]
+  },
+  {
+   "id": "cripta",
+   "nome": "Cripta",
+   "carattere": "Cupo e lento, sotterranei e luoghi maledetti",
+   "metro": "4/4",
+   "tpm": 120,
+   "scala": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Cm Cm Db Cm Cm Ab Db Cm",
+     "mel": "C3:6 Db3:2 | C3:4 Bb2:2 G2:2 | Ab2:4 Db3:4 | C3:8 | Eb3:6 F3:2 | Eb3:2 Db3:2 C3:4 | Db3:3 C3:1 Bb2:2 Ab2:2 | C3:8"
+    },
+    "B": {
+     "acc": "Fm Fm Db Db Ab Bbm Cm Cm",
+     "mel": "F3:6 Ab3:2 | G3:4 F3:4 | F3:4 Db3:4 | Eb3:8 | Eb3:4 C3:4 | Db3:4 Bb2:4 | C3:6 Db3:2 | C3:8"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "B A",
+    "A B A"
+   ],
+   "strati": [
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "contrabbasso",
+     "soglia": 0,
+     "pan": -0.2,
+     "pat": [
+      "radice",
+      "quinta"
+     ]
+    },
+    {
+     "id": "battito",
+     "ruolo": "perc",
+     "str": "grancassa",
+     "soglia": 0,
+     "pan": 0,
+     "pat": [
+      "C..c....",
+      "C..c...."
+     ],
+     "vol": 0.8
+    },
+    {
+     "id": "gong",
+     "ruolo": "accento",
+     "str": "gong",
+     "soglia": 10,
+     "pan": 0.2,
+     "ogni": 2,
+     "vol": 0.6
+    },
+    {
+     "id": "coro",
+     "ruolo": "lunghe",
+     "str": "coroM",
+     "soglia": 15,
+     "pan": -0.1,
+     "vol": 0.85
+    },
+    {
+     "id": "lamento",
+     "ruolo": "tensione",
+     "str": "coroA",
+     "soglia": 65,
+     "pan": 0.2,
+     "vol": 0.6
+    },
+    {
+     "id": "celli",
+     "ruolo": "accordi",
+     "str": "cellitrem",
+     "soglia": 25,
+     "pan": -0.35,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "fagotto",
+     "soglia": 40,
+     "pan": 0.1,
+     "voci": {
+      "fagotto": 5,
+      "trombone": 3,
+      "corno": 2
+     }
+    },
+    {
+     "id": "gocce",
+     "ruolo": "gocce",
+     "str": "arpa",
+     "soglia": 50,
+     "pan": 0.45,
+     "reg": [
+      60,
+      79
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "violini",
+     "ruolo": "tensione",
+     "str": "violini",
+     "soglia": 60,
+     "pan": 0.35,
+     "vol": 0.5
+    },
+    {
+     "id": "timpani",
+     "ruolo": "perc",
+     "str": "timpani",
+     "soglia": 75,
+     "pan": 0,
+     "pat": [
+      "C.......",
+      "C...c.c."
+     ],
+     "fill": "C...cccC"
+    }
+   ]
+  },
+  {
+   "id": "pericolo",
+   "nome": "Pericolo",
+   "carattere": "Tensione che cresce fino allo scontro",
+   "metro": "4/4s",
+   "tpm": 480,
+   "scala": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    1
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Dm Dm Bb A",
+     "mel": "D3:8 F3:4 E3:4 | D3:12 A2:4 | Bb2:8 D3:6 F3:2 | E3:16"
+    },
+    "B": {
+     "acc": "Gm Dm Eb A",
+     "mel": "G3:8 Bb3:4 A3:4 | F3:12 D3:4 | Eb3:8 G3:6 F3:2 | E3:8 C#3:8"
+    },
+    "C": {
+     "acc": "Dm C Bb A",
+     "mel": "A3:6 G3:2 F3:8 | G3:6 F3:2 E3:8 | F3:6 E3:2 D3:8 | C#3:12 E3:4"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B C",
+    "B C A",
+    "A C B"
+   ],
+   "strati": [
+    {
+     "id": "battito",
+     "ruolo": "perc",
+     "str": "grancassa",
+     "soglia": 0,
+     "pan": 0,
+     "pat": [
+      "C..c............",
+      "C..c....C..c...."
+     ],
+     "vol": 0.8
+    },
+    {
+     "id": "gocce",
+     "ruolo": "gocce",
+     "str": "arpa",
+     "soglia": 0,
+     "pan": 0.45,
+     "vol": 0.6
+    },
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "celli",
+     "soglia": 15,
+     "pan": -0.25,
+     "pat": [
+      "radice",
+      "quinta"
+     ]
+    },
+    {
+     "id": "ostinato",
+     "ruolo": "ostinato",
+     "str": "cellispic",
+     "soglia": 35,
+     "pan": -0.4,
+     "pat": [
+      "martello",
+      "ottave",
+      "frigio"
+     ]
+    },
+    {
+     "id": "violini",
+     "ruolo": "tensione",
+     "str": "violinitrem",
+     "soglia": 50,
+     "pan": 0.35,
+     "vol": 0.6
+    },
+    {
+     "id": "timpani",
+     "ruolo": "perc",
+     "str": "timpani",
+     "soglia": 60,
+     "pan": 0,
+     "pat": [
+      "C.......c.......",
+      "C.........c.c.c."
+     ],
+     "fill": "C.......c...cccC"
+    },
+    {
+     "id": "tema",
+     "ruolo": "melodia",
+     "str": "corno",
+     "soglia": 70,
+     "pan": -0.1,
+     "voci": {
+      "corno": 6,
+      "trombone": 3,
+      "violini": 2
+     }
+    },
+    {
+     "id": "rullante",
+     "ruolo": "perc",
+     "str": "rullante",
+     "soglia": 80,
+     "pan": 0.15,
+     "pat": [
+      "c.c.c.c.c.c.C.C.",
+      "C..cC..cC..cC.cc"
+     ]
+    },
+    {
+     "id": "coro",
+     "ruolo": "accordi",
+     "str": "coroA",
+     "soglia": 85,
+     "pan": 0,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.75
+    },
+    {
+     "id": "piatti",
+     "ruolo": "accento",
+     "str": "piatti",
+     "soglia": 90,
+     "pan": 0.3,
+     "colpo": "crescendo",
+     "fine": true
+    },
+    {
+     "id": "tromba",
+     "ruolo": "lunghe",
+     "str": "tromba",
+     "soglia": 92,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "id": "corte",
+   "nome": "Corte nobile",
+   "carattere": "Elegante e moderato, palazzi e ricevimenti",
+   "metro": "4/4",
+   "tpm": 200,
+   "scala": [
+    10,
+    0,
+    2,
+    3,
+    5,
+    7,
+    9
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Bb F Gm Eb Bb Eb F Bb",
+     "mel": "D5:2 F5:2 Bb5:3 A5:1 | A5:2 F5:2 C5:4 | D5:2 G5:2 Bb5:2 A5:2 | G5:4 Eb5:4 | F5:2 D5:2 Bb4:2 D5:2 | Eb5:2 G5:2 Bb5:2 G5:2 | F5:3 Eb5:1 D5:2 C5:2 | Bb4:8"
+    },
+    "B": {
+     "acc": "Eb Bb Cm F Gm Eb F Bb",
+     "mel": "G5:2 Eb5:2 Bb4:4 | D5:2 F5:2 Bb5:4 | C5:2 Eb5:2 G5:4 | F5:2 A5:2 C6:4 | Bb5:2 G5:2 D5:4 | Eb5:2 G5:2 Bb5:4 | A5:3 G5:1 F5:2 Eb5:2 | D5:4 Bb4:4"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "A B A",
+    "B A B"
+   ],
+   "strati": [
+    {
+     "id": "clavicembalo",
+     "ruolo": "arpeggio",
+     "str": "clavicembalo",
+     "soglia": 0,
+     "pan": -0.3,
+     "pat": [
+      "onda",
+      "spezzato",
+      "salita"
+     ],
+     "vol": 0.7
+    },
+    {
+     "id": "basso",
+     "ruolo": "basso",
+     "str": "celli",
+     "soglia": 15,
+     "pan": -0.15,
+     "pat": [
+      "radice-quinta",
+      "camminata"
+     ]
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "violini",
+     "soglia": 30,
+     "pan": 0.15,
+     "voci": {
+      "violini": 4,
+      "flauto": 3,
+      "oboe": 2
+     }
+    },
+    {
+     "id": "viole",
+     "ruolo": "contro",
+     "str": "viole",
+     "soglia": 45,
+     "pan": 0.3
+    },
+    {
+     "id": "pizz",
+     "ruolo": "accordi",
+     "str": "violinipizz",
+     "soglia": 55,
+     "pan": 0.4,
+     "pat": [
+      "battiti",
+      "levare"
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "tromba",
+     "ruolo": "lunghe",
+     "str": "tromba",
+     "soglia": 70,
+     "pan": -0.2
+    },
+    {
+     "id": "timpani",
+     "ruolo": "perc",
+     "str": "timpani",
+     "soglia": 80,
+     "pan": 0,
+     "pat": [
+      "C...c...",
+      "C......."
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "triangolo",
+     "ruolo": "perc",
+     "str": "triangolo",
+     "soglia": 88,
+     "pan": 0.4,
+     "pat": [
+      "C.......",
+      "....C..."
+     ],
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "notte",
+   "nome": "Accampamento di notte",
+   "carattere": "6/8 lento, fuoco e stelle",
+   "metro": "6/8",
+   "tpm": 210,
+   "scala": [
+    4,
+    6,
+    7,
+    9,
+    11,
+    0,
+    2
+   ],
+   "sezioni": {
+    "A": {
+     "acc": "Em Em C D Em C Am Em",
+     "mel": "B4:3 E5:3 | D5:2 B4:1 G4:3 | E5:2 D5:1 C5:3 | A4:3 D5:3 | B4:2 C5:1 D5:2 E5:1 | C5:3 E5:3 | A4:2 B4:1 C5:2 E5:1 | B4:6"
+    },
+    "B": {
+     "acc": "C D Em Em C D Bm Em",
+     "mel": "G5:3 E5:3 | F#5:3 D5:3 | E5:2 D5:1 B4:3 | E5:6 | C5:2 D5:1 E5:3 | F#5:2 E5:1 D5:3 | B4:2 C5:1 D5:2 F#5:1 | E5:6"
+    }
+   },
+   "forme": [
+    "A B",
+    "A A B",
+    "B A",
+    "A B B A"
+   ],
+   "strati": [
+    {
+     "id": "liuto",
+     "ruolo": "arpeggio",
+     "str": "liuto",
+     "soglia": 0,
+     "pan": -0.3,
+     "pat": [
+      "onda",
+      "lento"
+     ]
+    },
+    {
+     "id": "bordone",
+     "ruolo": "bordone",
+     "str": "celli",
+     "soglia": 10,
+     "pan": -0.2,
+     "pat": [
+      "radice"
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "melodia",
+     "ruolo": "melodia",
+     "str": "ocarina",
+     "soglia": 25,
+     "pan": 0.1,
+     "voci": {
+      "ocarina": 4,
+      "flautodolce": 4,
+      "violino": 2
+     }
+    },
+    {
+     "id": "arpa",
+     "ruolo": "gocce",
+     "str": "arpaceltica",
+     "soglia": 40,
+     "pan": 0.4,
+     "vol": 0.7
+    },
+    {
+     "id": "cornice",
+     "ruolo": "perc",
+     "str": "cornice",
+     "soglia": 55,
+     "pan": 0,
+     "pat": [
+      "M..m..",
+      "M....."
+     ],
+     "vol": 0.6
+    },
+    {
+     "id": "violino",
+     "ruolo": "contro",
+     "str": "violino",
+     "soglia": 70,
+     "pan": 0.3,
+     "riposo": 0.2
+    },
+    {
+     "id": "coro",
+     "ruolo": "accordi",
+     "str": "coroM",
+     "soglia": 60,
+     "pan": -0.1,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.7,
+     "riposo": 0.3
+    },
+    {
+     "id": "viole",
+     "ruolo": "accordi",
+     "str": "viole",
+     "soglia": 85,
+     "pan": 0.25,
+     "pat": [
+      "tappeto"
+     ],
+     "vol": 0.55
+    }
+   ]
+  }
+ ],
+ "epico": {
+  "id": "epico",
+  "nome": "Momento chiave",
+  "metro": "4/4",
+  "tpm": 144,
+  "scala": [
+   2,
+   4,
+   5,
+   7,
+   9,
+   10,
+   0
+  ],
+  "sezioni": {
+   "A": {
+    "acc": "Dm Bb F C Dm Bb C A Bb C D D",
+    "mel": "D3:4 F3:2 A3:2 | Bb3:6 A3:2 | A3:4 G3:2 F3:2 | G3:8 | F3:2 A3:2 D4:4 | D4:3 C4:1 Bb3:4 | C4:4 G3:4 | A3:8 | Bb3:4 D4:4 | C4:4 E4:4 | F#4:8 | D4:8"
+   }
+  },
+  "forme": [
+   "A"
+  ],
+  "strati": [
+   {
+    "id": "bordone",
+    "ruolo": "bordone",
+    "str": "celli",
+    "soglia": 0,
+    "pan": -0.3,
+    "pat": [
+     "quinta"
+    ]
+   },
+   {
+    "id": "contrabbasso",
+    "ruolo": "bordone",
+    "str": "contrabbasso",
+    "soglia": 0,
+    "pan": -0.1,
+    "pat": [
+     "radice"
+    ]
+   },
+   {
+    "id": "viole",
+    "ruolo": "accordi",
+    "str": "viole",
+    "soglia": 0,
+    "pan": 0.2,
+    "pat": [
+     "tappeto"
+    ]
+   },
+   {
+    "id": "violini",
+    "ruolo": "accordi",
+    "str": "violini",
+    "soglia": 0,
+    "pan": 0.35,
+    "pat": [
+     "tappeto"
+    ],
+    "reg": [
+     67,
+     79
+    ]
+   },
+   {
+    "id": "arpa",
+    "ruolo": "arpeggio",
+    "str": "arpa",
+    "soglia": 0,
+    "pan": 0.45,
+    "pat": [
+     "salita"
+    ]
+   },
+   {
+    "id": "tema",
+    "ruolo": "melodia",
+    "str": "corno",
+    "soglia": 0,
+    "pan": -0.15,
+    "voci": {
+     "corno": 1
+    }
+   },
+   {
+    "id": "tromba",
+    "ruolo": "lunghe",
+    "str": "tromba",
+    "soglia": 0,
+    "pan": 0.15
+   },
+   {
+    "id": "timpani",
+    "ruolo": "perc",
+    "str": "timpani",
+    "soglia": 0,
+    "pan": 0,
+    "pat": [
+     "C...c..."
+    ],
+    "fill": "C...cccC"
+   },
+   {
+    "id": "piatti",
+    "ruolo": "accento",
+    "str": "piatti",
+    "soglia": 0,
+    "pan": 0.3,
+    "ogni": 4
+   }
+  ]
+ }
+}
