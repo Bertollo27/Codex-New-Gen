@@ -102,7 +102,10 @@ ingressi, cambi di rango e uscite sono fatti sul giornale (generi `fazione`, `le
 Ottimizzazioni: la fazione non scrive una conoscenza per fatto, la calcola; della persona stimata si leggono solo i
 fatti in cui ha agito (e i pochi generi «al contrario», come i ritocchi); una **memoria delle coppie** (fazione →
 persona, fino a 5.000) tiene i fatti già letti e legge solo i nuovi, svuotata a ogni Annulla e a ogni cambio di membri
-della fazione. Le letture del banco sono quelle del tavolo: a ogni scatto una fazione verso uno dei quattro «PG» del
+della fazione. **Carico del banco cambiato dalla PR 180** (accordo col dirigente del capannone, 17/12): le letture sono quelle del tavolo: a ogni scatto una fazione verso uno dei quattro «PG» del
 paese (letti di continuo), una fazione verso un'altra (le mosse) e una lettura a freddo. Prima erano quattro letture a
-freddo di PNG a caso, ognuna con la storia intera: non è il modo in cui il gioco legge le stime delle fazioni. Il
-costo che resta cresce piano con la storia (lettura a freddo e scritture del giornale).
+freddo di PNG a caso, ognuna con la storia intera: non è il modo in cui il gioco legge le stime delle fazioni. Le
+righe della tabella prima della PR 180 hanno il carico vecchio: il confronto col pc2 (3502 ms) va fatto sapendolo. La
+lettura a freddo per scatto resta, apposta. Il picco del giorno 15 sul pc2 non è ancora spiegato: la rimisura col
+massimo per motore dirà chi lo ha. Il costo che resta cresce piano con la storia (lettura a freddo e scritture del
+giornale).
