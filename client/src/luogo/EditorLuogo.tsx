@@ -10,7 +10,7 @@ import { Icona } from '../Icona.tsx'
 import { PannelloLuogo, type Blocco } from './PannelloLuogo.tsx'
 import { RichiesteQuest } from './RichiesteQuest.tsx'
 import type { PuntoM } from '../../../condiviso/tipi.ts'
-import type { CosaLuogo, ElementoLuogo, LuogoBM } from '../../../condiviso/luogo.ts'
+import type { CosaLuogo, ElementoLuogo, LuogoBM } from '../../../moduli/mappe/forme/luogo.ts'
 
 export type Attrezzo = 'scegli' | 'stanza' | 'stanzaMano' | 'muro' | 'porta' | 'finestra' | 'scala' | 'botola' | 'terreno' | 'oggetto' | 'luce' | 'nota'
 export type Scelta = (cosa: 'punto' | 'stanza') => Promise<{ x: number; y: number; piano: string; stanza?: string; nome?: string } | null>

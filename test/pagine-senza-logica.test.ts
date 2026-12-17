@@ -15,6 +15,9 @@ const RADICE = join(import.meta.dirname, '..', 'client', 'src')
 const SIMULAZIONI = join(RADICE, 'simulazioni')
 const PONTE = join(RADICE, 'server.ts')
 const CONDIVISO = join(import.meta.dirname, '..', 'condiviso')
+// Forme provvisorie dei distretti (regola CA11, Nico 17/12/2026): moduli/<distretto>/forme/, solo «import type».
+const MODULI = join(import.meta.dirname, '..', 'moduli')
+const eForma = (vero: string) => vero.startsWith(MODULI + sep) && relative(MODULI, vero).split(sep)[1] === 'forme'
 // opensheetmusicdisplay (BSD-3): disegna le partiture MusicXML, un rigo per strumento (Nico 15/12: la partitura è la base dell'ambiente musicale)
 const LIBRERIE_AMMESSE = new Set(['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'opensheetmusicdisplay', ...LIBRERIE_KIT])
 
@@ -33,6 +36,7 @@ test('le pagine importano solo pagine, librerie di disegno e tipi condivisi (il 
       if (vero.startsWith(SIMULAZIONI + sep)) { if (f !== PONTE) sbagli.push(`${dove}: una pagina non usa le simulazioni, chiede l'azione da server.ts (${da})`); continue }
       if (vero.startsWith(RADICE + sep)) continue
       if (vero.startsWith(CONDIVISO + sep)) { if (!soloTipi) sbagli.push(`${dove}: da condiviso/ solo «import type» (${da})`); continue }
+      if (eForma(vero)) { if (!soloTipi) sbagli.push(`${dove}: dalle forme dei distretti solo «import type» (${da})`); continue }
       sbagli.push(`${dove}: importa da fuori dell'interfaccia (${da})`)
     }
   }
@@ -44,7 +48,7 @@ test('le simulazioni non usano pagine né librerie di disegno', () => {
   for (const f of file(SIMULAZIONI)) {
     for (const { soloTipi, da } of importi(f)) {
       const vero = da.startsWith('.') ? resolve(dirname(f), da) : ''
-      if (vero.startsWith(SIMULAZIONI + sep) || (vero.startsWith(CONDIVISO + sep) && soloTipi)) continue
+      if (vero.startsWith(SIMULAZIONI + sep) || ((vero.startsWith(CONDIVISO + sep) || eForma(vero)) && soloTipi)) continue
       sbagli.push(`${relative(RADICE, f)}: ${da}`)
     }
   }

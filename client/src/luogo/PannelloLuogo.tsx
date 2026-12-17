@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Nota } from '../Guida.tsx'
 import { Icona } from '../Icona.tsx'
 import type { LivelloMatrioska } from '../../../condiviso/tipi.ts'
-import type { ElementoLuogo, LuogoBM } from '../../../condiviso/luogo.ts'
+import type { ElementoLuogo, LuogoBM } from '../../../moduli/mappe/forme/luogo.ts'
 import type { Attrezzo, Opzioni, Scelta, Vista } from './EditorLuogo.tsx'
 
 export type Blocco = 'pianta' | 'arredo' | 'resa' | 'aggancio'
