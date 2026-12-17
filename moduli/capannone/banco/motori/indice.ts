@@ -3,6 +3,7 @@ import type { MotoreBanco } from '../motore.ts'
 import { motoreCrescita } from './crescita.ts'
 import { motoreGiornale } from './giornale.ts'
 import { motoreMercato } from './mercato.ts'
+import { motoreMestieri } from './mestieri.ts'
 import { motoreRelazioni } from './relazioni.ts'
 import { motoreVuoto } from './vuoto.ts'
 
@@ -12,4 +13,5 @@ export const MOTORI: Record<string, () => MotoreBanco> = {
   relazioni: motoreRelazioni,
   crescita: motoreCrescita,
   mercato: motoreMercato,
+  mestieri: motoreMestieri,
 }
