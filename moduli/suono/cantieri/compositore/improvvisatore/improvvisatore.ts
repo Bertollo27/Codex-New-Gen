@@ -60,7 +60,7 @@ export const MOOD: Record<string, Mood> = {
   epico: { nome: 'Epico', brano: 'pericolo', tensione: 90, tempo: 1.03, varia: 1.1 },
 }
 
-const METRI: Record<string, { tpb: number; beat: number }> = { '6/8': { tpb: 6, beat: 3 }, '3/4': { tpb: 6, beat: 2 }, '4/4': { tpb: 8, beat: 2 }, '4/4s': { tpb: 16, beat: 4 } }
+export const METRI: Record<string, { tpb: number; beat: number }> = { '6/8': { tpb: 6, beat: 3 }, '3/4': { tpb: 6, beat: 2 }, '4/4': { tpb: 8, beat: 2 }, '4/4s': { tpb: 16, beat: 4 } }
 const REG: Record<string, [number, number]> = { bordone: [36, 50], basso: [36, 52], accordi: [55, 69], arpeggio: [50, 81], gocce: [74, 93], contro: [60, 76], lunghe: [48, 62], tensione: [67, 84], ostinato: [45, 57] }
 const pc = (m: number) => ((m % 12) + 12) % 12
 const NOME: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }
@@ -92,6 +92,8 @@ export class Improvvisatore {
   private br!: Brano; private forma: string[] = []; private iS = 0; private iB = 0; private giro = 1; private tempo = 1
   private var: Record<string, Variazione> = {}; private storia: Record<string, string[]> = {}; private rip: Record<string, number> = {}
   private acceso: Record<string, boolean> = {}; private contaSez = 0
+  /** Scrive tutti gli strati, senza guardare la soglia: la tensione la applica chi suona, strato per strato. */
+  tutti = false
   private mood: Mood = MOOD.sereno; private tensione = 30; private prossimoBrano: string | null = null
   /** Per la regia dei cambi: moltiplica il tempo (lo fa scivolare verso 1 battuta dopo battuta). */
   fattoreTempo = 1
@@ -130,6 +132,12 @@ export class Improvvisatore {
     }
   }
   stato() { return { mood: this.mood.nome, brano: this.br.nome, sezione: this.forma[this.iS], battuta: this.iB, tensione: this.tensione } }
+  /** Il brano in corso, con le soglie dei suoi strati. */
+  branoInCorso(): Brano { return this.br }
+  /** Vero quando la prossima battuta apre una sezione nuova. */
+  aInizioSezione(): boolean { return this.iB === 0 }
+  /** Quante battute ha la sezione in corso. */
+  battuteDellaSezione(): number { return this.br.sezioni[this.forma[this.iS]].acc.trim().split(/\s+/).length }
   private reg(l: StratoBrano, ruolo: string, str: string): [number, number] {
     const r = l.reg ?? REG[ruolo] ?? [55, 72], S = this.cap[str]; if (!S || S.tipo === 'colpi') return r
     let [lo, hi] = r; while (hi > S.alto + 2) { lo -= 12; hi -= 12 } while (lo < S.basso - 2) { lo += 12; hi += 12 } return [lo, hi]
@@ -167,7 +175,7 @@ export class Improvvisatore {
     const note: NotaScritta[] = []
     for (const l of br.strati) {
       const v = this.var[l.id] ?? { firma: '' }, prima = this.acceso[l.id] ?? false
-      const vuole = !v.riposo && (prima ? this.tensione >= l.soglia - 4 : this.tensione >= l.soglia)
+      const vuole = !v.riposo && (this.tutti || (prima ? this.tensione >= l.soglia - 4 : this.tensione >= l.soglia))
       if (vuole !== prima) perche.push(`${l.id} ${vuole ? 'entra' : 'esce'}`)
       this.acceso[l.id] = vuole; if (!vuole) continue
       const c: Ctx = { bar: this.iB, lun, ch: ACC[this.iB], nx: ACC[(this.iB + 1) % lun], I, br, sez, ultima: this.iB === lun - 1, k: Math.max(0.2, this.mood.varia), M }
