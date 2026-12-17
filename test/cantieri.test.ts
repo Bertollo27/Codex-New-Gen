@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
-import { annuncia, ascolta, chiama, dichiaraEvento } from '../server/porta.ts'
+import { annuncia, ascolta, chiama, dichiaraEvento, registraMotore } from '../server/porta.ts'
 import { eventi } from '../server/nucleo/eventi.ts'
 import { chiudiCampagne } from '../server/db/campagna.ts'
 import { TIPI_ENTITA } from '../server/nucleo/codici.ts'
@@ -45,6 +45,25 @@ test('il motore del tempo annuncia il cambio di stagione, anche con la Mano del 
   assert.deepEqual(visti.map((v) => [v.chi, v.da, v.a]), [[[], 'inverno', 'primavera']])
   await chiama({ dati: radice }, 'tempo.imposta', { ...c, data: { mese: 1, giorno: 1 } })
   assert.deepEqual(visti.at(-1)!.a, 'inverno')
+})
+
+test('i motori del capannone: si iscrivono dalla porta e sentono il tempo che passa avanti (ma non la Mano del master)', async () => {
+  registraMotore({ id: 'cap-prova', nome: 'Prova del capannone', famiglia: 'simulazione', albero: { _nome: 'Prova', passo: 3 }, profili: [{ codice: 'fermo', nome: 'Fermo', blocco: '', valori: { passo: 0 } }] })
+  assert.throws(() => registraMotore({ id: 'cap-prova', nome: 'Doppio', famiglia: 'simulazione', albero: {} }), /già iscritto/)
+  const c = { campagna: 'capannone' }
+  const r = await chiama<{ valori: Record<string, unknown> }>({ dati: radice }, 'motore.regole', { ...c, motore: 'cap-prova' })
+  assert.equal(r.valori.passo, 3)
+  const visti: { chi: string[]; da: number; a: number; genere: string; fasce: { tutte: number } }[] = []
+  ascolta('tempo.passato.avanti', 'prova-capannone', (d) => visti.push(d as typeof visti[number]))
+  await chiama({ dati: radice }, 'tempo.anteprima', { ...c, minuti: 15 })
+  assert.equal(visti.length, 0, 'l\'anteprima non fa passare il tempo')
+  await chiama({ dati: radice }, 'tempo.scorri', { ...c, minuti: 15 })
+  await chiama({ dati: radice }, 'tempo.scorri', { ...c, minuti: 30, genere: 'lavoro' })
+  assert.deepEqual(visti.map((v) => [v.chi, v.a - v.da, v.genere]), [[[], 15, 'libero'], [[], 30, 'lavoro']])
+  assert.equal(visti[1].da, visti[0].a, 'gli scatti arrivano in fila')
+  assert.equal(typeof visti[0].fasce.tutte, 'number')
+  await chiama({ dati: radice }, 'tempo.imposta', { ...c, data: { anno: 2, mese: 1, giorno: 1 } })
+  assert.equal(visti.length, 2, 'la Mano del master non manda tempo.passato.avanti')
 })
 
 test('ogni prefisso ha un solo padrone, il core o un modulo che esiste', () => {
