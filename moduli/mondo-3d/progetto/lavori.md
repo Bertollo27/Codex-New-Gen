@@ -17,6 +17,7 @@ Ogni thread che lavora nel distretto legge `flusso.md`, questo file e il progett
 |---|---|---|---|---|
 | Disegnare il flusso completo del cantiere 3D | `claude/project-thread-a6ago5` | distretto | tutto il flusso, allineamento dei thread | costituzione del cantiere (questa PR) |
 | Completare la libreria dei materiali 3D di NG | suo | materiali, oggetti, cottura | F1, F2, F3, F4, F10, F13, F14-F19, F25, F26, F28, F30, F31, F34, F42 | prove sul pc2 (PRV-0007): osteria e mappa giocabile fotografate dal modello, recita con Quaternius e UAL; messa in regola quando Nico conferma la decisione 6 |
+| Progettare editor e revisione della libreria 3D in NG | `claude/project-thread-y7oqnv` | oggetti | F13 (pagina di revisione), F14 (editor del pezzo) | pagina «Pezzi» con simulazioni (passo 6), demo approvata il 18/12/2026 |
 | Progettare le BM costruite in 3D | suo | cottura, creature, distretto | F27, F35, F37, F38, F40, F41 | fermo dopo l'ok alla camera per livello |
 | Ordinare la libreria 3D di NG su D | suo (lavora sul pc2, fuori dal repository) | creature, distretto | F5, F6, F7, F21, F23 | limiti dei giunti fatti; stato dei passi sotto |
 | Creare una libreria 3D coerente di creature | suo (lavora sul pc2) | creature | F8, F20, F32 | studio del viso, fonte per le bestie |

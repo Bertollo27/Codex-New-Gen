@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Libreria } from './Libreria.tsx'
+import { Pezzi } from './Pezzi.tsx'
 import { azione, fileCottura } from './server.ts'
 import { Visore, type Modo } from './Visore.ts'
 import type { Camera, Cottura, Livello, Primitiva, ProgettoVista, Proprieta, Terna, Valore, VoceElenco, Vocabolario } from '../../condiviso.ts'
@@ -28,6 +29,7 @@ export function Editor() {
   const [pannello, setPannello] = useState<'forme' | 'camera' | 'cottura'>('forme')
   const [cottura, setCottura] = useState<Cottura | null>(null)
   const [libreria, setLibreria] = useState(false)
+  const [pezzi, setPezzi] = useState(false)
   const scatola = useRef<HTMLDivElement>(null)
   const visore = useRef<Visore | null>(null)
 
@@ -167,6 +169,7 @@ export function Editor() {
         <button type="button" aria-pressed={pannello === 'camera'} onClick={() => setPannello((x) => x === 'camera' ? 'forme' : 'camera')} title="Gli angoli della camera di Atlante, Zona e Luogo">Camera{cam?.fissata ? ' 🔒' : ''}</button>
         <button type="button" aria-pressed={pannello === 'cottura'} onClick={() => setPannello((x) => x === 'cottura' ? 'forme' : 'cottura')} disabled={!prog} title="Cuoce il progetto con Blender e la camera del suo livello">Cottura{cottura?.stato === 'in corso' ? ' …' : ''}</button>
         <button type="button" onClick={() => setLibreria(true)} title="I materiali della libreria: valori, campioni, prova, esclusioni e copertura per uso">Materiali</button>
+        <button type="button" onClick={() => setPezzi(true)} title="La libreria dei pezzi 3D: revisione col voto da 1 a 10 ed editor del pezzo">Pezzi</button>
         {prog && <>
           <button type="button" onClick={rinomina}>Rinomina</button>
           <select value={prog.livello} disabled title="Il livello del progetto (Atlante · Zona · Luogo)">{LIVELLI.map((l) => <option key={l.l} value={l.l}>{l.nome}</option>)}</select>
@@ -218,6 +221,7 @@ export function Editor() {
         </>}
       </aside>
       {libreria && <Libreria chiedi={prova} chiudi={() => setLibreria(false)} />}
+      {pezzi && <Pezzi chiudi={() => setPezzi(false)} />}
       {avviso && <div className="m3-avviso" role="status">{avviso}</div>}
     </div>
   )

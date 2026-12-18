@@ -167,3 +167,17 @@ partenza: ricette parametriche in Blender, pezzi in metri (tavole, gambe tornite
 Fatte (combinazioni valide, tolte le esclusioni): tavolo 66, sedia 138, sgabello 12, panca 18, botte 24 (coricata se
 più larga che alta), cassa 18, letto 30. Quando Nico approva, la filiera delle
 sagome passa nel core accanto a quella dei materiali.
+
+## Pezzi: libreria, revisione ed editor (demo approvata da Nico il 18/12/2026)
+
+Pulsante «Pezzi» nella testata. Due schermi: **Libreria e revisione** (navigatore a matrioska, filtri per tag ed esito,
+varianti a mazzi, in griglia per assi o in striscia, voto da 1 a 10 con nota ancorabile a un punto, tag a lista chiusa,
+esiti: da rifare per priorità, da togliere, gusti) ed **Editor del pezzo** (filo rosso, strumenti che dicono cosa
+fanno, tocchi correttivi, parti e varianti, misure, superficie, note per l'IA, scheda). Specifica:
+`specs/013-pezzi-3d-libreria-revisione/spec.md`.
+
+Oggi risponde una **simulazione** (`client/src/simulazioni/`, passo 6 della strada): `server.ts` chiede l'azione al
+back e, se il back non ce l'ha, risponde la simulazione con lo stesso nome; quando il processo vero entra nel back la
+pagina non cambia e la simulazione si cancella. Un'azione non è mai vera e simulata insieme
+(`test/front-senza-logica.test.ts`). Le forme dei dati stanno in `forme/pezzi.ts` (CA11). La foto dei pezzi è un
+disegno provvisorio (`DisegnoPezzo.tsx`) finché non entrano il visore 3D comune e la foto dal modello (F30).
