@@ -4,8 +4,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { leggiSfz, type Indice } from '../cantieri/direttore/esecutore/sfz.ts'
-import { Improvvisatore, MANCANO, MOOD, type Capacita } from '../cantieri/compositore/improvvisatore/improvvisatore.ts'
-import { Regia, type Modo } from '../cantieri/direttore/regia/regia.ts'
+import { Improvvisatore, LIBRERIA_BRANI, MANCANO, MOOD, STRUMENTO, type Capacita } from '../cantieri/compositore/improvvisatore/improvvisatore.ts'
+import { Regia, SIGLE, SIGLA_DEL_MOOD, type Modo } from '../cantieri/direttore/regia/regia.ts'
 import { Errore, type Contesto } from './catalogo.ts'
 import { annota, annotaRichiesta, type BattutaDiario } from './valuta.ts'
 
@@ -70,20 +70,35 @@ const improvvisatore = (ctx: Contesto) => {
   return regia
 }
 
+/** Gli strumenti che un mood può far suonare (strati e voci del suo brano, la sua sigla), fra quelli usabili: la pagina
+ *  li carica prima che servano, così uno strumento nuovo non perde le prime note (micropause, Nico 18/12/2026). */
+export function strumentiDelMood(mood: string): string[] {
+  const m = MOOD[mood]; if (!m) return []
+  const b = LIBRERIA_BRANI.find((x) => x.id === m.brano), nomi = new Set<string>()
+  for (const l of b?.strati ?? []) for (const k of [l.str, ...Object.keys(l.voci ?? {})]) nomi.add(STRUMENTO[k] ?? k)
+  for (const v of SIGLE[SIGLA_DEL_MOOD[mood]]?.voci ?? []) nomi.add(v.strumento)
+  return [...nomi].filter((n) => usabili[n]).sort()
+}
+const codiceDi = (nome: string | null) => Object.keys(MOOD).find((k) => MOOD[k].nome === nome) ?? null
+function daCaricare(r: Regia) {
+  const st = r.stato(), ora = codiceDi(st.mood), dopo = codiceDi(st.chiesto)
+  return [...new Set([...(ora ? strumentiDelMood(ora) : []), ...(dopo ? strumentiDelMood(dopo) : [])])]
+}
+
 export function moods() { return { mood: Object.entries(MOOD).map(([codice, m]) => ({ codice, nome: m.nome, tensione: m.tensione })), mancano: MANCANO } }
 export function imposta(ctx: Contesto, x: Record<string, unknown>) {
   const mood = String(x.mood ?? ''), t = x.tensione === undefined || x.tensione === null ? undefined : Math.max(0, Math.min(100, Number(x.tensione)))
   const modo: Modo = x.modo === 'netto' ? 'netto' : 'graduale'
   if (!MOOD[mood]) throw new Errore(`Mood sconosciuto: ${mood}`)
-  const s = improvvisatore(ctx).chiedi(mood, { tensione: t, modo })
+  const r = improvvisatore(ctx), s = r.chiedi(mood, { tensione: t, modo })
   annotaRichiesta({ mood, tensione: t ?? null, modo })
-  return s
+  return { ...s, daCaricare: daCaricare(r) }
 }
 export function riparti(ctx: Contesto) { regia = null; return improvvisatore(ctx).stato() }
 /** Le prossime battute (da 1 a 8), con gli strumenti che servono per suonarle. */
 /** Ogni battuta ha il suo numero (n): la pagina lo usa per dire quale battuta si sente quando si vota. */
-export function battute(ctx: Contesto, x: Record<string, unknown>): { battute: BattutaDiario[]; strumenti: string[]; stato: ReturnType<Regia['stato']> } {
+export function battute(ctx: Contesto, x: Record<string, unknown>): { battute: BattutaDiario[]; strumenti: string[]; daCaricare: string[]; stato: ReturnType<Regia['stato']> } {
   const n = Math.max(1, Math.min(8, Number(x.quante ?? 1))), i = improvvisatore(ctx)
   const b = Array.from({ length: n }, () => annota(i.battuta(), i.stato()))
-  return { battute: b, strumenti: [...new Set(b.flatMap((y) => y.note.map((z) => z.strumento)))], stato: i.stato() }
+  return { battute: b, strumenti: [...new Set(b.flatMap((y) => y.note.map((z) => z.strumento)))], daCaricare: daCaricare(i), stato: i.stato() }
 }

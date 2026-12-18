@@ -5,6 +5,8 @@ import { pianoNota, type NotaDaSuonare, type StrumentoSfz } from './resa.ts'
 import { daCucire, prepara, strumentoDa } from './strumento.ts'
 import { esegui, musicista, seme, type Musicista } from './musicisti.ts'
 import type { Indice } from './sfz.ts'
+import { lega, type BattutaDaSuonare } from './legature.ts'
+export type { BattutaDaSuonare } from './legature.ts'
 
 interface Caricato { s: StrumentoSfz; buffer: Map<string, AudioBuffer>; m: Musicista; uscita: GainNode; pan: StereoPannerNode }
 
@@ -33,7 +35,15 @@ export class Orchestra {
     asciutto.connect(lim); bagnato.connect(lim); lim.connect(ctx.destination)
   }
   /** Carica uno strumento dalla sua cartella servita dal programma (…/<nome>/<nome>.sfz, .json, campioni/). */
-  async carica(url: string, nome: string): Promise<void> {
+  private inCarico = new Map<string, Promise<void>>()
+  /** Carica uno strumento una volta sola: chi lo chiede mentre si carica aspetta lo stesso caricamento. */
+  carica(url: string, nome: string): Promise<void> {
+    if (this.strumenti.has(nome)) return Promise.resolve()
+    let p = this.inCarico.get(nome)
+    if (!p) { p = this.caricaDavvero(url, nome).finally(() => this.inCarico.delete(nome)); this.inCarico.set(nome, p) }
+    return p
+  }
+  private async caricaDavvero(url: string, nome: string): Promise<void> {
     const [sfz, indice] = await Promise.all([fetch(`${url}/${nome}.sfz`).then((r) => r.text()), fetch(`${url}/${nome}.json`).then((r) => r.json() as Promise<Indice>)])
     const s = strumentoDa(sfz, indice), buffer = new Map<string, AudioBuffer>()
     await Promise.all([...daCucire(s)].map(async ([file, ciclo]) => {
@@ -75,16 +85,18 @@ export class Orchestra {
   }
 }
 
-/** Una battuta da suonare: note con tempi in secondi dall'inizio della battuta (dall'improvvisatore). */
-export interface BattutaDaSuonare { n?: number; durata: number; note: { strumento: string; midi: number; t: number; d: number; vel: number; articolazione: NotaDaSuonare['articolazione']; accordo?: number; tolta?: boolean }[] }
 
 /** IL CONCERTO: tiene l'orchestra sempre qualche secondo avanti. Chiede le battute quando servono, carica gli
- *  strumenti che mancano (le loro note aspettano la battuta dopo, mai un buco nel tempo) e le mette in coda. */
+ *  strumenti che serviranno prima che suonino (brano in corso e mood chiesto) e mette le battute in coda. */
 export class Concerto {
   private prossima = 0; private attivo = false; private timer: ReturnType<typeof setInterval> | null = null; private chiede = false
   /** quando comincia ogni battuta messa in coda (orologio dell'AudioContext) e il suo numero */
   private coda: { t: number; n: number; strumenti: string[] }[] = []
-  constructor(private o: Orchestra, private url: string, private prossime: (quante: number) => Promise<{ battute: BattutaDaSuonare[]; strumenti: string[] }>, private avanti = 3) {}
+  /** Diagnosi dei buchi: note saltate perché lo strumento si stava caricando, volte in cui la coda era in ritardo
+   *  (la battuta è partita dopo il suo posto) e il ritardo più lungo in secondi. */
+  private fine = new Map<string, number>()
+  readonly diagnosi = { saltate: 0, perStrumento: {} as Record<string, number>, ritardi: 0, buco: 0 }
+  constructor(private o: Orchestra, private url: string, private prossime: (quante: number) => Promise<{ battute: BattutaDaSuonare[]; strumenti: string[]; daCaricare?: string[] }>, private avanti = 4) {}
   async avvia() {
     await this.o.ctx.resume(); this.attivo = true; this.prossima = this.o.ctx.currentTime + 0.3
     this.timer = setInterval(() => void this.giro(), 250); await this.giro()
@@ -105,20 +117,29 @@ export class Concerto {
   }
   get suona() { return this.attivo }
   ferma() { this.attivo = false; if (this.timer) clearInterval(this.timer); this.timer = null; void this.o.ctx.suspend() }
+  /** Comincia a caricare gli strumenti che serviranno presto (brano in corso e mood chiesto), prima che suonino. */
+  precarica(nomi: string[]) { for (const s of nomi) void this.o.carica(`${this.url}/${s}`, s).catch(() => undefined) }
   private async giro() {
     if (!this.attivo || this.chiede || this.prossima > this.o.ctx.currentTime + this.avanti) return
     this.chiede = true
     try {
-      const { battute, strumenti } = await this.prossime(2)
+      const { battute, strumenti, daCaricare } = await this.prossime(2)
+      if (daCaricare) this.precarica(daCaricare)
       const mancano = strumenti.filter((s) => !this.o.caricati().includes(s))
-      // gli strumenti nuovi si caricano in parallelo; intanto le loro note di queste battute si saltano
-      for (const s of mancano) void this.o.carica(`${this.url}/${s}`, s).catch(() => undefined)
-      if (this.prossima < this.o.ctx.currentTime) this.prossima = this.o.ctx.currentTime + 0.1
+      if (mancano.length) {
+        // regola delle micropause (Nico 18/12/2026): uno strumento nuovo non perde le sue prime note. All'avvio si
+        // aspetta tutto il caricamento; dopo, si aspetta finché la coda ha margine (0,8 s di riserva), poi si salta.
+        const tutti = Promise.all(mancano.map((s) => this.o.carica(`${this.url}/${s}`, s).catch(() => undefined)))
+        const margine = this.coda.length === 0 ? Infinity : (this.prossima - this.o.ctx.currentTime - 0.8) * 1000
+        if (margine > 0) await Promise.race([tutti, new Promise((ok) => setTimeout(ok, Math.min(margine, 30000)))])
+        if (this.coda.length === 0) this.prossima = this.o.ctx.currentTime + 0.3
+      }
+      if (this.prossima < this.o.ctx.currentTime) { this.diagnosi.ritardi++; this.fine.clear(); this.diagnosi.buco = Math.max(this.diagnosi.buco, this.o.ctx.currentTime + 0.1 - this.prossima); this.prossima = this.o.ctx.currentTime + 0.1 }
       for (const b of battute) {
         const per = new Map<string, NotaDaSuonare[]>()
-        for (const n of b.note) {
-          if (!this.o.caricati().includes(n.strumento)) continue
-          const l = per.get(n.strumento) ?? []; l.push({ midi: n.midi, inizio: this.prossima + n.t, durata: n.d, forza: n.vel, articolazione: n.articolazione, accordo: n.accordo }); per.set(n.strumento, l)
+        for (const n of lega(b, this.prossima, this.fine)) {
+          if (!this.o.caricati().includes(n.strumento)) { this.diagnosi.saltate++; this.diagnosi.perStrumento[n.strumento] = (this.diagnosi.perStrumento[n.strumento] ?? 0) + 1; continue }
+          const l = per.get(n.strumento) ?? []; l.push(n); per.set(n.strumento, l)
         }
         for (const [s, note] of per) this.o.suona(s, note)
         if (b.n !== undefined) { this.coda.push({ t: this.prossima, n: b.n, strumenti: [...per.keys()] }); if (this.coda.length > 64) this.coda.shift() }
@@ -133,7 +154,7 @@ export class Concerto {
 export class Riascolto {
   private timer: ReturnType<typeof setInterval> | null = null
   private inizi: { t: number; i: number; durata: number }[] = []
-  private i = 0; private prossima = 0
+  private i = 0; private prossima = 0; private fine = new Map<string, number>()
   private da = 0; private a = 0; private ciclo = false
   constructor(private o: Orchestra, private url: string, private battute: BattutaDaSuonare[]) {}
   /** Le battute cambiate (una nota corretta): valgono dal prossimo giro di coda. */
@@ -163,10 +184,8 @@ export class Riascolto {
         this.i = this.da
       }
       const b = this.battute[this.i], per = new Map<string, NotaDaSuonare[]>()
-      for (const n of b.note) {
-        if (n.tolta) continue
-        const l = per.get(n.strumento) ?? []; l.push({ midi: n.midi, inizio: this.prossima + n.t, durata: n.d, forza: n.vel, articolazione: n.articolazione, accordo: n.accordo }); per.set(n.strumento, l)
-      }
+      if (this.i === this.da) this.fine.clear()
+      for (const n of lega(b, this.prossima, this.fine)) { const l = per.get(n.strumento) ?? []; l.push(n); per.set(n.strumento, l) }
       for (const [s, note] of per) this.o.suona(s, note)
       this.inizi.push({ t: this.prossima, i: this.i, durata: b.durata }); if (this.inizi.length > 32) this.inizi.shift()
       this.prossima += b.durata; this.i++

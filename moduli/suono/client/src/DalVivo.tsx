@@ -10,7 +10,7 @@ interface Mood { codice: string; nome: string; tensione: number }
 interface Strumento { nome: string; titolo: string; tipo: string; usabile: boolean }
 interface Stato { mood: string; brano: string; sezione: string; battuta: number; tensione: number; fase: string; chiesto: string | null }
 const FASE: Record<string, string> = { suona: '', avvicina: 'la regia si avvicina a', ponte: 'ponte verso', assesta: 'si assesta su' }
-interface Risposta { battute: (BattutaDaSuonare & { perche: string[]; brano: string; sezione: string })[]; strumenti: string[]; stato: Stato }
+interface Risposta { battute: (BattutaDaSuonare & { perche: string[]; brano: string; sezione: string })[]; strumenti: string[]; daCaricare: string[]; stato: Stato }
 
 export function DalVivo() {
   const [moods, setMoods] = useState<Mood[]>([])
@@ -24,6 +24,7 @@ export function DalVivo() {
   const [errore, setErrore] = useState('')
   const [strumenti, setStrumenti] = useState<Strumento[]>([])
   const [inUso, setInUso] = useState<string[]>([])
+  const [buchi, setBuchi] = useState({ saltate: 0, ritardi: 0 })
   const concerto = useRef<Concerto | null>(null)
   const orchestra = useRef<Orchestra | null>(null)
   const prendiOrchestra = () => (orchestra.current ??= new Orchestra())
@@ -31,7 +32,10 @@ export function DalVivo() {
     azione<{ mood: Mood[]; mancano: string[] }>('suono.vivo.mood').then((x) => { setMoods(x.mood); setMancano(x.mancano) }).catch((e) => setErrore((e as Error).message))
     azione<Strumento[]>('suono.vivo.strumenti').then(setStrumenti).catch((e) => setErrore((e as Error).message))
     // gli strumenti che si sentono adesso, per accenderli nell'elenco
-    const t = setInterval(() => setInUso(concerto.current?.suona ? concerto.current.inUso() : []), 400)
+    const t = setInterval(() => {
+      setInUso(concerto.current?.suona ? concerto.current.inUso() : [])
+      const d = concerto.current?.diagnosi; if (d) setBuchi((b) => (b.saltate === d.saltate && b.ritardi === d.ritardi ? b : { saltate: d.saltate, ritardi: d.ritardi }))
+    }, 400)
     return () => { clearInterval(t); concerto.current?.ferma() }
   }, [])
   const cambiaUsabile = (nome: string, usabile: boolean) => { azione<Strumento[]>('suono.vivo.usabile', { strumento: nome, usabile }).then(setStrumenti).catch((e) => setErrore((e as Error).message)) }
@@ -39,7 +43,7 @@ export function DalVivo() {
     setScelto(codice)
     const m = moods.find((x) => x.codice === codice), tt = t ?? m?.tensione ?? 30
     setTensione(tt)
-    try { setStato(await azione<Stato>('suono.vivo.imposta', { mood: codice, tensione: tt, modo })) } catch (e) { setErrore((e as Error).message) }
+    try { const st = await azione<Stato & { daCaricare: string[] }>('suono.vivo.imposta', { mood: codice, tensione: tt, modo }); setStato(st); concerto.current?.precarica(st.daCaricare) } catch (e) { setErrore((e as Error).message) }
   }
   const avvia = async () => {
     setErrore('')
@@ -83,6 +87,7 @@ export function DalVivo() {
       <h2>Cosa fa l'orchestra e perché</h2>
       <ol>{registro.map((r, i) => <li key={i}>{r}</li>)}</ol>
     </section>
+    {(buchi.saltate > 0 || buchi.ritardi > 0) && <p className="vv-quieto">Buchi nell'esecuzione: {buchi.saltate} note perse mentre uno strumento si caricava, {buchi.ritardi} volte la coda è rimasta indietro (PC troppo carico).</p>}
     {mancano.length > 0 && <p className="vv-quieto">Ancora assenti dalla libreria (suonati da strumenti vicini): {mancano.join(', ')}.</p>}
   </main>
 }

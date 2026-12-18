@@ -189,7 +189,8 @@ export class Improvvisatore {
         else { while (midi < S.basso) midi += 12; while (midi > S.alto) midi -= 12 }
         const vv = Math.min(1, n.v * (0.9 + this.rnd() * 0.2) * (0.75 + 0.3 * I) * vol)
         const art = l.ruolo === 'perc' || l.ruolo === 'accento' ? 'normale' : n.d <= 1 && M.tpb >= 8 ? 'staccato' : 'legato'
-        note.push({ strumento, midi, t: n.t * tick + (n.o ?? 0), d: n.d * tick * 0.95, vel: Math.max(1, Math.round(vv * 127)), articolazione: art, strato: l.id })
+        // le note legate durano tutto il loro valore (il 5% tolto lasciava una micropausa a ogni battuta, Nico 18/12/2026)
+        note.push({ strumento, midi, t: n.t * tick + (n.o ?? 0), d: n.d * tick * (art === 'legato' ? 1 : 0.95), vel: Math.max(1, Math.round(vv * 127)), articolazione: art, strato: l.id })
       }
     }
     // gli accordi: quante note dello stesso strato partono insieme
