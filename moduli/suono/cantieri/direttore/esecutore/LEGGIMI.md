@@ -13,6 +13,7 @@ sul mood scelto, tutto dentro NG).
 | `musicisti.ts` | regole dell'esecuzione E1-E3 (posto nel tempo, scarti degli attacchi, posto nello spazio) |
 | `strumento.ts` | uno strumento pronto: SFZ + indice + campioni preparati |
 | `fuori-linea.ts` | stesso piano reso fuori linea: prove e confronti |
+| `legature.ts` | le note legate che si toccano entrano legate (R4) e 30 ms prima, anche a cavallo delle battute |
 | `web.ts` | l'orchestra in Web Audio: passa-alto 30 Hz, una sola sala, limitatore che non taglia l'onda |
 
 ## Lezioni (dal ronzio del 17/12/2026)
@@ -21,6 +22,13 @@ sul mood scelto, tutto dentro NG).
 - Due strumenti all'unisono non devono attaccare nello stesso campione (E2), e la sala è una sola sul totale.
 - Misura del ronzio e dell'intonazione: script `ruvidezza.py` e `deriva.py` (fuori dal repository, cartella del
   progetto `partiture-medievali/suonare-dal-vivo/` e `passaggio-suonare-dal-vivo/misure/`).
+
+## Lezioni (dalle micropause del 18/12/2026)
+- Le note legate vanno scritte per tutto il loro valore: il 5% tolto lasciava un filo di silenzio a ogni battuta, che
+  sulle note tenute si sente come una micropausa. Le note legate che si toccano entrano legate e 30 ms prima.
+- Uno strumento nuovo non deve perdere le prime note: la pagina carica prima gli strumenti del brano in corso e del
+  mood chiesto (`daCaricare`), il concerto aspetta finché ha margine, e conta i buchi (riga «Buchi nell'esecuzione»).
+- Prova fuori linea (16 battute, libreria vera, cali improvvisi > 6 dB): solenne 18 → 5, sereno 58 → 19, cupo 41 → 20.
 
 ## Collaudo fatto
 «Verso la breccia» (20 strumenti) reso con questo esecutore dalla libreria vera: violino, flauto e contrabbasso entro

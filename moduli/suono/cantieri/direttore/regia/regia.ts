@@ -140,7 +140,7 @@ export class Regia {
     const metti = (strumento: string, classe: number, fascia: [number, number], inizio: number, durata: number, v: number) => {
       const S = cap[strumento]; if (!S || S.tipo === 'colpi') return
       let m = vicino(classe, Math.max(fascia[0], S.basso), Math.min(fascia[1], S.alto)); while (m < S.basso) m += 12; while (m > S.alto) m -= 12
-      note.push({ strumento, midi: m, t: inizio * battito, d: durata * battito * 0.97, vel: vel(v), articolazione: 'legato', strato: 'ponte' })
+      note.push({ strumento, midi: m, t: inizio * battito, d: durata * battito, vel: vel(v), articolazione: 'legato', strato: 'ponte' })
     }
     const basso = p.suonano.find((s) => ['basso', 'bordone'].includes(s.ruolo))?.strumento ?? 'violoncello'
     metti(cap[basso] ? basso : 'violoncello', classi[0], [33, 50], 0, battiti, 0.75)
@@ -173,7 +173,8 @@ export class Regia {
         let midi: number
         if (S.tipo === 'colpi') { const c = S.colpi?.[v.colpo ?? 'colpo']; const k = c?.tasto ?? c?.note?.[0]; if (k === undefined) continue; midi = k }
         else { const g = minore && grado % 12 === 4 ? grado - 1 : grado; midi = base + g; while (midi < S.basso) midi += 12; while (midi > S.alto) midi -= 12 }
-        note.push({ strumento: v.strumento, midi, t: inizio * battito, d: durata * battito * 0.95, vel: Math.round(v.vel * (0.7 + 0.3 * r.tensione / 100)), articolazione: durata <= 0.5 ? 'staccato' : 'normale', strato: 'sigla' })
+        // le note che chiudono la sigla suonano dentro l'inizio del brano: niente micropausa nel passaggio (Nico 18/12/2026)
+        note.push({ strumento: v.strumento, midi, t: inizio * battito, d: durata * battito * (inizio + durata >= 4 ? 1.1 : 0.95), vel: Math.round(v.vel * (0.7 + 0.3 * r.tensione / 100)), articolazione: durata <= 0.5 ? 'staccato' : 'normale', strato: 'sigla' })
       }
     }
     this.imp.vaiA(r.mood, r.tensione); this.imp.fattoreTempo = 1
