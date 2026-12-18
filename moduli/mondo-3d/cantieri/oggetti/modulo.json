@@ -58,6 +58,15 @@
         "titolo": "Progettare l'editor degli oggetti di NG",
         "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC7HmAMmu5D1WLrQ1RkR4nJ2"
       }
+    },
+    {
+      "titolo": "Pezzi 3D: libreria, revisione ed editor",
+      "link": "https://claude.ai/artifact/GdeE63hfJvj5jba3t3Le3Y",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare editor e revisione della libreria 3D in NG",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCQgtTZK8Z72xWinG8Msf75N"
+      }
     }
   ],
   "thread": [],
