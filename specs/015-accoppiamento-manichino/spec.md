@@ -1,4 +1,4 @@
-# Specifica: editor di accoppiamento del manichino (bozza)
+# Specifica: editor di accoppiamento del manichino
 
 **Da**: Nico, 19/12/2026 23:09 (thread «Progettare il Banco di Dissezione Assistita»): portare allo stadio successivo
 l'editor del Banco che accoppia il manichino al modello, col suo metodo e la sua interfaccia. 23:11: **stile delle
@@ -6,7 +6,10 @@ schermate di NG**, **rispettare le scelte già prese sui tool**, interfaccia rio
 fase** e mettendo le cose dove aiutano quel passo.
 **Demo di riferimento**: Banco di Dissezione, schermata «0 · Punti» (https://claude.ai/artifact/CjZi3vmSsmQ3AQzGeu5JCP).
 **Dove**: distretto Mondo 3D, cantiere `creature` (passi F5 «Manichino UAL», F20 «Scheda della creatura»); fuori dal core.
-**Stato**: bozza, in attesa della scelta di Nico sullo stadio (pagina con simulazioni, back subito, o demo rifinita).
+**Stato**: passo 6, pagina con simulazioni (scelta di Nico, card 19/12 23:46). Fatte le fasi 1 Modello e 2 Scheletro
+(pagina `Accoppiamento.tsx`, simulazione `client/src/simulazioni/accoppiamento.ts`, prove `test/accoppiamento-simulazione.test.ts`);
+le fasi 3-6 si accendono una alla volta. Lo scheletro dalle foto è «da collegare» (MediaPipe nel processo vero): oggi si
+apre il file dello scheletro (dalle foto o salvato dal Banco) o si mettono i punti a mano.
 
 ## Cosa entra (solo ciò che Nico ha già approvato nella demo)
 
@@ -63,6 +66,17 @@ modello in `dati/mondo-3d/accoppiamenti/<modello>/`.
 `mondo3d.accoppia.modello.apri`, `.scheletro.dalleFoto`, `.scheletro.salva`, `.mani.salva`, `.bambola.monta`,
 `.pelle.adatta`, `.strati.calcola`, `.nota.salva`. Nel processo vero: geometria in Node; MediaPipe come programma
 esterno dal centralino col suo manifesto.
+
+## Compiti (in ordine)
+1. ✓ Ossatura: filo rosso, tre colonne, Livelli, Verifica con note, Annulla/Ripeti (tetto 50).
+2. ✓ Fase 1 Modello: .glb/.gltf con i dati dentro, nodi e trasformazioni, metri (>20 m = cm), argilla.
+3. ✓ Fase 2 Scheletro: sagoma ◆, clic a metà spessore o in superficie, maniglia, cursori ±20 cm, ⊙ al centro (C),
+   radiografia a 3 fette con zoom, 👁 lungo l'osso, salva ufficiale + bozza automatica, esporta.
+4. Fase 3 Mani: punti, dita a 3 falangi coi limiti AAOS, pollice di traverso (Banco v 1797718991-ef4f).
+5. Fase 4 Bambola: RIF-0001/RIF-0002 v2 dai riferimenti, comparativa, catena tarata, grossezza, regola delle coppie.
+6. Fase 5 Pelle: pelle MakeHuman (CC0) con cursori e ricette, «Adatta coi cursori».
+7. Fase 6 Strati: mappa con segno dalla pelle, % per strato e per pezzo.
+Ogni compito è finito quando la fase funziona in pagina su Harley, con le sue prove nella simulazione.
 
 ## Fuori da qui
 Modello → Catalogo del Banco (gruppi, tagli, archetipo); scomposizione SAM 2; video-to-motion.

@@ -7,3 +7,4 @@ export { simulata, eseguiSimulata, catalogoSimulato } from './catalogo.ts'
 
 // le simulazioni del modulo (si registrano da sole)
 import './pezzi.ts'
+import './accoppiamento.ts'

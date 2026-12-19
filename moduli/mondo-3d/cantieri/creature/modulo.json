@@ -4,14 +4,18 @@
   "prefisso": "mondo3d",
   "stato": "idea",
   "titolo": "Manichini e creature",
-  "adesso": "F5-F7 in corso: manichino UAL, movimenti, vestiti e armi.",
+  "adesso": "F5-F7 in corso: manichino UAL, movimenti, vestiti e armi. Pagina «Accoppiamento» (manichino ↔ modello esterno) in prova con simulazioni.",
   "versione_lingua": 1,
   "spiegazione": "Cantiere di manichini e creature del distretto Mondo 3D: scheletri, movimenti, vestiti, creature, figure animate.",
   "offre": {
-    "azioni": [],
+    "azioni": [
+      "mondo3d.accoppia.*"
+    ],
     "eventi": [],
     "codici": [],
-    "forme": []
+    "forme": [
+      "moduli/mondo-3d/forme/accoppiamento.ts"
+    ]
   },
   "usa": {
     "azioni": [],
@@ -54,12 +58,25 @@
       "link": "https://claude.ai/artifact/X5rGz2ZZ5rdmCgdFss515b",
       "stato": "lavori",
       "thread": null
+    },
+    {
+      "titolo": "Banco di Dissezione · schermata «0 · Punti» (accoppiamento)",
+      "link": "https://claude.ai/artifact/CjZi3vmSsmQ3AQzGeu5JCP",
+      "stato": "approvata",
+      "thread": {
+        "titolo": "Progettare il Banco di Dissezione Assistita",
+        "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC1QsXZfiyu2DiRQeWvLjPgr"
+      }
     }
   ],
   "thread": [
     {
       "titolo": "Ordinare la libreria 3D di NG su D",
       "id": "cmsg_016YDRbtj9wX7dq53xhfEQKCXLUvUFAZ6nDG9RY75j74jj"
+    },
+    {
+      "titolo": "Portare l'editor di accoppiamento del manichino allo stadio successivo",
+      "id": "cmsg_016YDRbtj9wX7dq53xhfEQKC1ART9Duj7G5WZiQWV2RkxZ"
     }
   ],
   "collaudo": null
