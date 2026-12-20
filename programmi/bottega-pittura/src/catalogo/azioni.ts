@@ -2,18 +2,13 @@
 // di toccare il disco. La pagina chiama solo per nome.
 import type { Scelta, Valori } from '../forme/stile.ts'
 import * as C from './catalogo.ts'
-import { ErroreBottega } from './errori.ts'
+import { ErroreComune } from './errori.ts'
 import { cancellaProfilo, risolvi, salvaProfilo } from './profili.ts'
 import { CODICE_STILE } from './pacchetto.ts'
+import { oggetto, testo, type Dati } from '../../../comune/src/azioni.ts'
 
-type D = Record<string, unknown>
-const oggetto = (x: unknown, cosa: string): D => { if (!x || typeof x !== 'object' || Array.isArray(x)) throw new ErroreBottega(`${cosa}: serve un oggetto`, 'BP-0001'); return x as D }
-const testo = (x: D, k: string, re?: RegExp): string => {
-  const v = x[k]
-  if (typeof v !== 'string' || !v.trim() || v.length > 1000 || (re && !re.test(v))) throw new ErroreBottega(`«${k}» non valido`, 'BP-0001')
-  return v
-}
-const intero = (x: D, k: string): number => { const v = x[k]; if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) throw new ErroreBottega(`«${k}» non valido`, 'BP-0001'); return v }
+type D = Dati
+const intero = (x: D, k: string): number => { const v = x[k]; if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) throw new ErroreComune(`«${k}» non valido`, 'BC-0001'); return v }
 const codice = (x: unknown, cosa: string) => testo(oggetto(x, cosa), 'codice', CODICE_STILE)
 
 /** La scelta della matrioska come arriva dalla pagina: solo le forme giuste, i valori li controlla risolvi(). */
@@ -21,7 +16,7 @@ function scelta (x: unknown): Scelta {
   if (x == null) return {}
   const d = oggetto(x, 'scelta'), s: Scelta = {}
   if (d.profilo != null) s.profilo = testo(d, 'profilo')
-  if (d.blocchi != null) s.blocchi = Object.fromEntries(Object.entries(oggetto(d.blocchi, 'blocchi')).map(([b, p]) => { if (typeof p !== 'string') throw new ErroreBottega(`profilo del blocco «${b}» non valido`, 'BP-0001'); return [b, p] }))
+  if (d.blocchi != null) s.blocchi = Object.fromEntries(Object.entries(oggetto(d.blocchi, 'blocchi')).map(([b, p]) => { if (typeof p !== 'string') throw new ErroreComune(`profilo del blocco «${b}» non valido`, 'BC-0001'); return [b, p] }))
   if (d.voci != null) s.voci = oggetto(d.voci, 'voci') as Valori
   return s
 }
@@ -50,6 +45,6 @@ export const AZIONI: Record<string, (ctx: C.Contesto, x: unknown) => unknown> = 
 
 export function esegui (ctx: C.Contesto, nome: string, dati?: unknown): unknown {
   const a = AZIONI[nome]
-  if (!a) throw new ErroreBottega(`Azione sconosciuta: ${nome}`, 'BP-0011')
+  if (!a) throw new ErroreComune(`Azione sconosciuta: ${nome}`, 'BC-0009')
   return a(ctx, dati)
 }

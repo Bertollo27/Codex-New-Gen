@@ -23,6 +23,7 @@
     ]
   },
   "include": [
+    "../comune/src",
     "src",
     "test"
   ]

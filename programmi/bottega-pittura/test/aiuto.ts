@@ -4,11 +4,11 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Contesto } from '../src/catalogo/catalogo.ts'
-import { ErroreBottega } from '../src/catalogo/errori.ts'
+import { ErroreComune } from '../src/catalogo/errori.ts'
 
 export const cartella = (p: string) => mkdtempSync(join(tmpdir(), p))
 export const nuovo = (): Contesto => ({ dati: cartella('bottega-dati-'), adesso: () => '2026-12-20T22:00:00' })
-export const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e instanceof ErroreBottega, String(e)); return e.codice } assert.fail('nessun errore') }
+export const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e instanceof ErroreComune, String(e)); return e.codice } assert.fail('nessun errore') }
 
 /** Uno stile come la fine line old style del 20/12: tre blocchi, i valori di Nico come profilo predefinito. */
 export function stileFinto (cambia: (s: Record<string, unknown>) => void = () => {}, dove = cartella('pacchetto-')): string {

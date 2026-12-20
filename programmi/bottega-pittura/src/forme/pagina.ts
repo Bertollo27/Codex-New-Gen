@@ -1,8 +1,8 @@
 // FORME fra pagina e programma: ogni risposta è un risultato o un errore col suo codice.
-import type { CodiceErrore } from '../catalogo/errori.ts'
+import type { Risposta } from '../../../comune/src/risposta.ts'
 import type { RigaCatalogo } from './stile.ts'
 
-export type Risposta<T> = { ok: true; valore: T } | { ok: false; codice: CodiceErrore; messaggio: string }
+export type { Risposta }
 
 /** Ciò che il programma offre alla pagina (window.bottega). */
 export interface PortaBottega {

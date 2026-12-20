@@ -14,7 +14,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 | Lingua e unità | Italiano per risposte, commenti, commit e interfaccia; metri e centimetri |
 | Dominio | Tenere gli stili validati come pacchetti congelati con codice fisso, regolarli a matrioska e applicarli ai modelli 3D in modo ripetibile |
 | Laboratori e bottega | Gli stili si **sperimentano** nei thread di prova (fine line, Arcane, tecniche pittoriche, stili impostabili); qui entrano solo col sì di Nico, come pacchetto `bottega-stile/1`. Qui non si sperimenta (Nico 20/12/2026) |
-| Base comune | Stessa base del Banco di Dissezione (PRG-0010), così i due programmi si possono fondere (Nico 20/12/2026). La base sta in `programmi/comune/` e la scrive il thread del Banco; la Bottega non ne fa copie. Finché non è unita, `src/catalogo/base.ts` prende il necessario dall'archivio del Banco |
+| Base comune | Stessa base del Banco di Dissezione (PRG-0010), così i due programmi si possono fondere (Nico 20/12/2026). La base sta in `programmi/comune/` (disco, firme, errori comuni BC-, risposte, chiamata della pagina) e la scrive solo il thread del Banco: la Bottega la importa e non ne fa copie; un cambio si chiede a quel thread |
 | Slegato da NG | Vive in `programmi/` del repository di NG ma non importa nulla da NG né NG da lei |
 | Linguaggio e piattaforma | TypeScript; Electron 45 (finestra) + Node (catalogo); esbuild; installatore NSIS con electron-builder; gli stili girano con Python e Blender sul PC di Nico |
 | Macchina di collaudo | pc2 (GTX 1060 6 GB, 16 GB RAM, Windows 10) |
@@ -29,7 +29,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 - Impostazioni a **matrioska**: profilo dello stile → profilo di ogni blocco → voce per voce; «Valori di base» e
   «Spento» ci sono sempre, gli altri predefiniti vengono dal pacchetto, quelli di Nico si salvano con un nome.
 - La pagina disegna e chiama azioni per nome; la logica e il disco stanno nel programma (`src/catalogo/`).
-- Ogni errore ha un codice fisso `BP-nnnn` (`src/catalogo/errori.ts`); nessun errore ingoiato.
+- Ogni errore ha un codice fisso: `BP-nnnn` quelli della Bottega (`src/catalogo/errori.ts`), `BC-nnnn` quelli della base comune; nessun errore ingoiato.
 - Ogni pezzo nuovo: specifica in `specifiche/`, prove sul vero (caso normale, limite, errore), scheda in `schede/`.
 - I dati della Bottega stanno in cartelle sue (`stili/`, `profili/`, `lavori/`, `in-arrivo/`, `catalogo.json`,
   `registro.jsonl`), mai in quelle del Banco.
@@ -37,7 +37,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 
 ## Prove
 
-Dalla cartella `programmi/bottega-pittura`: `npm ci`, poi `npm test` e `npm run typecheck`. `npm run avvia` apre la
+Dalla cartella `programmi/bottega-pittura`: `npm ci`, poi `npm test` (prove della Bottega e della base comune) e `npm run typecheck`. `npm run avvia` apre la
 finestra; i dati vanno in `Documenti\Bottega di pittura` (o nella cartella della variabile `BOTTEGA_DATI`).
 
 ## Cosa c'è
@@ -47,6 +47,6 @@ finestra; i dati vanno in `Documenti\Bottega di pittura` (o nella cartella della
 | Catalogo degli stili (porta, togli, rimetti, versioni, in arrivo) | prima versione, prove verdi | `src/catalogo/catalogo.ts`, `pacchetto.ts`, `specifiche/001-catalogo.md`, `schede/catalogo.md` |
 | Profili a matrioska (risolvi, salva, cancella) | prima versione, prove verdi | `src/catalogo/profili.ts` |
 | Finestra (Electron): elenco, in arrivo, esempi, impostazioni | prima versione | `src/programma/`, `src/pagina/` |
-| Aggancio alla base comune | in attesa della base del Banco | `src/catalogo/base.ts` |
+| Aggancio alla base comune | fatto | `../comune/src/` |
 | Applica a un modello (lavori firmati, mai ricalcolati) | da fare (prossimo pezzo) | |
 | Pennelli per dipingere a mano | più avanti | |

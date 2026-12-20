@@ -17,7 +17,7 @@ predefiniti, il profilo iniziale, gli esempi e i requisiti (testo e minuti previ
 
 1. **Porta** («Aggiungi»): il pacchetto si controlla tutto prima di entrare. Senza decisione non entra (BP-0003);
    file mancanti o fuori dalla cartella (BP-0004); formato, codici, limiti o profili incoerenti (BP-0002, BP-0009).
-   Entra **copiato** in `stili/STL-nnnn/vN/` e la copia si confronta con l'originale (BP-0013); l'originale resta.
+   Entra **copiato** in `stili/STL-nnnn/vN/` file per file con controllo (copia della base comune, BC-0011 se non torna); l'originale resta.
 2. **Versioni**: lo stesso pacchetto due volte non fa nulla; stessa versione con contenuto diverso è un errore
    (BP-0005); una versione più vecchia di quella in bottega non entra (BP-0006). La versione nuova va in uso, le
    vecchie restano e si può tornare indietro.

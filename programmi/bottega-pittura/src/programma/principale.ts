@@ -5,22 +5,16 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { esegui } from '../catalogo/azioni.ts'
 import { aggiungi, cartellaInArrivo, fileEsempio, type Contesto } from '../catalogo/catalogo.ts'
-import { ErroreBottega } from '../catalogo/errori.ts'
-import type { Risposta } from '../forme/pagina.ts'
+import { rispondi as rispondiComune } from '../../../comune/src/risposta.ts'
+import { ErroreComune, INTERNO } from '../catalogo/errori.ts'
 
 const ctx: Contesto = { dati: process.env.BOTTEGA_DATI || join(app.getPath('documents'), 'Bottega di pittura') }
 
-/** Ogni risposta alla pagina: o il risultato o l'errore col suo codice. Nessun errore si perde. */
-function rispondi<T> (f: () => T): Risposta<T> {
-  try { return { ok: true, valore: f() } } catch (e) {
-    if (e instanceof ErroreBottega) return { ok: false, codice: e.codice, messaggio: e.message }
-    console.error(e)
-    return { ok: false, codice: 'BP-0014', messaggio: `Errore interno: ${(e as Error).message}` }
-  }
-}
+/** Ogni risposta alla pagina: o il risultato o l'errore col suo codice (base comune). Nessun errore si perde. */
+const rispondi = <T>(f: () => T) => rispondiComune(f, INTERNO)
 
 ipcMain.handle('bottega:azione', (_e, nome: unknown, dati: unknown) => rispondi(() => {
-  if (typeof nome !== 'string' || !nome.startsWith('bottega.')) throw new ErroreBottega('Azione sconosciuta', 'BP-0011')
+  if (typeof nome !== 'string' || !nome.startsWith('bottega.')) throw new ErroreComune('Azione sconosciuta', 'BC-0009')
   return esegui(ctx, nome, dati)
 }))
 
@@ -32,7 +26,7 @@ ipcMain.handle('bottega:scegli-pacchetto', async (e) => {
 })
 
 ipcMain.handle('bottega:esempio', (_e, codice: unknown, n: unknown) => rispondi(() => {
-  if (typeof codice !== 'string' || typeof n !== 'number' || !Number.isInteger(n) || n < 0) throw new ErroreBottega('Esempio non valido', 'BP-0001')
+  if (typeof codice !== 'string' || typeof n !== 'number' || !Number.isInteger(n) || n < 0) throw new ErroreComune('Esempio non valido', 'BC-0001')
   return readFileSync(fileEsempio(ctx, codice, n))
 }))
 
@@ -40,7 +34,7 @@ ipcMain.handle('bottega:apri-in-arrivo', async () => {
   const d = cartellaInArrivo(ctx)
   mkdirSync(d, { recursive: true })
   const errore = await shell.openPath(d)
-  return errore ? { ok: false, codice: 'BP-0014', messaggio: `La cartella non si apre: ${errore}` } : { ok: true, valore: d }
+  return rispondi(() => { if (errore) throw new ErroreComune(`La cartella non si apre: ${errore}`, INTERNO); return d })
 })
 
 function finestra () {

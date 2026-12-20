@@ -56,5 +56,5 @@ test('cancellare un profilo salvato lascia i valori nel registro', () => {
   esegui(ctx, 'bottega.cancellaProfilo', { codice: 'STL-0002', nome: 'Prova' })
   assert.match(readFileSync(join(ctx.dati, 'registro.jsonl'), 'utf8'), /profilo\.cancella.*"nome":"Prova".*"valori"/)
   assert.equal(codiceErrore(() => esegui(ctx, 'bottega.cancellaProfilo', { codice: 'STL-0002', nome: 'Prova' })), 'BP-0008')
-  assert.equal(codiceErrore(() => esegui(ctx, 'bottega.risolvi', { codice: 'STL-0002', scelta: { blocchi: { ombre: 3 } } })), 'BP-0001')
+  assert.equal(codiceErrore(() => esegui(ctx, 'bottega.risolvi', { codice: 'STL-0002', scelta: { blocchi: { ombre: 3 } } })), 'BC-0001')
 })
