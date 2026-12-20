@@ -1,0 +1,20 @@
+{
+  "codice": "PRG-0010",
+  "nome": "Banco di Dissezione",
+  "gruppo": "3D e animazioni",
+  "necessita": "facoltativo",
+  "consegna": "dentro",
+  "versione": "0.1.0",
+  "peso_mb": 1,
+  "licenza": { "nome": "codice di NG", "url": "https://github.com/Bertollo27/codex-new-gen", "ridistribuibile": true, "credito": "" },
+  "fonte": "programmi/banco-dissezione",
+  "dipende_da": [],
+  "componenti": [
+    { "nome": "Node.js", "versione": "22.18 o più", "consegna": "scaricato", "fonte": "https://nodejs.org", "licenza": "MIT" }
+  ],
+  "installa": ["per ora solo l'archivio con le sue prove: npm ci nella cartella programmi\\banco-dissezione; l'installatore .exe arriva con la finestra"],
+  "configura": [],
+  "verifica": { "comando": "npm test (dalla cartella programmi\\banco-dissezione)", "esito_atteso": "tutte le prove passano" },
+  "usato_da": ["Nico, come programma a sé; scambia i .banco.json col Banco nel browser e col riconoscitore PRG-0009"],
+  "chiamato_da": []
+}

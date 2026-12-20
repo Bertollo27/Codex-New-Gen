@@ -1,0 +1,20 @@
+:root { --fondo: #15171c; --pannello: #1d2027; --linea: #2c313b; --testo: #e6e2d8; --tenue: #8b8f99; --oro: #d6a64a; --verde: #6fbf73; --rosso: #d9645a; --ambra: #e0a33c; }
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; display: grid; grid-template: 44px 1fr / 230px 1fr 280px; grid-template-areas: "testa testa testa" "sx vista dx"; background: var(--fondo); color: var(--testo); font: 14px system-ui, sans-serif }
+header { grid-area: testa; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: var(--pannello); border-bottom: 1px solid var(--linea) }
+header b { color: var(--oro); margin-right: 8px }
+button { background: #2a2f39; color: var(--testo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer }
+button:hover:not(:disabled) { border-color: var(--oro) } button:active:not(:disabled) { transform: translateY(1px) } button:disabled { opacity: .45; cursor: default }
+aside { background: var(--pannello); overflow: auto; padding: 8px 12px }
+#sinistra { grid-area: sx; border-right: 1px solid var(--linea) } #destra { grid-area: dx; border-left: 1px solid var(--linea) }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); margin: 8px 0 }
+ul, ol { list-style: none; margin: 0; padding: 0 }
+#elenco li { padding: 6px 8px; border-radius: 6px; cursor: pointer } #elenco li:hover { background: #262a33 } #elenco li.scelto { background: #2f3440; outline: 1px solid var(--oro) }
+#elenco small, .tenue { color: var(--tenue) }
+#catena li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 6px; padding: 5px 0; border-bottom: 1px solid var(--linea) }
+#catena li small { grid-column: 2; color: var(--tenue) }
+.fatto { color: var(--verde) } .da-rifare { color: var(--ambra) } .cancello { color: var(--rosso) } .manca { color: var(--tenue) }
+main { grid-area: vista; position: relative; overflow: hidden } main canvas { display: block; width: 100%; height: 100% }
+#avviso { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #3a2323; border: 1px solid var(--rosso); padding: 8px 14px; border-radius: 8px; max-width: 60vw }
+#attesa { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); background: var(--pannello); border: 1px solid var(--oro); padding: 6px 12px; border-radius: 8px }
+#avviso.info { background: #1f2b22; border-color: var(--verde) }
