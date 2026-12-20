@@ -1,13 +1,11 @@
-// CATENA del Banco definitivo: lo stato di ogni voce si RICAVA dal fascicolo, con una funzione pura. Niente stato a
-// parte da tenere allineato: un ritocco a monte cambia una firma e tutto ciò che sta a valle diventa «da rifare».
-import catenaJson from './catena.json' with { type: 'json' }
-import type { Fascicolo, StatoCatena, StatoVoce, Voce } from '../forme/fascicolo.ts'
+// LA CATENA A CANCELLI: lo stato di ogni voce si RICAVA dal fascicolo, con una funzione pura. Niente stato a parte da
+// tenere allineato: un ritocco a monte cambia una firma e tutto ciò che sta a valle diventa «da rifare». La catena
+// (voci, dipendenze, cancelli, versioni dei calcoli) la dà ogni programma col suo catena.json.
+import type { Fascicolo, StatoCatena, StatoVoce, Voce } from './forme.ts'
 import { firmaVoce } from './firme.ts'
 
 export interface DefVoce { nome: string; dopo: Voce[]; cancello?: string; versione?: string }
 export interface DefCatena { approvazioni: Record<string, { nome: string; approva: Voce }>; voci: Record<Voce, DefVoce> }
-
-export const CATENA: DefCatena = catenaJson as DefCatena
 
 /** Le voci in un ordine in cui ognuna viene dopo quelle da cui dipende. */
 export function ordine (c: DefCatena): Voce[] {
@@ -30,7 +28,7 @@ export function approvata (f: Fascicolo, c: DefCatena, nome: string, stati: Map<
   return stati.get(def.approva) === 'fatto' && f.voci[def.approva]?.firma === a.firma
 }
 
-export function statoCatena (f: Fascicolo, c: DefCatena = CATENA): StatoCatena[] {
+export function statoCatena (f: Fascicolo, c: DefCatena): StatoCatena[] {
   const stati = new Map<Voce, StatoVoce>(); const fuori: StatoCatena[] = []
   for (const v of ordine(c)) {
     const d = c.voci[v], s = f.voci[v]
