@@ -41,6 +41,17 @@ La voce `zone` del `.banco.json` (formato `zone/1`): `lab` in base64, un byte pe
 indice +1 in `famiglie.voci`), `conta`, le zone trovate in ogni vista e l'`impronta` che evita di rifare un lavoro
 già fatto. Le altre analisi del file non si toccano.
 
+## Lavoro «completa/1» (dal Banco)
+
+Il Banco sceglie un campione di triangoli (per esempio un pezzo di mantello) e chiede la cosa intera. Scrive
+`<_banco>\_completa\<chiave>-<millisecondi>\` con `campione.bin` (un byte per triangolo, 1 = campione) e per ultimo
+`info.json` `{tipo:'completa', formato:'completa/1', chiave, modello, nfacce, campione, foto:'_zone/<chiave>'}`; le foto
+sono quelle già fatte in `<_banco>\_zone\<chiave>\`. Per ogni foto: pixel del campione con apertura 2, le 10
+componenti più grandi sopra 300 px, un punto positivo per SAM nel punto più lontano dal bordo, delle 3 maschere quella
+con iou > 0,6 che massimizza campione − 0,5·altro. Risponde nella stessa cartella con `copertura.bin` (0-100 = % delle
+foto in cui il triangolo visto cade nella cosa, 255 = mai visto) e per ultimo `fatto.json` (con `errore` se qualcosa
+va storto). Passa davanti ai lavori «zone»: il Banco aspetta al massimo 5 minuti. Le isole le fa il Banco.
+
 ## Installare e aggiornare (pc del master, Windows)
 
 Dalla cartella del Codex, in PowerShell:
