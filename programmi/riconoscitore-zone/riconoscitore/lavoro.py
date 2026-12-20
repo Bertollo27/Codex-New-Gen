@@ -1,0 +1,224 @@
+"""Un lavoro del riconoscitore: le foto di un modello preparate dal Banco → zone per ogni triangolo.
+
+Cartella di un lavoro (la prepara il Banco, `<cartella del modello>/_zone/<chiave>/`):
+  info.json        {"LATO": 1024, "angoli": [0, 45, ...], "nfacce": N, "chiave": "...", "modello": "...",
+                    "viste": [{"nome": "mano_S_1", "peso": 2, "cerca": ["ZON-0002"], "lato": 512}]}   ← «viste» è facoltativo
+  col_<vista>.png  foto a colori
+  id_<vista>.bin   numeri di faccia, uint32 per pixel (0 = sfondo, i+1 = triangolo i della base)
+
+Metodo validato su Ivorae (thread del Banco, 20/12/2026), con le correzioni decise lì:
+  1. per ogni foto OWLv2 cerca le parole delle famiglie e dà riquadri con punteggio;
+  2. SAM ritaglia ogni riquadro; dove due zone si sovrappongono vince la più piccola (è la più precisa);
+  3. ogni triangolo prende i voti delle foto in cui si vede (peso della foto), e vince la famiglia più votata;
+     una famiglia con «quota» (la pelle) vince già con quella parte dei voti;
+  4. un pixel che nessuna zona copre NON vota (prima votava «vestito»): se un triangolo visto non ha voti è «non so»;
+  5. le voci «piccole» (mani, piedi, viso, collo) usano una soglia più bassa.
+"""
+import json
+import os
+import time
+
+import numpy as np
+from PIL import Image
+
+NON_VISTO = 0
+NON_SO = 1
+PRIMA_FAMIGLIA = 2  # lab = PRIMA_FAMIGLIA + indice della famiglia
+
+
+def leggi_famiglie(percorso):
+    with open(percorso, encoding='utf-8') as f:
+        d = json.load(f)
+    voci = []
+    for fi, fam in enumerate(d['famiglie']):
+        for v in fam['voci']:
+            voci.append({**v, 'famiglia': fi, 'piccola': bool(v.get('piccola'))})
+    codici = [v['codice'] for v in voci]
+    if len(set(codici)) != len(codici):
+        raise ValueError('famiglie.json: codici ZON ripetuti')
+    return d, voci
+
+
+def chiave_di(nome):
+    """Stessa regola del Banco (chiaveDi in app.js): minuscole, niente estensione, solo [a-z0-9_]."""
+    import re
+    s = re.sub(r'\.[a-z0-9]+$', '', (nome or 'modello').lower())
+    return re.sub(r'^_|_$', '', re.sub(r'[^a-z0-9]+', '_', s))
+
+
+def leggi_lavoro(cartella):
+    with open(os.path.join(cartella, 'info.json'), encoding='utf-8') as f:
+        info = json.load(f)
+    L = int(info.get('LATO', 1024))
+    if info.get('viste'):
+        viste = [{'nome': str(v['nome']), 'lato': int(v.get('lato', L)), 'peso': float(v.get('peso', 1)),
+                  'cerca': set(v['cerca']) if v.get('cerca') else None} for v in info['viste']]
+    else:
+        viste = [{'nome': str(a), 'lato': L, 'peso': 1.0, 'cerca': None} for a in info['angoli']]
+    # il .banco.json sta accanto al modello: <cartella del modello>/_zone/<chiave>/ → <cartella del modello>/<chiave>.banco.json
+    su = os.path.dirname(os.path.normpath(cartella))
+    nome_cartella = os.path.basename(os.path.normpath(cartella)) if os.path.basename(su) == '_zone' else None
+    chiave = info.get('chiave') or nome_cartella or chiave_di(info.get('modello') or os.path.basename(os.path.normpath(cartella)))
+    base = os.path.dirname(su) if os.path.basename(su) == '_zone' else su
+    banco = info.get('banco') or os.path.join(base, chiave + '.banco.json')
+    return {'cartella': cartella, 'info': info, 'viste': viste, 'nfacce': int(info['nfacce']), 'chiave': chiave,
+            'modello': info.get('modello'), 'banco': banco}
+
+
+def impronta(lav, famiglie_versione, versione):
+    """Cambia se cambiano le foto, le famiglie o il programma: serve alla serie per non rifare il lavoro già fatto."""
+    import hashlib
+    h = hashlib.sha1(f'{versione}|{famiglie_versione}'.encode())
+    for nome in sorted(os.listdir(lav['cartella'])):
+        if nome == 'info.json' or nome.startswith(('col_', 'id_')):
+            st = os.stat(os.path.join(lav['cartella'], nome))
+            h.update(f'{nome}|{st.st_size}|{int(st.st_mtime)}'.encode())
+    return h.hexdigest()[:16]
+
+
+def carica_vista(cartella, v):
+    col = Image.open(os.path.join(cartella, f'col_{v["nome"]}.png')).convert('RGB')
+    L = v['lato']
+    ID = np.fromfile(os.path.join(cartella, f'id_{v["nome"]}.bin'), dtype=np.uint32)
+    if ID.size != L * L:
+        raise ValueError(f'id_{v["nome"]}.bin: {ID.size} pixel, attesi {L}×{L}')
+    return col, ID.reshape(L, L)
+
+
+def inquadra(ID, margine=1.08):
+    """Quadrato attorno al modello nella foto (come il validato): il riconoscitore lavora su un ritaglio 960×960."""
+    ys, xs = np.nonzero(ID)
+    if ys.size == 0:
+        return None
+    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    lato = max(8, int(max(y1 - y0, x1 - x0) * margine))
+    cy, cx = (y0 + y1) // 2, (x0 + x1) // 2
+    return (int(cx - lato // 2), int(cy - lato // 2), int(cx - lato // 2 + lato), int(cy - lato // 2 + lato)), lato
+
+
+def rileva_vista(motore, col, ID, voci, soglia, soglia_piccole, cerca=None, lato_lavoro=960):
+    """Zone trovate in una foto: [(indice voce, punteggio, riquadro in pixel della foto, maschera L×L)]."""
+    L = ID.shape[0]
+    q = inquadra(ID)
+    if q is None:
+        return []
+    bx, lato = q
+    usate = [i for i, v in enumerate(voci) if cerca is None or v['codice'] in cerca]
+    if not usate:
+        return []
+    crop = col.crop(bx).resize((lato_lavoro, lato_lavoro), Image.BICUBIC)
+    trovate = motore.trova(crop, [voci[i]['parola'] for i in usate], min(soglia, soglia_piccole))
+    det = []
+    for k, punti, box in trovate:
+        i = usate[k]
+        if punti >= (soglia_piccole if voci[i]['piccola'] else soglia):
+            det.append((i, float(punti), [float(x) for x in box]))
+    det.sort(key=lambda d: -d[1])
+    if not det:
+        return []
+    maschere = motore.ritaglia(crop, [d[2] for d in det])
+    sc = lato / lato_lavoro
+    out = []
+    for (i, punti, box), m in zip(det, maschere):
+        mm = np.array(Image.fromarray(m.astype(np.uint8) * 255).resize((lato, lato), Image.NEAREST)) > 127
+        full = np.zeros((L, L), bool)
+        X0, Y0 = bx[0], bx[1]
+        sx0, sy0 = max(0, -X0), max(0, -Y0)
+        ex, ey = min(lato, L - X0), min(lato, L - Y0)
+        if ex > sx0 and ey > sy0:
+            full[Y0 + sy0:Y0 + ey, X0 + sx0:X0 + ex] = mm[sy0:ey, sx0:ex]
+        rq = [round(v * sc + o) for v, o in zip(box, (X0, Y0, X0, Y0))]
+        out.append((i, round(punti, 3), rq, full))
+    return out
+
+
+def voti_vista(ID, zone, nvoci):
+    """Per ogni pixel la zona più piccola che lo copre; restituisce (indici faccia, indice voce) dei pixel coperti."""
+    L = ID.shape[0]
+    area = np.full((L, L), np.inf)
+    voce = np.full((L, L), -1, np.int32)
+    for i, _p, _r, m in zone:
+        ar = m.sum()
+        if ar == 0:
+            continue
+        meglio = m & (ar < area)
+        area[meglio] = ar
+        voce[meglio] = i
+    vis = ID > 0
+    cop = vis & (voce >= 0)
+    return ID[vis].astype(np.int64), ID[cop].astype(np.int64), voce[cop]
+
+
+def decidi(voti_fam, viste_faccia, famiglie):
+    """voti_fam: (nfam, N+1) pesi; viste_faccia: (N+1) quante foto vedono la faccia. → lab uint8 per faccia 1..N."""
+    tot = voti_fam.sum(axis=0)
+    lab = np.full(voti_fam.shape[1], NON_SO, np.uint8)
+    lab[viste_faccia == 0] = NON_VISTO
+    con_voti = (tot > 0) & (viste_faccia > 0)
+    migliore = np.argmax(voti_fam, axis=0)
+    lab[con_voti] = PRIMA_FAMIGLIA + migliore[con_voti]
+    # famiglie con quota, in ordine: vincono già con quella parte dei voti
+    for fi in reversed(range(len(famiglie))):
+        q = famiglie[fi].get('quota')
+        if q is None:
+            continue
+        ok = con_voti & (voti_fam[fi] > 0) & (voti_fam[fi] >= q * tot)
+        lab[ok] = PRIMA_FAMIGLIA + fi
+    return lab[1:]
+
+
+def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=print):
+    t0 = time.time()
+    N = lav['nfacce']
+    famiglie = fam_doc['famiglie']
+    nf = len(famiglie)
+    voti_fam = np.zeros((nf, N + 1), np.float64)
+    voti_voce = np.zeros((len(voci), N + 1), np.float32)
+    viste_faccia = np.zeros(N + 1, np.int32)
+    fam_di = np.array([v['famiglia'] for v in voci], np.int64)
+    rapporto = []
+    for v in lav['viste']:
+        col, ID = carica_vista(lav['cartella'], v)
+        if ID.max() > N:
+            raise ValueError(f'vista {v["nome"]}: numero di faccia {int(ID.max())} oltre nfacce {N}')
+        zone = rileva_vista(motore, col, ID, voci, impostazioni['soglia'], impostazioni['soglia_piccole'], v['cerca'])
+        facce_viste, facce, vv = voti_vista(ID, zone, len(voci))
+        np.add.at(viste_faccia, np.unique(facce_viste), 1)
+        np.add.at(voti_fam, (fam_di[vv], facce), v['peso'])
+        np.add.at(voti_voce, (vv, facce), v['peso'])
+        rapporto.append({'vista': v['nome'], 'peso': v['peso'],
+                         'trovate': [{'codice': voci[i]['codice'], 'punteggio': p, 'riquadro': r} for i, p, r, _m in zone]})
+        if anteprime:
+            salva_anteprima(lav['cartella'], v['nome'], col, ID, zone, voci, len(famiglie))
+        avviso(f'  vista {v["nome"]}: {len(zone)} zone')
+    lab = decidi(voti_fam, viste_faccia, famiglie)
+    voce = (np.argmax(voti_voce, axis=0) + 1).astype(np.uint16)
+    voce[voti_voce.sum(axis=0) == 0] = 0
+    conta = {'non_viste': int((lab == NON_VISTO).sum()), 'non_so': int((lab == NON_SO).sum())}
+    for fi, fam in enumerate(famiglie):
+        conta[fam['codice']] = int((lab == PRIMA_FAMIGLIA + fi).sum())
+    return {'lab': lab, 'voce': voce[1:], 'conta': conta, 'viste': rapporto, 'secondi': round(time.time() - t0, 1)}
+
+
+COLORI = [(255, 40, 60), (40, 90, 255), (40, 200, 90), (240, 180, 30), (170, 60, 220), (30, 200, 210)]
+
+
+def salva_anteprima(cartella, nome, col, ID, zone, voci, nfam):
+    """vot_<vista>.png: ogni pixel colorato con la famiglia della zona che lo copre (rosso pelle, blu vestito…), grigio = non so."""
+    im = np.array(col).astype(float)
+    L = ID.shape[0]
+    area = np.full((L, L), np.inf)
+    fam = np.full((L, L), -1, np.int32)
+    for i, _p, _r, m in zone:
+        ar = m.sum()
+        if ar:
+            meglio = m & (ar < area)
+            area[meglio] = ar
+            fam[meglio] = voci[i]['famiglia']
+    vis = ID > 0
+    for fi in range(nfam):
+        sel = vis & (fam == fi)
+        im[sel] = im[sel] * 0.45 + np.array(COLORI[fi % len(COLORI)]) * 0.55
+    sel = vis & (fam < 0)
+    im[sel] = im[sel] * 0.5 + 128 * 0.5
+    Image.fromarray(im.astype(np.uint8)).save(os.path.join(cartella, f'vot_{nome}.png'))

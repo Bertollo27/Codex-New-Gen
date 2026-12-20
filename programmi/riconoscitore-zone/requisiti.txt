@@ -1,0 +1,5 @@
+# Oltre a torch e torchvision (CUDA, dall'indice di PyTorch: li mette installa.ps1).
+# Versioni esatte provate sul PC di prova (GTX 1060, 20/12/2026): torch 2.14.1+cu126, torchvision 0.29.1+cu126.
+transformers==5.27.1
+pillow==13.0.0
+numpy==2.4.6

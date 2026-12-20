@@ -62,7 +62,7 @@ Un manifesto vero: `installazione/moduli/SIS-0003.json` (FFmpeg, consegna `scari
 
 ## Dove si usa oggi
 
-Nel repository: `installazione/` (programmi di sistema lanciati dal back).
+Nel repository: `installazione/` (programmi lanciati dal back) e `programmi/` (programmi residenti, `modulo.json` proprio).
 
 Fuori dal repository, il primo ambiente con i manifesti è `D:\NG-3D`, l'ambiente della filiera 3D e animazioni sul pc2
 (guida in `D:\NG-3D\LEGGIMI.md`).

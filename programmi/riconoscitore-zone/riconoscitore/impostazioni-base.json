@@ -1,0 +1,11 @@
+{
+  "spiegazione": "Valori di base. Per cambiarli si scrive solo la voce da cambiare in impostazioni.json nella cartella d'installazione: gli aggiornamenti non lo toccano mai.",
+  "porta": 4520,
+  "dispositivo": "auto",
+  "soglia": 0.12,
+  "soglia_piccole": 0.08,
+  "libera_dopo_min": 5,
+  "controlla_ogni_s": 20,
+  "cartelle": [],
+  "anteprime": true
+}
