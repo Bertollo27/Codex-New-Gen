@@ -100,6 +100,23 @@ class Motore:
             out.extend(M)
         return out
 
+    def ritaglia_punti(self, immagine, punti):
+        """SAM con un punto positivo per oggetto: (maschere [k, 3, alto, largo] bool, punteggi iou [k, 3])."""
+        import numpy as np
+        import torch
+        m = self.m
+        self.ultimo_uso = time.time()
+        Ms, Ss = [], []
+        for i in range(0, len(punti), 8):
+            with torch.no_grad():
+                si = m['sp'](immagine, input_points=[[[p] for p in punti[i:i + 8]]], return_tensors='pt').to(self.dispositivo)
+                so = m['sm'](**si, multimask_output=True)
+                M = m['sp'].image_processor.post_process_masks(
+                    so.pred_masks.cpu(), si['original_sizes'].cpu(), si['reshaped_input_sizes'].cpu())[0].numpy()
+            Ms.append(M)
+            Ss.append(so.iou_scores[0].float().cpu().numpy())
+        return np.concatenate(Ms), np.concatenate(Ss)
+
 
 def memoria_esaurita(e):
     return 'out of memory' in str(e).lower() or type(e).__name__ == 'OutOfMemoryError'
