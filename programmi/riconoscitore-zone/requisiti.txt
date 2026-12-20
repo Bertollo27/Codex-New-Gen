@@ -1,0 +1,5 @@
+# Oltre a torch e torchvision (CUDA, dall'indice di PyTorch: li mette installa.ps1).
+# Versioni esatte: si fissano su quelle provate sul pc2 con la GTX 1060.
+transformers==4.57.3
+pillow==11.3.0
+numpy==2.2.6

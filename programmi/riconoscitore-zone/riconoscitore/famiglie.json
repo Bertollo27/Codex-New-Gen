@@ -1,0 +1,35 @@
+{
+  "spiegazione": "Parole che il riconoscitore cerca nelle foto, a famiglie. Ogni voce ha un codice fisso ZON-nnnn che non cambia se si rinomina la parola o si sposta la voce. «piccola» = parte piccola nella foto (mani, piedi, viso): usa la soglia più bassa. «quota» della famiglia: basta questa parte dei voti di un triangolo perché vinca la famiglia (le parti piccole si vedono da poche foto). Prima versione: le parole validate su Ivorae (thread del Banco, 20/12/2026).",
+  "versione": 1,
+  "famiglie": [
+    {
+      "codice": "pelle",
+      "nome": "Pelle",
+      "quota": 0.35,
+      "voci": [
+        { "codice": "ZON-0001", "nome": "braccio nudo", "parola": "a bare arm" },
+        { "codice": "ZON-0002", "nome": "mano", "parola": "a bare hand", "piccola": true },
+        { "codice": "ZON-0003", "nome": "pelle", "parola": "bare skin" },
+        { "codice": "ZON-0004", "nome": "spalla nuda", "parola": "a bare shoulder" },
+        { "codice": "ZON-0005", "nome": "piede nudo", "parola": "a bare foot", "piccola": true },
+        { "codice": "ZON-0006", "nome": "viso", "parola": "a human face", "piccola": true },
+        { "codice": "ZON-0007", "nome": "collo nudo", "parola": "a bare neck", "piccola": true },
+        { "codice": "ZON-0008", "nome": "gamba nuda", "parola": "a bare leg" }
+      ]
+    },
+    {
+      "codice": "vestito",
+      "nome": "Vestito",
+      "voci": [
+        { "codice": "ZON-0101", "nome": "abito", "parola": "a dress" },
+        { "codice": "ZON-0102", "nome": "mantello", "parola": "a cloak" },
+        { "codice": "ZON-0103", "nome": "cappuccio", "parola": "a hood" },
+        { "codice": "ZON-0104", "nome": "velo", "parola": "a veil" },
+        { "codice": "ZON-0105", "nome": "corona", "parola": "a crown" },
+        { "codice": "ZON-0106", "nome": "manica lunga", "parola": "a long sleeve" },
+        { "codice": "ZON-0107", "nome": "gonna", "parola": "a skirt" },
+        { "codice": "ZON-0108", "nome": "drappeggio", "parola": "draped fabric" }
+      ]
+    }
+  ]
+}

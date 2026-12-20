@@ -1,0 +1,166 @@
+"""Prove senza modelli veri (un motore finto al posto di OWLv2 e SAM): voto, «non so», soglie, .banco.json, serie.
+Si lanciano con:  python -m unittest discover -s programmi/riconoscitore-zone/prove
+"""
+import base64
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from riconoscitore import banco, lavoro  # noqa: E402
+from riconoscitore.servizio import Riconoscitore, trova_lavori  # noqa: E402
+
+FAM = os.path.join(os.path.dirname(__file__), '..', 'riconoscitore', 'famiglie.json')
+L = 64
+
+
+class MotoreFinto:
+    """Trova «mano» (punteggio 0,10: solo sopra la soglia delle parti piccole) nella metà sinistra e «abito» in alto a destra."""
+    dispositivo = 'finto'
+
+    def __init__(self):
+        self.chiamate = 0
+
+    def carica(self, *_a):
+        pass
+
+    def libera(self):
+        pass
+
+    def libera_se_fermo(self, _m):
+        pass
+
+    def trova(self, im, parole, soglia):
+        self.chiamate += 1
+        w = im.width
+        out = []
+        if 'a bare hand' in parole:
+            out.append((parole.index('a bare hand'), 0.10, [0, 0, w / 2, w]))
+        if 'a dress' in parole:
+            out.append((parole.index('a dress'), 0.30, [w * 0.55, 0, w, w / 2]))
+        return [o for o in out if o[1] >= soglia]
+
+    def ritaglia(self, im, riquadri):
+        out = []
+        for x0, y0, x1, y1 in riquadri:
+            m = np.zeros((im.height, im.width), bool)
+            m[int(y0):int(y1), int(x0):int(x1)] = True
+            out.append(m)
+        return out
+
+
+def prepara(base, chiave='prova', angoli=('0', '90')):
+    """Un modello di 4 triangoli che riempiono la foto a quadranti: 1 alto-sx, 2 alto-dx, 3 basso-sx, 4 basso-dx."""
+    cart = os.path.join(base, '_zone', chiave)
+    os.makedirs(cart)
+    ID = np.zeros((L, L), np.uint32)
+    h = L // 2
+    ID[:h, :h], ID[:h, h:], ID[h:, :h], ID[h:, h:] = 1, 2, 3, 4
+    for a in angoli:
+        Image.new('RGB', (L, L), (150, 150, 150)).save(os.path.join(cart, f'col_{a}.png'))
+        ID.tofile(os.path.join(cart, f'id_{a}.bin'))
+    with open(os.path.join(cart, 'info.json'), 'w') as f:
+        json.dump({'LATO': L, 'angoli': list(angoli), 'nfacce': 5, 'modello': 'Prova.glb'}, f)
+    return cart
+
+
+class Prove(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.r = os.path.join(self.tmp, 'installato')
+        os.makedirs(self.r)
+        os.environ['NG_RICONOSCITORE_RADICE'] = self.r
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_famiglie_codici_fissi_unici(self):
+        d, voci = lavoro.leggi_famiglie(FAM)
+        self.assertTrue(all(v['codice'].startswith('ZON-') for v in voci))
+        self.assertEqual(len({v['codice'] for v in voci}), len(voci))
+
+    def test_chiave_come_il_banco(self):
+        self.assertEqual(lavoro.chiave_di('IVORAE — The Faceless Queen.glb'), 'ivorae_the_faceless_queen')
+
+    def test_voto_non_so_e_soglia_piccole(self):
+        cart = prepara(self.tmp)
+        ric = Riconoscitore(motore=MotoreFinto())
+        esito = ric.fai(cart)
+        d = json.load(open(os.path.join(self.tmp, 'prova.banco.json')))
+        z = d['zone']
+        lab = np.frombuffer(base64.b64decode(z['lab']), np.uint8)
+        # 5 facce: 1 e 3 a sinistra = mano (pelle), 2 = abito (vestito), 4 coperta da nessuno = non so, 5 mai vista
+        self.assertEqual(lab.tolist(), [2, 3, 2, 1, 0])
+        self.assertEqual(z['legenda']['2'], 'pelle')
+        voce = np.frombuffer(base64.b64decode(z['voce']), '<u2')
+        nomi = [v['codice'] for v in z['famiglie']['voci']]
+        self.assertEqual(nomi[voce[0] - 1], 'ZON-0002')
+        self.assertEqual(esito['conta'], {'non_viste': 1, 'non_so': 1, 'pelle': 2, 'vestito': 1})
+        self.assertTrue(os.path.exists(os.path.join(cart, 'vot_0.png')))
+
+    def test_soglia_alta_per_le_piccole_toglie_la_mano(self):
+        cart = prepara(self.tmp)
+        with open(os.path.join(self.r, 'impostazioni.json'), 'w') as f:
+            json.dump({'soglia_piccole': 0.2}, f)
+        ric = Riconoscitore(motore=MotoreFinto())
+        ric.fai(cart)
+        z = banco.zone_salvate(os.path.join(self.tmp, 'prova.banco.json'))
+        self.assertEqual(np.frombuffer(base64.b64decode(z['lab']), np.uint8).tolist(), [1, 3, 1, 1, 0])
+
+    def test_quota_della_pelle(self):
+        fam, _v = lavoro.leggi_famiglie(FAM)
+        voti = np.array([[0, 1, 0], [0, 2, 3]], float)  # faccia 1: pelle 1 vestito 2 (33% < 35%) → vestito
+        voti[0, 1] = 1.1  # 1,1 / 3,1 = 35,5% → pelle
+        lab = lavoro.decidi(voti, np.array([0, 3, 3]), fam['famiglie'])
+        self.assertEqual(lab.tolist(), [2, 3])
+
+    def test_unisce_senza_toccare_le_altre_analisi(self):
+        cart = prepara(self.tmp, 'ivorae')
+        p = os.path.join(self.tmp, 'ivorae.banco.json')
+        json.dump({'formato': 'banco-analisi/1', 'chiave': 'ivorae', 'pattern': {'k': 8}}, open(p, 'w'))
+        Riconoscitore(motore=MotoreFinto()).fai(cart)
+        d = json.load(open(p))
+        self.assertEqual(d['pattern'], {'k': 8})
+        self.assertEqual(d['zone']['formato'], 'zone/1')
+
+    def test_rifiuta_banco_di_un_altro_modello(self):
+        cart = prepara(self.tmp, 'ivorae')
+        json.dump({'chiave': 'harley'}, open(os.path.join(self.tmp, 'ivorae.banco.json'), 'w'))
+        with self.assertRaises(ValueError):
+            Riconoscitore(motore=MotoreFinto()).fai(cart)
+
+    def test_viste_mirate_con_peso_e_parole(self):
+        cart = prepara(self.tmp, angoli=('0', 'mano_S'))
+        info = json.load(open(os.path.join(cart, 'info.json')))
+        info['viste'] = [{'nome': '0'}, {'nome': 'mano_S', 'peso': 3, 'cerca': ['ZON-0101']}]
+        json.dump(info, open(os.path.join(cart, 'info.json'), 'w'))
+        lav = lavoro.leggi_lavoro(cart)
+        self.assertEqual(lav['viste'][1]['peso'], 3.0)
+        z = Riconoscitore(motore=MotoreFinto()).fai(cart)
+        self.assertEqual(z['conta']['vestito'], 1)
+
+    def test_serie_salta_il_fatto_e_rifa_il_cambiato(self):
+        prepara(self.tmp, 'a')
+        prepara(self.tmp, 'b')
+        self.assertEqual(len(trova_lavori(self.tmp)), 2)
+        m = MotoreFinto()
+        ric = Riconoscitore(motore=m)
+        self.assertEqual(len(ric.serie(self.tmp)), 2)
+        while not ric.coda.empty():
+            c, _f = ric.coda.get()
+            ric.fai(c)
+            ric.in_coda.discard(c)
+        self.assertEqual(ric.serie(self.tmp), [])
+        info = os.path.join(self.tmp, '_zone', 'a', 'info.json')
+        os.utime(info, (os.path.getmtime(info) + 10,) * 2)
+        self.assertEqual(len(ric.serie(self.tmp)), 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

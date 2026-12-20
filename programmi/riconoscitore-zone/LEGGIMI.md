@@ -1,0 +1,75 @@
+# Riconoscitore di zone dei modelli 3D
+
+Programma residente e autonomo che dice, per ogni triangolo di un modello 3D, a quale zona appartiene (pelle,
+vestito, e le famiglie che verranno: materiali, armature…). Lavora per il Banco di Dissezione: il Banco prepara le
+foto del modello, il riconoscitore le guarda e scrive il risultato nel `.banco.json` accanto al modello, che il Banco
+rilegge. Nato e validato su Ivorae nel thread del Banco (20/12/2026).
+
+## Come lavora
+
+1. Il Banco fa le foto del modello (8 attorno, più quelle mirate dalla bambola, per esempio sulle mani) e, per ogni
+   foto, la stessa foto «a numeri di faccia»: ogni pixel dice quale triangolo si vede lì.
+2. Su ogni foto **OWLv2** cerca le parole di `riconoscitore/famiglie.json` e dà riquadri con punteggio.
+3. **SAM** ritaglia ogni riquadro; dove due zone si sovrappongono vince la più piccola.
+4. Ogni triangolo prende i voti delle foto in cui si vede (una foto mirata può pesare di più) e vince la famiglia
+   più votata. La pelle vince già col 35% dei voti, perché le parti piccole si vedono da poche foto.
+5. Un pixel che nessuna zona copre **non vota**: un triangolo visto ma senza voti resta «non so», non diventa
+   «vestito». Le parti piccole (mani, piedi, viso, collo) hanno una soglia più bassa.
+
+Modelli e librerie hanno licenze libere anche per la vendita: OWLv2 e SAM Apache 2.0, PyTorch BSD.
+
+## Cartella di un lavoro (la prepara il Banco)
+
+```
+<cartella del modello>\
+  IVORAE — The Faceless Queen.glb
+  ivorae_the_faceless_queen.banco.json     ← il riconoscitore aggiunge la voce «zone»
+  _zone\ivorae_the_faceless_queen\
+    info.json        {"LATO":1024, "angoli":[0,45,…], "nfacce":N, "modello":"…"}
+                     facoltativo "viste":[{"nome":"mano_S_1","peso":2,"cerca":["ZON-0002"],"lato":512}]
+    col_<vista>.png  foto a colori
+    id_<vista>.bin   numeri di faccia, uint32 per pixel (0 sfondo, i+1 = triangolo i)
+    vot_<vista>.png  ← anteprima scritta dal riconoscitore (rosso pelle, blu vestito, grigio non so)
+```
+
+La voce `zone` del `.banco.json` (formato `zone/1`): `lab` in base64, un byte per triangolo nell'ordine della base
+(0 non visto, 1 non so, 2 pelle, 3 vestito: la `legenda` lo dice), `voce` in base64 (uint16, la parola più votata,
+indice +1 in `famiglie.voci`), `conta`, le zone trovate in ogni vista e l'`impronta` che evita di rifare un lavoro
+già fatto. Le altre analisi del file non si toccano.
+
+## Installare e aggiornare (pc del master, Windows)
+
+Dalla cartella del Codex, in PowerShell:
+
+```
+powershell -ExecutionPolicy Bypass -File "<cartella del Codex>\programmi\riconoscitore-zone\installa.ps1" -Cartelle "<cartella dei modelli>"
+```
+
+Lo stesso comando fa anche gli aggiornamenti: rifà l'ambiente Python solo se `requisiti.txt` è cambiato, scarica i
+modelli solo se mancano, ricopia il codice, non tocca `impostazioni.json` e riaccende il programma. Si installa in
+`D:\NG-3D\programmi\riconoscitore-zone` (si cambia con `-Radice`):
+
+```
+venv\            Python con PyTorch per la scheda video
+modelli\         OWLv2 e SAM (circa 1 GB), il programma lavora senza rete
+programma\       il codice, ricopiato a ogni aggiornamento
+impostazioni.json  le voci cambiate dal master (porta, dispositivo, soglie, cartelle da guardare)
+registro\riconoscitore.log
+PAUSA            (se c'è il file, il programma non lavora e libera la scheda video)
+```
+
+## Uso
+
+Acceso da solo all'accesso a Windows (attività «NG Riconoscitore zone», senza finestre). Ogni 20 secondi guarda le
+`cartelle` delle impostazioni e fa da solo i lavori nuovi o cambiati, uno alla volta. Libera la scheda video dopo 5
+minuti senza lavori; se la memoria video non basta (Forge acceso) rifà quel lavoro sul processore.
+
+Da questo PC soltanto, `http://127.0.0.1:4520`: `GET /stato`, `POST /lavoro {"cartella":…}`,
+`POST /serie {"cartella":…, "forza":false}`, `POST /pausa {"pausa":true}`.
+
+A mano, dalla cartella `programma` con `..\venv\Scripts\python.exe -m riconoscitore`:
+`lavoro <cartella>`, `serie <cartella> [--forza]`, `verifica`.
+
+## Prove
+
+`python -m unittest discover -s programmi/riconoscitore-zone/prove` (motore finto, niente modelli né scheda video).
