@@ -6,9 +6,9 @@ schermate di NG**, **rispettare le scelte già prese sui tool**, interfaccia rio
 fase** e mettendo le cose dove aiutano quel passo.
 **Demo di riferimento**: Banco di Dissezione, schermata «0 · Punti» (https://claude.ai/artifact/CjZi3vmSsmQ3AQzGeu5JCP).
 **Dove**: distretto Mondo 3D, cantiere `creature` (passi F5 «Manichino UAL», F20 «Scheda della creatura»); fuori dal core.
-**Stato**: passo 6, pagina con simulazioni (scelta di Nico, card 19/12 23:46). Fatte le fasi 1 Modello e 2 Scheletro
-(pagina `Accoppiamento.tsx`, simulazione `client/src/simulazioni/accoppiamento.ts`, prove `test/accoppiamento-simulazione.test.ts`);
-le fasi 3-6 si accendono una alla volta. Lo scheletro dalle foto è «da collegare» (MediaPipe nel processo vero): oggi si
+**Stato**: passo 6, pagina con simulazioni (scelta di Nico, card 19/12 23:46). Fatte le fasi 1 Modello, 2 Scheletro e 3 Mani
+(pagina `Accoppiamento.tsx`, simulazione `client/src/simulazioni/accoppiamento.ts`, prove `test/accoppiamento-simulazione.test.ts`
+e `test/accoppiamento-mani.test.ts`); le fasi 4-6 si accendono una alla volta. Lo scheletro dalle foto è «da collegare» (MediaPipe nel processo vero): oggi si
 apre il file dello scheletro (dalle foto o salvato dal Banco) o si mettono i punti a mano.
 
 ## Cosa entra (solo ciò che Nico ha già approvato nella demo)
@@ -72,7 +72,14 @@ esterno dal centralino col suo manifesto.
 2. ✓ Fase 1 Modello: .glb/.gltf con i dati dentro, nodi e trasformazioni, metri (>20 m = cm), argilla.
 3. ✓ Fase 2 Scheletro: sagoma ◆, clic a metà spessore o in superficie, maniglia, cursori ±20 cm, ⊙ al centro (C),
    radiografia a 3 fette con zoom, 👁 lungo l'osso, salva ufficiale + bozza automatica, esporta.
-4. Fase 3 Mani: punti, dita a 3 falangi coi limiti AAOS, pollice di traverso (Banco v 1797718991-ef4f).
+4. ✓ Fase 3 Mani: 21 punti per mano (palmo; nocca, 2° e 3° giunto, punta per dito). «✋ Mano» stima i punti che mancano
+   dalla MANO TIPO (proporzioni anatomiche medie nostre, H = 0,74 dell'avambraccio) orientata sulla mano del modello oltre
+   il polso (baricentro e spessore più sottile), punte agganciate al modello, palmo girato se le punte cadono sul dorso;
+   e ritaglia la vista sulla mano. Messi nocca e punta, i giunti stimati si piegano da soli nella piega più naturale dentro
+   i limiti AAOS (3° = 2/3 del 2°); un giunto spostato a mano comanda; pollice libero (Banco v 1797727322-350f). ⊙ = centro
+   dello spessore dorso-palmo, punta del dito = superficie. Zoom radiografia 6/10/16 cm. Salvate con lo scheletro ufficiale
+   (firma dei punti: un ritocco dopo il salvataggio chiede di salvare di nuovo). La mano della bambola RIF-0001 arriva con
+   la fase 4.
 5. Fase 4 Bambola: RIF-0001/RIF-0002 v2 dai riferimenti, comparativa, catena tarata, grossezza, regola delle coppie.
 6. Fase 5 Pelle: pelle MakeHuman (CC0) con cursori e ricette, «Adatta coi cursori».
 7. Fase 6 Strati: mappa con segno dalla pelle, % per strato e per pezzo.

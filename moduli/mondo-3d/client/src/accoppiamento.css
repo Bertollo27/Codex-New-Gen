@@ -35,6 +35,11 @@
 .ac-p rect { fill: #ff4d6d; stroke: #fff3d6; stroke-width: 2; }
 .ac-ritoccato rect { fill: #ffd166; }
 .ac-scelto rect { fill: #ff2bd6; stroke-width: 4; }
+.ac-stimato rect { fill: #f3b2bf; stroke-dasharray: 3 2; }
+.ac-mano { display: grid; gap: 4px; margin: 6px 0; }
+.ac-mano > button { justify-self: start; }
+.ac-sagoma-mano { max-height: 30vh; }
+.ac-sagoma-mano .ac-osso { stroke-width: 3; }
 .ac-manca rect { fill: transparent; stroke: var(--tenue); stroke-dasharray: 4 3; }
 .ac-p:hover rect { stroke: var(--oro); stroke-width: 4; }
 

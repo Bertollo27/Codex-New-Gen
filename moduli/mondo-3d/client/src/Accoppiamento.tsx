@@ -58,6 +58,7 @@ export function Accoppiamento({ chiudi }: { chiudi: () => void }) {
   // il visore segue lo stato
   useEffect(() => { vista.current?.scheletroDa(sk, scelto, conScheletro) }, [sk, scelto, conScheletro])
   useEffect(() => { vista.current?.velo(velato) }, [velato])
+  useEffect(() => { vista.current?.taglioDa(st?.taglio ?? null) }, [st?.taglio])
   useEffect(() => { vista.current?.noteDa(verifica ? (st?.note ?? []).map((n) => n.xyz) : []) }, [verifica, st?.note])
   useEffect(() => { vista.current?.scegliVista(verifica && verifica !== 'libera' ? verifica : 'libera') }, [verifica])
 
@@ -72,7 +73,7 @@ export function Accoppiamento({ chiudi }: { chiudi: () => void }) {
   // gesti del visore
   const clic = useCallback(async (r: Raggio) => {
     if (notaModo) { const p = await chiedi<Terna | null>('mondo3d.accoppia.colpo', r); if (p) setNotaPunto(p); return }
-    if (!scelto || fase !== 'scheletro') return
+    if (!scelto || (fase !== 'scheletro' && fase !== 'mani')) return
     aggiorna(await chiedi<StatoAccoppiamento>('mondo3d.accoppia.punto.dalRaggio', { punto: scelto, ...r }))
   }, [notaModo, scelto, fase, chiedi, aggiorna])
   const maniglia = useCallback(async (xyz: Terna, fine: boolean) => {
@@ -213,6 +214,38 @@ function Sinistra({ fase, st, sagoma, scelto, scegli, apriModello, apriScheletro
 }) {
   const [filtro, setFiltro] = useState<'punti' | 'pezzi'>('punti')
   const m = st?.modello, sk = st?.scheletro
+  if (fase === 'mani' && sk) return (
+    <>
+      <h2>3 · Mani</h2>
+      <p className="pz-quieto">✋ apre la mano: i punti che mancano si stimano dall'avambraccio e la vista si ritaglia sulla mano. Metti nocche e punte: il 2° e il 3° giunto si piegano da soli dentro i limiti delle dita; un giunto spostato a mano comanda.</p>
+      {sagoma?.mani.map((mn) => (
+        <div key={mn.lato} className="ac-mano">
+          <button type="button" aria-pressed={st?.taglio?.lato === mn.lato} onClick={() => void fai('mondo3d.accoppia.mano.apri', { lato: mn.lato })}
+            title="Stima i punti che mancano e ritaglia la vista sulla mano">✋ {mn.nome}</button>
+          <svg className="ac-sagoma ac-sagoma-mano" viewBox={`0 0 ${mn.w} ${mn.h}`} role="group" aria-label={`${mn.nome}: scegli un punto`}>
+            {mn.linee.map(([a, b]) => mn.punti[a] && mn.punti[b] && (
+              <line key={a + b} x1={mn.punti[a][0]} y1={mn.punti[a][1]} x2={mn.punti[b][0]} y2={mn.punti[b][1]} className="ac-osso" />
+            ))}
+            {Object.entries(mn.punti).filter(([k]) => !k.startsWith('polso')).map(([k, [x, y]]) => {
+              const p = sk.punti[k], stato = !p ? 'manca' : k === scelto ? 'scelto' : p.ritoccato ? 'ritoccato' : p.stimato ? 'stimato' : 'ok', r = k.startsWith('palmo') ? 9 : 6
+              return (
+                <g key={k} className={`ac-p ac-${stato}`} onClick={() => scegli(k === scelto ? null : k)} role="button" aria-label={sk.nomi[k] ?? k}>
+                  <title>{(sk.nomi[k] ?? k) + (!p ? ' · da mettere (✋)' : p.ritoccato ? ' · messo da te' : p.stimato ? ' · stimato' : '')}</title>
+                  <rect x={x - r} y={y - r} width={2 * r} height={2 * r} transform={`rotate(45 ${x} ${y})`} />
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+      ))}
+      <p className="pz-quieto">Viste dal palmo, dita in su. Chiaro = stimato, giallo = messo da te, tratteggiato = da stimare con ✋.</p>
+      {st?.taglio && <button type="button" onClick={() => void fai('mondo3d.accoppia.mano.togliTaglio')} title="Si rivede tutto il modello">✂ Togli il ritaglio</button>}
+      <div className="pz-gruppo-pulsanti">
+        <button type="button" className="pz-primario" disabled={sk.mancano.length > 0} onClick={() => void fai('mondo3d.accoppia.scheletro.salva')} title="Salva lo scheletro ufficiale con le mani">💾 Salva con le mani</button>
+        <button type="button" onClick={esporta} title="Lo scheletro come file .json">Esporta</button>
+      </div>
+    </>
+  )
   if (fase === 'modello' || !m) return (
     <>
       <h2>1 · Modello</h2>

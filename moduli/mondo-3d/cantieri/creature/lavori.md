@@ -11,7 +11,7 @@ Chi sta facendo cosa nel cantiere (CA6). Le decisioni di Nico e le regole del ca
 | Ordinare la libreria 3D di NG su D (sul pc2) | F5, F6, F7, F21 | limiti dei giunti fatti, burattino approvato nel metodo |
 | Creare una libreria 3D coerente di creature (sul pc2) | F8, F20, F32, F36 | studio del viso, fonte per le bestie |
 | Progettare le BM costruite in 3D | F41 | fermo dopo l'ok alla camera per livello |
-| Portare l'editor di accoppiamento del manichino allo stadio successivo | F5, F20 | pagina «Accoppiamento» con simulazioni: fasi 1-2 (modello, scheletro) da provare; poi mani, bambola, pelle, strati (`specs/015-accoppiamento-manichino/`) |
+| Portare l'editor di accoppiamento del manichino allo stadio successivo | F5, F20 | pagina «Accoppiamento» con simulazioni: fasi 1-3 (modello, scheletro, mani) da provare; poi bambola, pelle, strati (`specs/015-accoppiamento-manichino/`) |
 | nessuno | F29 | di massima: le figure arrivano dalle recite (distretto Mondo vivo) |
 
 ## Riguarda questo cantiere
