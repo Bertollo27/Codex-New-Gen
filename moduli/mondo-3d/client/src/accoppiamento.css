@@ -1,0 +1,48 @@
+/* PAGINA «ACCOPPIAMENTO»: stesso tema scuro Cornici RPG delle pagine nuove del Mondo 3D (pezzi.css, classe .pz);
+   qui solo la disposizione per fasi: filo rosso in alto, sinistra si sceglie, centro il visore, destra si corregge. */
+.ac { overflow: hidden; }
+.ac-filo { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--pan2); border-bottom: 1px solid var(--linea); flex-wrap: wrap; }
+.ac-fase { display: flex; align-items: center; gap: 6px; }
+.ac-numero { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--linea); font-size: 12px; }
+.pz .ac-fatta .ac-numero { background: var(--v-ok); border-color: var(--v-ok); color: #fff; }
+.pz .ac-in-corso .ac-numero { border-color: var(--oro); color: var(--oro); }
+.pz .ac-fase[aria-current="true"] .ac-numero { background: var(--oro); color: #1a1411; }
+.ac-cosa { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-left: 12px; }
+.ac-passo { color: var(--tenue); font-size: 12px; }
+.ac-ok { color: #9fd3a6; }
+
+.ac-corpo { flex: 1; min-height: 0; display: grid; gap: 10px; padding: 10px; grid-template-columns: 250px minmax(0, 1fr) 400px; }
+.ac-corpo.ac-verifica { grid-template-columns: minmax(0, 1fr) 320px; }
+.ac-sinistra, .ac-destra { min-height: 0; }
+.ac-centro { position: relative; min-height: 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+.ac-visore { position: absolute; inset: 0; }
+.ac-visore canvas { display: block; outline: none; }
+.ac-vuoto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tenue); pointer-events: none; padding: 24px; text-align: center; }
+.ac-occupato { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: var(--pan); border: 1px solid var(--oro); border-radius: 8px; padding: 6px 12px; }
+.ac-livelli { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; padding: 8px; font-size: 13px; }
+.ac-livelli label { display: flex; gap: 6px; align-items: center; }
+.ac-livelli button { padding: 0 6px; }
+.ac-viste { position: absolute; top: 10px; left: 10px; display: flex; gap: 4px; }
+.ac-nota { position: absolute; top: 52px; left: 10px; width: 300px; display: flex; flex-direction: column; gap: 6px; }
+
+.ac-misure { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 10px 0; }
+.ac-misure dt { color: var(--tenue); }
+.ac-misure dd { margin: 0; overflow-wrap: anywhere; }
+
+.ac-sagoma { width: 100%; max-height: 52vh; display: block; margin: 6px 0; }
+.ac-osso { stroke: #7a5a26; stroke-width: 4; }
+.ac-p { cursor: pointer; }
+.ac-p rect { fill: #ff4d6d; stroke: #fff3d6; stroke-width: 2; }
+.ac-ritoccato rect { fill: #ffd166; }
+.ac-scelto rect { fill: #ff2bd6; stroke-width: 4; }
+.ac-manca rect { fill: transparent; stroke: var(--tenue); stroke-dasharray: 4 3; }
+.ac-p:hover rect { stroke: var(--oro); stroke-width: 4; }
+
+.ac-cursore { display: grid; grid-template-columns: 64px 1fr 64px; gap: 6px; align-items: center; margin: 4px 0; }
+.ac-cursore output { text-align: right; font-variant-numeric: tabular-nums; }
+.ac-fette { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ac-fetta { margin: 0; }
+.ac-fetta figcaption { font-size: 12px; color: var(--tenue); }
+.ac-fetta canvas { width: 100%; aspect-ratio: 1; border-radius: 6px; cursor: move; touch-action: none; display: block; }
+.ac-note { padding-left: 18px; }
+.ac-note li { margin: 4px 0; }
