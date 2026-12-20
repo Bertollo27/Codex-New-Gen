@@ -1,0 +1,46 @@
+{
+  "name": "bottega-pittura",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bottega di pittura: tiene gli stili di pittura validati, li aggiunge o li toglie e li applica ai modelli 3D. Programma a sé per Windows.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "costruisci": "node costruisci.mjs",
+    "avvia": "node costruisci.mjs && electron .",
+    "installatore": "node costruisci.mjs && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "main": "dist/principale.js",
+  "build": {
+    "appId": "it.codexnewgen.bottega",
+    "productName": "Bottega di pittura",
+    "directories": {
+      "output": "installatore"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Bottega di pittura"
+    }
+  }
+}
