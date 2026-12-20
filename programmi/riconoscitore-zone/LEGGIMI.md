@@ -15,7 +15,8 @@ rilegge. Nato e validato su Ivorae nel thread del Banco (20/12/2026).
    più votata. La pelle vince già col 35% dei voti, perché le parti piccole si vedono da poche foto.
 5. Un pixel che nessuna zona copre **non vota**: un triangolo visto ma senza voti resta «non so», non diventa
    «vestito». Le parti piccole (mani, piedi, viso, collo) hanno una soglia più bassa.
-6. Se il Banco manda anche `facce.bin`, le isole di pelle piccole (sotto lo 0,5% della pelle) e staccate dalla più
+6. Se il Banco manda anche `facce.bin`, come nella sua pagina: 3 giri di maggioranza sui vicini per lati (una faccia
+   cambia se 2 dei 3 vicini sono d'accordo fra loro), poi le isole di pelle piccole (sotto lo 0,5% della pelle) e staccate dalla più
    grande diventano «non so» (prima i non visti si riempiono coi vicini, come fa il Banco, così non spezzano le isole). «Spalla nuda» è ritirata (ZON-0004): colorava di pelle busto e stoffa sulle spalle.
 
 Modelli e librerie hanno licenze libere anche per la vendita: OWLv2 e SAM Apache 2.0, PyTorch BSD.
