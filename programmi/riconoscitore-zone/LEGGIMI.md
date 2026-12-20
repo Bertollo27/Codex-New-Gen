@@ -16,7 +16,7 @@ rilegge. Nato e validato su Ivorae nel thread del Banco (20/12/2026).
 5. Un pixel che nessuna zona copre **non vota**: un triangolo visto ma senza voti resta «non so», non diventa
    «vestito». Le parti piccole (mani, piedi, viso, collo) hanno una soglia più bassa.
 6. Se il Banco manda anche `facce.bin`, le isole di pelle piccole (sotto lo 0,5% della pelle) e staccate dalla più
-   grande diventano «non so». «Spalla nuda» è ritirata (ZON-0004): colorava di pelle busto e stoffa sulle spalle.
+   grande diventano «non so» (prima i non visti si riempiono coi vicini, come fa il Banco, così non spezzano le isole). «Spalla nuda» è ritirata (ZON-0004): colorava di pelle busto e stoffa sulle spalle.
 
 Modelli e librerie hanno licenze libere anche per la vendita: OWLv2 e SAM Apache 2.0, PyTorch BSD.
 
@@ -32,7 +32,7 @@ Modelli e librerie hanno licenze libere anche per la vendita: OWLv2 e SAM Apache
     col_<vista>.png  foto a colori
     id_<vista>.bin   numeri di faccia, uint32 per pixel (0 sfondo, i+1 = triangolo i)
     facce.bin        facoltativo: uint32, 3 vertici saldati per triangolo (per le isole)
-    vot_<vista>.png  ← anteprima scritta dal riconoscitore (rosso pelle, blu vestito, grigio non so)
+    vot_<vista>.png  ← anteprima del risultato finale per triangolo (rosso pelle, blu vestito, grigio non so)
 ```
 
 La voce `zone` del `.banco.json` (formato `zone/1`): `lab` in base64, un byte per triangolo nell'ordine della base

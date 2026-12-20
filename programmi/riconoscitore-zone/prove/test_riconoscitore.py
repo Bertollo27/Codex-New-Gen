@@ -132,6 +132,14 @@ class Prove(unittest.TestCase):
         self.assertTrue((lab[:400] == 2).all() and lab[401] == 3)
         self.assertEqual(N, lab.size)
 
+    def test_i_non_visti_non_spezzano_le_isole(self):
+        fam, _v = lavoro.leggi_famiglie(FAM)
+        # striscia di 400: pelle con un buco di triangoli non visti ogni 10 → resta un'isola sola, niente tolto
+        facce = np.array([[i, i + 1, i + 2] for i in range(400)] + [[1000, 1001, 1002]], np.uint32)
+        lab = np.array([0 if i % 10 == 5 else 2 for i in range(400)] + [3], np.uint8)
+        self.assertEqual(lavoro.togli_isole(lab, facce, fam['famiglie']), 0)
+        self.assertEqual(int((lab == 0).sum()), 40)
+
     def test_spalla_nuda_ritirata(self):
         d, voci = lavoro.leggi_famiglie(FAM)
         self.assertNotIn('ZON-0004', [v['codice'] for v in voci])

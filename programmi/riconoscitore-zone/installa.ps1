@@ -51,10 +51,17 @@ Passo 'Codice del programma'
 if (Get-ScheduledTask -TaskName $Attivita -ErrorAction SilentlyContinue) { Stop-ScheduledTask -TaskName $Attivita }
 Get-CimInstance Win32_Process -Filter "Name='pythonw.exe' OR Name='python.exe'" | Where-Object { $_.CommandLine -like '*riconoscitore servizio*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 $Prog = Join-Path $Radice 'programma'
-if (Test-Path $Prog) { Remove-Item -Recurse -Force $Prog }
-New-Item -ItemType Directory -Force -Path $Prog | Out-Null
-Copy-Item -Recurse (Join-Path $Qui 'riconoscitore') $Prog
-Get-ChildItem $Prog -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+# il codice nuovo si prepara accanto e prende il posto del vecchio solo alla fine: se qualcosa va storto resta il vecchio
+$Nuovo = Join-Path $Radice 'programma-nuovo'
+if (Test-Path $Nuovo) { Remove-Item -Recurse -Force $Nuovo }
+New-Item -ItemType Directory -Force -Path $Nuovo | Out-Null
+Copy-Item -Recurse (Join-Path $Qui 'riconoscitore') $Nuovo
+Get-ChildItem $Nuovo -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+# Windows può tenere aperti per qualche secondo i file del programma appena spento: si riprova
+for ($i = 1; $i -le 10; $i++) {
+  try { if (Test-Path $Prog) { Remove-Item -Recurse -Force $Prog -ErrorAction Stop }; Rename-Item $Nuovo 'programma' -ErrorAction Stop; break }
+  catch { if ($i -eq 10) { throw "non riesco a sostituire $Prog : $_" }; Start-Sleep -Seconds 2 }
+}
 Copy-Item (Join-Path $Qui 'modulo.json'), (Join-Path $Qui 'LEGGIMI.md'), $Req $Radice -Force
 & $Py -c "import sys; sys.path.insert(0, r'$Prog'); import riconoscitore as r; print(r.CODICE, r.VERSIONE)" | Tee-Object -Variable Ver | Out-Null
 Write-Host "versione $Ver"

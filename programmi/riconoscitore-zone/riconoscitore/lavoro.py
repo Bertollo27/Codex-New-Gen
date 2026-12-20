@@ -169,47 +169,75 @@ def decidi(voti_fam, viste_faccia, famiglie):
     return lab[1:]
 
 
-def isole(scelte, facce):
-    """Componenti delle facce `scelte` (indici) unite da un lato in comune: array con l'etichetta di ciascuna."""
-    n = scelte.size
-    if n == 0:
-        return np.zeros(0, np.int64)
-    t = facce[scelte].astype(np.int64)
+def lati_comuni(facce):
+    """Coppie (a, b) di triangoli che hanno un lato in comune (vertici saldati)."""
+    t = facce.astype(np.int64)
+    n = t.shape[0]
     lati = np.concatenate([np.sort(t[:, [0, 1]], 1), np.sort(t[:, [1, 2]], 1), np.sort(t[:, [2, 0]], 1)])
     chi = np.tile(np.arange(n), 3)
     k = lati[:, 0] * (int(t.max()) + 1) + lati[:, 1]
     o = np.argsort(k, kind='stable')
     k, chi = k[o], chi[o]
     uguali = k[1:] == k[:-1]
-    a, b = chi[:-1][uguali], chi[1:][uguali]
-    padre = list(range(n))
+    return chi[:-1][uguali], chi[1:][uguali]
+
+
+def riempi(lab, a, b, nfam, giri=8):
+    """Come riempiBuchi del Banco: i triangoli non visti prendono la famiglia più presente fra i vicini, fino a 8 giri.
+    Serve solo a unire le isole: i non visti piccoli fra due triangoli di pelle non devono spezzarla."""
+    lab = lab.copy()
+    A, B = np.concatenate([a, b]), np.concatenate([b, a])
+    for _ in range(giri):
+        vuoti = lab[A] == NON_VISTO
+        da = lab[B] >= PRIMA_FAMIGLIA
+        sel = vuoti & da
+        if not sel.any():
+            break
+        conta = np.zeros((lab.size, nfam), np.int32)
+        np.add.at(conta, (A[sel], lab[B[sel]].astype(np.int64) - PRIMA_FAMIGLIA), 1)
+        chi = np.nonzero(conta.sum(1) > 0)[0]
+        lab[chi] = PRIMA_FAMIGLIA + np.argmax(conta[chi], 1)
+    return lab
+
+
+def componenti(scelte, a, b, n):
+    """Etichetta di componente (unione per lati) per ogni indice di `scelte`."""
+    dentro = np.zeros(n, bool)
+    dentro[scelte] = True
+    m = dentro[a] & dentro[b]
+    pos = np.full(n, -1, np.int64)
+    pos[scelte] = np.arange(scelte.size)
+    padre = list(range(scelte.size))
 
     def radice(x):
         while padre[x] != x:
             padre[x] = padre[padre[x]]
             x = padre[x]
         return x
-    for x, y in zip(a.tolist(), b.tolist()):
+    for x, y in zip(pos[a[m]].tolist(), pos[b[m]].tolist()):
         rx, ry = radice(x), radice(y)
         if rx != ry:
             padre[rx] = ry
-    return np.array([radice(x) for x in range(n)], np.int64)
+    return np.array([radice(x) for x in range(scelte.size)], np.int64)
 
 
 def togli_isole(lab, facce, famiglie):
-    """Per le famiglie con «isole_min»: isole sotto quella parte del totale, staccate dalla più grande → «non so»."""
+    """Per le famiglie con «isole_min»: dopo aver riempito i non visti come il Banco, le isole sotto quella parte del
+    totale e staccate dalla più grande diventano «non so» (solo sui triangoli visti: i non visti restano 0)."""
+    a, b = lati_comuni(facce)
+    pieno = riempi(lab, a, b, len(famiglie))
     tolte = 0
     for fi, fam in enumerate(famiglie):
         q = fam.get('isole_min')
         if not q:
             continue
-        scelte = np.nonzero(lab == PRIMA_FAMIGLIA + fi)[0]
+        scelte = np.nonzero(pieno == PRIMA_FAMIGLIA + fi)[0]
         if scelte.size == 0:
             continue
-        et = isole(scelte, facce)
-        _u, inv, conta = np.unique(et, return_inverse=True, return_counts=True)
+        _u, inv, conta = np.unique(componenti(scelte, a, b, lab.size), return_inverse=True, return_counts=True)
         piccole = (conta < q * scelte.size) & (conta != conta.max())
         via = scelte[piccole[inv]]
+        via = via[lab[via] == PRIMA_FAMIGLIA + fi]
         lab[via] = NON_SO
         tolte += int(via.size)
     return tolte
@@ -236,8 +264,6 @@ def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=prin
         np.add.at(voti_voce, (vv, facce), v['peso'])
         rapporto.append({'vista': v['nome'], 'peso': v['peso'],
                          'trovate': [{'codice': voci[i]['codice'], 'punteggio': p, 'riquadro': r} for i, p, r, _m in zone]})
-        if anteprime:
-            salva_anteprima(lav['cartella'], v['nome'], col, ID, zone, voci, len(famiglie))
         avviso(f'  vista {v["nome"]}: {len(zone)} zone')
     lab = decidi(voti_fam, viste_faccia, famiglie)
     isole_tolte = None
@@ -248,6 +274,10 @@ def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=prin
             raise ValueError(f'facce.bin: {facce.size // 3} triangoli, attesi {N}')
         isole_tolte = togli_isole(lab, facce.reshape(N, 3), famiglie)
         avviso(f'  isole piccole tolte: {isole_tolte} facce')
+    if anteprime:
+        for v in lav['viste']:
+            col, ID = carica_vista(lav['cartella'], v)
+            salva_anteprima(lav['cartella'], v['nome'], col, ID, lab, nf)
     voce = (np.argmax(voti_voce, axis=0) + 1).astype(np.uint16)
     voce[voti_voce.sum(axis=0) == 0] = 0
     conta = {'non_viste': int((lab == NON_VISTO).sum()), 'non_so': int((lab == NON_SO).sum()), 'isole_tolte': isole_tolte}
@@ -259,22 +289,15 @@ def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=prin
 COLORI = [(255, 40, 60), (40, 90, 255), (40, 200, 90), (240, 180, 30), (170, 60, 220), (30, 200, 210)]
 
 
-def salva_anteprima(cartella, nome, col, ID, zone, voci, nfam):
-    """vot_<vista>.png: ogni pixel colorato con la famiglia della zona che lo copre (rosso pelle, blu vestito…), grigio = non so."""
+def salva_anteprima(cartella, nome, col, ID, lab, nfam):
+    """vot_<vista>.png: ogni pixel col risultato FINALE del suo triangolo (rosso pelle, blu vestito…, grigio non so)."""
     im = np.array(col).astype(float)
-    L = ID.shape[0]
-    area = np.full((L, L), np.inf)
-    fam = np.full((L, L), -1, np.int32)
-    for i, _p, _r, m in zone:
-        ar = m.sum()
-        if ar:
-            meglio = m & (ar < area)
-            area[meglio] = ar
-            fam[meglio] = voci[i]['famiglia']
     vis = ID > 0
+    L = np.zeros(ID.shape, np.uint8)
+    L[vis] = lab[ID[vis].astype(np.int64) - 1]
     for fi in range(nfam):
-        sel = vis & (fam == fi)
+        sel = L == PRIMA_FAMIGLIA + fi
         im[sel] = im[sel] * 0.45 + np.array(COLORI[fi % len(COLORI)]) * 0.55
-    sel = vis & (fam < 0)
-    im[sel] = im[sel] * 0.5 + 128 * 0.5
+    sel = vis & (L == NON_SO)
+    im[sel] = im[sel] * 0.3 + np.array([90, 90, 90]) * 0.7
     Image.fromarray(im.astype(np.uint8)).save(os.path.join(cartella, f'vot_{nome}.png'))
