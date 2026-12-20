@@ -33,7 +33,6 @@ if (-not (Test-Path $Py)) {
   & $Base -m venv (Join-Path $Radice 'venv')
 }
 if (-not (Test-Path $FileImpronta) -or (Get-Content $FileImpronta) -ne $ImprontaReq) {
-  & $Py -m pip install --upgrade pip --quiet
   & $Py -c 'import torch' 2>$null
   if ($LASTEXITCODE -ne 0) { & $Py -m pip install torch torchvision --index-url $IndiceTorch; if ($LASTEXITCODE) { throw 'PyTorch non installato' } }
   & $Py -m pip install -r $Req; if ($LASTEXITCODE) { throw 'requisiti non installati' }

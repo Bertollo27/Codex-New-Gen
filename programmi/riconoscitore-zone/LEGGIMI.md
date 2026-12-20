@@ -73,3 +73,9 @@ A mano, dalla cartella `programma` con `..\venv\Scripts\python.exe -m riconoscit
 ## Prove
 
 `python -m unittest discover -s programmi/riconoscitore-zone/prove` (motore finto, niente modelli né scheda video).
+
+## Provato (20/12/2026, GTX 1060 6 GB)
+
+Modelli caricati in 1,7 s; una foto 1024 px in circa 1,8 s sulla scheda video; circa 3,2 GB di memoria video
+durante un lavoro, liberati dopo 5 minuti fermo. Installazione completa 5,3 GB (venv 4,4 GB, modelli 0,95 GB).
+Su una figura disegnata a tinte piatte trova poco (solo il collo): le soglie si giudicano sui modelli veri del Banco.
