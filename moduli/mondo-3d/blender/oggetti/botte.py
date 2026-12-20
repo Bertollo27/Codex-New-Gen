@@ -15,10 +15,10 @@ def crea(valori, L, P, A, seme=0):
     corpo = tornito((0, 0, 0), profilo, seg=28)
     out = [corpo]
     fondo = 0.035
-    if coperchio == 'aperto' and not coricata:   # niente coperchio: il bordo delle doghe e dentro, in ombra, il vino
-        bordo = raggio(h) * 0.93
-        out = [tornito((0, 0, 0), profilo + [(bordo, h), (bordo, h - 0.08)], seg=28)]
-        out.append(tornito((0, 0, h - 0.081), [(bordo, 0), (bordo, 0.002)], 'scuro', 28))
+    if coperchio == 'aperto' and not coricata:   # niente coperchio: scavata, le doghe scendono dentro fino al fondo vero
+        t = 0.025
+        dentro = [(raggio(h * i / n) - t, h * i / n) for i in range(n, 0, -1)] + [(raggio(fondo) - t, fondo)]
+        out = [tornito((0, 0, 0), profilo + dentro, seg=28)]
     else: out.append(tornito((0, 0, h - fondo), [(raggio(h) * 0.92, 0), (raggio(h) * 0.92, fondo + 0.004)], seg=28))
     ruolo = 'cerchi' if cerchi == 'di ferro' else 'principale'
     spessore = 0.008 if cerchi == 'di ferro' else 0.014

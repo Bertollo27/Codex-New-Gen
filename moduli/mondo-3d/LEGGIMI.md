@@ -161,6 +161,8 @@ partenza: ricette parametriche in Blender, pezzi in metri (tavole, gambe tornite
   ruoli dei pezzi con il loro materiale (imbottitura → stoffa, intreccio → paglia; principale = materiale della forma).
 - **Ricetta** `blender/oggetti/<nome>.py` con `crea(valori, L, P, A, seme)`; gli attrezzi in `pezzi.py`.
   Lo stato del luogo è un asse comune: integro, sbilenco (luogo trascurato o in rovina), rovesciato (solo se devastato).
+  **Ciò che si apre è scavato davvero** (Nico 20/12/2026): baule, cassa, botte, cesta, madia, forno, cucina e simili
+  hanno pareti con spessore e un fondo vero; niente lastre scure dipinte al posto dell'interno.
 - La cottura (`server/sagome.ts` → `cottura.ts` → `cuoci.py`) sceglie per ogni forma con tipo una variante fissa fra
   quelle ammesse nel suo luogo, monta i pezzi nell'ingombro della forma e chiede alla libreria il materiale di ogni ruolo.
 
