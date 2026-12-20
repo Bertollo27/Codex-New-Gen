@@ -179,7 +179,8 @@ class Prove(unittest.TestCase):
         # vince la metà sinistra (campione dentro, meno «altro» dell'immagine intera): facce 1 e 3 al 100%
         self.assertEqual(cop, [100, 0, 100, 0, 255])
         self.assertTrue(ric.gia_fatto(lav))
-        self.assertEqual(json.load(open(os.path.join(lav, 'fatto.json')))['formato'], 'completa/1')
+        f = json.load(open(os.path.join(lav, 'fatto.json')))
+        self.assertEqual((f['formato'], f['coperte_60'], f['coperte_60_campione'], f['nuove_60']), ('completa/1', 2, 1, 1))
 
     def test_completa_errore_scrive_fatto(self):
         lav = os.path.join(self.tmp, '_completa', 'x-1')

@@ -103,6 +103,9 @@ def esegui(cartella, motore, avviso=print):
     os.replace(tmp, os.path.join(cartella, 'copertura.bin'))
     fatto = {'formato': FORMATO, 'chiave': info.get('chiave'), 'facce': NF, 'viste': len(finfo['angoli']),
              'campione': int(cam.sum()), 'coperte_60': int(((out >= 60) & (out != 255)).sum()),
+             # coperte_60 conta tutte le facce coperte (come lo script provato); qui divise fra campione e facce nuove
+             'coperte_60_campione': int((cam & (out >= 60) & (out != 255)).sum()),
+             'nuove_60': int((~cam & (out >= 60) & (out != 255)).sum()),
              'secondi': round(time.time() - t0, 1), 'dispositivo': motore.dispositivo, 'per_vista': per_vista,
              'quando': time.strftime('%Y-%m-%dT%H:%M:%S')}
     tmp = os.path.join(cartella, 'fatto.json.tmp')
