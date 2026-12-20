@@ -101,7 +101,7 @@ class Prove(unittest.TestCase):
         voce = np.frombuffer(base64.b64decode(z['voce']), '<u2')
         nomi = [v['codice'] for v in z['famiglie']['voci']]
         self.assertEqual(nomi[voce[0] - 1], 'ZON-0002')
-        self.assertEqual(esito['conta'], {'non_viste': 1, 'non_so': 1, 'pelle': 2, 'vestito': 1})
+        self.assertEqual(esito['conta'], {'non_viste': 1, 'non_so': 1, 'isole_tolte': None, 'pelle': 2, 'vestito': 1})
         self.assertTrue(os.path.exists(os.path.join(cart, 'vot_0.png')))
 
     def test_soglia_alta_per_le_piccole_toglie_la_mano(self):
@@ -119,6 +119,23 @@ class Prove(unittest.TestCase):
         voti[0, 1] = 1.1  # 1,1 / 3,1 = 35,5% → pelle
         lab = lavoro.decidi(voti, np.array([0, 3, 3]), fam['famiglie'])
         self.assertEqual(lab.tolist(), [2, 3])
+
+    def test_isole_piccole_staccate_diventano_non_so(self):
+        fam, _v = lavoro.leggi_famiglie(FAM)
+        # striscia di 400 triangoli uniti per lati (isola grande) + 1 triangolo staccato (0,25% < 0,5%) + vestito
+        N = 402
+        facce = np.array([[i, i + 1, i + 2] for i in range(400)] + [[1000, 1001, 1002], [2000, 2001, 2002]], np.uint32)
+        lab = np.array([2] * 401 + [3], np.uint8)
+        tolte = lavoro.togli_isole(lab, facce, fam['famiglie'])
+        self.assertEqual(tolte, 1)
+        self.assertEqual(lab[400], 1)
+        self.assertTrue((lab[:400] == 2).all() and lab[401] == 3)
+        self.assertEqual(N, lab.size)
+
+    def test_spalla_nuda_ritirata(self):
+        d, voci = lavoro.leggi_famiglie(FAM)
+        self.assertNotIn('ZON-0004', [v['codice'] for v in voci])
+        self.assertIn('ZON-0004', d['ritirati'])
 
     def test_unisce_senza_toccare_le_altre_analisi(self):
         cart = prepara(self.tmp, 'ivorae')

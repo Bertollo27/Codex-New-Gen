@@ -12,7 +12,9 @@ Metodo validato su Ivorae (thread del Banco, 20/12/2026), con le correzioni deci
   3. ogni triangolo prende i voti delle foto in cui si vede (peso della foto), e vince la famiglia più votata;
      una famiglia con «quota» (la pelle) vince già con quella parte dei voti;
   4. un pixel che nessuna zona copre NON vota (prima votava «vestito»): se un triangolo visto non ha voti è «non so»;
-  5. le voci «piccole» (mani, piedi, viso, collo) usano una soglia più bassa.
+  5. le voci «piccole» (mani, piedi, viso, collo) usano una soglia più bassa;
+  6. se il lavoro ha facce.bin (uint32, 3 vertici saldati per triangolo, nell'ordine della base), per le famiglie con
+     «isole_min» le isole piccole e staccate dalla più grande diventano «non so» (striscia sulla corona di Ivorae).
 """
 import json
 import os
@@ -70,7 +72,7 @@ def impronta(lav, famiglie_versione, versione):
     import hashlib
     h = hashlib.sha1(f'{versione}|{famiglie_versione}'.encode())
     for nome in sorted(os.listdir(lav['cartella'])):
-        if nome == 'info.json' or nome.startswith(('col_', 'id_')):
+        if nome in ('info.json', 'facce.bin') or nome.startswith(('col_', 'id_')):
             st = os.stat(os.path.join(lav['cartella'], nome))
             h.update(f'{nome}|{st.st_size}|{int(st.st_mtime)}'.encode())
     return h.hexdigest()[:16]
@@ -167,6 +169,52 @@ def decidi(voti_fam, viste_faccia, famiglie):
     return lab[1:]
 
 
+def isole(scelte, facce):
+    """Componenti delle facce `scelte` (indici) unite da un lato in comune: array con l'etichetta di ciascuna."""
+    n = scelte.size
+    if n == 0:
+        return np.zeros(0, np.int64)
+    t = facce[scelte].astype(np.int64)
+    lati = np.concatenate([np.sort(t[:, [0, 1]], 1), np.sort(t[:, [1, 2]], 1), np.sort(t[:, [2, 0]], 1)])
+    chi = np.tile(np.arange(n), 3)
+    k = lati[:, 0] * (int(t.max()) + 1) + lati[:, 1]
+    o = np.argsort(k, kind='stable')
+    k, chi = k[o], chi[o]
+    uguali = k[1:] == k[:-1]
+    a, b = chi[:-1][uguali], chi[1:][uguali]
+    padre = list(range(n))
+
+    def radice(x):
+        while padre[x] != x:
+            padre[x] = padre[padre[x]]
+            x = padre[x]
+        return x
+    for x, y in zip(a.tolist(), b.tolist()):
+        rx, ry = radice(x), radice(y)
+        if rx != ry:
+            padre[rx] = ry
+    return np.array([radice(x) for x in range(n)], np.int64)
+
+
+def togli_isole(lab, facce, famiglie):
+    """Per le famiglie con «isole_min»: isole sotto quella parte del totale, staccate dalla più grande → «non so»."""
+    tolte = 0
+    for fi, fam in enumerate(famiglie):
+        q = fam.get('isole_min')
+        if not q:
+            continue
+        scelte = np.nonzero(lab == PRIMA_FAMIGLIA + fi)[0]
+        if scelte.size == 0:
+            continue
+        et = isole(scelte, facce)
+        _u, inv, conta = np.unique(et, return_inverse=True, return_counts=True)
+        piccole = (conta < q * scelte.size) & (conta != conta.max())
+        via = scelte[piccole[inv]]
+        lab[via] = NON_SO
+        tolte += int(via.size)
+    return tolte
+
+
 def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=print):
     t0 = time.time()
     N = lav['nfacce']
@@ -192,9 +240,17 @@ def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=prin
             salva_anteprima(lav['cartella'], v['nome'], col, ID, zone, voci, len(famiglie))
         avviso(f'  vista {v["nome"]}: {len(zone)} zone')
     lab = decidi(voti_fam, viste_faccia, famiglie)
+    isole_tolte = None
+    pf = os.path.join(lav['cartella'], 'facce.bin')
+    if os.path.exists(pf):
+        facce = np.fromfile(pf, dtype=np.uint32)
+        if facce.size != 3 * N:
+            raise ValueError(f'facce.bin: {facce.size // 3} triangoli, attesi {N}')
+        isole_tolte = togli_isole(lab, facce.reshape(N, 3), famiglie)
+        avviso(f'  isole piccole tolte: {isole_tolte} facce')
     voce = (np.argmax(voti_voce, axis=0) + 1).astype(np.uint16)
     voce[voti_voce.sum(axis=0) == 0] = 0
-    conta = {'non_viste': int((lab == NON_VISTO).sum()), 'non_so': int((lab == NON_SO).sum())}
+    conta = {'non_viste': int((lab == NON_VISTO).sum()), 'non_so': int((lab == NON_SO).sum()), 'isole_tolte': isole_tolte}
     for fi, fam in enumerate(famiglie):
         conta[fam['codice']] = int((lab == PRIMA_FAMIGLIA + fi).sum())
     return {'lab': lab, 'voce': voce[1:], 'conta': conta, 'viste': rapporto, 'secondi': round(time.time() - t0, 1)}

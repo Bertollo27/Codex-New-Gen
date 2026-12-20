@@ -1,16 +1,17 @@
 {
-  "spiegazione": "Parole che il riconoscitore cerca nelle foto, a famiglie. Ogni voce ha un codice fisso ZON-nnnn che non cambia se si rinomina la parola o si sposta la voce. «piccola» = parte piccola nella foto (mani, piedi, viso): usa la soglia più bassa. «quota» della famiglia: basta questa parte dei voti di un triangolo perché vinca la famiglia (le parti piccole si vedono da poche foto). Prima versione: le parole validate su Ivorae (thread del Banco, 20/12/2026).",
-  "versione": 1,
+  "spiegazione": "Parole che il riconoscitore cerca nelle foto, a famiglie. Ogni voce ha un codice fisso ZON-nnnn che non cambia se si rinomina la parola o si sposta la voce. «piccola» = parte piccola nella foto (mani, piedi, viso): usa la soglia più bassa. «quota» della famiglia: basta questa parte dei voti di un triangolo perché vinca la famiglia (le parti piccole si vedono da poche foto). «isole_min»: un'isola della famiglia (facce unite per lati) più piccola di questa parte del totale, staccata dalla più grande, diventa «non so»; serve facce.bin nel lavoro. Parole validate su Ivorae (thread del Banco, 20/12/2026).",
+  "versione": 2,
+  "ritirati": { "ZON-0004": "spalla nuda: colorava di pelle busto e stoffa sulle spalle (Ivorae, 20/12/2026); la spalla scoperta la prende già «braccio nudo». Il codice non si riusa." },
   "famiglie": [
     {
       "codice": "pelle",
       "nome": "Pelle",
       "quota": 0.35,
+      "isole_min": 0.005,
       "voci": [
         { "codice": "ZON-0001", "nome": "braccio nudo", "parola": "a bare arm" },
         { "codice": "ZON-0002", "nome": "mano", "parola": "a bare hand", "piccola": true },
         { "codice": "ZON-0003", "nome": "pelle", "parola": "bare skin" },
-        { "codice": "ZON-0004", "nome": "spalla nuda", "parola": "a bare shoulder" },
         { "codice": "ZON-0005", "nome": "piede nudo", "parola": "a bare foot", "piccola": true },
         { "codice": "ZON-0006", "nome": "viso", "parola": "a human face", "piccola": true },
         { "codice": "ZON-0007", "nome": "collo nudo", "parola": "a bare neck", "piccola": true },
