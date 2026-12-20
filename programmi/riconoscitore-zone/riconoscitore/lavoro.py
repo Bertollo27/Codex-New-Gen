@@ -13,8 +13,9 @@ Metodo validato su Ivorae (thread del Banco, 20/12/2026), con le correzioni deci
      una famiglia con «quota» (la pelle) vince già con quella parte dei voti;
   4. un pixel che nessuna zona copre NON vota (prima votava «vestito»): se un triangolo visto non ha voti è «non so»;
   5. le voci «piccole» (mani, piedi, viso, collo) usano una soglia più bassa;
-  6. se il lavoro ha facce.bin (uint32, 3 vertici saldati per triangolo, nell'ordine della base), per le famiglie con
-     «isole_min» le isole piccole e staccate dalla più grande diventano «non so» (striscia sulla corona di Ivorae).
+  6. se il lavoro ha facce.bin (uint32, 3 vertici saldati per triangolo, nell'ordine della base), come nella pagina del
+     Banco: riempimento dei non visti, 3 giri di maggioranza sui vicini per lati, poi per le famiglie con «isole_min» le
+     isole piccole e staccate dalla più grande diventano «non so». I non visti restano 0.
 """
 import json
 import os
@@ -221,11 +222,43 @@ def componenti(scelte, a, b, n):
     return np.array([radice(x) for x in range(scelte.size)], np.int64)
 
 
-def togli_isole(lab, facce, famiglie):
-    """Per le famiglie con «isole_min»: dopo aver riempito i non visti come il Banco, le isole sotto quella parte del
-    totale e staccate dalla più grande diventano «non so» (solo sui triangoli visti: i non visti restano 0)."""
+def vicini3(a, b, n):
+    """Fino a 3 vicini per lato di ogni triangolo (−1 se mancano)."""
+    A, B = np.concatenate([a, b]), np.concatenate([b, a])
+    o = np.argsort(A, kind='stable')
+    A, B = A[o], B[o]
+    primo = np.searchsorted(A, A, side='left')
+    rango = np.arange(A.size) - primo
+    V = np.full((n, 3), -1, np.int64)
+    ok = rango < 3
+    V[A[ok], rango[ok]] = B[ok]
+    return V
+
+
+def maggioranza(lab, V, giri=3):
+    """Come la pagina del Banco: una faccia prende l'etichetta su cui almeno 2 dei suoi 3 vicini sono d'accordo, se è
+    diversa dalla sua; ogni giro legge le etichette di partenza del giro. Mai verso «non visto»."""
+    lab = lab.copy()
+    for _ in range(giri):
+        e = np.where(V >= 0, lab[np.maximum(V, 0)].astype(np.int16), -1)
+        c = np.where((e[:, 0] >= 0) & (e[:, 0] == e[:, 1]), e[:, 0],
+            np.where((e[:, 0] >= 0) & (e[:, 0] == e[:, 2]), e[:, 0],
+            np.where((e[:, 1] >= 0) & (e[:, 1] == e[:, 2]), e[:, 1], -1)))
+        cambia = (c > NON_VISTO) & (c != lab)
+        if not cambia.any():
+            break
+        lab[cambia] = c[cambia]
+    return lab
+
+
+def rifinisci(lab, facce, famiglie):
+    """Ultimo passo, sui lati in comune (facce.bin): riempimento dei non visti, 3 giri di maggioranza, taglio delle isole
+    piccole. Cambia solo i triangoli visti: i non visti restano 0 nel risultato. Restituisce (cambiate, isole tolte)."""
     a, b = lati_comuni(facce)
-    pieno = riempi(lab, a, b, len(famiglie))
+    visti = lab != NON_VISTO
+    pieno = maggioranza(riempi(lab, a, b, len(famiglie)), vicini3(a, b, lab.size))
+    cambiate = int((visti & (pieno != lab)).sum())
+    lab[visti] = pieno[visti]
     tolte = 0
     for fi, fam in enumerate(famiglie):
         q = fam.get('isole_min')
@@ -240,7 +273,7 @@ def togli_isole(lab, facce, famiglie):
         via = via[lab[via] == PRIMA_FAMIGLIA + fi]
         lab[via] = NON_SO
         tolte += int(via.size)
-    return tolte
+    return cambiate, tolte
 
 
 def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=print):
@@ -266,21 +299,21 @@ def esegui(lav, motore, fam_doc, voci, impostazioni, anteprime=True, avviso=prin
                          'trovate': [{'codice': voci[i]['codice'], 'punteggio': p, 'riquadro': r} for i, p, r, _m in zone]})
         avviso(f'  vista {v["nome"]}: {len(zone)} zone')
     lab = decidi(voti_fam, viste_faccia, famiglie)
-    isole_tolte = None
+    isole_tolte = cambiate = None
     pf = os.path.join(lav['cartella'], 'facce.bin')
     if os.path.exists(pf):
         facce = np.fromfile(pf, dtype=np.uint32)
         if facce.size != 3 * N:
             raise ValueError(f'facce.bin: {facce.size // 3} triangoli, attesi {N}')
-        isole_tolte = togli_isole(lab, facce.reshape(N, 3), famiglie)
-        avviso(f'  isole piccole tolte: {isole_tolte} facce')
+        cambiate, isole_tolte = rifinisci(lab, facce.reshape(N, 3), famiglie)
+        avviso(f'  maggioranza: {cambiate} facce cambiate · isole piccole tolte: {isole_tolte}')
     if anteprime:
         for v in lav['viste']:
             col, ID = carica_vista(lav['cartella'], v)
             salva_anteprima(lav['cartella'], v['nome'], col, ID, lab, nf)
     voce = (np.argmax(voti_voce, axis=0) + 1).astype(np.uint16)
     voce[voti_voce.sum(axis=0) == 0] = 0
-    conta = {'non_viste': int((lab == NON_VISTO).sum()), 'non_so': int((lab == NON_SO).sum()), 'isole_tolte': isole_tolte}
+    conta = {'non_viste': int((lab == NON_VISTO).sum()), 'non_so': int((lab == NON_SO).sum()), 'cambiate_maggioranza': cambiate, 'isole_tolte': isole_tolte}
     for fi, fam in enumerate(famiglie):
         conta[fam['codice']] = int((lab == PRIMA_FAMIGLIA + fi).sum())
     return {'lab': lab, 'voce': voce[1:], 'conta': conta, 'viste': rapporto, 'secondi': round(time.time() - t0, 1)}

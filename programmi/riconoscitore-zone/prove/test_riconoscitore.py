@@ -101,7 +101,7 @@ class Prove(unittest.TestCase):
         voce = np.frombuffer(base64.b64decode(z['voce']), '<u2')
         nomi = [v['codice'] for v in z['famiglie']['voci']]
         self.assertEqual(nomi[voce[0] - 1], 'ZON-0002')
-        self.assertEqual(esito['conta'], {'non_viste': 1, 'non_so': 1, 'isole_tolte': None, 'pelle': 2, 'vestito': 1})
+        self.assertEqual(esito['conta'], {'non_viste': 1, 'non_so': 1, 'cambiate_maggioranza': None, 'isole_tolte': None, 'pelle': 2, 'vestito': 1})
         self.assertTrue(os.path.exists(os.path.join(cart, 'vot_0.png')))
 
     def test_soglia_alta_per_le_piccole_toglie_la_mano(self):
@@ -126,7 +126,7 @@ class Prove(unittest.TestCase):
         N = 402
         facce = np.array([[i, i + 1, i + 2] for i in range(400)] + [[1000, 1001, 1002], [2000, 2001, 2002]], np.uint32)
         lab = np.array([2] * 401 + [3], np.uint8)
-        tolte = lavoro.togli_isole(lab, facce, fam['famiglie'])
+        tolte = lavoro.rifinisci(lab, facce, fam['famiglie'])[1]
         self.assertEqual(tolte, 1)
         self.assertEqual(lab[400], 1)
         self.assertTrue((lab[:400] == 2).all() and lab[401] == 3)
@@ -137,8 +137,23 @@ class Prove(unittest.TestCase):
         # striscia di 400: pelle con un buco di triangoli non visti ogni 10 → resta un'isola sola, niente tolto
         facce = np.array([[i, i + 1, i + 2] for i in range(400)] + [[1000, 1001, 1002]], np.uint32)
         lab = np.array([0 if i % 10 == 5 else 2 for i in range(400)] + [3], np.uint8)
-        self.assertEqual(lavoro.togli_isole(lab, facce, fam['famiglie']), 0)
+        self.assertEqual(lavoro.rifinisci(lab, facce, fam['famiglie'])[1], 0)
         self.assertEqual(int((lab == 0).sum()), 40)
+
+    def test_maggioranza_dei_vicini(self):
+        # ventaglio: triangolo 0 al centro con 3 vicini (1, 2, 3) tutti vestito → 0 da pelle passa a vestito
+        V = np.array([[1, 2, 3], [0, -1, -1], [0, -1, -1], [0, -1, -1]])
+        lab = np.array([2, 3, 3, 3], np.uint8)
+        self.assertEqual(lavoro.maggioranza(lab, V).tolist(), [3, 3, 3, 3])
+        # due vicini in disaccordo: nessun cambio; vicini «non visti» non si copiano mai
+        self.assertEqual(lavoro.maggioranza(np.array([2, 3, 1, 0], np.uint8), V).tolist(), [2, 3, 1, 0])
+        self.assertEqual(lavoro.maggioranza(np.array([2, 0, 0, 3], np.uint8), V).tolist(), [2, 0, 0, 3])
+
+    def test_vicini_da_lati(self):
+        facce = np.array([[0, 1, 2], [1, 2, 3], [2, 3, 4]], np.uint32)
+        a, b = lavoro.lati_comuni(facce)
+        V = lavoro.vicini3(a, b, 3)
+        self.assertEqual(sorted(V[1][V[1] >= 0].tolist()), [0, 2])
 
     def test_spalla_nuda_ritirata(self):
         d, voci = lavoro.leggi_famiglie(FAM)
