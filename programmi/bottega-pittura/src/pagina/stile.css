@@ -1,0 +1,30 @@
+:root { --fondo: #15171c; --pannello: #1d2027; --linea: #2c313b; --testo: #e6e2d8; --tenue: #8b8f99; --oro: #d6a64a; --verde: #6fbf73; --rosso: #d9645a; --ambra: #e0a33c; }
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; display: grid; grid-template: 44px 1fr / 300px 1fr; grid-template-areas: "testa testa" "sx scheda"; background: var(--fondo); color: var(--testo); font: 14px system-ui, sans-serif }
+header { grid-area: testa; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: var(--pannello); border-bottom: 1px solid var(--linea) }
+header b { color: var(--oro); margin-right: 8px }
+button, select, input { background: #2a2f39; color: var(--testo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 10px; font: inherit }
+button { cursor: pointer } button:hover:not(:disabled) { border-color: var(--oro) } button:active:not(:disabled) { transform: translateY(1px) } button:disabled { opacity: .45; cursor: default }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px }
+aside { grid-area: sx; background: var(--pannello); overflow: auto; padding: 8px 12px; border-right: 1px solid var(--linea) }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); margin: 14px 0 6px }
+ul { list-style: none; margin: 0; padding: 0 }
+#stili li, #arrivo li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; padding: 6px 8px; border-radius: 6px }
+#stili li { cursor: pointer } #stili li:hover { background: #262a33 } #stili li.scelto { background: #2f3440; outline: 1px solid var(--oro) }
+#stili li.tolto span:first-child { text-decoration: line-through; color: var(--tenue) }
+li small, .tenue { color: var(--tenue) } li small { grid-column: 1 / -1 }
+.stato { font-size: 12px } .in_uso { color: var(--verde) } .tolto { color: var(--tenue) } .nuovo, .versione-nuova { color: var(--oro) } .non-valido { color: var(--rosso) }
+main { grid-area: scheda; overflow: auto; padding: 16px 22px }
+main h1 { margin: 0 0 4px; font-size: 22px; color: var(--oro); font-weight: 600 }
+.riga { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 }
+.esempi { display: flex; gap: 10px; overflow-x: auto; margin: 10px 0 } .esempi img { height: 220px; border-radius: 6px; background: #fff }
+details { border: 1px solid var(--linea); border-radius: 8px; margin: 8px 0; background: var(--pannello) }
+details > summary { display: flex; gap: 8px; align-items: center; padding: 6px 10px; cursor: pointer; list-style: none }
+details > summary span { flex: 1; font-weight: 600 }
+details .dentro { padding: 4px 12px 10px } details details { margin-left: 8px }
+.voce { display: grid; grid-template-columns: 1fr 200px 52px; gap: 8px; align-items: center; padding: 2px 0 }
+.voce output { text-align: right; font-variant-numeric: tabular-nums } .voce.ritoccata label::after { content: ' ●'; color: var(--oro) }
+input[type=range] { padding: 0; accent-color: var(--oro) }
+#avviso { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #3a2323; border: 1px solid var(--rosso); padding: 8px 14px; border-radius: 8px; max-width: 60vw }
+#avviso.info { background: #1f2b22; border-color: var(--verde) }
+#attesa { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); background: var(--pannello); border: 1px solid var(--oro); padding: 6px 12px; border-radius: 8px }

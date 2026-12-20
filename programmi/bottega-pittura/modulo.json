@@ -1,0 +1,20 @@
+{
+  "codice": "PRG-0011",
+  "nome": "Bottega di pittura",
+  "gruppo": "3D e animazioni",
+  "necessita": "facoltativo",
+  "consegna": "dentro",
+  "versione": "0.1.0",
+  "peso_mb": 1,
+  "licenza": { "nome": "codice di NG", "url": "https://github.com/Bertollo27/codex-new-gen", "ridistribuibile": true, "credito": "" },
+  "fonte": "programmi/bottega-pittura",
+  "dipende_da": [],
+  "componenti": [
+    { "nome": "Node.js", "versione": "22.18 o più", "consegna": "scaricato", "fonte": "https://nodejs.org", "licenza": "MIT" }
+  ],
+  "installa": ["per ora: npm ci nella cartella programmi\\bottega-pittura, poi npm run avvia; l'installatore .exe con npm run installatore (su Windows)"],
+  "configura": [],
+  "verifica": { "comando": "npm test (dalla cartella programmi\\bottega-pittura)", "esito_atteso": "tutte le prove passano" },
+  "usato_da": ["Nico, come programma a sé; riceve gli stili validati dai laboratori come pacchetti in in-arrivo\\"],
+  "chiamato_da": []
+}
