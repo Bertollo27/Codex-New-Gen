@@ -32,6 +32,9 @@ export class AccoppiamentoVista {
   private tasti = new Set<string>()
   private premuto: { x: number; y: number } | null = null
   private trascino = false
+  /** la scatola della vista ritagliata (fase Mani): fuori il modello non si disegna */
+  private taglio: { centro: Terna; mezzo: number } | null = null
+  private piani: THREE.Plane[] = []
   /** clic sul modello (senza trascinare): il raggio, per il back */
   onClic: (r: Raggio) => void = () => {}
   /** la maniglia si muove (gesto in corso) e si lascia (fine) */
@@ -142,7 +145,7 @@ export class AccoppiamentoVista {
     geo.setAttribute('position', new THREE.BufferAttribute(g.pos, 3))
     geo.setIndex(new THREE.BufferAttribute(g.idx, 1))
     geo.computeVertexNormals()
-    this.modello = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#b9b2a6', roughness: 0.9, side: THREE.DoubleSide, transparent: true }))
+    this.modello = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#b9b2a6', roughness: 0.9, side: THREE.DoubleSide, transparent: true, clippingPlanes: this.piani }))
     this.scena.add(this.modello)
     this.inquadra()
   }
@@ -171,7 +174,8 @@ export class AccoppiamentoVista {
 
   private inquadraOrto() {
     if (!this.modello) return
-    const b = new THREE.Box3().setFromObject(this.modello), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3())
+    const b = this.taglio ? new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(...this.taglio.centro), new THREE.Vector3().setScalar(this.taglio.mezzo * 2)) : new THREE.Box3().setFromObject(this.modello)
+    const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3())
     const w = this.contenitore.clientWidth || 1, h = this.contenitore.clientHeight || 1, a = w / h, m = Math.max(s.x, s.y, s.z) * 0.6
     Object.assign(this.orto, { left: -m * a, right: m * a, top: m, bottom: -m })
     const d = m * 4
@@ -190,7 +194,7 @@ export class AccoppiamentoVista {
       for (const [k, x] of Object.entries(sk.punti)) {
         const sc = k === scelto
         const m = new THREE.Mesh(palla, new THREE.MeshBasicMaterial({ color: sc ? '#ff2bd6' : x.ritoccato ? '#ffd166' : '#ff4d6d', depthTest: false, transparent: true, opacity: sc ? 1 : 0.85 }))
-        m.position.fromArray(x.xyz); m.renderOrder = 10; m.userData.px = sc ? 13 : 7
+        m.position.fromArray(x.xyz); m.renderOrder = 10; m.userData.px = sc ? 13 : /^(palmo|nocca_|giunto|apice_)/.test(k) ? 5 : 7 // i punti della mano più piccoli
         this.punti.add(m)
       }
       const pos: number[] = []
@@ -203,6 +207,25 @@ export class AccoppiamentoVista {
     const x = scelto && sk?.punti[scelto]
     if (x && visibile) { if (!this.trascino) this.maniglia.position.fromArray(x.xyz); this.gizmo.attach(this.maniglia) } else this.gizmo.detach()
     this.disegna()
+  }
+
+  /** la vista ritagliata su una scatola (✋ Mano): il resto del modello sparisce, la camera va sulla scatola */
+  taglioDa(t: { centro: Terna; mezzo: number } | null) {
+    const prima = this.taglio ? this.taglio.centro.join() + this.taglio.mezzo : '', ora = t ? t.centro.join() + t.mezzo : ''
+    if (prima === ora) return
+    this.taglio = t
+    this.piani.length = 0
+    if (t) for (let i = 0; i < 3; i++) {
+      const n = new THREE.Vector3(); n.setComponent(i, 1)
+      this.piani.push(new THREE.Plane(n.clone(), -(t.centro[i] - t.mezzo)), new THREE.Plane(n.negate(), t.centro[i] + t.mezzo))
+    }
+    this.disegno.localClippingEnabled = !!t
+    if (this.modello) (this.modello.material as THREE.Material).needsUpdate = true
+    if (!t) { this.inquadra(); return }
+    const c = new THREE.Vector3(...t.centro), dir = this.camera.position.clone().sub(this.orbita.target).normalize()
+    this.orbita.target.copy(c)
+    this.camera.position.copy(c).addScaledVector(dir, t.mezzo * 1.2 / Math.sin(this.camera.fov * Math.PI / 360))
+    this.orbita.update(); this.inquadraOrto(); this.disegna()
   }
 
   /** i segni delle note (📌) nella Verifica */

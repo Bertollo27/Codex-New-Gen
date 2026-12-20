@@ -83,6 +83,18 @@ export interface Sagoma {
   pezzi: Record<string, [number, number]>
   /** le linee del disegno (coppie di punti) */
   linee: [string, string][]
+  /** le due mani (fase 3), viste dal palmo con le dita in su: il pollice verso l'esterno */
+  mani: SagomaMano[]
+}
+
+/** La sagoma di una mano: ◆ palmo, nocche, 2° e 3° giunto, punte delle dita (coordinate in pixel su un foglio w × h). */
+export interface SagomaMano {
+  lato: '_S' | '_D'
+  nome: string
+  w: number
+  h: number
+  punti: Record<string, [number, number]>
+  linee: [string, string][]
 }
 
 /** Una fetta del modello attraverso il punto scelto, nel piano (u, v) con l'origine nel punto: metri. */
@@ -130,4 +142,6 @@ export interface StatoAccoppiamento {
   faseAttiva: IdFase
   storia: Storia
   note: NotaPunto[]
+  /** la vista ritagliata sulla mano (fase 3): il resto del modello sparisce fuori dalla scatola */
+  taglio: { lato: '_S' | '_D'; centro: Terna; mezzo: number } | null
 }
