@@ -1,0 +1,42 @@
+// FORME DEI DATI del Banco di Dissezione: il fascicolo di un modello 3D esterno e le sue analisi firmate
+// (specifiche/001-fascicolo.md). Ogni forma che viaggia fra pagina e programma sta qui.
+
+/** Una voce della catena (scheletro_foto, pattern, margini…): l'elenco sta in server/banco/catena.json. */
+export type Voce = string
+
+/** Cosa il fascicolo ricorda di una voce salvata (i dati stanno a parte, in analisi/<voce>.json). */
+export interface VoceSalvata {
+  /** versione del calcolo che l'ha prodotta; «cantiere» se viene dal Banco nel browser */
+  versione: string
+  parametri: Record<string, unknown>
+  /** la firma di ogni voce da cui dipende, al momento del calcolo */
+  ingressi: Record<Voce, string>
+  /** impronta dei dati del risultato (16 cifre): cambia se cambiano i dati, anche per un ritocco a mano */
+  contenuto: string
+  firma: string
+  quando: string
+}
+
+export interface Approvazione { firma: string; quando: string }
+
+export interface Fascicolo {
+  formato: 'banco-fascicolo/1'
+  /** codice fisso bd-…: nasce dall'impronta, non dal nome del file */
+  codice: string
+  /** SHA-256 dei byte del file del modello, 64 cifre esadecimali */
+  impronta: string
+  byte: number
+  /** i nomi con cui il modello è stato aperto, il primo è il nome di partenza */
+  nomi: string[]
+  creato: string
+  aperto: string
+  voci: Record<Voce, VoceSalvata>
+  approvazioni: Record<string, Approvazione>
+}
+
+export interface Analisi extends VoceSalvata { voce: Voce; dati: unknown }
+
+export type StatoVoce = 'fatto' | 'da rifare' | 'cancello' | 'manca'
+export interface StatoCatena { voce: Voce; nome: string; stato: StatoVoce; nota: string }
+
+export interface RigaElenco { codice: string; nome: string; aperto: string; fatte: number }

@@ -1,0 +1,16 @@
+{
+  "name": "banco-dissezione",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Banco di Dissezione: smonta i modelli 3D esterni in pezzi, strati e materiali. Programma a sé per Windows.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3"
+  }
+}
