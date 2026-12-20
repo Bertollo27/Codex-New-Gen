@@ -1,8 +1,8 @@
 // PONTE COL CANTIERE: il «.banco.json» del Banco nel browser (formato banco-analisi/1) entra nel fascicolo e ne esce.
 // Le voci importate prendono la versione di calcolo «cantiere»: valgono finché la voce non ha una versione definitiva.
-import type { Analisi } from '../forme/fascicolo.ts'
-import { ErroreBanco } from './errori.ts'
-import { catena, leggi, leggiVoce, salva, type Contesto } from './fascicolo.ts'
+import type { Analisi } from '../../../comune/src/forme.ts'
+import { catena, leggi, leggiVoce, salva, type Contesto } from '../../../comune/src/fascicolo.ts'
+import { ErroreComune } from './errori.ts'
 
 /** Chiave del file .banco.json → voce del fascicolo. L'ordine conta: chi dipende da altri viene dopo. */
 export const DAL_CANTIERE: [chiave: string, voce: string][] = [['foto', 'scheletro_foto'], ['pattern', 'pattern'], ['margini', 'margini'], ['zone', 'zone'], ['pezzi', 'pezzi']]
@@ -13,7 +13,7 @@ export const chiaveDi = (nome: string) => (nome || 'modello').toLowerCase().repl
 
 export function importa (ctx: Contesto, d: { codice: string; json: Record<string, unknown> }): { importate: string[]; saltate: string[] } {
   const j = d.json
-  if (j?.formato !== 'banco-analisi/1') throw new ErroreBanco('Il file non è un .banco.json del Banco (banco-analisi/1)', 'BD-0009')
+  if (j?.formato !== 'banco-analisi/1') throw new ErroreComune('Il file non è un .banco.json del Banco (banco-analisi/1)', 'BD-0009')
   leggi(ctx, d.codice)
   const importate: string[] = [], saltate: string[] = []
   for (const [chiave, voce] of DAL_CANTIERE) {

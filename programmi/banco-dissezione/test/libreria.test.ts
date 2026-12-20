@@ -4,13 +4,14 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ErroreBanco } from '../src/archivio/errori.ts'
-import { catena, type Contesto } from '../src/archivio/fascicolo.ts'
+import { catena, type Contesto } from '../../comune/src/fascicolo.ts'
+import { contesto } from '../src/archivio/archivio.ts'
+import { ErroreComune } from '../src/archivio/errori.ts'
 import { compagniDi, fileModello, incamera, restituisci } from '../src/archivio/libreria.ts'
 
 const cartella = (p: string) => mkdtempSync(join(tmpdir(), p))
-const nuovo = (): Contesto => ({ dati: cartella('banco-dati-') })
-const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e instanceof ErroreBanco, String(e)); return e.codice } assert.fail('nessun errore') }
+const nuovo = (): Contesto => contesto(cartella('banco-dati-'))
+const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e instanceof ErroreComune, String(e)); return e.codice } assert.fail('nessun errore') }
 
 test('un .glb entra nella libreria: l\'originale lascia la cartella, la copia è identica', () => {
   const ctx = nuovo(), dir = cartella('origine-'), f = join(dir, 'Harley.glb')
@@ -60,7 +61,7 @@ test('restituisci rimette il file dov\'era; le analisi restano e si ritrovano ri
   const { fascicolo } = incamera(ctx, f)
   restituisci(ctx, fascicolo.codice)
   assert.equal(readFileSync(f, 'utf8'), 'h')
-  assert.equal(codiceErrore(() => fileModello(ctx, fascicolo.codice)), 'BD-0012')
+  assert.equal(codiceErrore(() => fileModello(ctx, fascicolo.codice)), 'BC-0010')
   const r = incamera(ctx, f)
   assert.equal(r.fascicolo.codice, fascicolo.codice)
   assert.equal(catena(ctx, fascicolo.codice).find((s) => s.voce === 'pattern')?.stato, 'fatto')
@@ -69,12 +70,12 @@ test('restituisci rimette il file dov\'era; le analisi restano e si ritrovano ri
 test('errori: formato sconosciuto, file assente, restituzione su un file già presente, .gltf rotto', () => {
   const ctx = nuovo(), dir = cartella('origine-')
   writeFileSync(join(dir, 'x.txt'), 'x')
-  assert.equal(codiceErrore(() => incamera(ctx, join(dir, 'x.txt'))), 'BD-0001')
-  assert.equal(codiceErrore(() => incamera(ctx, join(dir, 'manca.glb'))), 'BD-0012')
+  assert.equal(codiceErrore(() => incamera(ctx, join(dir, 'x.txt'))), 'BC-0001')
+  assert.equal(codiceErrore(() => incamera(ctx, join(dir, 'manca.glb'))), 'BC-0010')
   writeFileSync(join(dir, 'h.glb'), 'h')
   const { fascicolo } = incamera(ctx, join(dir, 'h.glb'))
   writeFileSync(join(dir, 'h.glb'), 'un altro file con lo stesso nome')
-  assert.equal(codiceErrore(() => restituisci(ctx, fascicolo.codice)), 'BD-0015')
+  assert.equal(codiceErrore(() => restituisci(ctx, fascicolo.codice)), 'BC-0012')
   assert.ok(existsSync(fileModello(ctx, fascicolo.codice)))
   writeFileSync(join(dir, 'rotto.gltf'), '{rotto')
   assert.equal(codiceErrore(() => incamera(ctx, join(dir, 'rotto.gltf'))), 'BD-0013')

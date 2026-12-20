@@ -2,6 +2,7 @@
 // salvataggio qui: lo stato vero sta nel fascicolo, la pagina lo rilegge dopo ogni azione.
 import type { RigaElenco, StatoCatena } from '../forme/fascicolo.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
+import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { Vista3d } from './vista3d.ts'
 
 declare global { interface Window { banco: PortaBanco } }
@@ -16,14 +17,7 @@ function avvisa (testo: string, info = false) {
 }
 
 /** Ogni chiamata passa da qui: se va male, Nico vede il messaggio col codice. Il segno d'attesa compare dopo 0,6 s. */
-async function chiama<T> (f: () => Promise<Risposta<T>>): Promise<T | null> {
-  const t = setTimeout(() => { $('attesa').hidden = false }, 600)
-  try {
-    const r = await f()
-    if (!r.ok) { avvisa(`${r.messaggio} (${r.codice})`); return null }
-    return r.valore
-  } finally { clearTimeout(t); $('attesa').hidden = true }
-}
+const chiama = <T>(f: () => Promise<Risposta<T>>) => chiamaComune(f, { attesa: $('attesa'), avvisa: (t) => avvisa(t) })
 
 function disegnaCatena (c: StatoCatena[]) {
   $('catena').replaceChildren(...c.map((s) => {

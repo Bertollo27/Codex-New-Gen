@@ -1,0 +1,13 @@
+{
+  "name": "comune",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Base comune dei programmi a sé di NG (Banco di Dissezione, Bottega di pittura): archivio firmato, catena a cancelli, libreria, errori, risposte.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
+}

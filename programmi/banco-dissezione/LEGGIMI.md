@@ -25,7 +25,10 @@ copiano qui. Si apre il mestiere che serve (`rifinisci` per ogni pezzo che arriv
 - Ogni dato calcolato si salva **una volta** nel fascicolo del modello, con la sua firma (ingressi, versione del calcolo,
   parametri, impronta dei dati): niente salvataggi nella pagina, niente ricalcoli inutili.
 - Il modello si riconosce dall'impronta del contenuto, mai dal nome del file.
-- Ogni errore ha un codice fisso (`src/archivio/errori.ts`); nessun errore ingoiato.
+- Ogni errore ha un codice fisso (BC- della base comune, BD- del Banco in `src/archivio/errori.ts`); nessun errore ingoiato.
+- La parte generica (disco, firme, fascicolo, catena, libreria, azioni, risposte) sta nella **base comune**
+  `programmi/comune/`, condivisa con la Bottega di pittura perché i due programmi si possano fondere (Nico 20/12/2026).
+  La base la scrive solo il thread del Banco; qui resta solo ciò che è del Banco (catena.json, formati 3D, ponte col cantiere).
 - Ogni pezzo nuovo: specifica in `specifiche/`, prove sul vero (caso normale, limite, errore), scheda in
   `schede/`, passaporto verde.
 - Asset esterni solo con licenza ammessa e credito; modelli di studio di Nico mai nel repository.
@@ -33,7 +36,7 @@ copiano qui. Si apre il mestiere che serve (`rifinisci` per ogni pezzo che arriv
 
 ## Prove
 
-Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck`. `npm run avvia` apre la
+Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck` (provano anche la base comune). `npm run avvia` apre la
 finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella della variabile `BANCO_DATI`).
 
 ## Cosa c'è
@@ -41,7 +44,7 @@ finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella dell
 | Pezzo | Stato | Dove |
 |---|---|---|
 | Archivio dei fascicoli (salvataggio, firme, catena, cancelli, ponte col cantiere) | rifinito, prove verdi | `src/archivio/`, `specifiche/001-fascicolo.md`, `schede/archivio.md` |
-| Libreria dei modelli (incamerare, restituisci) | rifinito, prove verdi | `src/archivio/libreria.ts`, `specifiche/002-libreria.md` |
+| Libreria dei modelli (incamerare, restituisci) | rifinito, prove verdi | `../comune/src/libreria.ts` + `src/archivio/libreria.ts`, `specifiche/002-libreria.md` |
 | Finestra (Electron): libreria, vista 3D ad argilla, catena | prima versione | `src/programma/`, `src/pagina/` |
 | Installatore .exe | da fare | `npm run installatore` (su Windows) |
 | Scheletro dalle foto | da fare (primo pezzo validato) | |

@@ -41,7 +41,7 @@ stabile, **slegato da NG, un eseguibile a parte**.
 7. **Ponte col cantiere**: import ed export del `.banco.json` del Banco nel browser (formato `banco-analisi/1`, voci
    `zone/1` e `pezzi/1`), così il lavoro fatto nel cantiere entra nel definitivo e viceversa. Le voci importate
    prendono la versione di calcolo «cantiere» e restano valide finché la versione definitiva di quella voce non esiste.
-8. **Errori con codice fisso** (`src/archivio/errori.ts`, BD-0001…), mai ingoiati: fascicolo illeggibile, analisi rotta, impronta che non torna, voce
+8. **Errori con codice fisso** (base comune BC-0001…, Banco BD-0009/0011/0013 in `src/archivio/errori.ts`), mai ingoiati: fascicolo illeggibile, analisi rotta, impronta che non torna, voce
    sconosciuta, cancello chiuso.
 
 ## Azioni

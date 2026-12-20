@@ -1,8 +1,8 @@
-// FORME fra pagina e programma: ogni risposta è un risultato o un errore col suo codice.
-import type { CodiceErrore } from '../archivio/errori.ts'
+// FORME fra pagina e programma: ogni risposta è un risultato o un errore col suo codice (forma comune).
+import type { Risposta } from '../../../comune/src/risposta.ts'
 import type { Fascicolo, StatoCatena } from './fascicolo.ts'
 
-export type Risposta<T> = { ok: true; valore: T } | { ok: false; codice: CodiceErrore; messaggio: string }
+export type { Risposta }
 
 export interface ModelloAperto {
   fascicolo: Fascicolo; catena: StatoCatena[]; nome: string; contenuto: Uint8Array

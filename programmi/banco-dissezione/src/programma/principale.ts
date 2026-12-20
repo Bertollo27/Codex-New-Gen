@@ -4,23 +4,19 @@
 import { app, BrowserWindow, dialog, ipcMain } from 'electron'
 import { readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { catena, leggi } from '../../../comune/src/fascicolo.ts'
+import { rispondi as rispondiComune, type Risposta } from '../../../comune/src/risposta.ts'
+import { contesto } from '../archivio/archivio.ts'
 import { esegui } from '../archivio/azioni.ts'
-import { ErroreBanco } from '../archivio/errori.ts'
+import { ErroreComune, INTERNO } from '../archivio/errori.ts'
 import { FORMATI, fileModello, incamera } from '../archivio/libreria.ts'
-import { catena, leggi, type Contesto } from '../archivio/fascicolo.ts'
-import type { ModelloAperto, Risposta } from '../forme/pagina.ts'
+import type { ModelloAperto } from '../forme/pagina.ts'
 
-const ctx: Contesto = { dati: process.env.BANCO_DATI || join(app.getPath('documents'), 'Banco di Dissezione') }
+const ctx = contesto(process.env.BANCO_DATI || join(app.getPath('documents'), 'Banco di Dissezione'))
 const MODELLI = [{ name: 'Modelli 3D', extensions: FORMATI }]
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice. Nessun errore si perde. */
-function rispondi<T> (f: () => T): Risposta<T> {
-  try { return { ok: true, valore: f() } } catch (e) {
-    if (e instanceof ErroreBanco) return { ok: false, codice: e.codice, messaggio: e.message }
-    console.error(e)
-    return { ok: false, codice: 'BD-0011', messaggio: `Errore interno: ${(e as Error).message}` }
-  }
-}
+const rispondi = <T>(f: () => T): Risposta<T> => rispondiComune(f, INTERNO)
 
 /** Il modello dalla libreria, pronto per la pagina: i byte li legge il programma, la pagina non tocca il disco. */
 function daLibreria (codice: string, extra: Partial<ModelloAperto> = {}): ModelloAperto {
@@ -29,7 +25,7 @@ function daLibreria (codice: string, extra: Partial<ModelloAperto> = {}): Modell
 }
 
 ipcMain.handle('banco:azione', (_e, nome: unknown, dati: unknown) => rispondi(() => {
-  if (typeof nome !== 'string' || !nome.startsWith('banco.')) throw new ErroreBanco('Azione sconosciuta', 'BD-0010')
+  if (typeof nome !== 'string' || !nome.startsWith('banco.')) throw new ErroreComune('Azione sconosciuta', 'BC-0009')
   return esegui(ctx, nome, dati)
 }))
 
@@ -41,7 +37,7 @@ ipcMain.handle('banco:scegli-modello', async (e) => {
 })
 
 ipcMain.handle('banco:riapri', (_e, codice: unknown) => rispondi(() => {
-  if (typeof codice !== 'string') throw new ErroreBanco('Codice mancante', 'BD-0001')
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
   return daLibreria(codice)
 }))
 
@@ -51,7 +47,7 @@ ipcMain.handle('banco:scegli-analisi', async (e, codice: unknown) => {
   if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
   return rispondi(() => {
     let json: unknown
-    try { json = JSON.parse(readFileSync(r.filePaths[0], 'utf8')) } catch { throw new ErroreBanco('Il file non è un .banco.json leggibile', 'BD-0009') }
+    try { json = JSON.parse(readFileSync(r.filePaths[0], 'utf8')) } catch { throw new ErroreComune('Il file non è un .banco.json leggibile', 'BD-0009') }
     return esegui(ctx, 'banco.importa', { codice, json })
   })
 })
