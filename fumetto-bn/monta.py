@@ -3,7 +3,8 @@
 # (Solidify con normali girate: si vede solo il bordo nero oltre la sagoma, anche nella vista di Blender).
 # Uso: python3 monta.py modello.glb texture.png uscita.blend cartella_viste RES
 import bpy, sys, math, mathutils
-glb, tex, blend, viste, RES = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
+ARG = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]   # anche da blender.exe -b --python monta.py -- ...
+glb, tex, blend, viste, RES = ARG[0], ARG[1], ARG[2], ARG[3], int(ARG[4])
 bpy.ops.wm.read_factory_settings(use_empty=False)
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 bpy.ops.import_scene.gltf(filepath=glb)
