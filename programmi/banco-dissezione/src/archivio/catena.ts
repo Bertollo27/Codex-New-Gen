@@ -1,13 +1,13 @@
 // CATENA del Banco definitivo: lo stato di ogni voce si RICAVA dal fascicolo, con una funzione pura. Niente stato a
 // parte da tenere allineato: un ritocco a monte cambia una firma e tutto ciò che sta a valle diventa «da rifare».
-import { readFileSync } from 'node:fs'
+import catenaJson from './catena.json' with { type: 'json' }
 import type { Fascicolo, StatoCatena, StatoVoce, Voce } from '../forme/fascicolo.ts'
 import { firmaVoce } from './firme.ts'
 
 export interface DefVoce { nome: string; dopo: Voce[]; cancello?: string; versione?: string }
 export interface DefCatena { approvazioni: Record<string, { nome: string; approva: Voce }>; voci: Record<Voce, DefVoce> }
 
-export const CATENA: DefCatena = JSON.parse(readFileSync(new URL('./catena.json', import.meta.url), 'utf8'))
+export const CATENA: DefCatena = catenaJson as DefCatena
 
 /** Le voci in un ordine in cui ognuna viene dopo quelle da cui dipende. */
 export function ordine (c: DefCatena): Voce[] {

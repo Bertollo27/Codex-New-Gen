@@ -12,6 +12,11 @@ export const CODICI_ERRORE = {
   'BD-0008': 'Analisi illeggibile o rotta sul disco',
   'BD-0009': 'File del Banco nel browser non riconosciuto (formato diverso da banco-analisi/1)',
   'BD-0010': 'Azione sconosciuta',
+  'BD-0011': 'Errore interno del programma, non previsto (finisce anche nel registro della console)',
+  'BD-0012': 'Il file del modello non si trova (né al suo posto né nella libreria)',
+  'BD-0013': 'File del modello illeggibile',
+  'BD-0014': 'Copia nella libreria non riuscita o diversa dall\'originale: niente è stato spostato',
+  'BD-0015': 'Restituzione impossibile: al posto d\'origine c\'è già un file',
 } as const
 
 export type CodiceErrore = keyof typeof CODICI_ERRORE

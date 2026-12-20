@@ -16,5 +16,5 @@ perse col browser, modelli riconosciuti dal nome, firme senza versione del calco
 - Scritture atomiche (file temporaneo + rinomina): un'interruzione non lascia file a metà.
 - Le voci importate dal cantiere hanno versione «cantiere»; quando una voce avrà la sua versione definitiva nel
   catena.json, quelle importate diventano «da rifare».
-- L'impronta del file la calcola chi apre il modello (la pagina, con SHA-256 standard): il file del modello non passa
-  dall'archivio. Da rivedere quando il programma leggerà i modelli da sé.
+- L'impronta la calcola il programma leggendo il file; la pagina riceve i byte già letti e non tocca il disco.
+- Il modello vive dentro il fascicolo (`modello/`), spostato dalla cartella d'origine (specifica 002).

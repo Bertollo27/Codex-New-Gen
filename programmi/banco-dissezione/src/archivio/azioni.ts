@@ -2,6 +2,7 @@
 // di toccare il disco. La pagina chiama solo per nome.
 import * as F from './fascicolo.ts'
 import { esporta, importa } from './ponte.ts'
+import { restituisci } from './libreria.ts'
 import { ErroreBanco } from './errori.ts'
 
 type D = Record<string, unknown>
@@ -26,6 +27,7 @@ export const AZIONI: Record<string, (ctx: F.Contesto, x: unknown) => unknown> = 
   },
   'banco.approva': (ctx, x) => { const d = oggetto(x, 'banco.approva'); return F.approva(ctx, { codice: testo(d, 'codice', CODICE), approvazione: testo(d, 'approvazione', VOCE) }) },
   'banco.importa': (ctx, x) => { const d = oggetto(x, 'banco.importa'); return importa(ctx, { codice: testo(d, 'codice', CODICE), json: oggetto(d.json, 'json') }) },
+  'banco.restituisci': (ctx, x) => restituisci(ctx, testo(oggetto(x, 'banco.restituisci'), 'codice', CODICE)),
   'banco.esporta': (ctx, x) => esporta(ctx, { codice: testo(oggetto(x, 'banco.esporta'), 'codice', CODICE) }),
 }
 

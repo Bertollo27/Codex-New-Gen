@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:">
+  <title>Banco di Dissezione</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header>
+    <b>Banco di Dissezione</b>
+    <button id="bApri" type="button" title="Il modello viene spostato nella libreria del Banco">Porta un modello nella libreria…</button>
+    <button id="bImporta" type="button" disabled>Importa analisi del cantiere…</button>
+    <button id="bRestituisci" type="button" disabled title="Rimette il file del modello nella cartella da cui era venuto; le analisi restano">Restituisci il file</button>
+    <span id="titolo" class="tenue">nessun modello aperto</span>
+  </header>
+  <aside id="sinistra"><h2>Libreria</h2><ul id="elenco"></ul></aside>
+  <main id="vista"></main>
+  <aside id="destra"><h2>Catena</h2><ol id="catena"></ol></aside>
+  <div id="avviso" role="status" hidden></div>
+  <div id="attesa" hidden>Apro il modello…</div>
+  <script type="module" src="pagina.js"></script>
+</body>
+</html>

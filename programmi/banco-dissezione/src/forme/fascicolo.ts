@@ -17,6 +17,17 @@ export interface VoceSalvata {
   quando: string
 }
 
+/** Il file del modello dentro la libreria (cartella modello/ del fascicolo) e da dove è venuto. */
+export interface ModelloIncamerato {
+  /** nome del file principale dentro modello/ */
+  file: string
+  /** i file che vanno con lui (buffer e trame di un .gltf, .mtl e trame di un .obj), percorsi relativi */
+  compagni: string[]
+  /** dove stava prima, per poterlo restituire */
+  origine: string
+  quando: string
+}
+
 export interface Approvazione { firma: string; quando: string }
 
 export interface Fascicolo {
@@ -28,6 +39,8 @@ export interface Fascicolo {
   byte: number
   /** i nomi con cui il modello è stato aperto, il primo è il nome di partenza */
   nomi: string[]
+  /** il modello incamerato nella libreria del programma; assente finché non è entrato */
+  modello?: ModelloIncamerato
   creato: string
   aperto: string
   voci: Record<Voce, VoceSalvata>

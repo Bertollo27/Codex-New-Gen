@@ -13,7 +13,7 @@ copiano qui. Si apre il mestiere che serve (`rifinisci` per ogni pezzo che arriv
 | Proprietario | Nico, in chat con Claude; conferme esplicite con card |
 | Lingua e unità | Italiano per risposte, commenti, commit e interfaccia; metri e centimetri |
 | Dominio | Smontare modelli 3D esterni (umanoidi per primi) in scheletro, pezzi, strati e materiali, con passi scriptati alternati al controllo di Nico, in modo replicabile |
-| Linguaggio e piattaforma | TypeScript su Node, programma desktop per Windows con installatore .exe, PC di Nico |
+| Linguaggio e piattaforma | TypeScript; Electron 45 (finestra) + Node (archivio), three.js 0.181.2 come il cantiere; esbuild; installatore NSIS con electron-builder; PC Windows di Nico |
 | Cantiere e definitivo | **Cantiere** = il Banco nel browser (artifact, la frontiera di sviluppo di Nico, scritto dal suo thread). **Definitivo** = questo programma: entra solo ciò che Nico ha validato nel cantiere, riscritto pulito, un pezzo alla volta (Nico 20/12/2026) |
 | Slegato da NG | Vive nella cartella `programmi/` del repository di NG (Nico 20/12 21:19, come il riconoscitore PRG-0009) ma non importa nulla da NG né NG da lui (Nico 20/12 21:11: anche NG nel browser è un cantiere); si parlano solo con file (`.banco.json`) |
 | Macchina di collaudo | pc2 (GTX 1060 6 GB, 16 GB RAM, Windows 10) |
@@ -33,12 +33,15 @@ copiano qui. Si apre il mestiere che serve (`rifinisci` per ogni pezzo che arriv
 
 ## Prove
 
-Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck`.
+Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck`. `npm run avvia` apre la
+finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella della variabile `BANCO_DATI`).
 
 ## Cosa c'è
 
 | Pezzo | Stato | Dove |
 |---|---|---|
 | Archivio dei fascicoli (salvataggio, firme, catena, cancelli, ponte col cantiere) | rifinito, prove verdi | `src/archivio/`, `specifiche/001-fascicolo.md`, `schede/archivio.md` |
-| Finestra del programma e installatore | da fare | |
+| Libreria dei modelli (incamerare, restituisci) | rifinito, prove verdi | `src/archivio/libreria.ts`, `specifiche/002-libreria.md` |
+| Finestra (Electron): libreria, vista 3D ad argilla, catena | prima versione | `src/programma/`, `src/pagina/` |
+| Installatore .exe | da fare | `npm run installatore` (su Windows) |
 | Scheletro dalle foto | da fare (primo pezzo validato) | |

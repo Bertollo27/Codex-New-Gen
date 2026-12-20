@@ -10,12 +10,12 @@ import { codiceDaImpronta, firmaVoce, improntaDati } from './firme.ts'
 
 export interface Contesto { dati: string; catena?: DefCatena; adesso?: () => string }
 
-const ora = (ctx: Contesto) => (ctx.adesso ?? (() => new Date().toISOString().slice(0, 19)))()
+export const ora = (ctx: Contesto) => (ctx.adesso ?? (() => new Date().toISOString().slice(0, 19)))()
 const cat = (ctx: Contesto) => ctx.catena ?? CATENA
-const cartella = (ctx: Contesto, codice: string) => join(ctx.dati, 'fascicoli', codice)
-const fileFascicolo = (ctx: Contesto, codice: string) => join(cartella(ctx, codice), 'fascicolo.json')
+export const cartella = (ctx: Contesto, codice: string) => join(ctx.dati, 'fascicoli', codice)
+export const fileFascicolo = (ctx: Contesto, codice: string) => join(cartella(ctx, codice), 'fascicolo.json')
 const fileVoce = (ctx: Contesto, codice: string, voce: string) => join(cartella(ctx, codice), 'analisi', `${voce}.json`)
-const registra = (ctx: Contesto, codice: string, azione: string, dati: Record<string, unknown>) =>
+export const registra = (ctx: Contesto, codice: string, azione: string, dati: Record<string, unknown>) =>
   aggiungiRiga(join(cartella(ctx, codice), 'registro.jsonl'), { quando: ora(ctx), azione, ...dati })
 
 export function leggi (ctx: Contesto, codice: string): Fascicolo {
