@@ -23,9 +23,8 @@ def crea(valori, L, P, A, seme=0):
         out.append(blocco((0, 0, s / 2), (L - 2 * s, P - 2 * s, s)))
         for sx in (-1, 1):
             for sy in (-1, 1): out.append(blocco((sx * L * 0.3, sy * (P / 2 + 0.006), hc / 2), (0.06, 0.012, hc)))
-    if aperta: out.append(blocco((0, 0, 0.03), (L * 0.9, P * 0.9, 0.04), 'scuro', 0.002))   # il fondo in ombra, e il coperchio a terra
     if not aperta: out.append(blocco((0, 0, A - s / 2), (L + 0.01, P + 0.01, s)))
-    else: out.append(blocco((0, P / 2 + 0.03, 0.15), (L, 0.02, 0.3)).gira('X', -12, (0, P / 2 + 0.03, 0)))
+    else: out.append(blocco((0, P / 2 + 0.03, 0.15), (L, 0.02, 0.3)).gira('X', -12, (0, P / 2 + 0.03, 0)))   # il coperchio a terra; dentro è vuota davvero
     if fattura == 'con ferri':                     # angolari e una fascia di ferro
         for sx in (-1, 1):
             for sy in (-1, 1):
