@@ -8,7 +8,7 @@ import { azione, chiama } from './chiamate.ts'
 import { I, imp, pannello, suImpostazioni } from './strumenti.ts'
 import { aggiornaFantasma, aggiornaTitolo, applica, apriVersione, dopoRete, ricalcola, suModifica, traduci } from './lavoro.ts'
 import { disegnaManiglie, elencoMasse, schedaMassa, suParla } from './masse.ts'
-import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
+import { chatDelTavolo, collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import * as THREE from 'three'
@@ -138,7 +138,8 @@ addEventListener('keydown', (e) => {
 })
 
 // ---------- chiudere la scheda con lavoro non salvato: il programma chiede prima (beforeunload)
-addEventListener('beforeunload', (e) => { if (S.modificata || nonSalvati().length) e.preventDefault() })
+// la bozza della scultura è già sul disco (bozza.json): chiede solo se un ritocco sta ancora per essere scritto
+addEventListener('beforeunload', (e) => { if (nonSalvati().length) e.preventDefault() })
 
 // ---------- la porta di Claude: quando Claude cambia qualcosa da fuori, la finestra si rilegge; per le foto si gira
 window.scultura.suEvento(async (x) => {
@@ -155,7 +156,7 @@ function senzaScultura () {
   S.codice = ''; S.versioni = []; S.att = 0; S.tratti = []; S.modificata = false; S.scelta = null; S.chat = []
   S.ric = { formato: 'scultura-ricetta/1', nome: '', griglia: { lo: [-0.1, -0.1, 0], n: [3, 3, 3], passo: 0.1 }, base: [], masse: [] }
   busto.geometry.dispose(); busto.geometry = new THREE.BufferGeometry(); busto.visible = false; S.rete = null
-  elencoMasse(); elencoVersioni(); elencoSculture(); disegnaChat(); disegnaSegni(); $('#chi').textContent = 'Nessuna scultura aperta'
+  elencoMasse(); elencoVersioni(); elencoSculture(); disegnaChat(); disegnaSegni(); void chatDelTavolo(); $('#chi').textContent = 'Nessuna scultura aperta'
 }
 async function archivia () {
   if (!S.codice) return

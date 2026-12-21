@@ -161,7 +161,7 @@ export function collegaSalvataggio (tavolo: string, f: typeof quandoSalvato) { t
 export const nonSalvati = () => [...attese.keys()]
 function daSalvare (l: Lavoro) {
   segnaUltimo('modello'); quandoSalvato(l.codice, 'da salvare')
-  clearTimeout(attese.get(l.codice)); attese.set(l.codice, window.setTimeout(() => void salva(l.codice), 6000))
+  clearTimeout(attese.get(l.codice)); attese.set(l.codice, window.setTimeout(() => void salva(l.codice), 700))   // a ogni modifica, come gli altri banchi (Nico 21/12)
 }
 /** Salva subito il ritocco di un modello. */
 export async function salva (codice: string) {

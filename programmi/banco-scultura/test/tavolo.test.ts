@@ -133,3 +133,13 @@ test('le cartelle archiviate nella libreria non compaiono più fra le cartelle d
   assert.ok(!g.some((n) => n.startsWith('anatomico-maschile')), g.join(', '))
   assert.ok(g.includes('anatomico-femminile'))
 })
+
+test('senza scultura la chat è del tavolo: nota, puntina e freccia numerate, le legge Claude', () => {
+  const ctx = nuovo(), t = esegui(ctx, 'tavolo.nuovo') as Tavolo
+  esegui(ctx, 'tavolo.scrivi', { tavolo: t.codice, testo: 'spalle più larghe' })
+  esegui(ctx, 'tavolo.scrivi', { tavolo: t.codice, testo: 'qui', punto: [0, 0.1, 1.5], masse: ['MOD-0001 uomo'] })
+  const c = esegui(ctx, 'tavolo.scrivi', { tavolo: t.codice, testo: 'da qui a qui', freccia: [[0, 0, 1], [0, 0.1, 1]] }) as { pin?: number, perClaude?: boolean }[]
+  assert.deepEqual(c.map((m) => m.pin), [undefined, 1, 2]); assert.ok(c.every((m) => m.perClaude))
+  assert.equal((esegui(ctx, 'tavolo.chat', { tavolo: t.codice }) as unknown[]).length, 3)
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.scrivi', { tavolo: t.codice, testo: ' ' })), 'BS-0007')
+})
