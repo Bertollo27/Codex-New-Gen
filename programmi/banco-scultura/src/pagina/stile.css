@@ -102,3 +102,4 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #studio .nome{width:100%;text-align:left;min-height:28px;padding:3px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #studio .file{margin:2px 0 0 10px}#studio .file summary{font-size:12px;color:var(--tenue);cursor:pointer}#studio .file button{display:block;margin:3px 0;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tavolo input[type=checkbox]{flex:none}
+#sx h2 select{float:right;max-width:150px;min-height:24px;padding:1px 4px;font-size:12px;margin-top:-3px}

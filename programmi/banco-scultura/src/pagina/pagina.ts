@@ -12,7 +12,7 @@ import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import { colora } from './vista.ts'
-import { avviaTavolo, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -121,6 +121,16 @@ addEventListener('keydown', (e) => {
   if ((e.key === '[' || e.key === ']') && 'raggio' in I()) { const v = I(); v.raggio = Math.max(0.5, Math.min(10, v.raggio + (e.key === ']' ? 0.5 : -0.5))); usa(S.attrezzo); return }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); void chiama(() => window.scultura.nuovaFinestra()); return }
   if (e.key.toLowerCase() === 'f' && !e.ctrlKey) inquadraTutto()
+})
+
+// ---------- la porta di Claude: quando Claude cambia qualcosa da fuori, la finestra si rilegge; per le foto si gira
+window.scultura.suEvento(async (x) => {
+  if (x.tipo === 'aggiorna') {
+    await aggiornaTavolo()
+    S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? S.sculture
+    const sua = sculturaDelTavolo()
+    if (sua && sua !== S.codice && !S.modificata) await apri(sua, -1); else if (S.codice) await apri(S.codice)
+  } else if (x.tipo === 'vista' && x.vista !== 'com-è') inquadraTutto(x.vista)
 })
 
 // ---------- avvio: il tavolo di questa finestra, la sua scultura (o l'ultima, o una nuova dall'esempio)

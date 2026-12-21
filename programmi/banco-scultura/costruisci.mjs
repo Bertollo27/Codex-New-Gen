@@ -13,3 +13,4 @@ await build({ ...browser, entryPoints: ['src/pagina/pagina.ts'], outfile: 'dist/
 await build({ ...browser, entryPoints: ['src/motore/lavoratore.ts'], outfile: 'dist/pagina/motore.js' })
 for (const f of ['index.html', 'stile.css']) cpSync(`src/pagina/${f}`, `dist/pagina/${f}`)
 cpSync('esempi', 'dist/esempi', { recursive: true })
+cpSync('script', 'dist/script', { recursive: true, filter: (f) => !f.includes('__pycache__') })

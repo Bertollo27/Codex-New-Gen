@@ -65,6 +65,6 @@ Per ora lo fa a mano dal pc2; il collegamento diretto è un pezzo futuro.
 | Busto d'esempio (ricetta) | fatto | `esempi/busto.json` |
 | Modelli nuovi a pezzi da fondere o tenere separati; modelli importati da scolpire | prossimo pezzo | richiesta di Nico 21/12 |
 | Esportazione per la Bottega (.glb con `_PEZZO`, UV) | da fare (prossimo pezzo) | concordato col thread della Bottega il 21/12 |
-| Porta per il lavoro diretto di Claude e i suoi script (anatomia, corpo, intaglio) | prossimo pezzo | richiesta di Nico 21/12 |
+| Porta per il lavoro diretto di Claude (comandi, foto delle finestre) e cassetto degli script Python e Blender | 0.3.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/script.ts`, `src/programma/lavoro-diretto.ts`, `script/`, `schede/porta.md` |
 | Griglia più fine sul pc2 | più avanti | |
 | Pennello con stampo, gabbia delle proporzioni | più avanti | |

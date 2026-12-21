@@ -69,7 +69,8 @@ function inFila () {
 }
 
 /** Inquadra tutto ciò che si vede sul tavolo (tasto F). */
-export function inquadraTutto () {
+const DIREZIONI: Record<string, [number, number, number]> = { fronte: [0, 0.08, 1], retro: [0, 0.08, -1], lato: [1, 0.08, 0], 'lato-destro': [-1, 0.08, 0], 'tre-quarti': [0.62, 0.12, 0.78], alto: [0, 1, 0.35] }
+export function inquadraTutto (vista = 'fronte') {
   inFila()
   const b = new THREE.Box3()
   if (busto.visible && busto.geometry.attributes.position) b.expandByObject(busto)
@@ -82,8 +83,9 @@ export function inquadraTutto () {
   const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
   const d = Math.max(dim.y, dim.x / (cam.aspect * (1 - coperto))) / 2 / tan * 1.12 + dim.z / 2
   const largo = 2 * d * tan * cam.aspect
-  centro.x -= coperto / 2 * largo
-  ctr.target.copy(centro); cam.position.set(centro.x, centro.y + d * 0.08, centro.z + d); ctr.update()
+  if (vista === 'fronte' || vista === 'retro') centro.x -= (vista === 'fronte' ? 1 : -1) * coperto / 2 * largo
+  const dir = new THREE.Vector3(...(DIREZIONI[vista] ?? DIREZIONI.fronte)).normalize()
+  ctr.target.copy(centro); cam.position.copy(centro).addScaledVector(dir, d); ctr.update()
 }
 
 async function carica (m: ModelloTavolo) {
@@ -102,7 +104,7 @@ export async function aggiorna (inquadra = false) {
   for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c) }
   elenca()
   for (const m of t.modelli) { await carica(m); vesti(m) }
-  elenca(); inFila(); if (inquadra) inquadraTutto()
+  elenca(); inFila(); void elencaTavoli(); if (inquadra) inquadraTutto()
 }
 /** La scultura aperta in questa finestra: il tavolo la ricorda per la prossima volta. */
 export const sculturaDelTavolo = () => tavolo.scultura
@@ -157,5 +159,16 @@ $('#studio').addEventListener('click', async (e) => {
 $('#bStudio').addEventListener('click', async () => { const r = await chiama(() => window.scultura.cartellaStudio()); if (r) void sfoglia() })
 $('#bAggiornaStudio').addEventListener('click', () => void sfoglia())
 
-/** All'apertura della finestra: tavolo e modelli studio. */
-export async function avviaTavolo () { await sfoglia(); await aggiorna(true) }
+// ---------- gli altri tavoli: si riaprono dalla tendina (ogni tavolo nella sua finestra)
+async function elencaTavoli () {
+  const tt = await azione<{ codice: string; modelli: string[] }[]>('tavolo.riassunto'); if (!tt) return
+  $('#tavoli').innerHTML = tt.map((t) => `<option value="${esc(t.codice)}" ${t.codice === TAVOLO ? 'selected' : ''}>${esc(t.codice)}${t.modelli.length ? ' · ' + esc(t.modelli.slice(0, 3).join(', ')) + (t.modelli.length > 3 ? '…' : '') : ' · vuoto'}</option>`).join('')
+}
+$('#tavoli').addEventListener('focus', () => void elencaTavoli())
+$('#tavoli').addEventListener('change', (e) => {
+  const t = (e.target as HTMLSelectElement).value; (e.target as HTMLSelectElement).value = TAVOLO
+  if (t !== TAVOLO) void chiama(() => window.scultura.apriTavolo(t))
+})
+
+/** All'apertura della finestra: tavolo, altri tavoli e modelli studio. */
+export async function avviaTavolo () { await elencaTavoli(); await sfoglia(); await aggiorna(true) }
