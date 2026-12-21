@@ -1,0 +1,15 @@
+{
+  "formato": "effetto-ng/1",
+  "nome": "Fuoco da campo",
+  "descrizione": "Fiamma in piedi verso chi guarda: lingue di fbm che salgono, nucleo chiaro, punte rosse. Prova del formato, non ancora lo stile del gioco.",
+  "forma": "lato",
+  "misura": [1, 1.4],
+  "ciclo": 3,
+  "fusione": "somma",
+  "colori": { "uCaldo": "#ffd27a", "uFreddo": "#c2301a" },
+  "parametri": {
+    "uAltezza": { "valore": 0.75, "min": 0.2, "max": 1, "nome": "Altezza" },
+    "uVelocita": { "valore": 1.4, "min": 0.2, "max": 4, "nome": "Velocità" }
+  },
+  "frammento": "void main() {\n  vec2 uv = vUv;\n  float t = uTempo * uVelocita;\n  float base = 1.0 - smoothstep(0.0, 0.42, abs(uv.x - 0.5) + uv.y * 0.18);\n  float n = fbm(vec2(uv.x * 4.0, uv.y * 3.0 - t * 2.0));\n  float lingua = smoothstep(uAltezza, 0.0, uv.y + (n - 0.5) * 0.55);\n  float f = clamp(base * lingua * (0.6 + n), 0.0, 1.0);\n  vec3 c = mix(uFreddo, uCaldo, smoothstep(0.25, 0.9, f));\n  gl_FragColor = vec4(c * f * uIntensita * 1.6, f * uIntensita);\n}"
+}
