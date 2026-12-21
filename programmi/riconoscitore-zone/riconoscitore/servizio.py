@@ -18,7 +18,7 @@ import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import CODICE, VERSIONE, banco, completa, lavoro, scansione
+from . import CODICE, METODO_ZONE, VERSIONE, banco, completa, lavoro, scansione
 from .motore import Motore, memoria_esaurita
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -125,7 +125,7 @@ class Riconoscitore:
         try:
             lav = lavoro.leggi_lavoro(cartella)
             z = banco.zone_salvate(lav['banco'])
-            return bool(z) and z.get('impronta') == lavoro.impronta(lav, self.fam_doc['versione'], VERSIONE)
+            return bool(z) and z.get('impronta') == lavoro.impronta(lav, self.fam_doc['versione'], METODO_ZONE)
         except Exception:  # noqa: BLE001  un lavoro illeggibile si prova e l'errore finisce nel registro
             return False
 
@@ -169,7 +169,7 @@ class Riconoscitore:
             return self.scansione(cartella)
         lav = lavoro.leggi_lavoro(cartella)
         self.log.info(f'lavoro {lav["chiave"]}: {len(lav["viste"])} viste, {lav["nfacce"]} triangoli')
-        imp = lavoro.impronta(lav, self.fam_doc['versione'], VERSIONE)
+        imp = lavoro.impronta(lav, self.fam_doc['versione'], METODO_ZONE)
         self.motore.carica()
         try:
             ris = lavoro.esegui(lav, self.motore, self.fam_doc, self.voci, self.imp, self.imp['anteprime'], self.log.info)
