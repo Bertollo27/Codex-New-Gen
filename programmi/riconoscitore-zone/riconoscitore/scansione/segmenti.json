@@ -1,0 +1,153 @@
+{
+ "spiegazione": "Taglio del modello in zone prima del riconoscitore (idea di Nico 21/12 04:34: meno pezzi possibili per zona, meno errori). Nomi e ordine come le zone del Banco (thread «Rifare il Banco come programma a sé», 21/12): testa, busto, braccio_sx, braccio_dx, mano_sx, mano_dx, gambe. Altezze in frazioni dell'altezza della figura, larghezze in frazioni dell'altezza dal centro (sx = x negativa). Zone larghe e sovrapposte, così un pezzo sul confine resta intero in almeno una; nella proposta ogni triangolo prende la prima zona che lo contiene, nell'ordine «ordine_proposta». Una zona può avere riquadri «altri» uniti al primo (gambe: piedi larghi fino a ±0,36 sotto 0,26, perché sui corpi grossi come Vulkaros gli stivali escono da ±0,14).",
+ "zone": [
+  {
+   "nome": "testa",
+   "z": [
+    0.83,
+    1.01
+   ],
+   "x": null,
+   "pezzi": [
+    "elmo",
+    "cappuccio",
+    "pelle"
+   ]
+  },
+  {
+   "nome": "busto",
+   "z": [
+    0.36,
+    0.92
+   ],
+   "x": [
+    -0.15,
+    0.15
+   ],
+   "pezzi": [
+    "spallaccio",
+    "corazza",
+    "cintura",
+    "mantello",
+    "tunica",
+    "falda",
+    "pelle",
+    "veste"
+   ]
+  },
+  {
+   "nome": "braccio_sx",
+   "z": [
+    0.48,
+    0.9
+   ],
+   "x": [
+    -1,
+    -0.08
+   ],
+   "pezzi": [
+    "spallaccio",
+    "bracciale",
+    "pelle",
+    "scudo",
+    "arma"
+   ]
+  },
+  {
+   "nome": "braccio_dx",
+   "z": [
+    0.48,
+    0.9
+   ],
+   "x": [
+    0.08,
+    1
+   ],
+   "pezzi": [
+    "spallaccio",
+    "bracciale",
+    "pelle",
+    "scudo",
+    "arma"
+   ]
+  },
+  {
+   "nome": "mano_sx",
+   "z": [
+    0.25,
+    0.62
+   ],
+   "x": [
+    -1,
+    -0.11
+   ],
+   "pezzi": [
+    "guanto",
+    "bracciale",
+    "pelle",
+    "scudo",
+    "arma"
+   ]
+  },
+  {
+   "nome": "mano_dx",
+   "z": [
+    0.25,
+    0.62
+   ],
+   "x": [
+    0.11,
+    1
+   ],
+   "pezzi": [
+    "guanto",
+    "bracciale",
+    "pelle",
+    "scudo",
+    "arma"
+   ]
+  },
+  {
+   "nome": "gambe",
+   "z": [
+    -0.01,
+    0.52
+   ],
+   "x": [
+    -0.14,
+    0.14
+   ],
+   "pezzi": [
+    "stivale",
+    "schiniere",
+    "ginocchiera",
+    "falda",
+    "mantello",
+    "pelle",
+    "veste",
+    "arma"
+   ],
+   "altri": [
+    {
+     "z": [
+      -0.01,
+      0.26
+     ],
+     "x": [
+      -0.36,
+      0.36
+     ]
+    }
+   ]
+  }
+ ],
+ "ordine_proposta": [
+  "testa",
+  "mano_sx",
+  "mano_dx",
+  "braccio_sx",
+  "braccio_dx",
+  "gambe",
+  "busto"
+ ]
+}

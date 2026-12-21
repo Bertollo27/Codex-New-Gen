@@ -1,0 +1,151 @@
+"""Prove del lavoro «scansione/1» con un modello piccolo scritto qui (.glb e .gltf) e un motore finto.
+Le foto le fa la scheda video (moderngl): senza moderngl le prove che fotografano si saltano.
+Si lanciano con:  python -m unittest discover -s programmi/riconoscitore-zone/prove
+"""
+import base64
+import json
+import os
+import shutil
+import struct
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from riconoscitore.scansione import gltf  # noqa: E402
+from riconoscitore.servizio import Riconoscitore, trova_lavori  # noqa: E402
+
+try:
+    from riconoscitore.scansione import foto
+    foto.contesto().release()
+    GPU = True
+except Exception:  # noqa: BLE001
+    GPU = False
+
+
+def modello():
+    """Due rettangoli in piedi (glTF: Y in alto), larghi 20 cm: la testa (1,6-1,8 m) e le gambe (0-0,9 m)."""
+    p = []
+    for y0, y1 in ((1.6, 1.8), (0.0, 0.9)):
+        p += [[-0.1, y0, 0], [0.1, y0, 0], [0.1, y1, 0], [-0.1, y1, 0]]
+    pos = np.array(p, np.float32)
+    idx = np.array([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7], np.uint16)
+    blob = pos.tobytes() + idx.tobytes()
+    js = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0}],
+          'meshes': [{'primitives': [{'attributes': {'POSITION': 0}, 'indices': 1}]}],
+          'buffers': [{'byteLength': len(blob)}],
+          'bufferViews': [{'buffer': 0, 'byteLength': pos.nbytes}, {'buffer': 0, 'byteOffset': pos.nbytes, 'byteLength': idx.nbytes}],
+          'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': 8, 'type': 'VEC3', 'min': [-0.1, 0, 0], 'max': [0.1, 1.8, 0]},
+                        {'bufferView': 1, 'componentType': 5123, 'count': 12, 'type': 'SCALAR'}]}
+    return js, blob
+
+
+def scrivi_glb(percorso):
+    js, blob = modello()
+    j = json.dumps(js).encode()
+    j += b' ' * (-len(j) % 4)
+    blob += b'\0' * (-len(blob) % 4)
+    with open(percorso, 'wb') as f:
+        f.write(b'glTF' + struct.pack('<II', 2, 12 + 8 + len(j) + 8 + len(blob)))
+        f.write(struct.pack('<I', len(j)) + b'JSON' + j + struct.pack('<I', len(blob)) + b'BIN\0' + blob)
+
+
+def scrivi_gltf(percorso):
+    js, blob = modello()
+    js['buffers'][0]['uri'] = 'data:application/octet-stream;base64,' + base64.b64encode(blob).decode()
+    with open(percorso, 'w') as f:
+        json.dump(js, f)
+
+
+class MotoreFinto:
+    """Trova un elmo e uno stivale grandi come tutta la foto (il riconoscitore poi li ammette solo nelle loro zone)."""
+    dispositivo = 'finto'
+
+    def carica(self, *_a):
+        pass
+
+    def libera(self):
+        pass
+
+    def libera_se_fermo(self, _m):
+        pass
+
+    def trova(self, im, parole, soglia):
+        return [(parole.index(p), 0.3, [0, 0, im.width, im.height]) for p in ('a helmet', 'a boot') if p in parole]
+
+    def ritaglia(self, im, riquadri):
+        return [np.ones((im.height, im.width), bool) for _ in riquadri]
+
+
+class Prove(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        os.environ['NG_RICONOSCITORE_RADICE'] = self.tmp
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def lavoro(self, modello, nfacce=4):
+        lav = os.path.join(self.tmp, 'riconoscitore', '_scansione', 'bd-1-123')
+        os.makedirs(lav)
+        json.dump({'tipo': 'scansione', 'formato': 'scansione/1', 'chiave': 'bd-1', 'modello': modello, 'nfacce': nfacce},
+                  open(os.path.join(lav, 'info.json'), 'w'))
+        return lav
+
+    def test_legge_glb_e_gltf_uguali(self):
+        a, b = os.path.join(self.tmp, 'm.glb'), os.path.join(self.tmp, 'm.gltf')
+        scrivi_glb(a)
+        scrivi_gltf(b)
+        ma, mb = gltf.carica(a), gltf.carica(b)
+        self.assertEqual(len(ma.t), 4)
+        np.testing.assert_allclose(ma.v, mb.v)
+        # Z in alto, base a 0, faccia verso −Y: la testa sta in cima
+        self.assertAlmostEqual(float(ma.v[:, 2].max()), 1.8, 5)
+        self.assertAlmostEqual(float(np.abs(ma.v[:, 1]).max()), 0.0, 5)
+
+    def test_formato_non_letto(self):
+        with self.assertRaisesRegex(ValueError, 'non letto'):
+            gltf.carica(os.path.join(self.tmp, 'm.fbx'))
+
+    @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
+    def test_scansione(self):
+        g = os.path.join(self.tmp, 'm.glb')
+        scrivi_glb(g)
+        lav = self.lavoro(g)
+        ric = Riconoscitore(motore=MotoreFinto())
+        self.assertIn(lav, trova_lavori(self.tmp))
+        self.assertFalse(ric.gia_fatto(lav))
+        ric.fai(lav)
+        self.assertTrue(ric.gia_fatto(lav))
+        f = json.load(open(os.path.join(lav, 'fatto.json')))
+        self.assertEqual((f['formato'], f['chiave'], f['facce']), ('scansione/1', 'bd-1', 4))
+        p = json.load(open(os.path.join(lav, 'bd-1.pezzi_proposta.json')))
+        self.assertEqual(p['formato'], 'pezzi-proposta/1')
+        lab = np.frombuffer(base64.b64decode(p['lab']), np.uint8)
+        zona = np.frombuffer(base64.b64decode(p['zona']), np.uint8)
+        sic = np.frombuffer(base64.b64decode(p['sicurezza']), np.uint8)
+        self.assertEqual([p['tipi'][i] for i in lab], ['elmo', 'elmo', 'stivale', 'stivale'])
+        self.assertEqual([p['zone'][i] for i in zona], ['testa', 'testa', 'gambe', 'gambe'])
+        self.assertTrue((sic > 0).all() and (sic <= 100).all())
+        self.assertEqual(p['firma']['facce'], 4)
+
+    @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
+    def test_triangoli_diversi_dal_banco_errore_in_fatto(self):
+        g = os.path.join(self.tmp, 'm.glb')
+        scrivi_glb(g)
+        lav = self.lavoro(g, nfacce=5)
+        with self.assertRaises(ValueError):
+            Riconoscitore(motore=MotoreFinto()).fai(lav)
+        self.assertIn('ordine diverso', json.load(open(os.path.join(lav, 'fatto.json')))['errore'])
+
+    def test_fbx_errore_in_fatto(self):
+        lav = self.lavoro(os.path.join(self.tmp, 'manca.fbx'))
+        with self.assertRaises(ValueError):
+            Riconoscitore(motore=MotoreFinto()).fai(lav)
+        self.assertIn('errore', json.load(open(os.path.join(lav, 'fatto.json'))))
+
+
+if __name__ == '__main__':
+    unittest.main()

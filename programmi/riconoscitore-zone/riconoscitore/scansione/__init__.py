@@ -1,0 +1,190 @@
+"""Lavoro «scansione/1»: il modello appena entrato nel Banco viene scansionato a pezzi, da rifinire col pennello.
+
+Metodo dello studio dei pezzi (21/12/2026, /mnt/project-files/studio-pezzi/script: foto_zone, riconosci, proposta), senza
+Blender: il .glb si legge qui (gltf.py, triangoli già nell'ordine del Banco), le foto le fa la scheda video (foto.py).
+
+Cartella del lavoro (la scrive il Banco, una nuova per ogni richiesta):
+  <_banco>/_scansione/<chiave>-<millisecondi>/
+    info.json   scritto per ultimo: {tipo:'scansione', formato:'scansione/1', chiave, modello:<percorso del .glb>, nfacce}
+Risposta nella stessa cartella:
+  <chiave>.pezzi_proposta.json   formato pezzi-proposta/1 (tipi, zone, facce, lab, sicurezza, zona in base64, conta, firma)
+  fatto.json                     scritto per ultimo: {formato, chiave, facce, secondi, dispositivo, conta} o {formato, errore}
+"""
+import base64
+import hashlib
+import json
+import os
+import time
+
+import numpy as np
+from PIL import Image
+
+from . import foto, gltf
+
+FORMATO = 'scansione/1'
+QUI = os.path.dirname(os.path.abspath(__file__))
+SOGLIA = 0.12
+NON_VISTO = 255
+
+
+def leggi_regole():
+    with open(os.path.join(QUI, 'segmenti.json'), encoding='utf-8') as f:
+        seg = json.load(f)
+    with open(os.path.join(QUI, 'pezzi.json'), encoding='utf-8') as f:
+        pezzi = json.load(f)['pezzi']
+    return seg, pezzi
+
+
+def vota(idb, maschere, tipi_maschera, punteggi, scarta, nt, K, conti):
+    """Voti di una foto (come riconosci.py): dove le maschere si sovrappongono vince la più piccola; ogni triangolo visto
+    prende un voto per il tipo della maggioranza dei suoi pixel (se è almeno la metà); la pelle conta a parte («nudo»)."""
+    visto, voti, punti, nudo = conti
+    vis = idb >= 0
+    pel = np.zeros(idb.shape, bool)
+    lab = np.full(idb.shape, -1, np.int16)
+    sc = np.zeros(idb.shape, np.float32)
+    area = np.full(idb.shape, np.inf)
+    for m, ti, s in zip(maschere, tipi_maschera, punteggi):
+        m = m & vis
+        a = m.sum()
+        if ti in scarta:
+            pel |= m
+        if a == 0:
+            continue
+        w = m & (a < area)
+        lab[w], sc[w], area[w] = ti, s, a
+    t = idb[vis]
+    if t.size == 0:
+        return
+    lv = lab[vis]
+    visto[np.unique(t)] += 1
+    c = lv >= 0
+    tt = t[c].astype(np.int64) * K + lv[c]
+    cnt = np.bincount(tt, minlength=nt * K).reshape(nt, K)
+    tot = np.bincount(t, minlength=nt)
+    best = cnt.argmax(1)
+    mx = cnt.max(1)
+    ok = (mx * 2 >= tot) & (tot > 0) & (mx > 0)
+    voti[np.where(ok)[0], best[ok]] += 1
+    ssum = np.bincount(tt, weights=sc[vis][c], minlength=nt * K).reshape(nt, K)
+    punti[np.where(ok)[0], best[ok]] += ssum[ok, best[ok]] / np.maximum(cnt[ok, best[ok]], 1)
+    tp = idb[pel & vis]
+    if tp.size:
+        cp = np.bincount(tp, minlength=nt)
+        nudo[(cp * 2 >= np.maximum(tot, 1)) & (cp > 0)] += 1
+
+
+def lati_comuni(saldati):
+    """Coppie di triangoli che hanno un lato in comune (vertici saldati)."""
+    nt = len(saldati)
+    e = np.sort(np.vstack([saldati[:, [0, 1]], saldati[:, [1, 2]], saldati[:, [2, 0]]]), 1).astype(np.int64)
+    fi = np.tile(np.arange(nt), 3)
+    k = e[:, 0] * (int(saldati.max()) + 1) + e[:, 1]
+    o = np.argsort(k, kind='stable')
+    k, fi = k[o], fi[o]
+    pr = np.where(k[1:] == k[:-1])[0]
+    return fi[pr], fi[pr + 1]
+
+
+def proposta(visto, voti, nudo, tipi, saldati, giri=3):
+    """lab (tipo, «da classificare» = len(tipi), 255 non visto) e sicurezza 0-100, come proposta.py: la pelle prende il più
+    alto fra i suoi voti e «nudo»; 3 giri di maggioranza sui lati (2 vicini d'accordo, solo sotto il 60%, mai da o verso 255)."""
+    from scipy import sparse
+    nt = len(visto)
+    v = voti.astype(np.int32)
+    PEL = tipi.index('pelle')
+    v[:, PEL] = np.maximum(v[:, PEL], nudo)
+    DC = len(tipi)
+    lab = np.where(v.max(1) > 0, v.argmax(1), DC)
+    lab[visto == 0] = NON_VISTO
+    sic = np.where(visto > 0, np.round(100 * v.max(1) / np.maximum(visto, 1)), 0).clip(0, 100)
+    A, B = lati_comuni(saldati)
+    nv = DC + 2
+    for _ in range(giri):
+        L = lab.copy()
+        Lc = np.where(L == NON_VISTO, nv - 1, L)
+        cnt = sparse.coo_matrix((np.ones(len(A) * 2), (np.r_[A, B], np.r_[Lc[B], Lc[A]])), shape=(nt, nv)).toarray()[:, :-1]
+        best = cnt.argmax(1)
+        cambia = (cnt.max(1) >= 2) & (best != L) & (L != NON_VISTO) & (sic < 60)
+        lab[cambia] = best[cambia]
+    return lab, sic
+
+
+def zona_di(fot, zone, ordine):
+    """Zona del corpo di ogni triangolo: la prima, nell'ordine della proposta, che lo contiene (255 nessuna)."""
+    nomi = [z['nome'] for z in zone]
+    zona = np.full(len(fot.C), 255, np.uint8)
+    for n in ordine:
+        s = foto.dentro(zone[nomi.index(n)], fot.C, fot.H, fot.cx0)
+        zona[s & (zona == 255)] = nomi.index(n)
+    return zona
+
+
+def leggi_info(cartella):
+    with open(os.path.join(cartella, 'info.json'), encoding='utf-8') as f:
+        info = json.load(f)
+    if info.get('formato', FORMATO) != FORMATO:
+        raise ValueError(f'formato {info.get("formato")} sconosciuto (atteso {FORMATO})')
+    for k in ('chiave', 'modello'):
+        if not info.get(k):
+            raise ValueError(f'info.json senza «{k}»')
+    if not os.path.isfile(info['modello']):
+        raise ValueError(f'modello non trovato: {info["modello"]}')
+    return info
+
+
+def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=False):
+    t0 = time.time()
+    info = leggi_info(cartella)
+    seg, PEZZI = leggi_regole()
+    zone = seg['zone']
+    m = gltf.carica(info['modello'])
+    nt = len(m.t)
+    if info.get('nfacce') is not None and int(info['nfacce']) != nt:
+        raise ValueError(f'il Banco conta {info["nfacce"]} triangoli, il .glb ne ha {nt}: ordine diverso, scansione annullata')
+    tipi = [p['tipo'] for p in PEZZI]
+    K = len(tipi)
+    parole = [p for t in PEZZI for p in t['parole']]
+    tipo_parola = [i for i, t in enumerate(PEZZI) for _ in t['parole']]
+    scarta = {i for i, t in enumerate(PEZZI) if t.get('scarta')}
+    ammessi = {z['nome']: set(z['pezzi']) for z in zone}
+    conti = (np.zeros(nt, np.int16), np.zeros((nt, K), np.int16), np.zeros((nt, K), np.float32), np.zeros(nt, np.int16))
+    fot = foto.Fotografo(m, zone, lato)
+    try:
+        for zona, az, el in foto.viste(zone):
+            col, idb = fot.foto(zona, az, el)
+            if col is None:
+                continue
+            im = Image.fromarray(col)
+            sel = [(p, ti) for p, ti in zip(parole, tipo_parola) if PEZZI[ti]['tipo'] in ammessi[zona]]
+            trovati = motore.trova(im, [p for p, _ in sel], SOGLIA) if sel else []
+            maschere = motore.ritaglia(im, [b for _l, _s, b in trovati]) if trovati else []
+            vota(idb, maschere, [sel[l][1] for l, _s, _b in trovati], [s for _l, s, _b in trovati], scarta, nt, K, conti)
+            if anteprime:
+                im.save(os.path.join(cartella, f'zon_{zona}_{az}_{el}.png'))
+        zona = zona_di(fot, zone, seg.get('ordine_proposta', [z['nome'] for z in zone]))
+    finally:
+        fot.libera()
+    visto, voti, _punti, nudo = conti
+    lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
+    tutti = tipi + ['da_classificare']
+    conta = {t: int((lab == i).sum()) for i, t in enumerate(tutti)}
+    conta['non_visto'] = int((lab == NON_VISTO).sum())
+    with open(info['modello'], 'rb') as f:
+        impronta = hashlib.sha1(f.read()).hexdigest()[:16]
+    b64 = lambda a: base64.b64encode(a.astype(np.uint8).tobytes()).decode()  # noqa: E731
+    nome_prog = f'{programma["codice"]} {programma["versione"]}'
+    doc = {'formato': 'pezzi-proposta/1', 'stato': 'da classificare', 'programma': programma, 'tipi': tutti,
+           'zone': [z['nome'] for z in zone], 'facce': nt, 'lab': b64(lab), 'sicurezza': b64(sic), 'zona': b64(zona), 'conta': conta,
+           'firma': {'programma': nome_prog, 'parole': hashlib.sha1(json.dumps(tipi).encode()).hexdigest()[:8], 'modello': impronta, 'facce': nt}}
+    uscita = os.path.join(cartella, f'{info["chiave"]}.pezzi_proposta.json')
+    tmp = uscita + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False)
+    os.replace(tmp, uscita)
+    fatto = {'formato': FORMATO, 'chiave': info['chiave'], 'facce': nt, 'secondi': round(time.time() - t0, 1),
+             'dispositivo': getattr(motore, 'dispositivo', None), 'conta': conta, 'proposta': os.path.basename(uscita)}
+    with open(os.path.join(cartella, 'fatto.json'), 'w', encoding='utf-8') as f:
+        json.dump(fatto, f, ensure_ascii=False)
+    avviso(f'scansione {info["chiave"]}: {nt} triangoli in {fatto["secondi"]} s')
+    return fatto

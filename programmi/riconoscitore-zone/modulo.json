@@ -4,7 +4,7 @@
   "gruppo": "3D e animazioni",
   "necessita": "facoltativo",
   "consegna": "dentro",
-  "versione": "0.4.1",
+  "versione": "0.5.0",
   "peso_mb": 5300,
   "licenza": { "nome": "codice di NG; modelli Apache-2.0", "url": "https://huggingface.co/google/owlv2-base-patch16-ensemble", "ridistribuibile": true, "credito": "OWLv2 (Google, Apache-2.0), Segment Anything (Meta, Apache-2.0), PyTorch (BSD-3-Clause), Transformers (Hugging Face, Apache-2.0)" },
   "fonte": "programmi/riconoscitore-zone",
@@ -13,11 +13,12 @@
     { "nome": "Python", "versione": "3.11", "consegna": "scaricato", "fonte": "https://www.python.org", "licenza": "PSF-2.0" },
     { "nome": "PyTorch e torchvision con CUDA", "versione": "vedi requisiti.txt", "consegna": "scaricato", "fonte": "https://download.pytorch.org/whl/cu126", "licenza": "BSD-3-Clause" },
     { "nome": "google/owlv2-base-patch16-ensemble", "consegna": "scaricato", "fonte": "https://huggingface.co/google/owlv2-base-patch16-ensemble", "licenza": "Apache-2.0" },
-    { "nome": "facebook/sam-vit-base", "consegna": "scaricato", "fonte": "https://huggingface.co/facebook/sam-vit-base", "licenza": "Apache-2.0" }
+    { "nome": "facebook/sam-vit-base", "consegna": "scaricato", "fonte": "https://huggingface.co/facebook/sam-vit-base", "licenza": "Apache-2.0" },
+    { "nome": "moderngl", "versione": "5.13.0", "consegna": "scaricato", "fonte": "https://pypi.org/project/moderngl/", "licenza": "MIT" }
   ],
   "installa": ["lancia installa.ps1 dalla cartella programmi\\riconoscitore-zone del Codex: crea l'ambiente Python, scarica PyTorch e i modelli, copia il programma nella cartella d'installazione"],
   "configura": ["in impostazioni.json della cartella d'installazione: «cartelle» da guardare (dove stanno i modelli col Banco), «dispositivo» auto/cuda/cpu, soglie"],
   "verifica": { "comando": "venv\\Scripts\\python.exe -m riconoscitore verifica (dalla cartella programma)", "esito_atteso": "ultima riga OK" },
-  "usato_da": ["Banco di Dissezione: fase «Zone» dopo «✓ Approva il manichino»"],
+  "usato_da": ["Banco di Dissezione: fase «Zone» dopo «✓ Approva il manichino»", "Banco di Dissezione: scansione a pezzi all'apertura del modello (scansione/1)"],
   "chiamato_da": []
 }
