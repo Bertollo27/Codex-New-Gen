@@ -1,6 +1,6 @@
 // IL PANNELLO DELLA FASE COLORE (cantiere: Nico 20/12 02:57-04:06, 23:49): si sceglie un colore (i punti simili si
 // illuminano), si ritocca con pennello e gomma, si registra la zona con nome e materiale. Le zone si accendono,
-// nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). «🪣 Fino ai margini» e
+// nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). «🔳 Fino ai margini» e
 // «〰 Linea» lavorano sui margini (famiglie di pattern, salti di colore, pieghe), che fermano anche «💧 Cola». I conti
 // stanno in src/colore/ (funzioni pure); qui gesti e disegno.
 import { impacchetta, spacchetta } from '../colore/bitset.ts'
