@@ -23,7 +23,11 @@ export function preparaRaggi (g: THREE.Object3D) {
 const PASSO = 0.005                       // di quanto si muove la superficie in una pennellata a forza 1 (m, come l'argilla)
 interface Pezzo { mesh: THREE.Mesh; maglia: Maglia; sporchi: Set<number> }
 interface Lavoro { codice: string; gruppo: THREE.Group; pezzi: Pezzo[]; cx: number }
-type Gesto = { codice: string; voci: [Pezzo, Map<number, [number, number, number]>][] }
+type Gesto = { codice: string; voci: [Pezzo, Map<number, [number, number, number]>][]; id?: number; dopo?: Gesto }
+let contaGesti = 0
+let quandoGesto: (id: number, codice: string) => void = () => {}
+/** Chi scrive il gesto nella cronologia (pagina.ts). */
+export function collegaGesti (f: typeof quandoGesto) { quandoGesto = f }
 const lavori = new Map<string, Lavoro>()
 const annullabili: Gesto[] = []
 const rifacibili: Gesto[] = []          // i gesti annullati, per «↷ Ripeti» (Nico 21/12); un gesto nuovo li svuota
@@ -135,21 +139,40 @@ export function fineGesto () {
   for (const z of l.pezzi) { const t = z.maglia.finisci(); if (t) voci.push([z, t]) }
   for (const z of l.pezzi) if (voci.some(([p]) => p === z)) z.mesh.geometry.boundsTree?.refit()
   if (!voci.length) return
-  annullabili.push({ codice: l.codice, voci }); if (annullabili.length > 40) annullabili.shift()
+  const g: Gesto = { codice: l.codice, voci, id: ++contaGesti }; g.dopo = adesso(g)
+  annullabili.push(g); if (annullabili.length > 40) annullabili.shift()
   rifacibili.length = 0
-  daSalvare(l)
+  daSalvare(l); quandoGesto(g.id!, l.codice)
 }
 export const gestoInCorso = () => !!inCorso
 
 /** Annulla l'ultimo gesto su un modello importato (true se c'era). */
 export function annullaModello (): boolean {
   const g = annullabili.pop(); if (!g) return false
-  rifacibili.push(adesso(g)); metti(g); return true
+  rifacibili.push({ ...adesso(g), id: g.id, dopo: g.dopo }); metti(g); return true
 }
 /** Rifà l'ultimo gesto annullato su un modello importato (true se c'era). */
 export function ripetiModello (): boolean {
   const g = rifacibili.pop(); if (!g) return false
-  annullabili.push(adesso(g)); metti(g); return true
+  annullabili.push({ ...adesso(g), id: g.id, dopo: g.dopo }); metti(g); return true
+}
+/**
+ * Toglie un gesto vecchio tenendo quelli dopo: a ogni punto toccato si toglie lo spostamento di quel gesto (dopo − prima).
+ * Se i gesti dopo toccano gli stessi punti il risultato è un'approssimazione: senza `forza` dà quanti sono (e non tocca
+ * niente), così la pagina avvisa. true = tolto.
+ */
+export function togliGesto (id: number, forza: boolean): number | true {
+  const i = annullabili.findIndex((g) => g.id === id); if (i < 0) return true
+  const g = annullabili[i], dopo = annullabili.slice(i + 1).filter((x) => x.codice === g.codice)
+  const tocca = (x: Gesto) => x.voci.some(([z, t]) => g.voci.some(([z2, t2]) => z === z2 && [...t.keys()].some((c) => t2.has(c))))
+  const n = dopo.filter(tocca).length
+  if (n && !forza) return n
+  const nuovo: Gesto = { codice: g.codice, voci: g.voci.map(([z, prima], k) => {
+    const fine = g.dopo!.voci[k][1], m = new Map<number, [number, number, number]>()
+    for (const [c, p] of prima) { const f = fine.get(c)!, o = 3 * c; m.set(c, [z.maglia.pos[o] - (f[0] - p[0]), z.maglia.pos[o + 1] - (f[1] - p[1]), z.maglia.pos[o + 2] - (f[2] - p[2])]) }
+    return [z, m]
+  }) }
+  annullabili.splice(i, 1); rifacibili.length = 0; metti(nuovo); return true
 }
 function metti (g: Gesto) {
   for (const [z, t] of g.voci) {
