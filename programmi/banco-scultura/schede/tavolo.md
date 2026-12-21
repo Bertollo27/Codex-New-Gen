@@ -26,6 +26,9 @@ in schermate separate, ma divise in schede come in un browser») c'è una finest
   Ctrl+1…9 = scheda n (9 = ultima), Ctrl+W = chiudi. Ogni scheda è la pagina del banco col suo tavolo (una
   WebContentsView): solo quella davanti si disegna. All'avvio si riaprono tutte le schede dell'ultima volta
   (`<dati>/tavoli/aperti.json`), con davanti quella che era davanti; la tendina «Sul tavolo» apre un tavolo nella sua scheda.
+- **Animazioni** (0.8.1, `src/pagina/animazioni.ts`): se un .glb porta scheletro e clip, sotto il modello compare la
+  tendina «Animazione» (riposo + le clip); con due o più modelli animati, in cima «Animazione per tutti» le fa partire
+  insieme. Solo nella vista. Un glb senza materiale prende quello di riserva del glTF, metallico: il banco lo mostra opaco.
 - **Dati**: `SCULTURA_DATI`, poi `dati` in `%APPDATA%\banco-scultura\impostazioni.json`, poi Documenti\Banco di scultura.
 
 ## Errori

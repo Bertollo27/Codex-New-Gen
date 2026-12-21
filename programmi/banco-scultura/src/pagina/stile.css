@@ -142,3 +142,6 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #cSolidi textarea{width:100%;box-sizing:border-box;font:12px/1.35 ui-monospace,Consolas,monospace;resize:vertical;margin-top:4px}
 #cSolidi .r{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 #solEsito{font-size:12px;margin-top:4px}
+/* animazioni dei modelli (tendina sotto la riga del modello) */
+label.anim { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a9a59b; margin-top: 4px; }
+label.anim select { flex: 1; min-width: 0; }
