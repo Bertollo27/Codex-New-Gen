@@ -196,9 +196,10 @@ export class PannelloScheletro {
     clearTimeout(this.timer)
     if (!this.codice || !this.sk) return false
     const codice = this.codice, scheletro = this.sk
-    const r = await this.chiama(() => window.banco.azione('banco.scheletro', { codice, scheletro }))
+    const r = await this.chiama(() => window.banco.azione<{ scartati?: string[] }>('banco.scheletro', { codice, scheletro }))
     this.suSalvato('punti dello scheletro', !!r)
     if (!r) return false
+    if (r.scartati?.length) this.avvisa(`Salvato, ma senza ${r.scartati.join(', ')}: coordinate non valide, rimettili col clic`)
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)
     return true

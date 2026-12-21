@@ -2,7 +2,7 @@
 // manica), centro del volume, assi delle fette, salvataggio e approvazione «ufficiale» che decade col ritocco.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { approva, apri, catena, salva } from '../../comune/src/fascicolo.ts'
@@ -77,15 +77,20 @@ test('partenza dalle foto rifatte: i ritocchi di prima restano, gli altri punti 
   assert.deepEqual(s.punti.spalla_S.xyz, [0.19, 1.41, 0]); assert.equal(s.punti.spalla_S.ritoccato, false)
 })
 
-test('errori: scheletro senza foto prima, punto troppo lontano, punto malformato', () => {
+test('errori: scheletro senza foto prima, troppo pochi punti; un punto lontano o incompleto NON blocca più il salvataggio', () => {
   const ctx = contesto(mkdtempSync(join(tmpdir(), 'banco-rit-'))), { codice } = apri(ctx, { nome: 'h.glb', impronta: sha256('h'), byte: 1 }).fascicolo
   const codiceErr = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e instanceof ErroreComune); return e.codice } assert.fail('nessun errore') }
   const sk = daFoto(FOTO)
   assert.equal(codiceErr(() => salvaScheletro(ctx, { codice, scheletro: sk })), 'BC-0006')
   salva(ctx, { codice, voce: 'scheletro_foto', versione: '1', parametri: {}, dati: FOTO })
+  // lontano dalle foto (spostato con la maniglia): si salva e conta come ritoccato (Nico 21/12: il lavoro non si blocca)
   sk.punti.gomito_S.xyz = [1, 1.1, 0]
-  assert.equal(codiceErr(() => salvaScheletro(ctx, { codice, scheletro: sk })), 'BC-0001')
-  // messo col clic sul modello (segnato): vale anche lontano dalle foto (Nico 21/12, mocap che sbaglia di molto)
-  sk.punti.gomito_S.segnato = true; salvaScheletro(ctx, { codice, scheletro: sk }); delete sk.punti.gomito_S.segnato
+  assert.equal(salvaScheletro(ctx, { codice, scheletro: sk }).parametri.ritoccati, 1)
+  // campi di contorno mancanti o rotti (scheletro arrivato dal cantiere): si completano; un punto senza coordinate resta fuori
+  const rotto = { punti: { ...sk.punti, spalla_S: { xyz: [0.2, 1.4, 0] }, gomito_S: { ...sk.punti.gomito_S, viste: null, scarto_cm: null }, naso: { xyz: [0, null, 0] } } }
+  const r = salvaScheletro(ctx, { codice, scheletro: rotto })
+  assert.deepEqual(r.scartati, ['naso'])
+  const dati = JSON.parse(readFileSync(join(ctx.dati, 'fascicoli', codice, 'analisi', 'scheletro.json'), 'utf8')).dati
+  assert.deepEqual(dati.punti.spalla_S.orig, [0.2, 1.4, 0]); assert.deepEqual(dati.punti.gomito_S.viste, []); assert.equal(dati.punti.gomito_S.scarto_cm, 0)
   assert.equal(codiceErr(() => salvaScheletro(ctx, { codice, scheletro: { punti: { a: { xyz: [0, 0] } } } })), 'BC-0001')
 })

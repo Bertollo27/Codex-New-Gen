@@ -68,3 +68,4 @@ finestra; i dati vanno nella cartella scritta in `impostazioni.json` della carte
 | Interfaccia un passo alla volta (passi, libreria a scomparsa, disegno di riferimento) | prima consegna, prove verdi | `src/pagina/disegno.ts`, `src/pagina/pagina.ts`, `specifiche/019-interfaccia.md`, `schede/interfaccia.md` |
 | Zone e pezzi (scansione a pezzi, revisione per zona del corpo, gruppi e tag) | seconda consegna (0.4.1: la scansione parte da sola), prove verdi | `src/colore/proposta.ts`, `src/pagina/scansione.ts`, `src/pagina/colore.ts`, `specifiche/020-zone-e-pezzi.md`, `schede/zone-e-pezzi.md` |
 | Storico, annulla, bozze; linee lungo le catene; bambole a pulsanti | prove verdi | `../comune/src/fascicolo.ts`, `src/archivio/bozze.ts`, `specifiche/021-storico-bozze.md` |
+| Modello a livelli per la libreria (`<nome>.livelli.glb`); scheletro che non si blocca; storico generico | prove verdi | `src/pagina/livelli.ts`, `src/archivio/livelli.ts`, `../comune/src/storico.ts` |

@@ -39,7 +39,7 @@ export class Vista3d {
   readonly camera = new THREE.PerspectiveCamera(35, 1, 0.01, 500)
   readonly orbita: OrbitControls
   /** le maglie del modello nell'ordine dei triangoli comuni, col primo triangolo di ognuna */
-  maglie: { me: THREE.Mesh; da: number; tex: THREE.Material }[] = []
+  maglie: { me: THREE.Mesh; da: number; tex: THREE.Material; orig: THREE.Material | THREE.Material[] }[] = []
   private modo: ModoVista = 'argilla'
   /** dopo ogni disegno (il confronto con l'originale e la lente disegnano sopra) */
   dopoDisegno: () => void = () => {}
@@ -171,7 +171,7 @@ export class Vista3d {
       const g = me.geometry
       if (!g.index) { const n = g.attributes.position.count, ix = n > 65535 ? new Uint32Array(n) : new Uint16Array(n); for (let i = 0; i < n; i++) ix[i] = i; g.setIndex(new THREE.BufferAttribute(ix, 1)) }
       g.computeBoundsTree({ indirect: true })
-      this.maglie.push({ me, da, tex: materialeTexture(me.material) }); da += g.index!.count / 3
+      this.maglie.push({ me, da, tex: materialeTexture(me.material), orig: me.material }); da += g.index!.count / 3
     })
     if (this.modello) this.scena.remove(this.modello)
     this.modello = m.oggetto; this.scena.add(m.oggetto); this.mostraScheletro(null); this.vista(this.modo)

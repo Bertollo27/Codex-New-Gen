@@ -46,6 +46,19 @@ l'intero modello»). Formato della scansione concordato col thread dello studio 
 - Prove: `test/scansione.test.ts` (giro completo, spento, errore, lunghezza sbagliata) e `prove/scansione-finestra.cjs`
   (riconoscitore finto: 14 pezzi da rivedere senza toccare niente).
 
+## Aggiunta 0.5.3: il modello a livelli per la libreria
+
+- Nico 21/12 17:24: «in libreria quando un pezzo viene diviso dal dissettore il modello viene sempre caricato nella
+  versione a livelli». Quando l'ultima zona con pezzi è confermata (o con «🗂 Salva a livelli» da «Tutto il modello»),
+  la pagina costruisce `<nome>.livelli.glb` e il Banco lo scrive accanto al posto d'origine del modello (azione
+  `banco.livelli`, scrittura atomica, solo file glTF binari).
+- Forma (`banco-livelli/1`, concordata col banco dello scultore il 21/12): un nodo per gruppo (Corpo, Vestito, Armatura,
+  Accessorio, Da classificare), una maglia per pezzo col suo nome, extras del pezzo `{zona, materiale, tag}`, extras
+  della scena `{formato, banco: <codice>}`; i triangoli fuori da ogni pezzo vanno in «Resto» sotto «Da classificare».
+  Triangoli, UV e materiali sono quelli del file originale; un pezzo diviso fra più maglie è un nodo con una maglia per parte.
+- La libreria apre il `.livelli.glb` al posto dell'originale, che intanto è incamerato nel fascicolo.
+- Prove: `archivio.test.ts` (dove va il file, solo .glb), `prove/zone-finestra.cjs` (15 livelli, tag e gruppo negli extras).
+
 ## Fuori (prossime consegne)
 
 - Superfici col foglio aspirato, verifica e approvazione; Riepilogo spezzato con le schede.
