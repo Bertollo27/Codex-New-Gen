@@ -72,4 +72,4 @@ finestra; i dati vanno nella cartella scritta in `impostazioni.json` della carte
 | Aggiornamento all'apertura dall'icona; icona dei banchi (rosso) | prove verdi | `../comune/src/aggiorna.ts`, `../comune/src/icona.ts`, `src/programma/principale.ts` |
 | Taglio nel solco a catena dopo la scansione, pezzi incerti «da guardare»; correzione a due pennellate (✂ Vicino, ✂ Nel solco) | prove verdi | `src/colore/solco.ts`, `specifiche/022-taglio-nel-solco.md`, `prove/taglio-solco/` |
 | Misure dei pezzi per osso rispetto ai corpi della base 0 (pezzi-misure/1) | prove verdi | `src/misure/`, `corpi/misure-base0.json`, `specifiche/023-misure-dei-pezzi.md` |
-| 🧩 Componi: pezzi accesi col clic, «Fai gruppo» riapribile | prove verdi | `src/pagina/colore.ts`, `src/colore/zone.ts`, `specifiche/024-componi-gruppi.md` |
+| 🧩 Componi: pezzi accesi col clic, «Fai gruppo» riapribile; proposte del riconoscitore sul gruppo (gruppo/1) | prove verdi | `src/pagina/colore.ts`, `src/colore/zone.ts`, `src/colore/gruppo.ts`, `src/riconoscitore/lavoro.ts`, `specifiche/024-componi-gruppi.md` |

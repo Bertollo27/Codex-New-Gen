@@ -5,6 +5,7 @@ import { salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
 import { spacchetta, testoInByte } from './bitset.ts'
+import { propostaGruppoValida, type GruppoProposta } from './gruppo.ts'
 import { GRUPPI, MATERIALI, type Insieme, type PatternSalvati, type PiegheSalvate, type ZonaColore, type ZoneColore } from './forme.ts'
 import { VERSIONE_MARGINI } from './margini.ts'
 import { FATTA, VERSIONE_PATTERN } from './pattern.ts'
@@ -64,7 +65,11 @@ function insiemiValidi (x: unknown, ids: Set<string>): Insieme[] {
       if (usati.has(p)) throw no(`«${g.nome}»: un pezzo sta già in un altro gruppo`)
       usati.add(p)
     }
-    return { id: g.id, nome: g.nome.trim(), pezzi: [...g.pezzi] }
+    if (g.lavoro !== undefined && (typeof g.lavoro !== 'string' || !/^bd-[0-9a-f]{6,64}-\d{10,16}$/.test(g.lavoro))) throw no(`«${g.nome}»: lavoro del riconoscitore non valido`)
+    if (g.tipo !== undefined && (typeof g.tipo !== 'string' || !/^[a-z][a-z0-9_]{0,39}$/.test(g.tipo))) throw no(`«${g.nome}»: tipo non valido`)
+    let proposta: GruppoProposta | undefined
+    if (g.proposta !== undefined) { try { proposta = propostaGruppoValida(g.proposta) } catch { throw no(`«${g.nome}»: proposta del riconoscitore non valida`) } }
+    return { id: g.id, nome: g.nome.trim(), pezzi: [...g.pezzi], ...(g.lavoro ? { lavoro: g.lavoro } : {}), ...(proposta ? { proposta } : {}), ...(g.tipo ? { tipo: g.tipo } : {}) }
   })
 }
 

@@ -15,7 +15,7 @@ import { FORMATI, fileModello, incamera } from '../archivio/libreria.ts'
 import type { ModelloAperto } from '../forme/pagina.ts'
 import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
 import { portaRiferimento } from '../bambola/riferimenti.ts'
-import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, esitoCompleta, pelleVestito, scansione } from '../riconoscitore/lavoro.ts'
+import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, chiediGruppo, esitoCompleta, esitoGruppo, pelleVestito, scansione } from '../riconoscitore/lavoro.ts'
 import { cartellaDati } from './cartella-dati.ts'
 import { chiudiOfficina, lavora } from './officina.ts'
 import { registraSchema, servi } from './protocollo.ts'
@@ -105,6 +105,17 @@ ipcMain.handle('banco:scansione', (_e, codice: unknown, nfacce: unknown, avvia: 
   if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
   return scansione(ctx, { codice, modello: fileModello(ctx, codice), nfacce, avvia: avvia === true })
 }, INTERNO))
+
+// 🧩 PROPOSTE SUL GRUPPO: il riconoscitore guarda solo il gruppo e propone che cos'è; la pagina chiede l'esito.
+ipcMain.handle('banco:gruppo', (_e, codice: unknown, nome: unknown, gruppo: unknown, nfacce: unknown) => rispondiAsync(async () => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  return chiediGruppo(ctx, { codice, modello: fileModello(ctx, codice), nome, gruppo, nfacce })
+}, INTERNO))
+
+ipcMain.handle('banco:gruppo-esito', (_e, codice: unknown, lavoro: unknown) => rispondi(() => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  return esitoGruppo(ctx, { codice, lavoro })
+}))
 
 function finestra () {
   const w = new BrowserWindow({

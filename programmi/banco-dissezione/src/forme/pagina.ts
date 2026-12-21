@@ -4,6 +4,7 @@ import type { Fascicolo, StatoCatena, VoceSalvata } from './fascicolo.ts'
 import type { ScheletroFoto } from '../scheletro/forme.ts'
 import type { StatoRic, StatoScansione } from '../riconoscitore/lavoro.ts'
 import type { RigaRiferimento } from '../bambola/riferimenti.ts'
+import type { GruppoProposta } from '../colore/gruppo.ts'
 
 export type { Risposta }
 
@@ -34,4 +35,7 @@ export interface PortaBanco {
   esitoCompleta(codice: string, lavoro: string): Promise<Risposta<{ copertura: string | null }>>
   /** 🔍 scansione a pezzi dal riconoscitore: «avvia» chiede il lavoro se non c'è; senza, guarda solo se ha risposto */
   scansione(codice: string, nfacce: number, avvia: boolean): Promise<Risposta<StatoScansione>>
+  /** 🧩 proposte sul gruppo: i suoi triangoli (base64) al riconoscitore; poi l'esito, proposta null finché lavora */
+  gruppo(codice: string, nome: string, gruppo: string, nfacce: number): Promise<Risposta<{ lavoro: string; nota?: string }>>
+  esitoGruppo(codice: string, lavoro: string): Promise<Risposta<{ proposta: GruppoProposta | null }>>
 }

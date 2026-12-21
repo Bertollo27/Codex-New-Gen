@@ -17,14 +17,23 @@ catalogato»).
 4. **Modello a livelli**: i pezzi di un gruppo stanno sotto un nodo col nome del gruppo. **Misure**: ogni gruppo si
    misura anche intero («gruppo: <nome>»).
 
+5. **Proposte sul gruppo** (lavoro gruppo/1 col riconoscitore, concordato col suo thread il 21/12): a «Fai gruppo» il
+   Banco scrive `riconoscitore/_gruppo/<codice>-<ms>/` con gruppo.bin (un byte per triangolo) e per ultimo info.json, e
+   chiede il lavoro; il riconoscitore fotografa solo il gruppo e risponde `<codice>.gruppo.json` (gruppo-proposta/1: i
+   primi 3 tipi con la sicurezza, «non so», fino a 4 colori) e fatto.json. La pagina guarda ogni 10 s (30 minuti); le
+   proposte diventano pulsanti «stivale 75%»: un clic sceglie il tipo (✓), che nessuna analisi tocca più. Riconoscitore
+   spento: il lavoro aspetta; «🔍 Chiedi cos'è» lo richiede.
+
 ## Fatto quando
 
+- Prove (`test/gruppo.test.ts`): lavoro gruppo/1 scritto bene, proposta controllata, errore del riconoscitore, riconoscitore
+  spento che non blocca, gruppi vuoti o lunghi sbagliati fermati; i gruppi tengono lavoro, proposta e tipo.
 - Prove pure (`test/proposta.test.ts`): gruppi tenuti, pezzi sconosciuti o in due gruppi fermati, nome obbligatorio.
 - Nella finestra (`prove/componi-finestra.cjs`, orco): due pezzi accesi col clic, «Fai gruppo», il gruppo c'è dopo la
   riapertura del modello e ↺ lo riapre col suo nome; nessun errore.
 
 ## Poi
 
-- Proposte automatiche sul gruppo intero (Nico 19:23), ognuna con lo stato calcolato / proposto / confermato e mai sopra
-  quello confermato: che cos'è (riconoscitore sulle foto del solo gruppo, con «non so» se incerto), categoria, ossa e
-  lato, gemello sx/dx, materiali e colori, spessore e grandezza, rigido o morbido, contatti con gli altri gruppi, tag.
+- Altre proposte sul gruppo intero (Nico 19:23), ognuna con lo stato calcolato / proposto / confermato e mai sopra
+  quello confermato: categoria dal tipo, ossa e lato, gemello sx/dx, materiali, spessore e grandezza, rigido o morbido,
+  contatti con gli altri gruppi, tag.
