@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { catena, leggiVoce } from '../../comune/src/fascicolo.ts'
 import { contesto } from '../src/archivio/archivio.ts'
 import { ErroreComune } from '../src/archivio/errori.ts'
-import { incamera } from '../src/archivio/libreria.ts'
+import { accantoDi, incamera } from '../src/archivio/libreria.ts'
 import { importa } from '../src/archivio/ponte.ts'
 import { byteInTesto, impacchetta } from '../src/colore/bitset.ts'
 import { NON_VISTO, pezziDaProposta, propostaValida } from '../src/colore/proposta.ts'
@@ -57,4 +57,11 @@ test('le zone del colore tengono zona del corpo, gruppo, tag, zone confermate e 
   assert.deepEqual([z.zone[0].corpo, z.zone[0].gruppo, z.zone[0].tag, z.confermate, z.corpi_extra], ['gambe', 'Vestito', ['cuoio', 'simmetrico'], ['gambe'], ['mantello']])
   assert.throws(() => zoneValide({ ...base, zone: [{ id: 'z-1', nome: 'x', materiale: 'cuoio', passi: [], facce, gruppo: 'Mobili' }] }), /gruppo sconosciuto/)
   assert.throws(() => zoneValide({ ...base, confermate: ['Gambe!'], zone: [] }), /confermate/)
+})
+
+test('la scansione col nome del file accanto al modello entra anche lei; lo stesso nome non si prende due volte', () => {
+  const ctx = contesto(cartella('banco-dati-')), dir = cartella('origine-'), f = join(dir, 'BRYVORA — The Iron Bulwark.glb')
+  writeFileSync(f, 'bryvora'); writeFileSync(join(dir, 'BRYVORA — The Iron Bulwark.pezzi_proposta.json'), JSON.stringify(proposta()))
+  assert.deepEqual(incamera(ctx, f).importate, ['pezzi_proposta'])
+  assert.equal(accantoDi(join(dir, 'vulkaros.glb')).length, 2)
 })
