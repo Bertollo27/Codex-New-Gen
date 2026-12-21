@@ -18,6 +18,7 @@ export interface Ambiente {
   finestra: (tavolo?: string, nome?: string) => Promise<WebContents>   // apre (o porta davanti) la scheda del tavolo
   finestraDi: (tavolo: string) => WebContents | undefined
   davanti: (tavolo: string) => void                                     // porta davanti la scheda (per la foto)
+  qualeDavanti: () => string                                            // il tavolo della scheda davanti ('' se nessuna)
   cornice: () => BrowserWindow                                          // l'unica finestra del banco
   tutte: () => WebContents[]
   dopoCambio: () => void                                                // rinfresca i nomi delle schede
@@ -31,7 +32,7 @@ async function esegui1 (a: Ambiente, c: P.Comando): Promise<{ valore: unknown; e
   // finestra.apri = apre il tavolo in una scheda della finestra del banco (nome facoltativo: il nome della scheda)
   if (c.comando === 'finestra.apri') { await a.finestra(typeof d.tavolo === 'string' ? d.tavolo : undefined, typeof d.nome === 'string' ? d.nome : undefined); return { valore: { aperta: true, titolo: a.cornice().getTitle() } } }
   if (c.comando === 'finestra.foto') {
-    const tav = typeof d.tavolo === 'string' ? d.tavolo : ''
+    const tav = typeof d.tavolo === 'string' && d.tavolo ? d.tavolo : a.qualeDavanti()   // senza tavolo: la scheda davanti
     const vista = typeof d.vista === 'string' && (P.VISTE as readonly string[]).includes(d.vista) ? d.vista : 'fronte'
     const w = a.finestraDi(tav) ?? (tav ? await a.finestra(tav) : undefined)
     if (!w) throw new ErroreComune(`Nessuna scheda per il tavolo ${tav || '(non detto)'}`, 'BS-0013')
