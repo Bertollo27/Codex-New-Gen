@@ -6,7 +6,8 @@ import * as EL from './elementi.ts'
 import type { Effetto, Elemento, Tavolo } from './forme.ts'
 import type { Particelle } from '../laboratorio/particelle.ts'
 import * as LIB from './libreria.ts'
-import { aOgniFotogramma, inquadra as inquadraVista, rend, scena, cam } from './vista.ts'
+import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
+import { aOgniFotogramma, ctr, inquadra as inquadraVista, rend, scena, cam } from './vista.ts'
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const lista = $('#elementi'), barra = $<HTMLInputElement>('#barra'), tempoOut = $('#tempo'), bSuona = $('#bSuona')
@@ -132,7 +133,7 @@ addEventListener('keydown', (ev) => {
   else if (ev.key === 'Home') $('#bInizio').click()
   else if (ev.key === ']') saltaMomento(1)
   else if (ev.key === '[') saltaMomento(-1)
-  else if (ev.key.toLowerCase() === 's' && !ev.ctrlKey) bScheletro.click()
+  else if (ev.key.toLowerCase() === 'p' && !ev.ctrlKey) bScheletro.click()   // P = punti (S ora è WASD)
 })
 
 // ---------- i momenti chiave sulla barra del tempo e i punti dello scheletro
@@ -195,3 +196,6 @@ window.movimenti.suEvento(async (x) => {
 
 void LIB.carica(() => void rileggi())
 void rileggi()
+
+// spostarsi con WASD (base comune, Nico 22/12): W/S avanti e indietro, A/D di lato, Q/E giù e su, Maiusc più veloce
+muoviConWasd({ chiave: 'movimenti', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update() })

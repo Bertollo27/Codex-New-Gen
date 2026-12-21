@@ -66,10 +66,11 @@ e `%APPDATA%\banco-movimenti\aggiornamento.json` = `{ "sorgente": "<copia del re
 | Effetti grafici effetto-ng/1 (piano a terra o in piedi, shader con preludio di rumore comune, cursori), 4 esempi | 0.1.0, prove verdi | `src/laboratorio/effetti.ts`, `src/pagina/effetti.ts`, `schede/effetti.md`, `esempi/effetti/` |
 | Porta di Claude: azioni, `set.apri`, `finestra.apri`, `finestra.foto` | 0.1.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/set.ts`, `src/programma/lavoro-diretto.ts`, `schede/porta.md` |
 | Fila di lato nelle viste Lato (i modelli non si coprono più); foto della porta disegnata dalla pagina, anche con la finestra coperta (pc2 21/12) | 0.1.1 | `src/pagina/elementi.ts`, `src/programma/lavoro-diretto.ts` |
-| Punti principali dello scheletro accendibili (pulsante «Scheletro» o S): 10 parti riconosciute dal nome dell'osso (MakeHuman, Mixamo, VRM, .L/.R), sinistra azzurro, destra rosso, centro oro (Nico 21/12) | 0.2.0 | `src/pagina/scheletro.ts` |
+| Punti principali dello scheletro accendibili (pulsante «Scheletro» o P): 10 parti riconosciute dal nome dell'osso (MakeHuman, Mixamo, VRM, .L/.R), sinistra azzurro, destra rosso, centro oro (Nico 21/12) | 0.2.0 | `src/pagina/scheletro.ts` |
 | Momenti chiave sulla barra del tempo: appoggio e stacco dei piedi, pose estreme; clic per andarci, [ e ] per il precedente e il seguente (Nico 21/12) | 0.2.0 | `src/pagina/momenti.ts`, `schede/tavolo.md` |
 | Particelle particelle-ng/1 disegnate da three.quarks (MIT): scintille, fumo, faville, polvere magica; ferme in pausa, da capo con ⏮ | 0.3.0, prove verdi | `src/laboratorio/particelle.ts`, `src/pagina/particelle.ts`, `schede/effetti.md` |
 | Mocap .bvh (es. CMU): scheletro coi punti sempre accesi, alto 1,75 m, clip che parte da sola | 0.3.0 | `src/pagina/elementi.ts`, `schede/tavolo.md` |
 | Ricerca degli strumenti per animazioni ed effetti, con le licenze | 21/12 | `schede/strumenti.md` |
 | Copie datate dei dati (base comune): ogni ora e alla chiusura, solo i file cambiati, 7 giorni tutte e 30 una al giorno; fuori la porta | 0.3.4 | `src/programma/principale.ts`, `<dati>\copie-datate` |
+| Spostarsi con WASD (base comune): W/S avanti e indietro, A/D di lato, Q/E giù e su, Maiusc più veloce; i punti dello scheletro passano da S a P | 0.3.5 | `src/pagina/pagina.ts` |
 | Creare e modificare movimenti ed effetti | più avanti, prima la demo | |
