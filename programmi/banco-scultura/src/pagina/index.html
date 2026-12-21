@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:">
   <title>Banco di scultura</title>
   <link rel="stylesheet" href="stile.css">
 </head>
@@ -12,10 +12,19 @@
   <select id="sculture" aria-label="Scultura aperta"></select>
   <button id="bEsempio" type="button" title="Una scultura nuova dal busto d'esempio">Nuova dall'esempio</button>
   <button id="bRicetta" type="button" title="Una scultura nuova da una ricetta dello scultore (file .json)">Nuova da una ricetta…</button>
+  <button id="bImporta" type="button" title="Metti sul tavolo uno o più file .glb, .gltf, .obj, .stl dello stesso modello">Importa modello…</button>
+  <button id="bFinestra" type="button" title="Un'altra finestra del banco, col suo tavolo (Ctrl+N)">Nuova finestra</button>
   <span class="chi" id="chi"></span>
 </header>
 
 <aside id="sx">
+  <h2>Sul tavolo</h2>
+  <ul id="tavolo"></ul>
+  <details id="cStudio" open>
+    <summary>Modelli studio</summary>
+    <div class="r"><button type="button" id="bStudio" class="piccolo">Aggiungi cartella…</button><button type="button" id="bAggiornaStudio" class="piccolo" title="Rileggi le cartelle">Rileggi</button></div>
+    <div id="studio"></div>
+  </details>
   <h2>Masse dello scultore</h2>
   <ul id="masse"></ul>
   <h2>Versioni</h2>

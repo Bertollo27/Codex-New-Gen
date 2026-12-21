@@ -1,6 +1,7 @@
 // FORME fra pagina e programma: ogni risposta è un risultato o un errore col suo codice.
 import type { Risposta } from '../../../comune/src/risposta.ts'
 import type { Scultura } from './ricetta.ts'
+import type { ModelloTavolo } from '../laboratorio/tavolo.ts'
 
 export type { Risposta }
 
@@ -11,4 +12,10 @@ export interface PortaScultura {
   scegliRicetta(): Promise<Risposta<Scultura | null>>
   /** una scultura nuova dal busto d'esempio che viaggia col programma */
   esempio(): Promise<Risposta<Scultura>>
+  /** sceglie uno o più file (.glb .gltf .obj .stl) e li mette sul tavolo come un modello; null se Nico annulla */
+  importa(tavolo: string): Promise<Risposta<ModelloTavolo | null>>
+  /** sceglie una cartella di modelli studio e la ricorda (dà tutte le cartelle); null se Nico annulla */
+  cartellaStudio(): Promise<Risposta<string[] | null>>
+  /** apre un'altra finestra del banco, col suo tavolo (come una scheda nuova del browser) */
+  nuovaFinestra(): Promise<Risposta<string>>
 }

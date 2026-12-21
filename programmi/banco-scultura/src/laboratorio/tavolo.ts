@@ -1,0 +1,163 @@
+// IL TAVOLO: i modelli messi accanto alla scultura per guardarli e confrontarli (modelli studio, modelli importati).
+// Il tavolo ricorda solo DOVE stanno i file (percorsi assoluti), mai una copia: il modello resta nella sua cartella.
+// Un modello può avere più file (es. destro, sinistro e fondo dello stesso corpo): si mostrano insieme, come un pezzo.
+// Ogni finestra del banco ha il suo tavolo (TAV-nnnn), così più finestre lavorano insieme come le schede di un browser;
+// le cartelle dei modelli studio invece sono di tutto il banco.
+//   <dati>/tavoli/TAV-0001.json = { modelli, scultura? }   <dati>/studio.json = { cartelle: string[] }
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { basename, dirname, extname, isAbsolute, join, normalize, relative } from 'node:path'
+import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
+import type { Contesto } from './archivio.ts'
+import { registra } from './archivio.ts'
+import { ErroreComune } from './errori.ts'
+
+export const FORMATI = ['.glb', '.gltf', '.obj', '.stl'] as const
+export const MASSIMO = 300 * 1024 * 1024          // 300 MB per modello: oltre, la finestra soffre
+export const CODICE_MODELLO = /^MOD-\d{4}$/
+export const CODICE_TAVOLO = /^TAV-\d{4}$/
+
+export interface ModelloTavolo {
+  codice: string            // MOD-nnnn, fisso finché resta sul tavolo
+  nome: string
+  file: string[]            // percorsi assoluti
+  visibile: boolean
+  creta?: boolean           // mostrato color creta, come la scultura (per confrontare le forme senza i colori)
+}
+export interface Tavolo { codice: string; modelli: ModelloTavolo[]; scultura?: string }
+
+/** Un modello letto per la pagina: i byte di ogni suo file, col nome (che dice il formato). */
+export interface FileModello { nome: string; byte: Uint8Array }
+
+/** Una cartella di modelli studio: le sue sottocartelle con dentro modelli, e i modelli sciolti. */
+export interface CartellaStudio { cartella: string; nome: string; gruppi: { cartella: string; nome: string; file: string[] }[] }
+
+const fileTavolo = (ctx: Contesto, c: string) => join(ctx.dati, 'tavoli', `${c}.json`)
+const fileStudio = (ctx: Contesto) => join(ctx.dati, 'studio.json')
+const codiceTavolo = (c: unknown) => { if (typeof c !== 'string' || !CODICE_TAVOLO.test(c)) throw new ErroreComune(`Tavolo non valido: ${String(c)}`, 'BS-0011'); return c }
+
+/** I tavoli che ci sono, in ordine. */
+export function tavoli (ctx: Contesto): string[] {
+  const d = join(ctx.dati, 'tavoli')
+  return existsSync(d) ? readdirSync(d).map((f) => f.replace(/\.json$/, '')).filter((c) => CODICE_TAVOLO.test(c)).sort() : []
+}
+/** Un tavolo nuovo e vuoto (una finestra nuova). */
+export function nuovo (ctx: Contesto): Tavolo {
+  const c = `TAV-${String(Math.max(0, ...tavoli(ctx).map((x) => Number(x.slice(4)))) + 1).padStart(4, '0')}`
+  return scrivi(ctx, { codice: c, modelli: [] })
+}
+/** Quale scultura è aperta su questo tavolo (per riaprirla con la finestra). */
+export function apriScultura (ctx: Contesto, tav: unknown, codice: unknown) {
+  const t = leggi(ctx, tav)
+  if (typeof codice === 'string' && /^SCU-\d{4}$/.test(codice)) { t.scultura = codice; scrivi(ctx, t) }
+  return t
+}
+const formato = (f: string) => (FORMATI as readonly string[]).includes(extname(f).toLowerCase())
+
+export function leggi (ctx: Contesto, tav: unknown): Tavolo {
+  const c = codiceTavolo(tav)
+  if (!existsSync(fileTavolo(ctx, c))) return { codice: c, modelli: [] }
+  const t = leggiJson<Tavolo>(fileTavolo(ctx, c), 'BS-0011', `Tavolo ${c}`)
+  return { codice: c, modelli: Array.isArray(t.modelli) ? t.modelli : [], ...(typeof t.scultura === 'string' ? { scultura: t.scultura } : {}) }
+}
+function scrivi (ctx: Contesto, t: Tavolo) { scriviJson(fileTavolo(ctx, t.codice), t); return t }
+
+const assoluto = (f: unknown, cosa: string): string => {
+  if (typeof f !== 'string' || !isAbsolute(f) || f.length > 1000) throw new ErroreComune(`${cosa}: serve un percorso assoluto`, 'BS-0010')
+  return normalize(f)
+}
+
+/** Mette sul tavolo un modello fatto di uno o più file (stesso modello, pezzi diversi). */
+export function metti (ctx: Contesto, tav: unknown, file: unknown, nome?: unknown): ModelloTavolo {
+  if (!Array.isArray(file) || !file.length || file.length > 64) throw new ErroreComune('Nessun file da mettere sul tavolo', 'BS-0010')
+  const ff = file.map((f) => assoluto(f, 'File del modello'))
+  for (const f of ff) {
+    if (!formato(f)) throw new ErroreComune(`Il banco apre solo ${FORMATI.join(', ')}: ${basename(f)}`, 'BS-0010')
+    if (!existsSync(f)) throw new ErroreComune(`Il file non c'è più: ${f}`, 'BS-0010')
+  }
+  const t = leggi(ctx, tav), usati = t.modelli.map((m) => Number(m.codice.slice(4)))
+  const codice = `MOD-${String(Math.max(0, ...usati) + 1).padStart(4, '0')}`
+  const n = typeof nome === 'string' && nome.trim() ? nome.trim().slice(0, 120) : nomeDa(ff)
+  const m: ModelloTavolo = { codice, nome: n, file: ff, visibile: true }
+  t.modelli.push(m); scrivi(ctx, t); registra(ctx, 'tavolo.metti', { tavolo: t.codice, codice, nome: n, file: ff.length })
+  return m
+}
+/** Il nome di un modello: la cartella se ha più file, sennò il file senza estensione. */
+const nomeDa = (ff: string[]) => ff.length > 1 ? basename(dirname(ff[0])) : basename(ff[0], extname(ff[0]))
+
+const trovaModello = (t: Tavolo, codice: unknown) => {
+  const m = typeof codice === 'string' && CODICE_MODELLO.test(codice) ? t.modelli.find((x) => x.codice === codice) : undefined
+  if (!m) throw new ErroreComune(`Modello sconosciuto sul tavolo: ${String(codice)}`, 'BS-0011')
+  return m
+}
+
+/** Cambia come si vede un modello (visibile, creta, nome). */
+export function cambia (ctx: Contesto, tav: unknown, codice: unknown, d: { visibile?: unknown; creta?: unknown; nome?: unknown }): ModelloTavolo {
+  const t = leggi(ctx, tav), m = trovaModello(t, codice)
+  if (typeof d.visibile === 'boolean') m.visibile = d.visibile
+  if (typeof d.creta === 'boolean') m.creta = d.creta
+  if (typeof d.nome === 'string' && d.nome.trim()) m.nome = d.nome.trim().slice(0, 120)
+  scrivi(ctx, t); return m
+}
+/** Toglie un modello dal tavolo (il file resta dov'è: si toglie solo il segno). */
+export function togli (ctx: Contesto, tav: unknown, codice: unknown) {
+  const t = leggi(ctx, tav), m = trovaModello(t, codice)
+  t.modelli = t.modelli.filter((x) => x !== m); scrivi(ctx, t); registra(ctx, 'tavolo.togli', { tavolo: t.codice, codice: m.codice })
+  return t
+}
+/** Sposta un modello di un posto nella fila (−1 verso la scultura, +1 lontano). */
+export function sposta (ctx: Contesto, tav: unknown, codice: unknown, verso: unknown) {
+  const t = leggi(ctx, tav), m = trovaModello(t, codice), i = t.modelli.indexOf(m), j = i + (verso === -1 ? -1 : 1)
+  if (j >= 0 && j < t.modelli.length) { t.modelli[i] = t.modelli[j]; t.modelli[j] = m; scrivi(ctx, t) }
+  return t
+}
+
+/** I byte dei file di un modello sul tavolo. Solo modelli del tavolo: la pagina non sceglie percorsi a piacere. */
+export function fileDelModello (ctx: Contesto, tav: unknown, codice: unknown): FileModello[] {
+  const m = trovaModello(leggi(ctx, tav), codice)
+  let tot = 0
+  return m.file.map((f) => {
+    if (!existsSync(f)) throw new ErroreComune(`Il file di «${m.nome}» non c'è più: ${f}`, 'BS-0010')
+    tot += statSync(f).size
+    if (tot > MASSIMO) throw new ErroreComune(`«${m.nome}» è troppo grande per il banco (oltre ${MASSIMO / 1048576} MB)`, 'BS-0010')
+    return { nome: basename(f), byte: new Uint8Array(readFileSync(f)) }
+  })
+}
+
+// ---------- modelli studio: cartelle che Nico indica una volta, poi si sfogliano dal banco
+export function cartelleStudio (ctx: Contesto): string[] {
+  if (!existsSync(fileStudio(ctx))) return []
+  const c = leggiJson<{ cartelle?: unknown }>(fileStudio(ctx), 'BS-0012', 'Cartelle dei modelli studio').cartelle
+  return Array.isArray(c) ? c.filter((x): x is string => typeof x === 'string') : []
+}
+export function aggiungiStudio (ctx: Contesto, cartella: unknown): string[] {
+  const c = assoluto(cartella, 'Cartella dei modelli studio')
+  if (!existsSync(c) || !statSync(c).isDirectory()) throw new ErroreComune(`Cartella non trovata: ${c}`, 'BS-0012')
+  const cc = cartelleStudio(ctx)
+  if (!cc.includes(c)) { cc.push(c); scriviJson(fileStudio(ctx), { cartelle: cc }); registra(ctx, 'studio.aggiungi', { cartella: c }) }
+  return cc
+}
+export function togliStudio (ctx: Contesto, cartella: unknown): string[] {
+  const cc = cartelleStudio(ctx), c = typeof cartella === 'string' ? normalize(cartella) : ''
+  if (!cc.includes(c)) throw new ErroreComune(`Cartella dei modelli studio sconosciuta: ${String(cartella)}`, 'BS-0012')
+  const resto = cc.filter((x) => x !== c); scriviJson(fileStudio(ctx), { cartelle: resto }); return resto
+}
+
+const modelliIn = (c: string) => {
+  try { return readdirSync(c, { withFileTypes: true }).filter((e) => e.isFile() && formato(e.name)).map((e) => join(c, e.name)).sort() } catch { return [] }
+}
+/** Ogni cartella studio: i modelli sciolti e le sottocartelle (fino a due livelli) che hanno modelli dentro. */
+export function sfoglia (ctx: Contesto): CartellaStudio[] {
+  return cartelleStudio(ctx).map((c) => {
+    const gruppi: CartellaStudio['gruppi'] = []
+    const giro = (d: string, livello: number) => {
+      const ff = modelliIn(d)
+      if (ff.length) gruppi.push({ cartella: d, nome: relative(c, d) || basename(d), file: ff })
+      if (livello >= 2) return
+      let sotto: string[] = []
+      try { sotto = readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('.')).map((e) => join(d, e.name)).sort() } catch { /* cartella non leggibile: si salta */ }
+      for (const s of sotto) giro(s, livello + 1)
+    }
+    if (existsSync(c)) giro(c, 0)
+    return { cartella: c, nome: basename(c), gruppi }
+  })
+}

@@ -1,11 +1,12 @@
 // LE AZIONI DEL BANCO DI SCULTURA (porta unica fra la pagina e il programma): ogni dato in ingresso si controlla qui,
-// prima di toccare il disco. La pagina chiama solo per nome, sempre con lo spazio «scultura.».
+// prima di toccare il disco. La pagina chiama solo per nome, con gli spazi «scultura.», «tavolo.» e «studio.».
 import type { Autore, Messaggio, V3 } from '../forme/ricetta.ts'
 import { oggetto, testo, type Dati } from '../../../comune/src/azioni.ts'
 import * as A from './archivio.ts'
 import * as K from './controlli.ts'
 import { ErroreComune } from './errori.ts'
 import { rispondi } from './regole.ts'
+import * as T from './tavolo.ts'
 
 const codice = (d: Dati) => testo(d, 'codice', A.CODICE_SCULTURA)
 const intero = (d: Dati, k: string) => { const v = d[k]; if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) throw new ErroreComune(`«${k}» non valido`, 'BC-0001'); return v }
@@ -62,6 +63,19 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
     const lista = Array.isArray(d.lista) ? d.lista.filter((y): y is string => typeof y === 'string').slice(0, 60) : undefined
     return A.scrivi(ctx, codice(d), { chi, testo: testo(d, 'testo'), ...(lista ? { lista } : {}), ...(d.versione != null ? { versione: intero(d, 'versione') } : {}) })
   },
+  // ---------- il tavolo dei modelli da guardare accanto alla scultura
+  'tavolo.elenco': (ctx) => T.tavoli(ctx),
+  'tavolo.nuovo': (ctx) => T.nuovo(ctx),
+  'tavolo.leggi': (ctx, x) => T.leggi(ctx, oggetto(x, 'tavolo.leggi').tavolo),
+  'tavolo.scultura': (ctx, x) => { const d = oggetto(x, 'tavolo.scultura'); return T.apriScultura(ctx, d.tavolo, d.codice) },
+  'tavolo.file': (ctx, x) => { const d = oggetto(x, 'tavolo.file'); return T.fileDelModello(ctx, d.tavolo, d.codice) },
+  'tavolo.metti': (ctx, x) => { const d = oggetto(x, 'tavolo.metti'); return T.metti(ctx, d.tavolo, d.file, d.nome) },
+  'tavolo.cambia': (ctx, x) => { const d = oggetto(x, 'tavolo.cambia'); return T.cambia(ctx, d.tavolo, d.codice, d) },
+  'tavolo.togli': (ctx, x) => { const d = oggetto(x, 'tavolo.togli'); return T.togli(ctx, d.tavolo, d.codice) },
+  'tavolo.sposta': (ctx, x) => { const d = oggetto(x, 'tavolo.sposta'); return T.sposta(ctx, d.tavolo, d.codice, d.verso) },
+  'studio.cartelle': (ctx) => T.cartelleStudio(ctx),
+  'studio.sfoglia': (ctx) => T.sfoglia(ctx),
+  'studio.togli': (ctx, x) => T.togliStudio(ctx, oggetto(x, 'studio.togli').cartella),
 }
 
 export function esegui (ctx: A.Contesto, nome: string, dati?: unknown): unknown {

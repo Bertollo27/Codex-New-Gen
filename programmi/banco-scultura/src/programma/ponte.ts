@@ -1,4 +1,4 @@
-// PONTE fra pagina e programma (preload di Electron): la pagina vede solo window.scultura, con tre porte. Niente
+// PONTE fra pagina e programma (preload di Electron): la pagina vede solo window.scultura, con le sue porte. Niente
 // Node, niente disco, niente altro.
 import { contextBridge, ipcRenderer } from 'electron'
 
@@ -6,4 +6,7 @@ contextBridge.exposeInMainWorld('scultura', {
   azione: (nome: string, dati?: unknown) => ipcRenderer.invoke('scultura:azione', nome, dati),
   scegliRicetta: () => ipcRenderer.invoke('scultura:scegli-ricetta'),
   esempio: () => ipcRenderer.invoke('scultura:esempio'),
+  importa: (tavolo: string) => ipcRenderer.invoke('scultura:importa', tavolo),
+  cartellaStudio: () => ipcRenderer.invoke('scultura:cartella-studio'),
+  nuovaFinestra: () => ipcRenderer.invoke('scultura:finestra'),
 })

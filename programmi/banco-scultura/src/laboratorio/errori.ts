@@ -13,6 +13,9 @@ export const CODICI_SCULTURA = {
   'BS-0007': 'Messaggio sconosciuto o non valido',
   'BS-0008': 'Archivio delle sculture illeggibile sul disco',
   'BS-0009': 'Errore interno del programma, non previsto (finisce anche nel registro della console)',
+  'BS-0010': 'Modello da importare illeggibile, troppo grande o di un formato che il banco non apre',
+  'BS-0011': 'Modello sul tavolo sconosciuto o tavolo non valido',
+  'BS-0012': 'Cartella dei modelli studio sconosciuta o non raggiungibile',
 } as const
 
 export type CodiceScultura = keyof typeof CODICI_SCULTURA

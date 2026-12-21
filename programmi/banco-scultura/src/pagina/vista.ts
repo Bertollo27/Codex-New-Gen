@@ -59,7 +59,7 @@ export function colora (vediGruppi: boolean) {
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2()
 export function colpo (e: PointerEvent | MouseEvent, oggetti: THREE.Object3D[] = [busto]) {
   const r = rend.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1)
-  ray.setFromCamera(mouse, cam); return ray.intersectObjects(oggetti, false)[0]
+  ray.setFromCamera(mouse, cam); return ray.intersectObjects(oggetti.filter((o) => o.visible), false)[0] // una scultura spenta non si tocca
 }
 export const normaleDati = (h: THREE.Intersection) => daT(h.face!.normal.clone().transformDirection(busto.matrixWorld))
 export function pianoVista (punto: THREE.Vector3) { const n = new THREE.Vector3(); cam.getWorldDirection(n); return new THREE.Plane().setFromNormalAndCoplanarPoint(n, punto) }
