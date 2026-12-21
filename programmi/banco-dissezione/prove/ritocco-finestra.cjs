@@ -4,7 +4,7 @@ const { _electron } = require('playwright')
   const dir = process.argv[2], file = process.argv[3]
   const app = await _electron.launch({ executablePath: dir + '/node_modules/electron/dist/electron', args: ['.', '--no-sandbox', '--use-angle=swiftshader'], cwd: dir, env: { ...process.env, BANCO_DATI: '/tmp/prova-rit/dati' } })
   const err = []; app.on('window', w => { w.on('pageerror', e => err.push('pageerror ' + e.message)) })
-  const w = await app.firstWindow(); w.on('console', m => { if (m.type() === 'error') err.push('pagina: ' + m.text().slice(0, 200)) }); w.on('pageerror', e => err.push('pageerror ' + e.message))
+  const w = await require('./pagina.cjs')(app); w.on('console', m => { if (m.type() === 'error') err.push('pagina: ' + m.text().slice(0, 200)) }); w.on('pageerror', e => err.push('pageerror ' + e.message))
   await w.waitForLoadState('domcontentloaded')
   // le voci a scomparsa dell'interfaccia (specifiche 019-020) aperte: le prove cliccano i loro pulsanti
   await w.evaluate(() => document.querySelectorAll('#destra details, #sinistra details').forEach((d) => { d.open = true }))

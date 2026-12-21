@@ -4,6 +4,7 @@
 import { build } from 'esbuild'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { COLORI_BANCHI, scriviIcone } from '../comune/src/icona.ts'
+import { costruisciStriscia } from '../comune/src/pagina/striscia/costruisci.ts'
 
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/pagina', { recursive: true }); mkdirSync('dist/officina/wasm', { recursive: true })
 const comune = { bundle: true, sourcemap: true, logLevel: 'warning', legalComments: 'linked' }
@@ -11,6 +12,8 @@ const nodo = { ...comune, platform: 'node', target: 'node22', external: ['electr
 await build({ ...nodo, entryPoints: ['src/programma/principale.ts'], outfile: 'dist/principale.js', format: 'esm' })
 await build({ ...nodo, entryPoints: ['src/programma/ponte.ts'], outfile: 'dist/ponte.cjs', format: 'cjs' })
 await build({ ...nodo, entryPoints: ['src/officina/ponte.ts'], outfile: 'dist/ponte-officina.cjs', format: 'cjs' })
+await build({ ...nodo, entryPoints: ['src/programma/ponte-schede.ts'], outfile: 'dist/ponte-schede.cjs', format: 'cjs' })
+await costruisciStriscia(build, 'dist')   // la striscia delle schede (base comune), un modello per scheda
 const browser = { ...comune, platform: 'browser', format: 'esm', target: 'chrome130' }
 await build({ ...browser, entryPoints: ['src/pagina/pagina.ts'], outfile: 'dist/pagina/pagina.js' })
 await build({ ...browser, entryPoints: ['src/officina/officina.ts'], outfile: 'dist/officina/officina.js' })

@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path')
   fs.mkdirSync(path.join(dati, 'riferimenti'), { recursive: true }); fs.copyFileSync(rif, path.join(dati, 'riferimenti', 'RIF-0001-v1.json'))
   const app = await _electron.launch({ executablePath: dir + '/node_modules/electron/dist/electron', args: ['.', '--no-sandbox', '--use-angle=swiftshader'], cwd: dir, env: { ...process.env, BANCO_DATI: dati, BANCO_RICONOSCITORE: 'http://127.0.0.1:9' } })
   const err = [], out = {}
-  const w = await app.firstWindow(); w.on('pageerror', e => err.push('pageerror ' + e.message))
+  const w = await require('./pagina.cjs')(app); w.on('pageerror', e => err.push('pageerror ' + e.message))
   await w.waitForLoadState('domcontentloaded')
   // le voci a scomparsa dell'interfaccia (specifiche 019-020) aperte: le prove cliccano i loro pulsanti
   await w.evaluate(() => document.querySelectorAll('#destra details, #sinistra details').forEach((d) => { d.open = true }))

@@ -76,9 +76,17 @@ async function disegnaElenco () {
     const li = document.createElement('li'), s = document.createElement('small')
     li.textContent = r.nome; s.textContent = ` ${r.fatte} fatte · ${oraLocale(r.aperto)}`; li.append(document.createElement('br'), s)
     li.classList.toggle('scelto', r.codice === aperto); li.title = r.codice
-    li.addEventListener('click', () => void mostra(() => window.banco.riapri(r.codice)))
+    li.addEventListener('click', () => void apriDallaLibreria(r.codice))
     return li
   }))
+}
+
+/** SCHEDE (Nico 21/12): un modello per scheda. Nella scheda vuota si apre qui; se è già aperto si va alla sua scheda;
+ * altrimenti si apre in una scheda nuova (questa resta com'è). */
+async function apriDallaLibreria (codice: string) {
+  if (codice === aperto) { libreria(false); return }
+  const dove = await chiama(() => window.banco.apriInScheda(codice))
+  if (dove === 'qui') await mostra(() => window.banco.riapri(codice))
 }
 
 async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
@@ -87,6 +95,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   if (!m) return
   aperto = m.fascicolo.codice
   falliti.clear(); $('nonSalvato').hidden = true
+  void window.banco.schedaModello(aperto, m.nome).then((r) => { if (r.ok && r.valore) avvisa('Questo modello è aperto anche in un\'altra scheda: lavora in una sola, sennò i salvataggi si sovrappongono.') })
   libreria(false)
   try {
     const { triangoli, altezza } = await vista.mostra(m.nome, m.contenuto)
@@ -395,3 +404,9 @@ $('bImporta').addEventListener('click', async () => {
 })
 void disegnaElenco()
 apriFase(fase)
+
+// la scheda può arrivare col modello da aprire (riaperta all'avvio, o aperta dalla libreria di un'altra scheda)
+const daAprire = new URLSearchParams(location.search).get('modello')
+if (daAprire) void mostra(() => window.banco.riapri(daAprire))
+// lavoro non salvato: chiudendo la scheda (✕, Ctrl+W) o il Banco si chiede prima
+window.addEventListener('beforeunload', (e) => { if (falliti.size) e.preventDefault() })
