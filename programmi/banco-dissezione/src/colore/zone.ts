@@ -5,7 +5,7 @@ import { salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
 import { spacchetta, testoInByte } from './bitset.ts'
-import { GRUPPI, MATERIALI, type PatternSalvati, type PiegheSalvate, type ZonaColore, type ZoneColore } from './forme.ts'
+import { GRUPPI, MATERIALI, type Insieme, type PatternSalvati, type PiegheSalvate, type ZonaColore, type ZoneColore } from './forme.ts'
 import { VERSIONE_MARGINI } from './margini.ts'
 import { FATTA, VERSIONE_PATTERN } from './pattern.ts'
 
@@ -43,8 +43,29 @@ export function zoneValide (x: unknown): ZoneColore {
   })
   if (z.applicate !== undefined && (!Array.isArray(z.applicate) || z.applicate.length > 100 || !z.applicate.every((a) => typeof a === 'string' && a.length <= 80))) throw no('automatismi applicati non validi')
   for (const [k, l] of [['confermate', z.confermate], ['corpi_extra', z.corpi_extra]] as const) if (l !== undefined && (!Array.isArray(l) || l.length > 40 || !l.every(corpoValido))) throw no(`${k === 'confermate' ? 'zone confermate' : 'zone in più'} non valide`)
+  const insiemi = insiemiValidi(z.insiemi, ids)
   return { formato: 'zone-colore/1', triangoli: z.triangoli, zone, ...(z.applicate?.length ? { applicate: [...new Set(z.applicate)] } : {}),
-    ...(z.confermate?.length ? { confermate: [...new Set(z.confermate)] } : {}), ...(z.corpi_extra?.length ? { corpi_extra: [...new Set(z.corpi_extra)] } : {}) }
+    ...(z.confermate?.length ? { confermate: [...new Set(z.confermate)] } : {}), ...(z.corpi_extra?.length ? { corpi_extra: [...new Set(z.corpi_extra)] } : {}),
+    ...(insiemi.length ? { insiemi } : {}) }
+}
+
+/** I gruppi composti: nome, pezzi che esistono, ogni pezzo in un gruppo solo. */
+function insiemiValidi (x: unknown, ids: Set<string>): Insieme[] {
+  if (x === undefined) return []
+  if (!Array.isArray(x) || x.length > 200) throw no('gruppi composti non validi')
+  const usati = new Set<string>(), visti = new Set<string>()
+  return x.map((g: Insieme, i): Insieme => {
+    if (!g || typeof g.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(g.id) || visti.has(g.id)) throw no(`gruppo composto ${i + 1}: codice non valido o ripetuto`)
+    visti.add(g.id)
+    if (typeof g.nome !== 'string' || !g.nome.trim() || g.nome.length > 80) throw no(`gruppo composto ${i + 1}: serve un nome (al massimo 80 lettere)`)
+    if (!Array.isArray(g.pezzi) || !g.pezzi.length || g.pezzi.length > 500) throw no(`«${g.nome}»: servono dei pezzi`)
+    for (const p of g.pezzi) {
+      if (typeof p !== 'string' || !ids.has(p)) throw no(`«${g.nome}»: pezzo sconosciuto «${String(p)}»`)
+      if (usati.has(p)) throw no(`«${g.nome}»: un pezzo sta già in un altro gruppo`)
+      usati.add(p)
+    }
+    return { id: g.id, nome: g.nome.trim(), pezzi: [...g.pezzi] }
+  })
 }
 
 /** Salva le zone (anche nessuna: Nico le ha tolte tutte). */

@@ -10,7 +10,7 @@ import type { Vista3d } from './vista3d.ts'
 export const FORMATO_LIVELLI = 'banco-livelli/1'
 
 /** Un pezzo come lo dà la pagina delle zone: i suoi triangoli (uno per triangolo comune) e la classificazione. */
-export interface PezzoLivelli { nome: string; f: Uint8Array; gruppo?: string; corpo?: string; materiale: string; tag?: string[] }
+export interface PezzoLivelli { nome: string; f: Uint8Array; gruppo?: string; corpo?: string; materiale: string; tag?: string[]; insieme?: string }
 
 /** Copia nella geometria nuova i triangoli scelti di una maglia, coi vertici rinumerati e i gruppi di materiale. */
 function ritaglia (g: THREE.BufferGeometry, scelti: number[]): THREE.BufferGeometry {
@@ -51,7 +51,7 @@ export async function costruisciLivelli (vista: Vista3d, pezzi: PezzoLivelli[], 
   const tutti: PezzoLivelli[] = [...pezzi, ...(nResto ? [{ nome: 'Resto', f: resto, gruppo: 'Da classificare', materiale: 'da decidere' }] : [])]
   const scena = new THREE.Scene(); scena.name = 'Modello a livelli'
   scena.userData = { formato: FORMATO_LIVELLI, banco: codice }
-  const gruppi = new Map<string, THREE.Group>()
+  const gruppi = new Map<string, THREE.Group>(), insiemi = new Map<string, THREE.Group>()
   for (const m of vista.maglie) m.me.updateWorldMatrix(true, false)
   let fatti = 0
   for (const p of tutti) {
@@ -71,8 +71,11 @@ export async function costruisciLivelli (vista: Vista3d, pezzi: PezzoLivelli[], 
       nodo.add(me)
     }
     if (!nodo.children.length) continue
+    // i pezzi di un gruppo composto (Componi) stanno sotto un nodo col nome del gruppo
+    let dove: THREE.Object3D = gr
+    if (p.insieme) { const k = nomeGruppo + '/' + p.insieme; let ins = insiemi.get(k); if (!ins) { ins = new THREE.Group(); ins.name = p.insieme; ins.userData = { insieme: true }; insiemi.set(k, ins); gr.add(ins) } dove = ins }
     // con una parte sola il pezzo È la maglia (niente nodo vuoto in mezzo)
-    if (nodo.children.length === 1) gr.add(nodo.children[0]); else gr.add(nodo)
+    if (nodo.children.length === 1) dove.add(nodo.children[0]); else dove.add(nodo)
     if (p !== tutti[pezzi.length]) fatti++
   }
   const buf = await new GLTFExporter().parseAsync(scena, { binary: true, onlyVisible: false }) as ArrayBuffer

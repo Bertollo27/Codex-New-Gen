@@ -59,6 +59,18 @@ test('le zone del colore tengono zona del corpo, gruppo, tag, zone confermate e 
   assert.throws(() => zoneValide({ ...base, confermate: ['Gambe!'], zone: [] }), /confermate/)
 })
 
+test('i gruppi composti tengono i loro pezzi; pezzi sconosciuti o in due gruppi si fermano', () => {
+  const f1 = impacchetta(Uint8Array.from([1, 0, 0, 0])), f2 = impacchetta(Uint8Array.from([0, 1, 0, 0])), f3 = impacchetta(Uint8Array.from([0, 0, 1, 0]))
+  const zone = [['z-1', f1], ['z-2', f2], ['z-3', f3]].map(([id, facce]) => ({ id, nome: id, materiale: 'cuoio', passi: [], facce }))
+  const base = { formato: 'zone-colore/1', triangoli: 4, zone }
+  const z = zoneValide({ ...base, insiemi: [{ id: 'g-1', nome: ' stivale sx ', pezzi: ['z-1', 'z-2'] }] })
+  assert.deepEqual(z.insiemi, [{ id: 'g-1', nome: 'stivale sx', pezzi: ['z-1', 'z-2'] }])
+  assert.equal(zoneValide(base).insiemi, undefined)
+  assert.throws(() => zoneValide({ ...base, insiemi: [{ id: 'g-1', nome: 'a', pezzi: ['z-9'] }] }), /pezzo sconosciuto/)
+  assert.throws(() => zoneValide({ ...base, insiemi: [{ id: 'g-1', nome: 'a', pezzi: ['z-1'] }, { id: 'g-2', nome: 'b', pezzi: ['z-1'] }] }), /altro gruppo/)
+  assert.throws(() => zoneValide({ ...base, insiemi: [{ id: 'g-1', nome: '', pezzi: ['z-1'] }] }), /serve un nome/)
+})
+
 test('la scansione col nome del file accanto al modello entra anche lei; lo stesso nome non si prende due volte', () => {
   const ctx = contesto(cartella('banco-dati-')), dir = cartella('origine-'), f = join(dir, 'BRYVORA — The Iron Bulwark.glb')
   writeFileSync(f, 'bryvora'); writeFileSync(join(dir, 'BRYVORA — The Iron Bulwark.pezzi_proposta.json'), JSON.stringify(proposta()))

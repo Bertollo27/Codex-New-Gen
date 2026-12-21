@@ -43,7 +43,11 @@ export interface ZoneColore {
   confermate?: string[]
   /** le zone del corpo aggiunte a mano oltre alle sette (mantello, arma…) */
   corpi_extra?: string[]
+  /** GRUPPI COMPOSTI (Nico 21/12 19:21): pezzi accesi insieme che formano una cosa sola, riapribili (i pezzi restano) */
+  insiemi?: Insieme[]
 }
+
+export interface Insieme { id: string; nome: string; pezzi: string[] }
 
 /** I pattern salvati: le famiglie (centro, nome, materiale proposto) e la famiglia di ogni triangolo (255 = già in zona). */
 export interface PatternSalvati {
