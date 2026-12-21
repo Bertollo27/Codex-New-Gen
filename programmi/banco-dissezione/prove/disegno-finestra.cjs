@@ -26,6 +26,17 @@ const fs = require('fs')
   out.scheletro = await w.evaluate(async ({ codice, punti }) => (await window.banco.azione('banco.scheletro-segnato', { codice, nome: 'orco.glb', base: 0, bambola: null, punti })).ok, { codice, punti })
   await w.click('#bLibreria'); await w.click('#elenco li'); await w.waitForTimeout(5000)
   out.libreriaDopoApertura = await w.evaluate(() => getComputedStyle(document.getElementById('sinistra')).display)
+  // un punto che le foto non hanno trovato (collo del piede): si sceglie dal disegno e il clic sul modello lo aggiunge
+  const rv = await w.$eval('#vista > canvas', c => { const b = c.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 } })
+  await w.click('#disegno .schermate button:has-text("Gambe")'); await w.waitForTimeout(1500)
+  const mancaPrima = await w.$$eval('#disegno circle.manca', l => l.length)
+  await w.click('#disegno circle.manca >> nth=0'); await w.waitForTimeout(500)
+  const avvisoManca = await w.textContent('#avviso')
+  // al centro delle gambe si cade fra le due: si prova un po' più a lato finché il clic tocca il modello
+  for (const dx of [0, 40, -40, 80, -80, 120, -120]) { await w.mouse.click(rv.x + dx, rv.y); await w.waitForTimeout(700); if (await w.$$eval('#disegno circle.manca', l => l.length) < mancaPrima) break }
+  await w.waitForTimeout(1500)
+  const salvato = await w.evaluate(async (codice) => Object.keys((await window.banco.azione('banco.leggi', { codice, voce: 'scheletro' })).valore.dati.punti).filter(k => k.startsWith('collopiede')), codice)
+  out.mancante = { mancaPrima, avvisoManca, mancaDopo: await w.$$eval('#disegno circle.manca', l => l.length), salvato }
   // schermata Braccia: si accendono solo 6 punti
   await w.click('#disegno .schermate button:has-text("Braccia")'); await w.waitForTimeout(1500)
   out.puntiAccesi = await w.$$eval('#disegno circle.punto', l => l.length)

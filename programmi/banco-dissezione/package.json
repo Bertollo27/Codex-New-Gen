@@ -1,6 +1,6 @@
 {
   "name": "banco-dissezione",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "description": "Banco di Dissezione: smonta i modelli 3D esterni in pezzi, strati e materiali. Programma a sé per Windows.",
   "type": "module",

@@ -74,6 +74,15 @@ export class PannelloScheletro {
 
   scegli (k: string | null) { this.scelto = k && this.sk?.punti[k] ? k : null; this.ridisegna(); this.suScelto(this.scelto) }
 
+  /**
+   * Un punto che le foto non hanno trovato, scelto dal disegno (Nico 21/12 14:51): resta scelto anche se non c'è, e il
+   * primo clic sul modello lo aggiunge lì (segnato a mano). Ctrl+Z lo toglie.
+   */
+  scegliMancante (k: string) { if (!this.sk || this.sk.punti[k]) { this.scegli(k); return } this.scelto = k; this.ridisegna(); this.suScelto(k) }
+
+  /** il punto scelto non c'è ancora nello scheletro (si aggiunge col clic sul modello) */
+  get sceltoMancante () { return !!this.scelto && !!this.sk && !this.sk.punti[this.scelto] }
+
   /** Lo scheletro com'è ora (per il disegno di riferimento: chi c'è, chi è ritoccato). */
   get scheletro (): Scheletro | null { return this.sk }
 
@@ -85,7 +94,12 @@ export class PannelloScheletro {
     const k = this.scelto; if (!k || !this.sk) return false
     const c = DI_SUPERFICIE.test(k) ? this.vista.colpo(this.inPixel(x, y))?.punto ?? null : this.vista.centroLungoRaggio(x, y)
     if (!c) return false
-    this.metti(k, c.map((v) => +v.toFixed(4)) as Xyz); return true
+    const xyz = c.map((v) => +v.toFixed(4)) as Xyz
+    if (!this.sk.punti[k]) {
+      this.sk.punti[k] = { xyz, orig: [...xyz], ritoccato: false, viste: [], scarto_cm: 0, segnato: true }
+      this.storia.push({ aggiunti: [k] }); this.salvaPresto(); this.ridisegna(); return true
+    }
+    this.metti(k, xyz); return true
   }
 
   private inPixel (x: number, y: number) { const r = this.vista.tela.getBoundingClientRect(); return { clientX: r.left + (x + 1) / 2 * r.width, clientY: r.top + (1 - y) / 2 * r.height } }
