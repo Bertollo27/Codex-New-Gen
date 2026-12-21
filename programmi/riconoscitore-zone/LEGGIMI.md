@@ -39,7 +39,8 @@ Modelli e librerie hanno licenze libere anche per la vendita: OWLv2 e SAM Apache
 La voce `zone` del `.banco.json` (formato `zone/1`): `lab` in base64, un byte per triangolo nell'ordine della base
 (0 non visto, 1 non so, 2 pelle, 3 vestito: la `legenda` lo dice), `voce` in base64 (uint16, la parola più votata,
 indice +1 in `famiglie.voci`), `conta`, le zone trovate in ogni vista e l'`impronta` che evita di rifare un lavoro
-già fatto. Le altre analisi del file non si toccano.
+già fatto (cambia con le foto, le famiglie o `METODO_ZONE`, non con la versione del programma: un aggiornamento
+non riscrive i `.banco.json`). Le altre analisi del file non si toccano.
 
 ## Lavoro «completa/1» (dal Banco)
 

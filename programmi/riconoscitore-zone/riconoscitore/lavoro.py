@@ -69,7 +69,7 @@ def leggi_lavoro(cartella):
 
 
 def impronta(lav, famiglie_versione, versione):
-    """Cambia se cambiano le foto, le famiglie o il programma: serve alla serie per non rifare il lavoro già fatto."""
+    """Cambia se cambiano le foto, le famiglie o il metodo delle zone (METODO_ZONE, non la versione del programma): serve alla serie per non rifare il lavoro già fatto."""
     import hashlib
     h = hashlib.sha1(f'{versione}|{famiglie_versione}'.encode())
     for nome in sorted(os.listdir(lav['cartella'])):

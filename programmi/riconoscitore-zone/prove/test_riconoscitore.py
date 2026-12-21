@@ -237,6 +237,18 @@ class Prove(unittest.TestCase):
         os.utime(info, (os.path.getmtime(info) + 10,) * 2)
         self.assertEqual(len(ric.serie(self.tmp)), 1)
 
+    def test_nuova_versione_non_rifa_le_zone(self):
+        import riconoscitore
+        prepara(self.tmp, 'a')
+        ric = Riconoscitore(motore=MotoreFinto())
+        ric.fai(os.path.join(self.tmp, '_zone', 'a'))
+        vecchia = riconoscitore.servizio.VERSIONE
+        try:
+            riconoscitore.servizio.VERSIONE = '9.9.9'
+            self.assertEqual(ric.serie(self.tmp), [])
+        finally:
+            riconoscitore.servizio.VERSIONE = vecchia
+
 
 if __name__ == '__main__':
     unittest.main()
