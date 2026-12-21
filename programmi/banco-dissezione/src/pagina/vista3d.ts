@@ -7,6 +7,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
 import { leggiModello, triangoliMondo } from '../modello/carica.ts'
 import { OSSA } from '../scheletro/triangola.ts'
+import { eMano, ossaMano } from '../scheletro/mano.ts'
+
+const TUTTE_LE_OSSA = [...OSSA, ...ossaMano('_S'), ...ossaMano('_D')]
 import type { PuntoScheletro, Xyz } from '../scheletro/forme.ts'
 
 // il puntamento sul modello con un indice (BVH): su un milione di triangoli 0,2 ms invece di 50 (cantiere, Nico 20/12 07:20).
@@ -186,13 +189,14 @@ export class Vista3d {
     this.scheletro.clear(); this.sfere.clear(); this.sporco = true; this.scelto = scelto
     if (!punti || !scelto || !punti[scelto]) this.gizmo.detach()
     if (!punti) return
-    const geo = new THREE.SphereGeometry(0.016, 14, 10), grande = new THREE.SphereGeometry(0.022, 16, 12)
+    // i punti della mano sono vicini fra loro: sfere più piccole
+    const geo = new THREE.SphereGeometry(0.016, 14, 10), grande = new THREE.SphereGeometry(0.022, 16, 12), piccola = new THREE.SphereGeometry(0.005, 10, 8), piccolaGrande = new THREE.SphereGeometry(0.008, 12, 10)
     for (const [k, p] of Object.entries(punti)) {
-      const s = new THREE.Mesh(k === scelto ? grande : geo, new THREE.MeshBasicMaterial({ color: k === scelto ? 0xffffff : COLORE_PUNTO(k, p), depthTest: false })); s.position.fromArray(p.xyz); s.renderOrder = 1001; this.scheletro.add(s); this.sfere.set(s, k)
+      const s = new THREE.Mesh(eMano(k) ? (k === scelto ? piccolaGrande : piccola) : k === scelto ? grande : geo, new THREE.MeshBasicMaterial({ color: k === scelto ? 0xffffff : COLORE_PUNTO(k, p), depthTest: false })); s.position.fromArray(p.xyz); s.renderOrder = 1001; this.scheletro.add(s); this.sfere.set(s, k)
     }
     if (scelto && punti[scelto]) { this.maniglia.position.fromArray(punti[scelto].xyz); if (!this.gizmo.dragging) this.gizmo.attach(this.maniglia) }
     const pos: number[] = []
-    for (const [a, b] of OSSA) if (punti[a] && punti[b]) pos.push(...punti[a].xyz, ...punti[b].xyz)
+    for (const [a, b] of TUTTE_LE_OSSA) if (punti[a] && punti[b]) pos.push(...punti[a].xyz, ...punti[b].xyz)
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
     const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x00c8ff, depthTest: false })); l.renderOrder = 1000; this.scheletro.add(l)
   }

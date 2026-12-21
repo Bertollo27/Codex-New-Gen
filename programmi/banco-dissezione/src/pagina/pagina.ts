@@ -1,5 +1,6 @@
 // LA PAGINA del Banco: disegna e chiama il programma per nome (window.banco). Nessuna logica del Banco, nessun
 // salvataggio qui: lo stato vero sta nel fascicolo, la pagina lo rilegge dopo ogni azione.
+import * as THREE from 'three'
 import type { RigaElenco, StatoCatena } from '../forme/fascicolo.ts'
 import type { Scheletro, ScheletroFoto } from '../scheletro/forme.ts'
 import { daFoto } from '../scheletro/partenza.ts'
@@ -69,7 +70,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
     $('titolo').textContent = `${m.nome} · ${m.fascicolo.codice} · ${Math.round(triangoli).toLocaleString('it')} triangoli · ${altezza.toFixed(2)} m${m.nuovo ? ' · nuovo' : ''}`
   } catch (e) { avvisa(`Il modello non si riesce a mostrare: ${(e as Error).message}`) }
   ;($('bImporta') as HTMLButtonElement).disabled = false
-  ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false; ($('bSegna') as HTMLButtonElement).disabled = false
+  ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false; ($('bSegna') as HTMLButtonElement).disabled = false; ($('bManoS') as HTMLButtonElement).disabled = false; ($('bManoD') as HTMLButtonElement).disabled = false
   void rileggiScheletro(m.catena)
   void bambola.carica(m.fascicolo.codice, m.catena)
   await rileggiColore(m.catena)
@@ -192,6 +193,20 @@ segna.suFine = async (punti, base, rif) => {
   avvisa(`Scheletro dai tuoi clic: ${n} punti segnati, ${Object.keys(punti).length - n} stimati${rif ? ' dalla bambola' : ''}. È una bozza: controllalo e poi «✓ Scheletro ufficiale».`, true)
 }
 $('bSegna').addEventListener('click', () => { if (aperto && fase === 'punti') segna.apri() })
+
+// 🖐 MANI: i punti della mano (palmo, nocche, giunti, punte) dove li porta la mano della bambola; poi si sistemano con
+// gli stessi attrezzi dello scheletro, guardando da vicino
+for (const [id, l, nome] of [['bManoS', '_S', 'sx'], ['bManoD', '_D', 'dx']] as const) $(id).addEventListener('click', () => {
+  const P = pannello.punti
+  if (!P) { avvisa('Prima serve lo scheletro: «🎥 Scheletro dalle foto» o «✋ Segna a mano».'); return }
+  const st = bambola.mano(l, P)
+  if (!st) { avvisa(bambola.riferimento() ? `Per la mano ${nome} servono polso e gomito nello scheletro.` : 'Per la mano serve una bambola: «📥 Porta una bambola…».'); return }
+  const n = pannello.aggiungi(st, 'dalla mano della bambola')
+  pannello.scegli('palmo' + l)
+  const tutti = Object.values(st).concat([P['polso' + l]]), b = new THREE.Box3().setFromPoints(tutti.map((v) => new THREE.Vector3().fromArray(v))).expandByScalar(0.04)
+  vista.inquadra(b)
+  avvisa(n ? `Mano ${nome}: ${n} punti stimati dalla mano della bambola. Sistemali da vicino: clic su un punto, poi maniglia, cursori, fette o C.` : `Mano ${nome}: i punti c'erano già.`, true)
+})
 $('bApri').addEventListener('click', () => void mostra(() => window.banco.scegliModello()))
 $('bRestituisci').addEventListener('click', async () => {
   if (!aperto) return

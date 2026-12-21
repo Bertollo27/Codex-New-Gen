@@ -5,18 +5,21 @@
 import type { StatoCatena } from '../forme/fascicolo.ts'
 import type { Risposta } from '../forme/pagina.ts'
 import type { Scheletro, Xyz } from '../scheletro/forme.ts'
-import { assePunto, centroDelVolume } from '../scheletro/sezioni.ts'
+import { assePunto, centroDelVolume, centroSpessore, normalePalmo } from '../scheletro/sezioni.ts'
+import { eMano, NOMI_MANO } from '../scheletro/mano.ts'
 import type { Fette } from './fette.ts'
 import type { Vista3d } from './vista3d.ts'
 
 export const NOMI: Record<string, string> = {
   cima: 'sommità testa', naso: 'naso', spalla_S: 'spalla sx', spalla_D: 'spalla dx', gomito_S: 'gomito sx', gomito_D: 'gomito dx', polso_S: 'polso sx', polso_D: 'polso dx',
   anca_S: 'anca sx', anca_D: 'anca dx', ginocchio_S: 'ginocchio sx', ginocchio_D: 'ginocchio dx', caviglia_S: 'caviglia sx', caviglia_D: 'caviglia dx', punta_S: 'punta piede sx', punta_D: 'punta piede dx',
-  testa: 'testa', collopiede_S: 'collo del piede sx', collopiede_D: 'collo del piede dx',
+  testa: 'testa', collopiede_S: 'collo del piede sx', collopiede_D: 'collo del piede dx', ...NOMI_MANO,
 }
 const ASSI: [string, number][] = [['Sinistra', 0], ['Su', 1], ['Avanti', 2]]
 /** i punti di superficie non vanno al centro del volume */
-const DI_SUPERFICIE = /^(naso|cima|punta_)/
+const DI_SUPERFICIE = /^(naso|cima|punta_|apice_)/
+/** palmo e nocche: al centro dello spessore dorso-palmo (nella fetta le dita si fondono) */
+const NELLO_SPESSORE = /^(palmo|nocca_)/
 
 type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
 
@@ -24,7 +27,7 @@ export class PannelloScheletro {
   private sk: Scheletro | null = null
   private codice: string | null = null
   private scelto: string | null = null
-  private storia: { k: string; prima: Xyz }[] = []
+  private storia: ({ k: string; prima: Xyz } | { aggiunti: string[] })[] = []
   private gesto: { k: string; prima: Xyz } | null = null
   private timer = 0
   private ufficiale = false
@@ -84,15 +87,30 @@ export class PannelloScheletro {
     const p = this.punto, k = this.scelto
     if (!p || !k || !this.sk) return
     if (DI_SUPERFICIE.test(k)) { this.avvisa('Questo punto sta sulla superficie: spostalo a mano'); return }
-    const c = centroDelVolume(this.vista.triangoli, p.xyz, assePunto(this.sk.punti, k))
-    if (!c) { this.avvisa('Nella fetta non trovo un volume attorno al punto (entro 15 cm)'); return }
+    const n = NELLO_SPESSORE.test(k) ? normalePalmo(this.sk.punti, k.slice(-2)) : null
+    const c = n ? centroSpessore(this.vista.triangoli, p.xyz, n) : centroDelVolume(this.vista.triangoli, p.xyz, assePunto(this.sk.punti, k))
+    if (!c) { this.avvisa(n ? 'Fra dorso e palmo non trovo il modello (entro 5 cm): porta il punto sulla mano, poi riprova' : NELLO_SPESSORE.test(k) ? 'Per il centro dello spessore servono palmo e nocche di indice, medio e mignolo' : 'Nella fetta non trovo un volume attorno al punto (entro 15 cm)'); return }
     this.metti(k, c)
   }
 
   private allOrigine () { const p = this.punto; if (p && this.scelto) this.metti(this.scelto, [...p.orig], false) }
 
+  /** Punti nuovi (es. la mano stimata dalla bambola): si aggiungono quelli che mancano; Ctrl+Z li toglie. */
+  aggiungi (punti: Record<string, Xyz>, stimato: string): number {
+    if (!this.sk) return 0
+    const nuovi = Object.keys(punti).filter((k) => !this.sk!.punti[k])
+    for (const k of nuovi) this.sk.punti[k] = { xyz: [...punti[k]], orig: [...punti[k]], ritoccato: false, viste: [], scarto_cm: 0, stimato }
+    if (nuovi.length) { this.storia.push({ aggiunti: nuovi }); this.salvaPresto(); this.ridisegna() }
+    return nuovi.length
+  }
+
+  /** I punti dello scheletro (copie), per chi stima altro da loro. */
+  get punti (): Record<string, Xyz> | null { return this.sk ? Object.fromEntries(Object.entries(this.sk.punti).map(([k, p]) => [k, [...p.xyz] as Xyz])) : null }
+
   private annulla () {
-    const u = this.storia.pop(); if (!u || !this.sk?.punti[u.k]) return
+    const u = this.storia.pop(); if (!u || !this.sk) return
+    if ('aggiunti' in u) { for (const k of u.aggiunti) delete this.sk.punti[k]; if (this.scelto && !this.sk.punti[this.scelto]) this.scelto = null; this.salvaPresto(); this.ridisegna(); return }
+    if (!this.sk.punti[u.k]) return
     const p = this.sk.punti[u.k]; p.xyz = u.prima; p.ritoccato = p.xyz.some((v, i) => Math.abs(v - p.orig[i]) > 1e-4)
     this.salvaPresto(); this.ridisegna()
   }
@@ -127,14 +145,20 @@ export class PannelloScheletro {
     this.suPunti(sk ? Object.fromEntries(Object.entries(sk.punti).map(([k, x]) => [k, x.xyz])) : null)
     this.fette.mostra(p && sk && this.scelto ? { c: p.xyz, asse: assePunto(sk.punti, this.scelto), altri: Object.entries(sk.punti).filter(([k]) => k !== this.scelto).map(([k, x]) => [NOMI[k] ?? k, x.xyz]) } : null)
     if (soloVista) { this.cursori(); return }
-    const lista = this.$('puntiScheletro')
-    lista.replaceChildren(...Object.entries(sk?.punti ?? {}).map(([k, x]) => {
+    const lista = this.$('puntiScheletro'), tutti = Object.entries(sk?.punti ?? {})
+    const bottone = ([k, x]: [string, Scheletro['punti'][string]]) => {
       const b = document.createElement('button'); b.type = 'button'
       b.textContent = (x.scarto_cm > 6 ? '⚠ ' : x.ritoccato ? '✎ ' : '') + (NOMI[k] ?? k)
       b.title = x.stimato ? `stimato ${x.stimato}` : x.segnato ? 'segnato a mano' : `da ${x.viste.length} foto, scarto ${x.scarto_cm.toLocaleString('it')} cm`
       b.classList.toggle('scelto', k === this.scelto); b.addEventListener('click', () => this.scegli(k === this.scelto ? null : k))
       return b
-    }))
+    }
+    const mani = (['_S', '_D'] as const).map((l) => tutti.filter(([k]) => eMano(k) && k.endsWith(l))).filter((m) => m.length).map((m) => {
+      const d = document.createElement('details'), t = document.createElement('summary'), l = m[0][0].slice(-2)
+      t.textContent = `Mano ${l === '_S' ? 'sx' : 'dx'} (${m.length} punti)`; d.open = !!this.scelto && eMano(this.scelto) && this.scelto.endsWith(l)
+      d.append(t, ...m.map(bottone)); return d
+    })
+    lista.replaceChildren(...tutti.filter(([k]) => !eMano(k)).map(bottone), ...mani)
     const scheda = this.$('schedaPunto'); scheda.hidden = !p
     this.$('statoScheletro').textContent = !sk ? '' : this.ufficiale ? '✓ ufficiale' : 'bozza: i ritocchi si salvano da soli'
     ;(this.$('bUfficiale') as HTMLButtonElement).disabled = !sk || this.ufficiale

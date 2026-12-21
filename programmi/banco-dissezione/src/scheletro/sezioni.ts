@@ -115,7 +115,36 @@ export function centroDelVolume (tri: Float32Array, c: Xyz, n: Xyz): Xyz | null 
 /** L'asse dell'osso su cui sta il punto (per la fetta di traverso): dal genitore al punto, o dal collo; in su se manca. */
 export const OSSO_DEL_PUNTO: Record<string, [string, string]> = {
   gomito: ['spalla', 'gomito'], polso: ['gomito', 'polso'], ginocchio: ['anca', 'ginocchio'], caviglia: ['ginocchio', 'caviglia'], punta: ['caviglia', 'punta'],
-  spalla: ['spalla', 'gomito'], anca: ['anca', 'ginocchio'],
+  spalla: ['spalla', 'gomito'], anca: ['anca', 'ginocchio'], palmo: ['polso', 'palmo'],
+}
+// le dita: ogni punto sull'osso che lo porta (cantiere: Nico 19/12 17:46)
+for (const d of ['pollice', 'indice', 'medio', 'anulare', 'mignolo']) Object.assign(OSSO_DEL_PUNTO, { [`nocca_${d}`]: ['palmo', `nocca_${d}`], [`giunto2_${d}`]: [`nocca_${d}`, `giunto3_${d}`], [`giunto3_${d}`]: [`giunto2_${d}`, `apice_${d}`], [`apice_${d}`]: [`giunto3_${d}`, `apice_${d}`] })
+
+/** La normale del palmo (lato l) dai punti della mano: nocche di indice e mignolo, palmo e nocca del medio; o null. */
+export function normalePalmo (punti: Record<string, { xyz: Xyz }>, l: string): Xyz | null {
+  const P = (k: string) => punti[k + l]?.xyz
+  const a = P('nocca_indice'), b = P('nocca_mignolo'), c = P('nocca_medio'), p = P('palmo')
+  if (!a || !b || !c || !p) return null
+  const n = croce(sotto(a, b), sotto(c, p)); return Math.hypot(...n) > 1e-9 ? norma(n) : null
+}
+
+/**
+ * Il centro dello SPESSORE lungo la direzione n (per palmo e nocche: nella fetta le dita si fondono in una sagoma sola,
+ * ma fra dorso e palmo non sono mai unite): a metà fra la superficie più vicina da una parte e quella dall'altra, entro 5 cm.
+ */
+export function centroSpessore (tri: Float32Array, c: Xyz, n: Xyz): Xyz | null {
+  const N = norma(n), vic = triangoliVicini(tri, c, 0.05), ts: number[] = []
+  for (let f = 0; f < vic.length; f += 9) {
+    const A: V = [vic[f], vic[f + 1], vic[f + 2]], e1 = sotto([vic[f + 3], vic[f + 4], vic[f + 5]], A), e2 = sotto([vic[f + 6], vic[f + 7], vic[f + 8]], A)
+    const h = croce(N, e2), a = punto(e1, h); if (Math.abs(a) < 1e-12) continue
+    const s0 = sotto(c, A), u = punto(s0, h) / a; if (u < 0 || u > 1) continue
+    const q = croce(s0, e1), v = punto(N, q) / a; if (v < 0 || u + v > 1) continue
+    const t = punto(e2, q) / a; if (Math.abs(t) < 0.05) ts.push(t)
+  }
+  const sotto0 = ts.filter((t) => t <= 0), sopra0 = ts.filter((t) => t > 0)
+  if (!sotto0.length || !sopra0.length) return null
+  const m = (Math.max(...sotto0) + Math.min(...sopra0)) / 2
+  return [+(c[0] + N[0] * m).toFixed(4), +(c[1] + N[1] * m).toFixed(4), +(c[2] + N[2] * m).toFixed(4)]
 }
 export function assePunto (punti: Record<string, { xyz: Xyz }>, k: string): Xyz {
   const lato = k.slice(-2), b = k.replace(/_[SD]$/, ''), o = OSSO_DEL_PUNTO[b], P = (n: string) => punti[n]?.xyz

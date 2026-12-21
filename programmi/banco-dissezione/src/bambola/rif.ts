@@ -15,7 +15,11 @@ export interface FileRif {
 export type Xyz = [number, number, number]
 export interface PezzoRif { codice: string; nome: string; gruppo: string; pos: Float32Array; idx: Uint16Array | Uint32Array; vol: number; c: Xyz }
 export interface GruppoRif { vol: number; c: Xyz; perno: Xyz }
-export interface Rif { codice: string; versione: number; nome: string; altezza: number; pezzi: PezzoRif[]; gruppi: Record<string, GruppoRif> }
+export interface Rif {
+  codice: string; versione: number; nome: string; altezza: number; pezzi: PezzoRif[]; gruppi: Record<string, GruppoRif>
+  /** il centro del giunto col genitore, per nome del pezzo figlio (per le dita: indice_2_S → giunto fra 1ª e 2ª falange) */
+  giuntoDi: Record<string, Xyz>
+}
 
 /** Bambola: Z su, faccia -Y → Banco (glTF): Y su, faccia +Z. */
 export const daRif = (x: number, y: number, z: number): Xyz => [x, z, -y]
@@ -79,7 +83,9 @@ export function leggiRif (x: unknown): Rif {
     gruppi[g] = { vol: s.vol, c, perno: gi ? daRif(...gi.centro) : c.slice() as Xyz }
   }
   for (const g of ['testa', 'petto', 'vita', 'bacino', 'mano_S', 'mano_D', 'piede_S', 'piede_D', 'coscia_S', 'coscia_D', 'braccio_S', 'braccio_D']) if (!gruppi[g]) throw no(`manca il gruppo ${g}`)
-  return { codice: d.codice, versione: Number(d.versione) || 1, nome: String(d.nome ?? d.codice), altezza: d.altezza_m, pezzi, gruppi }
+  const nomeDi = new Map(d.pezzi.map((p) => [p.codice, p.nome])), giuntoDi: Record<string, Xyz> = {}
+  for (const g of d.giunti) { const n = nomeDi.get(g.figlio); if (n && Array.isArray(g.centro) && g.centro.length === 3) giuntoDi[n] = daRif(...g.centro) }
+  return { codice: d.codice, versione: Number(d.versione) || 1, nome: String(d.nome ?? d.codice), altezza: d.altezza_m, pezzi, gruppi, giuntoDi }
 }
 
 const vertici = (r: Rif, g: string): Xyz[] => r.pezzi.filter((p) => p.gruppo === g).flatMap((p) => { const o: Xyz[] = []; for (let i = 0; i < p.pos.length; i += 3) o.push([p.pos[i], p.pos[i + 1], p.pos[i + 2]]); return o })

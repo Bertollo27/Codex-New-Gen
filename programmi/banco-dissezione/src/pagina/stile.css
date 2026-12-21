@@ -45,3 +45,4 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 
 #segnaVista { position: absolute; top: 10px; left: 10px; right: 10px; max-width: 760px; margin: 0 auto; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--pannello); border: 1px solid var(--oro); border-radius: 10px; padding: 8px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.35) }
 #segnaMsg { flex: 1 1 260px }
+#puntiScheletro details { flex-basis: 100% } #puntiScheletro summary { cursor: pointer; color: var(--tenue, #9aa); margin: 4px 0 } #puntiScheletro details button { margin: 2px }
