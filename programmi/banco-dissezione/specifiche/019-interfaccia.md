@@ -31,6 +31,13 @@ per le mani), 06:41 (Forma resta; superfici dopo la divisione; riepilogo spezzat
   clic piazza una volta sola; la mano sx dal disegno ha 21 punti; nessun errore. Le prove nella finestra di prima
   (mani, segna, colore, chiusura) restano verdi coi nuovi percorsi.
 
+## Aggiunta 0.4.2: i punti che le foto non trovano
+
+- Nico 21/12 14:51: «dal disegno guida… poter selezionare un punto non ancora piazzato per aggiungerlo». Un punto grigio
+  («manca») sul disegno ora si sceglie: l'avviso dice di cliccare sul modello, e il clic lo aggiunge lì (centro del
+  volume, o superficie per naso, sommità e punte), segnato a mano; Ctrl+Z lo toglie. Si salva con lo scheletro.
+- Prova: `prove/disegno-finestra.cjs` (collo del piede mancante, aggiunto e salvato).
+
 ## Fuori (prossime consegne)
 
 - Zone e pezzi dalla scansione automatica (voce «pezzi_proposta», formato pezzi-proposta/1 del thread dello studio dei

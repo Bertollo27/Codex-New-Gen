@@ -9,7 +9,7 @@ import { PannelloColore } from './colore.ts'
 import { Fette } from './fette.ts'
 import { prendiDallaFetta } from '../colore/fetta.ts'
 import { PannelloPattern } from './pattern.ts'
-import { PannelloScheletro } from './scheletro.ts'
+import { NOMI, PannelloScheletro } from './scheletro.ts'
 import { PannelloRiconoscitore } from './riconoscitore.ts'
 import { PannelloScansione } from './scansione.ts'
 import { PannelloBambola } from './bambola.ts'
@@ -148,7 +148,13 @@ pannello.suPunti = (p) => { bambola.posa(p); disegno.aggiorna(pannello.scheletro
 pannello.suScelto = (k) => disegno.aggiorna(pannello.scheletro, k)
 
 // IL DISEGNO DI RIFERIMENTO guida lo scheletro: scegli il punto sul disegno, piazzalo col clic sul modello
-disegno.suPunto = (k) => { if (pannello.scheletro?.punti[k]) pannello.scegli(k); else if (!pannello.scheletro) avvisa('Prima serve lo scheletro: «🎥 Scheletro dalle foto».') }
+disegno.suPunto = (k) => {
+  if (pannello.scheletro?.punti[k]) { pannello.scegli(k); return }
+  if (!pannello.scheletro) { avvisa('Prima serve lo scheletro: «🎥 Scheletro dalle foto».'); return }
+  // un punto che le foto non hanno trovato: si sceglie lo stesso e il clic sul modello lo aggiunge
+  pannello.scegliMancante(k)
+  avvisa(`«${NOMI[k] ?? k}» manca: clicca sul modello dove va e lo aggiungo.`, true)
+}
 disegno.suSchermata = (s) => apriSchermata(s)
 function apriSchermata (s: Schermata) {
   const P = pannello.punti; if (!P) { disegno.aggiorna(null, null); return }
