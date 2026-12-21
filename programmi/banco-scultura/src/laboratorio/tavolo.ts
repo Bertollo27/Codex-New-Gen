@@ -217,10 +217,15 @@ const modelliIn = (c: string) => {
   try { return unoPerModello(readdirSync(c, { withFileTypes: true }).filter((e) => e.isFile() && formato(e.name)).map((e) => e.name).sort()).map((n) => join(c, n)) } catch { return [] }
 }
 /** Ogni cartella studio: i modelli sciolti e le sottocartelle (fino a due livelli) che hanno modelli dentro. */
+/** Una cartella archiviata dalla libreria: la sua _scheda.json dice «archiviato». */
+function archiviata (d: string): boolean {
+  try { return JSON.parse(readFileSync(join(d, '_scheda.json'), 'utf8'))?.archiviato === true } catch { return false }
+}
 export function sfoglia (ctx: Contesto): CartellaStudio[] {
   return cartelleStudio(ctx).map((c) => {
     const gruppi: CartellaStudio['gruppi'] = []
     const giro = (d: string, livello: number) => {
+      if (archiviata(d)) return   // archiviata nella libreria (Nico 21/12: archiviare = non vederla più qui), con le sue sottocartelle
       const ff = modelliIn(d)
       if (ff.length) gruppi.push({ cartella: d, nome: relative(c, d) || basename(d), file: ff })
       if (livello >= 2) return

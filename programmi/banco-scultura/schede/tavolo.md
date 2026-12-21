@@ -18,7 +18,8 @@ in schermate separate, ma divise in schede come in un browser») c'è una finest
   La scultura si può spegnere (per scheda). F inquadra tutto ciò che si vede, nella parte libera dagli strumenti.
 - **Modelli studio**: cartelle scelte una volta (`<dati>/studio.json`, comuni a tutte le schede); il banco mostra le
   sottocartelle fino a due livelli che hanno modelli dentro. Clic sul nome = tutta la cartella come un modello; «un file
-  solo» = un file.
+  solo» = un file. Le cartelle archiviate nella libreria (`_scheda.json` con `archiviato`) non compaiono, con tutto quello
+  che hanno dentro (0.8.5).
 - **Schede** (0.8.0; dalla 0.8.3 dalla base comune: `comune/src/schede.ts`, striscia in `comune/src/pagina/striscia/`): una finestra sola; in cima la striscia
   delle schede, una per tavolo, col nome del tavolo (campo `nome`, azione `tavolo.nome`) o il suo codice. Clic = davanti,
   ✕ o rotella = chiudi (il tavolo resta salvato; con lavoro non salvato chiede prima), doppio clic = rinomina,
