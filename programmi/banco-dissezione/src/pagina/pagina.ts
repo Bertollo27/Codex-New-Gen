@@ -1,14 +1,10 @@
 // LA PAGINA del Banco: disegna e chiama il programma per nome (window.banco). Nessuna logica del Banco, nessun
 // salvataggio qui: lo stato vero sta nel fascicolo, la pagina lo rilegge dopo ogni azione.
 import type { RigaElenco, StatoCatena } from '../forme/fascicolo.ts'
-<<<<<<< HEAD
 import type { Scheletro, ScheletroFoto } from '../scheletro/forme.ts'
 import { daFoto } from '../scheletro/partenza.ts'
 import { Fette } from './fette.ts'
 import { PannelloScheletro } from './scheletro.ts'
-=======
-import type { ScheletroFoto } from '../scheletro/forme.ts'
->>>>>>> origin/main
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { Vista3d } from './vista3d.ts'
@@ -67,7 +63,6 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   disegnaCatena(m.catena); void disegnaElenco()
 }
 
-<<<<<<< HEAD
 const pannello = new PannelloScheletro(vista, fette, chiama, $)
 pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco() }
 
@@ -90,19 +85,6 @@ async function rileggiScheletro (c: StatoCatena[]) {
 }
 
 function descriviScheletro (sk: ScheletroFoto, nota = '') {
-=======
-/** Lo scheletro già salvato nel fascicolo, se c'è ed è valido: si rilegge, non si ricalcola. */
-async function rileggiScheletro (c: StatoCatena[]) {
-  vista.mostraScheletro(null); $('infoScheletro').textContent = ''
-  const s = c.find((x) => x.voce === 'scheletro_foto')
-  if (!aperto || !s || s.stato === 'manca' || s.stato === 'cancello') return
-  const codice = aperto, a = await chiama(() => window.banco.azione<{ dati: ScheletroFoto }>('banco.leggi', { codice, voce: 'scheletro_foto' }))
-  if (a && codice === aperto) descriviScheletro(a.dati, s.stato === 'da rifare' ? ' · da rifare: ' + s.nota : '')
-}
-
-function descriviScheletro (sk: ScheletroFoto, nota = '') {
-  vista.mostraScheletro(sk.punti)
->>>>>>> origin/main
   const pt = Object.entries(sk.punti), peggio = pt.reduce((a, b) => (b[1].scarto_cm > a[1].scarto_cm ? b : a), pt[0])
   $('infoScheletro').textContent = `${pt.length} punti, davanti a ${sk.base}°. Scarto più grande: ${peggio[0].replace('_D', ' dx').replace('_S', ' sx')} ${peggio[1].scarto_cm.toLocaleString('it')} cm.${nota}`
 }
@@ -111,11 +93,7 @@ async function scheletroFoto (base?: number) {
   if (!aperto) return
   const codice = aperto, r = await chiama(() => window.banco.scheletroFoto(codice, base), 'Foto del modello da 9 angoli e pose in ogni foto… (la prima volta carico il riconoscitore)')
   if (!r) return
-<<<<<<< HEAD
   if (codice === aperto) { disegnaCatena(r.catena); await rileggiScheletro(r.catena) }
-=======
-  if (codice === aperto) { descriviScheletro(r.scheletro); disegnaCatena(r.catena) }
->>>>>>> origin/main
   void disegnaElenco()
 }
 
