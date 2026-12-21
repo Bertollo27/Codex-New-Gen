@@ -5,7 +5,7 @@ import * as C from './catalogo.ts'
 import { ErroreComune } from './errori.ts'
 import { cancellaProfilo, risolvi, salvaProfilo } from './profili.ts'
 import { CODICE_STILE } from './pacchetto.ts'
-import { annulla, annullabili } from './storico.ts'
+import { annulla, annullabili, ripeti, ripetibili } from './storico.ts'
 import { oggetto, testo, type Dati } from '../../../comune/src/azioni.ts'
 
 type D = Dati
@@ -26,6 +26,8 @@ export const AZIONI: Record<string, (ctx: C.Contesto, x: unknown) => unknown> = 
   'bottega.elenco': (ctx) => C.elenco(ctx),
   'bottega.annullabili': (ctx) => annullabili(ctx),
   'bottega.annulla': (ctx) => { const r = annulla(ctx); C.registra(ctx, 'annulla', r); return r },
+  'bottega.ripetibili': (ctx) => ripetibili(ctx),
+  'bottega.ripeti': (ctx) => { const r = ripeti(ctx); C.registra(ctx, 'ripeti', r); return r },
   'bottega.inArrivo': (ctx) => C.inArrivo(ctx),
   'bottega.aggiungi': (ctx, x) => C.aggiungi(ctx, testo(oggetto(x, 'bottega.aggiungi'), 'cartella')),
   'bottega.togli': (ctx, x) => C.togli(ctx, codice(x, 'bottega.togli')),

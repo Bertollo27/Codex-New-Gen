@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { esegui } from '../src/catalogo/azioni.ts'
 import { aggiungi, leggiCatalogo, rimetti, stile, togli } from '../src/catalogo/catalogo.ts'
 import { nomiProfili, salvaProfilo } from '../src/catalogo/profili.ts'
-import { annulla, annullabili } from '../src/catalogo/storico.ts'
+import { annulla, annullabili, ripeti, ripetibili } from '../src/catalogo/storico.ts'
 import { codiceErrore, nuovo, stileFinto } from './aiuto.ts'
 
 test('anche la prima aggiunta si annulla: il catalogo torna vuoto', () => {
@@ -55,4 +55,27 @@ test('le azioni della pagina: bottega.annullabili e bottega.annulla', () => {
   assert.equal(esegui(ctx, 'bottega.annullabili'), 1)
   assert.deepEqual(esegui(ctx, 'bottega.annulla'), { chiave: 'catalogo' })
   assert.equal(codiceErrore(() => esegui(ctx, 'bottega.annulla')), 'BC-0013')
+})
+
+test('↷ ripeti rimette ciò che è stato annullato, in ordine, anche fra file diversi', () => {
+  const ctx = nuovo(); aggiungi(ctx, stileFinto())
+  const s = stile(ctx, 'STL-0002')
+  salvaProfilo(ctx, s, 'Mio', { profilo: 'Spento' }); togli(ctx, 'STL-0002')
+  annulla(ctx); annulla(ctx)
+  assert.equal(ripetibili(ctx), 2)
+  assert.equal(ripeti(ctx).chiave, 'profili/STL-0002'); assert.ok(nomiProfili(ctx, s).includes('Mio'))
+  assert.equal(ripeti(ctx).chiave, 'catalogo'); assert.equal(leggiCatalogo(ctx).stili['STL-0002'].stato, 'tolto')
+  assert.equal(codiceErrore(() => ripeti(ctx)), 'BC-0013')
+  assert.equal(annullabili(ctx), 3)
+})
+
+test('una modifica nuova dopo un annulla svuota i ripeti di tutti i file; vale anche da riaperto', () => {
+  const ctx = nuovo(); aggiungi(ctx, stileFinto())
+  const s = stile(ctx, 'STL-0002')
+  salvaProfilo(ctx, s, 'Mio', { profilo: 'Spento' }); togli(ctx, 'STL-0002')
+  annulla(ctx); annulla(ctx)
+  assert.equal(ripetibili({ dati: ctx.dati }), 2)
+  togli(ctx, 'STL-0002')   // una modifica vera (lo stile era di nuovo in uso)
+  assert.equal(ripetibili(ctx), 0)
+  assert.equal(codiceErrore(() => ripeti(ctx)), 'BC-0013')
 })

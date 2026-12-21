@@ -49,7 +49,7 @@ Prova nella finestra vera: `xvfb-run -a node prove/annulla-finestra.cjs <program
 | Profili a matrioska (risolvi, salva, cancella) | prima versione, prove verdi | `src/catalogo/profili.ts` |
 | Finestra (Electron): elenco, in arrivo, esempi, impostazioni | prima versione | `src/programma/`, `src/pagina/` |
 | Aggancio alla base comune | fatto | `../comune/src/` |
-| Salvataggi e annulla (copia a ogni modifica, ultime 20, «↶ Annulla» e Ctrl+Z anche dopo una chiusura, avviso «⚠ Non salvato») | 0.2.0, prove verdi | `src/catalogo/storico.ts`, `specifiche/002-storico.md` |
+| Salvataggi e annulla (copia a ogni modifica, ultime 20, «↶ Annulla»/Ctrl+Z e «↷ Ripeti»/Ctrl+Y anche dopo una chiusura, avviso «⚠ Non salvato») | 0.2.0, prove verdi | `src/catalogo/storico.ts`, `specifiche/002-storico.md` |
 | Aggiornamento all'apertura dall'icona e icona dei banchi in blu (base comune, `aggiorna.ts` e `icona.ts`) | 0.3.0 | `src/programma/principale.ts`, `costruisci.mjs`; sul PC serve `%APPDATA%\bottega-pittura\aggiornamento.json` |
 | Schede come un browser (Bottega + uno stile per scheda, le altre schede rileggono, riaperte al riavvio) | 0.4.0, prova nella finestra | `src/programma/principale.ts`, `specifiche/003-schede.md`, `prove/schede-finestra.cjs` |
 | Applica a un modello (lavori firmati, mai ricalcolati) | da fare (prossimo pezzo) | |
