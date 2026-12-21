@@ -91,6 +91,9 @@ export class PannelloBambola {
     }
   }
 
+  /** La bambola del modello a riposo (per «✋ Segna a mano»), se c'è. */
+  riferimento () { return this.rif && this.chiave ? { chiave: this.chiave, punti: this.riposo } : null }
+
   /** I punti dello scheletro (o null): la bambola si rimette in posa. */
   posa (punti: Record<string, Xyz> | null) { this.punti = punti; this.disegna() }
 

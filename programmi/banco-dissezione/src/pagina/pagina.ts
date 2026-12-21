@@ -11,6 +11,8 @@ import { PannelloPattern } from './pattern.ts'
 import { PannelloScheletro } from './scheletro.ts'
 import { PannelloRiconoscitore } from './riconoscitore.ts'
 import { PannelloBambola } from './bambola.ts'
+import { SegnaAMano } from './segna.ts'
+import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
@@ -58,6 +60,7 @@ async function disegnaElenco () {
 }
 
 async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
+  segna.chiudi()
   const m = await chiama(f, 'Apro il modello…')
   if (!m) return
   aperto = m.fascicolo.codice
@@ -66,7 +69,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
     $('titolo').textContent = `${m.nome} · ${m.fascicolo.codice} · ${Math.round(triangoli).toLocaleString('it')} triangoli · ${altezza.toFixed(2)} m${m.nuovo ? ' · nuovo' : ''}`
   } catch (e) { avvisa(`Il modello non si riesce a mostrare: ${(e as Error).message}`) }
   ;($('bImporta') as HTMLButtonElement).disabled = false
-  ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false
+  ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false; ($('bSegna') as HTMLButtonElement).disabled = false
   void rileggiScheletro(m.catena)
   void bambola.carica(m.fascicolo.codice, m.catena)
   await rileggiColore(m.catena)
@@ -100,7 +103,7 @@ const riconoscitore = new PannelloRiconoscitore(colore, chiama, $, avvisa, conAt
 riconoscitore.suCatena = pannello.suCatena
 
 async function apriFase (f: Fase) {
-  fase = f; localStorage.setItem('banco.fase', f)
+  fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
   $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'
@@ -138,7 +141,7 @@ async function rileggiColore (c: StatoCatena[]) {
  * Lo scheletro del modello: quello ritoccato se è ancora valido; se no si riparte dalle foto, tenendo i ritocchi di
  * prima, e lo si salva. Si rilegge dal fascicolo, non si ricalcola.
  */
-async function rileggiScheletro (c: StatoCatena[]) {
+async function rileggiScheletro (c: StatoCatena[], senzaRitocchi = false) {
   pannello.carica(null, null, false); $('infoScheletro').textContent = ''
   const st = (v: string) => c.find((x) => x.voce === v)?.stato ?? 'manca'
   if (!aperto || st('scheletro_foto') === 'manca') return
@@ -147,27 +150,48 @@ async function rileggiScheletro (c: StatoCatena[]) {
   descriviScheletro(f.dati, st('scheletro_foto') === 'da rifare' ? ' · le foto sono da rifare (calcolo aggiornato)' : '')
   const vecchio = st('scheletro') === 'manca' ? null : await chiama(() => window.banco.azione<{ dati: Scheletro }>('banco.leggi', { codice, voce: 'scheletro' }))
   if (codice !== aperto) return
-  if (vecchio && st('scheletro') === 'fatto') { pannello.carica(codice, vecchio.dati, st('spezzato') !== 'cancello'); return }
-  pannello.carica(codice, daFoto(f.dati, vecchio?.dati), false)
+  if (vecchio && st('scheletro') === 'fatto' && !senzaRitocchi) { pannello.carica(codice, vecchio.dati, st('spezzato') !== 'cancello'); return }
+  pannello.carica(codice, daFoto(f.dati, senzaRitocchi ? null : vecchio?.dati), false)
   await pannello.salva()
 }
 
 function descriviScheletro (sk: ScheletroFoto, nota = '') {
-  const pt = Object.entries(sk.punti), peggio = pt.reduce((a, b) => (b[1].scarto_cm > a[1].scarto_cm ? b : a), pt[0])
+  const pt = Object.entries(sk.punti), segnati = pt.filter(([, p]) => p.segnato).length
+  if (segnati) { $('infoScheletro').textContent = `${segnati} punti segnati a mano, ${pt.length - segnati} stimati dalla bambola, davanti a ${sk.base}°.${nota}`; return }
+  const peggio = pt.reduce((a, b) => (b[1].scarto_cm > a[1].scarto_cm ? b : a), pt[0])
   $('infoScheletro').textContent = `${pt.length} punti, davanti a ${sk.base}°. Scarto più grande: ${peggio[0].replace('_D', ' dx').replace('_S', ' sx')} ${peggio[1].scarto_cm.toLocaleString('it')} cm.${nota}`
 }
 
 async function scheletroFoto (base?: number) {
   if (!aperto) return
-  const codice = aperto, r = await chiama(() => window.banco.scheletroFoto(codice, base), 'Foto del modello da 9 angoli e pose in ogni foto… (la prima volta carico il riconoscitore)')
-  if (!r) return
+  segna.chiudi()
+  // se nelle foto non c'è una figura umana (BD-0017), si passa ai clic di Nico
+  let noFigura = false
+  $('attesa').textContent = 'Foto del modello da 9 angoli e pose in ogni foto… (la prima volta carico il riconoscitore)'
+  const codice = aperto, r = await chiamaComune(() => window.banco.scheletroFoto(codice, base), { attesa: $('attesa'), avvisa: (t) => avvisa(t), suErrore: (c) => { noFigura = c === 'BD-0017' } })
+  if (!r) { if (noFigura && codice === aperto && fase === 'punti') segna.apri('Il riconoscitore non trova la figura: segnala tu con pochi clic.'); return }
   if (codice === aperto) { disegnaCatena(r.catena); await rileggiScheletro(r.catena) }
   void disegnaElenco()
-apriFase(fase)
 }
 
 $('bScheletro').addEventListener('click', () => void scheletroFoto())
 $('bPartiQui').addEventListener('click', () => void scheletroFoto(vista.angolo()))
+
+// ✋ SEGNA A MANO: i clic di Nico diventano lo scheletro del modello (voce «scheletro_foto», metodo «segnato»); i ritocchi
+// di prima non coprono i punti nuovi. Mentre si segna lo scheletro e i suoi tasti tacciono.
+const segna = new SegnaAMano(vista, $)
+segna.riposo = () => bambola.riferimento()
+segna.suStato = (a) => { pannello.attivo = !a && fase === 'punti'; vista.scheletroVisibile = !a && fase === 'punti'; if (a) pannello.scegli(null) }
+segna.suFine = async (punti, base, rif) => {
+  if (!aperto) return
+  const codice = aperto, nome = $('titolo').textContent?.split(' · ')[0] ?? ''
+  const r = await chiama(() => window.banco.azione<{ voce: VoceSalvata; catena: StatoCatena[] }>('banco.scheletro-segnato', { codice, nome, base, bambola: rif, punti }), 'Salvo lo scheletro…')
+  if (!r || codice !== aperto) return
+  disegnaCatena(r.catena); await rileggiScheletro(r.catena, true); void disegnaElenco()
+  const n = Object.values(punti).filter((p) => p.segnato).length
+  avvisa(`Scheletro dai tuoi clic: ${n} punti segnati, ${Object.keys(punti).length - n} stimati${rif ? ' dalla bambola' : ''}. È una bozza: controllalo e poi «✓ Scheletro ufficiale».`, true)
+}
+$('bSegna').addEventListener('click', () => { if (aperto && fase === 'punti') segna.apri() })
 $('bApri').addEventListener('click', () => void mostra(() => window.banco.scegliModello()))
 $('bRestituisci').addEventListener('click', async () => {
   if (!aperto) return
@@ -176,7 +200,6 @@ $('bRestituisci').addEventListener('click', async () => {
   avvisa(`Il file è tornato in ${r.percorso}. Le analisi restano nel Banco.`, true)
   ;($('bRestituisci') as HTMLButtonElement).disabled = true
   void disegnaElenco()
-apriFase(fase)
 })
 $('bImporta').addEventListener('click', async () => {
   if (!aperto) return
@@ -187,7 +210,6 @@ $('bImporta').addEventListener('click', async () => {
   if (c) disegnaCatena(c)
   if (c && codice === aperto && r.importate.some((v) => v === 'zone' || v === 'pezzi')) void riconoscitore.apri(codice, c)
   void disegnaElenco()
-apriFase(fase)
 })
 void disegnaElenco()
 apriFase(fase)

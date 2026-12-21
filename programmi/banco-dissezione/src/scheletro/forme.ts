@@ -14,6 +14,8 @@ export interface PuntoScheletro {
   scarto_cm: number
   /** perché non viene dalle foto (es. «dalle orecchie»), se è stimato */
   stimato?: string
+  /** cliccato da Nico con «✋ Segna a mano» */
+  segnato?: boolean
 }
 
 export interface ScheletroFoto { modello: string; metodo: string; base: number; punti: Record<string, PuntoScheletro> }

@@ -21,7 +21,7 @@ export function salvaScheletro (ctx: Contesto, d: { codice: string; scheletro: u
   for (const [k, p] of Object.entries(s.punti)) {
     if (!/^[a-zA-Z0-9_]{1,40}$/.test(k) || !p || !xyz(p.xyz) || !xyz(p.orig) || typeof p.ritoccato !== 'boolean' || !Array.isArray(p.viste) || typeof p.scarto_cm !== 'number') throw new ErroreComune(`Scheletro: punto «${k}» non valido`, 'BC-0001')
     if (Math.hypot(p.xyz[0] - p.orig[0], p.xyz[1] - p.orig[1], p.xyz[2] - p.orig[2]) > SPOSTAMENTO_MAX) throw new ErroreComune(`Scheletro: «${k}» è a più di ${SPOSTAMENTO_MAX * 100} cm dal punto delle foto`, 'BC-0001')
-    punti[k] = { xyz: p.xyz.map((v) => +v.toFixed(4)) as Xyz, orig: p.orig, ritoccato: p.ritoccato, viste: p.viste.filter((v) => typeof v === 'number'), scarto_cm: p.scarto_cm, ...(typeof p.stimato === 'string' ? { stimato: p.stimato } : {}) }
+    punti[k] = { xyz: p.xyz.map((v) => +v.toFixed(4)) as Xyz, orig: p.orig, ritoccato: p.ritoccato, viste: p.viste.filter((v) => typeof v === 'number'), scarto_cm: p.scarto_cm, ...(typeof p.stimato === 'string' ? { stimato: p.stimato } : {}), ...(p.segnato === true ? { segnato: true } : {}) }
   }
   if (Object.keys(punti).length < 2) throw new ErroreComune('Scheletro: troppo pochi punti', 'BC-0001')
   const ritoccati = Object.values(punti).filter((p) => p.ritoccato).length

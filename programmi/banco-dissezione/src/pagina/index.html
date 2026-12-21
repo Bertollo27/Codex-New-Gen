@@ -15,7 +15,10 @@
     <span id="titolo" class="tenue">nessun modello aperto</span>
   </header>
   <aside id="sinistra"><h2>Libreria</h2><ul id="elenco"></ul></aside>
-  <main id="vista"><section id="fette" hidden></section></main>
+  <main id="vista"><section id="fette" hidden></section>
+    <div id="segnaVista" hidden><b>✋ Segna a mano</b><span id="segnaMsg"></span>
+      <button id="bSegnaIndietro" type="button" title="Toglie l'ultimo punto (Backspace, Ctrl+Z)">↶ Indietro</button><button id="bSegnaSalta" type="button">Salta questo</button>
+      <button id="bSegnaFatto" type="button" class="forte">✓ Fatto</button><button id="bSegnaChiudi" type="button" title="Esci senza cambiare lo scheletro (Esc)">✕</button></div></main>
   <aside id="destra">
     <nav id="fasi"><button type="button" data-fase="colore" title="I colori e le zone del modello">0 · Colore</button><button type="button" data-fase="punti" title="Lo scheletro del modello">1 · Punti</button></nav>
     <section id="faseColore">
@@ -55,6 +58,7 @@
       <div class="comandi">
         <button id="bScheletro" type="button" disabled title="Foto del modello da 9 angoli, pose riconosciute in ogni foto, punti 3D dall'incrocio delle viste">🎥 Scheletro dalle foto</button>
         <button id="bPartiQui" type="button" disabled title="Come sopra, ma il davanti è la vista che hai adesso: gira il modello di fronte e premi">📷 Parti da qui</button>
+        <button id="bSegna" type="button" disabled title="Pochi clic sul modello: testa, anche, polsi, caviglie; il resto lo stima la bambola">✋ Segna a mano</button>
       </div>
       <p id="infoScheletro" class="tenue"></p>
       <div id="puntiScheletro" class="comandi punti"></div>

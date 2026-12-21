@@ -42,3 +42,6 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 #famiglie li input[type=text], #famiglie li > input:not([type]) { min-width: 0 } #famiglie li i { width: 10px; height: 20px; border-radius: 3px } #famiglie .quadratino { width: 20px; height: 20px; padding: 0 }
 #famiglie .tasti { grid-column: 1 / -1; display: flex; gap: 4px; justify-content: flex-end; align-items: center } #famiglie .tasti select { flex: 1 } #famiglie .tasti button { padding: 2px 6px; font-size: 12px }
 .avviso-piccolo { font-size: 12px; color: var(--ambra); margin: 4px 0 }
+
+#segnaVista { position: absolute; top: 10px; left: 10px; right: 10px; max-width: 760px; margin: 0 auto; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--pannello); border: 1px solid var(--oro); border-radius: 10px; padding: 8px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.35) }
+#segnaMsg { flex: 1 1 260px }

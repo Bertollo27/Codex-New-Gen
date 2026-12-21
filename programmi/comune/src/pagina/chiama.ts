@@ -4,11 +4,11 @@ import type { Risposta } from '../risposta.ts'
 
 export const ATTESA_MS = 600
 
-export async function chiama<T> (f: () => Promise<Risposta<T>>, ui: { attesa: HTMLElement; avvisa: (testo: string) => void }): Promise<T | null> {
+export async function chiama<T> (f: () => Promise<Risposta<T>>, ui: { attesa: HTMLElement; avvisa: (testo: string) => void; suErrore?: (codice: string) => void }): Promise<T | null> {
   const t = setTimeout(() => { ui.attesa.hidden = false }, ATTESA_MS)
   try {
     const r = await f()
-    if (!r.ok) { ui.avvisa(`${r.messaggio} (${r.codice})`); return null }
+    if (!r.ok) { ui.avvisa(`${r.messaggio} (${r.codice})`); ui.suErrore?.(r.codice); return null }
     return r.valore
   } finally { clearTimeout(t); ui.attesa.hidden = true }
 }
