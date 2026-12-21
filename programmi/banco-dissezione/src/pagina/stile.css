@@ -63,3 +63,14 @@ body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body
 #disegno circle.scelto { stroke: #fff; stroke-width: 3 }
 #disegno .legenda { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--tenue) } #disegno .legenda span { display: flex; align-items: center; gap: 4px }
 #disegno .legenda i { width: 9px; height: 9px; border-radius: 5px; display: inline-block } #disegno .legenda i.da-fare { background: var(--ambra) } #disegno .legenda i.fatto { background: var(--verde) } #disegno .legenda i.manca { background: #4a4f5a }
+/* ZONE E PEZZI: la revisione di una zona del corpo, gruppo e tag di ogni pezzo */
+#revisione { border: 1px solid var(--linea); border-radius: 8px; padding: 8px; margin-bottom: 6px } #nomeCorpo { font-size: 15px }
+#zone li .classifica { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px } #zone li .classifica input { min-width: 0 } #zone li .classifica select { grid-column: auto }
+#disegno rect.zona { stroke-width: 2; cursor: pointer; rx: 8 } #disegno rect.zona:focus-visible { outline: none; stroke-width: 4 }
+#disegno rect.vuota { fill: transparent; stroke: #5a606c } #disegno rect.rivedere { fill: rgba(124,196,255,.25); stroke: #7cc4ff } #disegno rect.confermata { fill: rgba(111,191,115,.3); stroke: var(--verde) }
+#disegno rect.scelta { stroke: #fff; stroke-width: 3 }
+#disegno .extra { display: flex; flex-wrap: wrap; gap: 4px } #disegno .extra button { padding: 3px 8px; font-size: 12px; border-radius: 12px }
+#disegno .extra button.rivedere { border-color: #7cc4ff } #disegno .extra button.confermata { border-color: var(--verde) } #disegno .extra button.scelta { background: #3a3426; border-color: var(--oro) }
+#disegno .legenda i.rivedere { background: #7cc4ff } #disegno .legenda i.confermata { background: var(--verde) } #disegno .legenda i.vuota { background: #4a4f5a }
+/* pc2 21/12: un nome lungo (drakorum) usciva dalla colonna della libreria */
+#elenco li { overflow-wrap: anywhere } #sinistra { overflow-x: hidden }

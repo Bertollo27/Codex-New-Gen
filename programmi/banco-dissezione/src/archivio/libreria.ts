@@ -39,17 +39,17 @@ export function compagniDi (percorso: string): string[] {
 
 export interface ModelloIncamerato extends Omit<Incamerato, 'accanto'> { importate: string[] }
 
-/** Porta il modello nella libreria; se accanto c'era il suo .banco.json del cantiere, entra in cantiere/ e si importa. */
+/** Porta il modello nella libreria; se accanto c'erano il suo .banco.json del cantiere o la sua scansione a pezzi, entrano in cantiere/ e si importano. */
 export function incamera (ctx: Contesto, percorso: string): ModelloIncamerato {
   const r = incameraComune(ctx, percorso, {
     formati: FORMATI, maxByte: MAX_BYTE, compagni: compagniDi,
-    accanto: (p) => [{ file: join(dirname(p), chiaveDi(basename(p)) + '.banco.json'), sotto: 'cantiere' }],
+    accanto: (p) => [{ file: join(dirname(p), chiaveDi(basename(p)) + '.banco.json'), sotto: 'cantiere' }, { file: join(dirname(p), chiaveDi(basename(p)) + '.pezzi_proposta.json'), sotto: 'cantiere' }],
   })
   let importate: string[] = []
   for (const f of r.accanto) {
     let j: Record<string, unknown> | null = null
     try { j = JSON.parse(readFileSync(f, 'utf8')) } catch { registra(ctx, r.fascicolo.codice, 'libreria.cantiere_illeggibile', { file: basename(f) }) }
-    if (j) importate = importa(ctx, { codice: r.fascicolo.codice, json: j }).importate
+    if (j) importate = importate.concat(importa(ctx, { codice: r.fascicolo.codice, json: j }).importate)
   }
   return { fascicolo: importate.length ? leggi(ctx, r.fascicolo.codice) : r.fascicolo, nuovo: r.nuovo, giaDentro: r.giaDentro, importate }
 }

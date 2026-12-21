@@ -34,11 +34,20 @@ function mano (l: '_S' | '_D'): Record<string, [number, number]> {
 }
 const MANO = { _S: mano('_S'), _D: mano('_D') }
 const NS = 'http://www.w3.org/2000/svg'
+/** I riquadri delle sette zone del corpo sul disegno (x, y, larghezza, altezza): la sinistra del modello è a destra. */
+const RIQUADRI: Record<string, [number, number, number, number]> = {
+  testa: [76, 4, 48, 52], busto: [66, 58, 68, 116], braccio_sx: [128, 66, 36, 118], braccio_dx: [36, 66, 36, 118],
+  mano_sx: [144, 184, 24, 32], mano_dx: [32, 184, 24, 32], gambe: [62, 172, 76, 212],
+}
 
 export class DisegnoRiferimento {
   schermata: Schermata = (localStorage.getItem('banco.schermata') as Schermata) || 'tronco'
   /** acceso solo nel passo Scheletro: negli altri passi il disegno resta senza punti */
   conPunti = false
+  /** ZONE E PEZZI: le zone del corpo col loro stato (null = il disegno non mostra zone) */
+  zone: { nome: string; stato: 'vuota' | 'rivedere' | 'confermata'; pezzi: number; scelta: boolean }[] | null = null
+  suZona: (nome: string) => void = () => {}
+  suZonaInPiu: (nome: string) => void = () => {}
   /** chi ascolta: un punto scelto sul disegno, una schermata aperta */
   suPunto: (k: string) => void = () => {}
   suSchermata: (s: Schermata) => void = () => {}
@@ -78,6 +87,27 @@ export class DisegnoRiferimento {
     if (conMano) { const x = this.schermata === 'manoS' ? 156 : 44; this.cerchio(corpo, x, 198, 18, 'alone') }
     const parti: Node[] = [testa, corpo]
     if (this.conPunti && !conMano) for (const k of DisegnoRiferimento.puntiDi(this.schermata)) this.punto(corpo, k, CORPO[k][0], CORPO[k][1], 7)
+    const extra = document.createElement('div'); extra.className = 'extra'
+    if (this.zone) {
+      for (const z of this.zone) {
+        const r = RIQUADRI[z.nome], tit = `${z.nome.replace(/_/g, ' ')}: ${z.stato === 'confermata' ? 'confermata' : z.stato === 'rivedere' ? `${z.pezzi} pezzi da rivedere` : 'nessun pezzo'}`
+        if (r) {
+          const q = document.createElementNS(NS, 'rect'); q.setAttribute('x', String(r[0])); q.setAttribute('y', String(r[1])); q.setAttribute('width', String(r[2])); q.setAttribute('height', String(r[3]))
+          q.setAttribute('class', `zona ${z.stato}${z.scelta ? ' scelta' : ''}`); q.setAttribute('tabindex', '0'); q.setAttribute('role', 'button')
+          const t = document.createElementNS(NS, 'title'); t.textContent = tit; q.append(t)
+          q.addEventListener('click', () => this.suZona(z.nome)); q.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') this.suZona(z.nome) })
+          corpo.append(q)
+        } else {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = z.nome.replace(/_/g, ' '); b.title = tit
+          b.className = `${z.stato}${z.scelta ? ' scelta' : ''}`; b.addEventListener('click', () => this.suZona(z.nome)); extra.append(b)
+        }
+      }
+      const piu = document.createElement('button'); piu.type = 'button'; piu.textContent = '+ Zona in più'; piu.title = 'Una zona oltre alle sette del corpo (mantello, arma…)'
+      const nome = document.createElement('input'); nome.type = 'text'; nome.placeholder = 'nome (mantello, arma…)'; nome.hidden = true; nome.maxLength = 40
+      piu.addEventListener('click', () => { nome.hidden = false; nome.focus() })
+      nome.addEventListener('keydown', (e) => { if (e.key === 'Enter' && nome.value.trim()) this.suZonaInPiu(nome.value); if (e.key === 'Escape') nome.hidden = true })
+      extra.append(piu, nome); parti.push(extra)
+    }
     if (conMano) {
       const l = this.schermata === 'manoS' ? '_S' : '_D', P = MANO[l], g = this.svg(160, 200, 'mano')
       const ossa: [string, string][] = [['polso' + l, 'palmo' + l]]
@@ -88,10 +118,11 @@ export class DisegnoRiferimento {
       parti.push(g)
     }
     const nota = document.createElement('p'); nota.className = 'tenue piccolo'
-    nota.textContent = !this.conPunti ? '' : !this.sk ? 'Lo scheletro arriva dalle foto del modello.' : this.scelto
+    nota.textContent = this.zone ? 'Scegli una zona: il modello mostra solo i suoi pezzi.' : !this.conPunti ? '' : !this.sk ? 'Lo scheletro arriva dalle foto del modello.' : this.scelto
       ? 'Clicca sul modello dove sta il punto. Doppio clic sul modello per avvicinarti.'
       : 'Scegli un punto sul disegno.'
     const legenda = document.createElement('div'); legenda.className = 'legenda'
+    if (this.zone) for (const [c, t] of [['vuota', 'senza pezzi'], ['rivedere', 'da rivedere'], ['confermata', 'confermata']]) { const s = document.createElement('span'), i = document.createElement('i'); i.className = c; s.append(i, t); legenda.append(s) }
     if (this.conPunti) for (const [c, t] of [['da-fare', 'da guardare'], ['fatto', 'sistemato'], ['manca', 'manca']]) { const s = document.createElement('span'), i = document.createElement('i'); i.className = c; s.append(i, t); legenda.append(s) }
     this.el.replaceChildren(...parti, legenda, nota)
   }

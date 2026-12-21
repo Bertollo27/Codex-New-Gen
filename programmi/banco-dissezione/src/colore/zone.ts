@@ -5,7 +5,7 @@ import { salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
 import { spacchetta, testoInByte } from './bitset.ts'
-import { MATERIALI, type PatternSalvati, type PiegheSalvate, type ZonaColore, type ZoneColore } from './forme.ts'
+import { GRUPPI, MATERIALI, type PatternSalvati, type PiegheSalvate, type ZonaColore, type ZoneColore } from './forme.ts'
 import { VERSIONE_MARGINI } from './margini.ts'
 import { FATTA, VERSIONE_PATTERN } from './pattern.ts'
 
@@ -13,6 +13,9 @@ export const VERSIONE_COLORE = '1'
 const MAX_ZONE = 500, MAX_PASSI = 200
 
 const no = (t: string) => new ErroreComune(`Zone del colore: ${t}`, 'BC-0001')
+/** una zona del corpo: parole minuscole col trattino basso (testa, braccio_sx, mantello) */
+const corpoValido = (c: unknown) => typeof c === 'string' && /^[a-z][a-z0-9_]{0,39}$/.test(c)
+const tagValidi = (t: unknown) => Array.isArray(t) && t.length <= 20 && t.every((x) => typeof x === 'string' && x.trim().length > 0 && x.length <= 30)
 const lab = (x: unknown) => Array.isArray(x) && x.length === 3 && x.every((v) => typeof v === 'number' && Number.isFinite(v))
 
 export function zoneValide (x: unknown): ZoneColore {
@@ -32,10 +35,16 @@ export function zoneValide (x: unknown): ZoneColore {
     try { f = spacchetta(String(q.facce), z.triangoli) } catch { throw no(`«${q.nome}»: triangoli in una forma sconosciuta`) }
     let n = 0; for (let t = 0; t < f.length; t++) n += f[t]
     if (!n) throw no(`«${q.nome}» è vuota`)
-    return { id: q.id, nome: q.nome.trim(), materiale: q.materiale, ...(q.colore_lab ? { colore_lab: q.colore_lab.map((v) => +v.toFixed(1)) as ZonaColore['colore_lab'] } : {}), nascosta: !!q.nascosta, spenta: !!q.spenta, passi: q.passi, n, facce: q.facce }
+    if (q.corpo !== undefined && !corpoValido(q.corpo)) throw no(`«${q.nome}»: zona del corpo non valida`)
+    if (q.gruppo !== undefined && !(GRUPPI as readonly string[]).includes(q.gruppo)) throw no(`«${q.nome}»: gruppo sconosciuto «${q.gruppo}»`)
+    if (q.tag !== undefined && !tagValidi(q.tag)) throw no(`«${q.nome}»: tag non validi`)
+    return { id: q.id, nome: q.nome.trim(), materiale: q.materiale, ...(q.colore_lab ? { colore_lab: q.colore_lab.map((v) => +v.toFixed(1)) as ZonaColore['colore_lab'] } : {}), nascosta: !!q.nascosta, spenta: !!q.spenta, passi: q.passi, n, facce: q.facce,
+      ...(q.corpo ? { corpo: q.corpo } : {}), ...(q.gruppo ? { gruppo: q.gruppo } : {}), ...(q.tag?.length ? { tag: [...new Set(q.tag.map((t) => t.trim()))] } : {}) }
   })
   if (z.applicate !== undefined && (!Array.isArray(z.applicate) || z.applicate.length > 100 || !z.applicate.every((a) => typeof a === 'string' && a.length <= 80))) throw no('automatismi applicati non validi')
-  return { formato: 'zone-colore/1', triangoli: z.triangoli, zone, ...(z.applicate?.length ? { applicate: [...new Set(z.applicate)] } : {}) }
+  for (const [k, l] of [['confermate', z.confermate], ['corpi_extra', z.corpi_extra]] as const) if (l !== undefined && (!Array.isArray(l) || l.length > 40 || !l.every(corpoValido))) throw no(`${k === 'confermate' ? 'zone confermate' : 'zone in più'} non valide`)
+  return { formato: 'zone-colore/1', triangoli: z.triangoli, zone, ...(z.applicate?.length ? { applicate: [...new Set(z.applicate)] } : {}),
+    ...(z.confermate?.length ? { confermate: [...new Set(z.confermate)] } : {}), ...(z.corpi_extra?.length ? { corpi_extra: [...new Set(z.corpi_extra)] } : {}) }
 }
 
 /** Salva le zone (anche nessuna: Nico le ha tolte tutte). */
