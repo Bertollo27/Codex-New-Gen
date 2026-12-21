@@ -63,6 +63,9 @@ class MotoreFinto:
     """Trova un elmo e uno stivale grandi come tutta la foto (il riconoscitore poi li ammette solo nelle loro zone)."""
     dispositivo = 'finto'
 
+    def __init__(self, elmo=0.3):
+        self.elmo = elmo
+
     def carica(self, *_a):
         pass
 
@@ -73,7 +76,7 @@ class MotoreFinto:
         pass
 
     def trova(self, im, parole, soglia):
-        return [(parole.index(p), s, [0, 0, im.width, im.height]) for p, s in (('a helmet', 0.3), ('a boot', 0.2)) if p in parole]
+        return [(parole.index(p), s, [0, 0, im.width, im.height]) for p, s in (('a helmet', self.elmo), ('a boot', 0.1)) if p in parole]
 
     def ritaglia(self, im, riquadri):
         return [np.ones((im.height, im.width), bool) for _ in riquadri]
@@ -161,12 +164,21 @@ class Prove(unittest.TestCase):
             p = json.load(f)
         self.assertEqual(p['formato'], 'gruppo-proposta/1')
         self.assertEqual((p['nome'], p['facce_gruppo']), ('testa', 2))
-        # elmo (0,3) batte stivale (0,2) in ogni foto che vede il gruppo
+        # elmo (0,3) batte stivale (0,1) in ogni foto che vede il gruppo
         self.assertEqual(p['tipi'][0]['tipo'], 'elmo')
         self.assertEqual(p['tipi'][0]['sicurezza'], 1.0)
         self.assertFalse(p['non_so'])
         self.assertEqual(len(p['colori']), 1)
         self.assertAlmostEqual(p['colori'][0]['quota'], 1.0)
+
+    @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
+    def test_gruppo_punteggio_basso_non_so(self):
+        lav = self.lavoro_gruppo([1, 1, 0, 0])
+        Riconoscitore(motore=MotoreFinto(elmo=0.114)).fai(lav)
+        with open(os.path.join(lav, 'bd-1.gruppo.json')) as f:
+            p = json.load(f)
+        self.assertEqual((p['tipi'][0]['tipo'], p['tipi'][0]['sicurezza']), ('elmo', 1.0))
+        self.assertTrue(p['non_so'])
 
     def test_gruppo_lunghezza_sbagliata(self):
         lav = self.lavoro_gruppo([1, 1, 0])

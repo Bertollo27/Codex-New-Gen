@@ -57,22 +57,24 @@ def vota(idb, maschere, tipi_maschera, punteggi, scarta, nt, K, conti):
     if t.size == 0:
         return
     lv = lab[vis]
-    visto[np.unique(t)] += 1
+    # solo i triangoli visti in questa foto (indici compatti): le tabelle restano piccole anche su modelli da milioni
+    u, inv = np.unique(t, return_inverse=True)
+    n = len(u)
+    visto[u] += 1
     c = lv >= 0
-    tt = t[c].astype(np.int64) * K + lv[c]
-    cnt = np.bincount(tt, minlength=nt * K).reshape(nt, K)
-    tot = np.bincount(t, minlength=nt)
+    tt = inv[c].astype(np.int64) * K + lv[c]
+    cnt = np.bincount(tt, minlength=n * K).reshape(n, K)
+    tot = np.bincount(inv, minlength=n)
     best = cnt.argmax(1)
     mx = cnt.max(1)
-    ok = (mx * 2 >= tot) & (tot > 0) & (mx > 0)
-    voti[np.where(ok)[0], best[ok]] += 1
-    ssum = np.bincount(tt, weights=sc[vis][c], minlength=nt * K).reshape(nt, K)
-    punti[np.where(ok)[0], best[ok]] += ssum[ok, best[ok]] / np.maximum(cnt[ok, best[ok]], 1)
-    tp = idb[pel & vis]
-    if tp.size:
-        cp = np.bincount(tp, minlength=nt)
-        nudo[(cp * 2 >= np.maximum(tot, 1)) & (cp > 0)] += 1
-
+    ok = (mx * 2 >= tot) & (mx > 0)
+    voti[u[ok], best[ok]] += 1
+    ssum = np.bincount(tt, weights=sc[vis][c], minlength=n * K).reshape(n, K)
+    punti[u[ok], best[ok]] += ssum[ok, best[ok]] / np.maximum(cnt[ok, best[ok]], 1)
+    pv = pel[vis]
+    if pv.any():
+        cp = np.bincount(inv[pv], minlength=n)
+        nudo[u[(cp * 2 >= tot) & (cp > 0)]] += 1
 
 def lati_comuni(saldati):
     """Coppie di triangoli che hanno un lato in comune (vertici saldati)."""
