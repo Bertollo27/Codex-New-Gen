@@ -1,9 +1,11 @@
-// LE ZONE DEL COLORE nel fascicolo: il programma controlla ciò che arriva dalla pagina e lo salva come voce «colore».
+// LE VOCI DELLA FASE COLORE nel fascicolo: il programma controlla ciò che arriva dalla pagina e lo salva (zone nella
+// voce «colore», famiglie dei pattern nella voce «famiglie»; «pattern» resta quella del cantiere, col suo formato).
 import { salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
-import { spacchetta } from './bitset.ts'
-import { MATERIALI, type ZonaColore, type ZoneColore } from './forme.ts'
+import { spacchetta, testoInByte } from './bitset.ts'
+import { MATERIALI, type PatternSalvati, type ZonaColore, type ZoneColore } from './forme.ts'
+import { FATTA, VERSIONE_PATTERN } from './pattern.ts'
 
 export const VERSIONE_COLORE = '1'
 const MAX_ZONE = 500, MAX_PASSI = 200
@@ -37,4 +39,24 @@ export function zoneValide (x: unknown): ZoneColore {
 export function salvaZoneColore (ctx: Contesto, d: { codice: string; zone: unknown }): VoceSalvata {
   const z = zoneValide(d.zone)
   return salva(ctx, { codice: d.codice, voce: 'colore', versione: VERSIONE_COLORE, parametri: { zone: z.zone.length }, dati: z })
+}
+
+const numeri = (x: unknown, n: number) => Array.isArray(x) && x.length === n && x.every((v) => typeof v === 'number' && Number.isFinite(v))
+
+export function patternValidi (x: unknown): PatternSalvati {
+  const p = x as PatternSalvati, no = (t: string) => new ErroreComune(`Pattern: ${t}`, 'BC-0001')
+  if (!p || typeof p !== 'object' || p.formato !== 'pattern-banco/1') throw no('formato sconosciuto')
+  if (!Number.isInteger(p.triangoli) || p.triangoli < 1 || p.triangoli > 2e7) throw no('numero di triangoli non valido')
+  if (!Number.isInteger(p.k) || p.k < 0 || p.k > 64) throw no('numero di famiglie non valido')
+  if (!Array.isArray(p.centri) || p.centri.length !== p.k || !p.centri.every((c) => numeri(c, 6)) || !numeri(p.media, 6) || !numeri(p.scala, 6)) throw no('firme non valide')
+  if (!Array.isArray(p.voci) || p.voci.length !== p.k || !p.voci.every((v) => v && typeof v.nome === 'string' && v.nome.trim() && v.nome.length <= 80 && (MATERIALI as readonly string[]).includes(v.materiale))) throw no('nomi o materiali non validi')
+  let f: Uint8Array
+  try { f = testoInByte(String(p.facce), p.triangoli) } catch { throw no('triangoli in una forma sconosciuta') }
+  for (let t = 0; t < f.length; t++) if (f[t] !== FATTA && f[t] >= p.k) throw no(`il triangolo ${t} è in una famiglia che non c'è`)
+  return { formato: p.formato, triangoli: p.triangoli, k: p.k, centri: p.centri, media: p.media, scala: p.scala, voci: p.voci.map((v) => ({ nome: v.nome.trim(), materiale: v.materiale })), facce: p.facce }
+}
+
+export function salvaPattern (ctx: Contesto, d: { codice: string; pattern: unknown }): VoceSalvata {
+  const p = patternValidi(d.pattern)
+  return salva(ctx, { codice: d.codice, voce: 'famiglie', versione: VERSIONE_PATTERN, parametri: { k: p.k }, dati: p })
 }

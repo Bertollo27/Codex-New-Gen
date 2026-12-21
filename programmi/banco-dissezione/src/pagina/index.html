@@ -40,6 +40,13 @@
       <h2>Zone</h2>
       <ul id="zone"></ul>
       <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
+      <h2>🧩 Pattern</h2>
+      <p class="tenue piccolo">Il programma divide da solo la texture in famiglie (colore, contrasto, fittezza del dettaglio). Tu correggi nome e materiale, unisci, dividi con due esempi, poi le porti nelle zone.</p>
+      <label class="cursore">Famiglie <input id="famiglieK" type="range" min="3" max="16" step="1" value="8"> <span>8</span></label>
+      <div class="comandi riga"><button id="bCercaPattern" type="button" title="Analizza tutta la texture e propone le famiglie">🧩 Cerca i pattern</button><button id="bProssima" type="button" class="forte" title="La famiglia più grande che resta va nella scelta: la ritocchi e la registri" hidden>▶ Prendi la prossima</button></div>
+      <div class="comandi riga"><button id="bMostraPattern" type="button" hidden>👁 Famiglie</button><button id="bUnisciPattern" type="button" title="Unisce le famiglie segnate con ☑" hidden>⤵ Unisci le segnate</button><button id="bPatternZone" type="button" title="Ogni famiglia che resta diventa una zona" hidden>✓ Tutte in zone</button></div>
+      <p id="notaTaglio" class="avviso-piccolo" hidden></p>
+      <ul id="famiglie"></ul>
     </section>
     <section id="fasePunti" hidden>
       <h2>Scheletro</h2>

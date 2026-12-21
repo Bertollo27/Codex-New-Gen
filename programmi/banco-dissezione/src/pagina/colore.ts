@@ -41,6 +41,12 @@ export class PannelloColore {
   private calcolo = 0
   attivo = false
   suCatena: (c: StatoCatena[]) => void = () => {}
+  /** la superficie è pronta (i pattern partono da qui) */
+  suPronta: () => void = () => {}
+  /** una zona è stata registrata da questi punti (i pattern li segnano come fatti) */
+  suRegistrata: (punti: Uint8Array) => void = () => {}
+  /** un clic sul modello che serve ad altri (gli esempi per dividere una famiglia): true = preso */
+  intercetta: ((tri: number) => boolean) | null = null
 
   private timerSalva = 0
   private vista: Vista3d
@@ -69,6 +75,7 @@ export class PannelloColore {
       if (pennellando) { pennellando = false; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
       if (!this.attivo || !giu || this.strumento !== 'colore' || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
       giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
+      if (this.intercetta?.(c.tri)) return
       const v = this.sup.sald[c.tri * 3]; this.seme = [this.L[v * 3], this.L[v * 3 + 1], this.L[v * 3 + 2]]; this.ricalcola(0)
     })
     document.addEventListener('keydown', (e) => {
@@ -122,6 +129,7 @@ export class PannelloColore {
       const t0 = performance.now(), s = salda(this.vista.triangoli), t1 = performance.now()
       this.L = labPerPunto(s, coloriAngoli(this.vista.maglie, s.sald.length)); this.sup = s; this.scelta = new Uint8Array(s.nv)
       console.info(`Colore: ${s.nt} triangoli, ${s.nv} punti saldati in ${Math.round(t1 - t0)} ms, colori in ${Math.round(performance.now() - t1)} ms`)
+      this.suPronta()
     }
     this.disegnaZone(); this.pannello()
   }
@@ -168,9 +176,28 @@ export class PannelloColore {
     const mat = (this.$('materialeNuovo') as HTMLSelectElement).value as Materiale, nomeEl = this.$('nomeNuovo') as HTMLInputElement
     const nome = nomeEl.value.trim() || `${mat} ${this.zone.filter((z) => z.materiale === mat).length + 1}`
     this.zone.push({ id: `z-${Date.now().toString(36)}`, nome, materiale: mat, ...(this.seme ? { colore_lab: this.seme.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: this.passi, n, facce: impacchetta(f), f })
+    this.suRegistrata(this.scelta.slice())
     this.scelta.fill(0); this.corrente = null; this.passi = []; this.storia = []; nomeEl.value = ''
     this.ridisegnaScelta(); this.disegnaZone(); this.salvaPresto(); this.pannello()
     this.avvisa(`Zona «${nome}» (${mat}): ${n.toLocaleString('it')} triangoli. I passi sono registrati.`, true)
+  }
+
+  get superficie () { return this.sup }
+  get modello () { return this.codice }
+
+  /** Una scelta pronta da fuori (una famiglia di pattern) con nome, materiale e passi proposti. */
+  mettiInScelta (punti: Uint8Array, p: { nome: string; materiale: Materiale; passi: Passo[]; seme: Lab }) {
+    if (!this.scelta) return
+    this.storia.push(this.scelta.slice()); this.scelta.set(punti); this.corrente = null; this.seme = p.seme; this.passi = p.passi
+    ;(this.$('nomeNuovo') as HTMLInputElement).value = p.nome; (this.$('materialeNuovo') as HTMLSelectElement).value = p.materiale
+    this.ridisegnaScelta(); this.pannello()
+  }
+
+  /** Una zona già fatta (le famiglie che diventano zone tutte insieme). */
+  aggiungiZona (z: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab }) {
+    const n = conta(z.facce); if (!n) return
+    this.zone.push({ id: `z-${Date.now().toString(36)}-${this.zone.length}`, nome: z.nome, materiale: z.materiale, ...(z.colore_lab ? { colore_lab: z.colore_lab.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: z.passi, n, facce: impacchetta(z.facce), f: z.facce })
+    this.cambiaZone()
   }
 
   private disegnaZone () {
@@ -227,7 +254,7 @@ export class PannelloColore {
     const ul = this.$('zone')
     ul.replaceChildren(...this.zone.map((z) => {
       const li = document.createElement('li'), b = (t: string, tit: string, f: () => void, on = false) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.title = tit; x.classList.toggle('forte', on); x.addEventListener('click', f); return x }
-      const nome = document.createElement('input'); nome.value = z.nome; nome.title = 'Nome: scrivi e premi Invio'
+      const nome = document.createElement('input'); nome.type = 'text'; nome.value = z.nome; nome.title = 'Nome: scrivi e premi Invio'
       nome.addEventListener('change', () => { const t = nome.value.trim(); if (t) { z.nome = t; this.salvaPresto() } else nome.value = z.nome })
       const mat = document.createElement('select'); mat.title = 'Materiale'; mat.replaceChildren(...MATERIALI.map((m) => new Option(m, m, false, m === z.materiale)))
       mat.addEventListener('change', () => { z.materiale = mat.value as Materiale; this.cambiaZone() })

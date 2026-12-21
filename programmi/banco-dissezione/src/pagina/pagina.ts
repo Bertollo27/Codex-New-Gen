@@ -3,9 +3,10 @@
 import type { RigaElenco, StatoCatena } from '../forme/fascicolo.ts'
 import type { Scheletro, ScheletroFoto } from '../scheletro/forme.ts'
 import { daFoto } from '../scheletro/partenza.ts'
-import type { ZoneColore } from '../colore/forme.ts'
+import type { PatternSalvati, ZoneColore } from '../colore/forme.ts'
 import { PannelloColore } from './colore.ts'
 import { Fette } from './fette.ts'
+import { PannelloPattern } from './pattern.ts'
 import { PannelloScheletro } from './scheletro.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
@@ -76,6 +77,8 @@ const pannello = new PannelloScheletro(vista, fette, chiama, $)
 pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco() }
 const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
 colore.suCatena = pannello.suCatena
+const pattern = new PannelloPattern(colore, strati, vista, chiama, $, avvisa)
+pattern.suCatena = pannello.suCatena
 
 function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f)
@@ -89,9 +92,11 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]'
 /** Le zone del colore del modello (rilette dal fascicolo), poi la fase aperta. */
 async function rileggiColore (c: StatoCatena[]) {
   const codice = aperto
-  const z = codice && c.find((x) => x.voce === 'colore')?.stato !== 'manca' ? await chiama(() => window.banco.azione<{ dati: ZoneColore }>('banco.leggi', { codice, voce: 'colore' })) : null
+  const c0 = (v: string) => codice && c.find((x) => x.voce === v)?.stato !== 'manca'
+  const z = c0('colore') ? await chiama(() => window.banco.azione<{ dati: ZoneColore }>('banco.leggi', { codice, voce: 'colore' })) : null
+  const p = c0('famiglie') ? await chiama(() => window.banco.azione<{ dati: PatternSalvati }>('banco.leggi', { codice, voce: 'famiglie' })) : null
   if (codice !== aperto) return
-  colore.carica(codice, z?.dati ?? null)
+  pattern.carica(p?.dati ?? null); colore.carica(codice, z?.dati ?? null)
   if (fase === 'colore') { $('attesa').textContent = 'Leggo i colori del modello…'; $('attesa').hidden = false; await new Promise((r) => setTimeout(r, 30)); try { colore.entra() } finally { $('attesa').hidden = true } }
 }
 

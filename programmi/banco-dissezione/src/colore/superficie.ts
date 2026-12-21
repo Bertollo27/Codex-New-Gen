@@ -33,12 +33,19 @@ export function salda (tri: Float32Array): Superficie {
   const nv = punti.length / 3, deg = new Uint32Array(nv + 1)
   for (let i = 0; i < nc; i++) deg[sald[i] + 1] += 2
   for (let v = 1; v <= nv; v++) deg[v] += deg[v - 1]
-  const adj = new Uint32Array(deg[nv]), pp = deg.slice(0, nv)
+  const tutti = new Uint32Array(deg[nv]), pp = deg.slice(0, nv)
   for (let f = 0; f < nt; f++) {
     const a = sald[f * 3], b = sald[f * 3 + 1], c = sald[f * 3 + 2]
-    adj[pp[a]++] = b; adj[pp[a]++] = c; adj[pp[b]++] = a; adj[pp[b]++] = c; adj[pp[c]++] = a; adj[pp[c]++] = b
+    tutti[pp[a]++] = b; tutti[pp[a]++] = c; tutti[pp[b]++] = a; tutti[pp[b]++] = c; tutti[pp[c]++] = a; tutti[pp[c]++] = b
   }
-  return { nt, nv, sald, deg, adj, punti: Float32Array.from(punti) }
+  // ogni vicino una volta sola (un lato sta in due triangoli): metà lavoro per chi gira sui vicini
+  const d2 = new Uint32Array(nv + 1), adj = new Uint32Array(tutti.length); let o = 0
+  for (let v = 0; v < nv; v++) {
+    const da = o
+    for (let j = deg[v]; j < deg[v + 1]; j++) { const x = tutti[j]; let c = da; while (c < o && adj[c] !== x) c++; if (c === o && x !== v) adj[o++] = x }
+    d2[v + 1] = o
+  }
+  return { nt, nv, sald, deg: d2, adj: adj.slice(0, o), punti: Float32Array.from(punti) }
 }
 
 /**
