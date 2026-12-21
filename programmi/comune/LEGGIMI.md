@@ -47,6 +47,6 @@ typecheck (`npm test`, `npm run typecheck` in `programmi/banco-dissezione`).
 ## Come un banco adotta aggiornamento e icona (Nico 21/12)
 
 1. `costruisci.mjs`: `scriviIcone(COLORI_BANCHI['<programma>'], 'dist')` dopo aver pulito `dist/`.
-2. `package.json`: `"build": { "win": { "icon": "dist/icona.ico" } }`; la scorciatoia sul desktop già c'è (`createDesktopShortcut`).
+2. `package.json`: `"build": { "win": { "icon": "dist/icona.ico", "signExecutable": false } }` (NON `signAndEditExecutable: false`: salta anche la scrittura dell'icona nell'eseguibile, pc2 21/12); la scorciatoia sul desktop già c'è (`createDesktopShortcut`).
 3. `principale.ts`: `app.whenReady().then(async () => { if (await avvioConAggiornamento({ app, BrowserWindow }, '<Nome>', COLORI_BANCHI['<programma>'], join(import.meta.dirname, 'icona.png'))) return; …finestra… })` e `icon:` nelle finestre.
 4. Sul PC: `%APPDATA%\<nome del pacchetto>\aggiornamento.json` = `{ "sorgente": "<copia del repository>", "programma": "programmi/<programma>" }` (lo scrive chi installa).
