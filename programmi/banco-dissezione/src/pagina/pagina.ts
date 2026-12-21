@@ -3,7 +3,7 @@
 import type { RigaElenco, StatoCatena } from '../forme/fascicolo.ts'
 import type { Scheletro, ScheletroFoto } from '../scheletro/forme.ts'
 import { daFoto } from '../scheletro/partenza.ts'
-import type { PatternSalvati, ZoneColore } from '../colore/forme.ts'
+import type { PatternSalvati, PiegheSalvate, ZoneColore } from '../colore/forme.ts'
 import { PannelloColore } from './colore.ts'
 import { Fette } from './fette.ts'
 import { PannelloPattern } from './pattern.ts'
@@ -77,6 +77,7 @@ const pannello = new PannelloScheletro(vista, fette, chiama, $)
 pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco() }
 const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
 colore.suCatena = pannello.suCatena
+colore.margini.suCatena = pannello.suCatena
 const pattern = new PannelloPattern(colore, strati, vista, chiama, $, avvisa)
 pattern.suCatena = pannello.suCatena
 
@@ -95,8 +96,10 @@ async function rileggiColore (c: StatoCatena[]) {
   const c0 = (v: string) => codice && c.find((x) => x.voce === v)?.stato !== 'manca'
   const z = c0('colore') ? await chiama(() => window.banco.azione<{ dati: ZoneColore }>('banco.leggi', { codice, voce: 'colore' })) : null
   const p = c0('famiglie') ? await chiama(() => window.banco.azione<{ dati: PatternSalvati }>('banco.leggi', { codice, voce: 'famiglie' })) : null
+  // le pieghe solo se valgono ancora (stesso calcolo): altrimenti si rifanno
+  const g = codice && c.find((x) => x.voce === 'pieghe')?.stato === 'fatto' ? await chiama(() => window.banco.azione<{ dati: PiegheSalvate }>('banco.leggi', { codice, voce: 'pieghe' })) : null
   if (codice !== aperto) return
-  pattern.carica(p?.dati ?? null); colore.carica(codice, z?.dati ?? null)
+  pattern.carica(p?.dati ?? null); colore.carica(codice, z?.dati ?? null, g?.dati ?? null)
   if (fase === 'colore') { $('attesa').textContent = 'Leggo i colori del modello…'; $('attesa').hidden = false; await new Promise((r) => setTimeout(r, 30)); try { colore.entra() } finally { $('attesa').hidden = true } }
 }
 

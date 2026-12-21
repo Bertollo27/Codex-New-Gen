@@ -33,3 +33,6 @@ export interface PatternSalvati {
   voci: { nome: string; materiale: Materiale }[]
   facce: string
 }
+
+/** Le pieghe della forma (per i margini): un byte per punto saldato (0-255 = 0-180°), nell'ordine dei punti di salda. */
+export interface PiegheSalvate { formato: 'pieghe-banco/1'; triangoli: number; punti: number; valori: string }

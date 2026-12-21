@@ -1,5 +1,5 @@
 {
-  "spiegazione": "La catena del Banco definitivo (specs/016-banco-fascicolo): per ogni voce del fascicolo da quali voci dipende e quale approvazione (cancello) serve prima di calcolarla. Ricalca la tabella approvata da Nico il 20/12/2026 05:06; gli spigoli non si salvano (si ricalcolano in un attimo). «versione» è la versione del calcolo definitivo: assente finché la voce esiste solo nel cantiere (il Banco nel browser), e allora vale anche quella importata.",
+  "spiegazione": "La catena del Banco definitivo (specs/016-banco-fascicolo): per ogni voce del fascicolo da quali voci dipende e quale approvazione (cancello) serve prima di calcolarla. Ricalca la tabella approvata da Nico il 20/12/2026 05:06; gli spigoli non si salvano (si ricalcolano in un attimo); nel definitivo si salvano le pieghe della forma (2 s su 1,5 milioni di punti) e i margini si rifanno da pieghe e famiglie in un attimo. «versione» è la versione del calcolo definitivo: assente finché la voce esiste solo nel cantiere (il Banco nel browser), e allora vale anche quella importata.",
   "approvazioni": {
     "scheletro_ufficiale": { "nome": "Scheletro ufficiale", "approva": "scheletro" },
     "manichino": { "nome": "✓ Approva il manichino", "approva": "spezzato" }
@@ -9,6 +9,7 @@
     "scheletro": { "nome": "Scheletro ritoccato", "dopo": ["scheletro_foto"], "versione": "1" },
     "colore": { "nome": "Zone del colore", "dopo": [], "versione": "1" },
     "famiglie": { "nome": "Famiglie di pattern", "dopo": [], "versione": "1" },
+    "pieghe": { "nome": "Pieghe della forma", "dopo": [], "versione": "1" },
     "pattern": { "nome": "Pattern del cantiere", "dopo": [] },
     "margini": { "nome": "Margini", "dopo": ["pattern"] },
     "zone": { "nome": "Pelle e vestito", "dopo": [] },

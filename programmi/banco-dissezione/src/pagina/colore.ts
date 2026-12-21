@@ -1,17 +1,27 @@
 // IL PANNELLO DELLA FASE COLORE (cantiere: Nico 20/12 02:57-04:06, 23:49): si sceglie un colore (i punti simili si
 // illuminano), si ritocca con pennello e gomma, si registra la zona con nome e materiale. Le zone si accendono,
-// nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). I conti stanno in
-// src/colore/ (funzioni pure); qui gesti e disegno.
+// nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). «🪣 Fino ai margini» e
+// «〰 Linea» lavorano sui margini (famiglie di pattern, salti di colore, pieghe), che fermano anche «💧 Cola». I conti
+// stanno in src/colore/ (funzioni pure); qui gesti e disegno.
 import { impacchetta, spacchetta } from '../colore/bitset.ts'
-import { MATERIALI, type Materiale, type Passo, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
+import { MATERIALI, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
+import { finoAiMargini, linea } from '../colore/margini.ts'
 import { cssLab, labInRgb, type Lab } from '../colore/lab.ts'
 import { conta, facceDa, pennella, perColore, puntiDa } from '../colore/selezione.ts'
 import { labPerPunto, salda, type Superficie } from '../colore/superficie.ts'
 import type { StatoCatena } from '../forme/fascicolo.ts'
 import type { Risposta } from '../forme/pagina.ts'
 import { coloriAngoli } from './colori.ts'
+import { MarginiPagina } from './margini.ts'
 import type { StratiColore } from './vista-colore.ts'
 import type { ModoVista, Vista3d } from './vista3d.ts'
+
+const INFO: Record<Strumento, string> = {
+  colore: 'Clic su un punto del modello: prende il suo colore e accende i punti simili.',
+  margini: 'Clic dentro una zona: si allarga fino ai margini (e finché il colore resta entro il raggio).',
+  linea: 'Clic vicino a una linea di margine: la prende tutta.',
+  pennello: 'Trascina sul modello.', gomma: 'Trascina sul modello.',
+}
 
 export const COLORE_MATERIALE: Record<Materiale, number> = {
   'da taggare': 0xd9d9d9, metallo: 0xd2b04c, armatura: 0x6f7f95, legno: 0x9c6b3e, osso: 0xe8dcc0, tessuto: 0x8e4fb0, cuoio: 0x8a5a33,
@@ -19,7 +29,8 @@ export const COLORE_MATERIALE: Record<Materiale, number> = {
 }
 type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
 type Zona = ZonaColore & { f: Uint8Array }
-type Strumento = 'colore' | 'pennello' | 'gomma'
+type Strumento = 'colore' | 'margini' | 'linea' | 'pennello' | 'gomma'
+const A_CLIC: Strumento[] = ['colore', 'margini', 'linea']
 
 export class PannelloColore {
   private sup: Superficie | null = null
@@ -37,6 +48,11 @@ export class PannelloColore {
   private strumento: Strumento = 'colore'
   private raggio = 0.015
   private daUnire: string | null = null
+  /** il punto cliccato e con quale strumento (per rifare la scelta gialla quando cambia il raggio) */
+  private origine: { modo: Strumento; v: number } | null = null
+  private ferma = true
+  private mostraMargini = false
+  readonly margini: MarginiPagina
   private timer = 0
   private calcolo = 0
   attivo = false
@@ -57,26 +73,27 @@ export class PannelloColore {
 
   constructor (vista: Vista3d, strati: StratiColore, chiama: Chiama, $: (id: string) => HTMLElement, avvisa: (t: string, info?: boolean) => void) {
     this.vista = vista; this.strati = strati; this.chiama = chiama; this.$ = $; this.avvisa = avvisa
-    const t = vista.tela
+    this.margini = new MarginiPagina(chiama)
+    const t = vista.tela, aClic = () => A_CLIC.includes(this.strumento)
     let giu: { x: number; y: number } | null = null, pennellando = false
     t.addEventListener('pointerdown', (e) => {
       if (!this.attivo || e.button !== 0 || !this.sup) return
       giu = { x: e.clientX, y: e.clientY }
-      if (this.strumento === 'colore') return
+      if (aClic()) return
       const c = vista.colpo(e); if (!c) return
       pennellando = true; vista.orbita.enabled = false; this.storia.push(this.scelta!.slice()); this.pennella(c.punto)
     })
     t.addEventListener('pointermove', (e) => {
-      if (!this.attivo || this.strumento === 'colore' || !this.sup) return
+      if (!this.attivo || aClic() || !this.sup) return
       const c = vista.colpo(e); this.strati.anello(c, this.raggio, this.strumento === 'gomma')
       if (pennellando && c) this.pennella(c.punto)
     })
     addEventListener('pointerup', (e) => {
       if (pennellando) { pennellando = false; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
-      if (!this.attivo || !giu || this.strumento !== 'colore' || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
+      if (!this.attivo || !giu || !aClic() || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
       giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
       if (this.intercetta?.(c.tri)) return
-      const v = this.sup.sald[c.tri * 3]; this.seme = [this.L[v * 3], this.L[v * 3 + 1], this.L[v * 3 + 2]]; this.ricalcola(0)
+      const v = this.sup.sald[c.tri * 3]; this.seme = [this.L[v * 3], this.L[v * 3 + 1], this.L[v * 3 + 2]]; this.origine = { modo: this.strumento, v }; this.ricalcola(0)
     })
     document.addEventListener('keydown', (e) => {
       if (!this.attivo || /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
@@ -93,6 +110,9 @@ export class PannelloColore {
     $('bConfronto').addEventListener('click', () => { strati.accendiConfronto(!strati.confronto.acceso); this.pannello() })
     $('bLente').addEventListener('click', () => { strati.accendiLente(!strati.lente.accesa); this.pannello() })
     $('bCola').addEventListener('click', () => { this.cola = !this.cola; this.ricalcola(0) })
+    $('bFerma').addEventListener('click', () => { this.ferma = !this.ferma; this.ricalcola(0) })
+    $('bMargini').addEventListener('click', () => { this.mostraMargini = !this.mostraMargini; this.disegnaMargini(); this.pannello(false) })
+    this.input('sogliaPiega', (v) => { this.margini.soglia(v, this.sup, this.L); this.disegnaMargini(); if (this.origine && this.origine.modo !== 'colore') this.ricalcola() })
     $('bStringi').addEventListener('click', () => { this.tol = Math.max(0.5, this.tol / 1.15); this.ricalcola(0) })
     $('bAllarga').addEventListener('click', () => { this.tol = Math.min(40, this.tol * 1.15); this.ricalcola(0) })
     $('bAggiungi').addEventListener('click', () => this.metti(1))
@@ -111,10 +131,11 @@ export class PannelloColore {
 
   private input (id: string, f: (v: number) => void) { const r = this.$(id) as HTMLInputElement; r.addEventListener('input', () => { f(Number(r.value)); this.pannello(false) }) }
 
-  /** Il modello aperto e le sue zone (o null): la superficie si prepara entrando nella fase. */
-  carica (codice: string | null, zone: ZoneColore | null) {
+  /** Il modello aperto, le sue zone e le pieghe salvate (o null): la superficie si prepara entrando nella fase. */
+  carica (codice: string | null, zone: ZoneColore | null, pieghe: PiegheSalvate | null = null) {
     const stesso = codice === this.codice && this.sup?.nt === this.vista.triangoli.length / 9
-    this.codice = codice; if (!stesso) { this.sup = null; this.L = null } this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.corrente = null; this.seme = null; this.passi = []; this.storia = []; this.daUnire = null
+    this.codice = codice; if (!stesso) { this.sup = null; this.L = null; this.margini.carica(pieghe) }
+    this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.daUnire = null
     const n = this.vista.triangoli.length / 9
     this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
@@ -130,8 +151,9 @@ export class PannelloColore {
       this.L = labPerPunto(s, coloriAngoli(this.vista.maglie, s.sald.length)); this.sup = s; this.scelta = new Uint8Array(s.nv)
       console.info(`Colore: ${s.nt} triangoli, ${s.nv} punti saldati in ${Math.round(t1 - t0)} ms, colori in ${Math.round(performance.now() - t1)} ms`)
       this.suPronta()
+      this.margini.prepara(s, this.L, this.codice)
     }
-    this.disegnaZone(); this.pannello()
+    this.disegnaZone(); this.disegnaMargini(); this.pannello()
   }
 
   esci () { this.attivo = false; this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
@@ -146,23 +168,38 @@ export class PannelloColore {
   private ricalcola (ms = 60) {
     clearTimeout(this.timer)
     this.timer = window.setTimeout(() => {
-      if (!this.sup || !this.L || !this.seme) return
+      const s = this.sup, L = this.L, M = this.margini.M, o = this.origine; if (!s || !L || !this.seme) return
       const t0 = performance.now()
-      this.corrente = perColore(this.sup, this.L, { seme: this.seme, tol: this.tol, cola: this.cola, salto: this.salto }); this.ridisegnaScelta(); this.pannello()
-      console.info(`Colore scelto: ${Math.round(performance.now() - t0)} ms`)
+      if (o?.modo === 'margini' && M) this.corrente = finoAiMargini(s, M, L, o.v, this.tol)
+      else if (o?.modo === 'linea' && M) { this.corrente = linea(s, M, o.v); if (!this.corrente) this.avvisa('Nessuna linea di margine qui vicino.') }
+      else this.corrente = perColore(s, L, { seme: this.seme, tol: this.tol, cola: this.cola, salto: this.salto, ferma: this.cola && this.ferma ? M : null })
+      this.ridisegnaScelta(); this.pannello()
+      console.info(`${o?.modo ?? 'colore'}: ${Math.round(performance.now() - t0)} ms`)
     }, ms)
     this.pannello(false)
+  }
+
+  /** Le famiglie dei pattern sono cambiate: i margini si rifanno (e si ridisegnano se accesi). */
+  famiglie (fam: Uint8Array | null) { this.margini.famiglie(fam, this.sup, this.L); this.disegnaMargini() }
+
+  private disegnaMargini () {
+    const s = this.sup, M = this.margini.M
+    if (!this.mostraMargini || !s || !M) { this.strati.margini(null); return }
+    // per vederli: ogni triangolo che tocca un margine (la linea è larga un punto)
+    const f = new Uint8Array(s.nt); for (let t = 0; t < s.nt; t++) if (M[s.sald[t * 3]] || M[s.sald[t * 3 + 1]] || M[s.sald[t * 3 + 2]]) f[t] = 1
+    this.strati.margini(f)
   }
 
   private metti (val: 0 | 1) {
     if (!this.corrente || !this.scelta || !this.seme) return
     this.storia.push(this.scelta.slice())
     for (let v = 0; v < this.corrente.length; v++) if (this.corrente[v]) this.scelta[v] = val
-    this.passi.push({ azione: val ? 'aggiungi' : 'togli', colore_lab: this.seme.map((x) => +x.toFixed(1)), tolleranza: +this.tol.toFixed(2), cola: this.cola ? this.salto : null })
+    const modo = this.origine?.modo ?? 'colore'
+    this.passi.push({ azione: val ? 'aggiungi' : 'togli', strumento: modo, colore_lab: this.seme.map((x) => +x.toFixed(1)), tolleranza: +this.tol.toFixed(2), cola: modo === 'colore' && this.cola ? this.salto : null, ferma_ai_margini: modo === 'colore' && this.cola && this.ferma })
     this.corrente = null; this.ridisegnaScelta(); this.pannello()
   }
 
-  private spegniColore () { this.seme = null; this.corrente = null; this.ridisegnaScelta(); this.pannello() }
+  private spegniColore () { this.seme = null; this.origine = null; this.corrente = null; this.ridisegnaScelta(); this.pannello() }
 
   private ridisegnaScelta () {
     const s = this.sup; if (!s) { this.strati.scelta(null, null); return }
@@ -232,17 +269,21 @@ export class PannelloColore {
     const $ = this.$, v = this.vista.modoVista, nS = this.scelta ? conta(this.scelta) : 0
     for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.classList.toggle('forte', b.dataset.vista === v)
     for (const b of $('strumentiColore').querySelectorAll<HTMLButtonElement>('[data-strumento]')) b.classList.toggle('forte', b.dataset.strumento === this.strumento)
-    $('rigaRaggio').hidden = this.strumento === 'colore'; ($('raggio') as HTMLInputElement).value = String(this.raggio * 100); $('raggio').nextElementSibling!.textContent = `${(this.raggio * 100).toLocaleString('it', { maximumFractionDigits: 1 })} cm`
+    $('rigaRaggio').hidden = A_CLIC.includes(this.strumento); ($('raggio') as HTMLInputElement).value = String(this.raggio * 100); $('raggio').nextElementSibling!.textContent = `${(this.raggio * 100).toLocaleString('it', { maximumFractionDigits: 1 })} cm`
     $('bConfronto').classList.toggle('forte', this.strati.confronto.acceso); $('rigaConfR').hidden = !this.strati.confronto.acceso
     $('bLente').classList.toggle('forte', this.strati.lente.accesa); $('rigaZoom').hidden = !this.strati.lente.accesa
     $('lenteZoom').nextElementSibling!.textContent = `×${this.strati.lente.zoom}`
     $('sceltaColore').hidden = !this.seme
-    $('infoColore').textContent = !this.codice ? 'Apri un modello.' : !this.sup ? 'Preparo i colori del modello…' : this.seme ? '' : this.strumento === 'colore' ? 'Clic su un punto del modello: prende il suo colore e accende i punti simili.' : 'Trascina sul modello.'
+    $('infoColore').textContent = !this.codice ? 'Apri un modello.' : !this.sup ? 'Preparo i colori del modello…' : this.seme ? '' : INFO[this.strumento]
+    $('bMargini').classList.toggle('forte', this.mostraMargini)
+    $('rigaPiega').hidden = !this.mostraMargini; ($('sogliaPiega') as HTMLInputElement).value = String(this.margini.gradi); $('sogliaPiega').nextElementSibling!.textContent = `${this.margini.gradi}°`
     if (this.seme) {
       $('campione').style.background = cssLab(this.seme); ($('tolleranza') as HTMLInputElement).value = String(this.tol)
       $('tolleranza').nextElementSibling!.textContent = `ΔE ${this.tol.toLocaleString('it', { maximumFractionDigits: 1 })}`
+      const diColore = (this.origine?.modo ?? 'colore') === 'colore'
+      $('rigaCola').hidden = !diColore; $('bFerma').hidden = !this.cola; $('bFerma').classList.toggle('forte', this.ferma)
       $('bCola').classList.toggle('forte', this.cola); $('rigaSalto').hidden = !this.cola; ($('salto') as HTMLInputElement).value = String(this.salto); $('salto').nextElementSibling!.textContent = `ΔE ${this.salto}`
-      $('contaColore').textContent = `${(this.corrente ? conta(this.corrente) : 0).toLocaleString('it')} punti simili in giallo`
+      $('contaColore').textContent = `${(this.corrente ? conta(this.corrente) : 0).toLocaleString('it')} punti in giallo${diColore ? ' (simili)' : this.origine?.modo === 'linea' ? ' (la linea)' : ' (fino ai margini)'}`
       this.palette()
     }
     $('contaScelta').textContent = `scelta: ${nS.toLocaleString('it')} punti`
