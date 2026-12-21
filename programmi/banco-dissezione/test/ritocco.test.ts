@@ -85,5 +85,7 @@ test('errori: scheletro senza foto prima, punto troppo lontano, punto malformato
   salva(ctx, { codice, voce: 'scheletro_foto', versione: '1', parametri: {}, dati: FOTO })
   sk.punti.gomito_S.xyz = [1, 1.1, 0]
   assert.equal(codiceErr(() => salvaScheletro(ctx, { codice, scheletro: sk })), 'BC-0001')
+  // messo col clic sul modello (segnato): vale anche lontano dalle foto (Nico 21/12, mocap che sbaglia di molto)
+  sk.punti.gomito_S.segnato = true; salvaScheletro(ctx, { codice, scheletro: sk }); delete sk.punti.gomito_S.segnato
   assert.equal(codiceErr(() => salvaScheletro(ctx, { codice, scheletro: { punti: { a: { xyz: [0, 0] } } } })), 'BC-0001')
 })

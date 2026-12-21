@@ -38,6 +38,16 @@ per le mani), 06:41 (Forma resta; superfici dopo la divisione; riepilogo spezzat
   volume, o superficie per naso, sommità e punte), segnato a mano; Ctrl+Z lo toglie. Si salva con lo scheletro.
 - Prova: `prove/disegno-finestra.cjs` (collo del piede mancante, aggiunto e salvato).
 
+## Aggiunta 0.4.3: anteprima e centro del volume al clic
+
+- Nico 21/12 15:45: «hai tolto la previsualizzazione del centro volumetrico e il centra automatico quando piazzo i
+  punti?». Ora col mouse fermo sul modello (80 ms) la pallina bianca mostra dove andrebbe il punto scelto; il clic lo
+  mette lì: centro lungo il raggio, poi al centro del volume nella fetta (o dello spessore per palmo e nocche), come
+  «⊙ Al centro». Se il clic sfiora il bordo si cerca poco più in là. Fuori dal modello torna la proposta di prima.
+- Un punto messo col clic è «segnato a mano» e si salva anche a più di 50 cm da dove l'avevano messo le foto (il limite
+  resta per i ritocchi coi cursori e la maniglia).
+- Prova: `prove/disegno-finestra.cjs` (dopo il clic «⊙ Al centro» dice 0,5 cm; niente più BC-0001).
+
 ## Fuori (prossime consegne)
 
 - Zone e pezzi dalla scansione automatica (voce «pezzi_proposta», formato pezzi-proposta/1 del thread dello studio dei

@@ -63,6 +63,9 @@ export class Vista3d {
   segnando: ((x: number, y: number) => void) | null = null
   /** un clic fermo sul modello che non cade su un punto (per piazzare il punto scelto dal disegno) */
   suClicModello: ((x: number, y: number) => void) | null = null
+  /** il mouse fermo sul modello (senza tasti premuti) o uscito (null): per l'anteprima di dove andrebbe il punto */
+  suSopraModello: ((xy: [number, number] | null) => void) | null = null
+  private timerSopra = 0
   private ultimoClic: { t: number; x: number; y: number } | null = null
   /** la pallina bianca: dove «⊙ Al centro» porterebbe il punto scelto */
   private proposta = new THREE.Mesh(new THREE.SphereGeometry(0.012, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: 0.85 }))
@@ -104,6 +107,15 @@ export class Vista3d {
         if (!doppio) this.suClicModello(mouse.x, mouse.y)
       }
     })
+    // il mouse si ferma sul modello: dopo 80 ms si chiede l'anteprima (non a ogni movimento: il calcolo pesa sui modelli grandi)
+    this.renderer.domElement.addEventListener('pointermove', (e) => {
+      if (!this.suSopraModello) return
+      clearTimeout(this.timerSopra)
+      if (e.buttons || this.gizmo.dragging) return
+      const r = this.renderer.domElement.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -((e.clientY - r.top) / r.height) * 2 + 1
+      this.timerSopra = window.setTimeout(() => this.suSopraModello?.([x, y]), 80)
+    })
+    this.renderer.domElement.addEventListener('pointerleave', () => { clearTimeout(this.timerSopra); this.suSopraModello?.(null) })
     // doppio clic: la camera si centra dove hai cliccato e si avvicina (il «centra» del cantiere, Nico 21/12)
     this.renderer.domElement.addEventListener('dblclick', (e) => { const c = this.colpo(e); if (c) this.centraSu(c.punto) })
     this.proposta.visible = false; this.proposta.renderOrder = 1002; this.scena.add(this.proposta)

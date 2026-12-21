@@ -48,6 +48,11 @@ const fs = require('fs')
   const r = await w.$eval('#vista > canvas', c => { const b = c.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 } })
   const t0 = Date.now(); await w.mouse.click(r.x, r.y); out.msPiazza = Date.now() - t0; await w.waitForTimeout(800)
   out.dopoPiazza = { scelto: await w.textContent('#nomePunto'), verdi: await w.$$eval('#disegno circle.fatto', l => l.length), conto: await w.textContent('#disegno .schermate button.forte') }
+  // il punto piazzato è già al centro del volume: riscelto, «⊙ Al centro» dice pochi millimetri
+  await w.mouse.move(r.x + 30, r.y + 10); await w.waitForTimeout(400)
+  await w.click('#disegno circle.punto >> nth=1'); await w.waitForTimeout(800)
+  out.centroDopoPiazza = await w.textContent('#bCentro')
+  await w.click('#disegno circle.punto >> nth=2'); await w.waitForTimeout(500)
   await w.screenshot({ path: dati + '-braccia.png' })
   // doppio clic: centra
   // doppio clic: piazza una volta sola (il punto scelto) e centra la camera lì

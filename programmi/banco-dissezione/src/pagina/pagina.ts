@@ -164,6 +164,7 @@ function apriSchermata (s: Schermata) {
   const sk = pannello.scheletro, primo = presenti.find((k) => !sk?.punti[k].ritoccato && !sk?.punti[k].segnato) ?? presenti[0] ?? null
   pannello.scegli(primo)
 }
+vista.suSopraModello = (xy) => { if (fase === 'punti') pannello.anteprima(xy) }
 vista.suClicModello = (x, y) => {
   if (fase !== 'punti' || !pannello.nomeScelto) return
   const k = pannello.nomeScelto
