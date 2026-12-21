@@ -1,6 +1,6 @@
 {
   "name": "banco-scultura",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "private": true,
   "description": "Banco di scultura: scolpisce i modelli 3D insieme allo scultore (masse fra attacchi, pennelli, maniglie, chat). Programma a sé per Windows.",
   "type": "module",

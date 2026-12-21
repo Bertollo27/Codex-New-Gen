@@ -15,9 +15,10 @@ import * as THREE from 'three'
 import { busto, colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
-import { annullaPasso, ripetiPasso, riprendi, scarta } from './bozza.ts'
-import { annullaModello, nonSalvati, ripetiModello, ultimoFuModello } from './maglia.ts'
-import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
+import { annullaPasso, collegaPassi, ripetiPasso, riprendi, scarta } from './bozza.ts'
+import { annullaModello, collegaGesti, nonSalvati, ripetiModello, togliGesto, ultimoFuModello } from './maglia.ts'
+import { collegaCronologia, nuovaAzione, prossimaDaRipetere, segnaAnnullata, segnaRifatta, ultimaFatta } from './cronologia.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, modelliTavolo, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -108,25 +109,30 @@ $('#salva').addEventListener('click', async () => { if (!S.codice) { avvisa('Nes
 collegaChat((n) => apri(S.codice, n), async () => !S.modificata || !!(await salvaVersione('nico', descriviModifiche())))
 $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
-// ordine degli annullamenti (modello o scultura), così «↷ Ripeti» rifà nell'ordine giusto
-const annullati: ('modello' | 'scultura')[] = []
-function annulla () {
-  if (ultimoFuModello() && annullaModello()) { annullati.push('modello'); avvisa('Annullato l\'ultimo gesto sul modello'); return }
+// annullare e ripetere seguono la cronologia (cronologia.ts): l'ultima voce dice se tocca al modello o alla scultura
+function annulla (zitto = false): boolean {
+  const u = ultimaFatta()
+  if ((u ? u.tipo === 'modello' : ultimoFuModello()) && annullaModello()) { segnaAnnullata(); if (!zitto) avvisa('Annullato l\'ultimo gesto sul modello'); return true }
   const v = S.versioni[S.att]
-  if (!v) { avvisa('Niente da annullare'); return }
-  if (annullaPasso()) { annullati.push('scultura'); void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
+  if (!v) { if (!zitto) avvisa('Niente da annullare'); return false }
+  if (annullaPasso()) { if (u?.tipo === 'scultura') segnaAnnullata(); void ricalcola(); dopoApertura(); if (!zitto) avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return true }
+  if (zitto) return false
   if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
+  return false
 }
-$('#annulla').addEventListener('click', annulla)
-function ripeti () {
-  const t = annullati.pop()
-  if (t === 'modello' && ripetiModello()) { avvisa('Rifatto il gesto sul modello'); return }
-  if (t === 'scultura' && ripetiPasso()) { void ricalcola(); dopoApertura(); avvisa('Rifatta la modifica'); return }
-  if (ripetiModello()) { avvisa('Rifatto il gesto sul modello'); return }
-  if (ripetiPasso()) { void ricalcola(); dopoApertura(); avvisa('Rifatta la modifica'); return }
-  annullati.length = 0; avvisa('Niente da ripetere')
+$('#annulla').addEventListener('click', () => annulla())
+function ripeti (zitto = false): boolean {
+  const p = prossimaDaRipetere()
+  if (p?.tipo === 'modello' && ripetiModello()) { segnaRifatta(); if (!zitto) avvisa('Rifatto il gesto sul modello'); return true }
+  if (p?.tipo === 'scultura' && ripetiPasso()) { segnaRifatta(); void ricalcola(); dopoApertura(); if (!zitto) avvisa('Rifatta la modifica'); return true }
+  if (!zitto) avvisa('Niente da ripetere'); return false
 }
-$('#ripeti').addEventListener('click', ripeti)
+const nomeAttrezzo = () => document.querySelector(`#attrezzi button[data-t="${S.attrezzo}"]`)?.textContent ?? S.attrezzo
+const nomeModello = (c: string) => modelliTavolo().find((m) => m.codice === c)?.nome ?? c
+collegaGesti((id, codice) => nuovaAzione('modello', S.attrezzo, `${nomeAttrezzo()} · ${nomeModello(codice)}`, id))
+collegaPassi(() => nuovaAzione('scultura', S.attrezzo, `${nomeAttrezzo()} · scultura`))
+collegaCronologia({ annulla: () => annulla(true), ripeti: () => ripeti(true), togli: (g, forza) => { const r = togliGesto(g, forza); if (r !== true) avvisa(`Le ${r} azioni dopo toccano gli stessi punti: se la togli lo stesso il risultato è approssimato. Clic di nuovo sulla ✕ gialla per toglierla.`, true); return r } })
+$('#ripeti').addEventListener('click', () => ripeti())
 
 $('#traduci').addEventListener('click', async () => {
   if (!S.tratti.length) { avvisa('Non ci sono ritocchi da trasformare'); return }
