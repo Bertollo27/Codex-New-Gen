@@ -103,6 +103,7 @@ bambola.suCatena = pannello.suCatena
 // lo spezzato segue la catena: con lo scheletro ufficiale e la bambola letta il programma lo monta da solo
 const spezzato = new PannelloSpezzato(vista, chiama, $, avvisa)
 spezzato.rif = () => bambola.caricata
+spezzato.conAttesa = conAttesa
 spezzato.suCatena = pannello.suCatena
 bambola.suLetta = () => { if (aperto) void chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice: aperto! })).then((c) => { if (c) void spezzato.aggiorna(aperto, c) }) }
 pannello.suPunti = (p) => bambola.posa(p)
