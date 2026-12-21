@@ -5,7 +5,7 @@
     "manichino": { "nome": "✓ Approva il manichino", "approva": "spezzato" }
   },
   "voci": {
-    "scheletro_foto": { "nome": "Foto e scheletro", "dopo": [] },
+    "scheletro_foto": { "nome": "Foto e scheletro", "dopo": [], "versione": "1" },
     "scheletro": { "nome": "Scheletro ritoccato", "dopo": [] },
     "pattern": { "nome": "Pattern", "dopo": [] },
     "margini": { "nome": "Margini", "dopo": ["pattern"] },

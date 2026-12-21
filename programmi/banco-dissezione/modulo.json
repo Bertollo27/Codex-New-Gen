@@ -4,17 +4,49 @@
   "gruppo": "3D e animazioni",
   "necessita": "facoltativo",
   "consegna": "dentro",
-  "versione": "0.1.0",
-  "peso_mb": 1,
-  "licenza": { "nome": "codice di NG", "url": "https://github.com/Bertollo27/codex-new-gen", "ridistribuibile": true, "credito": "" },
+  "versione": "0.2.0",
+  "peso_mb": 60,
+  "licenza": {
+    "nome": "codice di NG",
+    "url": "https://github.com/Bertollo27/codex-new-gen",
+    "ridistribuibile": true,
+    "credito": ""
+  },
   "fonte": "programmi/banco-dissezione",
   "dipende_da": [],
   "componenti": [
-    { "nome": "Node.js", "versione": "22.18 o più", "consegna": "scaricato", "fonte": "https://nodejs.org", "licenza": "MIT" }
+    {
+      "nome": "Node.js",
+      "versione": "22.18 o più",
+      "consegna": "scaricato",
+      "fonte": "https://nodejs.org",
+      "licenza": "MIT"
+    },
+    {
+      "nome": "MediaPipe Tasks Vision",
+      "versione": "1.5.0",
+      "consegna": "dentro",
+      "fonte": "https://www.npmjs.com/package/@mediapipe/tasks-vision",
+      "licenza": "Apache-2.0"
+    },
+    {
+      "nome": "Pose Landmarker heavy (modello)",
+      "versione": "float16/1",
+      "consegna": "scaricato",
+      "fonte": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task",
+      "licenza": "Apache-2.0"
+    }
   ],
-  "installa": ["per ora solo l'archivio con le sue prove: npm ci nella cartella programmi\\banco-dissezione; l'installatore .exe arriva con la finestra"],
+  "installa": [
+    "npm ci nella cartella programmi\\banco-dissezione, poi npm run installatore (scarica il modello delle pose e fa il .exe)"
+  ],
   "configura": [],
-  "verifica": { "comando": "npm test (dalla cartella programmi\\banco-dissezione)", "esito_atteso": "tutte le prove passano" },
-  "usato_da": ["Nico, come programma a sé; scambia i .banco.json col Banco nel browser e col riconoscitore PRG-0009"],
+  "verifica": {
+    "comando": "npm test (dalla cartella programmi\\banco-dissezione)",
+    "esito_atteso": "tutte le prove passano"
+  },
+  "usato_da": [
+    "Nico, come programma a sé; scambia i .banco.json col Banco nel browser e col riconoscitore PRG-0009"
+  ],
   "chiamato_da": []
 }

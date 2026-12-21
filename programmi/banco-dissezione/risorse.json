@@ -1,0 +1,12 @@
+{
+  "nota": "File grandi che il Banco usa ma che non stanno nel repository: si scaricano alla fonte con «npm run risorse» e si controllano con l'impronta.",
+  "file": [
+    {
+      "nome": "pose_landmarker_heavy.task",
+      "cosa": "Modello delle pose di MediaPipe (heavy, float16, versione 1): riconosce 33 punti del corpo in una foto",
+      "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task",
+      "sha256": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b",
+      "licenza": "Apache 2.0 (Google, MediaPipe)"
+    }
+  ]
+}

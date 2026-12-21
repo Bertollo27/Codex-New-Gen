@@ -18,3 +18,4 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 #avviso { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #3a2323; border: 1px solid var(--rosso); padding: 8px 14px; border-radius: 8px; max-width: 60vw }
 #attesa { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); background: var(--pannello); border: 1px solid var(--oro); padding: 6px 12px; border-radius: 8px }
 #avviso.info { background: #1f2b22; border-color: var(--verde) }
+.comandi { display: flex; flex-wrap: wrap; gap: 6px } #infoScheletro { font-size: 12px; margin: 6px 0 10px }
