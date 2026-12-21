@@ -1,4 +1,4 @@
-// PONTE fra pagina e programma (preload di Electron): la pagina vede solo window.banco, con nove porte. Niente Node,
+// PONTE fra pagina e programma (preload di Electron): la pagina vede solo window.banco, con dieci porte. Niente Node,
 // niente disco, niente altro.
 import { contextBridge, ipcRenderer } from 'electron'
 
@@ -12,4 +12,5 @@ contextBridge.exposeInMainWorld('banco', {
   portaBambola: () => ipcRenderer.invoke('banco:porta-bambola'),
   completa: (codice: string, campione: string) => ipcRenderer.invoke('banco:completa', codice, campione),
   esitoCompleta: (codice: string, lavoro: string) => ipcRenderer.invoke('banco:completa-esito', codice, lavoro),
+  scansione: (codice: string, nfacce: number, avvia: boolean) => ipcRenderer.invoke('banco:scansione', codice, nfacce, avvia),
 })

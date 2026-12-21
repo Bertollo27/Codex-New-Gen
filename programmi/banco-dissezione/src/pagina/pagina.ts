@@ -11,6 +11,7 @@ import { prendiDallaFetta } from '../colore/fetta.ts'
 import { PannelloPattern } from './pattern.ts'
 import { PannelloScheletro } from './scheletro.ts'
 import { PannelloRiconoscitore } from './riconoscitore.ts'
+import { PannelloScansione } from './scansione.ts'
 import { PannelloBambola } from './bambola.ts'
 import { SegnaAMano } from './segna.ts'
 import { PannelloSpezzato } from './spezzato.ts'
@@ -92,6 +93,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   void spezzato.aggiorna(aperto, m.catena); void stratiModello.aggiorna(aperto, m.catena); void pelle.aggiorna(aperto, m.catena)
   void bambola.carica(m.fascicolo.codice, m.catena)
   await rileggiColore(m.catena)
+  if (vista.triangoli.length) scansione.apri(m.fascicolo.codice, m.catena, vista.triangoli.length / 9)
   void riconoscitore.apri(m.fascicolo.codice, m.catena)
   ;($('bRestituisci') as HTMLButtonElement).disabled = !m.fascicolo.modello
   const cosa = [m.giaDentro ? 'Era già nella libreria: il file che hai scelto è rimasto dov\'era' : '', m.importate.length ? `Analisi del cantiere entrate: ${m.importate.join(', ')}` : '']
@@ -168,6 +170,8 @@ vista.suClicModello = (x, y) => {
 
 const riconoscitore = new PannelloRiconoscitore(colore, chiama, $, avvisa, conAttesa)
 riconoscitore.suCatena = pannello.suCatena
+const scansione = new PannelloScansione(chiama, $)
+scansione.suFatta = (c) => { disegnaCatena(c); void rileggiColore(c) }
 
 async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
