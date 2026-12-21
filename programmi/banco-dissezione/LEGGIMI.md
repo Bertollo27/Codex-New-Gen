@@ -63,3 +63,4 @@ finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella dell
 | Spezzato (bambola dentro il modello, osso per osso, regola delle coppie) e ✓ Approva il manichino | rifinito, prove verdi | `src/bambola/spezzato.ts`, `src/bambola/salva-spezzato.ts`, `src/pagina/spezzato.ts`, `specifiche/014-spezzato.md`, `schede/spezzato.md` |
 | Taratura della grossezza (fette, 5° percentile, affinamento, coppie) e ⚖ Ritara | rifinito, prove verdi | `src/bambola/grossezza.ts`, `src/pagina/spezzato.ts`, `specifiche/015-grossezza.md`, `schede/grossezza.md` |
 | Strati e gusci (fase «2 · Strati», sbucciare il modello) | rifinito, prove verdi | `src/strati/`, `src/pagina/strati.ts`, `specifiche/016-strati.md`, `schede/strati.md` |
+| Pelle anatomica (cursori, ricette, adatta, tieni nel disegno; corpo in `corpi/`) | rifinito, prove verdi | `src/pelle/`, `src/pagina/pelle.ts`, `corpi/`, `specifiche/017-pelle.md`, `schede/pelle.md` |
