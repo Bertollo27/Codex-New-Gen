@@ -62,3 +62,9 @@ test('il cassetto del banco è descritto bene', () => {
   const s = S.elenco([new URL('../script', import.meta.url).pathname])
   assert.ok(s.length >= 5); for (const x of s) assert.ok(existsSync(join(x.cartella, x.file)), x.file)
 })
+
+test('ogni azione del banco si può chiamare dalla finestra (nessuno spazio di nomi dimenticato)', async () => {
+  const { AZIONI, SPAZI_PAGINA } = await import('../src/laboratorio/azioni.ts')
+  const fuori = Object.keys(AZIONI).filter((n) => !SPAZI_PAGINA.test(n))
+  assert.deepEqual(fuori, [], 'azioni che la finestra non potrebbe chiamare')
+})

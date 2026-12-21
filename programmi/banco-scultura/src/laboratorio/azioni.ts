@@ -34,6 +34,9 @@ function messaggio (d: Dati): Omit<Messaggio, 'id' | 'quando'> {
   return m
 }
 
+/** Gli spazi di nomi che la finestra può chiamare (il programma rifiuta gli altri). Ogni azione deve stare in uno di
+ *  questi: lo controlla test/porta.test.ts, così un'azione nuova non resta fuori dalla finestra (errore della 0.5.0). */
+export const SPAZI_PAGINA = /^(scultura|tavolo|studio|libreria)\./
 export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = {
   'scultura.elenco': (ctx) => A.elenco(ctx),
   'scultura.nuova': (ctx, x) => { const d = oggetto(x, 'scultura.nuova'); const r = K.ricetta(d.ricetta); return A.nuova(ctx, r, typeof d.nome === 'string' && d.nome.trim() ? d.nome.slice(0, 120) : r.nome) },

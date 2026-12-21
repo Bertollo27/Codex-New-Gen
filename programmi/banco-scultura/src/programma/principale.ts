@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { rispondi as rispondiComune } from '../../../comune/src/risposta.ts'
 import type { Contesto } from '../laboratorio/archivio.ts'
-import { esegui } from '../laboratorio/azioni.ts'
+import { esegui, SPAZI_PAGINA } from '../laboratorio/azioni.ts'
 import { ErroreComune, INTERNO } from '../laboratorio/errori.ts'
 import { CODICE_TAVOLO, FORMATI, aggiungiStudio, nuovo as nuovoTavolo, ricordaUltimo, tavoli, ultimo } from '../laboratorio/tavolo.ts'
 import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
@@ -21,7 +21,7 @@ const leggiRicetta = (file: string) => {
 }
 
 ipcMain.handle('scultura:azione', (_e, nome: unknown, dati: unknown) => rispondi(() => {
-  if (typeof nome !== 'string' || !/^(scultura|tavolo|studio)\./.test(nome)) throw new ErroreComune('Azione sconosciuta', 'BC-0009')
+  if (typeof nome !== 'string' || !SPAZI_PAGINA.test(nome)) throw new ErroreComune('Azione sconosciuta', 'BC-0009')
   return esegui(ctx, nome, dati)
 }))
 
@@ -63,7 +63,7 @@ function finestra (tavolo: string): Promise<BrowserWindow> {
   if (c && !c.isDestroyed()) { c.show(); c.focus(); return Promise.resolve(c) }
   const w = new BrowserWindow({
     width: 1500, height: 920, backgroundColor: '#15171c', title: `Banco di scultura · ${tavolo}`,
-    webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
+    webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false },
   })
   w.removeMenu(); finestre.set(tavolo, w)
   w.on('page-title-updated', (e) => e.preventDefault())
