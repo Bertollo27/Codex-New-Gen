@@ -3,7 +3,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { leggiRif, puntiBambola, type Xyz } from '../src/bambola/rif.ts'
-import { puntiManoRif, stimaMano } from '../src/bambola/mano.ts'
+import * as THREE from 'three'
+import { ditaDaiPunti, puntiManoRif, qManoDaiPunti, stimaMano } from '../src/bambola/mano.ts'
 import { eMano, NOMI_MANO, ossaMano } from '../src/scheletro/mano.ts'
 import { centroSpessore, normalePalmo } from '../src/scheletro/sezioni.ts'
 import { bambolaFinta } from './bambola-finta.ts'
@@ -48,4 +49,22 @@ test('centro dello spessore dorso-palmo: a metà fra le due facce, anche se il p
   assert.equal(centroSpessore(Float32Array.from(tri), [0.5, 0, 0], [1, 0, 0]), null, 'fuori dalla lastra oltre 5 cm: niente')
   const n = normalePalmo({ nocca_indice_S: { xyz: [0, 0, 1] }, nocca_mignolo_S: { xyz: [0, 0, 0] }, nocca_medio_S: { xyz: [0, -1, 0.5] }, palmo_S: { xyz: [0, 0, 0.5] } }, '_S')!
   assert.ok(Math.abs(Math.abs(n[0]) - 1) < 1e-9)
+})
+
+test('le dita della bambola sui punti della mano: ferme a riposo, piegate verso la punta spostata', () => {
+  const r = leggiRif(bambolaFinta('RIF-0009', 1, true)), H = puntiManoRif(r, '_S')!, perno = r.gruppi.mano_S.perno
+  const loc = (x: Xyz) => new THREE.Vector3().fromArray(x)
+  const F = ditaDaiPunti(r, '_S', H, loc)
+  assert.equal(Object.keys(F).length, 20)
+  for (const f of Object.values(F)) { assert.ok(Math.abs(f.q.w) > 0.9999); assert.ok(vicino(f.p.toArray(), perno.map((v) => -v), 1e-5)) }
+  // la punta dell'indice va in avanti (+Z): la 3ª falange si gira, la nocca resta ferma
+  const M = { ...H, apice_indice_S: [H.giunto3_indice_S[0], H.giunto3_indice_S[1] - 0.005, H.giunto3_indice_S[2] + 0.015] as Xyz }
+  const G = ditaDaiPunti(r, '_S', M, loc), f3 = G.indice_3_S
+  assert.ok(Math.abs(f3.q.w) < 0.95, 'la 3ª falange si piega'); assert.ok(Math.abs(G.indice_1_S.q.w) > 0.9999, 'la 1ª no')
+  const punta = loc(H.apice_indice_S).applyQuaternion(f3.q).add(f3.p).add(loc(perno))
+  assert.ok(punta.z > H.apice_indice_S[2] + 0.01, 'la punta della bambola va avanti')
+  // la mano girata di 90° attorno all'alto: il palmo segue
+  const giro = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2)
+  const Mg = Object.fromEntries(Object.entries(H).map(([k, v]) => [k, loc(v).applyQuaternion(giro).toArray() as Xyz]))
+  assert.ok(qManoDaiPunti(H, Mg, '_S')!.angleTo(giro) < 1e-4)
 })
