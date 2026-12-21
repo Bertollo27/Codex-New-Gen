@@ -30,6 +30,9 @@ async function esegui1 (a: Ambiente, c: P.Comando): Promise<{ valore: unknown; e
     const vista = typeof d.vista === 'string' && (P.VISTE as readonly string[]).includes(d.vista) ? d.vista : 'fronte'
     const w = a.finestraDi(tav) ?? (tav ? await a.finestra(tav) : undefined)
     if (!w) throw new ErroreComune(`Nessuna finestra per il tavolo ${tav || '(non detto)'}`, 'BS-0013')
+    // una finestra coperta o ridotta non si disegna e la foto fallisce («display surface not available»): davanti prima
+    if (w.isMinimized()) w.restore()
+    w.showInactive(); w.moveTop()
     w.webContents.send('scultura:evento', { tipo: 'vista', vista })
     await aspetta(typeof d.attesa === 'number' ? Math.min(30_000, Math.max(200, d.attesa)) : 1200)
     const png = (await w.webContents.capturePage()).toPNG(), file = P.filePng(a.ctx, c.nome)
