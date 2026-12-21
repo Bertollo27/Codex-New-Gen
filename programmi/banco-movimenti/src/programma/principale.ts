@@ -1,8 +1,10 @@
 // IL PROGRAMMA (processo principale di Electron): un'unica finestra coi tavoli in schede come un browser (base
 // comune), l'archivio dei tavoli e la porta di Claude. La pagina chiede tutto per nome: non tocca mai il disco.
 import { app, BrowserWindow, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
+import { appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
+import { CARTELLA_COPIE, avviaCopieDatate } from '../../../comune/src/copie.ts'
 import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { rispondi } from '../../../comune/src/risposta.ts'
 import { Schede } from '../../../comune/src/schede.ts'
@@ -18,6 +20,14 @@ const COLORE = COLORI_BANCHI['banco-movimenti']
 const ICONA = join(import.meta.dirname, 'icona.png')
 const dati = cartellaDati(process.env.MOVIMENTI_DATI, app.getPath('userData'), app.getPath('documents'))
 const ctx: Contesto = { dati, radici: radici(process.env.MOVIMENTI_LIBRERIA, app.getPath('userData'), dati, join(import.meta.dirname, 'esempi', 'effetti')) }
+
+// COPIE DATATE (base comune, Nico 22/12): una ogni ora e una alla chiusura in <dati>/copie-datate, solo i file
+// cambiati; fuori la porta (comandi e foto di passaggio). Il banco salva tutto subito: non ha lavoro non salvato.
+const copieDatate = avviaCopieDatate(dati, { escludi: ['porta'] }, (riga) => {
+  try { appendFileSync(join(dati, CARTELLA_COPIE, 'registro.txt'), `${new Date().toISOString().slice(0, 19)} ${riga}\n`) } catch { /* il registro non ferma niente */ }
+})
+let uscendo: Promise<void> | undefined
+const esci = () => { uscendo ??= Promise.race([copieDatate.allaChiusura(), new Promise((r) => setTimeout(r, 60000))]).then(() => {}, () => {}).finally(() => app.exit(0)); return uscendo }
 
 let schede: Schede<WebContents> | undefined
 const attendiFoto = new Map<string, (dataUrl: string) => void>()
@@ -60,7 +70,7 @@ function apri (tavolo: string, davanti = true) {
     ricorda: (aa, d) => { try { T.ricordaAperti(ctx, aa, d) } catch { /* non ferma le schede */ } },
     nuova: () => T.nuovo(ctx).codice,
     rinomina: (t, n) => { T.nomina(ctx, t, n) },
-    allaChiusura: () => app.quit(),
+    allaChiusura: () => void esci(),
   })
   return schede.apri(tavolo, davanti)
 }
@@ -82,4 +92,4 @@ app.whenReady().then(async () => {
     attendiFoto,
   })
 })
-app.on('window-all-closed', () => app.quit())
+app.on('window-all-closed', () => void esci())
