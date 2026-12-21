@@ -42,6 +42,7 @@ function messaggio (d: Dati): Omit<Messaggio, 'id' | 'quando'> {
 export const SPAZI_PAGINA = /^(scultura|tavolo|studio|libreria|solidi)\./
 export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = {
   'scultura.elenco': (ctx) => A.elenco(ctx),
+  'scultura.archivia': (ctx, x) => { const d = oggetto(x, 'scultura.archivia'); return A.archivia(ctx, codice(d), d.archiviata !== false) },
   'scultura.nuova': (ctx, x) => { const d = oggetto(x, 'scultura.nuova'); const r = K.ricetta(d.ricetta); return A.nuova(ctx, r, typeof d.nome === 'string' && d.nome.trim() ? d.nome.slice(0, 120) : r.nome) },
   'scultura.apri': (ctx, x) => A.apri(ctx, codice(oggetto(x, 'scultura.apri'))),
   'scultura.salvaVersione': (ctx, x) => {

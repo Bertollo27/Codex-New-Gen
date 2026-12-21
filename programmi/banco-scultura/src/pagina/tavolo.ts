@@ -61,7 +61,7 @@ function vesti (m: ModelloTavolo) {
 
 /** Mette in fila i modelli visibili a destra della scultura, coi piedi a terra e centrati in profondità. */
 function inFila () {
-  busto.visible = scultaVisibile
+  busto.visible = scultaVisibile && !!S.codice
   const bb = new THREE.Box3()
   if (scultaVisibile && busto.geometry.attributes.position) bb.setFromObject(busto)
   let x = bb.isEmpty() ? 0 : bb.max.x + DISTANZA
@@ -132,7 +132,7 @@ export const dopoScultura = () => inFila()
 const cm = (m: number) => Math.round(m * 100) + ' cm'
 function elenca () {
   const nomeDi = (c: string) => S.sculture.find((s) => s.codice === c)?.nome ?? c
-  $('#tavolo').innerHTML = `<li class="scultura"><label><input type="checkbox" data-scultura ${scultaVisibile ? 'checked' : ''}> ${esc(S.codice ? `${S.codice} · ${nomeDi(S.codice)}` : 'La scultura')}</label><small>ci lavori adesso</small></li>` +
+  $('#tavolo').innerHTML = (S.codice ? `<li class="scultura"><label><input type="checkbox" data-scultura ${scultaVisibile ? 'checked' : ''}> ${esc(`${S.codice} · ${nomeDi(S.codice)}`)}</label><small>ci lavori adesso</small><span class="r"><button type="button" data-archivia title="Non compare più nel banco (i file restano sul disco). Il tavolo resta senza scultura finché non ne apri o crei una.">Archivia</button></span></li>` : '<li class="scultura"><small>Nessuna scultura su questo tavolo: «Nuova dall\'esempio», «Modello nuovo» o «Scolpisci» accanto a un modello. I modelli si scolpiscono anche direttamente.</small></li>') +
     (tavolo.pezzi ?? []).map((c) => `<li class="scultura" data-p="${esc(c)}"><label><input type="checkbox" data-pv ${pezziSpenti.has(c) ? '' : 'checked'}> ${esc(c)} · ${esc(nomeDi(c))}</label><small>pezzo separato</small>
         <span class="r"><button type="button" data-pa="lavora" title="Lavora su questo pezzo (l'altro resta sul tavolo)">Lavora qui</button><button type="button" data-pa="fondi" title="Fondi questo pezzo nella scultura su cui lavori: diventa una scultura sola">Fondi</button><button type="button" data-pa="togli" title="Toglilo dal tavolo (la scultura resta nell'archivio)">✕</button></span></li>`).join('') +
     tavolo.modelli.map((m, i) => {
@@ -162,6 +162,7 @@ $('#tavolo').addEventListener('change', (e) => {
   void azione('tavolo.cambia', { tavolo: TAVOLO, codice: c, visibile: el.checked }).then(() => aggiorna())
 })
 $('#tavolo').addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('button[data-archivia]')) { void archiviaScultura(); return }
   const bp = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-pa]')
   if (bp) { const c = bp.closest<HTMLElement>('li[data-p]')!.dataset.p!; void azionePezzo(c, bp.dataset.pa!); return }
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-a]'); if (!b) return
@@ -218,7 +219,10 @@ const cretaPezzi = new THREE.MeshStandardMaterial({ color: '#b9a488', roughness:
 let apriScultura: (codice: string) => Promise<void> = async () => {}
 let modificata: () => boolean = () => false
 /** La pagina dice come aprire una scultura e se ci sono modifiche non salvate (per non perderle cambiando pezzo). */
-export function collegaSculture (apri: typeof apriScultura, mod: typeof modificata) { apriScultura = apri; modificata = mod }
+export function collegaSculture (apri: typeof apriScultura, mod: typeof modificata, arch: () => Promise<void>) { apriScultura = apri; modificata = mod; archiviaScultura = arch }
+let archiviaScultura: () => Promise<void> = async () => {}
+/** Il tavolo resta senza scultura (dopo «Archivia»). */
+export const senzaSculturaSulTavolo = async () => { const t = await azione<Tavolo>('tavolo.scultura', { tavolo: TAVOLO, codice: null }); if (t) tavolo = t; elenca(); inFila() }
 
 async function disegnaPezzi () {
   const pp = tavolo.pezzi ?? []

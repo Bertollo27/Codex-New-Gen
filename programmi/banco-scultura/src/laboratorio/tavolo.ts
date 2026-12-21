@@ -64,7 +64,7 @@ export function nuovo (ctx: Contesto): Tavolo {
 /** Quale scultura è aperta su questo tavolo (per riaprirla con la finestra). */
 export function apriScultura (ctx: Contesto, tav: unknown, codice: unknown) {
   const t = leggi(ctx, tav)
-  if (typeof codice === 'string' && /^SCU-\d{4}$/.test(codice)) { t.scultura = codice; scrivi(ctx, t) }
+  if (typeof codice === 'string' && /^SCU-\d{4}$/.test(codice)) { t.scultura = codice; scrivi(ctx, t) } else if (codice === null) { delete t.scultura; scrivi(ctx, t) }   // null = il tavolo resta senza scultura
   return t
 }
 

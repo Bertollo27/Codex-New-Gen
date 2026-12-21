@@ -11,12 +11,13 @@ import { disegnaManiglie, elencoMasse, schedaMassa, suParla } from './masse.ts'
 import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
-import { colora } from './vista.ts'
+import * as THREE from 'three'
+import { busto, colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
 import { annullaPasso, riprendi, scarta } from './bozza.ts'
 import { annullaModello, ultimoFuModello } from './maglia.ts'
-import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -81,9 +82,9 @@ async function apri (codice: string, n?: number) {
   disegnaChat(); disegnaSegni(); elencoSculture()
 }
 function elencoSculture () {
-  $('#sculture').innerHTML = S.sculture.map((s) => `<option value="${esc(s.codice)}" ${s.codice === S.codice ? 'selected' : ''}>${esc(s.codice)} · ${esc(s.nome)}</option>`).join('')
+  $('#sculture').innerHTML = (S.codice ? '' : '<option value="" selected>— nessuna scultura —</option>') + S.sculture.map((s) => `<option value="${esc(s.codice)}" ${s.codice === S.codice ? 'selected' : ''}>${esc(s.codice)} · ${esc(s.nome)}</option>`).join('')
 }
-$('#sculture').addEventListener('change', (e) => { if (!lasciaModifiche()) { elencoSculture(); return } void apri((e.target as HTMLSelectElement).value, -1) })
+$('#sculture').addEventListener('change', (e) => { const c = (e.target as HTMLSelectElement).value; if (!c) return; if (!lasciaModifiche()) { elencoSculture(); return } void apri(c, -1) })
 async function nuova (f: () => Promise<Scultura | null>) {
   if (!lasciaModifiche()) return
   const s = await f(); if (!s) return
@@ -103,13 +104,14 @@ function descriviModifiche () {
   if (nt > 0) parti.push(nt + (nt > 1 ? ' ritocchi' : ' ritocco'))
   return 'Modifiche di Nico: ' + (parti.join(' · ') || 'nessuna')
 }
-$('#salva').addEventListener('click', async () => { if (!S.modificata) { avvisa('Non hai modifiche da salvare'); return } const v = await salvaVersione('nico', descriviModifiche()); if (v) avvisa(`Salvata v${v.n}`) })
+$('#salva').addEventListener('click', async () => { if (!S.codice) { avvisa('Nessuna scultura aperta'); return } if (!S.modificata) { avvisa('Non hai modifiche da salvare'); return } const v = await salvaVersione('nico', descriviModifiche()); if (v) avvisa(`Salvata v${v.n}`) })
 collegaChat((n) => apri(S.codice, n), async () => !S.modificata || !!(await salvaVersione('nico', descriviModifiche())))
 $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
 function annulla () {
   if (ultimoFuModello() && annullaModello()) { avvisa('Annullato l\'ultimo gesto sul modello'); return }
   const v = S.versioni[S.att]
+  if (!v) { avvisa('Niente da annullare'); return }
   if (annullaPasso()) { void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
   if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
 }
@@ -145,16 +147,33 @@ window.scultura.suEvento(async (x) => {
   } else if (x.tipo === 'vista' && x.vista !== 'com-è') inquadraTutto(x.vista)
 })
 
-collegaSculture((c) => apri(c, -1), () => S.modificata)
+/** Il banco senza scultura aperta: si lavora solo sui modelli del tavolo (dopo «Archivia», o se non ce n'è nessuna). */
+function senzaScultura () {
+  S.codice = ''; S.versioni = []; S.att = 0; S.tratti = []; S.modificata = false; S.scelta = null; S.chat = []
+  S.ric = { formato: 'scultura-ricetta/1', nome: '', griglia: { lo: [-0.1, -0.1, 0], n: [3, 3, 3], passo: 0.1 }, base: [], masse: [] }
+  busto.geometry.dispose(); busto.geometry = new THREE.BufferGeometry(); busto.visible = false; S.rete = null
+  elencoMasse(); elencoVersioni(); elencoSculture(); disegnaChat(); disegnaSegni(); $('#chi').textContent = 'Nessuna scultura aperta'
+}
+async function archivia () {
+  if (!S.codice) return
+  if (S.modificata) { avvisa('Prima salva la versione (o annulla le modifiche): poi la archivi.', true); return }
+  const s = S.sculture.find((x) => x.codice === S.codice)
+  if (!confirm(`Archivio ${S.codice} · ${s?.nome ?? ''}? Non comparirà più nel banco; i suoi file restano sul disco.`)) return
+  if (!(await azione('scultura.archivia', { codice: S.codice }))) return
+  const c = S.codice
+  S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? S.sculture.filter((x) => x.codice !== c)
+  senzaScultura(); await senzaSculturaSulTavolo(); avvisa(`${c} archiviata: il tavolo resta senza scultura`)
+}
+collegaSculture((c) => apri(c, -1), () => S.modificata, archivia)
 
 // ---------- avvio: il tavolo di questa finestra, la sua scultura (o l'ultima, o una nuova dall'esempio)
 void (async () => {
   usa('scegli')
   S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? []
-  if (!S.sculture.length) { const s = await chiama(() => window.scultura.esempio()); if (s) S.sculture = [s] }
-  await sfogliaLibreria(); await avviaTavolo()
-  const sua = sculturaDelTavolo()
-  const c = sua && S.sculture.some((s) => s.codice === sua) ? sua : S.sculture[S.sculture.length - 1]?.codice
-  if (c) await apri(c, -1)
+  await sfogliaLibreria()
+  // la scultura del tavolo; senza (archiviata o mai aperta) il tavolo resta senza scultura: niente esempio automatico
+  const tav = await azione<{ scultura?: string }>('tavolo.leggi', { tavolo: TAVOLO })
+  const sua = tav?.scultura
+  if (sua && S.sculture.some((s) => s.codice === sua)) { await avviaTavolo(); await apri(sua, -1) } else { senzaScultura(); await avviaTavolo() }
   inquadraTutto()
 })()
