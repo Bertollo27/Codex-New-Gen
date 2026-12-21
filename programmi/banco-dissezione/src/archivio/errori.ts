@@ -12,6 +12,7 @@ export const CODICI_BANCO = {
   'BD-0018': 'Il riconoscitore a zone (programma residente) non risponde: spento o non installato',
   'BD-0019': 'Risposta del riconoscitore a zone in una forma sconosciuta o per un altro modello',
   'BD-0020': 'Il riconoscitore a zone non è riuscito a completare la cosa dal campione',
+  'BD-0021': 'Bambola di riferimento illeggibile, incompleta o non ancora portata nel Banco',
 } as const
 
 export type CodiceBanco = keyof typeof CODICI_BANCO

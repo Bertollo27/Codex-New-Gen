@@ -42,6 +42,8 @@ export class Vista3d {
   dopoDisegno: () => void = () => {}
   private griglia = new THREE.GridHelper(4, 40, 0x3a3f4a, 0x262a33)
   private modello: THREE.Object3D | null = null
+  /** l'ingombro del modello aperto (per mettere la bambola accanto) */
+  box = new THREE.Box3()
   private scheletro = new THREE.Group()
   private sporco = true
   private contenitore: HTMLElement
@@ -142,10 +144,19 @@ export class Vista3d {
     if (this.modello) this.scena.remove(this.modello)
     this.modello = m.oggetto; this.scena.add(m.oggetto); this.mostraScheletro(null); this.vista(this.modo)
     this.triangoli = triangoliMondo(m.oggetto)
+    this.box.copy(m.box)
     const c = m.box.getCenter(new THREE.Vector3()), altezza = m.box.max.y - m.box.min.y
     this.griglia.position.set(c.x, m.box.min.y, c.z)
     this.orbita.target.copy(c); this.camera.position.set(c.x, c.y + altezza * 0.1, c.z + altezza * 2.4); this.orbita.update(); this.sporco = true
     return { triangoli: m.triangoli, altezza }
+  }
+
+  /** La camera di fronte, che abbraccia tutto il riquadro (il modello e ciò che gli sta accanto, come la bambola). */
+  inquadra (b: THREE.Box3) {
+    if (b.isEmpty()) return
+    const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3())
+    const mezzo = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), d = Math.max(s.y / 2, s.x / 2 / this.camera.aspect) / mezzo * 1.15 + s.z / 2
+    this.orbita.target.copy(c); this.camera.position.set(c.x, c.y + s.y * 0.05, c.z + d); this.orbita.update(); this.sporco = true
   }
 
   /** Punti e linee dello scheletro sopra il modello (si vedono anche attraverso). */

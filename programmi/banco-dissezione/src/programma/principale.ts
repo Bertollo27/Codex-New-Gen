@@ -12,6 +12,7 @@ import { ErroreComune, INTERNO } from '../archivio/errori.ts'
 import { FORMATI, fileModello, incamera } from '../archivio/libreria.ts'
 import type { ModelloAperto } from '../forme/pagina.ts'
 import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
+import { portaRiferimento } from '../bambola/riferimenti.ts'
 import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, esitoCompleta, pelleVestito } from '../riconoscitore/lavoro.ts'
 import { chiudiOfficina, lavora } from './officina.ts'
 import { registraSchema, servi } from './protocollo.ts'
@@ -66,6 +67,14 @@ ipcMain.handle('banco:scheletro-foto', (_e, codice: unknown, base: unknown) => r
   const foto = await lavora('foto-scheletro', { nome, byte: readFileSync(f), base: base ?? null })
   return { ...salvaScheletroFoto(ctx, { codice, nome, foto }), catena: catena(ctx, codice) }
 }, INTERNO))
+
+// 📥 PORTA UNA BAMBOLA: il file RIF scelto da Nico si controlla e si copia fra i riferimenti del Banco.
+ipcMain.handle('banco:porta-bambola', async (e) => {
+  const w = BrowserWindow.fromWebContents(e.sender)!
+  const r = await dialog.showOpenDialog(w, { title: 'Porta una bambola di riferimento nel Banco (rif-*.json)', properties: ['openFile'], filters: [{ name: 'Bambola di riferimento', extensions: ['json'] }] })
+  if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
+  return rispondi(() => portaRiferimento(ctx, readFileSync(r.filePaths[0])))
+})
 
 // PELLE E VESTITO DAL RICONOSCITORE: l'officina fa le foto (solo la prima volta), il riconoscitore residente lavora,
 // la pagina ripassa finché la voce «zone» non è nel fascicolo.
