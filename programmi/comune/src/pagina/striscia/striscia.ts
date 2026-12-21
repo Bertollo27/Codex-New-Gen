@@ -34,9 +34,11 @@ function disegna () {
       if (s.codice && s.nome !== s.codice) { const c = document.createElement('span'); c.className = 'cod'; c.textContent = s.codice; d.append(c) }
     }
     const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.title = 'Chiudi la scheda (Ctrl+W)'
-    x.addEventListener('click', (e) => { e.stopPropagation(); void P.chiudi(s.chiave) })
+    // la ✕ chiude al MOUSEDOWN (pc2 21/12: col click non chiudeva mai su Windows): il mousedown sulla scheda la porta
+    // davanti, il programma rimanda lo stato e disegna() rifà tutti i nodi prima del mouseup, così il click si perdeva
+    x.addEventListener('mousedown', (e) => { if (e.button !== 0) return; e.stopPropagation(); e.preventDefault(); void P.chiudi(s.chiave) })
     d.append(x)
-    d.addEventListener('mousedown', (e) => { if (e.button === 0 && !rinominando) void P.attiva(s.chiave) })
+    d.addEventListener('mousedown', (e) => { if (e.button === 0 && !rinominando && !(e.target as HTMLElement).closest('.x')) void P.attiva(s.chiave) })
     d.addEventListener('auxclick', (e) => { if (e.button === 1) void P.chiudi(s.chiave) })
     d.addEventListener('dblclick', (e) => { if (!stato.rinomina || (e.target as HTMLElement).closest('.x')) return; rinominando = s.chiave; disegna() })
     d.addEventListener('dragstart', () => { trascinata = s.chiave })
