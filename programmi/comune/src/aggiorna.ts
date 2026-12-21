@@ -35,7 +35,7 @@ export interface Ambiente {
   /** comandi esterni: sostituibili nelle prove */
   esegui?: (comando: string, argomenti: string[], cartella: string, attesaMs: number) => Promise<string>
   /** lancia l'installazione dopo la chiusura: sostituibile nelle prove */
-  lancia?: (installatore: string, eseguibile: string) => Promise<void>
+  lancia?: (installatore: string, eseguibile: string, registro?: string) => Promise<void>
   /** l'ora (ms): sostituibile nelle prove */
   adesso?: () => number
 }
@@ -43,7 +43,7 @@ export interface Ambiente {
 export type Esito = { stato: 'aggiornato'; da: string; a: string; installatore: string } | { stato: 'uguale' | 'saltato'; nota: string }
 
 const RIPROVA_MS = 6 * 3600 * 1000
-const FILE = 'aggiornamento.json', FALLITI = 'aggiornamento-falliti.json'
+const FILE = 'aggiornamento.json', FALLITI = 'aggiornamento-falliti.json', REGISTRO = 'aggiornamento.log'
 
 /** Confronto di versioni a numeri (0.5.10 > 0.5.9). */
 export function piuNuova (a: string, b: string): boolean {
@@ -110,7 +110,7 @@ export async function aggiornaAllAvvio (a: Ambiente): Promise<Esito> {
       const exe = trovaInstallatore(cartella, nuova)
       if (!exe) throw new Error('installatore non trovato')
       a.avvisa(`Versione ${nuova} pronta: installo e riapro il programma…`)
-      await (a.lancia ?? lanciaDopoLaChiusura)(exe, a.eseguibile)
+      await (a.lancia ?? lanciaDopoLaChiusura)(exe, a.eseguibile, join(a.impostazioni, REGISTRO))
       return { stato: 'aggiornato', da: a.versione, a: nuova, installatore: exe }
     } catch (e) {
       falliti[nuova] = ora; scriviJson(join(a.impostazioni, FALLITI), falliti)
@@ -125,23 +125,60 @@ function leggiFalliti (cartella: string): Record<string, number> {
   try { const f = join(cartella, FALLITI); return esiste(f) ? JSON.parse(readFileSync(f, 'utf8')) : {} } catch { return {} }
 }
 
-/** Il comando PowerShell che aspetta la chiusura, installa in silenzio nella stessa cartella e riapre il programma. */
-export function comandoInstalla (pid: number, installatore: string, eseguibile: string): string {
+/**
+ * Lo script PowerShell che aspetta la chiusura del programma (anche dei suoi processi d'aiuto, stesso eseguibile),
+ * installa in silenzio nella stessa cartella e riapre il programma. Scrive tutto in `registro`
+ * (aggiornamento.log nelle impostazioni), così si vede a che punto si è fermato.
+ */
+export function comandoInstalla (pid: number, installatore: string, eseguibile: string, registro?: string): string {
   const q = (s: string) => `'${s.replace(/'/g, "''")}'`
   return [
+    ...(registro ? [`Start-Transcript -Path ${q(registro)} -Append | Out-Null`] : []),
     `Wait-Process -Id ${pid} -ErrorAction SilentlyContinue`,
+    // Electron lascia processi d'aiuto con lo stesso eseguibile: si aspetta anche loro (al massimo 30 s)
+    `$exe = ${q(eseguibile)}; $fine = (Get-Date).AddSeconds(30)`,
+    'while ((Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) -and (Get-Date) -lt $fine) { Start-Sleep -Milliseconds 500 }',
     'Start-Sleep -Seconds 1',
+    '"installo"',
     // /D= va per ultimo e senza virgolette (regola dell'installatore NSIS)
-    `Start-Process -Wait -FilePath ${q(installatore)} -ArgumentList '/S', ${q('/D=' + win32.dirname(eseguibile))}`,
-    `Start-Process -FilePath ${q(eseguibile)}`
-  ].join('; ')
+    `$p = Start-Process -Wait -PassThru -FilePath ${q(installatore)} -ArgumentList '/S', ${q('/D=' + win32.dirname(eseguibile))}`,
+    '"installatore finito, codice $($p.ExitCode)"',
+    `Start-Process -FilePath ${q(eseguibile)}`,
+    '"riaperto"',
+    ...(registro ? ['Stop-Transcript | Out-Null'] : [])
+  ].join('\n')
 }
 
-/** Lancia il PowerShell staccato; risponde solo quando è davvero partito (sennò il programma non si chiude). */
-const lanciaDopoLaChiusura = (installatore: string, eseguibile: string) => new Promise<void>((ok, ko) => {
-  const c = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-Command', comandoInstalla(process.pid, installatore, eseguibile)], { detached: true, stdio: 'ignore', windowsHide: true })
-  c.once('error', ko); c.once('spawn', () => { c.unref(); ok() })
-})
+/** PowerShell -EncodedCommand: UTF-16LE in base64 (niente problemi di virgolette). */
+export const codifica = (script: string) => Buffer.from(script, 'utf16le').toString('base64')
+
+/**
+ * Il comando che fa partire lo script FUORI dal gruppo di processi del programma, con WMI (Win32_Process.Create):
+ * se il programma è stato aperto da un altro programma (Remote Control, un terminale, l'app di Claude) Windows lo
+ * mette in un «job» che, alla chiusura, uccide anche i figli staccati: lo script d'installazione moriva con lui
+ * (scultura 0.7.1 sul pc2, 21/12: preparata, chiusa, mai installata). Da Esplora risorse il job non c'è e andava.
+ */
+export function comandoLancio (script: string): string {
+  const riga = `powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand ${codifica(script)}`
+  return `$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = '${riga}' }; if ($r.ReturnValue -ne 0) { exit 1 }`
+}
+
+/**
+ * Lancia lo script staccato dal programma; risponde solo quando è davvero partito (sennò il programma non si chiude).
+ * Prima con WMI (fuori dal job); se WMI non va, figlio staccato come prima.
+ */
+const lanciaDopoLaChiusura = (installatore: string, eseguibile: string, registro?: string) => {
+  const script = comandoInstalla(process.pid, installatore, eseguibile, registro)
+  const ps = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden']
+  const conWmi = () => new Promise<void>((ok, ko) => {
+    execFile('powershell.exe', [...ps, '-Command', comandoLancio(script)], { timeout: 30000, windowsHide: true }, (e) => e ? ko(e) : ok())
+  })
+  const staccato = () => new Promise<void>((ok, ko) => {
+    const c = spawn('powershell.exe', [...ps, '-EncodedCommand', codifica(script)], { detached: true, stdio: 'ignore', windowsHide: true })
+    c.once('error', ko); c.once('spawn', () => { c.unref(); ok() })
+  })
+  return conWmi().catch(staccato)
+}
 
 export const nomeFileImpostazioni = FILE
 
