@@ -35,4 +35,4 @@ modello); 21/12 00:56 («procedi con tutto, regole di miglioramento»).
 ## Fuori (per ora)
 
 - Mani e dita della bambola nella posa (con le mani, pezzo 5).
-- «✋ Segna a mano», spezzato, grossezza, «✓ Approva il manichino» (pezzi seguenti).
+- Spezzato, grossezza, «✓ Approva il manichino» (pezzi seguenti).

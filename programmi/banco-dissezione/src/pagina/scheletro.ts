@@ -131,7 +131,7 @@ export class PannelloScheletro {
     lista.replaceChildren(...Object.entries(sk?.punti ?? {}).map(([k, x]) => {
       const b = document.createElement('button'); b.type = 'button'
       b.textContent = (x.scarto_cm > 6 ? '⚠ ' : x.ritoccato ? '✎ ' : '') + (NOMI[k] ?? k)
-      b.title = x.stimato ? `stimato ${x.stimato}` : `da ${x.viste.length} foto, scarto ${x.scarto_cm.toLocaleString('it')} cm`
+      b.title = x.stimato ? `stimato ${x.stimato}` : x.segnato ? 'segnato a mano' : `da ${x.viste.length} foto, scarto ${x.scarto_cm.toLocaleString('it')} cm`
       b.classList.toggle('scelto', k === this.scelto); b.addEventListener('click', () => this.scegli(k === this.scelto ? null : k))
       return b
     }))

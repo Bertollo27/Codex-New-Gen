@@ -56,6 +56,8 @@ export class Vista3d {
   /** chi ascolta: un punto scelto col clic, la maniglia che si muove e che si ferma */
   suScelta: (k: string | null) => void = () => {}
   suManiglia: (xyz: Xyz, fine: boolean) => void = () => {}
+  /** «✋ Segna a mano»: finché c'è, un clic fermo sulla vista va qui (coordinate -1..1) e non sceglie punti */
+  segnando: ((x: number, y: number) => void) | null = null
 
   constructor (contenitore: HTMLElement) {
     this.contenitore = contenitore
@@ -83,6 +85,7 @@ export class Vista3d {
       if (!giu || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4 || this.gizmo.dragging) { giu = null; return }
       giu = null
       const r = this.renderer.domElement.getBoundingClientRect(), mouse = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
+      if (this.segnando) { this.segnando(mouse.x, mouse.y); return }
       const ray = new THREE.Raycaster(); ray.setFromCamera(mouse, this.camera)
       const colpo = ray.intersectObjects([...this.sfere.keys()], false)[0]
       if (colpo) this.suScelta(this.sfere.get(colpo.object) ?? null)
@@ -150,6 +153,25 @@ export class Vista3d {
     this.orbita.target.copy(c); this.camera.position.set(c.x, c.y + altezza * 0.1, c.z + altezza * 2.4); this.orbita.update(); this.sporco = true
     return { triangoli: m.triangoli, altezza }
   }
+
+  /**
+   * Il centro del volume lungo il raggio dal punto (x, y) della vista (-1..1): a metà fra la prima superficie colpita e
+   * quella dopo (il modello si attraversa); null se il raggio non tocca il modello. Si colpiscono anche le facce di dietro.
+   */
+  centroLungoRaggio (x: number, y: number): Xyz | null {
+    if (!this.modello) return null
+    const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x, y), this.camera)
+    const prima = new Map<THREE.Material, THREE.Side>()
+    for (const m of this.maglie) for (const mt of ([] as THREE.Material[]).concat(m.me.material)) if (!prima.has(mt)) { prima.set(mt, mt.side); mt.side = THREE.DoubleSide }
+    let h: THREE.Intersection[]
+    try { h = ray.intersectObjects(this.maglie.map((m) => m.me), false) } finally { for (const [mt, s] of prima) mt.side = s }
+    if (!h.length) return null
+    const a = h[0], b = h.find((q) => q.distance > a.distance + 0.002)
+    return (b ? a.point.clone().add(b.point).multiplyScalar(0.5) : a.point).toArray() as Xyz
+  }
+
+  /** Dove cade un punto del mondo nella vista (-1..1). */
+  proietta (p: Xyz): [number, number] { const v = new THREE.Vector3().fromArray(p).project(this.camera); return [v.x, v.y] }
 
   /** La camera di fronte, che abbraccia tutto il riquadro (il modello e ciò che gli sta accanto, come la bambola). */
   inquadra (b: THREE.Box3) {
