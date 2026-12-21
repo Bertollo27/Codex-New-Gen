@@ -1,0 +1,71 @@
+// LE AZIONI DEL BANCO DI SCULTURA (porta unica fra la pagina e il programma): ogni dato in ingresso si controlla qui,
+// prima di toccare il disco. La pagina chiama solo per nome, sempre con lo spazio «scultura.».
+import type { Autore, Messaggio, V3 } from '../forme/ricetta.ts'
+import { oggetto, testo, type Dati } from '../../../comune/src/azioni.ts'
+import * as A from './archivio.ts'
+import * as K from './controlli.ts'
+import { ErroreComune } from './errori.ts'
+import { rispondi } from './regole.ts'
+
+const codice = (d: Dati) => testo(d, 'codice', A.CODICE_SCULTURA)
+const intero = (d: Dati, k: string) => { const v = d[k]; if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) throw new ErroreComune(`«${k}» non valido`, 'BC-0001'); return v }
+const AUTORI: Autore[] = ['scultore', 'regole', 'claude', 'nico', 'tradotta']
+const v3 = (x: unknown): V3 | undefined => {
+  if (x == null) return undefined
+  if (!Array.isArray(x) || x.length !== 3 || !x.every((v) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 10)) throw new ErroreComune('Punto non valido', 'BC-0001')
+  return x as V3
+}
+
+/** Un messaggio di Nico come arriva dalla pagina: testo, e se c'è un punto, una freccia o le masse di cui parla. */
+function messaggio (d: Dati): Omit<Messaggio, 'id' | 'quando'> {
+  const t = typeof d.testo === 'string' ? d.testo.slice(0, 2000) : ''
+  const m: Omit<Messaggio, 'id' | 'quando'> = { chi: 'nico', testo: t }
+  if (d.versione != null) m.versione = intero(d, 'versione')
+  m.punto = v3(d.punto); m.normale = v3(d.normale)
+  if (d.freccia != null) { if (!Array.isArray(d.freccia) || d.freccia.length !== 2) throw new ErroreComune('Freccia non valida', 'BC-0001'); m.freccia = [v3(d.freccia[0])!, v3(d.freccia[1])!] }
+  if (d.masse != null) { if (!Array.isArray(d.masse) || d.masse.length > 50 || !d.masse.every((x) => typeof x === 'string')) throw new ErroreComune('Masse non valide', 'BC-0001'); m.masse = d.masse as string[] }
+  if (typeof d.famiglia === 'boolean') m.famiglia = d.famiglia
+  if (!t.trim() && !m.punto && !m.freccia) throw new ErroreComune('Messaggio vuoto', 'BS-0007')
+  for (const k of Object.keys(m) as (keyof typeof m)[]) if (m[k] === undefined) delete m[k]
+  return m
+}
+
+export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = {
+  'scultura.elenco': (ctx) => A.elenco(ctx),
+  'scultura.nuova': (ctx, x) => { const d = oggetto(x, 'scultura.nuova'); const r = K.ricetta(d.ricetta); return A.nuova(ctx, r, typeof d.nome === 'string' && d.nome.trim() ? d.nome.slice(0, 120) : r.nome) },
+  'scultura.apri': (ctx, x) => A.apri(ctx, codice(oggetto(x, 'scultura.apri'))),
+  'scultura.salvaVersione': (ctx, x) => {
+    const d = oggetto(x, 'scultura.salvaVersione'), da = d.da as Autore
+    if (!AUTORI.includes(da)) throw new ErroreComune('Autore non valido', 'BC-0001')
+    return A.salvaVersione(ctx, codice(d), { da, nota: typeof d.nota === 'string' ? d.nota : '', ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti) })
+  },
+  'scultura.annullaVersione': (ctx, x) => { const d = oggetto(x, 'scultura.annullaVersione'); return A.annullaVersione(ctx, codice(d), intero(d, 'n')) },
+  /** Nico scrive: il messaggio si salva e le regole dello scultore rispondono subito (proposta o passaggio a Claude). */
+  'scultura.scrivi': (ctx, x) => {
+    const d = oggetto(x, 'scultura.scrivi'), c = codice(d), m = A.scrivi(ctx, c, messaggio(d))
+    const r = rispondi(ctx, c, m.id, intero(d, 'base'))
+    return { messaggio: m, ...r }
+  },
+  'scultura.esito': (ctx, x) => {
+    const d = oggetto(x, 'scultura.esito'), c = codice(d), esito = d.esito
+    if (esito !== 'Tenuta' && esito !== 'Annullata' && esito !== 'Passata a Claude') throw new ErroreComune('Esito non valido', 'BC-0001')
+    const m = A.cambiaMessaggio(ctx, c, testo(d, 'id', /^m\d{4}$/), (y) => { y.esito = esito })
+    if (esito === 'Annullata' && m.proposta) A.annullaVersione(ctx, c, m.proposta)
+    if (esito === 'Passata a Claude' && m.risponde) A.cambiaMessaggio(ctx, c, m.risponde, (y) => { y.perClaude = true })
+    A.registra(ctx, 'messaggio.esito', { codice: c, id: m.id, esito })
+    return m
+  },
+  /** Un messaggio dello scultore o di Claude (es. dopo «Trasforma in ricetta»). */
+  'scultura.nota': (ctx, x) => {
+    const d = oggetto(x, 'scultura.nota'), chi = d.chi
+    if (chi !== 'regole' && chi !== 'claude') throw new ErroreComune('Chi scrive non è valido', 'BC-0001')
+    const lista = Array.isArray(d.lista) ? d.lista.filter((y): y is string => typeof y === 'string').slice(0, 60) : undefined
+    return A.scrivi(ctx, codice(d), { chi, testo: testo(d, 'testo'), ...(lista ? { lista } : {}), ...(d.versione != null ? { versione: intero(d, 'versione') } : {}) })
+  },
+}
+
+export function esegui (ctx: A.Contesto, nome: string, dati?: unknown): unknown {
+  const a = Object.hasOwn(AZIONI, nome) ? AZIONI[nome] : undefined
+  if (!a) throw new ErroreComune(`Azione sconosciuta: ${nome}`, 'BC-0009')
+  return a(ctx, dati)
+}

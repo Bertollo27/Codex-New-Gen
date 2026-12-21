@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:">
+  <title>Banco di scultura</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header>
+  <b>Banco di scultura</b>
+  <select id="sculture" aria-label="Scultura aperta"></select>
+  <button id="bEsempio" type="button" title="Una scultura nuova dal busto d'esempio">Nuova dall'esempio</button>
+  <button id="bRicetta" type="button" title="Una scultura nuova da una ricetta dello scultore (file .json)">Nuova da una ricetta…</button>
+  <span class="chi" id="chi"></span>
+</header>
+
+<aside id="sx">
+  <h2>Masse dello scultore</h2>
+  <ul id="masse"></ul>
+  <h2>Versioni</h2>
+  <ul id="versioni"></ul>
+</aside>
+
+<main id="vista">
+  <div id="attrezzi" role="toolbar" aria-label="Strumenti">
+    <small>Guarda e scegli</small>
+    <button type="button" data-t="scegli" aria-pressed="true" class="largo">Scegli massa</button>
+    <small>Pennelli</small>
+    <button type="button" data-t="gonfia">Gonfia</button>
+    <button type="button" data-t="sgonfia">Sgonfia</button>
+    <button type="button" data-t="argilla">Argilla</button>
+    <button type="button" data-t="stendi">Stendi</button>
+    <button type="button" data-t="amalgama">Amalgama</button>
+    <button type="button" data-t="strato">Strato</button>
+    <button type="button" data-t="appiattisci">Appiattisci</button>
+    <button type="button" data-t="taglio">Taglio</button>
+    <button type="button" data-t="spigolo">Spigolo</button>
+    <button type="button" data-t="solco">Solco</button>
+    <button type="button" data-t="liscia">Liscia</button>
+    <button type="button" data-t="tira">Tira</button>
+    <button type="button" data-t="proboscide">Proboscide</button>
+    <button type="button" data-t="maschera">Maschera</button>
+    <small>Maniglia</small>
+    <button type="button" data-t="zona">Estrusore</button>
+    <button type="button" data-t="stira">Stira</button>
+    <small>Guardare e misurare</small>
+    <button type="button" data-t="riferimento">Riferimento</button>
+    <button type="button" data-t="sezione">Sezione</button>
+    <button type="button" data-t="righello" class="largo">Righello</button>
+    <small>Allo scultore</small>
+    <button type="button" data-t="punto">Puntina</button>
+    <button type="button" data-t="freccia">Freccia</button>
+  </div>
+  <div id="barra">
+    <label><input id="confronta" type="checkbox"> Versione prima</label>
+    <span class="sp"></span>
+    <button id="annulla" type="button" title="Ctrl+Z">Annulla</button>
+    <button id="traduci" type="button" title="Lo scultore trasforma i tuoi ritocchi in misure dei muscoli">Trasforma in ricetta</button>
+    <button id="salva" type="button" class="pieno">Salva versione</button>
+    <span id="stato"></span>
+  </div>
+</main>
+
+<aside id="dx">
+  <div id="pannello" role="region" aria-label="Impostazioni dello strumento"></div>
+  <div id="scheda"></div>
+  <div id="chat">
+    <h2>Chat con lo scultore</h2>
+    <div id="msg" aria-live="polite"></div>
+    <form id="scrivi">
+      <div class="r"><button type="button" id="bPunto">Puntina sul modello</button><button type="button" id="bFreccia">Freccia</button><button type="button" id="allegato" hidden></button></div>
+      <textarea id="testo" placeholder="Es.: pettorali più abbondanti · stendi gli addominali verso i dorsali · amalgama il pettorale verso ascella e spalla"></textarea>
+      <div class="r"><button class="pieno" type="submit">Manda</button><small class="tenue">Invio manda, Maiusc+Invio va a capo</small></div>
+    </form>
+  </div>
+</aside>
+
+<div id="avviso" role="status" hidden></div>
+<div id="attesa" hidden>Un momento…</div>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>

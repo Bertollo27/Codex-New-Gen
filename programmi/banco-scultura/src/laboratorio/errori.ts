@@ -1,0 +1,19 @@
+// ERRORI del Banco di scultura: la classe è quella della base comune (../comune/src/errori.ts, codici BC- per la base,
+// come «dato non valido» BC-0001 e «azione sconosciuta» BC-0009); qui solo i codici propri del Banco di scultura (BS-).
+// Il testo è per Nico, il codice per le prove e il registro. Mai un errore ingoiato.
+export { ErroreComune } from '../../../comune/src/errori.ts'
+
+export const CODICI_SCULTURA = {
+  'BS-0001': 'Ricetta illeggibile o di formato sconosciuto',
+  'BS-0002': 'Griglia fuori misura o senza x = 0 al centro',
+  'BS-0003': 'Massa non valida (tipo, misure o id ripetuto)',
+  'BS-0004': 'Scultura sconosciuta: nessuna scultura con quel codice',
+  'BS-0005': 'Versione sconosciuta per questa scultura',
+  'BS-0006': 'Pennellata non valida (tipo o misure)',
+  'BS-0007': 'Messaggio sconosciuto o non valido',
+  'BS-0008': 'Archivio delle sculture illeggibile sul disco',
+  'BS-0009': 'Errore interno del programma, non previsto (finisce anche nel registro della console)',
+} as const
+
+export type CodiceScultura = keyof typeof CODICI_SCULTURA
+export const INTERNO: CodiceScultura = 'BS-0009'

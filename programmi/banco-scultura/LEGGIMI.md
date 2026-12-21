@@ -1,0 +1,67 @@
+# Banco di scultura (PRG-0012)
+
+Programma a sé per Windows dove si **scolpiscono i modelli 3D insieme allo scultore**: lo scultore scrive la ricetta
+(masse fra attacchi, fuse con un raccordo), Nico la corregge con maniglie, cursori e pennelli, e ne parla con lo
+scultore in una chat attaccata al modello. Ogni correzione è una versione. Istruzioni per chi ci lavora (persona o
+assistente).
+
+Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passaporto stanno lì e non si copiano qui.
+
+## Profilo del progetto
+
+| Voce | Valore |
+|---|---|
+| Proprietario | Nico, in chat con Claude; conferme esplicite con card |
+| Lingua e unità | Italiano per risposte, commenti, commit e interfaccia; metri e centimetri |
+| Dominio | Scolpire modelli in tre strati: ricetta dello scultore, ritocchi di Nico, superficie dello stile (più avanti) |
+| Da dove nasce | Nico 21/12/2026: «è necessario costruire un banco di scultura per interfacciarsi con lo scultore»; «devi solo fare l'ambiente con lo scultore, l'integrazione è futura. Parti solo dalla base comune»; card del 21/12 07:13: programma a sé sulla base comune. Demo: https://claude.ai/artifact/SDXCxRe6hJYTwQRio1Z6UL |
+| Base comune | La stessa del Banco di Dissezione (PRG-0010) e della Bottega di pittura (PRG-0011), così i programmi si possono fondere. La base sta in `programmi/comune/` e la scrive solo il thread del Banco: qui si importa e non si copia; un cambio si chiede a quel thread |
+| Slegato da NG | Vive in `programmi/` del repository di NG ma non importa nulla da NG né NG da lui. Non conosce nessun modello: nomi dei muscoli e parole per la chat stanno nella ricetta |
+| Linguaggio e piattaforma | TypeScript; Electron 45 (finestra) + Node (archivio); three 0.181 nella pagina; il motore in un Web Worker; esbuild; installatore NSIS con electron-builder |
+| Macchina di collaudo | pc2 (GTX 1060 6 GB, 16 GB RAM, Windows 10) |
+| Obiettivi | clic che risponde entro 0,1 s, azioni entro 0,2 s; la superficie si rifà in sottofondo (busto a 5 mm: ~0,3 s il ricalcolo intero, ~0,13 s la sola superficie) e la finestra non si blocca mai; righe per file max 400 |
+
+## Regole di sempre
+
+- **Tre strati**: la ricetta dello scultore (`Ricetta`), i ritocchi di Nico (pennellate rigiocabili, `Tratto[]`) e,
+  più avanti, la superficie dello stile. I pennelli non toccano mai la ricetta; «Trasforma in ricetta» porta i
+  ritocchi nelle misure delle masse, come versione nuova.
+- **Le versioni non si riscrivono**: una correzione è una versione nuova; «annullata» è solo un segno, il file resta.
+- **Ogni strumento ha il suo pannello** di impostazioni, che si apre solo quando lo strumento è scelto (Nico 21/12
+  06:58). Stessi nomi e misure della Bottega: raggio in cm, forza 0..1, profilo morbido/netto/a punta, simmetria.
+- **Sui corpi si amalgama** (Nico 21/12 07:00): le forme si fondono (pennelli Stendi e Amalgama, passata d'amalgama
+  della ricetta), salvo le masse segnate «passaggio netto».
+- **Le correzioni di Nico non sono un esempio di metodo** (Nico 21/12 07:07): valgono per quel modello; lo scultore
+  impara da lui solo quando lo dice.
+- Ogni pennellata è un dato (`Pennellata`): lo stesso che Claude può mandare per script. Lo specchio si fa sui dati.
+- La pagina disegna e chiama azioni per nome (`window.scultura`); il disco e le regole dello scultore stanno nel
+  programma (`src/laboratorio/`); il campo e la superficie nel motore (`src/motore/`, funzioni pure, anche in prova).
+- Ogni errore ha un codice fisso: `BS-nnnn` quelli del Banco di scultura (`src/laboratorio/errori.ts`), `BC-nnnn`
+  quelli della base comune; nessun errore ingoiato.
+- Ogni pezzo nuovo: specifica in `specifiche/`, prove sul vero (caso normale, limite, errore), scheda in `schede/`.
+- I dati stanno in cartelle sue (`sculture/SCU-nnnn/`, `registro.jsonl`), mai in quelle del Banco o della Bottega.
+- Quando Nico deve lanciare un comando su Windows: il comando PowerShell completo, con percorsi assoluti.
+
+## Prove
+
+Dalla cartella `programmi/banco-scultura`: `npm ci`, poi `npm test` (prove del Banco di scultura e della base
+comune) e `npm run typecheck`. `npm run avvia` apre la finestra; i dati vanno in `Documenti\Banco di scultura` (o
+nella cartella della variabile `SCULTURA_DATI`).
+
+## Come risponde Claude allo scultore
+
+Quello che le regole non capiscono resta in `sculture/SCU-nnnn/chat.json` con `perClaude: true`. Claude lo legge da
+lì, scrive la versione nuova con l'azione `scultura.salvaVersione` (da: `claude`) e la spiega con `scultura.nota`.
+Per ora lo fa a mano dal pc2; il collegamento diretto è un pezzo futuro.
+
+## Cosa c'è
+
+| Pezzo | Stato | Dove |
+|---|---|---|
+| Motore: campo a griglia, masse, pennelli, superficie, «Trasforma in ricetta» | prima versione, prove verdi | `src/motore/`, `schede/motore.md` |
+| Archivio delle sculture, versioni, chat, regole dello scultore, azioni | prima versione, prove verdi | `src/laboratorio/`, `schede/archivio.md` |
+| Finestra: masse, versioni, 20 strumenti coi loro pannelli, chat, misure | prima versione | `src/programma/`, `src/pagina/`, `schede/pagina.md` |
+| Busto d'esempio (ricetta) | fatto | `esempi/busto.json` |
+| Esportazione per la Bottega (.glb con `_PEZZO`, UV) | da fare (prossimo pezzo) | concordato col thread della Bottega il 21/12 |
+| Collegamento diretto con Claude, griglia più fine sul pc2 | più avanti | |
+| Pennello con stampo, gabbia delle proporzioni | più avanti | |

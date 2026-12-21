@@ -1,0 +1,45 @@
+{
+  "codice": "PRG-0012",
+  "nome": "Banco di scultura",
+  "gruppo": "3D e animazioni",
+  "necessita": "facoltativo",
+  "consegna": "dentro",
+  "versione": "0.1.0",
+  "peso_mb": 1,
+  "licenza": {
+    "nome": "codice di NG",
+    "url": "https://github.com/Bertollo27/codex-new-gen",
+    "ridistribuibile": true,
+    "credito": ""
+  },
+  "fonte": "programmi/banco-scultura",
+  "dipende_da": [],
+  "componenti": [
+    {
+      "nome": "Node.js",
+      "versione": "22.18 o più",
+      "consegna": "scaricato",
+      "fonte": "https://nodejs.org",
+      "licenza": "MIT"
+    },
+    {
+      "nome": "three.js",
+      "versione": "0.181.2",
+      "consegna": "dentro",
+      "fonte": "https://threejs.org",
+      "licenza": "MIT"
+    }
+  ],
+  "installa": [
+    "per ora: npm ci nella cartella programmi\\banco-scultura, poi npm run avvia; l'installatore .exe con npm run installatore (su Windows)"
+  ],
+  "configura": [],
+  "verifica": {
+    "comando": "npm test (dalla cartella programmi\\banco-scultura)",
+    "esito_atteso": "tutte le prove passano"
+  },
+  "usato_da": [
+    "Nico, come programma a sé: scolpisce i modelli insieme allo scultore; più avanti passa i modelli alla Bottega di pittura"
+  ],
+  "chiamato_da": []
+}
