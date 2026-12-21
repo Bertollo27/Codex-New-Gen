@@ -4,7 +4,8 @@
 import { app, BrowserWindow, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
 import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
-import { readFileSync } from 'node:fs'
+import { appendFileSync, readFileSync } from 'node:fs'
+import { CARTELLA_COPIE, avviaCopieDatate } from '../../../comune/src/copie.ts'
 import { Schede } from '../../../comune/src/schede.ts'
 import { esiste, leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import { basename, join } from 'node:path'
@@ -25,6 +26,11 @@ import { registraSchema, servi } from './protocollo.ts'
 registraSchema()
 
 const ctx = contesto(cartellaDati(process.env.BANCO_DATI, app.getPath('userData'), app.getPath('documents')))
+// COPIE DATATE (Nico 22/12): una ogni ora di lavoro e una alla chiusura in <dati>/copie-datate, solo i file cambiati;
+// fuori i lavori del riconoscitore (si rifanno) e i modelli d'origine (il Banco non li cambia mai)
+const copieDatate = avviaCopieDatate(ctx.dati, { escludi: ['riconoscitore', 'modello'] }, (riga) => {
+  try { appendFileSync(join(ctx.dati, CARTELLA_COPIE, 'registro.txt'), `${new Date().toISOString().slice(0, 19)} ${riga}\n`) } catch { /* il registro non ferma niente */ }
+})
 const ICONA = join(import.meta.dirname, 'icona.png')
 const MODELLI = [{ name: 'Modelli 3D', extensions: FORMATI }]
 
@@ -150,7 +156,8 @@ function finestra () {
     chiusa: (k) => { modelloDi.delete(k); ricorda() },
     ricorda: () => ricorda(),
     // l'officina è una finestra nascosta: chiusa quella del Banco si chiude tutto (pc2 21/12: restava acceso di nascosto)
-    allaChiusura: () => { chiudiOfficina(); app.quit() },
+    // prima di uscire la copia datata (al massimo un minuto: il programma si chiude comunque)
+    allaChiusura: () => esci(),
   })
 }
 
@@ -193,4 +200,11 @@ app.whenReady().then(async () => {
   if (!r.aperte.length) apriScheda()
   for (const c of r.aperte) apriScheda(c, c === r.davanti)
 })
-app.on('window-all-closed', () => { chiudiOfficina(); app.quit() })
+app.on('window-all-closed', () => esci())
+
+/** Uscita unica: prima la copia datata (al massimo un minuto: il programma si chiude comunque), poi via. */
+let uscendo: Promise<void> | null = null
+function esci () {
+  uscendo ??= Promise.race([copieDatate.allaChiusura(), new Promise((r) => setTimeout(r, 60000))]).then(() => {}, () => {}).finally(() => app.quit())
+  chiudiOfficina()
+}
