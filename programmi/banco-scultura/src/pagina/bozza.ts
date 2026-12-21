@@ -4,11 +4,16 @@
 import type { Ricetta, Tratto } from '../forme/ricetta.ts'
 import type { Bozza, Passo } from '../laboratorio/archivio.ts'
 import { azione } from './chiamate.ts'
+import { dimenticaScultura } from './cronologia.ts'
 import { $, S, copia } from './stato.ts'
 
 const LIMITE = 20
 const RAGGRUPPA = 700                      // ms: le modifiche fitte (una maniglia trascinata) sono un passo solo
 let storico: Passo[] = []
+let quandoPasso: () => void = () => {}
+/** Chi scrive il passo nella cronologia (pagina.ts). */
+export function collegaPassi (f: () => void) { quandoPasso = f }
+let avanti: (Passo & { tratti: Tratto[] })[] = []   // i passi annullati, per «↷ Ripeti»; una modifica nuova li svuota
 let ultimo: Passo | null = null
 let tUltima = 0
 let firmaSalvata = ''
@@ -19,18 +24,20 @@ const firma = () => `${S.codice}|${S.att}|${S.tratti.length}|${S.tratti.at(-1)?.
 const qui = (): Passo => ({ ricetta: copia(S.ric), nTratti: S.tratti.length })
 
 /** Una versione appena aperta: storico vuoto, niente da salvare. */
-export function azzera () { storico = []; ultimo = S.ric ? qui() : null; tUltima = 0; firmaSalvata = firma(); salvataAlle = ''; segnale() }
+export function azzera () { storico = []; avanti = []; dimenticaScultura(); ultimo = S.ric ? qui() : null; tUltima = 0; firmaSalvata = firma(); salvataAlle = ''; segnale() }
 
 /** Dopo ogni modifica: la situazione di prima entra nello storico (le modifiche fitte si raggruppano). */
 export function dopoModifica () {
   const ora = Date.now()
-  if (ultimo && (ora - tUltima > RAGGRUPPA || ultimo.nTratti !== S.tratti.length)) { storico.push(ultimo); if (storico.length > LIMITE) storico.shift() }
+  if (ultimo && (ora - tUltima > RAGGRUPPA || ultimo.nTratti !== S.tratti.length)) { storico.push(ultimo); if (storico.length > LIMITE) storico.shift(); quandoPasso() }
+  avanti = []
   ultimo = qui(); tUltima = ora; segnale()
 }
 
 /** «Annulla»: torna alla situazione prima dell'ultima modifica. false = lo storico è vuoto. */
 export function annullaPasso (): boolean {
   const p = storico.pop(); if (!p) return false
+  avanti.push({ ...qui(), tratti: S.tratti.slice(p.nTratti) })
   S.ric = copia(p.ricetta); S.tratti.length = Math.min(S.tratti.length, p.nTratti)
   ultimo = qui(); tUltima = 0
   const v = S.versioni[S.att]
@@ -38,6 +45,13 @@ export function annullaPasso (): boolean {
   segnale(); return true
 }
 export const passiDaAnnullare = () => storico.length
+
+/** «↷ Ripeti»: rimette la situazione tolta dall'ultimo «Annulla». false = niente da ripetere. */
+export function ripetiPasso (): boolean {
+  const a = avanti.pop(); if (!a) return false
+  storico.push(qui()); S.ric = copia(a.ricetta); S.tratti.push(...a.tratti); S.modificata = true
+  ultimo = qui(); tUltima = 0; segnale(); return true
+}
 
 /** Alla riapertura di una scultura: se c'è una bozza partita da questa versione, il lavoro riprende da lì. */
 export async function riprendi (): Promise<Bozza | null> {

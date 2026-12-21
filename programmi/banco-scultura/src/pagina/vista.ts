@@ -65,7 +65,7 @@ function visibileTutto (o: THREE.Object3D | null): boolean {
   for (; o; o = o.parent) if (!o.visible) return false
   return true
 }
-export const normaleDati = (h: THREE.Intersection) => daT(h.face!.normal.clone().transformDirection(busto.matrixWorld))
+export const normaleDati = (h: THREE.Intersection) => daT(h.face!.normal.clone().transformDirection(h.object.matrixWorld))
 export function pianoVista (punto: THREE.Vector3) { const n = new THREE.Vector3(); cam.getWorldDirection(n); return new THREE.Plane().setFromNormalAndCoplanarPoint(n, punto) }
 export function suPiano (e: PointerEvent, piano: THREE.Plane) { colpo(e, []); const p = new THREE.Vector3(); return ray.ray.intersectPlane(piano, p) ? p : null }
 /** Dove sta un punto della scena sullo schermo (pixel della pagina). */

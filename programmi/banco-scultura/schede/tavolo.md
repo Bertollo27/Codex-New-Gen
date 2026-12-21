@@ -83,3 +83,11 @@ farne prima argilla («Scolpisci» resta per i cambiamenti grandi e la proboscid
 - **Raggi veloci**: ogni maglia caricata ha il suo albero di scatole (three-mesh-bvh, MIT), aggiornato a fine gesto.
 - Non ancora sui modelli: la maschera non si vede colorata (protegge comunque), i modelli con ossa (pelle animata)
   vanno prima fatti argilla.
+
+## Chat del tavolo (0.8.7, Nico 21/12)
+
+Senza scultura aperta la chat scrive sul tavolo: `tavolo.scrivi {tavolo, testo, punto|freccia, masse}` → elenco intero,
+`tavolo.chat {tavolo}` → elenco. File `<dati>/tavoli/TAV-nnnn.chat.json`; ogni messaggio ha `perClaude: true` (le regole
+lavorano solo sulle sculture), puntine e frecce numerate. Sui modelli importati `masse` = `["MOD-nnnn nome"]`.
+Salvataggi: il ritocco dei modelli si scrive 0,7 s dopo ogni modifica, la bozza della scultura entro 1,5 s; la scheda
+chiede prima di chiudersi solo se un ritocco non è ancora scritto.

@@ -2,17 +2,18 @@
 // annullare) e passaggio a Claude. Tutto si salva nel programma; qui si disegna e basta.
 import * as THREE from 'three'
 import type { Messaggio } from '../forme/ricetta.ts'
-import { S, $, avvisa, esc, trova } from './stato.ts'
+import { S, $, esc, trova } from './stato.ts'
 import { aT, ctr, gruppo } from './vista.ts'
 import { azione } from './chiamate.ts'
 import { imp } from './strumenti.ts'
+import { TAVOLO } from './tavolo.ts'
 
 let ricarica: (apri?: number) => Promise<void> = async () => {}
 let salvaSeServe: () => Promise<boolean> = async () => true
 /** Chi riapre la scultura dopo una risposta (pagina.ts) e chi salva le modifiche in corso prima di scrivere. */
 export function collegaChat (r: typeof ricarica, s: typeof salvaSeServe) { ricarica = r; salvaSeServe = s }
 
-const nomi = (ids?: string[]) => (ids ?? []).map((id) => trova(id)?.nome).filter(Boolean).join(', ')
+const nomi = (ids?: string[]) => (ids ?? []).map((id) => trova(id)?.nome ?? (/^MOD-\d{4} /.test(id) ? id.slice(9) : undefined)).filter(Boolean).join(', ')
 const ora = (s: string) => { const d = new Date(s); return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }
 const CHI: Record<string, string> = { nico: 'Tu', claude: 'Claude', regole: 'Scultore (regole)' }
 
@@ -22,6 +23,9 @@ export function mostraAllegato () {
 }
 $('#allegato').addEventListener('click', () => { S.allegato = null; mostraAllegato(); disegnaSegni() })
 export function parlaDi (id: string) { S.allegato = { masse: [id] }; mostraAllegato(); $('#testo').focus() }
+
+/** Senza scultura aperta la chat è quella del tavolo. */
+export async function chatDelTavolo () { S.chat = await azione<Messaggio[]>('tavolo.chat', { tavolo: TAVOLO }) ?? []; disegnaChat(); disegnaSegni() }
 
 export function disegnaChat () {
   const box = $('#msg')
@@ -51,9 +55,13 @@ $('#testo').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shi
 $('#scrivi').addEventListener('submit', async (e) => {
   e.preventDefault()
   const ta = $<HTMLTextAreaElement>('#testo'), t = ta.value.trim(); if (!t && !S.allegato) return
-  if (!await salvaSeServe()) return // le regole lavorano sull'ultima versione salvata
   const a = S.allegato ?? { masse: [] }, fam = (a.freccia ? imp.freccia : imp.punto).famiglia
-  if (!S.codice) { avvisa('Apri o crea una scultura per scrivere allo scultore.'); return }
+  if (!S.codice) {
+    // senza scultura la nota va al tavolo (modelli importati) e la legge Claude
+    const r = await azione<Messaggio[]>('tavolo.scrivi', { tavolo: TAVOLO, testo: t, ...a }); if (!r) return
+    ta.value = ''; S.allegato = null; S.chat = r; mostraAllegato(); disegnaChat(); disegnaSegni(); return
+  }
+  if (!await salvaSeServe()) return // le regole lavorano sull'ultima versione salvata
   const r = await azione<{ versione?: number }>('scultura.scrivi', { codice: S.codice, base: S.versioni[S.att].n, testo: t, versione: S.versioni[S.att].n, ...a, famiglia: fam })
   if (!r) return
   ta.value = ''; S.allegato = null; mostraAllegato()

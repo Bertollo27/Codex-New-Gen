@@ -145,3 +145,28 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 /* animazioni dei modelli (tendina sotto la riga del modello) */
 label.anim { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a9a59b; margin-top: 4px; }
 label.anim select { flex: 1; min-width: 0; }
+
+/* il testo dell'interfaccia non si seleziona (un trascinamento o Ctrl+A lo evidenziava tutto e restava così, Nico 21/12);
+   si seleziona solo nei campi e nei messaggi della chat */
+body { user-select: none; -webkit-user-select: none }
+input, textarea, #msg .m { user-select: text; -webkit-user-select: text }
+
+/* cronologia delle ultime azioni, sotto gli attrezzi */
+#cronologia{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;margin-top:6px;border-top:1px solid var(--linea);padding-top:4px}
+#cronologia small{margin-top:0}
+#cronologia .vuota{color:var(--tenue);font-size:12px;margin:2px 0}
+#cronologia .voce{display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;font-size:12.5px;cursor:pointer;border:1px solid transparent}
+#cronologia .voce:hover{background:#2a2e38}
+#cronologia .voce span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cronologia .voce.qui{border-color:var(--oro)}
+#cronologia .voce.annullata{opacity:.5;font-style:italic}
+#cronologia button.via{min-height:0;padding:0 5px;font-size:12px;line-height:18px}
+#cronologia button.via.avviso{background:#5a4a12;border-color:var(--oro);color:var(--oro)}
+#cronologia .filtri{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 4px}
+#cronologia .filtri button{min-height:0;padding:1px 6px;font-size:11.5px}
+#cronologia .filtri button[aria-pressed=true]{border-color:var(--oro);color:var(--oro)}
+#cronologia .voce i{color:var(--tenue);font-style:normal;font-size:11px}
+/* indicatori sugli attrezzi: quante azioni con quello strumento, puntino sull'ultima */
+#attrezzi button[data-t]{position:relative}
+#attrezzi button[data-azioni]::after{content:attr(data-azioni);position:absolute;top:-5px;right:-4px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#3d4352;color:#e8e2d0;font-size:10px;line-height:15px;text-align:center}
+#attrezzi button.ultima-azione::after{background:var(--oro);color:#1a1608}

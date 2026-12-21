@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, s
 import { basename, dirname, extname, isAbsolute, join, normalize, relative } from 'node:path'
 import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import type { Contesto } from './archivio.ts'
+import type { Messaggio } from '../forme/ricetta.ts'
 import { registra } from './archivio.ts'
 import { ErroreComune } from './errori.ts'
 
@@ -98,6 +99,22 @@ export function leggi (ctx: Contesto, tav: unknown): Tavolo {
   return { codice: c, ...(typeof t.nome === 'string' && t.nome ? { nome: t.nome } : {}), modelli: Array.isArray(t.modelli) ? t.modelli : [], ...(typeof t.scultura === 'string' ? { scultura: t.scultura } : {}), ...(Array.isArray(t.pezzi) ? { pezzi: t.pezzi.filter((x) => typeof x === 'string' && /^SCU-\d{4}$/.test(x)) } : {}) }
 }
 function scrivi (ctx: Contesto, t: Tavolo) { scriviJson(fileTavolo(ctx, t.codice), t); return t }
+
+// ---------- la CHAT DEL TAVOLO: note, puntine e frecce sui modelli quando non c'è una scultura aperta (Nico 21/12).
+// <dati>/tavoli/TAV-nnnn.chat.json; le regole lavorano solo sulle sculture, quindi ogni messaggio lo legge Claude.
+const fileChat = (ctx: Contesto, c: string) => join(ctx.dati, 'tavoli', `${c}.chat.json`)
+export function chat (ctx: Contesto, tav: unknown): Messaggio[] {
+  const c = leggi(ctx, tav).codice, f = fileChat(ctx, c)
+  return existsSync(f) ? leggiJson<Messaggio[]>(f, 'BS-0011', `Chat del tavolo ${c}`) : []
+}
+export function scriviChat (ctx: Contesto, tav: unknown, m: Omit<Messaggio, 'id' | 'quando'>): Messaggio[] {
+  const c = leggi(ctx, tav).codice, tutti = chat(ctx, c)
+  const nuovo: Messaggio = { ...m, id: `m${String(tutti.length + 1).padStart(4, '0')}`, quando: new Date().toISOString(), perClaude: true }
+  if (m.punto || m.freccia) nuovo.pin = Math.max(0, ...tutti.map((x) => x.pin ?? 0)) + 1
+  tutti.push(nuovo); mkdirSync(dirname(fileChat(ctx, c)), { recursive: true }); scriviJson(fileChat(ctx, c), tutti)
+  registra(ctx, 'tavolo.scrivi', { tavolo: c, id: nuovo.id })
+  return tutti
+}
 
 const assoluto = (f: unknown, cosa: string): string => {
   if (typeof f !== 'string' || !isAbsolute(f) || f.length > 1000) throw new ErroreComune(`${cosa}: serve un percorso assoluto`, 'BS-0010')

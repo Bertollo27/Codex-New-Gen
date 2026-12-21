@@ -23,9 +23,16 @@ export function preparaRaggi (g: THREE.Object3D) {
 const PASSO = 0.005                       // di quanto si muove la superficie in una pennellata a forza 1 (m, come l'argilla)
 interface Pezzo { mesh: THREE.Mesh; maglia: Maglia; sporchi: Set<number> }
 interface Lavoro { codice: string; gruppo: THREE.Group; pezzi: Pezzo[]; cx: number }
-type Gesto = { codice: string; voci: [Pezzo, Map<number, [number, number, number]>][] }
+type Gesto = { codice: string; voci: [Pezzo, Map<number, [number, number, number]>][]; id?: number; dopo?: Gesto }
+let contaGesti = 0
+let quandoGesto: (id: number, codice: string) => void = () => {}
+/** Chi scrive il gesto nella cronologia (pagina.ts). */
+export function collegaGesti (f: typeof quandoGesto) { quandoGesto = f }
 const lavori = new Map<string, Lavoro>()
 const annullabili: Gesto[] = []
+const rifacibili: Gesto[] = []          // i gesti annullati, per «↷ Ripeti» (Nico 21/12); un gesto nuovo li svuota
+/** La situazione attuale dei vertici che un gesto ha toccato (per tornare avanti o indietro). */
+const adesso = (g: Gesto): Gesto => ({ codice: g.codice, voci: g.voci.map(([z, t]) => [z, new Map([...t.keys()].map((c) => [c, [z.maglia.pos[3 * c], z.maglia.pos[3 * c + 1], z.maglia.pos[3 * c + 2]] as [number, number, number]]))]) })
 let inCorso: Lavoro | null = null
 
 /** Il codice del modello del tavolo a cui appartiene un oggetto colpito (il suo gruppo si chiama col codice). */
@@ -132,21 +139,48 @@ export function fineGesto () {
   for (const z of l.pezzi) { const t = z.maglia.finisci(); if (t) voci.push([z, t]) }
   for (const z of l.pezzi) if (voci.some(([p]) => p === z)) z.mesh.geometry.boundsTree?.refit()
   if (!voci.length) return
-  annullabili.push({ codice: l.codice, voci }); if (annullabili.length > 40) annullabili.shift()
-  daSalvare(l)
+  const g: Gesto = { codice: l.codice, voci, id: ++contaGesti }; g.dopo = adesso(g)
+  annullabili.push(g); if (annullabili.length > 40) annullabili.shift()
+  rifacibili.length = 0
+  daSalvare(l); quandoGesto(g.id!, l.codice)
 }
 export const gestoInCorso = () => !!inCorso
 
 /** Annulla l'ultimo gesto su un modello importato (true se c'era). */
 export function annullaModello (): boolean {
   const g = annullabili.pop(); if (!g) return false
+  rifacibili.push({ ...adesso(g), id: g.id, dopo: g.dopo }); metti(g); return true
+}
+/** Rifà l'ultimo gesto annullato su un modello importato (true se c'era). */
+export function ripetiModello (): boolean {
+  const g = rifacibili.pop(); if (!g) return false
+  annullabili.push({ ...adesso(g), id: g.id, dopo: g.dopo }); metti(g); return true
+}
+/**
+ * Toglie un gesto vecchio tenendo quelli dopo: a ogni punto toccato si toglie lo spostamento di quel gesto (dopo − prima).
+ * Se i gesti dopo toccano gli stessi punti il risultato è un'approssimazione: senza `forza` dà quanti sono (e non tocca
+ * niente), così la pagina avvisa. true = tolto.
+ */
+export function togliGesto (id: number, forza: boolean): number | true {
+  const i = annullabili.findIndex((g) => g.id === id); if (i < 0) return true
+  const g = annullabili[i], dopo = annullabili.slice(i + 1).filter((x) => x.codice === g.codice)
+  const tocca = (x: Gesto) => x.voci.some(([z, t]) => g.voci.some(([z2, t2]) => z === z2 && [...t.keys()].some((c) => t2.has(c))))
+  const n = dopo.filter(tocca).length
+  if (n && !forza) return n
+  const nuovo: Gesto = { codice: g.codice, voci: g.voci.map(([z, prima], k) => {
+    const fine = g.dopo!.voci[k][1], m = new Map<number, [number, number, number]>()
+    for (const [c, p] of prima) { const f = fine.get(c)!, o = 3 * c; m.set(c, [z.maglia.pos[o] - (f[0] - p[0]), z.maglia.pos[o + 1] - (f[1] - p[1]), z.maglia.pos[o + 2] - (f[2] - p[2])]) }
+    return [z, m]
+  }) }
+  annullabili.splice(i, 1); rifacibili.length = 0; metti(nuovo); return true
+}
+function metti (g: Gesto) {
   for (const [z, t] of g.voci) {
     for (const c of z.maglia.annulla(t)) z.sporchi.add(c)
     for (const c of z.maglia.ultimeNormali) z.sporchi.add(c)
     z.mesh.geometry.boundsTree?.refit()
   }
   const l = lavori.get(g.codice); if (l) { scriviSporchi(l); daSalvare(l) }
-  return true
 }
 /** C'è un gesto sui modelli da annullare? (Ctrl+Z annulla prima quelli, se sono gli ultimi fatti.) */
 export const ultimoFuModello = () => annullabili.length > 0 && ultimoTipo === 'modello'
@@ -161,7 +195,7 @@ export function collegaSalvataggio (tavolo: string, f: typeof quandoSalvato) { t
 export const nonSalvati = () => [...attese.keys()]
 function daSalvare (l: Lavoro) {
   segnaUltimo('modello'); quandoSalvato(l.codice, 'da salvare')
-  clearTimeout(attese.get(l.codice)); attese.set(l.codice, window.setTimeout(() => void salva(l.codice), 6000))
+  clearTimeout(attese.get(l.codice)); attese.set(l.codice, window.setTimeout(() => void salva(l.codice), 700))   // a ogni modifica, come gli altri banchi (Nico 21/12)
 }
 /** Salva subito il ritocco di un modello. */
 export async function salva (codice: string) {
@@ -175,4 +209,4 @@ export async function salva (codice: string) {
   } catch (e) { avvisa(`Il ritocco di ${codice} non si salva: ${(e as Error).message}`, true) }
 }
 /** Il modello è stato ricaricato o tolto: le sue maglie preparate non valgono più. */
-export function dimentica (codice: string) { lavori.delete(codice); for (let i = annullabili.length - 1; i >= 0; i--) if (annullabili[i].codice === codice) annullabili.splice(i, 1) }
+export function dimentica (codice: string) { lavori.delete(codice); for (const pila of [annullabili, rifacibili]) for (let i = pila.length - 1; i >= 0; i--) if (pila[i].codice === codice) pila.splice(i, 1) }

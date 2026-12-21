@@ -6,7 +6,7 @@ import { specchio } from '../motore/campo.ts'
 import { masseVicine } from '../motore/masse.ts'
 import { S, $, avvisa, trova } from './stato.ts'
 import { I, PENNELLI } from './strumenti.ts'
-import { oggettiTavolo } from './tavolo.ts'
+import { modelliTavolo, oggettiTavolo } from './tavolo.ts'
 import { aT, busto, colpo, ctr, cursore, daT, gruppo, normaleDati, pianoVista, rend, suPiano, cam } from './vista.ts'
 import { aggiungi, anteprima, conferma, inizia, ricalcola, segnaModifica } from './lavoro.ts'
 import { maniglie, muoviManiglia, scegli } from './masse.ts'
@@ -46,7 +46,7 @@ type Gesto =
   | { tipo: 'estrudi'; da: THREE.Vector3; sposta: number }
   | { tipo: 'stira'; base: THREE.Vector3; piano: THREE.Plane; v: V3 }
   | { tipo: 'maniglia-massa'; o: THREE.Object3D; piano: THREE.Plane; da: THREE.Vector3 }
-  | { tipo: 'freccia'; a: V3; an: V3; b?: V3 }
+  | { tipo: 'freccia'; a: V3; an: V3; b?: V3; masse?: string[] }
 let gesto: Gesto | null = null
 
 // ---------- zona dell'estrusore e punti di «Stira»
@@ -112,13 +112,16 @@ function dab (tr: Tratto, p: V3, n: V3, da?: V3) {
   aggiungiSu(tr, nuove)
 }
 
+/** Sui modelli del tavolo la puntina porta il codice e il nome del modello (non ci sono masse). */
+const nomeModello = (c: string) => { const m = modelliTavolo().find((x) => x.codice === c); return m ? `${c} ${m.nome}` : c }
+
 el.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return
   const prendi = (g: Gesto) => { gesto = g; ctr.enabled = false; el.setPointerCapture(e.pointerId) }
   if (S.attrezzo === 'scegli' && maniglie.children.length) { const h = colpo(e, maniglie.children); if (h) return prendi({ tipo: 'maniglia-massa', o: h.object, piano: pianoVista(h.object.position.clone()), da: h.object.position.clone() }) }
   if (S.attrezzo === 'zona' && frecciaZona) { const h = colpo(e, [frecciaZona]); if (h) { iniziaSu(); return prendi({ tipo: 'estrudi', da: h.point.clone(), sposta: 0 }) } }
   if (S.attrezzo === 'stira' && manigliaStira) { const h = colpo(e, [manigliaStira]); if (h) { iniziaSu(); return prendi({ tipo: 'stira', base: manigliaStira.position.clone(), piano: pianoVista(manigliaStira.position.clone()), v: [0, 0, 0] }) } }
-  let h = colpo(e)
+  let h = colpo(e), sulModello: string | undefined
   // i pennelli, l'estrusore e «Stira» lavorano anche sui modelli importati del tavolo, direttamente (Nico 21/12)
   const scolpisce = PENNELLI.includes(S.attrezzo) || S.attrezzo === 'zona' || S.attrezzo === 'stira'
   if (scolpisce) {
@@ -133,6 +136,9 @@ el.addEventListener('pointerdown', (e) => {
       if ((S.attrezzo === 'zona' || S.attrezzo === 'stira') && modello && (zona.length || puntiStira.length)) pulisciZone()
       modello = null
     }
+  }
+  if (S.attrezzo === 'punto' || S.attrezzo === 'freccia') {
+    const a = colpo(e, oggettiTavolo(), true); if (a && (!h || a.distance < h.distance)) { h = a; sulModello = modelloDi(a.object)?.name }
   }
   if (!h) {
     // con un pennello in mano la vista gira solo nel vuoto: sopra un modello (anche nella fessura fra due muscoli) no
@@ -152,8 +158,9 @@ el.addEventListener('pointerdown', (e) => {
   if (S.attrezzo === 'sezione' || S.attrezzo === 'riferimento') { gesto = { tipo: 'nulla' }; return }
   if (S.attrezzo === 'righello') { gesto = { tipo: 'misura', x: e.clientX, y: e.clientY, p }; return }
   if (S.attrezzo === 'stira') { gesto = { tipo: 'stira-punto', x: e.clientX, y: e.clientY, p, n }; return }
-  if (S.attrezzo === 'punto') { S.allegato = { punto: fisso(p), normale: fisso(n, 3), masse: masseVicine(S.ric.masse, p, 0.008, S.ric.simmetrica !== false) }; mostraAllegato(); disegnaSegni(); $('#testo').focus(); return }
-  if (S.attrezzo === 'freccia') return prendi({ tipo: 'freccia', a: fisso(p), an: fisso(n, 3) })
+  const vicine = () => sulModello ? [nomeModello(sulModello)] : masseVicine(S.ric.masse, p, 0.008, S.ric.simmetrica !== false)
+  if (S.attrezzo === 'punto') { S.allegato = { punto: fisso(p), normale: fisso(n, 3), masse: vicine() }; mostraAllegato(); disegnaSegni(); $('#testo').focus(); return }
+  if (S.attrezzo === 'freccia') return prendi({ tipo: 'freccia', a: fisso(p), an: fisso(n, 3), masse: sulModello ? vicine() : undefined })
   if (S.attrezzo === 'zona') { if (!zona.length) zonaG.clear(); aggiungiZona(p, n); return prendi({ tipo: 'zona' }) }
   if (!PENNELLI.includes(S.attrezzo)) return
   const tr: Tratto = []
@@ -191,7 +198,7 @@ let ultimoSugg = ''
 function suggerisci (t: string) { if (t === ultimoSugg) return; ultimoSugg = t; const s = $('#suggerimento'); s.textContent = t; s.hidden = !t }
 
 el.addEventListener('pointermove', (e) => {
-  const g = gesto, h = !g ? colpo(e) : g.tipo === 'pennello' || g.tipo === 'zona' ? colpoSu(e) : g.tipo === 'freccia' ? colpo(e) : undefined
+  const g = gesto, h = !g ? colpo(e) : g.tipo === 'pennello' || g.tipo === 'zona' ? colpoSu(e) : g.tipo === 'freccia' ? (colpo(e) ?? colpo(e, oggettiTavolo(), true)) : undefined
   if ((PENNELLI.includes(S.attrezzo) || S.attrezzo === 'zona') && h) {
     const r = I().raggio / 100 * (S.attrezzo === 'zona' ? 0.55 : 1); cursore.visible = true; cursore.position.copy(h.point); cursore.scale.setScalar(r); cursore.lookAt(h.point.clone().add(h.face!.normal))
     tinta(true)
@@ -233,7 +240,7 @@ function fine (e: PointerEvent) {
   const g = gesto; if (!g) return; gesto = null; ctr.enabled = true
   const fermo = 'x' in g && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5
   if (g.tipo === 'clic' && fermo) { const ids = masseVicine(S.ric.masse, g.p, 0.006, S.ric.simmetrica !== false); scegli(ids[0] ?? null) }
-  if (g.tipo === 'freccia' && g.b) { S.allegato = { freccia: [g.a, g.b], normale: g.an, masse: masseVicine(S.ric.masse, g.a, 0.008, S.ric.simmetrica !== false) }; mostraAllegato(); disegnaSegni(); $('#testo').focus() }
+  if (g.tipo === 'freccia' && g.b) { S.allegato = { freccia: [g.a, g.b], normale: g.an, masse: g.masse ?? masseVicine(S.ric.masse, g.a, 0.008, S.ric.simmetrica !== false) }; mostraAllegato(); disegnaSegni(); $('#testo').focus() }
   if (g.tipo === 'zona' && zona.length) piazzaFreccia()
   if (g.tipo === 'estrudi') {
     if (Math.abs(g.sposta) > 0.0005) { const tr = estrusione(g.sposta), n = frecciaZona!.userData.n as V3; confermaSu(tr, I('zona').simm); frecciaZona!.userData.base = frecciaZona!.position.clone(); zona = zona.map((q) => q.map((v, i) => (i < 3 ? v + n[i] * g.sposta : v))) } else confermaSu([], I('zona').simm)

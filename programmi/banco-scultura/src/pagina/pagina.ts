@@ -8,16 +8,17 @@ import { azione, chiama } from './chiamate.ts'
 import { I, imp, pannello, suImpostazioni } from './strumenti.ts'
 import { aggiornaFantasma, aggiornaTitolo, applica, apriVersione, dopoRete, ricalcola, suModifica, traduci } from './lavoro.ts'
 import { disegnaManiglie, elencoMasse, schedaMassa, suParla } from './masse.ts'
-import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
+import { chatDelTavolo, collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import * as THREE from 'three'
 import { busto, colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
-import { annullaPasso, riprendi, scarta } from './bozza.ts'
-import { annullaModello, nonSalvati, ultimoFuModello } from './maglia.ts'
-import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
+import { annullaPasso, collegaPassi, ripetiPasso, riprendi, scarta } from './bozza.ts'
+import { annullaModello, collegaGesti, nonSalvati, ripetiModello, togliGesto, ultimoFuModello } from './maglia.ts'
+import { collegaCronologia, nuovaAzione, prossimaDaRipetere, segnaAnnullata, segnaRifatta, ultimaFatta } from './cronologia.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, modelliTavolo, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -108,14 +109,30 @@ $('#salva').addEventListener('click', async () => { if (!S.codice) { avvisa('Nes
 collegaChat((n) => apri(S.codice, n), async () => !S.modificata || !!(await salvaVersione('nico', descriviModifiche())))
 $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
-function annulla () {
-  if (ultimoFuModello() && annullaModello()) { avvisa('Annullato l\'ultimo gesto sul modello'); return }
+// annullare e ripetere seguono la cronologia (cronologia.ts): l'ultima voce dice se tocca al modello o alla scultura
+function annulla (zitto = false): boolean {
+  const u = ultimaFatta()
+  if ((u ? u.tipo === 'modello' : ultimoFuModello()) && annullaModello()) { segnaAnnullata(); if (!zitto) avvisa('Annullato l\'ultimo gesto sul modello'); return true }
   const v = S.versioni[S.att]
-  if (!v) { avvisa('Niente da annullare'); return }
-  if (annullaPasso()) { void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
+  if (!v) { if (!zitto) avvisa('Niente da annullare'); return false }
+  if (annullaPasso()) { if (u?.tipo === 'scultura') segnaAnnullata(); void ricalcola(); dopoApertura(); if (!zitto) avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return true }
+  if (zitto) return false
   if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
+  return false
 }
-$('#annulla').addEventListener('click', annulla)
+$('#annulla').addEventListener('click', () => annulla())
+function ripeti (zitto = false): boolean {
+  const p = prossimaDaRipetere()
+  if (p?.tipo === 'modello' && ripetiModello()) { segnaRifatta(); if (!zitto) avvisa('Rifatto il gesto sul modello'); return true }
+  if (p?.tipo === 'scultura' && ripetiPasso()) { segnaRifatta(); void ricalcola(); dopoApertura(); if (!zitto) avvisa('Rifatta la modifica'); return true }
+  if (!zitto) avvisa('Niente da ripetere'); return false
+}
+const nomeAttrezzo = () => document.querySelector(`#attrezzi button[data-t="${S.attrezzo}"]`)?.textContent ?? S.attrezzo
+const nomeModello = (c: string) => modelliTavolo().find((m) => m.codice === c)?.nome ?? c
+collegaGesti((id, codice) => nuovaAzione('modello', S.attrezzo, `${nomeAttrezzo()} · ${nomeModello(codice)}`, id))
+collegaPassi(() => nuovaAzione('scultura', S.attrezzo, `${nomeAttrezzo()} · scultura`))
+collegaCronologia({ annulla: () => annulla(true), ripeti: () => ripeti(true), togli: (g, forza) => { const r = togliGesto(g, forza); if (r !== true) avvisa(`Le ${r} azioni dopo toccano gli stessi punti: se la togli lo stesso il risultato è approssimato. Clic di nuovo sulla ✕ gialla per toglierla.`, true); return r } })
+$('#ripeti').addEventListener('click', () => ripeti())
 
 $('#traduci').addEventListener('click', async () => {
   if (!S.tratti.length) { avvisa('Non ci sono ritocchi da trasformare'); return }
@@ -131,14 +148,18 @@ $('#traduci').addEventListener('click', async () => {
 // ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il tavolo, Ctrl+N scheda nuova
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('textarea,input,select')) return
+  if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); ripeti(); return }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); annulla(); return }
+  // Ctrl+A fuori dai campi selezionava tutta l'interfaccia (Nico 21/12): qui non serve
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !(e.target as HTMLElement).closest('input, textarea')) { e.preventDefault(); return }
   if ((e.key === '[' || e.key === ']') && 'raggio' in I()) { const v = I(); v.raggio = Math.max(0.5, Math.min(10, v.raggio + (e.key === ']' ? 0.5 : -0.5))); usa(S.attrezzo); return }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); void chiama(() => window.scultura.nuovaFinestra()); return }
   if (e.key.toLowerCase() === 'f' && !e.ctrlKey) inquadraTutto()
 })
 
 // ---------- chiudere la scheda con lavoro non salvato: il programma chiede prima (beforeunload)
-addEventListener('beforeunload', (e) => { if (S.modificata || nonSalvati().length) e.preventDefault() })
+// la bozza della scultura è già sul disco (bozza.json): chiede solo se un ritocco sta ancora per essere scritto
+addEventListener('beforeunload', (e) => { if (nonSalvati().length) e.preventDefault() })
 
 // ---------- la porta di Claude: quando Claude cambia qualcosa da fuori, la finestra si rilegge; per le foto si gira
 window.scultura.suEvento(async (x) => {
@@ -155,7 +176,7 @@ function senzaScultura () {
   S.codice = ''; S.versioni = []; S.att = 0; S.tratti = []; S.modificata = false; S.scelta = null; S.chat = []
   S.ric = { formato: 'scultura-ricetta/1', nome: '', griglia: { lo: [-0.1, -0.1, 0], n: [3, 3, 3], passo: 0.1 }, base: [], masse: [] }
   busto.geometry.dispose(); busto.geometry = new THREE.BufferGeometry(); busto.visible = false; S.rete = null
-  elencoMasse(); elencoVersioni(); elencoSculture(); disegnaChat(); disegnaSegni(); $('#chi').textContent = 'Nessuna scultura aperta'
+  elencoMasse(); elencoVersioni(); elencoSculture(); disegnaChat(); disegnaSegni(); void chatDelTavolo(); $('#chi').textContent = 'Nessuna scultura aperta'
 }
 async function archivia () {
   if (!S.codice) return
