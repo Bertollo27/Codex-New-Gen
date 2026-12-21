@@ -130,9 +130,9 @@ function ripeti (zitto = false): boolean {
 }
 const nomeAttrezzo = () => document.querySelector(`#attrezzi button[data-t="${S.attrezzo}"]`)?.textContent ?? S.attrezzo
 const nomeModello = (c: string) => modelliTavolo().find((m) => m.codice === c)?.nome ?? c
-collegaGesti((id, codice) => nuovaAzione('modello', S.attrezzo, `${nomeAttrezzo()} · ${nomeModello(codice)}`, id))
+collegaGesti((id, codice, tocca) => nuovaAzione('modello', S.attrezzo, `${nomeAttrezzo()} · ${nomeModello(codice)}`, id, tocca))
 collegaPassi(() => nuovaAzione('scultura', S.attrezzo, `${nomeAttrezzo()} · scultura`))
-collegaCronologia({ annulla: () => annulla(true), ripeti: () => ripeti(true), togli: (g, forza) => { const r = togliGesto(g, forza); if (r !== true) avvisa(`Le ${r} azioni dopo toccano gli stessi punti: se la togli lo stesso il risultato è approssimato. Clic di nuovo sulla ✕ gialla per toglierla.`, true); return r } })
+collegaCronologia({ annulla: () => annulla(true), ripeti: () => ripeti(true), togli: (g) => togliGesto(g, true) === true })
 $('#ripeti').addEventListener('click', () => ripeti())
 
 $('#traduci').addEventListener('click', async () => {

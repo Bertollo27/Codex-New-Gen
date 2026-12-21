@@ -11,7 +11,7 @@
 | Prove | a mano nel browser (Playwright con un ponte finto) il 21/12: busto, scelta massa, gonfia, tira, salva, chat con proposta, versione prima, sezione |
 | Limiti noti | la finestra Electron vera va provata sul pc2; l'immagine di riferimento non si salva fra un'apertura e l'altra |
 
-## Cronologia delle azioni (0.8.8, Nico 21/12)
+## Cronologia delle azioni (0.8.8, Nico 21/12; dalla 0.8.10 la classe sta nella base comune)
 
 Sotto gli attrezzi: le ultime azioni (10, impostazione `scultura.cronologia` in localStorage, da 3 a 30). Clic su una
 voce = annulla o ripete fino a subito dopo quell'azione. «✕» su un gesto fatto sui modelli = lo toglie da solo, le
