@@ -57,9 +57,13 @@ export function colora (vediGruppi: boolean) {
 
 // ---------- puntare il modello
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2()
-export function colpo (e: PointerEvent | MouseEvent, oggetti: THREE.Object3D[] = [busto]) {
+export function colpo (e: PointerEvent | MouseEvent, oggetti: THREE.Object3D[] = [busto], dentro = false) {
   const r = rend.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1)
-  ray.setFromCamera(mouse, cam); return ray.intersectObjects(oggetti.filter((o) => o.visible), false)[0] // una scultura spenta non si tocca
+  ray.setFromCamera(mouse, cam); return ray.intersectObjects(oggetti.filter((o) => o.visible), dentro).find((h) => visibileTutto(h.object)) // una scultura spenta non si tocca; dentro = anche i figli (la fila dei modelli)
+}
+function visibileTutto (o: THREE.Object3D | null): boolean {
+  for (; o; o = o.parent) if (!o.visible) return false
+  return true
 }
 export const normaleDati = (h: THREE.Intersection) => daT(h.face!.normal.clone().transformDirection(busto.matrixWorld))
 export function pianoVista (punto: THREE.Vector3) { const n = new THREE.Vector3(); cam.getWorldDirection(n); return new THREE.Plane().setFromNormalAndCoplanarPoint(n, punto) }

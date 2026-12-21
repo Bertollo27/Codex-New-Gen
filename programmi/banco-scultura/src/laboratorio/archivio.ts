@@ -1,7 +1,7 @@
 // L'ARCHIVIO DELLE SCULTURE: ogni scultura ha un codice fisso SCU-nnnn e una cartella sua, con le versioni (una per
 // file, mai riscritte: «annullata» è solo un segno) e la chat con lo scultore. Scritture atomiche della base comune.
 //   <dati>/sculture/SCU-0001/{scultura.json, versioni/v1.json…, chat.json}   <dati>/registro.jsonl
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { aggiungiRiga, leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import type { Autore, Messaggio, Ricetta, Scultura, Tratto, Versione } from '../forme/ricetta.ts'
@@ -48,6 +48,21 @@ export function versione (ctx: Contesto, codice: string, n: number): Versione {
 export function chat (ctx: Contesto, codice: string): Messaggio[] {
   scultura(ctx, codice)
   return existsSync(fileChat(ctx, codice)) ? leggiJson<Messaggio[]>(fileChat(ctx, codice), 'BS-0008', `Chat di ${codice}`) : []
+}
+
+/** L'argilla di una scultura nata da un modello importato: si scrive una volta, con la scultura, e non cambia più. */
+export function scriviVolume (ctx: Contesto, codice: string, file: string, byte: Uint8Array) {
+  scultura(ctx, codice)
+  if (!/^[a-z0-9-]{1,40}\.bin$/.test(file)) throw new ErroreComune('Nome del volume non valido', 'BS-0001')
+  const f = join(cartella(ctx, codice), file)
+  if (existsSync(f)) throw new ErroreComune(`Il volume ${file} di ${codice} c'è già e non si riscrive`, 'BS-0016')
+  writeFileSync(f + '.tmp', byte); renameSync(f + '.tmp', f)
+}
+export function leggiVolume (ctx: Contesto, codice: string, file: string): Uint8Array {
+  scultura(ctx, codice)
+  const f = join(cartella(ctx, codice), file)
+  if (!/^[a-z0-9-]{1,40}\.bin$/.test(file) || !existsSync(f)) throw new ErroreComune(`Volume ${file} di ${codice} non trovato`, 'BS-0016')
+  return new Uint8Array(readFileSync(f))
 }
 
 /** Tutto ciò che serve alla pagina per aprire una scultura. */

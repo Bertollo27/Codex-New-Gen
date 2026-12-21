@@ -30,6 +30,8 @@ export function ricetta (x: unknown): Ricetta {
   if (typeof r.nome !== 'string' || !r.nome.trim() || r.nome.length > 120) throw new ErroreComune('Ricetta senza nome', 'BS-0001')
   const g = r.griglia
   if (!g || !v3(g.lo) || !Array.isArray(g.n) || g.n.length !== 3 || !num(g.passo, 0.001, 0.1)) throw new ErroreComune('Griglia mancante o non valida', 'BS-0002')
+  if (r.simmetrica != null && typeof r.simmetrica !== 'boolean') throw new ErroreComune('«simmetrica» non valido', 'BS-0001')
+  if (r.volume != null && (typeof r.volume !== 'object' || typeof r.volume.file !== 'string' || !/^[a-z0-9-]{1,40}\.bin$/.test(r.volume.file))) throw new ErroreComune('Volume non valido', 'BS-0001')
   if (r.raccordo != null && !num(r.raccordo, 0, 0.2)) throw new ErroreComune('Raccordo fuori misura', 'BS-0001')
   if (r.argilla != null && (!num(r.argilla.passate, 0, 10) || !num(r.argilla.forza, 0, 1))) throw new ErroreComune('Passata d\'amalgama non valida', 'BS-0001')
   if (r.tagli != null && (!Array.isArray(r.tagli) || !r.tagli.every((t) => (t.tipo === 'sotto' || t.tipo === 'sopra') && num(t.z) && (t.oltreX == null || num(t.oltreX))))) throw new ErroreComune('Tagli non validi', 'BS-0001')

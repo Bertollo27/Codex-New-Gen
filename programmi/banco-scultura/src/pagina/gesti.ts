@@ -6,6 +6,7 @@ import { specchio } from '../motore/campo.ts'
 import { masseVicine } from '../motore/masse.ts'
 import { S, $, avvisa, trova } from './stato.ts'
 import { I, PENNELLI } from './strumenti.ts'
+import { oggettiTavolo } from './tavolo.ts'
 import { aT, colpo, ctr, cursore, daT, gruppo, normaleDati, pianoVista, rend, suPiano, cam } from './vista.ts'
 import { aggiungi, anteprima, conferma, inizia, ricalcola, segnaModifica } from './lavoro.ts'
 import { maniglie, muoviManiglia, scegli } from './masse.ts'
@@ -104,7 +105,7 @@ el.addEventListener('pointerdown', (e) => {
   if (S.attrezzo === 'sezione' || S.attrezzo === 'riferimento') { gesto = { tipo: 'nulla' }; return }
   if (S.attrezzo === 'righello') { gesto = { tipo: 'misura', x: e.clientX, y: e.clientY, p }; return }
   if (S.attrezzo === 'stira') { gesto = { tipo: 'stira-punto', x: e.clientX, y: e.clientY, p, n }; return }
-  if (S.attrezzo === 'punto') { S.allegato = { punto: fisso(p), normale: fisso(n, 3), masse: masseVicine(S.ric.masse, p) }; mostraAllegato(); disegnaSegni(); $('#testo').focus(); return }
+  if (S.attrezzo === 'punto') { S.allegato = { punto: fisso(p), normale: fisso(n, 3), masse: masseVicine(S.ric.masse, p, 0.008, S.ric.simmetrica !== false) }; mostraAllegato(); disegnaSegni(); $('#testo').focus(); return }
   if (S.attrezzo === 'freccia') return prendi({ tipo: 'freccia', a: fisso(p), an: fisso(n, 3) })
   if (S.attrezzo === 'zona') { if (!zona.length) zonaG.clear(); aggiungiZona(p, n); return prendi({ tipo: 'zona' }) }
   if (!PENNELLI.includes(S.attrezzo)) return
@@ -116,10 +117,23 @@ el.addEventListener('pointerdown', (e) => {
   S.tratti.push(tr); segnaModifica(); prendi({ tipo: 'pennello', tr, ultimo: p }); dab(tr, p, n)
 })
 
+/** Il cursore d'oro sulla scultura, grigio dove il pennello non lavora. */
+function tinta (attivo: boolean) { (cursore.material as THREE.MeshBasicMaterial).color.set(attivo ? '#d6a64a' : '#8a8f99'); if (attivo) suggerisci('') }
+let ultimoSugg = ''
+function suggerisci (t: string) { if (t === ultimoSugg) return; ultimoSugg = t; const s = $('#suggerimento'); s.textContent = t; s.hidden = !t }
+
 el.addEventListener('pointermove', (e) => {
   const g = gesto, h = !g || g.tipo === 'pennello' || g.tipo === 'zona' || g.tipo === 'freccia' ? colpo(e) : undefined
   if ((PENNELLI.includes(S.attrezzo) || S.attrezzo === 'zona') && h) {
     const r = I().raggio / 100 * (S.attrezzo === 'zona' ? 0.55 : 1); cursore.visible = true; cursore.position.copy(h.point); cursore.scale.setScalar(r); cursore.lookAt(h.point.clone().add(h.face!.normal))
+    tinta(true)
+  } else if ((PENNELLI.includes(S.attrezzo) || S.attrezzo === 'zona') && !g) {
+    // fuori dalla scultura il pennello si vede lo stesso (regola di Nico 21/12): grigio, sul modello che non si scolpisce
+    // o nel vuoto alla distanza del centro della vista
+    const r = I().raggio / 100 * (S.attrezzo === 'zona' ? 0.55 : 1), a = colpo(e, oggettiTavolo(), true)
+    const p = a ? a.point : suPiano(e, pianoVista(ctr.target.clone()))
+    if (p) { cursore.visible = true; cursore.position.copy(p); cursore.scale.setScalar(r); cursore.lookAt(a?.face ? p.clone().add(a.face.normal.clone().transformDirection(a.object.matrixWorld)) : cam.position); tinta(false) } else cursore.visible = false
+    suggerisci(a ? 'Questo modello non si scolpisce: premi «Scolpisci» accanto al suo nome per farne argilla.' : '')
   } else cursore.visible = false
   if (!g) return
   if (g.tipo === 'pennello' && h) {
@@ -149,8 +163,8 @@ el.addEventListener('pointermove', (e) => {
 function fine (e: PointerEvent) {
   const g = gesto; if (!g) return; gesto = null; ctr.enabled = true
   const fermo = 'x' in g && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5
-  if (g.tipo === 'clic' && fermo) { const ids = masseVicine(S.ric.masse, g.p, 0.006); scegli(ids[0] ?? null) }
-  if (g.tipo === 'freccia' && g.b) { S.allegato = { freccia: [g.a, g.b], normale: g.an, masse: masseVicine(S.ric.masse, g.a) }; mostraAllegato(); disegnaSegni(); $('#testo').focus() }
+  if (g.tipo === 'clic' && fermo) { const ids = masseVicine(S.ric.masse, g.p, 0.006, S.ric.simmetrica !== false); scegli(ids[0] ?? null) }
+  if (g.tipo === 'freccia' && g.b) { S.allegato = { freccia: [g.a, g.b], normale: g.an, masse: masseVicine(S.ric.masse, g.a, 0.008, S.ric.simmetrica !== false) }; mostraAllegato(); disegnaSegni(); $('#testo').focus() }
   if (g.tipo === 'zona' && zona.length) piazzaFreccia()
   if (g.tipo === 'estrudi') {
     if (Math.abs(g.sposta) > 0.0005) { const tr = estrusione(g.sposta), n = frecciaZona!.userData.n as V3; conferma(tr); frecciaZona!.userData.base = frecciaZona!.position.clone(); zona = zona.map((q) => q.map((v, i) => (i < 3 ? v + n[i] * g.sposta : v))) } else conferma([])
@@ -167,5 +181,5 @@ function fine (e: PointerEvent) {
   if (g.tipo === 'pennello' && !g.tr.length) S.tratti.splice(S.tratti.indexOf(g.tr), 1)
 }
 el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine)
-el.addEventListener('pointerleave', () => { cursore.visible = false })
+el.addEventListener('pointerleave', () => { cursore.visible = false; suggerisci('') })
 el.addEventListener('dblclick', () => { if (S.attrezzo === 'zona' || S.attrezzo === 'stira') pulisciZone() })

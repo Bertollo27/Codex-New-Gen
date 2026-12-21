@@ -19,6 +19,7 @@ export const CODICI_SCULTURA = {
   'BS-0013': 'Comando della porta di Claude illeggibile o sconosciuto',
   'BS-0014': 'Script sconosciuto, descritto male o con argomenti non validi',
   'BS-0015': 'Manca il programma (Python o Blender) che serve allo script',
+  'BS-0016': 'Argilla da modello importato (volume) mancante, non valida o non ancora usabile qui',
 } as const
 
 export type CodiceScultura = keyof typeof CODICI_SCULTURA

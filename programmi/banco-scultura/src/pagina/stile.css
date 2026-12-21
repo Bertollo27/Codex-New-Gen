@@ -103,3 +103,7 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #studio .file{margin:2px 0 0 10px}#studio .file summary{font-size:12px;color:var(--tenue);cursor:pointer}#studio .file button{display:block;margin:3px 0;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tavolo input[type=checkbox]{flex:none}
 #sx h2 select{float:right;max-width:150px;min-height:24px;padding:1px 4px;font-size:12px;margin-top:-3px}
+#cNuovo{margin-top:8px}#cNuovo>summary{font-size:13px;color:var(--tenue);font-weight:600;cursor:pointer}
+#fNuovo{display:grid;gap:6px;margin:6px 0}#fNuovo label{display:grid;gap:2px;font-size:13px;color:var(--tenue)}
+#fNuovo input,#fNuovo select{background:#2a2f39;color:var(--testo);border:1px solid var(--linea);border-radius:6px;padding:4px 6px;font:inherit}
+#suggerimento{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(29,32,39,.95);border:1px solid var(--linea);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--tenue);pointer-events:none}

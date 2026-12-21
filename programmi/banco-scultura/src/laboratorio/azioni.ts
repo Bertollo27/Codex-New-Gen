@@ -7,6 +7,8 @@ import * as K from './controlli.ts'
 import { ErroreComune } from './errori.ts'
 import { rispondi } from './regole.ts'
 import * as T from './tavolo.ts'
+import * as M from './modelli.ts'
+import { grigliaPer } from '../motore/griglia.ts'
 
 const codice = (d: Dati) => testo(d, 'codice', A.CODICE_SCULTURA)
 const intero = (d: Dati, k: string) => { const v = d[k]; if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) throw new ErroreComune(`«${k}» non valido`, 'BC-0001'); return v }
@@ -63,6 +65,24 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
     const lista = Array.isArray(d.lista) ? d.lista.filter((y): y is string => typeof y === 'string').slice(0, 60) : undefined
     return A.scrivi(ctx, codice(d), { chi, testo: testo(d, 'testo'), ...(lista ? { lista } : {}), ...(d.versione != null ? { versione: intero(d, 'versione') } : {}) })
   },
+  // ---------- modelli nuovi: un blocco da scolpire, l'argilla da un modello importato, la fusione di due sculture
+  'scultura.nuovoModello': (ctx, x) => {
+    const d = oggetto(x, 'scultura.nuovoModello'), nome = testo(d, 'nome').trim().slice(0, 120)
+    if (typeof d.altezza !== 'number') throw new ErroreComune('Altezza mancante', 'BC-0001')
+    return A.nuova(ctx, M.ricettaNuova(nome, d.altezza, d.simmetrica !== false, d.forma === 'sfera' ? 'sfera' : 'blocco'))
+  },
+  'scultura.daModello': (ctx, x) => {
+    const d = oggetto(x, 'scultura.daModello'), nome = testo(d, 'nome').trim().slice(0, 120)
+    const lo = v3(d.lo), hi = v3(d.hi), byte = d.volume
+    if (!lo || !hi || !(byte instanceof Uint8Array)) throw new ErroreComune('Scatola o volume mancanti', 'BS-0016')
+    const g = grigliaPer(lo, hi, typeof d.passo === 'number' ? Math.max(0.003, Math.min(0.05, d.passo)) : 0.005)
+    if (byte.length !== g.n[0] * g.n[1] * g.n[2] * 2) throw new ErroreComune('Il volume non è della misura della griglia', 'BS-0016')
+    const r = K.ricetta({ formato: 'scultura-ricetta/1', nome, simmetrica: false, griglia: g, volume: { file: 'volume.bin', ...(typeof d.da === 'string' ? { da: d.da.slice(0, 300) } : {}) }, raccordo: 0.01, base: [], masse: [] })
+    const s = A.nuova(ctx, r); A.scriviVolume(ctx, s.codice, 'volume.bin', byte); return s
+  },
+  'scultura.volume': (ctx, x) => { const d = oggetto(x, 'scultura.volume'); return A.leggiVolume(ctx, codice(d), testo(d, 'file')) },
+  'scultura.fondi': (ctx, x) => { const d = oggetto(x, 'scultura.fondi'); return M.fondi(ctx, codice(d), testo(d, 'altra', A.CODICE_SCULTURA)) },
+  'tavolo.pezzi': (ctx, x) => { const d = oggetto(x, 'tavolo.pezzi'); return T.pezzi(ctx, d.tavolo, d.pezzi) },
   // ---------- il tavolo dei modelli da guardare accanto alla scultura
   'tavolo.elenco': (ctx) => T.tavoli(ctx),
   'tavolo.riassunto': (ctx) => T.riassunto(ctx),

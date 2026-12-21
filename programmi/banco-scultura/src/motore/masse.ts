@@ -60,8 +60,9 @@ export function indiceMasse (masse: Massa[]) {
 export type IndiceMasse = ReturnType<typeof indiceMasse>
 
 /** La massa (indice) a cui appartiene un punto: la più vicina entro «entro» metri, altrimenti −1 (volumi di base). */
-export function massaDi (ind: IndiceMasse, x: number, y: number, z: number, entro = 0.006): number {
-  x = Math.abs(x); let best = -1, bd = entro
+export function massaDi (ind: IndiceMasse, x: number, y: number, z: number, entro = 0.006, simmetrica = true): number {
+  if (simmetrica) x = Math.abs(x)
+  let best = -1, bd = entro
   for (let i = 0; i < ind.length; i++) {
     const s = ind[i]; if (s.m.spenta) continue
     if (x < s.lo[0] || x > s.hi[0] || y < s.lo[1] || y > s.hi[1] || z < s.lo[2] || z > s.hi[2]) continue
@@ -71,8 +72,8 @@ export function massaDi (ind: IndiceMasse, x: number, y: number, z: number, entr
 }
 
 /** Fino a tre masse vicine a un punto, dalla più vicina (per la chat: «di quale muscolo parli»). */
-export function masseVicine (masse: Massa[], p: V3, entro = 0.008): string[] {
-  const x = Math.abs(p[0]), out: [number, string][] = []
+export function masseVicine (masse: Massa[], p: V3, entro = 0.008, simmetrica = true): string[] {
+  const x = simmetrica ? Math.abs(p[0]) : p[0], out: [number, string][] = []
   for (const m of masse) { if (m.spenta) continue; const d = dist(prepara(m), x, p[1], p[2]); if (d < entro) out.push([d, m.id]) }
   return out.sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1])
 }
