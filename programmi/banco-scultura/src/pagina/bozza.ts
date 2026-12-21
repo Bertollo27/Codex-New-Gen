@@ -65,6 +65,11 @@ export async function riprendi (): Promise<Bozza | null> {
 /** Nico lascia le modifiche: la bozza si mette da parte (resta come bozza.scartata.json). */
 export async function scarta () { if (S.codice) await azione('scultura.scartaBozza', { codice: S.codice }); storico = []; firmaSalvata = firma(); salvataAlle = ''; segnale() }
 
+/** La bozza ha modifiche non ancora copiate sul disco? (per l'avviso di chiusura della base comune) */
+export const bozzaDaScrivere = () => !!S.codice && S.modificata && firma() !== firmaSalvata
+/** Copia subito la bozza sul disco. */
+export async function salvaBozzaOra () { await salva() }
+
 async function salva () {
   if (inVolo || !S.codice || !S.modificata || !S.ric) return
   const f = firma(); if (f === firmaSalvata) return

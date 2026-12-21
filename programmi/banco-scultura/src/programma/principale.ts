@@ -14,6 +14,8 @@ import { CODICE_TAVOLO, FORMATI, aggiungiStudio, aperti, leggi as leggiTavolo, n
 import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
 import { conBlender } from '../laboratorio/convertitore.ts'
 import { avviaPorta } from './lavoro-diretto.ts'
+import { avviaCopieDatate } from '../../../comune/src/copie.ts'
+import { registra } from '../laboratorio/archivio.ts'
 
 const ICONA = join(import.meta.dirname, 'icona.png')
 const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents')) }
@@ -83,7 +85,7 @@ function finestra (tavolo: string, nome?: string): Promise<Electron.WebContents>
     ricorda: (aa, d) => { ricordaAperti(ctx, aa, d); ricordaUltimo(ctx, d) },
     nuova: () => nuovoTavolo(ctx).codice,
     rinomina: (t, n) => { nomina(ctx, t, n) },
-    allaChiusura: () => app.quit(),
+    allaChiusura: () => void esci(),
   })
   const r = schede.apri(tavolo)
   if (nome !== undefined) schede.aggiorna()
@@ -94,6 +96,7 @@ function finestra (tavolo: string, nome?: string): Promise<Electron.WebContents>
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12, base comune), poi le finestre
 app.whenReady().then(async () => {
   if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di scultura', COLORI_BANCHI['banco-scultura'], ICONA)) return
+  copie = avviaCopieDatate(ctx.dati, { escludi: ['porta'] }, (riga) => { try { registra(ctx, 'copie', { riga }) } catch { /* il registro non ferma la copia */ } })
   // si riaprono le schede dell'ultima volta, con davanti quella che era davanti
   const a = aperti(ctx)
   if (!a.aperti.length) void finestra(nuovoTavolo(ctx).codice)
@@ -113,4 +116,12 @@ app.whenReady().then(async () => {
     dopoCambio: () => schede?.aggiorna(),
   })
 })
-app.on('window-all-closed', () => app.quit())
+// copie datate dei dati (Nico 22/12, base comune): una ogni ora e una alla chiusura; la porta di Claude resta fuori
+let copie: ReturnType<typeof avviaCopieDatate> | null = null
+let uscendo = false
+/** L'unica uscita del programma: aspetta la copia di chiusura (anche quando si chiude l'ultima finestra). */
+async function esci () {
+  if (uscendo) return; uscendo = true
+  try { await copie?.allaChiusura() } finally { app.exit(0) }
+}
+app.on('window-all-closed', () => void esci())
