@@ -9,6 +9,7 @@ const { _electron } = require('playwright')
   await app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [f] }) }, file)
   const out = {}
   let t0 = Date.now(); await w.click('#bApri'); await w.waitForFunction(() => /triangoli/.test(document.getElementById('titolo').textContent), null, { timeout: 300000 })
+  await w.click('[data-fase="colore"]')
   await w.waitForFunction(() => document.getElementById('attesa').hidden && !/Preparo/.test(document.getElementById('infoColore').textContent), null, { timeout: 300000 })
   out.apriEColori = Date.now() - t0; out.titolo = await w.textContent('#titolo')
   const box = await w.locator('#vista > canvas').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height * 0.45
@@ -25,7 +26,7 @@ const { _electron } = require('playwright')
   await w.screenshot({ path: dati + '/../colore.png' })
   await w.click('#zone li button[title^="Fa sparire"]'); await w.waitForTimeout(1200); await w.screenshot({ path: dati + '/../nascosta.png' })
   await w.click('[data-fase="punti"]'); out.puntiVisibile = await w.isVisible('#bScheletro'); await w.click('[data-fase="colore"]')
-  t0 = Date.now(); await w.click('#elenco li'); await w.waitForFunction(() => document.querySelectorAll('#zone li button').length > 0 && document.getElementById('attesa').hidden, null, { timeout: 300000 }); out.riapri = Date.now() - t0
+  t0 = Date.now(); await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForFunction(() => document.querySelectorAll('#zone li button').length > 0 && document.getElementById('attesa').hidden, null, { timeout: 300000 }); out.riapri = Date.now() - t0
   out.zoneRiaperte = await w.textContent('#zone')
   out.info = info; out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
 })().catch(e => { console.error(e); process.exit(1) })

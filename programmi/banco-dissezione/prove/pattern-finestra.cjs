@@ -27,7 +27,7 @@ const { _electron } = require('playwright')
   }
   await w.waitForTimeout(800); out.dopoDividi = (await w.$$('#famiglie li')).length; out.avviso = await w.textContent('#avviso')
   await w.screenshot({ path: dati + '-dopo.png' })
-  t0 = Date.now(); await w.click('#elenco li'); await w.waitForFunction(() => document.querySelectorAll('#famiglie li').length > 0 && document.getElementById('attesa').hidden, null, { timeout: 300000 }); out.riapri = Date.now() - t0
+  t0 = Date.now(); await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForFunction(() => document.querySelectorAll('#famiglie li').length > 0 && document.getElementById('attesa').hidden, null, { timeout: 300000 }); out.riapri = Date.now() - t0
   out.famiglieRiaperte = (await w.$$('#famiglie li')).length; out.catena = (await w.textContent('#catena')).slice(0, 160)
   out.info = info; out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
 })().catch(e => { console.error(e); process.exit(1) })

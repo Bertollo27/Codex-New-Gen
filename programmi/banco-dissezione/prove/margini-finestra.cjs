@@ -29,6 +29,6 @@ const { _electron } = require('playwright')
   // soglia delle pieghe più bassa
   await w.$eval('#sogliaPiega', (r) => { r.value = '20'; r.dispatchEvent(new Event('input')) }); await w.waitForTimeout(800); await w.screenshot({ path: dati + '-pieghe20.png' })
   out.catena = (await w.textContent('#catena')).slice(0, 220)
-  t0 = Date.now(); await w.click('#elenco li'); await w.waitForFunction(() => document.querySelectorAll('#famiglie li').length > 0 && document.getElementById('attesa').hidden, null, { timeout: 300000 }); out.riapri = Date.now() - t0
+  t0 = Date.now(); await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForFunction(() => document.querySelectorAll('#famiglie li').length > 0 && document.getElementById('attesa').hidden, null, { timeout: 300000 }); out.riapri = Date.now() - t0
   out.info = info.filter((t) => /Margini|margini|linea|colore:|Colore:/.test(t)); out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
 })().catch(e => { console.error(e); process.exit(1) })
