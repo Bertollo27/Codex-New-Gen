@@ -71,4 +71,5 @@ e `%APPDATA%\banco-movimenti\aggiornamento.json` = `{ "sorgente": "<copia del re
 | Particelle particelle-ng/1 disegnate da three.quarks (MIT): scintille, fumo, faville, polvere magica; ferme in pausa, da capo con ⏮ | 0.3.0, prove verdi | `src/laboratorio/particelle.ts`, `src/pagina/particelle.ts`, `schede/effetti.md` |
 | Mocap .bvh (es. CMU): scheletro coi punti sempre accesi, alto 1,75 m, clip che parte da sola | 0.3.0 | `src/pagina/elementi.ts`, `schede/tavolo.md` |
 | Ricerca degli strumenti per animazioni ed effetti, con le licenze | 21/12 | `schede/strumenti.md` |
+| Copie datate dei dati (base comune): ogni ora e alla chiusura, solo i file cambiati, 7 giorni tutte e 30 una al giorno; fuori la porta | 0.3.4 | `src/programma/principale.ts`, `<dati>\copie-datate` |
 | Creare e modificare movimenti ed effetti | più avanti, prima la demo | |
