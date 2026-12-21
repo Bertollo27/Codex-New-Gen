@@ -7,9 +7,11 @@ const { renameSync, writeFileSync, rmSync } = require('node:fs')
   const [dir, pacchetto, dati] = process.argv.slice(2)
   const err = [], out = globalThis.__out = {}
   const avvia = async () => {
-    const app = await _electron.launch({ executablePath: dir + '/node_modules/electron/dist/electron', args: ['.', '--no-sandbox'], cwd: dir, env: { ...process.env, BOTTEGA_DATI: dati } })
-    const w = await app.firstWindow(); w.on('pageerror', (e) => err.push('pageerror ' + e.message))
-    await w.setViewportSize({ width: 1300, height: 800 }); await w.waitForLoadState('domcontentloaded')
+    const app = await _electron.launch({ executablePath: dir + '/node_modules/electron/dist/electron', args: ['.', '--no-sandbox', '--senza-aggiornare'], cwd: dir, env: { ...process.env, BOTTEGA_DATI: dati } })
+    // la prima finestra è la striscia delle schede: la pagina della Bottega è una delle altre
+    await app.firstWindow(); let w
+    for (let i = 0; i < 100 && !w; i++) { w = app.context().pages().find((p) => /pagina\/index\.html\?scheda=bottega/.test(p.url())); if (!w) await new Promise((r) => setTimeout(r, 200)) }
+    w.on('pageerror', (e) => err.push('pageerror ' + e.message)); await w.waitForLoadState('domcontentloaded')
     await app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [f] }) }, pacchetto)
     await w.waitForTimeout(800)
     return { app, w }
@@ -30,7 +32,7 @@ const { renameSync, writeFileSync, rmSync } = require('node:fs')
   await w.click('#bAggiungi'); await w.waitForTimeout(800)
   const sto = dati + '/storico/catalogo'; renameSync(sto, sto + '.via'); writeFileSync(sto, 'non una cartella')
   await w.click('text=Togli dalla bottega'); await w.waitForTimeout(800)
-  out.nonScrivibile = await stato(w); await w.screenshot({ path: dati + '-non-salvato.png' })
+  out.nonScrivibile = await stato(w); 
   rmSync(sto); renameSync(sto + '.via', sto)
   await w.click('text=Togli dalla bottega'); await w.waitForTimeout(800)
   out.diNuovoScrivibile = await stato(w)
