@@ -92,14 +92,39 @@ export class PannelloScheletro {
    */
   piazza (x: number, y: number): boolean {
     const k = this.scelto; if (!k || !this.sk) return false
-    const c = DI_SUPERFICIE.test(k) ? this.vista.colpo(this.inPixel(x, y))?.punto ?? null : this.vista.centroLungoRaggio(x, y)
+    const c = this.doveAndrebbe(k, x, y)
     if (!c) return false
+    this.vista.mostraProposta(null)
     const xyz = c.map((v) => +v.toFixed(4)) as Xyz
     if (!this.sk.punti[k]) {
       this.sk.punti[k] = { xyz, orig: [...xyz], ritoccato: false, viste: [], scarto_cm: 0, segnato: true }
       this.storia.push({ aggiunti: [k] }); this.salvaPresto(); this.ridisegna(); return true
     }
-    this.metti(k, xyz); return true
+    this.metti(k, xyz); this.sk.punti[k].segnato = true; return true
+  }
+
+  /**
+   * Dove andrebbe il punto k col clic in (x, y): sulla superficie per naso, sommità e punte; se no il centro lungo il
+   * raggio, poi portato al centro del volume nella fetta (o dello spessore per palmo e nocche), come «⊙ Al centro».
+   * Se il clic sfiora il bordo si cerca poco più in là. null se lì non c'è il modello.
+   */
+  private doveAndrebbe (k: string, x: number, y: number): Xyz | null {
+    if (!this.sk) return null
+    if (DI_SUPERFICIE.test(k)) return this.vista.colpo(this.inPixel(x, y))?.punto ?? null
+    let r: Xyz | null = null
+    for (let d = 0; d <= 0.02 && !r; d += 0.005) for (const [dx, dy] of d ? [[0, d], [0, -d], [d, 0], [-d, 0]] : [[0, 0]]) { r = this.vista.centroLungoRaggio(x + dx, y + dy); if (r) break }
+    if (!r) return null
+    const punti = { ...this.sk.punti, [k]: { ...(this.sk.punti[k] ?? {}), xyz: r } } as Scheletro['punti']
+    const n = NELLO_SPESSORE.test(k) ? normalePalmo(punti, k.slice(-2)) : null
+    const v = n ? centroSpessore(this.vista.triangoli, r, n) : NELLO_SPESSORE.test(k) ? null : centroDelVolume(this.vista.triangoli, r, assePunto(punti, k))
+    return v ?? r
+  }
+
+  /** Il mouse fermo sul modello: la pallina bianca mostra dove andrebbe il punto scelto col clic (null = torna la proposta). */
+  anteprima (xy: [number, number] | null) {
+    if (!this.attivo || !this.scelto || !this.sk) return
+    if (!xy) { this.vista.mostraProposta(this.prop); return }
+    this.vista.mostraProposta(this.doveAndrebbe(this.scelto, xy[0], xy[1]) ?? this.prop)
   }
 
   private inPixel (x: number, y: number) { const r = this.vista.tela.getBoundingClientRect(); return { clientX: r.left + (x + 1) / 2 * r.width, clientY: r.top + (1 - y) / 2 * r.height } }
