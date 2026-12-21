@@ -39,7 +39,7 @@ copiano qui. Si apre il mestiere che serve (`rifinisci` per ogni pezzo che arriv
 Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck` (provano anche la base comune).
 `npm run risorse` scarica alla fonte i file grandi (modello delle pose, `risorse.json`, impronta controllata);
 `prove/scheletro-vero.cjs` prova lo scheletro su un modello vero contro uno scheletro di riferimento. `npm run avvia` apre la
-finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella della variabile `BANCO_DATI`).
+finestra; i dati vanno nella cartella scritta in `impostazioni.json` della cartella del programma per l'utente (in `%APPDATA%`) (`{"dati": "D:\\Banco di Dissezione"}`, sul pc2 dal 21/12), altrimenti in `Documenti\Banco di Dissezione` (la variabile `BANCO_DATI` vince su tutto, per le prove).
 
 ## Cosa c'è
 

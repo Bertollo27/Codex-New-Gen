@@ -14,12 +14,13 @@ import type { ModelloAperto } from '../forme/pagina.ts'
 import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
 import { portaRiferimento } from '../bambola/riferimenti.ts'
 import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, esitoCompleta, pelleVestito } from '../riconoscitore/lavoro.ts'
+import { cartellaDati } from './cartella-dati.ts'
 import { chiudiOfficina, lavora } from './officina.ts'
 import { registraSchema, servi } from './protocollo.ts'
 
 registraSchema()
 
-const ctx = contesto(process.env.BANCO_DATI || join(app.getPath('documents'), 'Banco di Dissezione'))
+const ctx = contesto(cartellaDati(process.env.BANCO_DATI, app.getPath('userData'), app.getPath('documents')))
 const MODELLI = [{ name: 'Modelli 3D', extensions: FORMATI }]
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice. Nessun errore si perde. */
