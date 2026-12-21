@@ -98,6 +98,13 @@
       ],
       "cancello": "manichino",
       "versione": "1"
+    },
+    "misure": {
+      "nome": "Misure dei pezzi",
+      "dopo": [
+        "colore"
+      ],
+      "versione": "1"
     }
   }
 }

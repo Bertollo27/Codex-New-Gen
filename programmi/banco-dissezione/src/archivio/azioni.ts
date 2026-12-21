@@ -9,6 +9,7 @@ import { ErroreComune } from './errori.ts'
 import { esporta, importa } from './ponte.ts'
 import { salvaScheletro } from '../scheletro/ritocco.ts'
 import { salvaPattern, salvaPieghe, salvaZoneColore } from '../colore/zone.ts'
+import { salvaMisure } from '../misure/salva-misure.ts'
 import { salvaSpezzato } from '../bambola/salva-spezzato.ts'
 import { salvaGusci, salvaStrati } from '../strati/salva-strati.ts'
 import { salvaPelle } from '../pelle/salva-pelle.ts'
@@ -38,6 +39,7 @@ export const AZIONI: Azioni = {
   'banco.strati': (ctx, x) => { const d = oggetto(x, 'banco.strati'), codice = testo(d, 'codice', CODICE); return { voce: salvaStrati(ctx, { codice, strati: d.strati }), catena: catena(ctx, codice) } },
   'banco.gusci': (ctx, x) => { const d = oggetto(x, 'banco.gusci'), codice = testo(d, 'codice', CODICE); return { voce: salvaGusci(ctx, { codice, gusci: d.gusci }), catena: catena(ctx, codice) } },
   'banco.pelle': (ctx, x) => { const d = oggetto(x, 'banco.pelle'), codice = testo(d, 'codice', CODICE); return { voce: salvaPelle(ctx, { codice, pelle: d.pelle }), catena: catena(ctx, codice) } },
+  'banco.misure': (ctx, x) => { const d = oggetto(x, 'banco.misure'); return salvaMisure(ctx, { codice: testo(d, 'codice', CODICE), misure: d.misure }) },
   'banco.livelli': (ctx, x) => { const d = oggetto(x, 'banco.livelli'); return salvaLivelli(ctx, { codice: testo(d, 'codice', CODICE), byte: d.byte, pezzi: d.pezzi }) },
   'banco.bozza': (ctx, x) => { const d = oggetto(x, 'banco.bozza'); return salvaBozza(ctx, { codice: testo(d, 'codice', CODICE), nome: d.nome, dati: d.dati }) },
   'banco.bozza-leggi': (ctx, x) => { const d = oggetto(x, 'banco.bozza-leggi'); return leggiBozza(ctx, { codice: testo(d, 'codice', CODICE), nome: d.nome }) },
