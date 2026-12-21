@@ -9,6 +9,7 @@ import { Fette } from './fette.ts'
 import { prendiDallaFetta } from '../colore/fetta.ts'
 import { PannelloPattern } from './pattern.ts'
 import { PannelloScheletro } from './scheletro.ts'
+import { PannelloRiconoscitore } from './riconoscitore.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
@@ -67,6 +68,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false
   void rileggiScheletro(m.catena)
   await rileggiColore(m.catena)
+  void riconoscitore.apri(m.fascicolo.codice, m.catena)
   ;($('bRestituisci') as HTMLButtonElement).disabled = !m.fascicolo.modello
   const cosa = [m.giaDentro ? 'Era già nella libreria: il file che hai scelto è rimasto dov\'era' : '', m.importate.length ? `Analisi del cantiere entrate: ${m.importate.join(', ')}` : '']
   if (cosa.some(Boolean)) avvisa(cosa.filter(Boolean).join(' · '), true)
@@ -87,6 +89,9 @@ async function conAttesa<T> (testo: string, f: () => T): Promise<T> {
   $('attesa').textContent = testo; $('attesa').hidden = false; await new Promise((r) => setTimeout(r, 30))
   try { return f() } finally { $('attesa').hidden = true }
 }
+
+const riconoscitore = new PannelloRiconoscitore(colore, chiama, $, avvisa, conAttesa)
+riconoscitore.suCatena = pannello.suCatena
 
 async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f)
@@ -174,6 +179,7 @@ $('bImporta').addEventListener('click', async () => {
   avvisa(r.importate.length ? `Importate: ${r.importate.join(', ')}` + (r.saltate.length ? ` · già fatte, lasciate: ${r.saltate.join(', ')}` : '') : 'Niente di nuovo da importare', true)
   const c = await chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
   if (c) disegnaCatena(c)
+  if (c && codice === aperto && r.importate.some((v) => v === 'zone' || v === 'pezzi')) void riconoscitore.apri(codice, c)
   void disegnaElenco()
 apriFase(fase)
 })

@@ -37,6 +37,7 @@ export class PannelloColore {
   private L: Float32Array | null = null
   private codice: string | null = null
   private zone: Zona[] = []
+  private applicate = new Set<string>()
   private scelta: Uint8Array | null = null
   private corrente: Uint8Array | null = null
   private seme: Lab | null = null
@@ -138,6 +139,7 @@ export class PannelloColore {
     this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.daUnire = null
     const n = this.vista.triangoli.length / 9
     this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
+    this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
     this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello()
   }
@@ -244,11 +246,25 @@ export class PannelloColore {
     this.ridisegnaScelta(); this.pannello()
   }
 
+  /** Un automatismo (riconoscitore, pezzi) è già stato messo in zone? Si ricorda nel fascicolo, con le zone. */
+  applicata (chiave: string) { return this.applicate.has(chiave) }
+
+  /** Le zone di un automatismo, tutte insieme, e il segno che non va rimesso (un solo salvataggio). */
+  applica (chiave: string, zone: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab }[]) {
+    this.applicate.add(chiave)
+    for (const z of zone) this.nuovaZona(z)
+    this.cambiaZone()
+  }
+
   /** Una zona già fatta (le famiglie che diventano zone tutte insieme). */
   aggiungiZona (z: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab }) {
-    const n = conta(z.facce); if (!n) return
+    if (this.nuovaZona(z)) this.cambiaZone()
+  }
+
+  private nuovaZona (z: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab }) {
+    const n = conta(z.facce); if (!n) return false
     this.zone.push({ id: `z-${Date.now().toString(36)}-${this.zone.length}`, nome: z.nome, materiale: z.materiale, ...(z.colore_lab ? { colore_lab: z.colore_lab.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: z.passi, n, facce: impacchetta(z.facce), f: z.facce })
-    this.cambiaZone()
+    return true
   }
 
   private disegnaZone () {
@@ -270,7 +286,7 @@ export class PannelloColore {
   async salva () {
     clearTimeout(this.timerSalva)
     if (!this.codice) return
-    const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z) }
+    const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z), ...(this.applicate.size ? { applicate: [...this.applicate] } : {}) }
     if (!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))) return
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)

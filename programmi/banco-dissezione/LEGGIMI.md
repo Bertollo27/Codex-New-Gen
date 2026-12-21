@@ -55,3 +55,4 @@ finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella dell
 | Pattern della texture (famiglie da sole, unisci, dividi, prendi la prossima, tutte in zone) | rifinito, prove verdi | `src/colore/pattern.ts`, `src/pagina/pattern.ts`, `specifiche/006-pattern.md`, `schede/pattern.md` |
 | Margini (pieghe salvate, ✏ Margini, 🪣 Fino ai margini, 〰 Linea, Cola che si ferma) | rifinito, prove verdi | `src/colore/margini.ts`, `src/pagina/margini.ts`, `specifiche/007-margini.md`, `schede/margini.md` |
 | ✂ Prendi dalla fetta (lo strato intero dalla linea della fetta) | rifinito, prove verdi | `src/colore/fetta.ts`, `src/pagina/fette.ts`, `specifiche/008-prendi-dalla-fetta.md`, `schede/prendi-dalla-fetta.md` |
+| Pelle e vestito dal riconoscitore a zone, pezzi del cantiere | rifinito, prove verdi | `src/riconoscitore/lavoro.ts`, `src/colore/riconoscitore.ts`, `src/pagina/riconoscitore.ts`, `specifiche/009-pelle-vestito.md`, `schede/pelle-vestito.md` |

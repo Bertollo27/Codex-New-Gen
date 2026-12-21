@@ -24,7 +24,11 @@ export interface ZonaColore {
   facce: string
 }
 
-export interface ZoneColore { formato: 'zone-colore/1'; triangoli: number; zone: ZonaColore[] }
+export interface ZoneColore {
+  formato: 'zone-colore/1'; triangoli: number; zone: ZonaColore[]
+  /** gli automatismi già messi in zone (es. «riconoscitore:<impronta>», «pezzi»): non tornano anche se Nico toglie le loro zone */
+  applicate?: string[]
+}
 
 /** I pattern salvati: le famiglie (centro, nome, materiale proposto) e la famiglia di ogni triangolo (255 = già in zona). */
 export interface PatternSalvati {
