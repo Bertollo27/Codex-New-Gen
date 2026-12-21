@@ -31,7 +31,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 - La pagina disegna e chiama azioni per nome; la logica e il disco stanno nel programma (`src/catalogo/`).
 - Ogni errore ha un codice fisso: `BP-nnnn` quelli della Bottega (`src/catalogo/errori.ts`), `BC-nnnn` quelli della base comune; nessun errore ingoiato.
 - Ogni pezzo nuovo: specifica in `specifiche/`, prove sul vero (caso normale, limite, errore), scheda in `schede/`.
-- I dati della Bottega stanno in cartelle sue (`stili/`, `profili/`, `lavori/`, `in-arrivo/`, `storico/`, `catalogo.json`,
+- I dati della Bottega stanno in cartelle sue (`stili/`, `profili/`, `lavori/`, `in-arrivo/`, `storico/`, `copie-datate/`, `catalogo.json`,
   `registro.jsonl`), mai in quelle del Banco.
 - Quando Nico deve lanciare un comando su Windows: il comando PowerShell completo, con percorsi assoluti.
 
@@ -52,5 +52,6 @@ Prova nella finestra vera: `xvfb-run -a node prove/annulla-finestra.cjs <program
 | Salvataggi e annulla (copia a ogni modifica, ultime 20, «↶ Annulla»/Ctrl+Z e «↷ Ripeti»/Ctrl+Y anche dopo una chiusura, avviso «⚠ Non salvato») | 0.2.0, prove verdi | `src/catalogo/storico.ts`, `specifiche/002-storico.md` |
 | Aggiornamento all'apertura dall'icona e icona dei banchi in blu (base comune, `aggiorna.ts` e `icona.ts`) | 0.3.0 | `src/programma/principale.ts`, `costruisci.mjs`; sul PC serve `%APPDATA%\bottega-pittura\aggiornamento.json` |
 | Schede come un browser (Bottega + uno stile per scheda, le altre schede rileggono, riaperte al riavvio) | 0.4.0, prova nella finestra | `src/programma/principale.ts`, `specifiche/003-schede.md`, `prove/schede-finestra.cjs` |
+| Avviso di chiusura col conto del non salvato e copie datate (ogni ora e alla chiusura, 7/30 giorni) | 0.6.0, prova nella finestra | `src/programma/principale.ts`, `src/pagina/pagina.ts`, `specifiche/002-storico.md`, `prove/non-salvato-finestra.cjs` |
 | Applica a un modello (lavori firmati, mai ricalcolati) | da fare (prossimo pezzo) | |
 | Pennelli per dipingere a mano | più avanti | |
