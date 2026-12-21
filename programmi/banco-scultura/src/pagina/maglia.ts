@@ -25,7 +25,7 @@ interface Pezzo { mesh: THREE.Mesh; maglia: Maglia; sporchi: Set<number> }
 interface Lavoro { codice: string; gruppo: THREE.Group; pezzi: Pezzo[]; cx: number }
 type Gesto = { codice: string; voci: [Pezzo, Map<number, [number, number, number]>][]; id?: number; dopo?: Gesto }
 let contaGesti = 0
-let quandoGesto: (id: number, codice: string) => void = () => {}
+let quandoGesto: (id: number, codice: string, tocca: string[]) => void = () => {}
 /** Chi scrive il gesto nella cronologia (pagina.ts). */
 export function collegaGesti (f: typeof quandoGesto) { quandoGesto = f }
 const lavori = new Map<string, Lavoro>()
@@ -142,7 +142,11 @@ export function fineGesto () {
   const g: Gesto = { codice: l.codice, voci, id: ++contaGesti }; g.dopo = adesso(g)
   annullabili.push(g); if (annullabili.length > 40) annullabili.shift()
   rifacibili.length = 0
-  daSalvare(l); quandoGesto(g.id!, l.codice)
+  daSalvare(l)
+  // le celle di 5 cm toccate dal gesto: la cronologia avvisa se un gesto vecchio e uno dopo lavorano sugli stessi punti
+  const celle = new Set<string>()
+  for (const [z, t] of voci) for (const c of t.keys()) celle.add(`${l.codice}:${Math.floor(z.maglia.pos[3 * c] / 0.05)},${Math.floor(z.maglia.pos[3 * c + 1] / 0.05)},${Math.floor(z.maglia.pos[3 * c + 2] / 0.05)}`)
+  quandoGesto(g.id!, l.codice, [...celle])
 }
 export const gestoInCorso = () => !!inCorso
 
