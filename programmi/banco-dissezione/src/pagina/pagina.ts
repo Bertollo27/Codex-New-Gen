@@ -129,12 +129,15 @@ async function salvaLivelli () {
 
 /** MISURE DEI PEZZI (specifica 023): osso per osso rispetto ai corpi della base 0; servono lo scheletro e i pezzi divisi. */
 let corpiBase0: CorpoRiferimento[] | null = null
-async function salvaMisure (codice: string, pezzi: PezzoDaMisurare[]) {
+async function salvaMisure (codice: string, pezzi: (PezzoDaMisurare & { insieme?: string })[]) {
   const sk = pannello.scheletro; if (!sk || codice !== aperto) return
   try {
     corpiBase0 ??= ((await (await fetch('corpi/misure-base0.json')).json()) as { corpi: CorpoRiferimento[] }).corpi
     const punti = Object.fromEntries(Object.entries(sk.punti).map(([k, p]) => [k, p.xyz])) as Record<string, Xyz>
-    const m = misurePezzi(vista.triangoli, pezzi, punti, corpiBase0)
+    // anche ogni gruppo composto intero, come un pezzo solo («gruppo: <nome>»)
+    const nomi = [...new Set(pezzi.flatMap((p) => (p.insieme ? [p.insieme] : [])))]
+    const interi = nomi.map((n) => { const dentro = pezzi.filter((p) => p.insieme === n), f = new Uint8Array(vista.triangoli.length / 9); for (const p of dentro) for (let t = 0; t < f.length; t++) if (p.f[t]) f[t] = 1; return { nome: 'gruppo: ' + n, f, materiale: dentro[0].materiale, ...(dentro[0].gruppo ? { gruppo: dentro[0].gruppo } : {}), tag: [...new Set(dentro.flatMap((p) => p.tag ?? []))] } })
+    const m = misurePezzi(vista.triangoli, [...pezzi, ...interi], punti, corpiBase0)
     if (codice !== aperto) return
     const r = await chiama(() => window.banco.azione('banco.misure', { codice, misure: m }), 'Salvo le misure dei pezzi…')
     if (r && m.riferimento[0]) avvisa(`Misure dei pezzi salvate: il corpo di riferimento più vicino è «${m.riferimento[0].nome.replace('_', ' ')}».`, true)

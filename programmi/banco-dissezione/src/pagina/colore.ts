@@ -8,6 +8,7 @@ import { CORPI, GRUPPI, MATERIALI, nomeCorpo, type Gruppo, type Materiale, type 
 import { finoAiMargini, linea } from '../colore/margini.ts'
 import { cssLab, labInRgb, type Lab } from '../colore/lab.ts'
 import { conta, facceDa, pennella, perColore, puntiDa } from '../colore/selezione.ts'
+import type { Insieme } from '../colore/forme.ts'
 import { tagliaInScatola } from '../colore/solco.ts'
 import { labPerPunto, salda, type Superficie } from '../colore/superficie.ts'
 import type { StatoCatena } from '../forme/fascicolo.ts'
@@ -74,6 +75,9 @@ export class PannelloColore {
   private strumento: Strumento = 'colore'
   private raggio = 0.015
   private daUnire: string | null = null
+  /** COMPONI (Nico 21/12 19:21): i gruppi composti e, mentre si compone, i pezzi accesi */
+  private insiemi: Insieme[] = []
+  private accesi: Set<string> | null = null
   /** il punto cliccato e con quale strumento (per rifare la scelta gialla quando cambia il raggio) */
   private origine: { modo: Strumento; v: number } | null = null
   private ferma = true
@@ -116,6 +120,7 @@ export class PannelloColore {
     })
     addEventListener('pointerup', (e) => {
       if (pennellando) { pennellando = false; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
+      if (this.attivo && giu && this.accesi && aClic() && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4) { giu = null; const c = vista.colpo(e); if (c) this.accendi(c.tri); return }
       if (!this.attivo || !giu || !aClic() || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
       giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
       if (this.intercetta?.(c.tri)) return
@@ -145,6 +150,8 @@ export class PannelloColore {
     $('bTogli').addEventListener('click', () => this.metti(0))
     $('bSvuota').addEventListener('click', () => { if (!this.scelta) return; this.storia.push(this.scelta.slice()); this.scelta.fill(0); this.vicino = null; this.passi = []; this.ridisegnaScelta(); this.pannello() })
     $('bSolco').addEventListener('click', () => this.nelSolco())
+    $('bComponi').addEventListener('click', () => { this.accesi = this.accesi ? null : new Set(); if (this.accesi && !A_CLIC.includes(this.strumento)) this.strumento = 'colore'; this.cambiaZone(); if (this.accesi) this.avvisa('Clic sui pezzi del modello: si accendono (un altro clic li spegne). Per i ritocchi di fino 🖌 Pennello e ⤵ nel pezzo; poi dai un nome e «Fai gruppo».', true) })
+    $('bFaiGruppo').addEventListener('click', () => this.faiGruppo())
     $('bSpegni').addEventListener('click', () => this.spegniColore())
     $('bRegistra').addEventListener('click', () => this.registra())
     $('bConferma').addEventListener('click', () => this.conferma())
@@ -171,7 +178,7 @@ export class PannelloColore {
     const n = this.vista.triangoli.length / 9
     this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
     this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
-    this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
+    this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.insiemi = zone && zone.triangoli === n ? zone.insiemi ?? [] : []; this.accesi = null; this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
     this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello(); this.suCorpi()
   }
@@ -214,7 +221,8 @@ export class PannelloColore {
 
   /** I pezzi per il modello a livelli: nome, triangoli, gruppo, zona, materiale e tag. */
   pezziPerLivelli (): PezzoLivelli[] {
-    return this.zone.filter((z) => z.n > 0).map((z) => ({ nome: z.nome, f: z.f, materiale: z.materiale, ...(z.gruppo ? { gruppo: z.gruppo } : {}), ...(z.corpo ? { corpo: z.corpo } : {}), ...(z.tag ? { tag: z.tag } : {}) }))
+    const di = new Map(this.insiemiVivi().flatMap((g) => g.pezzi.map((p) => [p, g.nome] as const)))
+    return this.zone.filter((z) => z.n > 0).map((z) => ({ nome: z.nome, f: z.f, materiale: z.materiale, ...(z.gruppo ? { gruppo: z.gruppo } : {}), ...(z.corpo ? { corpo: z.corpo } : {}), ...(z.tag ? { tag: z.tag } : {}), ...(di.has(z.id) ? { insieme: di.get(z.id) } : {}) }))
   }
 
   /** ⤵ La scelta azzurra va in questo pezzo e lascia gli altri pezzi (un triangolo sta in un pezzo solo). */
@@ -420,6 +428,12 @@ export class PannelloColore {
   }
 
   private disegnaZone () {
+    if (this.accesi) {
+      // COMPONI: i pezzi accesi coi loro colori, gli altri grigi; quelli già in un gruppo spariscono (nascondi)
+      const inGruppo = this.inGruppo(), qui = this.zone.filter((z) => !inGruppo.has(z.id) && (!this.corpo || z.corpo === this.corpo))
+      this.strati.zone(qui.map((z, i) => ({ facce: z.f, colore: this.accesi!.has(z.id) ? COLORI_PEZZI[i % COLORI_PEZZI.length] : (i % 2 ? 0x5a5f66 : 0x7a8089) })), false)
+      return
+    }
     // nella revisione di una zona del corpo si vedono solo i suoi pezzi, ognuno col suo colore (pezzi vicini diversi)
     const qui = this.zone.filter((z) => !z.spenta && !z.nascosta && (!this.corpo || z.corpo === this.corpo))
     this.strati.zone(qui.map((z, i) => ({ facce: z.f, colore: this.corpo ? COLORI_PEZZI[i % COLORI_PEZZI.length] : COLORE_MATERIALE[z.materiale] })), this.vista.modoVista === 'texture')
@@ -428,7 +442,8 @@ export class PannelloColore {
   }
 
   private nascondi () {
-    const via = this.zone.filter((z) => z.nascosta)
+    const inGruppo = this.accesi ? this.inGruppo() : new Set<string>()
+    const via = this.zone.filter((z) => z.nascosta || inGruppo.has(z.id))
     if (!via.length) { this.strati.nascondi(null); return }
     const f = new Uint8Array(this.vista.triangoli.length / 9); for (const z of via) for (let t = 0; t < f.length; t++) if (z.f[t]) f[t] = 1
     this.strati.nascondi(f)
@@ -442,7 +457,8 @@ export class PannelloColore {
     clearTimeout(this.timerSalva)
     if (!this.codice) return
     const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z), ...(this.applicate.size ? { applicate: [...this.applicate] } : {}),
-      ...(this.confermate.size ? { confermate: [...this.confermate] } : {}), ...(this.extra.length ? { corpi_extra: this.extra } : {}) }
+      ...(this.confermate.size ? { confermate: [...this.confermate] } : {}), ...(this.extra.length ? { corpi_extra: this.extra } : {}),
+      ...(this.insiemiVivi().length ? { insiemi: this.insiemiVivi() } : {}) }
     const ok = !!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))
     this.suSalvato('zone e pezzi', ok)
     if (!ok) return
@@ -485,7 +501,9 @@ export class PannelloColore {
     const bc = $('bConferma') as HTMLButtonElement; bc.disabled = !c; bc.textContent = c && this.confermate.has(c) ? '↺ Riapri la divisione' : '✓ Conferma la divisione'
     $('bTuttoModello').hidden = !c
     $('bLivelli').hidden = !!c || !this.confermate.size
-    if (tutto) this.elencoZone()
+    $('bComponi').classList.toggle('forte', !!this.accesi); $('rigaGruppo').hidden = !this.accesi
+    $('contaAccesi').textContent = this.accesi ? `${this.accesi.size} pezzi accesi` : ''
+    if (tutto) { this.elencoZone(); this.elencoInsiemi() }
   }
 
   private elencoZone () {
@@ -515,6 +533,51 @@ export class PannelloColore {
       return li
     }))
     if (!visibili.length) { const p = document.createElement('li'); p.className = 'tenue'; p.textContent = this.corpo ? 'Nessun pezzo in questa zona: prendi i triangoli e «✓ Registra».' : 'Nessuna zona registrata.'; ul.append(p) }
+  }
+
+  /** I gruppi composti coi soli pezzi che esistono ancora (un pezzo tolto esce dal suo gruppo; un gruppo vuoto sparisce). */
+  private insiemiVivi (): Insieme[] {
+    const ids = new Set(this.zone.map((z) => z.id))
+    return this.insiemi.map((g) => ({ ...g, pezzi: g.pezzi.filter((p) => ids.has(p)) })).filter((g) => g.pezzi.length)
+  }
+
+  private inGruppo (): Set<string> { return new Set(this.insiemi.flatMap((g) => g.pezzi)) }
+
+  /** Clic su un pezzo mentre si compone: si accende o si spegne (quelli già in un gruppo non si prendono). */
+  private accendi (tri: number) {
+    const inGruppo = this.inGruppo()
+    const z = this.zone.find((q) => q.f[tri] && !inGruppo.has(q.id) && (!this.corpo || q.corpo === this.corpo))
+    if (!z || !this.accesi) return
+    if (this.accesi.has(z.id)) this.accesi.delete(z.id); else this.accesi.add(z.id)
+    this.disegnaZone(); this.pannello()
+  }
+
+  /** «Fai gruppo»: i pezzi accesi diventano un gruppo col nome scritto; i pezzi restano, il gruppo si riapre. */
+  private faiGruppo () {
+    if (!this.accesi?.size) { this.avvisa('Accendi prima qualche pezzo: clic sul modello in «🧩 Componi».'); return }
+    const el = this.$('nomeGruppo') as HTMLInputElement, nome = el.value.trim() || `Gruppo ${this.insiemi.length + 1}`
+    this.insiemi.push({ id: `g-${Date.now().toString(36)}`, nome: nome.slice(0, 80), pezzi: [...this.accesi] })
+    const n = this.accesi.size; this.accesi = new Set(); el.value = ''
+    this.cambiaZone(); this.avvisa(`Gruppo «${nome}» fatto con ${n} pezzi. Accendi i prossimi, o «🧩 Componi» per uscire.`, true)
+  }
+
+  /** ↺ Riapri: i pezzi del gruppo tornano accesi per cambiarli; il gruppo si rifà con «Fai gruppo». */
+  private riapri (g: Insieme) {
+    this.insiemi = this.insiemi.filter((x) => x !== g)
+    this.accesi = new Set(g.pezzi); (this.$('nomeGruppo') as HTMLInputElement).value = g.nome
+    this.cambiaZone()
+  }
+
+  private elencoInsiemi () {
+    const ul = this.$('insiemi'), nomi = new Map(this.zone.map((z) => [z.id, z.nome]))
+    ul.replaceChildren(...this.insiemiVivi().map((g) => {
+      const li = document.createElement('li'), t = document.createElement('span'), n = document.createElement('small')
+      t.textContent = g.nome; n.textContent = `${g.pezzi.length} pezzi`; n.title = g.pezzi.map((p) => nomi.get(p)).join(', ')
+      const b = (x: string, tit: string, f: () => void) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = x; e.title = tit; e.addEventListener('click', f); return e }
+      const orig = this.insiemi.find((x) => x.id === g.id)!
+      li.append(t, n, b('↺', 'Riapri: i suoi pezzi tornano accesi per cambiarli', () => this.riapri(orig)), b('✕', 'Sciogli il gruppo (i pezzi restano)', () => { this.insiemi = this.insiemi.filter((x) => x !== orig); this.cambiaZone() }))
+      return li
+    }))
   }
 
   private unisci (z: Zona) {

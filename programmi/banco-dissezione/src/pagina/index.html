@@ -38,6 +38,9 @@
       <h2>Pezzi della zona</h2>
       <div class="comandi riga"><small id="statoRic" class="tenue"></small><button id="bRiprova" type="button" title="Chiede di nuovo pelle e vestito al riconoscitore a zone" hidden>↻ Riprova</button></div>
       <ul id="zone"></ul>
+      <div class="comandi"><button id="bComponi" type="button" title="Accendi i pezzi con un clic sul modello e falli diventare un gruppo (i pezzi restano, il gruppo si riapre)">🧩 Componi</button><small id="contaAccesi" class="tenue"></small></div>
+      <div id="rigaGruppo" class="comandi riga" hidden><input id="nomeGruppo" type="text" placeholder="nome del gruppo (es. stivale sx)" maxlength="80"><button id="bFaiGruppo" type="button" class="forte">Fai gruppo</button></div>
+      <ul id="insiemi"></ul>
       <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
       <h2>Ritocco</h2>
       <div class="comandi riga"><button id="bAnnullaZone" type="button" title="Torna alle zone e ai pezzi com'erano prima dell'ultima modifica salvata (anche dopo una chiusura). Ctrl+Z quando la scelta azzurra non ha più passi.">↶ Annulla l'ultima modifica</button><small id="storicoZone" class="tenue"></small></div>
