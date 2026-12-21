@@ -134,7 +134,8 @@ export const fila = { asse: 'x' as 'x' | 'z', codici: [] as string[] }
 export function disponi (codici = fila.codici) {
   fila.codici = codici
   const a = fila.asse
-  const ordine = codici.map((c) => vivi.get(c)).filter((v): v is Vivo => !!v && v.e.visibile)
+  // anche quelli spenti tengono il loro posto: accendere o spegnere uno non sposta gli altri (Nico 21/12)
+  const ordine = codici.map((c) => vivi.get(c)).filter((v): v is Vivo => !!v)
   const larghi = ordine.map((v) => {
     v.gruppo.position.set(0, 0, 0)
     const b = scatola(v.gruppo)
@@ -144,7 +145,11 @@ export function disponi (codici = fila.codici) {
   const aria = 0.35, tot = larghi.reduce((s, x) => s + x.l, 0) + aria * Math.max(0, larghi.length - 1)
   let x = -tot / 2
   for (const { v, l, c } of larghi) { v.gruppo.position[a] = (a === 'z' ? -1 : 1) * (x + l / 2) - c; x += l + aria }
-  for (const v of vivi.values()) v.gruppo.visible = v.e.visibile
+  for (const v of vivi.values()) {
+    v.gruppo.visible = v.e.visibile
+    // three.quarks guarda solo l'emettitore, non il gruppo che lo contiene: senza questo il fumo spento restava acceso
+    if (v.particelle) (v.particelle.sistema.emitter as unknown as THREE.Object3D).visible = v.e.visibile
+  }
 }
 
 /** Accende o spegne i punti dello scheletro su tutto il tavolo (si ricorda). */
@@ -166,7 +171,8 @@ export function togli (codice: string) { const v = vivi.get(codice); if (!v) ret
 
 /** Un passo dell'orologio: le animazioni seguono il tempo del tavolo, gli effetti pure. */
 export function passo (dt: number) {
-  if (!orologio.pausa) { orologio.tempo += dt * orologio.velocita; PA.motore.update(dt * orologio.velocita) }
+  if (!orologio.pausa) orologio.tempo += dt * orologio.velocita
+  PA.motore.update(orologio.pausa ? 0 : dt * orologio.velocita)   // anche in pausa: ridisegna i lotti (particelle spente = sparite)
   for (const v of vivi.values()) {
     if (v.mixer) v.mixer.setTime(orologio.tempo)
     if (v.scheletro) { v.scheletro.gruppo.visible = (vedi.scheletro || !!v.sempreScheletro) && v.e.visibile; if (v.scheletro.gruppo.visible) v.scheletro.aggiorna() }

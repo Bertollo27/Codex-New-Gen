@@ -29,6 +29,8 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
   ha il **cartellino**: cosa guardare e la domanda precisa (regola di Nico del 21/12 20:04).
 - **Un orologio per tavolo**: animazioni ed effetti partono insieme e la barra del tempo li sposta tutti, così due
   archetipi con la stessa clip si confrontano passo per passo.
+- **Ogni pulsante fa solo la sua cosa** (Nico 21/12): accendere o spegnere un elemento non sposta gli altri (la fila
+  tiene il posto anche a quelli spenti) e spegne davvero anche le particelle (three.quarks guarda l'emettitore).
 - La pagina chiama solo azioni per nome (`window.movimenti`); il disco sta nel programma (`src/laboratorio/`).
 - Ogni errore ha un codice fisso: `MV-nnnn` del banco (`src/laboratorio/errori.ts`), `BC-nnnn` della base.
 - Ogni pezzo nuovo: specifica in `specifiche/`, prove sul vero (caso normale, limite, errore), scheda in `schede/`.
