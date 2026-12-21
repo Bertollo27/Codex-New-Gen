@@ -9,12 +9,21 @@ export const NOMI_POSE: Record<number, string> = {
   23: 'anca_S', 24: 'anca_D', 25: 'ginocchio_S', 26: 'ginocchio_D', 27: 'caviglia_S', 28: 'caviglia_D', 31: 'punta_S', 32: 'punta_D',
 }
 
-/** Le linee fra i punti, per disegnarli. */
-export const OSSA: [string, string][] = [
-  ['spalla_S', 'gomito_S'], ['gomito_S', 'polso_S'], ['spalla_D', 'gomito_D'], ['gomito_D', 'polso_D'], ['spalla_S', 'spalla_D'], ['anca_S', 'anca_D'],
-  ['spalla_S', 'anca_S'], ['spalla_D', 'anca_D'], ['anca_S', 'ginocchio_S'], ['ginocchio_S', 'caviglia_S'], ['caviglia_S', 'punta_S'],
-  ['anca_D', 'ginocchio_D'], ['ginocchio_D', 'caviglia_D'], ['caviglia_D', 'punta_D'],
+/**
+ * I percorsi delle linee: ogni catena unisce i punti presenti uno dopo l'altro, saltando quelli che mancano. Così un
+ * punto aggiunto a mano (es. il collo del piede fra caviglia e punta) entra nel suo percorso (Nico 21/12 15:57).
+ */
+export const CATENE: string[][] = [
+  ...['_S', '_D'].flatMap((l) => [['spalla', 'gomito', 'polso'], ['anca', 'ginocchio', 'caviglia', 'collopiede', 'punta'], ['spalla', 'anca']].map((c) => c.map((k) => k + l))),
+  ['spalla_S', 'spalla_D'], ['anca_S', 'anca_D'],
 ]
+
+/** Le linee fra i punti presenti, lungo le catene. */
+export function ossaPresenti (c: (k: string) => boolean): [string, string][] {
+  const o: [string, string][] = []
+  for (const cat of CATENE) { const p = cat.filter(c); for (let i = 1; i < p.length; i++) o.push([p[i - 1], p[i]]) }
+  return o
+}
 
 export const VERSIONE = '1'
 /** Le regole del calcolo: entrano nella firma della voce, così cambiarle rende «da rifare» i risultati vecchi. */

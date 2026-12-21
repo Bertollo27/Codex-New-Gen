@@ -1,6 +1,6 @@
 // LE AZIONI DEL BANCO (porta unica fra la pagina e il programma): quelle del fascicolo vengono dalla base comune
 // (banco.apri, banco.elenco, banco.catena, banco.leggi, banco.salva, banco.approva, banco.restituisci); qui si aggiungono
-// quelle del ponte col cantiere, lo scheletro ritoccato, le zone del colore, le famiglie, le pieghe, le bambole di riferimento e lo scheletro segnato a mano lo spezzato, gli strati, i gusci e la pelle. Ogni dato in ingresso si controlla prima di toccare il disco.
+// quelle del ponte col cantiere, le bozze del lavoro a metà, lo scheletro ritoccato, le zone del colore, le famiglie, le pieghe, le bambole di riferimento e lo scheletro segnato a mano lo spezzato, gli strati, i gusci e la pelle. Ogni dato in ingresso si controlla prima di toccare il disco.
 import { azioniFascicolo, esegui as eseguiComune, oggetto, testo, type Azioni } from '../../../comune/src/azioni.ts'
 import { formaCodice } from '../../../comune/src/firme.ts'
 import type { Contesto } from '../../../comune/src/fascicolo.ts'
@@ -14,6 +14,7 @@ import { salvaGusci, salvaStrati } from '../strati/salva-strati.ts'
 import { salvaPelle } from '../pelle/salva-pelle.ts'
 import { salvaSegnato } from '../scheletro/salva-segnato.ts'
 import { catena } from '../../../comune/src/fascicolo.ts'
+import { leggiBozza, salvaBozza } from './bozze.ts'
 import { elencoRiferimenti, leggiRiferimento, scegliBambola } from '../bambola/riferimenti.ts'
 
 const CODICE = formaCodice(ARCHIVIO.prefisso)
@@ -36,6 +37,8 @@ export const AZIONI: Azioni = {
   'banco.strati': (ctx, x) => { const d = oggetto(x, 'banco.strati'), codice = testo(d, 'codice', CODICE); return { voce: salvaStrati(ctx, { codice, strati: d.strati }), catena: catena(ctx, codice) } },
   'banco.gusci': (ctx, x) => { const d = oggetto(x, 'banco.gusci'), codice = testo(d, 'codice', CODICE); return { voce: salvaGusci(ctx, { codice, gusci: d.gusci }), catena: catena(ctx, codice) } },
   'banco.pelle': (ctx, x) => { const d = oggetto(x, 'banco.pelle'), codice = testo(d, 'codice', CODICE); return { voce: salvaPelle(ctx, { codice, pelle: d.pelle }), catena: catena(ctx, codice) } },
+  'banco.bozza': (ctx, x) => { const d = oggetto(x, 'banco.bozza'); return salvaBozza(ctx, { codice: testo(d, 'codice', CODICE), nome: d.nome, dati: d.dati }) },
+  'banco.bozza-leggi': (ctx, x) => { const d = oggetto(x, 'banco.bozza-leggi'); return leggiBozza(ctx, { codice: testo(d, 'codice', CODICE), nome: d.nome }) },
   'banco.riferimenti': (ctx) => elencoRiferimenti(ctx),
   'banco.riferimento': (ctx, x) => leggiRiferimento(ctx, testo(oggetto(x, 'banco.riferimento'), 'rif')),
   'banco.bambola': (ctx, x) => { const d = oggetto(x, 'banco.bambola'); return scegliBambola(ctx, { codice: testo(d, 'codice', CODICE), rif: testo(d, 'rif') }) },

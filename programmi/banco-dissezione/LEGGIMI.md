@@ -67,3 +67,4 @@ finestra; i dati vanno nella cartella scritta in `impostazioni.json` della carte
 | Curve di livello (isometriche sugli strati) | rifinito, prove verdi | `src/strati/curve.ts`, `src/pagina/strati.ts`, `specifiche/018-curve.md`, `schede/curve.md` |
 | Interfaccia un passo alla volta (passi, libreria a scomparsa, disegno di riferimento) | prima consegna, prove verdi | `src/pagina/disegno.ts`, `src/pagina/pagina.ts`, `specifiche/019-interfaccia.md`, `schede/interfaccia.md` |
 | Zone e pezzi (scansione a pezzi, revisione per zona del corpo, gruppi e tag) | seconda consegna (0.4.1: la scansione parte da sola), prove verdi | `src/colore/proposta.ts`, `src/pagina/scansione.ts`, `src/pagina/colore.ts`, `specifiche/020-zone-e-pezzi.md`, `schede/zone-e-pezzi.md` |
+| Storico, annulla, bozze; linee lungo le catene; bambole a pulsanti | prove verdi | `../comune/src/fascicolo.ts`, `src/archivio/bozze.ts`, `specifiche/021-storico-bozze.md` |

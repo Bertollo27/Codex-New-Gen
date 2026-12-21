@@ -14,6 +14,7 @@ export const CODICI_COMUNI = {
   'BC-0010': 'Il file non si trova (né al suo posto né nella libreria)',
   'BC-0011': "Copia non riuscita o diversa dall'originale: niente è stato spostato",
   'BC-0012': "Restituzione impossibile: al posto d'origine c'è già un file",
+  'BC-0013': 'Niente da annullare: nello storico della voce non ci sono versioni precedenti',
 } as const
 
 export type CodiceComune = keyof typeof CODICI_COMUNI

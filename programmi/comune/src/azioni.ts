@@ -32,6 +32,9 @@ export function azioniFascicolo (spazio: string, prefisso: string): Azioni {
       return F.salva(ctx, { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE), versione: testo(d, 'versione'), parametri: d.parametri == null ? {} : oggetto(d.parametri, 'parametri'), dati: d.dati })
     },
     [`${spazio}.approva`]: (ctx, x) => { const d = oggetto(x, `${spazio}.approva`); return F.approva(ctx, { codice: testo(d, 'codice', CODICE), approvazione: testo(d, 'approvazione', VOCE) }) },
+    // ↶ annulla l'ultimo salvataggio di una voce (dallo storico sul disco) e quante versioni restano da riprendere
+    [`${spazio}.annulla`]: (ctx, x) => { const d = oggetto(x, `${spazio}.annulla`), q = { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE) }; return { voce: F.ripristina(ctx, q), restano: F.quanteNelloStorico(ctx, q), catena: F.catena(ctx, q.codice) } },
+    [`${spazio}.storico`]: (ctx, x) => { const d = oggetto(x, `${spazio}.storico`); return F.quanteNelloStorico(ctx, { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE) }) },
     [`${spazio}.restituisci`]: (ctx, x) => restituisci(ctx, codice(x, `${spazio}.restituisci`)),
   }
 }

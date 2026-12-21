@@ -7,10 +7,18 @@ import { aMondo, leggiRif, posaDaScheletro, puntiBambola, PUNTO_GRUPPO, trasform
 import type { RigaRiferimento } from '../bambola/riferimenti.ts'
 import type { StatoCatena } from '../forme/fascicolo.ts'
 import type { Risposta } from '../forme/pagina.ts'
-import { OSSA } from '../scheletro/triangola.ts'
+import { ossaPresenti } from '../scheletro/triangola.ts'
 import type { Vista3d } from './vista3d.ts'
 
 type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
+
+/** Il nome della bambola sul pulsante: senza «(ball joint doll)», col segno di uomo o donna se il nome lo dice. */
+export function nomeBreve (nome: string): string {
+  const n = nome.replace(/\s*\(ball joint doll\)\s*/i, ' ').replace(/\s+/g, ' ').trim()
+  if (/maschil/i.test(n)) return `♂ Uomo ${n.replace(/^Bambola snodata\s*/i, '').replace(/maschile\s*/i, '')}`.trim()
+  if (/femminil/i.test(n)) return `♀ Donna ${n.replace(/^Bambola snodata\s*/i, '').replace(/femminile\s*/i, '')}`.trim()
+  return n || nome
+}
 
 export class PannelloBambola {
   suCatena: (c: StatoCatena[]) => void = () => {}
@@ -31,7 +39,6 @@ export class PannelloBambola {
     this.gruppo.name = 'bambola'; vista.scena.add(this.gruppo)
     $('bPortaBambola').addEventListener('click', () => void this.porta())
     $('bAccanto').addEventListener('click', () => { this.accanto = !this.accanto; localStorage.setItem('banco.bambolaAccanto', this.accanto ? 'si' : 'no'); this.disegna() })
-    ;($('sceltaBambola') as HTMLSelectElement).addEventListener('change', (e) => void this.scegli((e.target as HTMLSelectElement).value))
   }
 
   /** La bambola si vede solo nella fase Punti. */
@@ -54,12 +61,22 @@ export class PannelloBambola {
     else this.info('Nessuna bambola nel Banco: portane una con «📥 Porta una bambola…» (file rif-*.json).')
   }
 
+  /**
+   * Le bambole come pulsanti, uno per bambola, quella del modello accesa (pc2 21/12: nel menu a tendina col nome lungo
+   * Nico vedeva solo la femminile, la prima, e non si capiva che c'era anche il maschile).
+   */
   private elenco (righe: RigaRiferimento[], scelta: string | null) {
-    const sel = this.$('sceltaBambola') as HTMLSelectElement
-    sel.replaceChildren(...righe.map((r) => { const o = document.createElement('option'); o.value = r.chiave; o.textContent = `${r.nome} (${r.codice} v${r.versione}, ${r.altezza.toLocaleString('it')} m)`; return o }))
-    if (scelta && !righe.some((r) => r.chiave === scelta)) { const o = document.createElement('option'); o.value = scelta; o.textContent = `${scelta} (non più nel Banco)`; sel.append(o) }
-    sel.value = scelta ?? righe[0]?.chiave ?? ''; sel.disabled = !righe.length
+    const box = this.$('sceltaBambola'), attuale = scelta ?? righe[0]?.chiave ?? null
+    const bottone = (chiave: string, testo: string, titolo: string) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.chiave = chiave; b.textContent = testo; b.title = titolo
+      b.classList.toggle('forte', chiave === attuale); b.addEventListener('click', () => { if (chiave !== this.sceltaAttuale()) void this.scegli(chiave) })
+      return b
+    }
+    box.replaceChildren(...righe.map((r) => bottone(r.chiave, `${nomeBreve(r.nome)} · ${r.altezza.toLocaleString('it', { maximumFractionDigits: 2 })} m`, `${r.nome} (${r.codice} v${r.versione})`)))
+    if (scelta && !righe.some((r) => r.chiave === scelta)) box.append(bottone(scelta, `${scelta} (non più nel Banco)`, scelta))
   }
+
+  private sceltaAttuale () { return (this.$('sceltaBambola').querySelector('button.forte') as HTMLElement | null)?.dataset.chiave ?? null }
 
   private info (t: string) { this.$('infoBambola').textContent = t }
 
@@ -70,7 +87,7 @@ export class PannelloBambola {
     if (!r || codice !== this.codice) return
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c) this.suCatena(c)
-    ;(this.$('sceltaBambola') as HTMLSelectElement).value = chiave
+    for (const b of this.$('sceltaBambola').querySelectorAll('button')) b.classList.toggle('forte', (b as HTMLElement).dataset.chiave === chiave)
     await this.mostra(chiave)
   }
 
@@ -151,7 +168,7 @@ export class PannelloBambola {
     ossa.clear()
     const sfera = new THREE.SphereGeometry(0.014, 12, 8)
     for (const [k, v] of Object.entries(P)) { const m = new THREE.Mesh(sfera, new THREE.MeshBasicMaterial({ color: k.endsWith('_S') ? 0x2a9d8f : k.endsWith('_D') ? 0xe76f51 : 0xf2c14e })); m.position.fromArray(v); m.raycast = () => {}; ossa.add(m) }
-    const pos: number[] = []; for (const [a, b] of OSSA) if (P[a] && P[b]) pos.push(...P[a], ...P[b])
+    const pos: number[] = []; for (const [a, b] of ossaPresenti((k) => !!P[k])) if (P[a] && P[b]) pos.push(...P[a], ...P[b])
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ossa.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x00c8ff })))
     // accanto al modello (a destra guardandolo di fronte), piedi alla sua quota, stessa profondità
     this.gruppo.position.set(0, 0, 0); this.gruppo.updateMatrixWorld(true)

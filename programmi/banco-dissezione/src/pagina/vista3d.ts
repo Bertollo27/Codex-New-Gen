@@ -6,10 +6,10 @@ import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
 import { leggiModello, triangoliMondo } from '../modello/carica.ts'
-import { OSSA } from '../scheletro/triangola.ts'
+import { ossaPresenti } from '../scheletro/triangola.ts'
 import { eMano, ossaMano } from '../scheletro/mano.ts'
 
-const TUTTE_LE_OSSA = [...OSSA, ...ossaMano('_S'), ...ossaMano('_D')]
+const OSSA_MANI = [...ossaMano('_S'), ...ossaMano('_D')]
 import type { PuntoScheletro, Xyz } from '../scheletro/forme.ts'
 
 // il puntamento sul modello con un indice (BVH): su un milione di triangoli 0,2 ms invece di 50 (cantiere, Nico 20/12 07:20).
@@ -233,7 +233,7 @@ export class Vista3d {
     }
     if (scelto && punti[scelto]) { this.maniglia.position.fromArray(punti[scelto].xyz); if (!this.gizmo.dragging) this.gizmo.attach(this.maniglia) }
     const pos: number[] = []
-    for (const [a, b] of TUTTE_LE_OSSA) if (punti[a] && punti[b]) pos.push(...punti[a].xyz, ...punti[b].xyz)
+    for (const [a, b] of [...ossaPresenti((k) => !!punti[k]), ...OSSA_MANI]) if (punti[a] && punti[b]) pos.push(...punti[a].xyz, ...punti[b].xyz)
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
     const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x00c8ff, depthTest: false })); l.renderOrder = 1000; this.scheletro.add(l)
   }
