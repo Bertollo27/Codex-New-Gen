@@ -28,6 +28,8 @@ const SEGNO: Record<StatoCatena['stato'], string> = { fatto: '✓', 'da rifare':
 const vista = new Vista3d($('vista'))
 const fette = new Fette($('fette'), () => vista.triangoli)
 const strati = new StratiColore(vista, $('vista'))
+/** Le ore del fascicolo sono in tempo universale (senza «Z»): si mostrano nell'ora del PC (pc2 21/12: era un'ora indietro). */
+const oraLocale = (t: string) => { const d = new Date(t + 'Z'); return isNaN(+d) ? t.replace('T', ' ') : d.toLocaleString('it', { dateStyle: 'short', timeStyle: 'short' }) }
 let aperto: string | null = null
 /** la fase aperta nel pannello di destra (Nico 20/12 03:54: 0 Colore si apre dopo l'import, 1 Punti) */
 type Fase = 'colore' | 'punti' | 'strati'
@@ -56,7 +58,7 @@ async function disegnaElenco () {
   if (!righe) return
   $('elenco').replaceChildren(...righe.map((r) => {
     const li = document.createElement('li'), s = document.createElement('small')
-    li.textContent = r.nome; s.textContent = ` ${r.fatte} fatte · ${r.aperto.replace('T', ' ')}`; li.append(document.createElement('br'), s)
+    li.textContent = r.nome; s.textContent = ` ${r.fatte} fatte · ${oraLocale(r.aperto)}`; li.append(document.createElement('br'), s)
     li.classList.toggle('scelto', r.codice === aperto); li.title = r.codice
     li.addEventListener('click', () => void mostra(() => window.banco.riapri(r.codice)))
     return li

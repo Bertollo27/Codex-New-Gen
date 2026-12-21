@@ -1,7 +1,7 @@
 // I MARGINI DEL MODELLO (funzioni pure, cantiere: Nico 20/12 04:06-05:08). Un margine passa dove cambia la famiglia di
 // pattern, dove il colore salta (la chiarezza pesa poco: è luce dipinta) o dove la forma fa una piega netta. Il cantiere
 // li disegnava su un'immagine della texture e li rileggeva; qui stanno direttamente sui punti saldati (un byte per punto,
-// coi motivi a bit), senza andata e ritorno dall'immagine. Servono a «🪣 Fino ai margini», «〰 Linea» e a fermare «💧 Cola».
+// coi motivi a bit), senza andata e ritorno dall'immagine. Servono a «🔳 Fino ai margini», «〰 Linea» e a fermare «💧 Cola».
 import type { Superficie } from './superficie.ts'
 
 export const VERSIONE_MARGINI = '1'
@@ -82,7 +82,7 @@ export function margini (s: Superficie, x: Ingressi): Uint8Array {
 }
 
 /**
- * «🪣 Fino ai margini»: dal punto cliccato si allarga sui vicini senza passare i margini e senza allontanarsi dal colore
+ * «🔳 Fino ai margini»: dal punto cliccato si allarga sui vicini senza passare i margini e senza allontanarsi dal colore
  * cliccato oltre tol (la chiarezza a un quarto): così non scappa dai buchi delle linee. Un byte per punto, 1 = preso.
  */
 export function finoAiMargini (s: Superficie, M: Uint8Array, L: Float32Array, v0: number, tol: number): Uint8Array {
