@@ -20,6 +20,17 @@
 <aside id="sx">
   <h2>Sul tavolo <select id="tavoli" aria-label="Apri un altro tavolo" title="Apri la finestra di un altro tavolo"></select></h2>
   <ul id="tavolo"></ul>
+  <details id="cNuovo">
+    <summary>Modello nuovo</summary>
+    <form id="fNuovo">
+      <label>Nome <input name="nome" value="Modello nuovo" maxlength="120"></label>
+      <label>Altezza <input name="altezza" type="number" min="5" max="300" value="180" step="1"> cm</label>
+      <label>Forma <select name="forma"><option value="blocco">Blocco</option><option value="sfera">Sfera</option></select></label>
+      <label>Simmetria <select name="simmetrica"><option value="si">Simmetrico (corpi: il destro è lo specchio)</option><option value="no">Libero (oggetti, pezzi da una parte)</option></select></label>
+      <label>Con quello di adesso <select name="separato"><option value="no">Prende il suo posto</option><option value="si">Gli sta accanto, separato</option></select></label>
+      <button type="submit" class="pieno">Crea</button>
+    </form>
+  </details>
   <details id="cStudio" open>
     <summary>Modelli studio</summary>
     <div class="r"><button type="button" id="bStudio" class="piccolo">Aggiungi cartella…</button><button type="button" id="bAggiornaStudio" class="piccolo" title="Rileggi le cartelle">Rileggi</button></div>
@@ -85,6 +96,7 @@
   </div>
 </aside>
 
+<div id="suggerimento" role="status" hidden></div>
 <div id="avviso" role="status" hidden></div>
 <div id="attesa" hidden>Un momento…</div>
 <script type="module" src="pagina.js"></script>

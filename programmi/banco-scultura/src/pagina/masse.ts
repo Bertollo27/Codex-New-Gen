@@ -5,7 +5,7 @@ import { prepara, type Preparata } from '../motore/masse.ts'
 import { MISURE } from '../motore/ricette.ts'
 import { S, $, cm, esc, trova } from './stato.ts'
 import { imp } from './strumenti.ts'
-import { aT, colora, gruppo } from './vista.ts'
+import { aT, colora, ctr, daT, gruppo } from './vista.ts'
 import { ricalcola, segnaModifica } from './lavoro.ts'
 
 let parla: (id: string) => void = () => {}
@@ -41,6 +41,9 @@ export function schedaMassa () {
       + riga('Raccordo con la base', 'data-r="raccordo"', 0.005, 0.05, 0.001, k, cm(k))
       + riga('Amalgama: passate', 'data-r="passate"', 0, 5, 1, ar.passate, String(ar.passate))
       + riga('Amalgama: forza', 'data-r="forza"', 0.1, 1, 0.05, ar.forza, String(ar.forza).replace('.', ','))
+      + `<h3>Aggiungi una massa</h3><p>Nasce al centro della vista${S.ric.simmetrica === false ? '' : ' (sul lato sinistro: il destro è lo specchio)'}; poi la sposti e la misuri con le maniglie.</p>
+        <div class="piede"><button type="button" data-nuova="ell">Ellissoide</button><button type="button" data-nuova="fuso">Fuso fra due attacchi</button><button type="button" data-nuova="caps">Capsula</button></div>`
+    el.querySelectorAll<HTMLButtonElement>('button[data-nuova]').forEach((b) => b.addEventListener('click', () => aggiungiMassa(b.dataset.nuova as Massa['tipo'])))
     el.querySelectorAll<HTMLInputElement>('input[data-r]').forEach((inp) => inp.addEventListener('input', () => {
       const v = Number(inp.value), r = inp.dataset.r, a = S.ric.argilla ?? { passate: 0, forza: 0.6 }
       if (r === 'raccordo') { S.ric.raccordo = v; (inp.nextElementSibling as HTMLElement).textContent = cm(v) } else { S.ric.argilla = { ...a, [r!]: v }; (inp.nextElementSibling as HTMLElement).textContent = String(v).replace('.', ',') }
@@ -63,6 +66,17 @@ export function schedaMassa () {
   el.querySelector('#netta')?.addEventListener('change', (e) => { m.netta = (e.target as HTMLInputElement).checked; cambiata() })
   el.querySelector('#spegni')?.addEventListener('click', () => { m.spenta = !m.spenta; elencoMasse(); schedaMassa(); cambiata() })
   el.querySelector('#parla')?.addEventListener('click', () => parla(m.id))
+}
+
+/** Una massa nuova al centro della vista, misure di partenza a misura del modello; diventa la massa scelta. */
+function aggiungiMassa (tipo: Massa['tipo']) {
+  const t = daT(ctr.target), g = S.ric.griglia, alto = g.n[2] * g.passo, s = Math.max(0.01, alto * 0.04)
+  if (S.ric.simmetrica !== false && t[0] < 0) t[0] = -t[0]
+  const ids = new Set([...S.ric.base, ...S.ric.masse].map((m) => m.id)); let n = S.ric.masse.length + 1; while (ids.has(`massa-${n}`)) n++
+  const id = `massa-${n}`, nome = { ell: 'Ellissoide', fuso: 'Fuso', caps: 'Capsula' }[tipo] + ' ' + n, gr = Object.keys(S.ric.gruppi ?? {})[0] ?? 'Masse'
+  const A: V3 = [t[0], t[1], t[2] - s * 2], B: V3 = [t[0], t[1], t[2] + s * 2]
+  const m: Massa = tipo === 'ell' ? { id, nome, tipo, C: t, R: [s * 1.5, s, s * 2], gruppo: gr } : tipo === 'fuso' ? { id, nome, tipo, A, B, rw: s, rd: s * 0.6, gruppo: gr } : { id, nome, tipo, A, B, r: s * 0.7, gruppo: gr }
+  S.ric.masse.push(m); S.scelta = id; elencoMasse(); schedaMassa(); cambiata(); disegnaManiglie()
 }
 
 // ---------- maniglie della massa scelta: gialle per attacchi e centro, azzurre per le misure

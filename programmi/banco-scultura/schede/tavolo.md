@@ -26,7 +26,20 @@ distinti nella stessa finestra e apre più finestre insieme, come un browser.
 BS-0010 modello illeggibile, troppo grande o di formato non aperto · BS-0011 modello o tavolo sconosciuto ·
 BS-0012 cartella dei modelli studio sconosciuta.
 
+## Modelli nuovi e argilla (0.4.0)
+
+- **Scolpisci** (accanto a un modello importato): i triangoli diventano un campo di distanza a griglia 5 mm (fascia stretta
+  attorno alla pelle, esterno riempito dal bordo), salvato una volta in `sculture/SCU-…/volume.bin` (Int16). Nasce una
+  scultura libera (non simmetrica) che si lavora con tutti i pennelli.
+- **Modello nuovo**: nome, altezza, forma (blocco o sfera), simmetrico o libero; «separato» lo mette sul tavolo accanto
+  alla scultura attiva come pezzo a sé, altrimenti lo apre al suo posto.
+- **Pezzi**: le altre sculture del tavolo si vedono in argilla; «Lavora qui» la rende attiva, «Fondi» unisce le masse
+  dell'altra in quella attiva (versione nuova con la nota «Fusa con …»), ✕ la toglie dal tavolo (resta in archivio).
+- **Cursore**: con un pennello scelto l'anello si vede su tutta la vista 3D: d'oro sulla scultura, grigio altrove, con
+  l'avviso «premi Scolpisci» sui modelli importati.
+
+BS-0016: le sculture nate da un modello importato non si fondono ancora.
+
 ## Limiti di oggi
 
-I modelli sul tavolo si guardano e si confrontano: i pennelli lavorano solo sulla scultura. Scolpire un modello
-importato (trasformarlo in argilla) è il pezzo dopo.
+Fondere due sculture nate da modelli importati; spostare o ruotare un pezzo intero.

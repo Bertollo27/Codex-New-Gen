@@ -6,9 +6,14 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
 import type { CartellaStudio, FileModello, ModelloTavolo, Tavolo } from '../laboratorio/tavolo.ts'
+import type { Messaggio, Scultura, V3, Versione } from '../forme/ricetta.ts'
+import { grigliaPer } from '../motore/griglia.ts'
+import { chiedi } from './motore.ts'
+import { conNomeVolume, preparaVolume } from './lavoro.ts'
+import { S } from './stato.ts'
 import { azione, chiama } from './chiamate.ts'
 import { $, avvisa, esc } from './stato.ts'
-import { busto, cam, ctr, scena } from './vista.ts'
+import { busto, cam, ctr, mostra, scena } from './vista.ts'
 
 /** Il tavolo di questa finestra: arriva nell'indirizzo della pagina (ogni finestra il suo). */
 export const TAVOLO = new URLSearchParams(location.search).get('tavolo') ?? 'TAV-0001'
@@ -104,35 +109,44 @@ export async function aggiorna (inquadra = false) {
   for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c) }
   elenca()
   for (const m of t.modelli) { await carica(m); vesti(m) }
-  elenca(); inFila(); void elencaTavoli(); if (inquadra) inquadraTutto()
+  await disegnaPezzi(); elenca(); inFila(); void elencaTavoli(); if (inquadra) inquadraTutto()
 }
 /** La scultura aperta in questa finestra: il tavolo la ricorda per la prossima volta. */
 export const sculturaDelTavolo = () => tavolo.scultura
-export const ricordaScultura = (codice: string) => { void azione('tavolo.scultura', { tavolo: TAVOLO, codice }) }
+export const ricordaScultura = async (codice: string) => { const t = await azione<Tavolo>('tavolo.scultura', { tavolo: TAVOLO, codice }); if (t) tavolo = t; elenca() }
+/** Ciò che sta sul tavolo e non si scolpisce (modelli importati, pezzi separati): per il cursore. */
+export const oggettiTavolo = (): THREE.Object3D[] => [fila, ...reti.values()]
 /** Dopo che la superficie della scultura cambia, la fila si riallinea (la scultura può allargarsi). */
 export const dopoScultura = () => inFila()
 
 const cm = (m: number) => Math.round(m * 100) + ' cm'
 function elenca () {
-  $('#tavolo').innerHTML = `<li class="scultura"><label><input type="checkbox" data-scultura ${scultaVisibile ? 'checked' : ''}> La scultura</label></li>` +
+  const nomeDi = (c: string) => S.sculture.find((s) => s.codice === c)?.nome ?? c
+  $('#tavolo').innerHTML = `<li class="scultura"><label><input type="checkbox" data-scultura ${scultaVisibile ? 'checked' : ''}> ${esc(S.codice ? `${S.codice} · ${nomeDi(S.codice)}` : 'La scultura')}</label><small>ci lavori adesso</small></li>` +
+    (tavolo.pezzi ?? []).map((c) => `<li class="scultura" data-p="${esc(c)}"><label><input type="checkbox" data-pv ${pezziSpenti.has(c) ? '' : 'checked'}> ${esc(c)} · ${esc(nomeDi(c))}</label><small>pezzo separato</small>
+        <span class="r"><button type="button" data-pa="lavora" title="Lavora su questo pezzo (l'altro resta sul tavolo)">Lavora qui</button><button type="button" data-pa="fondi" title="Fondi questo pezzo nella scultura su cui lavori: diventa una scultura sola">Fondi</button><button type="button" data-pa="togli" title="Toglilo dal tavolo (la scultura resta nell'archivio)">✕</button></span></li>`).join('') +
     tavolo.modelli.map((m, i) => {
       const c = caricati.get(m.codice)
       return `<li data-c="${esc(m.codice)}"><label title="${esc(m.file.join('\n'))}"><input type="checkbox" data-v ${m.visibile ? 'checked' : ''}> ${esc(m.nome)}</label>
         <small>${c ? cm(c.altezza) + (c.scala !== 1 ? ' · era in ' + (c.scala === 0.01 ? 'cm' : 'mm') : '') : 'si apre…'} · ${m.file.length > 1 ? m.file.length + ' file' : '1 file'}</small>
-        <span class="r"><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span></li>`
+        <span class="r"><button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span></li>`
     }).join('')
 }
 
 $('#tavolo').addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement
+  if (el.dataset.pv != null) { const c = el.closest<HTMLElement>('li[data-p]')!.dataset.p!; if (el.checked) pezziSpenti.delete(c); else pezziSpenti.add(c); disegnaPezzi(); return }
   if (el.dataset.scultura != null) { scultaVisibile = el.checked; localStorage.setItem(chiaveVisibile, el.checked ? 'si' : 'no'); inFila(); return }
   const c = el.closest<HTMLElement>('li[data-c]')?.dataset.c; if (!c) return
   void azione('tavolo.cambia', { tavolo: TAVOLO, codice: c, visibile: el.checked }).then(() => aggiorna())
 })
 $('#tavolo').addEventListener('click', (e) => {
+  const bp = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-pa]')
+  if (bp) { const c = bp.closest<HTMLElement>('li[data-p]')!.dataset.p!; void azionePezzo(c, bp.dataset.pa!); return }
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-a]'); if (!b) return
   const c = b.closest<HTMLElement>('li[data-c]')!.dataset.c!, m = tavolo.modelli.find((x) => x.codice === c)!
   const fatto = () => aggiorna()
+  if (b.dataset.a === 'scolpisci') { void scolpisci(m); return }
   if (b.dataset.a === 'creta') void azione('tavolo.cambia', { tavolo: TAVOLO, codice: c, creta: !m.creta }).then(fatto)
   else if (b.dataset.a === 'su' || b.dataset.a === 'giu') void azione('tavolo.sposta', { tavolo: TAVOLO, codice: c, verso: b.dataset.a === 'su' ? -1 : 1 }).then(fatto)
   else if (b.dataset.a === 'togli') void azione('tavolo.togli', { tavolo: TAVOLO, codice: c }).then(fatto)
@@ -168,6 +182,91 @@ $('#tavoli').addEventListener('focus', () => void elencaTavoli())
 $('#tavoli').addEventListener('change', (e) => {
   const t = (e.target as HTMLSelectElement).value; (e.target as HTMLSelectElement).value = TAVOLO
   if (t !== TAVOLO) void chiama(() => window.scultura.apriTavolo(t))
+})
+
+// ---------- pezzi separati: altre sculture sullo stesso tavolo, ognuna la sua rete; si fondono quando si vuole
+let pezziSpenti = new Set<string>()
+const reti = new Map<string, THREE.Mesh>()
+const cretaPezzi = new THREE.MeshStandardMaterial({ color: '#b9a488', roughness: 0.85, metalness: 0 })
+let apriScultura: (codice: string) => Promise<void> = async () => {}
+let modificata: () => boolean = () => false
+/** La pagina dice come aprire una scultura e se ci sono modifiche non salvate (per non perderle cambiando pezzo). */
+export function collegaSculture (apri: typeof apriScultura, mod: typeof modificata) { apriScultura = apri; modificata = mod }
+
+async function disegnaPezzi () {
+  const pp = tavolo.pezzi ?? []
+  for (const [c, m] of reti) if (!pp.includes(c)) { scena.remove(m); m.geometry.dispose(); reti.delete(c) }
+  for (const c of pp) {
+    let m = reti.get(c)
+    if (!m) {
+      const a = await azione<{ scultura: Scultura; versioni: Versione[]; chat: Messaggio[] }>('scultura.apri', { codice: c }); if (!a) continue
+      const v = [...a.versioni].reverse().find((x) => !x.annullata)!; await preparaVolume(c, v.ricetta)
+      const r = await chiedi({ op: 'fantasma', ricetta: conNomeVolume(c, v.ricetta), tratti: v.tratti }); if (!r?.rete) continue
+      m = new THREE.Mesh(new THREE.BufferGeometry(), cretaPezzi); mostra(r.rete, m.geometry); m.name = c; scena.add(m); reti.set(c, m)
+    }
+    m.visible = !pezziSpenti.has(c)
+  }
+}
+async function cambiaPezzi (pp: string[]) { const t = await azione<Tavolo>('tavolo.pezzi', { tavolo: TAVOLO, pezzi: pp }); if (t) { tavolo = t; elenca(); await disegnaPezzi() } }
+async function azionePezzo (c: string, a: string) {
+  const pp = tavolo.pezzi ?? []
+  if (a === 'togli') { await cambiaPezzi(pp.filter((x) => x !== c)); return }
+  if (modificata()) { avvisa('Prima salva la versione della scultura su cui lavori (o annulla le modifiche).', true); return }
+  if (a === 'lavora') {
+    const prima = S.codice
+    await apriScultura(c); await cambiaPezzi([...pp.filter((x) => x !== c), prima]); return
+  }
+  if (a === 'fondi') {
+    const v = await azione<Versione>('scultura.fondi', { codice: S.codice, altra: c }); if (!v) return
+    await cambiaPezzi(pp.filter((x) => x !== c)); await apriScultura(S.codice); avvisa(`Fuso: v${v.n} di ${S.codice}`)
+  }
+}
+
+/** «Scolpisci»: il modello importato diventa argilla in una scultura nuova, che prende il posto di lavoro. */
+async function scolpisci (m: ModelloTavolo) {
+  if (modificata()) { avvisa('Prima salva la versione della scultura su cui lavori (o annulla le modifiche).', true); return }
+  const c = caricati.get(m.codice); if (!c) return
+  const at = $('#attesa'); at.hidden = false; at.textContent = `Trasformo «${m.nome}» in argilla…`
+  try {
+    const g = c.gruppo, pos = g.position.clone(); g.position.set(0, 0, 0); g.updateMatrixWorld(true)
+    const pezzi: number[][] = []; let n = 0
+    g.traverse((o) => {
+      const me = o as THREE.Mesh; if (!me.isMesh) return
+      const geo = me.geometry, p = geo.attributes.position, idx = geo.index, v = new THREE.Vector3(), out: number[] = []
+      const t = idx ? idx.count : p.count
+      for (let i = 0; i < t; i++) { v.fromBufferAttribute(p, idx ? idx.getX(i) : i).applyMatrix4(me.matrixWorld); out.push(v.x, -v.z, v.y) }
+      pezzi.push(out); n += out.length
+    })
+    g.position.copy(pos); g.updateMatrixWorld(true)
+    const tri = new Float32Array(n); let o = 0; for (const x of pezzi) { tri.set(x, o); o += x.length }
+    const lo: V3 = [Infinity, Infinity, Infinity], hi: V3 = [-Infinity, -Infinity, -Infinity]
+    for (let i = 0; i < tri.length; i += 3) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], tri[i + a]); hi[a] = Math.max(hi[a], tri[i + a]) }
+    const sp: V3 = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]          // in mezzo, coi piedi a 0
+    for (let i = 0; i < tri.length; i += 3) for (let a = 0; a < 3; a++) tri[i + a] -= sp[a]
+    const L: V3 = [lo[0] - sp[0], lo[1] - sp[1], 0], H: V3 = [hi[0] - sp[0], hi[1] - sp[1], hi[2] - sp[2]]
+    const passo = 0.005, griglia = grigliaPer(L, H, passo)
+    at.textContent = `Trasformo «${m.nome}» in argilla: ${Math.round(tri.length / 9000)} mila triangoli su ${griglia.n.join(' × ')} punti…`
+    const r = await chiedi({ op: 'volume', tri, griglia }); if (!r?.volume) return
+    const s = await azione<Scultura>('scultura.daModello', { nome: m.nome, lo: L, hi: H, passo, volume: new Uint8Array(r.volume.buffer), da: m.file.join(' · ') }); if (!s) return
+    S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? S.sculture
+    if (!scultaVisibile) { scultaVisibile = true; localStorage.setItem(chiaveVisibile, 'si') }
+    await apriScultura(s.codice); avvisa(`«${m.nome}» è argilla: ${s.codice}. Il modello importato resta sul tavolo per confronto.`)
+  } catch (e) { avvisa(`«${m.nome}» non si trasforma: ${(e as Error).message}`, true) } finally { at.hidden = true; at.textContent = 'Un momento…' }
+}
+
+/** Un modello nuovo: un blocco o una sfera da scolpire, simmetrico (corpi) o no (oggetti). Può restare un pezzo a sé. */
+$('#fNuovo').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  if (modificata()) { avvisa('Prima salva la versione della scultura su cui lavori (o annulla le modifiche).', true); return }
+  const f = e.target as HTMLFormElement, d = new FormData(f), separato = d.get('separato') === 'si'
+  const s = await azione<Scultura>('scultura.nuovoModello', { nome: String(d.get('nome') || 'Modello nuovo'), altezza: Number(d.get('altezza')) / 100, simmetrica: d.get('simmetrica') === 'si', forma: d.get('forma') })
+  if (!s) return
+  S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? S.sculture
+  const prima = S.codice
+  await apriScultura(s.codice)
+  if (separato && prima) await cambiaPezzi([...(tavolo.pezzi ?? []), prima])
+  ;(f.closest('details') as HTMLDetailsElement).open = false
+  avvisa(separato ? `${s.codice}: pezzo nuovo; quello di prima resta sul tavolo, separato. «Fondi» li unisce.` : `${s.codice}: modello nuovo`)
 })
 
 /** All'apertura della finestra: tavolo, altri tavoli e modelli studio. */

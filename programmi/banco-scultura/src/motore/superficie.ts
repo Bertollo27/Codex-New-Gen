@@ -44,7 +44,7 @@ export function superficie (c: Campo, r: Ricetta): Rete {
   const vv = new Float32Array(v), nv = vv.length / 3, massa = new Int16Array(nv), mk = new Float32Array(nv), ind = indiceMasse(r.masse)
   for (let q = 0; q < nv; q++) {
     const x = vv[3 * q], y = vv[3 * q + 1], z = vv[3 * q + 2]
-    massa[q] = massaDi(ind, x, y, z); mk[q] = c.campione(c.maschera, x, y, z)
+    massa[q] = massaDi(ind, x, y, z, 0.006, r.simmetrica !== false); mk[q] = c.campione(c.maschera, x, y, z)
   }
   return { v: vv, i: new Uint32Array(idx), massa, maschera: mk }
 }

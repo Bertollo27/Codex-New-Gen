@@ -63,7 +63,7 @@ Per ora lo fa a mano dal pc2; il collegamento diretto è un pezzo futuro.
 | Finestra: masse, versioni, 20 strumenti coi loro pannelli, chat, misure | prima versione | `src/programma/`, `src/pagina/`, `schede/pagina.md` |
 | Tavolo dei modelli: più modelli nella stessa finestra in fila (.glb .gltf .obj .stl, anche a più file), cartelle dei modelli studio, più finestre insieme ognuna col suo tavolo (Ctrl+N), cartella dei dati da `impostazioni.json` | 0.2.0, prove verdi | `src/laboratorio/tavolo.ts`, `src/pagina/tavolo.ts`, `schede/tavolo.md` |
 | Busto d'esempio (ricetta) | fatto | `esempi/busto.json` |
-| Modelli nuovi a pezzi da fondere o tenere separati; modelli importati da scolpire | prossimo pezzo | richiesta di Nico 21/12 |
+| Modelli nuovi (blocco o sfera, simmetrici o liberi) da fondere o tenere separati; «Scolpisci» un modello importato (diventa argilla); «Aggiungi una massa»; pennello visibile in tutta la vista | 0.4.0, prove verdi | `src/laboratorio/modelli.ts`, `src/motore/volume.ts`, `src/motore/griglia.ts`, `schede/tavolo.md` |
 | Esportazione per la Bottega (.glb con `_PEZZO`, UV) | da fare (prossimo pezzo) | concordato col thread della Bottega il 21/12 |
 | Porta per il lavoro diretto di Claude (comandi, foto delle finestre) e cassetto degli script Python e Blender | 0.3.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/script.ts`, `src/programma/lavoro-diretto.ts`, `script/`, `schede/porta.md` |
 | Griglia più fine sul pc2 | più avanti | |

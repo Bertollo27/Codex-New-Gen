@@ -23,7 +23,7 @@ export interface ModelloTavolo {
   visibile: boolean
   creta?: boolean           // mostrato color creta, come la scultura (per confrontare le forme senza i colori)
 }
-export interface Tavolo { codice: string; modelli: ModelloTavolo[]; scultura?: string }
+export interface Tavolo { codice: string; modelli: ModelloTavolo[]; scultura?: string; pezzi?: string[] }   // pezzi = altre sculture sul tavolo, separate
 
 /** Un modello letto per la pagina: i byte di ogni suo file, col nome (che dice il formato). */
 export interface FileModello { nome: string; byte: Uint8Array }
@@ -69,7 +69,7 @@ export function leggi (ctx: Contesto, tav: unknown): Tavolo {
   const c = codiceTavolo(tav)
   if (!existsSync(fileTavolo(ctx, c))) return { codice: c, modelli: [] }
   const t = leggiJson<Tavolo>(fileTavolo(ctx, c), 'BS-0011', `Tavolo ${c}`)
-  return { codice: c, modelli: Array.isArray(t.modelli) ? t.modelli : [], ...(typeof t.scultura === 'string' ? { scultura: t.scultura } : {}) }
+  return { codice: c, modelli: Array.isArray(t.modelli) ? t.modelli : [], ...(typeof t.scultura === 'string' ? { scultura: t.scultura } : {}), ...(Array.isArray(t.pezzi) ? { pezzi: t.pezzi.filter((x) => typeof x === 'string' && /^SCU-\d{4}$/.test(x)) } : {}) }
 }
 function scrivi (ctx: Contesto, t: Tavolo) { scriviJson(fileTavolo(ctx, t.codice), t); return t }
 
@@ -100,6 +100,12 @@ const trovaModello = (t: Tavolo, codice: unknown) => {
   const m = typeof codice === 'string' && CODICE_MODELLO.test(codice) ? t.modelli.find((x) => x.codice === codice) : undefined
   if (!m) throw new ErroreComune(`Modello sconosciuto sul tavolo: ${String(codice)}`, 'BS-0011')
   return m
+}
+
+/** Le altre sculture sul tavolo (pezzi separati da quella su cui si lavora). */
+export function pezzi (ctx: Contesto, tav: unknown, lista: unknown) {
+  if (!Array.isArray(lista) || lista.length > 40 || !lista.every((x) => typeof x === 'string' && /^SCU-\d{4}$/.test(x))) throw new ErroreComune('Pezzi del tavolo non validi', 'BS-0011')
+  const t = leggi(ctx, tav); t.pezzi = [...new Set(lista as string[])].filter((x) => x !== t.scultura); return scrivi(ctx, t)
 }
 
 /** Cambia come si vede un modello (visibile, creta, nome). */

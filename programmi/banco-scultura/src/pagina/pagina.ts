@@ -12,7 +12,7 @@ import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import { colora } from './vista.ts'
-import { aggiorna as aggiornaTavolo, avviaTavolo, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -64,7 +64,7 @@ function dopoApertura () { if (S.scelta && !S.ric.masse.some((m) => m.id === S.s
 async function apri (codice: string, n?: number) {
   const r = await azione<{ scultura: Scultura; versioni: Versione[]; chat: Messaggio[] }>('scultura.apri', { codice }); if (!r) return
   const cambia = codice !== S.codice; S.codice = codice; S.versioni = r.versioni; S.chat = r.chat
-  if (cambia) ricordaScultura(codice)
+  if (cambia) await ricordaScultura(codice)
   let i = n == null || n < 0 ? -1 : r.versioni.findIndex((v) => v.n === n)
   if (i < 0) i = n == null && !cambia && !S.modificata ? Math.min(S.att, r.versioni.length - 1) : r.versioni.map((v) => !v.annullata).lastIndexOf(true)
   if (cambia || n != null || !S.modificata) { apriVersione(i); dopoApertura() } else elencoVersioni()
@@ -132,6 +132,8 @@ window.scultura.suEvento(async (x) => {
     if (sua && sua !== S.codice && !S.modificata) await apri(sua, -1); else if (S.codice) await apri(S.codice)
   } else if (x.tipo === 'vista' && x.vista !== 'com-è') inquadraTutto(x.vista)
 })
+
+collegaSculture((c) => apri(c, -1), () => S.modificata)
 
 // ---------- avvio: il tavolo di questa finestra, la sua scultura (o l'ultima, o una nuova dall'esempio)
 void (async () => {
