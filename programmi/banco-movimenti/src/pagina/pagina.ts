@@ -182,8 +182,14 @@ window.movimenti.suEvento(async (x) => {
   // la foto della finestra intera falliva quando un'altra finestra la copriva)
   if (x.tipo === 'foto' && x.richiesta) {
     if (typeof x.tempo === 'number') { suona(false); EL.orologio.tempo = x.tempo }
+    // finestra ridotta a icona = tela minuscola (pc2 21/12: foto 300×150 senza errori): si disegna a 1280×800 e poi si torna com'era
+    const tela = rend.domElement, prima = { w: tela.width, h: tela.height, pr: rend.getPixelRatio(), asp: cam.aspect }
+    const piccola = tela.width < 640 || tela.height < 400
+    if (piccola) { rend.setPixelRatio(1); rend.setSize(1280, 800, false); cam.aspect = 1280 / 800; cam.updateProjectionMatrix() }
     inquadra(x.vista); EL.passo(0); rend.render(scena, cam)
-    window.movimenti.foto(x.richiesta, rend.domElement.toDataURL('image/png'))
+    const png = tela.toDataURL('image/png')
+    if (piccola) { rend.setPixelRatio(prima.pr); rend.setSize(prima.w / prima.pr, prima.h / prima.pr, false); cam.aspect = prima.asp; cam.updateProjectionMatrix() }
+    window.movimenti.foto(x.richiesta, png)
   }
 })
 

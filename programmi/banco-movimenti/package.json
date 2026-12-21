@@ -1,6 +1,6 @@
 {
   "name": "banco-movimenti",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Banco dei movimenti: mostra a Nico animazioni dei corpi, espressioni ed effetti grafici, in tavoli a schede. Programma a sé per Windows.",
   "type": "module",

@@ -25,6 +25,7 @@ export function scatola (o: THREE.Object3D, soloVisibili = false): THREE.Box3 {
   const giro = (x: THREE.Object3D) => {
     if (soloVisibili && !x.visible) return
     const m = x as THREE.Mesh
+    if ((x as THREE.Bone).isBone) b.expandByPoint(x.getWorldPosition(new THREE.Vector3()))   // mocap .bvh: solo ossa, niente pelle
     if (m.isMesh && m.geometry) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); t.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld); b.union(t) }
     for (const c of x.children) giro(c)
   }
