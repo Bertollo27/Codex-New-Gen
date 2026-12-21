@@ -98,6 +98,9 @@ export function inquadraTutto (vista = 'fronte') {
   const largo = 2 * d * tan * cam.aspect
   if (vista === 'fronte' || vista === 'retro') centro.x -= (vista === 'fronte' ? 1 : -1) * coperto / 2 * largo
   const dir = new THREE.Vector3(...(DIREZIONI[vista] ?? DIREZIONI.fronte)).normalize()
+  // molti modelli in fila (es. 9 corpi a braccia aperte, ~12 m) portano la camera oltre il piano lontano: si allarga
+  const lontano = Math.max(20, (d + dim.length()) * 1.5)
+  if (cam.far !== lontano) { cam.far = lontano; cam.updateProjectionMatrix() }
   ctr.target.copy(centro); cam.position.copy(centro).addScaledVector(dir, d); ctr.update()
 }
 
