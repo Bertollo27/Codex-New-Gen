@@ -18,7 +18,7 @@ import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import CODICE, METODO_ZONE, VERSIONE, banco, completa, lavoro, scansione
+from . import CODICE, METODO_ZONE, VERSIONE, banco, completa, gruppo, lavoro, scansione
 from .motore import Motore, memoria_esaurita
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -60,19 +60,19 @@ def tipo_di(cartella):
     try:
         with open(os.path.join(cartella, 'info.json'), encoding='utf-8') as f:
             t = json.load(f).get('tipo')
-        return t if t in ('completa', 'scansione') else 'zone'
+        return t if t in ('completa', 'scansione', 'gruppo') else 'zone'
     except (OSError, ValueError):
         return 'zone'
 
 
 def trova_lavori(cartella):
     """Tutte le cartelle di lavoro sotto `cartella` (o lei stessa, se è un lavoro): <…>/_zone/<chiave>/ e
-    <…>/_completa/<chiave>-<n>/ e <…>/_scansione/<chiave>-<n>/."""
+    <…>/_completa/<chiave>-<n>/, <…>/_scansione/<chiave>-<n>/ e <…>/_gruppo/<chiave>-<n>/."""
     if os.path.exists(os.path.join(cartella, 'info.json')):
         return [cartella]
     out = []
     for d, sotto, _file in os.walk(cartella):
-        if os.path.basename(d) in ('_zone', '_completa', '_scansione'):
+        if os.path.basename(d) in ('_zone', '_completa', '_scansione', '_gruppo'):
             out += [os.path.join(d, s) for s in sorted(sotto) if os.path.exists(os.path.join(d, s, 'info.json'))]
             sotto[:] = []
         else:
@@ -111,16 +111,16 @@ class Riconoscitore:
         if not forza and self.gia_fatto(cartella):
             return False
         self.in_coda.add(cartella)
-        # «completa» passa davanti (il Banco aspetta la risposta al massimo 5 minuti), poi «scansione», poi le zone
+        # «completa» passa davanti (il Banco aspetta la risposta al massimo 5 minuti), poi «scansione», «gruppo», le zone
         self.contatore += 1
-        self.coda.put(({'completa': 0, 'scansione': 1}.get(tipo_di(cartella), 2), self.contatore, cartella, forza))
+        self.coda.put(({'completa': 0, 'scansione': 1, 'gruppo': 2}.get(tipo_di(cartella), 3), self.contatore, cartella, forza))
         return True
 
     def serie(self, cartella, forza=False):
         return [c for c in trova_lavori(cartella) if self.metti(c, forza)]
 
     def gia_fatto(self, cartella):
-        if tipo_di(cartella) in ('completa', 'scansione'):
+        if tipo_di(cartella) in ('completa', 'scansione', 'gruppo'):
             return os.path.exists(os.path.join(cartella, 'fatto.json'))
         try:
             lav = lavoro.leggi_lavoro(cartella)
@@ -155,6 +155,13 @@ class Riconoscitore:
                               lambda: scansione.esegui(cartella, self.motore, prog, self.log.info, anteprime=self.imp.get('anteprime_scansione', False)))
         return {'scansione': os.path.basename(cartella), 'secondi': f['secondi'], 'conta': f['conta']}
 
+    def gruppo(self, cartella):
+        self.log.info(f'gruppo {os.path.basename(cartella)}')
+        prog = {'codice': CODICE, 'versione': VERSIONE}
+        f = self.con_risposta(cartella, gruppo.FORMATO,
+                              lambda: gruppo.esegui(cartella, self.motore, prog, self.log.info, anteprime=self.imp.get('anteprime_scansione', False)))
+        return {'gruppo': os.path.basename(cartella), 'secondi': f['secondi'], 'tipo': f['tipo']}
+
     def completa(self, cartella):
         self.log.info(f'completa {os.path.basename(cartella)}')
         f = self.con_risposta(cartella, completa.FORMATO, lambda: completa.esegui(cartella, self.motore, self.log.info))
@@ -167,6 +174,8 @@ class Riconoscitore:
             return self.completa(cartella)
         if t == 'scansione':
             return self.scansione(cartella)
+        if t == 'gruppo':
+            return self.gruppo(cartella)
         lav = lavoro.leggi_lavoro(cartella)
         self.log.info(f'lavoro {lav["chiave"]}: {len(lav["viste"])} viste, {lav["nfacce"]} triangoli')
         imp = lavoro.impronta(lav, self.fam_doc['versione'], METODO_ZONE)

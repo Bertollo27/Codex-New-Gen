@@ -73,7 +73,7 @@ class MotoreFinto:
         pass
 
     def trova(self, im, parole, soglia):
-        return [(parole.index(p), 0.3, [0, 0, im.width, im.height]) for p in ('a helmet', 'a boot') if p in parole]
+        return [(parole.index(p), s, [0, 0, im.width, im.height]) for p, s in (('a helmet', 0.3), ('a boot', 0.2)) if p in parole]
 
     def ritaglia(self, im, riquadri):
         return [np.ones((im.height, im.width), bool) for _ in riquadri]
@@ -139,6 +139,41 @@ class Prove(unittest.TestCase):
         with self.assertRaises(ValueError):
             Riconoscitore(motore=MotoreFinto()).fai(lav)
         self.assertIn('ordine diverso', json.load(open(os.path.join(lav, 'fatto.json')))['errore'])
+
+    def lavoro_gruppo(self, sel):
+        g = os.path.join(self.tmp, 'm.glb')
+        scrivi_glb(g)
+        lav = os.path.join(self.tmp, 'riconoscitore', '_gruppo', 'bd-1-9')
+        os.makedirs(lav)
+        np.array(sel, np.uint8).tofile(os.path.join(lav, 'gruppo.bin'))
+        with open(os.path.join(lav, 'info.json'), 'w') as f:
+            json.dump({'tipo': 'gruppo', 'formato': 'gruppo/1', 'chiave': 'bd-1', 'modello': g, 'nfacce': 4, 'nome': 'testa'}, f)
+        return lav
+
+    @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
+    def test_gruppo(self):
+        lav = self.lavoro_gruppo([1, 1, 0, 0])
+        ric = Riconoscitore(motore=MotoreFinto())
+        self.assertIn(lav, trova_lavori(self.tmp))
+        ric.fai(lav)
+        self.assertTrue(ric.gia_fatto(lav))
+        with open(os.path.join(lav, 'bd-1.gruppo.json')) as f:
+            p = json.load(f)
+        self.assertEqual(p['formato'], 'gruppo-proposta/1')
+        self.assertEqual((p['nome'], p['facce_gruppo']), ('testa', 2))
+        # elmo (0,3) batte stivale (0,2) in ogni foto che vede il gruppo
+        self.assertEqual(p['tipi'][0]['tipo'], 'elmo')
+        self.assertEqual(p['tipi'][0]['sicurezza'], 1.0)
+        self.assertFalse(p['non_so'])
+        self.assertEqual(len(p['colori']), 1)
+        self.assertAlmostEqual(p['colori'][0]['quota'], 1.0)
+
+    def test_gruppo_lunghezza_sbagliata(self):
+        lav = self.lavoro_gruppo([1, 1, 0])
+        with self.assertRaises(ValueError):
+            Riconoscitore(motore=MotoreFinto()).fai(lav)
+        with open(os.path.join(lav, 'fatto.json')) as f:
+            self.assertIn('gruppo.bin', json.load(f)['errore'])
 
     def test_fbx_errore_in_fatto(self):
         lav = self.lavoro(os.path.join(self.tmp, 'manca.fbx'))
