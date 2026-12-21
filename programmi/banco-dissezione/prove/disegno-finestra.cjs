@@ -36,6 +36,15 @@ const fs = require('fs')
   for (const dx of [0, 40, -40, 80, -80, 120, -120]) { await w.mouse.click(rv.x + dx, rv.y); await w.waitForTimeout(700); if (await w.$$eval('#disegno circle.manca', l => l.length) < mancaPrima) break }
   await w.waitForTimeout(1500)
   const salvato = await w.evaluate(async (codice) => Object.keys((await window.banco.azione('banco.leggi', { codice, voce: 'scheletro' })).valore.dati.punti).filter(k => k.startsWith('collopiede')), codice)
+  // salvataggio che fallisce (fascicolo rotto per finta): l'avviso resta fisso finché un salvataggio non riesce
+  const ff = require('node:path').join(dati, 'fascicoli', codice, 'fascicolo.json'), buono = fs.readFileSync(ff)
+  fs.writeFileSync(ff, '{rotto'); await w.click('#disegno circle.punto >> nth=0'); await w.waitForTimeout(300)
+  for (const dx of [0, 40, -40, 80]) { await w.mouse.click(rv.x + dx, rv.y + 30); await w.waitForTimeout(400) }
+  await w.waitForTimeout(3000)
+  const nonSalvato = { avviso: await w.textContent('#avviso'), visibile: await w.isVisible('#nonSalvato'), testo: await w.textContent('#nonSalvato') }
+  fs.writeFileSync(ff, buono); await w.click('#disegno circle.punto >> nth=0'); await w.mouse.click(rv.x + 3, rv.y + 30); await w.waitForTimeout(2500)
+  nonSalvato.dopo = await w.isVisible('#nonSalvato')
+  out.nonSalvato = nonSalvato
   out.mancante = { mancaPrima, avvisoManca, mancaDopo: await w.$$eval('#disegno circle.manca', l => l.length), salvato }
   // schermata Braccia: si accendono solo 6 punti
   await w.click('#disegno .schermate button:has-text("Braccia")'); await w.waitForTimeout(1500)

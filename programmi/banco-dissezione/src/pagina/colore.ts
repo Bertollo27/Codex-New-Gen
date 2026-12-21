@@ -60,6 +60,8 @@ export class PannelloColore {
   /** la bozza della scelta azzurra: si scrive poco dopo ogni cambiamento, solo dopo averla cercata alla riapertura */
   private bozzaPronta = false
   private timerBozza = 0
+  /** ogni salvataggio dice se è riuscito (la pagina tiene fisso l'avviso finché non riesce) */
+  suSalvato: (cosa: string, ok: boolean) => void = () => {}
   /** Ctrl+Z senza più passi della scelta: si annulla l'ultima modifica salvata delle zone (dallo storico) */
   suAnnullaSalvato: () => void = () => {}
   private strumento: Strumento = 'colore'
@@ -395,7 +397,9 @@ export class PannelloColore {
     if (!this.codice) return
     const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z), ...(this.applicate.size ? { applicate: [...this.applicate] } : {}),
       ...(this.confermate.size ? { confermate: [...this.confermate] } : {}), ...(this.extra.length ? { corpi_extra: this.extra } : {}) }
-    if (!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))) return
+    const ok = !!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))
+    this.suSalvato('zone e pezzi', ok)
+    if (!ok) return
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)
   }

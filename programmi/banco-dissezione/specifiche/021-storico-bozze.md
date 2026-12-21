@@ -28,3 +28,9 @@ Le scritture restano atomiche (file temporaneo + rinomina): una chiusura di bott
   salvataggio identico fuori dallo storico. `test/archivio.test.ts`: bozza scritta, riletta, tolta, nome sbagliato.
 - `prove/annulla-finestra.cjs` sull'orco: pennello, chiusura con SIGKILL, la scelta torna (14 punti); due pezzi,
   chiusura di botto, «↶ Annulla» toglie il secondo. `prove/bambola-finestra.cjs`: due pulsanti, la scelta resta.
+
+## Aggiunta 0.5.1: «⚠ Non salvato» fisso
+
+- pc2 21/12: dalle 14:58 alle 16:07 il Banco 0.4.2 non ha scritto niente (probabile limite dei 50 cm, avviso di 5 s).
+  Ora se un salvataggio di punti o zone fallisce, in alto resta «⚠ Non salvato: …» finché lo stesso salvataggio non
+  riesce. Prova: `prove/disegno-finestra.cjs` (fascicolo rotto per finta: l'avviso resta; rimesso a posto: sparisce).

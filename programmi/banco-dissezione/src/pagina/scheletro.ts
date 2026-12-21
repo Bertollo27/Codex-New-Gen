@@ -174,6 +174,9 @@ export class PannelloScheletro {
   /** I punti dello scheletro (copie), per chi stima altro da loro. */
   get punti (): Record<string, Xyz> | null { return this.sk ? Object.fromEntries(Object.entries(this.sk.punti).map(([k, p]) => [k, [...p.xyz] as Xyz])) : null }
 
+  /** ogni salvataggio dice se è riuscito (la pagina tiene fisso l'avviso finché non riesce) */
+  suSalvato: (cosa: string, ok: boolean) => void = () => {}
+
   /** Ctrl+Z senza più ritocchi in memoria (es. dopo una riapertura): si annulla l'ultimo salvataggio, dallo storico */
   suAnnullaSalvato: () => void = () => {}
 
@@ -194,6 +197,7 @@ export class PannelloScheletro {
     if (!this.codice || !this.sk) return false
     const codice = this.codice, scheletro = this.sk
     const r = await this.chiama(() => window.banco.azione('banco.scheletro', { codice, scheletro }))
+    this.suSalvato('punti dello scheletro', !!r)
     if (!r) return false
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)
