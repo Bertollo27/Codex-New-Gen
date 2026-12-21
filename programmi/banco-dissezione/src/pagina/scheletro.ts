@@ -35,6 +35,10 @@ export class PannelloScheletro {
   attivo = false
   /** la catena è cambiata (dopo un salvataggio o un'approvazione) */
   suCatena: (c: StatoCatena[]) => void = () => {}
+  /** il punto scelto è cambiato (per il disegno di riferimento) */
+  suScelto: (k: string | null) => void = () => {}
+  /** dove «⊙ Al centro» porterebbe il punto scelto (la pallina bianca), ricalcolata quando il punto si ferma */
+  private prop: Xyz | null = null
   /** i punti sono cambiati (anche durante un trascinamento): la bambola accanto si rimette in posa */
   suPunti: (punti: Record<string, Xyz> | null) => void = () => {}
   private vista: Vista3d
@@ -68,7 +72,31 @@ export class PannelloScheletro {
   get nomeScelto () { return this.scelto }
   private get punto () { return this.sk && this.scelto ? this.sk.punti[this.scelto] : null }
 
-  scegli (k: string | null) { this.scelto = k && this.sk?.punti[k] ? k : null; this.ridisegna() }
+  scegli (k: string | null) { this.scelto = k && this.sk?.punti[k] ? k : null; this.ridisegna(); this.suScelto(this.scelto) }
+
+  /** Lo scheletro com'è ora (per il disegno di riferimento: chi c'è, chi è ritoccato). */
+  get scheletro (): Scheletro | null { return this.sk }
+
+  /**
+   * Piazza il punto scelto dove hai cliccato sul modello (x, y nella vista, -1..1): al centro del volume lungo il raggio,
+   * o sulla superficie per naso, sommità e punte. Ctrl+Z lo riporta dov'era. Torna false se il clic non tocca il modello.
+   */
+  piazza (x: number, y: number): boolean {
+    const k = this.scelto; if (!k || !this.sk) return false
+    const c = DI_SUPERFICIE.test(k) ? this.vista.colpo(this.inPixel(x, y))?.punto ?? null : this.vista.centroLungoRaggio(x, y)
+    if (!c) return false
+    this.metti(k, c.map((v) => +v.toFixed(4)) as Xyz); return true
+  }
+
+  private inPixel (x: number, y: number) { const r = this.vista.tela.getBoundingClientRect(); return { clientX: r.left + (x + 1) / 2 * r.width, clientY: r.top + (1 - y) / 2 * r.height } }
+
+  /** Il centro proposto per il punto scelto (null per i punti di superficie o se non si trova). */
+  private calcolaProposta (): Xyz | null {
+    const p = this.punto, k = this.scelto
+    if (!p || !k || !this.sk || DI_SUPERFICIE.test(k)) return null
+    const n = NELLO_SPESSORE.test(k) ? normalePalmo(this.sk.punti, k.slice(-2)) : null
+    return n ? centroSpessore(this.vista.triangoli, p.xyz, n) : NELLO_SPESSORE.test(k) ? null : centroDelVolume(this.vista.triangoli, p.xyz, assePunto(this.sk.punti, k))
+  }
 
   private sposta (xyz: Xyz, fine: boolean) {
     const p = this.punto; if (!p || !this.scelto) return
@@ -142,6 +170,7 @@ export class PannelloScheletro {
   private ridisegna (soloVista = false) {
     const sk = this.sk, p = this.punto
     this.vista.mostraScheletro(sk?.punti ?? null, this.scelto)
+    if (!soloVista) { this.prop = this.calcolaProposta(); this.vista.mostraProposta(this.prop) } else this.vista.mostraProposta(null)
     this.suPunti(sk ? Object.fromEntries(Object.entries(sk.punti).map(([k, x]) => [k, x.xyz])) : null)
     this.fette.mostra(p && sk && this.scelto ? { c: p.xyz, asse: assePunto(sk.punti, this.scelto), altri: Object.entries(sk.punti).filter(([k]) => k !== this.scelto).map(([k, x]) => [NOMI[k] ?? k, x.xyz]) } : null)
     if (soloVista) { this.cursori(); return }
@@ -164,6 +193,9 @@ export class PannelloScheletro {
     ;(this.$('bUfficiale') as HTMLButtonElement).disabled = !sk || this.ufficiale
     if (!p || !this.scelto) return
     this.$('nomePunto').textContent = NOMI[this.scelto] ?? this.scelto
+    const bc = this.$('bCentro') as HTMLButtonElement, dist = this.prop ? Math.hypot(...this.prop.map((v, i) => v - p.xyz[i])) * 100 : null
+    bc.disabled = !this.prop
+    bc.textContent = DI_SUPERFICIE.test(this.scelto) ? '⊙ Sta sulla superficie: spostalo a mano' : dist === null ? '⊙ Al centro del volume: non trovato' : `⊙ Al centro del volume · ${dist.toLocaleString('it', { maximumFractionDigits: 1 })} cm (C)`
     const cur = this.$('cursoriPunto')
     cur.replaceChildren(...ASSI.map(([nome, i]) => {
       const l = document.createElement('label'), r = document.createElement('input'), v = document.createElement('span')

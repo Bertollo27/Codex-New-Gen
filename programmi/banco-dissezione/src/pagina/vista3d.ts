@@ -61,6 +61,11 @@ export class Vista3d {
   suManiglia: (xyz: Xyz, fine: boolean) => void = () => {}
   /** «✋ Segna a mano»: finché c'è, un clic fermo sulla vista va qui (coordinate -1..1) e non sceglie punti */
   segnando: ((x: number, y: number) => void) | null = null
+  /** un clic fermo sul modello che non cade su un punto (per piazzare il punto scelto dal disegno) */
+  suClicModello: ((x: number, y: number) => void) | null = null
+  private ultimoClic: { t: number; x: number; y: number } | null = null
+  /** la pallina bianca: dove «⊙ Al centro» porterebbe il punto scelto */
+  private proposta = new THREE.Mesh(new THREE.SphereGeometry(0.012, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: 0.85 }))
 
   constructor (contenitore: HTMLElement) {
     this.contenitore = contenitore
@@ -92,7 +97,16 @@ export class Vista3d {
       const ray = new THREE.Raycaster(); ray.setFromCamera(mouse, this.camera)
       const colpo = ray.intersectObjects([...this.sfere.keys()], false)[0]
       if (colpo) this.suScelta(this.sfere.get(colpo.object) ?? null)
+      else if (this.suClicModello) {
+        // il secondo clic di un doppio clic non piazza di nuovo: il doppio clic centra la camera
+        const ora = performance.now(), doppio = this.ultimoClic && ora - this.ultimoClic.t < 400 && Math.hypot(e.clientX - this.ultimoClic.x, e.clientY - this.ultimoClic.y) < 6
+        this.ultimoClic = doppio ? null : { t: ora, x: e.clientX, y: e.clientY }
+        if (!doppio) this.suClicModello(mouse.x, mouse.y)
+      }
     })
+    // doppio clic: la camera si centra dove hai cliccato e si avvicina (il «centra» del cantiere, Nico 21/12)
+    this.renderer.domElement.addEventListener('dblclick', (e) => { const c = this.colpo(e); if (c) this.centraSu(c.punto) })
+    this.proposta.visible = false; this.proposta.renderOrder = 1002; this.scena.add(this.proposta)
     new ResizeObserver(() => this.misura()).observe(contenitore)
     const giro = () => { if (this.sporco) { this.sporco = false; this.renderer.render(this.scena, this.camera); this.dopoDisegno() } requestAnimationFrame(giro) }   // disegna solo quando serve
     giro()
@@ -105,7 +119,7 @@ export class Vista3d {
   get tela (): HTMLCanvasElement { return this.renderer.domElement }
 
   /** Lo scheletro si vede solo nella fase Punti. */
-  set scheletroVisibile (v: boolean) { this.scheletro.visible = v; if (!v) this.gizmo.detach(); this.sporco = true }
+  set scheletroVisibile (v: boolean) { this.scheletro.visible = v; if (!v) { this.gizmo.detach(); this.proposta.visible = false } this.sporco = true }
 
   /** Argilla (fase Punti), la texture del modello o le due argille della fase Colore. */
   vista (m: ModoVista) { this.modo = m; this.materiali(m); this.sporco = true }
@@ -183,6 +197,17 @@ export class Vista3d {
     const mezzo = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), d = Math.max(s.y / 2, s.x / 2 / this.camera.aspect) / mezzo * 1.15 + s.z / 2
     this.orbita.target.copy(c); this.camera.position.set(c.x, c.y + s.y * 0.05, c.z + d); this.orbita.update(); this.sporco = true
   }
+
+  /** Avvicina la camera al punto, tenendo la direzione da cui guardi: un riquadro del 12% dell'altezza del modello. */
+  centraSu (p: Xyz) {
+    const c = new THREE.Vector3().fromArray(p), lato = Math.max(0.08, this.box.getSize(new THREE.Vector3()).y * 0.12)
+    const mezzo = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), d = lato / 2 / mezzo * 1.6
+    const dir = this.camera.position.clone().sub(this.orbita.target).normalize()
+    this.orbita.target.copy(c); this.camera.position.copy(c).addScaledVector(dir, d); this.orbita.update(); this.sporco = true
+  }
+
+  /** La pallina bianca della proposta (null = spenta). */
+  mostraProposta (p: Xyz | null) { this.proposta.visible = !!p && this.scheletro.visible; if (p) this.proposta.position.fromArray(p); this.sporco = true }
 
   /** Punti e linee dello scheletro sopra il modello (si vedono anche attraverso). */
   mostraScheletro (punti: Record<string, PuntoScheletro> | null, scelto: string | null = this.scelto) {

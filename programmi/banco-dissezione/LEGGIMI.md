@@ -65,3 +65,4 @@ finestra; i dati vanno nella cartella scritta in `impostazioni.json` della carte
 | Strati e gusci (fase «2 · Strati», sbucciare il modello) | rifinito, prove verdi | `src/strati/`, `src/pagina/strati.ts`, `specifiche/016-strati.md`, `schede/strati.md` |
 | Pelle anatomica (cursori, ricette, adatta, tieni nel disegno; corpo in `corpi/`) | rifinito, prove verdi | `src/pelle/`, `src/pagina/pelle.ts`, `corpi/`, `specifiche/017-pelle.md`, `schede/pelle.md` |
 | Curve di livello (isometriche sugli strati) | rifinito, prove verdi | `src/strati/curve.ts`, `src/pagina/strati.ts`, `specifiche/018-curve.md`, `schede/curve.md` |
+| Interfaccia un passo alla volta (passi, libreria a scomparsa, disegno di riferimento) | prima consegna, prove verdi | `src/pagina/disegno.ts`, `src/pagina/pagina.ts`, `specifiche/019-interfaccia.md`, `schede/interfaccia.md` |

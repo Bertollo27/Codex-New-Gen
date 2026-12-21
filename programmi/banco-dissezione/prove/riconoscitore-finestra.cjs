@@ -54,7 +54,7 @@ function leggiPng (b) {
   out.catena = (await w.textContent('#catena')).slice(0, 200)
   await w.waitForTimeout(1500); await w.screenshot({ path: dati + '-zone.png' })
   // riaprendo, le zone non si mettono una seconda volta
-  await w.click('#elenco li'); await w.waitForTimeout(4000)
+  await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForTimeout(4000)
   out.zoneRiaperte = await w.$$eval('#zone li input', l => l.map(x => x.value))
   out.esame = esame; out.info = info.filter((t) => /Colore/.test(t)); out.err = err
   console.log(JSON.stringify(out, null, 1)); await app.close(); server.close()

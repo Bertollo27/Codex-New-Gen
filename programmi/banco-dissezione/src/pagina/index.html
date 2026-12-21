@@ -8,19 +8,24 @@
 </head>
 <body>
   <header>
+    <button id="bLibreria" type="button" aria-pressed="true" title="Apri o chiudi la libreria dei modelli">☰ Libreria</button>
     <b>Banco di Dissezione</b>
-    <button id="bApri" type="button" title="Il modello viene spostato nella libreria del Banco">Porta un modello nella libreria…</button>
-    <button id="bImporta" type="button" disabled>Importa analisi del cantiere…</button>
-    <button id="bRestituisci" type="button" disabled title="Rimette il file del modello nella cartella da cui era venuto; le analisi restano">Restituisci il file</button>
     <span id="titolo" class="tenue">nessun modello aperto</span>
+    <nav id="fasi"><button type="button" data-fase="punti" title="I punti dello scheletro, la bambola e il manichino">1 · Scheletro</button><button type="button" data-fase="colore" title="Le zone e i pezzi del modello">2 · Zone e pezzi</button><button type="button" data-fase="strati" title="La forma attorno al corpo: strati, gusci, pelle">3 · Forma</button><button type="button" data-fase="riepilogo" title="Il modello spezzato e le schede">4 · Riepilogo</button></nav>
   </header>
-  <aside id="sinistra"><h2>Libreria</h2><ul id="elenco"></ul></aside>
+  <aside id="sinistra"><h2>Libreria</h2>
+    <div class="comandi"><button id="bApri" type="button" title="Il modello viene spostato nella libreria del Banco">+ Porta un modello…</button></div>
+    <ul id="elenco"></ul>
+    <details><summary class="tenue piccolo">Altro sul modello aperto</summary><div class="comandi">
+      <button id="bImporta" type="button" disabled>Importa analisi del cantiere…</button>
+      <button id="bRestituisci" type="button" disabled title="Rimette il file del modello nella cartella da cui era venuto; le analisi restano">Restituisci il file</button></div></details>
+  </aside>
+  <aside id="disegno" aria-label="Disegno di riferimento"></aside>
   <main id="vista"><section id="fette" hidden></section>
     <div id="segnaVista" hidden><b>✋ Segna a mano</b><span id="segnaMsg"></span>
       <button id="bSegnaIndietro" type="button" title="Toglie l'ultimo punto (Backspace, Ctrl+Z)">↶ Indietro</button><button id="bSegnaSalta" type="button">Salta questo</button>
       <button id="bSegnaFatto" type="button" class="forte">✓ Fatto</button><button id="bSegnaChiudi" type="button" title="Esci senza cambiare lo scheletro (Esc)">✕</button></div></main>
   <aside id="destra">
-    <nav id="fasi"><button type="button" data-fase="colore" title="I colori e le zone del modello">0 · Colore</button><button type="button" data-fase="punti" title="Lo scheletro del modello">1 · Punti</button><button type="button" data-fase="strati" title="Gli strati del modello attorno al corpo, da sbucciare">2 · Strati</button></nav>
     <section id="faseColore">
       <p id="infoColore" class="tenue"></p>
       <h2>Vista</h2>
@@ -57,17 +62,17 @@
       <h2>Scheletro</h2>
       <div class="comandi">
         <button id="bScheletro" type="button" disabled title="Foto del modello da 9 angoli, pose riconosciute in ogni foto, punti 3D dall'incrocio delle viste">🎥 Scheletro dalle foto</button>
-        <button id="bPartiQui" type="button" disabled title="Come sopra, ma il davanti è la vista che hai adesso: gira il modello di fronte e premi">📷 Parti da qui</button>
-        <button id="bSegna" type="button" disabled title="Pochi clic sul modello: testa, anche, polsi, caviglie; il resto lo stima la bambola">✋ Segna a mano</button>
-        <button id="bManoS" type="button" disabled title="Palmo, nocche, giunti e punte delle dita della mano sinistra del modello, stimati dalla mano della bambola: poi li sistemi">🖐 Mano sx</button>
-        <button id="bManoD" type="button" disabled title="Come sopra, per la mano destra del modello">🖐 Mano dx</button>
       </div>
       <p id="infoScheletro" class="tenue"></p>
-      <div id="puntiScheletro" class="comandi punti"></div>
+      <details><summary class="tenue piccolo">Altri modi di partire</summary><div class="comandi">
+        <button id="bPartiQui" type="button" disabled title="Come sopra, ma il davanti è la vista che hai adesso: gira il modello di fronte e premi">📷 Parti da qui</button>
+        <button id="bSegna" type="button" disabled title="Pochi clic sul modello: testa, anche, polsi, caviglie; il resto lo stima la bambola">✋ Segna a mano</button>
+        <button id="bManoS" type="button" disabled hidden>🖐 Mano sx</button><button id="bManoD" type="button" disabled hidden>🖐 Mano dx</button></div></details>
+      <details><summary class="tenue piccolo">Elenco dei punti</summary><div id="puntiScheletro" class="comandi punti"></div></details>
       <div id="schedaPunto" hidden>
         <b id="nomePunto"></b> <small class="tenue">rispetto al punto delle foto · rotella ±1 mm, Maiusc ±1 cm</small>
         <div id="cursoriPunto"></div>
-        <div class="comandi"><button id="bCentro" type="button" title="Porta il punto al centro del volume nella fetta di traverso all'osso (tasto C)">⊙ Al centro del volume</button><button id="bOrigine" type="button">Torna al punto delle foto</button></div>
+        <div class="comandi"><button id="bCentro" type="button" class="forte" title="Porta il punto al centro del volume nella fetta di traverso all'osso (tasto C)">⊙ Al centro del volume</button><button id="bOrigine" type="button">Torna al punto delle foto</button></div>
       </div>
       <div class="comandi"><button id="bUfficiale" type="button" disabled title="Fissa questi punti come scheletro ufficiale del modello: apre il cancello della bambola. Un ritocco lo riporta a bozza.">✓ Scheletro ufficiale</button><small id="statoScheletro" class="tenue"></small></div>
       <h2>Bambola</h2>
@@ -96,7 +101,11 @@
       <div id="ricettePelle"></div>
       <details><summary class="tenue piccolo">Cursori di base</summary><div id="cursoriPelle"></div></details>
     </section>
-    <h2>Catena</h2><ol id="catena"></ol>
+    <section id="faseRiepilogo" hidden>
+      <h2>Riepilogo</h2>
+      <p class="tenue">Qui arriveranno il modello spezzato nei suoi pezzi, la scheda di ogni pezzo e la scheda del modello (stile, gruppi, tag).</p>
+    </section>
+    <details id="dettCatena"><summary class="tenue piccolo">Catena automatica</summary><ol id="catena"></ol></details>
   </aside>
   <div id="avviso" role="status" hidden></div>
   <div id="attesa" hidden>Apro il modello…</div>

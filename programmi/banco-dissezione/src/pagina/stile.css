@@ -1,6 +1,6 @@
 :root { --fondo: #15171c; --pannello: #1d2027; --linea: #2c313b; --testo: #e6e2d8; --tenue: #8b8f99; --oro: #d6a64a; --verde: #6fbf73; --rosso: #d9645a; --ambra: #e0a33c; }
 * { box-sizing: border-box } [hidden] { display: none !important }
-body { margin: 0; height: 100vh; display: grid; grid-template: 44px 1fr / 230px minmax(0, 1fr) 330px; grid-template-areas: "testa testa testa" "sx vista dx"; background: var(--fondo); color: var(--testo); font: 14px system-ui, sans-serif }
+body { margin: 0; height: 100vh; display: grid; grid-template: 48px minmax(0, 1fr) / 220px 240px minmax(0, 1fr) 330px; grid-template-areas: "testa testa testa testa" "sx dis vista dx"; background: var(--fondo); color: var(--testo); font: 14px system-ui, sans-serif }
 header { grid-area: testa; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: var(--pannello); border-bottom: 1px solid var(--linea) }
 header b { color: var(--oro); margin-right: 8px }
 button { background: #2a2f39; color: var(--testo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer }
@@ -26,7 +26,7 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 .fette-testa { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 4px } .fette-testa input { width: 90px; vertical-align: middle }
 .fette-testa button.prendi { padding: 2px 8px; font-size: 12px } #fette.prendi canvas { cursor: crosshair }
 .fette-viste { display: flex; gap: 6px } .fette-viste figure { margin: 0; text-align: center; font-size: 11px; color: var(--tenue) } .fette-viste canvas { width: 180px; height: 180px; display: block; border-radius: 4px; cursor: grab }
-#fasi { display: flex; gap: 4px; margin-bottom: 6px } #fasi button { flex: 1 } #fasi button.forte, button.forte { border-color: var(--oro); background: #3a3426 }
+#fasi { display: flex; gap: 6px; margin-left: auto } #fasi button { border-radius: 16px; padding: 6px 14px } #fasi button.forte, button.forte { border-color: var(--oro); background: #3a3426 }
 .riga { align-items: center; margin: 4px 0 } .cursore { display: flex; align-items: center; gap: 6px; font-size: 12px; flex: 1; min-width: 0 } .cursore input { flex: 1; min-width: 0 } .cursore span { min-width: 48px; text-align: right }
 #rigaSalto { flex-basis: 100% }
 #rigaRaggio { margin: 6px 0 } #infoColore { font-size: 12px; margin: 4px 0 8px }
@@ -48,3 +48,18 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 #puntiScheletro details { flex-basis: 100% } #puntiScheletro summary { cursor: pointer; color: var(--tenue, #9aa); margin: 4px 0 } #puntiScheletro details button { margin: 2px }
 #listaStrati details { margin: 4px 0 } #listaStrati summary { cursor: pointer } #listaStrati label { display: block; margin: 2px 0 2px 22px; font-size: 12px }
 .campione { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px; vertical-align: middle }
+
+/* LIBRERIA A SCOMPARSA e DISEGNO DI RIFERIMENTO (Nico 21/12: la libreria si chiude; il disegno a lato in ogni schermata) */
+body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body.senza-libreria #sinistra { display: none }
+#bLibreria[aria-pressed="true"] { border-color: var(--oro); background: #3a3426 }
+#disegno { grid-area: dis; border-right: 1px solid var(--linea); background: #181a20; display: flex; flex-direction: column; gap: 8px; align-items: stretch }
+#disegno .schermate { display: flex; flex-wrap: wrap; gap: 4px } #disegno .schermate button { padding: 3px 8px; font-size: 12px; border-radius: 12px }
+#disegno .schermate small { color: var(--tenue) } #disegno .schermate small.finito { color: var(--verde) }
+#disegno svg.bambola { width: 100%; max-height: 62vh } #disegno svg.bambola.piccola { max-height: 22vh } #disegno svg.mano { width: 100%; max-height: 42vh }
+#disegno .linea { fill: none; stroke: #c9c6bf; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+#disegno circle.alone { fill: rgba(214,166,74,.2); stroke: var(--oro); stroke-width: 2 }
+#disegno circle.punto { stroke: #15171c; stroke-width: 2; cursor: pointer } #disegno circle.punto:focus-visible { outline: none; stroke: #fff }
+#disegno circle.da-fare { fill: var(--ambra) } #disegno circle.fatto { fill: var(--verde) } #disegno circle.manca { fill: #4a4f5a }
+#disegno circle.scelto { stroke: #fff; stroke-width: 3 }
+#disegno .legenda { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--tenue) } #disegno .legenda span { display: flex; align-items: center; gap: 4px }
+#disegno .legenda i { width: 9px; height: 9px; border-radius: 5px; display: inline-block } #disegno .legenda i.da-fare { background: var(--ambra) } #disegno .legenda i.fatto { background: var(--verde) } #disegno .legenda i.manca { background: #4a4f5a }

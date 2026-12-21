@@ -21,6 +21,7 @@ import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { Vista3d } from './vista3d.ts'
+import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 
 declare global { interface Window { banco: PortaBanco } }
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -32,8 +33,17 @@ const strati = new StratiColore(vista, $('vista'))
 const oraLocale = (t: string) => { const d = new Date(t + 'Z'); return isNaN(+d) ? t.replace('T', ' ') : d.toLocaleString('it', { dateStyle: 'short', timeStyle: 'short' }) }
 let aperto: string | null = null
 /** la fase aperta nel pannello di destra (Nico 20/12 03:54: 0 Colore si apre dopo l'import, 1 Punti) */
-type Fase = 'colore' | 'punti' | 'strati'
-let fase: Fase = (localStorage.getItem('banco.fase') as Fase) || 'colore'
+type Fase = 'colore' | 'punti' | 'strati' | 'riepilogo'
+let fase: Fase = (localStorage.getItem('banco.fase') as Fase) || 'punti'
+const disegno = new DisegnoRiferimento($('disegno'))
+
+// LIBRERIA A SCOMPARSA (Nico 21/12: «chiudibile e apribile così non dà fastidio»): aperta all'avvio per scegliere il
+// modello, si chiude da sola quando il modello si apre; il pulsante in alto la riapre
+function libreria (aperta: boolean) {
+  document.body.classList.toggle('senza-libreria', !aperta); $('bLibreria').setAttribute('aria-pressed', String(aperta))
+}
+libreria(true)
+$('bLibreria').addEventListener('click', () => libreria(document.body.classList.contains('senza-libreria')))
 
 function avvisa (testo: string, info = false) {
   const a = $('avviso'); a.textContent = testo; a.hidden = false; a.classList.toggle('info', info)
@@ -70,6 +80,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   const m = await chiama(f, 'Apro il modello…')
   if (!m) return
   aperto = m.fascicolo.codice
+  libreria(false)
   try {
     const { triangoli, altezza } = await vista.mostra(m.nome, m.contenuto)
     $('titolo').textContent = `${m.nome} · ${m.fascicolo.codice} · ${Math.round(triangoli).toLocaleString('it')} triangoli · ${altezza.toFixed(2)} m${m.nuovo ? ' · nuovo' : ''}`
@@ -120,7 +131,29 @@ pelle.suCatena = pannello.suCatena
 spezzato.suCatena = pannello.suCatena
 // la bambola appena scelta cambia la catena: si ridisegna (pc2 21/12: restava «manca» finché non si riapriva)
 bambola.suLetta = () => { if (aperto) void chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice: aperto! })).then((c) => { if (c) { disegnaCatena(c); void spezzato.aggiorna(aperto, c); void stratiModello.aggiorna(aperto, c); void pelle.aggiorna(aperto, c) } }) }
-pannello.suPunti = (p) => bambola.posa(p)
+pannello.suPunti = (p) => { bambola.posa(p); disegno.aggiorna(pannello.scheletro, pannello.nomeScelto) }
+pannello.suScelto = (k) => disegno.aggiorna(pannello.scheletro, k)
+
+// IL DISEGNO DI RIFERIMENTO guida lo scheletro: scegli il punto sul disegno, piazzalo col clic sul modello
+disegno.suPunto = (k) => { if (pannello.scheletro?.punti[k]) pannello.scegli(k); else if (!pannello.scheletro) avvisa('Prima serve lo scheletro: «🎥 Scheletro dalle foto».') }
+disegno.suSchermata = (s) => apriSchermata(s)
+function apriSchermata (s: Schermata) {
+  const P = pannello.punti; if (!P) { disegno.aggiorna(null, null); return }
+  if (s === 'manoS' || s === 'manoD') { if (!stimaMano(s === 'manoS' ? '_S' : '_D')) return }
+  const nomi = DisegnoRiferimento.puntiDi(s), Q = pannello.punti!, presenti = nomi.filter((k) => Q[k])
+  if (presenti.length) vista.inquadra(new THREE.Box3().setFromPoints(presenti.map((k) => new THREE.Vector3().fromArray(Q[k]))).expandByScalar(s.startsWith('mano') ? 0.03 : 0.08))
+  const sk = pannello.scheletro, primo = presenti.find((k) => !sk?.punti[k].ritoccato && !sk?.punti[k].segnato) ?? presenti[0] ?? null
+  pannello.scegli(primo)
+}
+vista.suClicModello = (x, y) => {
+  if (fase !== 'punti' || !pannello.nomeScelto) return
+  const k = pannello.nomeScelto
+  if (!pannello.piazza(x, y)) return
+  // il prossimo punto della schermata ancora da guardare si sceglie da solo
+  const sk = pannello.scheletro, nomi = DisegnoRiferimento.puntiDi(disegno.schermata).filter((n) => sk?.punti[n])
+  const dopo = nomi.slice(nomi.indexOf(k) + 1).concat(nomi.slice(0, nomi.indexOf(k) + 1)).find((n) => n !== k && !sk!.punti[n].ritoccato && !sk!.punti[n].segnato)
+  if (dopo) pannello.scegli(dopo); else disegno.aggiorna(sk, k)
+}
 
 const riconoscitore = new PannelloRiconoscitore(colore, chiama, $, avvisa, conAttesa)
 riconoscitore.suCatena = pannello.suCatena
@@ -128,7 +161,8 @@ riconoscitore.suCatena = pannello.suCatena
 async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
-  $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'; $('faseStrati').hidden = f !== 'strati'
+  $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'; $('faseStrati').hidden = f !== 'strati'; $('faseRiepilogo').hidden = f !== 'riepilogo'
+  disegno.conPunti = f === 'punti'; disegno.aggiorna(pannello.scheletro, null)
   stratiModello.attivo = f === 'strati'; pelle.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
   if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
@@ -219,17 +253,18 @@ $('bSegna').addEventListener('click', () => { if (aperto && fase === 'punti') se
 
 // 🖐 MANI: i punti della mano (palmo, nocche, giunti, punte) dove li porta la mano della bambola; poi si sistemano con
 // gli stessi attrezzi dello scheletro, guardando da vicino
-for (const [id, l, nome] of [['bManoS', '_S', 'sx'], ['bManoD', '_D', 'dx']] as const) $(id).addEventListener('click', () => {
-  const P = pannello.punti
-  if (!P) { avvisa('Prima serve lo scheletro: «🎥 Scheletro dalle foto» o «✋ Segna a mano».'); return }
+// Nel disegno: la schermata della mano li stima da sola la prima volta che si apre (niente tutto schermo).
+function stimaMano (l: '_S' | '_D'): boolean {
+  const P = pannello.punti, nome = l === '_S' ? 'sx' : 'dx'
+  if (!P) { avvisa('Prima serve lo scheletro: «🎥 Scheletro dalle foto» o «✋ Segna a mano».'); return false }
+  if (P['palmo' + l]) return true
   const st = bambola.mano(l, P)
-  if (!st) { avvisa(bambola.riferimento() ? `Per la mano ${nome} servono polso e gomito nello scheletro.` : 'Per la mano serve una bambola: «📥 Porta una bambola…».'); return }
+  if (!st) { avvisa(bambola.riferimento() ? `Per la mano ${nome} servono polso e gomito nello scheletro.` : 'Per la mano serve una bambola: sceglila qui a destra o «📥 Porta una bambola…».'); return false }
   const n = pannello.aggiungi(st, 'dalla mano della bambola')
-  pannello.scegli('palmo' + l)
-  const tutti = Object.values(st).concat([P['polso' + l]]), b = new THREE.Box3().setFromPoints(tutti.map((v) => new THREE.Vector3().fromArray(v))).expandByScalar(0.04)
-  vista.inquadra(b)
-  avvisa(n ? `Mano ${nome}: ${n} punti stimati dalla mano della bambola. Sistemali da vicino: clic su un punto, poi maniglia, cursori, fette o C.` : `Mano ${nome}: i punti c'erano già.`, true)
-})
+  avvisa(`Mano ${nome}: ${n} punti stimati dalla mano della bambola. Sistemali: scegli sul disegno, clicca sul modello, poi «⊙ Al centro» o C.`, true)
+  return true
+}
+for (const [id, s] of [['bManoS', 'manoS'], ['bManoD', 'manoD']] as const) $(id).addEventListener('click', () => disegno.apri(s))
 $('bApri').addEventListener('click', () => void mostra(() => window.banco.scegliModello()))
 $('bRestituisci').addEventListener('click', async () => {
   if (!aperto) return

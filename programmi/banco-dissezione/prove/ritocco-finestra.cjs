@@ -27,7 +27,7 @@ const { _electron } = require('playwright')
     await r.evaluate(el => { el.value = '1'; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')) })
     await w.waitForTimeout(1800); out.statoDopoRitocco = await w.textContent('#statoScheletro'); out.catenaDopo = await w.textContent('#catena')
     // riapertura: lo scheletro ritoccato si rilegge
-    await w.click('#elenco li'); await w.waitForTimeout(3000); out.chipsRiaperto = await w.textContent('#puntiScheletro')
+    await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForTimeout(3000); out.chipsRiaperto = await w.textContent('#puntiScheletro')
     await w.screenshot({ path: '/tmp/prova-rit/finale.png' })
   }
   out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()

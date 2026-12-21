@@ -14,7 +14,7 @@ const fs = require('fs')
   const out = {}
   await dialogo(file); await w.click('#bApri'); await w.waitForFunction(() => /triangoli/.test(document.getElementById('titolo').textContent), null, { timeout: 300000 })
   await w.click('[data-fase="punti"]'); await w.waitForTimeout(800)
-  await w.click('#bManoS'); out.senza = await w.textContent('#avviso')
+  await w.click('#disegno .schermate button:has-text("Mano sx")'); out.senza = await w.textContent('#avviso')
   await dialogo(rif); await w.click('#bPortaBambola'); await w.waitForFunction(() => /pezzi/.test(document.getElementById('infoBambola').textContent), null, { timeout: 60000 })
   // lo scheletro pulito: la bambola a riposo più grande, braccia in T
   const { leggiRif, puntiBambola } = await import(dir + '/src/bambola/rif.ts')
@@ -26,15 +26,15 @@ const fs = require('fs')
   delete M.testa; delete M.collopiede_S; delete M.collopiede_D
   const punti = Object.fromEntries(Object.entries(M).map(([n, v]) => [n, { xyz: v, viste: [], scarto_cm: 0, segnato: true }]))
   out.scheletro = await w.evaluate(async ({ codice, punti }) => (await window.banco.azione('banco.scheletro-segnato', { codice, nome: 'orco.glb', base: 0, bambola: null, punti })).ok, { codice, punti })
-  await w.click('#elenco li'); await w.waitForTimeout(5000)
-  const t0 = Date.now(); await w.click('#bManoS'); out.ms = Date.now() - t0
+  await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForTimeout(5000)
+  const t0 = Date.now(); await w.click('#disegno .schermate button:has-text("Mano sx")'); out.ms = Date.now() - t0
   await w.waitForTimeout(800)
   out.avviso = await w.textContent('#avviso')
   out.riquadro = await w.$$eval('#puntiScheletro summary', l => l.map(s => s.textContent))
   out.scelto = await w.textContent('#nomePunto')
   await w.screenshot({ path: dati + '-mano.png' })
   // C su una nocca: va nello spessore dorso-palmo (o avvisa se lì non c'è il modello)
-  await w.click('#puntiScheletro details[open] button:has-text("nocca medio sx")', { timeout: 5000 }); await w.waitForTimeout(300)
+  await w.evaluate(() => { document.getElementById('puntiScheletro').closest('details').open = true }); await w.click('#puntiScheletro details[open] button:has-text("nocca medio sx")', { timeout: 5000 }); await w.waitForTimeout(300)
   const prima = await w.evaluate(() => document.getElementById('cursoriPunto').textContent)
   await w.keyboard.press('c'); await w.waitForTimeout(500)
   out.dopoC = { prima, dopo: await w.evaluate(() => document.getElementById('cursoriPunto').textContent), avviso: await w.textContent('#avviso') }
@@ -42,8 +42,8 @@ const fs = require('fs')
   await w.keyboard.press('Control+z'); await w.waitForTimeout(300); await w.keyboard.press('Control+z'); await w.waitForTimeout(1500)
   out.dopoAnnulla = await w.$$eval('#puntiScheletro summary', l => l.map(s => s.textContent))
   // di nuovo la mano, poi si riapre il modello: la mano resta e la bambola accanto la segue
-  await w.click('#bManoS'); await w.waitForTimeout(2000)
-  await w.click('#elenco li'); await w.waitForTimeout(5000)
+  await w.click('#disegno .schermate button:has-text("Mano sx")'); await w.waitForTimeout(2000)
+  await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForTimeout(5000)
   out.riaperta = await w.$$eval('#puntiScheletro summary', l => l.map(s => s.textContent))
   await w.screenshot({ path: dati + '-bambola.png' })
   out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
