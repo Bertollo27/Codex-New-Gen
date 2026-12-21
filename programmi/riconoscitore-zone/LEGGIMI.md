@@ -64,7 +64,8 @@ nella zona (`scansione/pezzi.json`, 22 tipi), SAM li ritaglia, vince la maschera
 il tipo della maggioranza dei suoi pixel, la pelle conta anche a parte. Poi 3 giri di maggioranza sui lati (solo sotto
 il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lab, sicurezza, zona,
 conta, firma) e per ultimo `fatto.json` (con `errore` se qualcosa va storto). Metodo dello studio dei pezzi (21/12).
-In coda dopo «completa» e prima di «zone». `anteprime_scansione: true` in impostazioni.json salva le foto.
+In coda dopo «completa» e prima di «zone». Scansione e gruppo girano in un processo a parte (`a_parte` in
+impostazioni.json, di base entrambi), che restituisce la memoria a Windows quando finisce. `anteprime_scansione: true` in impostazioni.json salva le foto.
 
 ## Lavoro «gruppo/1» (dal Banco, che cos'è un gruppo di pezzi)
 

@@ -187,6 +187,31 @@ class Prove(unittest.TestCase):
         with open(os.path.join(lav, 'fatto.json')) as f:
             self.assertIn('gruppo.bin', json.load(f)['errore'])
 
+    def test_a_parte_legge_fatto_del_figlio(self):
+        import subprocess
+        from unittest import mock
+        from riconoscitore import servizio
+        lav = self.lavoro(os.path.join(self.tmp, 'm.glb'))
+        ric = Riconoscitore(motore=MotoreFinto())
+
+        def figlio(cmd, **kw):
+            self.assertEqual(cmd[-2:], ['lavoro', lav])
+            self.assertEqual(kw['env']['NG_RICONOSCITORE_FIGLIO'], '1')
+            with open(os.path.join(lav, 'fatto.json'), 'w') as f:
+                json.dump({'formato': 'scansione/1', 'secondi': 1, 'conta': {'elmo': 2}}, f)
+            return subprocess.CompletedProcess(cmd, 0)
+        with mock.patch.object(servizio, 'Motore', MotoreFinto), mock.patch.object(servizio.subprocess, 'run', figlio):
+            self.assertTrue(ric.da_fare_a_parte('scansione'))
+            self.assertEqual(ric.fai(lav)['conta'], {'elmo': 2})
+
+        def figlio_muto(cmd, **kw):
+            return subprocess.CompletedProcess(cmd, 3)
+        with mock.patch.object(servizio, 'Motore', MotoreFinto), mock.patch.object(servizio.subprocess, 'run', figlio_muto):
+            with self.assertRaises(RuntimeError):
+                ric.fai(lav)
+        with open(os.path.join(lav, 'fatto.json')) as f:
+            self.assertIn('codice 3', json.load(f)['errore'])
+
     def test_fbx_errore_in_fatto(self):
         lav = self.lavoro(os.path.join(self.tmp, 'manca.fbx'))
         with self.assertRaises(ValueError):

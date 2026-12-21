@@ -13,6 +13,8 @@ import json
 import logging
 import os
 import queue
+import subprocess
+import sys
 import threading
 import time
 import traceback
@@ -148,8 +150,40 @@ class Riconoscitore:
                 json.dump({'formato': formato, 'errore': str(e)}, fh, ensure_ascii=False)
             raise
 
+    def da_fare_a_parte(self, tipo):
+        """Scansione e gruppo leggono il modello intero: con un modello da un milione di triangoli il processo arrivava a
+        6 GB di memoria privata e la teneva anche dopo (Harley, 21/12). Si fanno in un processo figlio, che restituisce
+        tutto a Windows quando finisce. Il servizio libera prima i suoi modelli, così la scheda video non li tiene doppi."""
+        return (tipo in self.imp.get('a_parte', ['scansione', 'gruppo']) and isinstance(self.motore, Motore)
+                and not os.environ.get('NG_RICONOSCITORE_FIGLIO'))
+
+    def a_parte(self, cartella, formato):
+        self.motore.libera()
+        env = dict(os.environ, NG_RICONOSCITORE_FIGLIO='1', NG_RICONOSCITORE_RADICE=self.r)
+        fatto = os.path.join(cartella, 'fatto.json')
+        if os.path.exists(fatto):
+            os.remove(fatto)
+        t0 = time.time()
+        p = subprocess.run([sys.executable, '-m', 'riconoscitore', 'lavoro', cartella], cwd=os.path.dirname(QUI), env=env,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3600,
+                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        try:
+            with open(fatto, encoding='utf-8') as f:
+                esito = json.load(f)
+        except (OSError, ValueError):
+            esito = {'formato': formato, 'errore': f'il processo del lavoro è finito (codice {p.returncode}) senza fatto.json'}
+            with open(fatto, 'w', encoding='utf-8') as f:
+                json.dump(esito, f, ensure_ascii=False)
+        if 'errore' in esito:
+            raise RuntimeError(esito['errore'])
+        self.log.info(f'lavoro a parte finito in {time.time() - t0:.1f} s (modelli compresi)')
+        return esito
+
     def scansione(self, cartella):
         self.log.info(f'scansione {os.path.basename(cartella)}')
+        if self.da_fare_a_parte('scansione'):
+            f = self.a_parte(cartella, scansione.FORMATO)
+            return {'scansione': os.path.basename(cartella), 'secondi': f['secondi'], 'conta': f['conta'], 'a_parte': True}
         prog = {'codice': CODICE, 'versione': VERSIONE}
         f = self.con_risposta(cartella, scansione.FORMATO,
                               lambda: scansione.esegui(cartella, self.motore, prog, self.log.info, anteprime=self.imp.get('anteprime_scansione', False)))
@@ -157,6 +191,9 @@ class Riconoscitore:
 
     def gruppo(self, cartella):
         self.log.info(f'gruppo {os.path.basename(cartella)}')
+        if self.da_fare_a_parte('gruppo'):
+            f = self.a_parte(cartella, gruppo.FORMATO)
+            return {'gruppo': os.path.basename(cartella), 'secondi': f['secondi'], 'tipo': f['tipo'], 'a_parte': True}
         prog = {'codice': CODICE, 'versione': VERSIONE}
         f = self.con_risposta(cartella, gruppo.FORMATO,
                               lambda: gruppo.esegui(cartella, self.motore, prog, self.log.info, anteprime=self.imp.get('anteprime_scansione', False)))
