@@ -26,7 +26,7 @@ export const NESSUNA_ZONA = 255
 const stratoDi = (d: number) => STRATI.findIndex((s) => d < s.max)
 
 /** La bambola come nuvola di punti con normale e gruppo, e il più vicino a un punto (griglia di 2,5 cm, entro 6 cm). */
-export interface NuvolaBambola { V: number[]; N: number[]; G: string[]; vicino: (x: number, y: number, z: number) => number }
+export interface NuvolaBambola { V: ArrayLike<number>; N: ArrayLike<number>; G: string[]; vicino: (x: number, y: number, z: number) => number }
 
 export interface Strati {
   /** distanza con segno di ogni punto saldato dalla bambola (metri; LONTANO dove la bambola è lontana) */

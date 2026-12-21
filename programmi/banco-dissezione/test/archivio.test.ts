@@ -22,7 +22,7 @@ const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e
 test('il fascicolo del Banco: codice bd-, formato banco-fascicolo/1, tutte le azioni banco.*', () => {
   const ctx = nuovo(), { fascicolo } = apri(ctx, 'h.glb')
   assert.match(fascicolo.codice, /^bd-[0-9a-f]{12}$/); assert.equal(fascicolo.formato, 'banco-fascicolo/1')
-  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.approva', 'banco.apri', 'banco.bambola', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro', 'banco.scheletro-segnato', 'banco.spezzato', 'banco.strati', 'banco.gusci'].sort())
+  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.approva', 'banco.apri', 'banco.bambola', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro', 'banco.scheletro-segnato', 'banco.spezzato', 'banco.strati', 'banco.gusci', 'banco.pelle'].sort())
   assert.equal(ordine(CATENA).length, Object.keys(CATENA.voci).length)
 })
 

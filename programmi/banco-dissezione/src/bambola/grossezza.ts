@@ -9,6 +9,7 @@
 import * as THREE from 'three'
 import type { Rif, Xyz } from './rif.ts'
 import { catenaTarata, ossoScala, type Grossezza, type Spezzato } from './spezzato.ts'
+import type { NuvolaBambola } from '../strati/strati.ts'
 
 export const GROSSI = ['bacino', 'vita', 'petto', 'testa', 'braccio_S', 'braccio_D', 'avambraccio_S', 'avambraccio_D', 'coscia_S', 'coscia_D', 'stinco_S', 'stinco_D', 'piede_S', 'piede_D']
 export interface Taratura extends Grossezza { misure?: number; certo?: number; stimato?: boolean; daiVicini?: boolean; affinato?: number }
@@ -54,7 +55,7 @@ function raggio2D (seg: number[][], cx: number, cy: number, max: number): number
 }
 
 /** I vertici della bambola nello spezzato con normali e gruppo, e il più vicino a un punto (griglia di 2,5 cm). */
-export function grigliaBambola (r: Rif, s: Spezzato) {
+export function grigliaBambola (r: Rif, s: Spezzato): NuvolaBambola {
   const V: number[] = [], N: number[] = [], G: string[] = [], w = new THREE.Vector3(), nn = new THREE.Vector3()
   for (const [g, x] of Object.entries(s.gruppi)) {
     const m = new THREE.Matrix4().compose(V3(x.pos), new THREE.Quaternion().fromArray(x.q), new THREE.Vector3(1, 1, 1)).multiply(new THREE.Matrix4().setFromMatrix3(new THREE.Matrix3().fromArray(x.S).transpose())).multiply(new THREE.Matrix4().makeTranslation(-r.gruppi[g].perno[0], -r.gruppi[g].perno[1], -r.gruppi[g].perno[2]))
@@ -76,26 +77,18 @@ export function grigliaBambola (r: Rif, s: Spezzato) {
   return { V, N, G, vicino }
 }
 
-/** La grossezza di ogni gruppo della bambola r dentro il modello (triangoli TM) con lo scheletro M; giri = giri di affinamento. */
-export function taraGrossezza (r: Rif, R: Record<string, Xyz>, M0: Record<string, Xyz>, TM: Float32Array, giri = 3): Record<string, Taratura> {
-  const P: Record<string, Xyz> = { ...M0 }
-  const mid = (a: Xyz, b: Xyz): Xyz => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]
-  P.mA = mid(P.anca_S, P.anca_D); P.mS = mid(P.spalla_S, P.spalla_D)
-  let s = catenaTarata(r, R, M0)
-  const out: Record<string, Taratura> = {}, statura = Math.max(0.5, V3(P.cima ?? P.mS).distanceTo(V3(P.caviglia_S ?? P.mA)))
-  const fette: Record<string, [string, string, number]> = { bacino: ['mA', 'mS', 1], vita: ['mA', 'mS', 1], petto: ['mA', 'mS', 1], testa: ['mS', 'cima', 1] }
-  for (const g of GROSSI) {
-    const os = fette[g] ?? [...(ossoScala(g) ?? ['', '']), 1.05] as [string, string, number]; if (!P[os[0]] || !P[os[1]]) continue
-    const A = V3(P[os[0]]), B = V3(P[os[1]]), n = B.clone().sub(A).normalize()
-    const u = new THREE.Vector3(1, 0, 0).sub(n.clone().multiplyScalar(n.x)); if (u.lengthSq() < 1e-6) u.set(0, 0, 1).sub(n.clone().multiplyScalar(n.z)); u.normalize()
-    const v = new THREE.Vector3().crossVectors(n, u), busto = ['bacino', 'vita', 'petto'].includes(g)
-    // il busto come un blocco (Nico 19/12 19:49): la vita snodata da sola è un raccordo stretto
-    const TB0 = triangoliBambola(r, s, [g]), TB = busto ? triangoliBambola(r, s, ['bacino', 'vita', 'petto']) : TB0, max = statura * (busto ? 0.25 : 0.12)
-    const L = A.distanceTo(B); let t0 = Infinity, t1 = -Infinity
-    for (let i = 0; i < TB0.length; i += 3) { const t = (TB0[i] - A.x) * n.x + (TB0[i + 1] - A.y) * n.y + (TB0[i + 2] - A.z) * n.z; if (t < t0) t0 = t; if (t > t1) t1 = t }
-    t0 = Math.max(t0, 0); t1 = Math.min(t1, L * os[2]); if (!(t1 > t0)) continue
-    const rap: number[] = [], scarti: THREE.Vector3[] = []
-    for (const fr of [0.3, 0.5, 0.7]) {
+/** Le misure di un pezzo: tre fette di traverso all'osso A→B dentro il pezzo del corpo (triangoli TB0; TB = quelli da
+ *  confrontare, il busto a blocco), 12 diametri modello/corpo; fattore = 5° percentile, spostamento verso il centro del
+ *  modello. La usano la bambola e la pelle. */
+export function misuraPezzo (TM: Float32Array, TB0: Float32Array, TB: Float32Array, A: THREE.Vector3, B: THREE.Vector3, o: { max: number; allunga: number; soloLati?: boolean; fette?: number[] }): Taratura {
+  const max = o.max, n = B.clone().sub(A).normalize()
+  const u = new THREE.Vector3(1, 0, 0).sub(n.clone().multiplyScalar(n.x)); if (u.lengthSq() < 1e-6) u.set(0, 0, 1).sub(n.clone().multiplyScalar(n.z)); u.normalize()
+  const v = new THREE.Vector3().crossVectors(n, u)
+  const L = A.distanceTo(B); let t0 = Infinity, t1 = -Infinity
+  for (let i = 0; i < TB0.length; i += 3) { const t = (TB0[i] - A.x) * n.x + (TB0[i + 1] - A.y) * n.y + (TB0[i + 2] - A.z) * n.z; if (t < t0) t0 = t; if (t > t1) t1 = t }
+  t0 = Math.max(t0, 0); t1 = Math.min(t1, L * o.allunga); if (!(t1 > t0)) return { f: 1, misure: 0, certo: 0, stimato: true, sposta: null }
+  const rap: number[] = [], scarti: THREE.Vector3[] = []
+  for (const fr of o.fette ?? [0.3, 0.5, 0.7]) {
       const c = A.clone().addScaledVector(n, t0 + (t1 - t0) * fr), sm = segFetta(TM, c, n, u, v, max), sbr = segFetta(TB, c, n, u, v, max); if (!sbr.length) continue
       // la bambola dal centro della sua fetta, il modello dal punto dello scheletro
       let cu = 0, cv = 0, lt = 0; for (const [ax, ay, bx, by] of sbr) { const w = Math.hypot(bx - ax, by - ay); cu += (ax + bx) / 2 * w; cv += (ay + by) / 2 * w; lt += w }
@@ -119,14 +112,55 @@ export function taraGrossezza (r: Rif, R: Record<string, Xyz>, M0: Record<string
           if (m1 && m2 && b1 && b2) x.r = (m1 + m2) / (b1 + b2)
         }
       }
-      for (const x of dir) if (g !== 'petto' || x.lat) rap.push(x.r)
+      for (const x of dir) if (!o.soloLati || x.lat) rap.push(x.r)
     }
-    if (rap.length < 6) { out[g] = { f: 1, misure: rap.length, certo: 0, stimato: true, sposta: null }; continue }
-    rap.sort((x, y) => x - y)
-    const f = Math.max(0.5, Math.min(1.6, rap[Math.floor(rap.length * 0.05)])), certo = rap.filter((x) => x <= f * 1.15).length / rap.length
-    let sp: Xyz | null = null
-    if (scarti.length) { const m = scarti.reduce((a, x) => a.add(x), new THREE.Vector3()).multiplyScalar(1 / scarti.length); if (m.length() > 0.06) m.setLength(0.06); sp = m.toArray().map((x) => +x.toFixed(4)) as Xyz }
-    out[g] = { f: +f.toFixed(3), misure: rap.length, certo: +certo.toFixed(2), stimato: false, sposta: sp }
+  if (rap.length < 6) return { f: 1, misure: rap.length, certo: 0, stimato: true, sposta: null }
+  rap.sort((x, y) => x - y)
+  const f = Math.max(0.5, Math.min(1.6, rap[Math.floor(rap.length * 0.05)])), certo = rap.filter((x) => x <= f * 1.15).length / rap.length
+  let sp: Xyz | null = null
+  if (scarti.length) { const m = scarti.reduce((a, x) => a.add(x), new THREE.Vector3()).multiplyScalar(1 / scarti.length); if (m.length() > 0.06) m.setLength(0.06); sp = m.toArray().map((x) => +x.toFixed(4)) as Xyz }
+  return { f: +f.toFixed(3), misure: rap.length, certo: +certo.toFixed(2), stimato: false, sposta: sp }
+}
+
+/** Un giro d'affinamento: dove il corpo (nuvola) esce dal modello (un vertice del modello ogni cinque è dentro di lui),
+ *  il pezzo va dentro o si sfina. Torna quanti pezzi ha mosso. */
+export function affina (out: Record<string, Taratura>, b: NuvolaBambola, TM: Float32Array): number {
+  const { V, N, G, vicino } = b, acc: Record<string, number[]> = {}, cen: Record<string, number[]> = {}
+  for (let q = 0; q < G.length; q++) { const c = cen[G[q]] ??= [0, 0, 0, 0]; c[0] += V[q * 3]; c[1] += V[q * 3 + 1]; c[2] += V[q * 3 + 2]; c[3]++ }
+  for (let i = 0; i < TM.length; i += 15) {
+    const x = TM[i], y = TM[i + 1], z = TM[i + 2], q = vicino(x, y, z); if (q < 0) continue
+    const dx = x - V[q * 3], dy = y - V[q * 3 + 1], dz = z - V[q * 3 + 2]
+    if (dx * N[q * 3] + dy * N[q * 3 + 1] + dz * N[q * 3 + 2] > -0.003) continue
+    const a = acc[G[q]] ??= [0, 0, 0, 0, 0]; a[0] += dx; a[1] += dy; a[2] += dz; a[3] += Math.hypot(dx, dy, dz); a[4]++
+  }
+  let mossi = 0
+  for (const [g, a] of Object.entries(acc)) {
+    if (a[4] < 8 || !out[g]) continue
+    const m = new THREE.Vector3(a[0], a[1], a[2]).multiplyScalar(1 / a[4]), ml = a[3] / a[4], c = cen[g]
+    let rr = 0, k = 0; for (let q = 0; q < G.length; q += 3) if (G[q] === g) { rr += Math.hypot(V[q * 3] - c[0] / c[3], V[q * 3 + 1] - c[1] / c[3], V[q * 3 + 2] - c[2] / c[3]); k++ }
+    rr = k ? rr / k : 0.05
+    const sp = V3(out[g].sposta ?? [0, 0, 0]).addScaledVector(m, 0.8); if (sp.length() > 0.08) sp.setLength(0.08)
+    out[g].sposta = sp.toArray().map((v) => +v.toFixed(4)) as Xyz
+    const resto = Math.max(0, ml - m.length()); out[g].f = +Math.max(0.5, out[g].f * Math.max(0.85, 1 - 0.8 * resto / Math.max(0.02, rr))).toFixed(3)
+    out[g].affinato = (out[g].affinato ?? 0) + 1; mossi++
+  }
+  return mossi
+}
+
+/** La grossezza di ogni gruppo della bambola r dentro il modello (triangoli TM) con lo scheletro M; giri = giri di affinamento. */
+export function taraGrossezza (r: Rif, R: Record<string, Xyz>, M0: Record<string, Xyz>, TM: Float32Array, giri = 3): Record<string, Taratura> {
+  const P: Record<string, Xyz> = { ...M0 }
+  const mid = (a: Xyz, b: Xyz): Xyz => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]
+  P.mA = mid(P.anca_S, P.anca_D); P.mS = mid(P.spalla_S, P.spalla_D)
+  let s = catenaTarata(r, R, M0)
+  const out: Record<string, Taratura> = {}, statura = Math.max(0.5, V3(P.cima ?? P.mS).distanceTo(V3(P.caviglia_S ?? P.mA)))
+  const fette: Record<string, [string, string, number]> = { bacino: ['mA', 'mS', 1], vita: ['mA', 'mS', 1], petto: ['mA', 'mS', 1], testa: ['mS', 'cima', 1] }
+  for (const g of GROSSI) {
+    const os = fette[g] ?? [...(ossoScala(g) ?? ['', '']), 1.05] as [string, string, number]; if (!P[os[0]] || !P[os[1]]) continue
+    const busto = ['bacino', 'vita', 'petto'].includes(g)
+    // il busto come un blocco (Nico 19/12 19:49): la vita snodata da sola è un raccordo stretto
+    const TB0 = triangoliBambola(r, s, [g]), TB = busto ? triangoliBambola(r, s, ['bacino', 'vita', 'petto']) : TB0
+    out[g] = misuraPezzo(TM, TB0, TB, V3(P[os[0]]), V3(P[os[1]]), { max: statura * (busto ? 0.25 : 0.12), allunga: os[2], soloLati: g === 'petto' })
   }
   // pezzi senza misure: dai vicini, o dal corpo intero
   const certi = GROSSI.filter((g) => out[g] && !out[g].stimato).map((g) => out[g].f).sort((a, b) => a - b), globale = certi.length ? certi[certi.length >> 1] : null
@@ -160,26 +194,7 @@ export function taraGrossezza (r: Rif, R: Record<string, Xyz>, M0: Record<string
   // affinamento: dove la bambola esce dal modello (un vertice del modello ogni cinque è dentro di lei), il pezzo va dentro o si sfina
   for (let giro = 0; giro < giri; giro++) {
     s = catenaTarata(r, R, M0, out)
-    const { V, N, G, vicino } = grigliaBambola(r, s), acc: Record<string, number[]> = {}, cen: Record<string, number[]> = {}
-    for (let q = 0; q < G.length; q++) { const c = cen[G[q]] ??= [0, 0, 0, 0]; c[0] += V[q * 3]; c[1] += V[q * 3 + 1]; c[2] += V[q * 3 + 2]; c[3]++ }
-    for (let i = 0; i < TM.length; i += 15) {
-      const x = TM[i], y = TM[i + 1], z = TM[i + 2], q = vicino(x, y, z); if (q < 0) continue
-      const dx = x - V[q * 3], dy = y - V[q * 3 + 1], dz = z - V[q * 3 + 2]
-      if (dx * N[q * 3] + dy * N[q * 3 + 1] + dz * N[q * 3 + 2] > -0.003) continue
-      const a = acc[G[q]] ??= [0, 0, 0, 0, 0]; a[0] += dx; a[1] += dy; a[2] += dz; a[3] += Math.hypot(dx, dy, dz); a[4]++
-    }
-    let mossi = 0
-    for (const [g, a] of Object.entries(acc)) {
-      if (a[4] < 8 || !out[g]) continue
-      const m = new THREE.Vector3(a[0], a[1], a[2]).multiplyScalar(1 / a[4]), ml = a[3] / a[4], c = cen[g]
-      let rr = 0, k = 0; for (let q = 0; q < G.length; q += 3) if (G[q] === g) { rr += Math.hypot(V[q * 3] - c[0] / c[3], V[q * 3 + 1] - c[1] / c[3], V[q * 3 + 2] - c[2] / c[3]); k++ }
-      rr = k ? rr / k : 0.05
-      const sp = V3(out[g].sposta ?? [0, 0, 0]).addScaledVector(m, 0.8); if (sp.length() > 0.08) sp.setLength(0.08)
-      out[g].sposta = sp.toArray().map((v) => +v.toFixed(4)) as Xyz
-      const resto = Math.max(0, ml - m.length()); out[g].f = +Math.max(0.5, out[g].f * Math.max(0.85, 1 - 0.8 * resto / Math.max(0.02, rr))).toFixed(3)
-      out[g].affinato = (out[g].affinato ?? 0) + 1; mossi++
-    }
-    if (!mossi) break
+    if (!affina(out, grigliaBambola(r, s), TM)) break
   }
   // simmetria: i pezzi doppi prendono la grossezza del lato più vicino alla mediana; lo spostamento resta di ciascuno
   const fv = Object.values(out).map((x) => x.f).sort((a, b) => a - b), fref = fv[Math.floor(fv.length / 2)] || 1

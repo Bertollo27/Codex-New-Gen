@@ -91,7 +91,8 @@
       "dopo": [
         "spezzato"
       ],
-      "cancello": "manichino"
+      "cancello": "manichino",
+      "versione": "1"
     },
     "isometriche": {
       "nome": "Isometriche",

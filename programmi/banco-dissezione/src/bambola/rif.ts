@@ -118,7 +118,7 @@ export function telaio (lat: THREE.Vector3, su: THREE.Vector3) { const x = lat.c
  * La rotazione di ogni gruppo per portare le ossa della bambola su quelle dello scheletro del modello: bacino e petto dai
  * loro telai (anche e spalle), ogni arto lungo il suo osso, a catena. Senza scheletro (M null) tutto a riposo.
  */
-export function posaDaScheletro (r: Rif, R: Record<string, Xyz>, M: Record<string, Xyz> | null): Record<string, THREE.Quaternion> {
+export function posaDaScheletro (r: { gruppi: Record<string, unknown> }, R: Record<string, Xyz>, M: Record<string, Xyz> | null): Record<string, THREE.Quaternion> {
   const q: Record<string, THREE.Quaternion> = {}
   if (!M) { for (const g of Object.keys(r.gruppi)) q[g] = new THREE.Quaternion(); return q }
   const mid = (a: Xyz, b: Xyz) => V3(a).add(V3(b)).multiplyScalar(0.5), d = (P: Record<string, Xyz>, a: string, b: string) => V3(P[b]).sub(V3(P[a])), ok = (...k: string[]) => k.every((x) => M[x])
