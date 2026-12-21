@@ -1,5 +1,5 @@
 {
- "spiegazione": "Tipi di pezzo che il riconoscitore dei pezzi cerca, con le parole inglesi per OWLv2 (più parole = sinonimi dello stesso tipo). Solo per lo studio delle superfici: niente di questo entra nei pezzi di NG. «pelle» (parole validate del riconoscitore di zone) serve solo a scartare: Nico 21/12 04:32, un «guanto» di Vulkaros aveva preso braccia nude. 21/12 06:40: aggiunti veste (Ivorae: l'abito lungo finiva in «mantello»), scudo e arma (Bryvora: scudo letto spallaccio, spada letta guanto); l'arma resta da confermare a mano nel Banco.",
+ "spiegazione": "Tipi di pezzo che il riconoscitore dei pezzi cerca, con le parole inglesi per OWLv2 (più parole = sinonimi dello stesso tipo). Solo per lo studio delle superfici: niente di questo entra nei pezzi di NG. «pelle» (parole validate del riconoscitore di zone) serve solo a scartare: Nico 21/12 04:32, un «guanto» di Vulkaros aveva preso braccia nude. 21/12 06:40: aggiunti veste (Ivorae: l'abito lungo finiva in «mantello»), scudo e arma (Bryvora: scudo letto spallaccio, spada letta guanto); l'arma resta da confermare a mano nel Banco. 21/12 19:40 (Banco, gruppi di pezzi): aggiunti in fondo corona, cappello, collana, gioiello, borsa (la corona di Ivorae era letta spallaccio); gli indici dei tipi di prima non cambiano.",
  "pezzi": [
   {
    "tipo": "spallaccio",
@@ -118,6 +118,42 @@
     "an axe",
     "a spear",
     "a weapon"
+   ]
+  },
+  {
+   "tipo": "corona",
+   "parole": [
+    "a crown",
+    "a tiara"
+   ]
+  },
+  {
+   "tipo": "cappello",
+   "parole": [
+    "a hat"
+   ]
+  },
+  {
+   "tipo": "collana",
+   "parole": [
+    "a necklace",
+    "a pendant"
+   ]
+  },
+  {
+   "tipo": "gioiello",
+   "parole": [
+    "a jewel",
+    "a brooch",
+    "an earring",
+    "a ring"
+   ]
+  },
+  {
+   "tipo": "borsa",
+   "parole": [
+    "a bag",
+    "a pouch"
    ]
   }
  ]
