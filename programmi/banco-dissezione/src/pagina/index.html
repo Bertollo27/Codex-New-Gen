@@ -20,7 +20,7 @@
       <button id="bSegnaIndietro" type="button" title="Toglie l'ultimo punto (Backspace, Ctrl+Z)">↶ Indietro</button><button id="bSegnaSalta" type="button">Salta questo</button>
       <button id="bSegnaFatto" type="button" class="forte">✓ Fatto</button><button id="bSegnaChiudi" type="button" title="Esci senza cambiare lo scheletro (Esc)">✕</button></div></main>
   <aside id="destra">
-    <nav id="fasi"><button type="button" data-fase="colore" title="I colori e le zone del modello">0 · Colore</button><button type="button" data-fase="punti" title="Lo scheletro del modello">1 · Punti</button></nav>
+    <nav id="fasi"><button type="button" data-fase="colore" title="I colori e le zone del modello">0 · Colore</button><button type="button" data-fase="punti" title="Lo scheletro del modello">1 · Punti</button><button type="button" data-fase="strati" title="Gli strati del modello attorno al corpo, da sbucciare">2 · Strati</button></nav>
     <section id="faseColore">
       <p id="infoColore" class="tenue"></p>
       <h2>Vista</h2>
@@ -77,6 +77,12 @@
       <h2>Manichino</h2>
       <div class="comandi"><button id="bSpezzato" type="button" title="La bambola montata dentro il modello (spezzato): accendi o spegni">👁 Spezzato</button><button id="bRitara" type="button" disabled title="Rimisura quanto è grossa la bambola dentro il modello, pezzo per pezzo, e rimonta lo spezzato">⚖ Ritara la grossezza</button><button id="bManichino" type="button" disabled title="Approva la bambola dentro il modello: si aprono strati, gusci e pelle">✓ Approva il manichino</button></div>
       <p id="infoSpezzato" class="tenue piccolo"></p>
+    </section>
+    <section id="faseStrati" hidden>
+      <h2>Strati</h2>
+      <p id="infoStrati" class="tenue piccolo"></p>
+      <div id="listaStrati"></div>
+      <div class="comandi"><button id="bRicalcolaStrati" type="button" disabled title="Rimisura gli strati e i gusci dalla bambola montata (i gusci tornano tutti accesi)">↻ Ricalcola strati e gusci</button></div>
     </section>
     <h2>Catena</h2><ol id="catena"></ol>
   </aside>

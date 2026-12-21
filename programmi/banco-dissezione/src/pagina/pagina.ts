@@ -14,6 +14,7 @@ import { PannelloRiconoscitore } from './riconoscitore.ts'
 import { PannelloBambola } from './bambola.ts'
 import { SegnaAMano } from './segna.ts'
 import { PannelloSpezzato } from './spezzato.ts'
+import { PannelloStrati } from './strati.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
@@ -28,7 +29,7 @@ const fette = new Fette($('fette'), () => vista.triangoli)
 const strati = new StratiColore(vista, $('vista'))
 let aperto: string | null = null
 /** la fase aperta nel pannello di destra (Nico 20/12 03:54: 0 Colore si apre dopo l'import, 1 Punti) */
-type Fase = 'colore' | 'punti'
+type Fase = 'colore' | 'punti' | 'strati'
 let fase: Fase = (localStorage.getItem('banco.fase') as Fase) || 'colore'
 
 function avvisa (testo: string, info = false) {
@@ -73,7 +74,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   ;($('bImporta') as HTMLButtonElement).disabled = false
   ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false; ($('bSegna') as HTMLButtonElement).disabled = false; ($('bManoS') as HTMLButtonElement).disabled = false; ($('bManoD') as HTMLButtonElement).disabled = false
   void rileggiScheletro(m.catena)
-  void spezzato.aggiorna(aperto, m.catena)
+  void spezzato.aggiorna(aperto, m.catena); void stratiModello.aggiorna(aperto, m.catena)
   void bambola.carica(m.fascicolo.codice, m.catena)
   await rileggiColore(m.catena)
   void riconoscitore.apri(m.fascicolo.codice, m.catena)
@@ -85,7 +86,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
 }
 
 const pannello = new PannelloScheletro(vista, fette, chiama, $)
-pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco(); void spezzato.aggiorna(aperto, c) }
+pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco(); void spezzato.aggiorna(aperto, c); void stratiModello.aggiorna(aperto, c) }
 const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
 colore.suCatena = pannello.suCatena
 colore.margini.suCatena = pannello.suCatena
@@ -104,8 +105,14 @@ bambola.suCatena = pannello.suCatena
 const spezzato = new PannelloSpezzato(vista, chiama, $, avvisa)
 spezzato.rif = () => bambola.caricata
 spezzato.conAttesa = conAttesa
+// gli strati seguono la catena: dopo «✓ Approva il manichino» si misurano da soli
+const stratiModello = new PannelloStrati(vista, chiama, $, avvisa)
+stratiModello.rif = () => bambola.caricata
+stratiModello.superficie = () => colore.superficie
+stratiModello.conAttesa = conAttesa
+stratiModello.suCatena = pannello.suCatena
 spezzato.suCatena = pannello.suCatena
-bambola.suLetta = () => { if (aperto) void chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice: aperto! })).then((c) => { if (c) void spezzato.aggiorna(aperto, c) }) }
+bambola.suLetta = () => { if (aperto) void chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice: aperto! })).then((c) => { if (c) { void spezzato.aggiorna(aperto, c); void stratiModello.aggiorna(aperto, c) } }) }
 pannello.suPunti = (p) => bambola.posa(p)
 
 const riconoscitore = new PannelloRiconoscitore(colore, chiama, $, avvisa, conAttesa)
@@ -114,7 +121,8 @@ riconoscitore.suCatena = pannello.suCatena
 async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
-  $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'
+  $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'; $('faseStrati').hidden = f !== 'strati'
+  stratiModello.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
   if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
 }

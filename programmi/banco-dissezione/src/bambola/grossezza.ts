@@ -54,7 +54,7 @@ function raggio2D (seg: number[][], cx: number, cy: number, max: number): number
 }
 
 /** I vertici della bambola nello spezzato con normali e gruppo, e il più vicino a un punto (griglia di 2,5 cm). */
-function grigliaBambola (r: Rif, s: Spezzato) {
+export function grigliaBambola (r: Rif, s: Spezzato) {
   const V: number[] = [], N: number[] = [], G: string[] = [], w = new THREE.Vector3(), nn = new THREE.Vector3()
   for (const [g, x] of Object.entries(s.gruppi)) {
     const m = new THREE.Matrix4().compose(V3(x.pos), new THREE.Quaternion().fromArray(x.q), new THREE.Vector3(1, 1, 1)).multiply(new THREE.Matrix4().setFromMatrix3(new THREE.Matrix3().fromArray(x.S).transpose())).multiply(new THREE.Matrix4().makeTranslation(-r.gruppi[g].perno[0], -r.gruppi[g].perno[1], -r.gruppi[g].perno[2]))
