@@ -3,6 +3,8 @@
 body { margin: 0; height: 100vh; display: grid; grid-template: 44px 1fr / 300px 1fr; grid-template-areas: "testa testa" "sx scheda"; background: var(--fondo); color: var(--testo); font: 14px system-ui, sans-serif }
 header { grid-area: testa; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: var(--pannello); border-bottom: 1px solid var(--linea) }
 header b { color: var(--oro); margin-right: 8px }
+/* avviso fisso finché un salvataggio non riesce (come nel Banco 0.5.1) */
+#nonSalvato { margin-left: auto; background: #5a1f1f; border: 1px solid var(--rosso); color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 600 }
 button, select, input { background: #2a2f39; color: var(--testo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 10px; font: inherit }
 button { cursor: pointer } button:hover:not(:disabled) { border-color: var(--oro) } button:active:not(:disabled) { transform: translateY(1px) } button:disabled { opacity: .45; cursor: default }
 :focus-visible { outline: 2px solid var(--oro); outline-offset: 1px }

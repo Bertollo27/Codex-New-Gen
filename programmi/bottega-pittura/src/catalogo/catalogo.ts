@@ -3,7 +3,8 @@
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Catalogo, InArrivo, RigaCatalogo, Stile, StileInBottega } from '../forme/stile.ts'
-import { aggiungiRiga, copiaCartella, leggiJson, scriviJson } from '../../../comune/src/disco.ts'
+import { aggiungiRiga, copiaCartella, leggiJson } from '../../../comune/src/disco.ts'
+import { salva } from './storico.ts'
 import { ErroreComune } from './errori.ts'
 import { CODICE_STILE, improntaPacchetto, leggiPacchetto } from './pacchetto.ts'
 import { nomiProfili } from './profili.ts'
@@ -50,10 +51,12 @@ export function aggiungi (ctx: Contesto, cartella: string): Aggiunto {
     return { riga: r, giaDentro: true }
   }
   if (r && s.versione < Math.max(...r.versioni)) throw new ErroreComune(`${s.codice}: in bottega c'è già la v${Math.max(...r.versioni)}, questa è la v${s.versione}`, 'BP-0006')
-  copiaCartella(cartella, dest)   // file per file con controllo; l'originale resta (base comune)
+  // dopo un «Annulla» la cartella della versione può essere già lì: se è la stessa si riusa, se è diversa no
+  if (existsSync(dest)) { if (improntaPacchetto(dest) !== improntaPacchetto(cartella)) throw new ErroreComune(`${s.codice} v${s.versione} è già in archivio con un contenuto diverso: serve una versione nuova`, 'BP-0005') }
+  else copiaCartella(cartella, dest)   // file per file con controllo; l'originale resta (base comune)
   const nuova: RigaCatalogo = { codice: s.codice, nome: s.nome, stato: 'in_uso', versione: s.versione, versioni: [...(r?.versioni ?? []), s.versione].sort((a, b) => a - b), quando: ora(ctx) }
   c.stili[s.codice] = nuova
-  scriviJson(fileCatalogo(ctx), c)
+  salva(ctx, 'catalogo', c)
   registra(ctx, 'stile.aggiungi', { codice: s.codice, versione: s.versione, origine: cartella, decisione: s.decisione })
   return { riga: nuova, giaDentro: false }
 }
@@ -61,7 +64,7 @@ export function aggiungi (ctx: Contesto, cartella: string): Aggiunto {
 function cambia (ctx: Contesto, codice: string, azione: string, f: (r: RigaCatalogo) => void): RigaCatalogo {
   const { c, r } = riga(ctx, codice)
   f(r); r.quando = ora(ctx)
-  scriviJson(fileCatalogo(ctx), c)
+  salva(ctx, 'catalogo', c)
   registra(ctx, azione, { codice, versione: r.versione, stato: r.stato })
   return r
 }
