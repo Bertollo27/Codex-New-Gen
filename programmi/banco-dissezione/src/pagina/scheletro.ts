@@ -1,0 +1,151 @@
+// IL PANNELLO DELLO SCHELETRO: sceglie un punto (clic sul modello o sul nome), lo sposta (maniglia, cursori, fette),
+// lo porta al centro del volume (tasto C), lo rimette al punto delle foto, annulla (Ctrl+Z) e approva lo scheletro come
+// ufficiale. Ogni ritocco si salva da solo nel fascicolo (voce «scheletro»); nessun conto qui oltre al disegno: il
+// centro del volume viene da src/scheletro/sezioni.ts, il salvataggio e la firma dal programma.
+import type { StatoCatena } from '../forme/fascicolo.ts'
+import type { Risposta } from '../forme/pagina.ts'
+import type { Scheletro, Xyz } from '../scheletro/forme.ts'
+import { assePunto, centroDelVolume } from '../scheletro/sezioni.ts'
+import type { Fette } from './fette.ts'
+import type { Vista3d } from './vista3d.ts'
+
+export const NOMI: Record<string, string> = {
+  cima: 'sommità testa', naso: 'naso', spalla_S: 'spalla sx', spalla_D: 'spalla dx', gomito_S: 'gomito sx', gomito_D: 'gomito dx', polso_S: 'polso sx', polso_D: 'polso dx',
+  anca_S: 'anca sx', anca_D: 'anca dx', ginocchio_S: 'ginocchio sx', ginocchio_D: 'ginocchio dx', caviglia_S: 'caviglia sx', caviglia_D: 'caviglia dx', punta_S: 'punta piede sx', punta_D: 'punta piede dx',
+}
+const ASSI: [string, number][] = [['Sinistra', 0], ['Su', 1], ['Avanti', 2]]
+/** i punti di superficie non vanno al centro del volume */
+const DI_SUPERFICIE = /^(naso|cima|punta_)/
+
+type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
+
+export class PannelloScheletro {
+  private sk: Scheletro | null = null
+  private codice: string | null = null
+  private scelto: string | null = null
+  private storia: { k: string; prima: Xyz }[] = []
+  private gesto: { k: string; prima: Xyz } | null = null
+  private timer = 0
+  private ufficiale = false
+  /** la catena è cambiata (dopo un salvataggio o un'approvazione) */
+  suCatena: (c: StatoCatena[]) => void = () => {}
+  private vista: Vista3d
+  private fette: Fette
+  private chiama: Chiama
+  private $: (id: string) => HTMLElement
+
+  constructor (vista: Vista3d, fette: Fette, chiama: Chiama, $: (id: string) => HTMLElement) {
+    this.vista = vista; this.fette = fette; this.chiama = chiama; this.$ = $
+    vista.suScelta = (k) => this.scegli(k)
+    vista.suManiglia = (xyz, fine) => this.sposta(xyz, fine)
+    fette.suSposta = (xyz, fine) => this.sposta(xyz, fine)
+    $('bCentro').addEventListener('click', () => this.alCentro())
+    $('bOrigine').addEventListener('click', () => this.allOrigine())
+    $('bUfficiale').addEventListener('click', () => void this.approva())
+    document.addEventListener('keydown', (e) => {
+      if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
+      if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey) this.alCentro()
+      if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.annulla() }
+      if (e.key === 'Escape') this.scegli(null)
+    })
+  }
+
+  /** Lo scheletro del modello aperto (o null): ufficiale = l'approvazione vale ancora. */
+  carica (codice: string | null, sk: Scheletro | null, ufficiale: boolean) {
+    this.codice = codice; this.sk = sk; this.scelto = null; this.storia = []; this.ufficiale = ufficiale
+    this.ridisegna()
+  }
+
+  private get punto () { return this.sk && this.scelto ? this.sk.punti[this.scelto] : null }
+
+  scegli (k: string | null) { this.scelto = k && this.sk?.punti[k] ? k : null; this.ridisegna() }
+
+  private sposta (xyz: Xyz, fine: boolean) {
+    const p = this.punto; if (!p || !this.scelto) return
+    if (!this.gesto || this.gesto.k !== this.scelto) this.gesto = { k: this.scelto, prima: [...p.xyz] }
+    p.xyz = xyz.map((v) => +v.toFixed(4)) as Xyz; p.ritoccato = true
+    if (fine) { this.storia.push(this.gesto); this.gesto = null; this.salvaPresto() }
+    this.ridisegna(!fine)
+  }
+
+  private metti (k: string, xyz: Xyz, ritoccato = true) {
+    const p = this.sk?.punti[k]; if (!p) return
+    this.storia.push({ k, prima: [...p.xyz] }); p.xyz = xyz; p.ritoccato = ritoccato; this.salvaPresto(); this.ridisegna()
+  }
+
+  private alCentro () {
+    const p = this.punto, k = this.scelto
+    if (!p || !k || !this.sk) return
+    if (DI_SUPERFICIE.test(k)) { this.avvisa('Questo punto sta sulla superficie: spostalo a mano'); return }
+    const c = centroDelVolume(this.vista.triangoli, p.xyz, assePunto(this.sk.punti, k))
+    if (!c) { this.avvisa('Nella fetta non trovo un volume attorno al punto (entro 15 cm)'); return }
+    this.metti(k, c)
+  }
+
+  private allOrigine () { const p = this.punto; if (p && this.scelto) this.metti(this.scelto, [...p.orig], false) }
+
+  private annulla () {
+    const u = this.storia.pop(); if (!u || !this.sk?.punti[u.k]) return
+    const p = this.sk.punti[u.k]; p.xyz = u.prima; p.ritoccato = p.xyz.some((v, i) => Math.abs(v - p.orig[i]) > 1e-4)
+    this.salvaPresto(); this.ridisegna()
+  }
+
+  /** Salva un secondo dopo l'ultimo ritocco (o subito, se serve prima di approvare). */
+  private salvaPresto () { clearTimeout(this.timer); this.ufficiale = false; this.timer = window.setTimeout(() => void this.salva(), 1000) }
+
+  async salva (): Promise<boolean> {
+    clearTimeout(this.timer)
+    if (!this.codice || !this.sk) return false
+    const codice = this.codice, scheletro = this.sk
+    const r = await this.chiama(() => window.banco.azione('banco.scheletro', { codice, scheletro }))
+    if (!r) return false
+    const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
+    if (c && codice === this.codice) this.suCatena(c)
+    return true
+  }
+
+  private async approva () {
+    if (!this.codice || !(await this.salva())) return
+    const codice = this.codice, c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.approva', { codice, approvazione: 'scheletro_ufficiale' }))
+    if (!c) return
+    this.ufficiale = true; this.suCatena(c); this.ridisegna()
+    this.avvisa('Scheletro ufficiale: si apre il cancello della bambola. Un ritocco lo riporta a bozza.', true)
+  }
+
+  private avvisa (t: string, info = false) { const a = this.$('avviso'); a.textContent = t; a.hidden = false; a.classList.toggle('info', info); setTimeout(() => { a.hidden = true }, 5000) }
+
+  private ridisegna (soloVista = false) {
+    const sk = this.sk, p = this.punto
+    this.vista.mostraScheletro(sk?.punti ?? null, this.scelto)
+    this.fette.mostra(p && sk && this.scelto ? { c: p.xyz, asse: assePunto(sk.punti, this.scelto), altri: Object.entries(sk.punti).filter(([k]) => k !== this.scelto).map(([k, x]) => [NOMI[k] ?? k, x.xyz]) } : null)
+    if (soloVista) { this.cursori(); return }
+    const lista = this.$('puntiScheletro')
+    lista.replaceChildren(...Object.entries(sk?.punti ?? {}).map(([k, x]) => {
+      const b = document.createElement('button'); b.type = 'button'
+      b.textContent = (x.scarto_cm > 6 ? '⚠ ' : x.ritoccato ? '✎ ' : '') + (NOMI[k] ?? k)
+      b.title = x.stimato ? `stimato ${x.stimato}` : `da ${x.viste.length} foto, scarto ${x.scarto_cm.toLocaleString('it')} cm`
+      b.classList.toggle('scelto', k === this.scelto); b.addEventListener('click', () => this.scegli(k === this.scelto ? null : k))
+      return b
+    }))
+    const scheda = this.$('schedaPunto'); scheda.hidden = !p
+    this.$('statoScheletro').textContent = !sk ? '' : this.ufficiale ? '✓ ufficiale' : 'bozza: i ritocchi si salvano da soli'
+    ;(this.$('bUfficiale') as HTMLButtonElement).disabled = !sk || this.ufficiale
+    if (!p || !this.scelto) return
+    this.$('nomePunto').textContent = NOMI[this.scelto] ?? this.scelto
+    const cur = this.$('cursoriPunto')
+    cur.replaceChildren(...ASSI.map(([nome, i]) => {
+      const l = document.createElement('label'), r = document.createElement('input'), v = document.createElement('span')
+      r.type = 'range'; r.min = '-20'; r.max = '20'; r.step = '0.1'; r.dataset.asse = String(i)
+      r.addEventListener('input', () => { const q = this.punto; if (!q) return; const x = [...q.xyz] as Xyz; x[i] = +(q.orig[i] + Number(r.value) / 100).toFixed(4); this.sposta(x, false) })
+      r.addEventListener('change', () => { const q = this.punto; if (q) this.sposta(q.xyz, true) })
+      r.addEventListener('wheel', (e) => { e.preventDefault(); r.value = String(Math.max(-20, Math.min(20, Number(r.value) + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 0.1)))); r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change')) }, { passive: false })
+      l.append(nome, r, v); return l
+    }))
+    this.cursori()
+  }
+
+  private cursori () {
+    const p = this.punto; if (!p) return
+    this.$('cursoriPunto').querySelectorAll('input').forEach((r) => { const i = Number(r.dataset.asse), cm = +((p.xyz[i] - p.orig[i]) * 100).toFixed(1) + 0; r.value = String(cm); r.nextElementSibling!.textContent = cm.toLocaleString('it') + ' cm' })
+  }
+}

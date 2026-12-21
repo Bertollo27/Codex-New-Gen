@@ -32,3 +32,9 @@ export interface Vista {
 
 /** Ciò che l'officina (la finestra nascosta che fa le foto) restituisce per un modello. */
 export interface FotoModello { base: number; viste: Vista[]; riconoscitore: string }
+
+/** Un punto dello scheletro ritoccabile: «orig» è dove l'hanno messo le foto, «xyz» dove sta adesso. */
+export interface PuntoRitoccato extends PuntoScheletro { orig: Xyz; ritoccato: boolean }
+
+/** La voce «scheletro» del fascicolo: lo scheletro che Nico controlla, ritocca e approva come ufficiale. */
+export interface Scheletro { punti: Record<string, PuntoRitoccato> }

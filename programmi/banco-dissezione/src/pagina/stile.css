@@ -6,7 +6,7 @@ header b { color: var(--oro); margin-right: 8px }
 button { background: #2a2f39; color: var(--testo); border: 1px solid var(--linea); border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer }
 button:hover:not(:disabled) { border-color: var(--oro) } button:active:not(:disabled) { transform: translateY(1px) } button:disabled { opacity: .45; cursor: default }
 aside { background: var(--pannello); overflow: auto; padding: 8px 12px }
-#sinistra { grid-area: sx; border-right: 1px solid var(--linea) } #destra { grid-area: dx; border-left: 1px solid var(--linea) }
+#sinistra { grid-area: sx; border-right: 1px solid var(--linea) } #destra { grid-area: dx; border-left: 1px solid var(--linea); overflow-x: hidden }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); margin: 8px 0 }
 ul, ol { list-style: none; margin: 0; padding: 0 }
 #elenco li { padding: 6px 8px; border-radius: 6px; cursor: pointer } #elenco li:hover { background: #262a33 } #elenco li.scelto { background: #2f3440; outline: 1px solid var(--oro) }
@@ -19,3 +19,9 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 #attesa { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); background: var(--pannello); border: 1px solid var(--oro); padding: 6px 12px; border-radius: 8px }
 #avviso.info { background: #1f2b22; border-color: var(--verde) }
 .comandi { display: flex; flex-wrap: wrap; gap: 6px } #infoScheletro { font-size: 12px; margin: 6px 0 10px }
+#puntiScheletro button { padding: 3px 7px; font-size: 12px } #puntiScheletro button.scelto { border-color: var(--oro); background: #3a3426 }
+#schedaPunto { margin: 8px 0; padding: 8px; border: 1px solid var(--linea); border-radius: 8px } #cursoriPunto label { display: grid; grid-template-columns: 60px minmax(0, 1fr) 50px; gap: 6px; align-items: center; font-size: 12px; margin: 4px 0 }
+#statoScheletro { align-self: center } #bUfficiale:not(:disabled) { border-color: var(--oro) }
+#fette { position: absolute; left: 10px; bottom: 10px; background: rgba(21,23,28,.92); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px }
+.fette-testa { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 4px } .fette-testa input { width: 90px; vertical-align: middle }
+.fette-viste { display: flex; gap: 6px } .fette-viste figure { margin: 0; text-align: center; font-size: 11px; color: var(--tenue) } .fette-viste canvas { width: 180px; height: 180px; display: block; border-radius: 4px; cursor: grab }

@@ -50,3 +50,4 @@ finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella dell
 | Finestra (Electron): libreria, vista 3D ad argilla, catena | prima versione | `src/programma/`, `src/pagina/` |
 | Installatore .exe | da fare | `npm run installatore` (su Windows) |
 | Scheletro dalle foto (officina con foto e MediaPipe, triangolazione) | rifinito, prove verdi; Harley 5,2 cm di media | `src/officina/`, `src/scheletro/`, `specifiche/003-scheletro-foto.md`, `schede/scheletro-foto.md` |
+| Ritocco dello scheletro (maniglia, cursori, fette con sensibilità, centro del volume, ufficiale) | rifinito, prove verdi | `src/scheletro/{sezioni,partenza,ritocco}.ts`, `src/pagina/{scheletro,fette}.ts`, `specifiche/004-ritocco-scheletro.md`, `schede/ritocco-scheletro.md` |
