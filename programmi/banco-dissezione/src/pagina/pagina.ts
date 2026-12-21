@@ -21,6 +21,7 @@ import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
+import { costruisciLivelli } from './livelli.ts'
 import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
@@ -109,6 +110,18 @@ const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
 colore.suCatena = pannello.suCatena
 colore.margini.suCatena = pannello.suCatena
 // ZONE E PEZZI: il disegno mostra le zone del corpo col loro stato; sceglierne una la inquadra sul modello
+colore.suDivisa = () => void salvaLivelli()
+/** Il modello a livelli accanto all'originale (Nico 21/12: la libreria apre quello quando il modello è diviso). */
+async function salvaLivelli () {
+  const codice = aperto; if (!codice || !vista.maglie.length) return
+  const pezzi = colore.pezziPerLivelli(); if (!pezzi.length) return
+  try {
+    const { byte, pezzi: n } = await costruisciLivelli(vista, pezzi, codice)
+    if (codice !== aperto) return
+    const r = await chiama(() => window.banco.azione<{ percorso: string }>('banco.livelli', { codice, byte, pezzi: n }), 'Salvo il modello a livelli…')
+    if (r) avvisa(`Modello a livelli salvato accanto all'originale (${n} pezzi): ${r.percorso}`, true)
+  } catch (e) { avvisa(`Il modello a livelli non si è salvato: ${(e as Error).message}`) }
+}
 colore.suCorpi = () => { if (fase === 'colore') { disegno.zone = colore.corpi(); disegno.aggiorna(pannello.scheletro, null) } }
 disegno.suZona = (c) => {
   colore.scegliCorpo(c)

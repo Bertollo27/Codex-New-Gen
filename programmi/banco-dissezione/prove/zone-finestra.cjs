@@ -45,5 +45,16 @@ const { _electron } = require('playwright')
   await w.evaluate(() => document.querySelector('#elenco li').click()); await w.waitForTimeout(5000)
   await w.click('#disegno rect.zona >> nth=1'); await w.waitForTimeout(1000)
   out.riaperto = { classe: await w.$eval('#disegno rect.zona >> nth=1', r => r.getAttribute('class')), gruppo: await w.$eval('#zone li .classifica select', s => s.value), tag: await w.$eval('#zone li .classifica input', i => i.value), pezzi: await w.$$eval('#zone li', l => l.length) }
+  // modello a livelli (Nico 21/12): «🗂 Salva a livelli» da tutto il modello → <nome>.livelli.glb accanto all'originale
+  await w.click('#bTuttoModello'); await w.waitForTimeout(800)
+  out.bLivelli = await w.$eval('#bLivelli', b => !b.hidden)
+  await w.click('#bLivelli'); await w.waitForFunction(() => /livelli salvato|non si è salvato/.test(document.getElementById('avviso').textContent), null, { timeout: 120000 })
+  out.avvisoLivelli = await w.textContent('#avviso')
+  const fs = require('fs'), path = require('path'), fl = path.join(path.dirname(file), path.basename(file, path.extname(file)) + '.livelli.glb')
+  if (fs.existsSync(fl)) {
+    const b = fs.readFileSync(fl), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString('utf8'))
+    const sc = j.scenes[j.scene ?? 0]
+    out.livelli = { byte: b.length, magia: b.subarray(0, 4).toString(), scena: sc.extras, gruppi: sc.nodes.map(i => ({ nome: j.nodes[i].name, figli: (j.nodes[i].children ?? []).map(c => ({ nome: j.nodes[c].name, extras: j.nodes[c].extras ?? (j.nodes[c].mesh != null ? j.meshes[j.nodes[c].mesh].extras : null) })) })) }
+  } else out.livelli = 'manca ' + fl
   out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
 })().catch(e => { console.error(e); process.exit(1) })

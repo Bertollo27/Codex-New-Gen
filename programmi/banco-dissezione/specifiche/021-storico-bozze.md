@@ -44,3 +44,12 @@ Le scritture restano atomiche (file temporaneo + rinomina): una chiusura di bott
 - Nico 21/12 16:28: il nome del punto che stai piazzando, grande e centrato in alto sulla vista (`#puntoInCorso`),
   con la riga d'aiuto; bordo ambra se il punto manca.
 - Prove: `comune.test.ts` (a monte da rifare si salva; ponte = fatto), `prove/disegno-finestra.cjs` (nome in alto).
+
+## Aggiunta 0.5.3: un punto storto non blocca più lo scheletro; storico generico nella base
+
+- pc2 21/12 17:28: con la 0.5.2 ancora da installare, i punti di Vulkaros non arrivavano sul disco. Ora lo scheletro
+  si salva sempre: viste, scarto e posizione delle foto mancanti si completano, un punto lontano più di 50 cm dalle foto
+  si salva come ritoccato, e solo un punto senza coordinate valide resta fuori (`scartati`, con avviso nella pagina).
+- Base comune: `comune/src/storico.ts` con `scriviConStorico`, `annullaFile`, `quanteVersioni` (lo storico per
+  qualunque file JSON: la Bottega per catalogo e profili). Lo storico delle voci del fascicolo usa le stesse funzioni.
+- Prove: `ritocco.test.ts` (lontano e incompleto si salvano, coordinate rotte scartate), `comune/test/storico.test.ts`.

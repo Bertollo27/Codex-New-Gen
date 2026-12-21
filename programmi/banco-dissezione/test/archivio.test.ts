@@ -2,7 +2,7 @@
 // disco vero. Il motore (firme, fascicolo, cancelli, errori) è provato nella base comune: ../comune/test/.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { ordine } from '../../comune/src/catena.ts'
@@ -22,7 +22,7 @@ const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e
 test('il fascicolo del Banco: codice bd-, formato banco-fascicolo/1, tutte le azioni banco.*', () => {
   const ctx = nuovo(), { fascicolo } = apri(ctx, 'h.glb')
   assert.match(fascicolo.codice, /^bd-[0-9a-f]{12}$/); assert.equal(fascicolo.formato, 'banco-fascicolo/1')
-  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.annulla', 'banco.approva', 'banco.apri', 'banco.bambola', 'banco.bozza', 'banco.bozza-leggi', 'banco.storico', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro', 'banco.scheletro-segnato', 'banco.spezzato', 'banco.strati', 'banco.gusci', 'banco.pelle'].sort())
+  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.annulla', 'banco.approva', 'banco.apri', 'banco.bambola', 'banco.bozza', 'banco.bozza-leggi', 'banco.storico', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro', 'banco.scheletro-segnato', 'banco.spezzato', 'banco.strati', 'banco.gusci', 'banco.pelle', 'banco.livelli'].sort())
   assert.equal(ordine(CATENA).length, Object.keys(CATENA.voci).length)
 })
 
@@ -65,4 +65,20 @@ test('bozza: la scelta a metà si scrive, si rilegge dopo una riapertura e si to
   az(ctx, 'banco.bozza', { codice, nome: 'scelta_colore', dati: null })
   assert.equal(az(ctx, 'banco.bozza-leggi', { codice, nome: 'scelta_colore' }), null)
   assert.throws(() => az(ctx, 'banco.bozza', { codice, nome: '../fuori', dati: 1 }), /nome non valido/)
+})
+
+test('livelli: il .glb a livelli va accanto al posto d\'origine del modello, col nome <nome>.livelli.glb; file non .glb rifiutati', () => {
+  const ctx = nuovo(), { fascicolo } = apri(ctx, 'Vulkaros.glb'), codice = fascicolo.codice
+  // senza modello incamerato non c'è un posto d'origine
+  assert.equal(codiceErrore(() => az(ctx, 'banco.livelli', { codice, byte: new Uint8Array(24), pezzi: 1 })), 'BC-0010')
+  const dir = mkdtempSync(join(tmpdir(), 'banco-origine-')), origine = join(dir, 'Vulkaros.glb')
+  const f = JSON.parse(readFileSync(join(ctx.dati, 'fascicoli', codice, 'fascicolo.json'), 'utf8'))
+  f.modello = { file: 'Vulkaros.glb', compagni: [], origine, quando: '2026-12-21T16:00:00' }
+  writeFileSync(join(ctx.dati, 'fascicoli', codice, 'fascicolo.json'), JSON.stringify(f))
+  const glb = new Uint8Array(32); glb.set([0x67, 0x6c, 0x54, 0x46, 2, 0, 0, 0])
+  const r = az<{ percorso: string; byte: number }>(ctx, 'banco.livelli', { codice, byte: glb, pezzi: 3 })
+  assert.equal(r.percorso, join(dir, 'Vulkaros.livelli.glb')); assert.equal(r.byte, 32)
+  assert.deepEqual(new Uint8Array(readFileSync(r.percorso)), glb)
+  assert.equal(codiceErrore(() => az(ctx, 'banco.livelli', { codice, byte: new Uint8Array(32), pezzi: 3 })), 'BC-0001')
+  assert.equal(codiceErrore(() => az(ctx, 'banco.livelli', { codice, byte: 'glTF', pezzi: 3 })), 'BC-0001')
 })

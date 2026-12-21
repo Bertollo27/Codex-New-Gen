@@ -15,6 +15,7 @@ import { coloriAngoli } from './colori.ts'
 import { MarginiPagina } from './margini.ts'
 import type { StratiColore } from './vista-colore.ts'
 import type { ModoVista, Vista3d } from './vista3d.ts'
+import type { PezzoLivelli } from './livelli.ts'
 
 const INFO: Record<Strumento, string> = {
   colore: 'Clic su un punto del modello: prende il suo colore e accende i punti simili.',
@@ -47,6 +48,8 @@ export class PannelloColore {
   private extra: string[] = []
   /** le zone del corpo sono cambiate (stato, scelta): il disegno di riferimento si ridisegna */
   suCorpi: () => void = () => {}
+  /** tutte le zone con pezzi sono confermate (o Nico preme «🗂 Salva a livelli»): si scrive il modello a livelli */
+  suDivisa: () => void = () => {}
   /** le famiglie dei pattern per punto (dal pannello dei pattern), o null */
   private fam: Uint8Array | null = null
   private scelta: Uint8Array | null = null
@@ -140,6 +143,7 @@ export class PannelloColore {
     $('bSpegni').addEventListener('click', () => this.spegniColore())
     $('bRegistra').addEventListener('click', () => this.registra())
     $('bConferma').addEventListener('click', () => this.conferma())
+    $('bLivelli').addEventListener('click', () => this.suDivisa())
     $('bTuttoModello').addEventListener('click', () => this.scegliCorpo(null))
     $('zoneTexture').addEventListener('change', () => this.disegnaZone())
     const sel = $('materialeNuovo') as HTMLSelectElement
@@ -197,6 +201,15 @@ export class PannelloColore {
     if (this.confermate.has(c)) this.confermate.delete(c); else this.confermate.add(c)
     this.salvaPresto(); this.pannello(); this.suCorpi()
     if (this.confermate.has(c)) this.avvisa(`Divisione di «${nomeCorpo(c)}» confermata.`, true)
+    if (this.confermate.has(c) && this.divisioneFinita()) this.suDivisa()
+  }
+
+  /** Ogni zona che ha pezzi è confermata. */
+  divisioneFinita (): boolean { const z = this.corpi().filter((x) => x.pezzi); return z.length > 0 && z.every((x) => this.confermate.has(x.nome)) }
+
+  /** I pezzi per il modello a livelli: nome, triangoli, gruppo, zona, materiale e tag. */
+  pezziPerLivelli (): PezzoLivelli[] {
+    return this.zone.filter((z) => z.n > 0).map((z) => ({ nome: z.nome, f: z.f, materiale: z.materiale, ...(z.gruppo ? { gruppo: z.gruppo } : {}), ...(z.corpo ? { corpo: z.corpo } : {}), ...(z.tag ? { tag: z.tag } : {}) }))
   }
 
   /** ⤵ La scelta azzurra va in questo pezzo e lascia gli altri pezzi (un triangolo sta in un pezzo solo). */
@@ -437,6 +450,7 @@ export class PannelloColore {
       : c ? 'Guarda i pezzi sul modello. Dove sono sbagliati prendi i triangoli e premi ⤵ sul pezzo giusto. Poi conferma.' : 'Scegli una zona sul disegno a sinistra: il modello mostra solo i suoi pezzi.'
     const bc = $('bConferma') as HTMLButtonElement; bc.disabled = !c; bc.textContent = c && this.confermate.has(c) ? '↺ Riapri la divisione' : '✓ Conferma la divisione'
     $('bTuttoModello').hidden = !c
+    $('bLivelli').hidden = !!c || !this.confermate.size
     if (tutto) this.elencoZone()
   }
 

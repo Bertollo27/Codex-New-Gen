@@ -2,12 +2,13 @@
 // approvazioni, registro. Ogni programma dice il suo prefisso, il formato del file e la sua catena (Archivio).
 // Sul disco: <dati>/fascicoli/<codice>/{fascicolo.json, analisi/<voce>.json, storico/<voce>/<n>.json, registro.jsonl,
 // modello/}. Ogni salvataggio tiene la versione di prima nello storico (le ultime STORICO): si può annullare.
-import { copyFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
+import { readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Analisi, Fascicolo, RigaElenco, StatoCatena, VoceSalvata } from './forme.ts'
 import { statoCatena, type DefCatena } from './catena.ts'
 import { aggiungiRiga, esiste, leggiJson, scriviJson } from './disco.ts'
 import { ErroreComune } from './errori.ts'
+import { nelloStorico, quanteVersioni, STORICO, ultimaVersione } from './storico.ts'
 import { codiceDaImpronta, firmaVoce, formaCodice, improntaDati } from './firme.ts'
 
 /** Ciò che distingue l'archivio di un programma: prefisso dei codici, formato del file, catena delle voci. */
@@ -21,28 +22,22 @@ export const fileFascicolo = (ctx: Contesto, codice: string) => join(cartella(ct
 const fileVoce = (ctx: Contesto, codice: string, voce: string) => join(cartella(ctx, codice), 'analisi', `${voce}.json`)
 const cartellaStorico = (ctx: Contesto, codice: string, voce: string) => join(cartella(ctx, codice), 'storico', voce)
 /** Quante versioni precedenti di ogni voce si tengono (Nico 21/12: «una copia a ogni modifica, e l'annulla»). */
-export const STORICO = 20
-const numeri = (dir: string) => (esiste(dir) ? readdirSync(dir) : []).filter((n) => /^\d{6}\.json$/.test(n)).sort()
+export { STORICO }
 
 /** La versione attuale della voce va nello storico (prima di essere sostituita); le più vecchie oltre STORICO si tolgono. */
-function nelloStorico (ctx: Contesto, codice: string, voce: string) {
-  const f = fileVoce(ctx, codice, voce); if (!esiste(f)) return
-  const dir = cartellaStorico(ctx, codice, voce), n = numeri(dir), dopo = n.length ? Number(n[n.length - 1].slice(0, 6)) + 1 : 1
-  mkdirSync(dir, { recursive: true }); copyFileSync(f, join(dir, `${String(dopo % 1e6).padStart(6, '0')}.json`))
-  for (const vecchio of numeri(dir).slice(0, -STORICO)) rmSync(join(dir, vecchio), { force: true })
-}
+const nelloStoricoVoce = (ctx: Contesto, codice: string, voce: string) => nelloStorico(fileVoce(ctx, codice, voce), cartellaStorico(ctx, codice, voce))
 
 /** Quante versioni precedenti della voce si possono ancora riprendere. */
-export function quanteNelloStorico (ctx: Contesto, d: { codice: string; voce: string }): number { leggi(ctx, d.codice); defVoce(ctx, d.voce); return numeri(cartellaStorico(ctx, d.codice, d.voce)).length }
+export function quanteNelloStorico (ctx: Contesto, d: { codice: string; voce: string }): number { leggi(ctx, d.codice); defVoce(ctx, d.voce); return quanteVersioni(cartellaStorico(ctx, d.codice, d.voce)) }
 
 /**
  * ↶ ANNULLA: la voce torna alla versione salvata prima dell'ultima (dallo storico, che si accorcia di una). Vale anche dopo
  * una chiusura improvvisa, perché lo storico è sul disco. BC-0013 se non c'è niente da riprendere.
  */
 export function ripristina (ctx: Contesto, d: { codice: string; voce: string }): VoceSalvata {
-  const x = leggi(ctx, d.codice), def = defVoce(ctx, d.voce), dir = cartellaStorico(ctx, d.codice, d.voce), n = numeri(dir)
-  if (!n.length) throw new ErroreComune(`${def.nome}: niente da annullare`, 'BC-0013')
-  const f = join(dir, n[n.length - 1]), a = leggiJson<Analisi>(f, 'BC-0008', `Storico ${d.voce} di ${d.codice}`)
+  const x = leggi(ctx, d.codice), def = defVoce(ctx, d.voce), f = ultimaVersione(cartellaStorico(ctx, d.codice, d.voce))
+  if (!f) throw new ErroreComune(`${def.nome}: niente da annullare`, 'BC-0013')
+  const a = leggiJson<Analisi>(f, 'BC-0008', `Storico ${d.voce} di ${d.codice}`)
   if (a.voce !== d.voce || improntaDati(a.dati) !== a.contenuto) throw new ErroreComune(`Storico ${d.voce} di ${d.codice}: la copia è rotta`, 'BC-0008')
   scriviJson(fileVoce(ctx, d.codice, d.voce), a)
   const meta: VoceSalvata = { versione: a.versione, parametri: a.parametri, ingressi: a.ingressi, contenuto: a.contenuto, firma: a.firma, quando: a.quando }
@@ -116,7 +111,7 @@ export function salva (ctx: Contesto, d: { codice: string; voce: string; version
   const meta: VoceSalvata = { versione: d.versione, parametri: d.parametri, ingressi, contenuto, firma: firmaVoce({ voce: d.voce, versione: d.versione, parametri: d.parametri, ingressi, contenuto }), quando: ora(ctx) }
   const analisi: Analisi = { voce: d.voce, ...meta, dati: d.dati }
   // nello storico solo se cambia qualcosa: un salvataggio identico non deve diventare un «annulla» che non fa niente
-  if (x.voci[d.voce]?.firma !== meta.firma) nelloStorico(ctx, d.codice, d.voce)
+  if (x.voci[d.voce]?.firma !== meta.firma) nelloStoricoVoce(ctx, d.codice, d.voce)
   scriviJson(fileVoce(ctx, d.codice, d.voce), analisi)
   x.voci[d.voce] = meta; scriviJson(fileFascicolo(ctx, d.codice), x)
   registra(ctx, d.codice, 'voce.salva', { voce: d.voce, versione: d.versione, firma: meta.firma })
