@@ -3,6 +3,7 @@ import type { Risposta } from '../../../comune/src/risposta.ts'
 import type { Fascicolo, StatoCatena, VoceSalvata } from './fascicolo.ts'
 import type { ScheletroFoto } from '../scheletro/forme.ts'
 import type { StatoRic } from '../riconoscitore/lavoro.ts'
+import type { RigaRiferimento } from '../bambola/riferimenti.ts'
 
 export type { Risposta }
 
@@ -26,6 +27,8 @@ export interface PortaBanco {
   scheletroFoto(codice: string, base?: number): Promise<Risposta<{ scheletro: ScheletroFoto; voce: VoceSalvata; catena: StatoCatena[] }>>
   /** pelle e vestito dal riconoscitore a zone: «avvia» fa le foto che mancano e chiede il lavoro; senza, guarda solo se ha risposto */
   pelleVestito(codice: string, avvia: boolean): Promise<Risposta<StatoRic>>
+  /** 📥 sceglie un file RIF, lo controlla e lo copia fra le bambole del Banco (null se Nico annulla) */
+  portaBambola(): Promise<Risposta<RigaRiferimento | null>>
   /** 🧠 Completa: il campione (un byte per triangolo, base64) al riconoscitore; poi l'esito, copertura null finché lavora */
   completa(codice: string, campione: string): Promise<Risposta<{ lavoro: string; campione: number }>>
   esitoCompleta(codice: string, lavoro: string): Promise<Risposta<{ copertura: string | null }>>

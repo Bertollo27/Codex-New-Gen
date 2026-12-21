@@ -22,14 +22,15 @@ const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e
 test('il fascicolo del Banco: codice bd-, formato banco-fascicolo/1, tutte le azioni banco.*', () => {
   const ctx = nuovo(), { fascicolo } = apri(ctx, 'h.glb')
   assert.match(fascicolo.codice, /^bd-[0-9a-f]{12}$/); assert.equal(fascicolo.formato, 'banco-fascicolo/1')
-  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.approva', 'banco.apri', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.salva', 'banco.scheletro'])
+  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.approva', 'banco.apri', 'banco.bambola', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro'])
   assert.equal(ordine(CATENA).length, Object.keys(CATENA.voci).length)
 })
 
-test('la catena del Banco: spezzato dietro lo scheletro ufficiale, strati dietro il manichino', () => {
+test('la catena del Banco: spezzato dietro scheletro e bambola e lo scheletro ufficiale, strati dietro il manichino', () => {
   const ctx = nuovo(); const { codice } = apri(ctx, 'h.glb').fascicolo
   az(ctx, 'banco.salva', { codice, voce: 'scheletro_foto', versione: '1', dati: { punti: 19 } })
   az(ctx, 'banco.salva', { codice, voce: 'scheletro', versione: '1', dati: { punti: 19 } })
+  az(ctx, 'banco.salva', { codice, voce: 'bambola', versione: '1', dati: { rif: 'RIF-0001-v1' } })
   assert.equal(stato(ctx, codice, 'spezzato'), 'cancello')
   assert.equal(codiceErrore(() => az(ctx, 'banco.salva', { codice, voce: 'spezzato', versione: '1', dati: 0 })), 'BC-0007')
   az(ctx, 'banco.approva', { codice, approvazione: 'scheletro_ufficiale' })

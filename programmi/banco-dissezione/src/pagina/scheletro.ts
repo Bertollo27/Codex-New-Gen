@@ -12,6 +12,7 @@ import type { Vista3d } from './vista3d.ts'
 export const NOMI: Record<string, string> = {
   cima: 'sommità testa', naso: 'naso', spalla_S: 'spalla sx', spalla_D: 'spalla dx', gomito_S: 'gomito sx', gomito_D: 'gomito dx', polso_S: 'polso sx', polso_D: 'polso dx',
   anca_S: 'anca sx', anca_D: 'anca dx', ginocchio_S: 'ginocchio sx', ginocchio_D: 'ginocchio dx', caviglia_S: 'caviglia sx', caviglia_D: 'caviglia dx', punta_S: 'punta piede sx', punta_D: 'punta piede dx',
+  testa: 'testa', collopiede_S: 'collo del piede sx', collopiede_D: 'collo del piede dx',
 }
 const ASSI: [string, number][] = [['Sinistra', 0], ['Su', 1], ['Avanti', 2]]
 /** i punti di superficie non vanno al centro del volume */
@@ -31,6 +32,8 @@ export class PannelloScheletro {
   attivo = false
   /** la catena è cambiata (dopo un salvataggio o un'approvazione) */
   suCatena: (c: StatoCatena[]) => void = () => {}
+  /** i punti sono cambiati (anche durante un trascinamento): la bambola accanto si rimette in posa */
+  suPunti: (punti: Record<string, Xyz> | null) => void = () => {}
   private vista: Vista3d
   private fette: Fette
   private chiama: Chiama
@@ -121,6 +124,7 @@ export class PannelloScheletro {
   private ridisegna (soloVista = false) {
     const sk = this.sk, p = this.punto
     this.vista.mostraScheletro(sk?.punti ?? null, this.scelto)
+    this.suPunti(sk ? Object.fromEntries(Object.entries(sk.punti).map(([k, x]) => [k, x.xyz])) : null)
     this.fette.mostra(p && sk && this.scelto ? { c: p.xyz, asse: assePunto(sk.punti, this.scelto), altri: Object.entries(sk.punti).filter(([k]) => k !== this.scelto).map(([k, x]) => [NOMI[k] ?? k, x.xyz]) } : null)
     if (soloVista) { this.cursori(); return }
     const lista = this.$('puntiScheletro')
