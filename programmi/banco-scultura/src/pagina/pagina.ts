@@ -15,8 +15,8 @@ import * as THREE from 'three'
 import { busto, colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
-import { annullaPasso, riprendi, scarta } from './bozza.ts'
-import { annullaModello, nonSalvati, ultimoFuModello } from './maglia.ts'
+import { annullaPasso, ripetiPasso, riprendi, scarta } from './bozza.ts'
+import { annullaModello, nonSalvati, ripetiModello, ultimoFuModello } from './maglia.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
@@ -108,14 +108,25 @@ $('#salva').addEventListener('click', async () => { if (!S.codice) { avvisa('Nes
 collegaChat((n) => apri(S.codice, n), async () => !S.modificata || !!(await salvaVersione('nico', descriviModifiche())))
 $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
+// ordine degli annullamenti (modello o scultura), così «↷ Ripeti» rifà nell'ordine giusto
+const annullati: ('modello' | 'scultura')[] = []
 function annulla () {
-  if (ultimoFuModello() && annullaModello()) { avvisa('Annullato l\'ultimo gesto sul modello'); return }
+  if (ultimoFuModello() && annullaModello()) { annullati.push('modello'); avvisa('Annullato l\'ultimo gesto sul modello'); return }
   const v = S.versioni[S.att]
   if (!v) { avvisa('Niente da annullare'); return }
-  if (annullaPasso()) { void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
+  if (annullaPasso()) { annullati.push('scultura'); void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
   if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
 }
 $('#annulla').addEventListener('click', annulla)
+function ripeti () {
+  const t = annullati.pop()
+  if (t === 'modello' && ripetiModello()) { avvisa('Rifatto il gesto sul modello'); return }
+  if (t === 'scultura' && ripetiPasso()) { void ricalcola(); dopoApertura(); avvisa('Rifatta la modifica'); return }
+  if (ripetiModello()) { avvisa('Rifatto il gesto sul modello'); return }
+  if (ripetiPasso()) { void ricalcola(); dopoApertura(); avvisa('Rifatta la modifica'); return }
+  annullati.length = 0; avvisa('Niente da ripetere')
+}
+$('#ripeti').addEventListener('click', ripeti)
 
 $('#traduci').addEventListener('click', async () => {
   if (!S.tratti.length) { avvisa('Non ci sono ritocchi da trasformare'); return }
@@ -131,7 +142,10 @@ $('#traduci').addEventListener('click', async () => {
 // ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il tavolo, Ctrl+N scheda nuova
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('textarea,input,select')) return
+  if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); ripeti(); return }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); annulla(); return }
+  // Ctrl+A fuori dai campi selezionava tutta l'interfaccia (Nico 21/12): qui non serve
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !(e.target as HTMLElement).closest('input, textarea')) { e.preventDefault(); return }
   if ((e.key === '[' || e.key === ']') && 'raggio' in I()) { const v = I(); v.raggio = Math.max(0.5, Math.min(10, v.raggio + (e.key === ']' ? 0.5 : -0.5))); usa(S.attrezzo); return }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); void chiama(() => window.scultura.nuovaFinestra()); return }
   if (e.key.toLowerCase() === 'f' && !e.ctrlKey) inquadraTutto()

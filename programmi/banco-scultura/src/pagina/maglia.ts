@@ -26,6 +26,9 @@ interface Lavoro { codice: string; gruppo: THREE.Group; pezzi: Pezzo[]; cx: numb
 type Gesto = { codice: string; voci: [Pezzo, Map<number, [number, number, number]>][] }
 const lavori = new Map<string, Lavoro>()
 const annullabili: Gesto[] = []
+const rifacibili: Gesto[] = []          // i gesti annullati, per «↷ Ripeti» (Nico 21/12); un gesto nuovo li svuota
+/** La situazione attuale dei vertici che un gesto ha toccato (per tornare avanti o indietro). */
+const adesso = (g: Gesto): Gesto => ({ codice: g.codice, voci: g.voci.map(([z, t]) => [z, new Map([...t.keys()].map((c) => [c, [z.maglia.pos[3 * c], z.maglia.pos[3 * c + 1], z.maglia.pos[3 * c + 2]] as [number, number, number]]))]) })
 let inCorso: Lavoro | null = null
 
 /** Il codice del modello del tavolo a cui appartiene un oggetto colpito (il suo gruppo si chiama col codice). */
@@ -133,6 +136,7 @@ export function fineGesto () {
   for (const z of l.pezzi) if (voci.some(([p]) => p === z)) z.mesh.geometry.boundsTree?.refit()
   if (!voci.length) return
   annullabili.push({ codice: l.codice, voci }); if (annullabili.length > 40) annullabili.shift()
+  rifacibili.length = 0
   daSalvare(l)
 }
 export const gestoInCorso = () => !!inCorso
@@ -140,13 +144,20 @@ export const gestoInCorso = () => !!inCorso
 /** Annulla l'ultimo gesto su un modello importato (true se c'era). */
 export function annullaModello (): boolean {
   const g = annullabili.pop(); if (!g) return false
+  rifacibili.push(adesso(g)); metti(g); return true
+}
+/** Rifà l'ultimo gesto annullato su un modello importato (true se c'era). */
+export function ripetiModello (): boolean {
+  const g = rifacibili.pop(); if (!g) return false
+  annullabili.push(adesso(g)); metti(g); return true
+}
+function metti (g: Gesto) {
   for (const [z, t] of g.voci) {
     for (const c of z.maglia.annulla(t)) z.sporchi.add(c)
     for (const c of z.maglia.ultimeNormali) z.sporchi.add(c)
     z.mesh.geometry.boundsTree?.refit()
   }
   const l = lavori.get(g.codice); if (l) { scriviSporchi(l); daSalvare(l) }
-  return true
 }
 /** C'è un gesto sui modelli da annullare? (Ctrl+Z annulla prima quelli, se sono gli ultimi fatti.) */
 export const ultimoFuModello = () => annullabili.length > 0 && ultimoTipo === 'modello'
@@ -175,4 +186,4 @@ export async function salva (codice: string) {
   } catch (e) { avvisa(`Il ritocco di ${codice} non si salva: ${(e as Error).message}`, true) }
 }
 /** Il modello è stato ricaricato o tolto: le sue maglie preparate non valgono più. */
-export function dimentica (codice: string) { lavori.delete(codice); for (let i = annullabili.length - 1; i >= 0; i--) if (annullabili[i].codice === codice) annullabili.splice(i, 1) }
+export function dimentica (codice: string) { lavori.delete(codice); for (const pila of [annullabili, rifacibili]) for (let i = pila.length - 1; i >= 0; i--) if (pila[i].codice === codice) pila.splice(i, 1) }
