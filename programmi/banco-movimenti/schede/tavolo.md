@@ -18,7 +18,7 @@ Richiesta di Nico del 21/12: un visualizzatore dove Claude gli mostra movimenti 
 - A destra gli elementi: mostra/nascondi, togli, animazione, espressione (fissa o «respira»), cursori dell'effetto, la
   nota di Claude per quell'elemento, cosa contiene il file (maglie, ossa, animazioni, espressioni).
 - In basso: ⏮, fotogramma indietro/avanti (← →), suona/pausa (spazio), barra del tempo, velocità, «Animazione per
-  tutti». Viste: fronte, lato, retro, ¾, alto.
+  tutti». Viste: fronte, lato, retro, ¾, alto. Gli elementi stanno in fila da sinistra a destra; nella vista Lato la fila va in profondità, così di lato si vedono uno accanto all'altro.
 
 ## Errori
 

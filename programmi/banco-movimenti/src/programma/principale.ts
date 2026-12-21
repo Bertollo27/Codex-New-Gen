@@ -20,6 +20,13 @@ const dati = cartellaDati(process.env.MOVIMENTI_DATI, app.getPath('userData'), a
 const ctx: Contesto = { dati, radici: radici(process.env.MOVIMENTI_LIBRERIA, app.getPath('userData'), dati, join(import.meta.dirname, 'esempi', 'effetti')) }
 
 let schede: Schede<WebContents> | undefined
+const attendiFoto = new Map<string, (dataUrl: string) => void>()
+ipcMain.on('movimenti:foto', (_e, r: unknown, png: unknown) => {
+  if (typeof r !== 'string' || typeof png !== 'string' || !png.startsWith('data:image/png;base64,')) return
+  attendiFoto.get(r)?.(png); attendiFoto.delete(r)
+})
+// le schede dietro o una finestra coperta continuano a disegnare: la foto della porta e l'orologio non si fermano
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows')
 const nomeTavolo = (t: string) => { try { return T.leggi(ctx, t).nome ?? t } catch { return t } }
 
 ipcMain.handle('movimenti:azione', (_e, nome: unknown, d: unknown) => rispondi(() => {
@@ -72,6 +79,7 @@ app.whenReady().then(async () => {
     cornice: () => schede?.w as unknown as BrowserWindow | undefined,
     tutte: () => schede?.tutte() ?? [],
     dopoCambio: () => schede?.aggiorna(),
+    attendiFoto,
   })
 })
 app.on('window-all-closed', () => app.quit())

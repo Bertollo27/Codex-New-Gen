@@ -63,4 +63,5 @@ e `%APPDATA%\banco-movimenti\aggiornamento.json` = `{ "sorgente": "<copia del re
 | Espressioni (morph target del glb, le correttive «corr …» escluse): fissa col cursore o «respira» col tempo | 0.1.0 | `src/pagina/elementi.ts` |
 | Effetti grafici effetto-ng/1 (piano a terra o in piedi, shader con preludio di rumore comune, cursori), 4 esempi | 0.1.0, prove verdi | `src/laboratorio/effetti.ts`, `src/pagina/effetti.ts`, `schede/effetti.md`, `esempi/effetti/` |
 | Porta di Claude: azioni, `set.apri`, `finestra.apri`, `finestra.foto` | 0.1.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/set.ts`, `src/programma/lavoro-diretto.ts`, `schede/porta.md` |
+| Fila di lato nelle viste Lato (i modelli non si coprono più); foto della porta disegnata dalla pagina, anche con la finestra coperta (pc2 21/12) | 0.1.1 | `src/pagina/elementi.ts`, `src/programma/lavoro-diretto.ts` |
 | Creare e modificare movimenti ed effetti | più avanti, prima la demo | |

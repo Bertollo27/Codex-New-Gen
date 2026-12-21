@@ -5,5 +5,6 @@ contextBridge.exposeInMainWorld('movimenti', {
   azione: (nome: string, dati?: unknown) => ipcRenderer.invoke('movimenti:azione', nome, dati),
   scegliFile: (tavolo: string) => ipcRenderer.invoke('movimenti:scegli-file', tavolo),
   nuovaScheda: () => ipcRenderer.invoke('movimenti:nuova-scheda'),
+  foto: (richiesta: string, png: string) => ipcRenderer.send('movimenti:foto', richiesta, png),
   suEvento: (f: (x: unknown) => void) => { ipcRenderer.on('movimenti:evento', (_e, x) => f(x)) },
 })
