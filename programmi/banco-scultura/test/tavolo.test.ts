@@ -8,7 +8,7 @@ import { esegui } from '../src/laboratorio/azioni.ts'
 import type { CartellaStudio, FileModello, ModelloTavolo, Tavolo } from '../src/laboratorio/tavolo.ts'
 import { aggiungiStudio } from '../src/laboratorio/tavolo.ts'
 import { cartellaDati } from '../src/programma/cartella-dati.ts'
-import { codiceErrore, nuovo } from './aiuto.ts'
+import { codiceErrore, codiceErroreA, nuovo } from './aiuto.ts'
 
 /** Una cartella di modelli studio finta: due corpi a pezzi e un modello sciolto. */
 function studio () {
@@ -20,12 +20,12 @@ function studio () {
   return c
 }
 
-test('ogni finestra ha il suo tavolo: due modelli distinti sullo stesso tavolo, l\'altro tavolo resta vuoto', () => {
+test('ogni finestra ha il suo tavolo: due modelli distinti sullo stesso tavolo, l\'altro tavolo resta vuoto', async () => {
   const ctx = nuovo(), c = studio()
   const t1 = esegui(ctx, 'tavolo.nuovo') as Tavolo, t2 = esegui(ctx, 'tavolo.nuovo') as Tavolo
   assert.deepEqual([t1.codice, t2.codice], ['TAV-0001', 'TAV-0002'])
-  const uomo = esegui(ctx, 'tavolo.metti', { tavolo: t1.codice, file: ['destro', 'sinistro', 'fondo'].map((f) => join(c, 'anatomico-maschile', f + '.glb')) }) as ModelloTavolo
-  const donna = esegui(ctx, 'tavolo.metti', { tavolo: t1.codice, file: [join(c, 'anatomico-femminile', 'destro.glb')], nome: 'Donna' }) as ModelloTavolo
+  const uomo = await esegui(ctx, 'tavolo.metti', { tavolo: t1.codice, file: ['destro', 'sinistro', 'fondo'].map((f) => join(c, 'anatomico-maschile', f + '.glb')) }) as ModelloTavolo
+  const donna = await esegui(ctx, 'tavolo.metti', { tavolo: t1.codice, file: [join(c, 'anatomico-femminile', 'destro.glb')], nome: 'Donna' }) as ModelloTavolo
   assert.equal(uomo.nome, 'anatomico-maschile'); assert.equal(uomo.codice, 'MOD-0001'); assert.equal(donna.codice, 'MOD-0002')
   assert.equal((esegui(ctx, 'tavolo.leggi', { tavolo: t1.codice }) as Tavolo).modelli.length, 2)
   assert.equal((esegui(ctx, 'tavolo.leggi', { tavolo: t2.codice }) as Tavolo).modelli.length, 0)
@@ -34,10 +34,10 @@ test('ogni finestra ha il suo tavolo: due modelli distinti sullo stesso tavolo, 
   assert.deepEqual(ff.map((f) => f.nome), ['destro.glb', 'sinistro.glb', 'fondo.glb']); assert.equal(ff[0].byte.length, 1)
 })
 
-test('il tavolo si cambia, si riordina, ricorda la scultura e toglie solo il segno', () => {
+test('il tavolo si cambia, si riordina, ricorda la scultura e toglie solo il segno', async () => {
   const ctx = nuovo(), c = studio(), tav = 'TAV-0001'
-  const a = esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'sedia.obj')] }) as ModelloTavolo
-  const b = esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'anatomico-femminile', 'fondo.glb')] }) as ModelloTavolo
+  const a = await esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'sedia.obj')] }) as ModelloTavolo
+  const b = await esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'anatomico-femminile', 'fondo.glb')] }) as ModelloTavolo
   esegui(ctx, 'tavolo.cambia', { tavolo: tav, codice: a.codice, visibile: false, creta: true })
   esegui(ctx, 'tavolo.sposta', { tavolo: tav, codice: b.codice, verso: -1 })
   esegui(ctx, 'tavolo.scultura', { tavolo: tav, codice: 'SCU-0003' })
@@ -47,12 +47,12 @@ test('il tavolo si cambia, si riordina, ricorda la scultura e toglie solo il seg
   assert.deepEqual(t.modelli.map((m) => m.codice), [b.codice])
 })
 
-test('file sbagliati, percorsi relativi e modelli sconosciuti non entrano (BS-0010, BS-0011)', () => {
+test('file sbagliati, percorsi relativi e modelli sconosciuti non entrano (BS-0010, BS-0011)', async () => {
   const ctx = nuovo(), c = studio(), tav = 'TAV-0001'
-  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'leggimi.md')] })), 'BS-0010')
-  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: ['sedia.obj'] })), 'BS-0010')
-  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'manca.glb')] })), 'BS-0010')
-  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [] })), 'BS-0010')
+  assert.equal(await codiceErroreA(async () => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'leggimi.md')] })), 'BS-0010')
+  assert.equal(await codiceErroreA(async () => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: ['sedia.obj'] })), 'BS-0010')
+  assert.equal(await codiceErroreA(async () => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'manca.glb')] })), 'BS-0010')
+  assert.equal(await codiceErroreA(async () => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [] })), 'BS-0010')
   assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.file', { tavolo: tav, codice: 'MOD-0042' })), 'BS-0011')
   assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.leggi', { tavolo: '../fuori' })), 'BS-0011')
 })
@@ -81,7 +81,7 @@ test('all\'avvio si riapre l\'ultimo tavolo usato, non il più nuovo; il riassun
   const { ricordaUltimo, ultimo } = await import('../src/laboratorio/tavolo.ts')
   const ctx = nuovo(), c = studio()
   esegui(ctx, 'tavolo.nuovo'); esegui(ctx, 'tavolo.nuovo')
-  esegui(ctx, 'tavolo.metti', { tavolo: 'TAV-0001', file: [join(c, 'sedia.obj')] })
+  await esegui(ctx, 'tavolo.metti', { tavolo: 'TAV-0001', file: [join(c, 'sedia.obj')] })
   assert.equal(ultimo(ctx), 'TAV-0002')
   ricordaUltimo(ctx, 'TAV-0001'); esegui(ctx, 'tavolo.nuovo')
   assert.equal(ultimo(ctx), 'TAV-0001')

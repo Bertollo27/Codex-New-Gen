@@ -32,6 +32,14 @@
       <button type="submit" class="pieno">Crea</button>
     </form>
   </details>
+  <details id="cSolidi">
+    <summary>Ricetta a solidi</summary>
+    <small class="tenue">Solidi esatti (manifold): armi, armature, oggetti. Misure in metri, y in alto.</small>
+    <div class="r"><select id="solTipo" aria-label="Tipo nella libreria"></select><button type="button" id="solEsempio" class="piccolo">Esempio: spada</button></div>
+    <textarea id="solTesto" rows="8" spellcheck="false" placeholder='{ "formato": "solidi/1", "nome": "…", "pezzi": [ { "nome": "…", "forma": { "cubo": [0.1, 0.1, 0.1] } } ] }'></textarea>
+    <div class="r"><button type="button" id="solProva" class="piccolo">Prova</button><button type="button" id="solCrea" class="pieno">Crea e metti sul tavolo</button></div>
+    <div id="solEsito" class="tenue"></div>
+  </details>
   <details id="cLibreria" open>
     <summary>Libreria · i nostri modelli</summary>
     <div class="r"><select id="libFiltro" aria-label="Quali modelli"><option value="attivi">Da guardare</option><option value="archiviati">Archiviati</option><option value="tutti">Tutti</option></select><input id="libCerca" type="search" placeholder="Cerca" aria-label="Cerca nella libreria"></div>

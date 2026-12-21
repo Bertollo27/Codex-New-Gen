@@ -43,3 +43,11 @@ BS-0016: le sculture nate da un modello importato non si fondono ancora.
 ## Limiti di oggi
 
 Fondere due sculture nate da modelli importati; spostare o ruotare un pezzo intero.
+
+## Convertitore (0.6.0, Nico 21/12)
+Ogni file messo sul tavolo (importato, dalla libreria, dalle cartelle studio, dagli script) entra nel nostro formato:
+se non è .glb, `nostro()` lo fa convertire a Blender (`script/converti.py`, senza finestra, 10 minuti al massimo) e
+salva `<nome>.glb` accanto all'originale, che resta com'è. `_conversioni.json` nella cartella ricorda cosa è stato
+convertito e com'era l'originale: si riconverte solo se l'originale cambia. Un `.glb` con lo stesso nome che il banco
+non ha fatto si usa e non si sovrascrive. Di uno stesso modello in più formati la libreria e le cartelle studio
+mostrano uno solo (prima il .glb). Senza Blender .gltf .obj .stl si aprono lo stesso; gli altri danno BS-0019.

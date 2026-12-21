@@ -11,7 +11,8 @@ import type { Contesto } from './archivio.ts'
 import { registra } from './archivio.ts'
 import { ErroreComune } from './errori.ts'
 
-export const FORMATI = ['.glb', '.gltf', '.obj', '.stl'] as const
+import { FORMATI, formato, nostro, unoPerModello } from './convertitore.ts'
+export { FORMATI, formato }
 export const MASSIMO = 300 * 1024 * 1024          // 300 MB per modello: oltre, la finestra soffre
 export const CODICE_MODELLO = /^MOD-\d{4}$/
 export const CODICE_TAVOLO = /^TAV-\d{4}$/
@@ -64,7 +65,6 @@ export function apriScultura (ctx: Contesto, tav: unknown, codice: unknown) {
   if (typeof codice === 'string' && /^SCU-\d{4}$/.test(codice)) { t.scultura = codice; scrivi(ctx, t) }
   return t
 }
-export const formato = (f: string) => (FORMATI as readonly string[]).includes(extname(f).toLowerCase())
 
 export function leggi (ctx: Contesto, tav: unknown): Tavolo {
   const c = codiceTavolo(tav)
@@ -79,18 +79,21 @@ const assoluto = (f: unknown, cosa: string): string => {
   return normalize(f)
 }
 
-/** Mette sul tavolo un modello fatto di uno o più file (stesso modello, pezzi diversi). */
-export function metti (ctx: Contesto, tav: unknown, file: unknown, nome?: unknown, libreria?: string): ModelloTavolo {
+/** Mette sul tavolo un modello fatto di uno o più file (stesso modello, pezzi diversi). Ogni file entra nel nostro
+ *  formato: se non è .glb lo converte il convertitore (una volta sola, accanto all'originale). */
+export async function metti (ctx: Contesto, tav: unknown, file: unknown, nome?: unknown, libreria?: string): Promise<ModelloTavolo> {
   if (!Array.isArray(file) || !file.length || file.length > 64) throw new ErroreComune('Nessun file da mettere sul tavolo', 'BS-0010')
   const ff = file.map((f) => assoluto(f, 'File del modello'))
   for (const f of ff) {
     if (!formato(f)) throw new ErroreComune(`Il banco apre solo ${FORMATI.join(', ')}: ${basename(f)}`, 'BS-0010')
     if (!existsSync(f)) throw new ErroreComune(`Il file non c'è più: ${f}`, 'BS-0010')
   }
+  const n = typeof nome === 'string' && nome.trim() ? nome.trim().slice(0, 120) : nomeDa(ff)
+  const glb: string[] = []
+  for (const f of ff) glb.push(await nostro(ctx, f))
   const t = leggi(ctx, tav), usati = t.modelli.map((m) => Number(m.codice.slice(4)))
   const codice = `MOD-${String(Math.max(0, ...usati) + 1).padStart(4, '0')}`
-  const n = typeof nome === 'string' && nome.trim() ? nome.trim().slice(0, 120) : nomeDa(ff)
-  const m: ModelloTavolo = { codice, nome: n, file: ff, visibile: true }
+  const m: ModelloTavolo = { codice, nome: n, file: glb, visibile: true }
   if (libreria) m.libreria = libreria
   t.modelli.push(m); scrivi(ctx, t); registra(ctx, 'tavolo.metti', { tavolo: t.codice, codice, nome: n, file: ff.length })
   return m
@@ -163,7 +166,7 @@ export function togliStudio (ctx: Contesto, cartella: unknown): string[] {
 }
 
 const modelliIn = (c: string) => {
-  try { return readdirSync(c, { withFileTypes: true }).filter((e) => e.isFile() && formato(e.name)).map((e) => join(c, e.name)).sort() } catch { return [] }
+  try { return unoPerModello(readdirSync(c, { withFileTypes: true }).filter((e) => e.isFile() && formato(e.name)).map((e) => e.name).sort()).map((n) => join(c, n)) } catch { return [] }
 }
 /** Ogni cartella studio: i modelli sciolti e le sottocartelle (fino a due livelli) che hanno modelli dentro. */
 export function sfoglia (ctx: Contesto): CartellaStudio[] {

@@ -57,9 +57,9 @@ test('commenti sul modello e sui punti, voti generali e del punto, archivio: tut
   assert.equal(codiceErrore(() => esegui(ctx, 'libreria.commenta', { cartella: c, testo: '  ' })), 'BC-0001')
 })
 
-test('un modello della libreria va sul tavolo con tutti i suoi file e ricorda da dove viene', () => {
+test('un modello della libreria va sul tavolo con tutti i suoi file e ricorda da dove viene', async () => {
   const ctx = ctxCon(), t = esegui(ctx, 'tavolo.nuovo') as Tavolo
-  const m = esegui(ctx, 'libreria.metti', { tavolo: t.codice, cartella: 'originali/corpi-e-anatomia/anatomico-maschile' }) as ModelloTavolo
+  const m = await esegui(ctx, 'libreria.metti', { tavolo: t.codice, cartella: 'originali/corpi-e-anatomia/anatomico-maschile' }) as ModelloTavolo
   assert.equal(m.nome, 'anatomico-maschile'); assert.equal(m.file.length, 3); assert.equal(m.libreria, 'originali/corpi-e-anatomia/anatomico-maschile')
   assert.equal((esegui(ctx, 'tavolo.leggi', { tavolo: t.codice }) as Tavolo).modelli[0].libreria, m.libreria)
 })

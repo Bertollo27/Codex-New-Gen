@@ -44,10 +44,10 @@ async function esegui1 (a: Ambiente, c: P.Comando): Promise<{ valore: unknown; e
     const l = await S.lancia(a.ctx, a.cartelleScript, a.programmi(), d.nome, d.argomenti)
     let modello: unknown
     const glb = (l.file ?? []).filter((f) => /\.(glb|gltf|obj|stl)$/i.test(f))
-    if (l.uscita === 0 && typeof d.tavolo === 'string' && glb.length) { modello = metti(a.ctx, d.tavolo, glb.map((f) => join(l.cartella, f)), typeof d.nomeModello === 'string' ? d.nomeModello : undefined); avvisaTutte() }
+    if (l.uscita === 0 && typeof d.tavolo === 'string' && glb.length) { modello = await metti(a.ctx, d.tavolo, glb.map((f) => join(l.cartella, f)), typeof d.nomeModello === 'string' ? d.nomeModello : undefined); avvisaTutte() }
     return { valore: { ...l, ...(modello ? { modello } : {}) } }
   }
-  const v = esegui(a.ctx, c.comando, d)
+  const v = await esegui(a.ctx, c.comando, d)
   if (!c.comando.endsWith('.elenco') && !c.comando.endsWith('.leggi') && c.comando !== 'tavolo.file' && c.comando !== 'scultura.apri' && c.comando !== 'studio.sfoglia') avvisaTutte()
   return { valore: c.comando === 'tavolo.file' ? '(i byte dei file non passano dalla porta)' : v }
 }

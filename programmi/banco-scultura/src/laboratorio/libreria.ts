@@ -11,6 +11,7 @@ import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import { ora, registra, type Contesto } from './archivio.ts'
 import { ErroreComune } from './errori.ts'
 import { formato, type FileModello, MASSIMO } from './tavolo.ts'
+import { NOSTRO, unoPerModello } from './convertitore.ts'
 
 export const PARTI = ['originali', 'studio'] as const
 export type Parte = typeof PARTI[number]
@@ -23,6 +24,7 @@ export interface Scheda { voto?: number; archiviato?: boolean; archiviatoIl?: st
 export interface VoceLibreria {
   cartella: string                         // relativa alla libreria, con le barre /
   nome: string; tipo: string; file: string[]; livelli: boolean
+  daConvertire: boolean                    // ha file non .glb: si convertono quando si apre
   voto?: number; commenti: number; punti: number; archiviato: boolean; anteprima: boolean
 }
 export interface Libreria { radice: string; esiste: boolean; parte: Parte; tipi: string[]; voci: VoceLibreria[] }
@@ -47,7 +49,7 @@ export function cartellaVera (ctx: Contesto, rel: unknown): string {
 export const LIVELLI = '.livelli.glb'
 const modelliIn = (c: string) => {
   let ff: string[] = []
-  try { ff = readdirSync(c, { withFileTypes: true }).filter((e) => e.isFile() && formato(e.name)).map((e) => e.name).sort() } catch { return [] }
+  try { ff = unoPerModello(readdirSync(c, { withFileTypes: true }).filter((e) => e.isFile() && formato(e.name)).map((e) => e.name).sort()) } catch { return [] }
   const livelli = new Set(ff.filter((f) => f.toLowerCase().endsWith(LIVELLI)).map((f) => f.slice(0, -LIVELLI.length).toLowerCase()))
   return ff.filter((f) => !livelli.has(f.replace(/\.[^.]+$/, '').toLowerCase()) || f.toLowerCase().endsWith(LIVELLI))
 }
@@ -75,7 +77,7 @@ export function sfoglia (ctx: Contesto, parte: unknown = 'originali'): Libreria 
       if (ff.length) {
         const s = scheda(d), rel = relative(r, d).split(sep).join('/')
         out.voci.push({
-          cartella: rel, nome: relative(join(base, tipo), d).split(sep).join(' · '), tipo, file: ff, livelli: ff.some((f) => f.toLowerCase().endsWith(LIVELLI)),
+          cartella: rel, nome: relative(join(base, tipo), d).split(sep).join(' · '), tipo, file: ff, livelli: ff.some((f) => f.toLowerCase().endsWith(LIVELLI)), daConvertire: ff.some((f) => !f.toLowerCase().endsWith(NOSTRO)),
           voto: s.voto, commenti: s.commenti.length, punti: s.commenti.filter((x) => x.punto).length,
           archiviato: !!s.archiviato, anteprima: existsSync(join(d, ANTEPRIMA)),
         })

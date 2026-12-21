@@ -7,7 +7,7 @@ import { COLORI_BANCHI, scriviIcone } from '../comune/src/icona.ts'
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/pagina', { recursive: true })
 scriviIcone(COLORI_BANCHI['banco-scultura'], 'dist')   // stessa icona dei banchi, in ocra
 const comune = { bundle: true, sourcemap: true, logLevel: 'warning', legalComments: 'linked' }
-const nodo = { ...comune, platform: 'node', target: 'node22', external: ['electron'] }
+const nodo = { ...comune, platform: 'node', target: 'node22', external: ['electron', 'manifold-3d'] }   // manifold (WASM) resta in node_modules: l'installatore lo porta con sé
 await build({ ...nodo, entryPoints: ['src/programma/principale.ts'], outfile: 'dist/principale.js', format: 'esm' })
 await build({ ...nodo, entryPoints: ['src/programma/ponte.ts'], outfile: 'dist/ponte.cjs', format: 'cjs' })
 const browser = { ...comune, platform: 'browser', format: 'esm', target: 'chrome130' }

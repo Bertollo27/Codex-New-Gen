@@ -13,6 +13,7 @@ import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import { colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
+import './solidi.ts'
 import { annullaPasso, riprendi, scarta } from './bozza.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
