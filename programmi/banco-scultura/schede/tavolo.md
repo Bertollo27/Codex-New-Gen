@@ -19,10 +19,10 @@ in schermate separate, ma divise in schede come in un browser») c'è una finest
 - **Modelli studio**: cartelle scelte una volta (`<dati>/studio.json`, comuni a tutte le schede); il banco mostra le
   sottocartelle fino a due livelli che hanno modelli dentro. Clic sul nome = tutta la cartella come un modello; «un file
   solo» = un file.
-- **Schede** (0.8.0, `src/programma/schede.ts`, striscia in `src/schede/`): una finestra sola; in cima la striscia
+- **Schede** (0.8.0; dalla 0.8.3 dalla base comune: `comune/src/schede.ts`, striscia in `comune/src/pagina/striscia/`): una finestra sola; in cima la striscia
   delle schede, una per tavolo, col nome del tavolo (campo `nome`, azione `tavolo.nome`) o il suo codice. Clic = davanti,
   ✕ o rotella = chiudi (il tavolo resta salvato; con lavoro non salvato chiede prima), doppio clic = rinomina,
-  trascina = cambia ordine, + o Ctrl+T / Ctrl+N = tavolo nuovo, Ctrl+Tab e Ctrl+Maiusc+Tab = scheda dopo/prima,
+  trascina = cambia ordine, + o Ctrl+T = tavolo nuovo (Ctrl+N dalla pagina fa lo stesso), Ctrl+Tab e Ctrl+Maiusc+Tab = scheda dopo/prima,
   Ctrl+1…9 = scheda n (9 = ultima), Ctrl+W = chiudi. Ogni scheda è la pagina del banco col suo tavolo (una
   WebContentsView): solo quella davanti si disegna. All'avvio si riaprono tutte le schede dell'ultima volta
   (`<dati>/tavoli/aperti.json`), con davanti quella che era davanti; la tendina «Sul tavolo» apre un tavolo nella sua scheda.

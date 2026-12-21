@@ -1,7 +1,7 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene l'archivio delle sculture e risponde alla
 // pagina solo con le azioni per nome. I file (ricette, esempio) li legge lui: la pagina non tocca mai il disco.
-import { app, BrowserWindow, dialog, ipcMain } from 'electron'
-import { Schede } from './schede.ts'
+import { app, BrowserWindow, WebContentsView, dialog, ipcMain } from 'electron'
+import { Schede } from '../../../comune/src/schede.ts'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { rispondi as rispondiComune, rispondiAsync as rispondiAsyncComune } from '../../../comune/src/risposta.ts'
@@ -64,21 +64,24 @@ ipcMain.handle('scultura:apri-tavolo', (_e, t: unknown) => rispondi(() => {
 ipcMain.handle('scultura:esempio', () => rispondi(() => esegui(ctx, 'scultura.nuova', { ricetta: leggiRicetta(join(import.meta.dirname, 'esempi', 'busto.json')) })))
 
 /** L'unica finestra del banco, coi tavoli in schede come un browser (Nico 21/12: niente finestre separate). */
-let schede: Schede | undefined
+let schede: Schede<Electron.WebContents> | undefined
 const nomeTavolo = (t: string) => { try { return leggiTavolo(ctx, t).nome ?? t } catch { return t } }
-const cornice = (wc?: Electron.WebContents) => schede?.w ?? (wc ? BrowserWindow.fromWebContents(wc) : null) ?? BrowserWindow.getAllWindows()[0]
+const cornice = (wc?: Electron.WebContents): BrowserWindow => (schede?.w as BrowserWindow | undefined) ?? (wc ? BrowserWindow.fromWebContents(wc) : null) ?? BrowserWindow.getAllWindows()[0]
 function finestra (tavolo: string, nome?: string): Promise<Electron.WebContents> {
   if (nome !== undefined) { try { nomina(ctx, tavolo, nome) } catch { /* il nome non ferma l'apertura */ } }
-  schede ??= new Schede({
+  schede ??= new Schede<Electron.WebContents>({ BrowserWindow, WebContentsView, dialog, ipcMain }, {
+    titolo: 'Banco di scultura',
+    colore: COLORI_BANCHI['banco-scultura'],
+    parametro: 'tavolo',
     icona: ICONA,
     preloadPagina: join(import.meta.dirname, 'ponte.cjs'),
     preloadStriscia: join(import.meta.dirname, 'ponte-schede.cjs'),
     pagina: join(import.meta.dirname, 'pagina', 'index.html'),
     striscia: join(import.meta.dirname, 'schede', 'schede.html'),
     nome: nomeTavolo,
-    modelli: (t) => { try { return leggiTavolo(ctx, t).modelli.map((m) => m.nome) } catch { return [] } },
+    dettagli: (t) => { try { const mm = leggiTavolo(ctx, t).modelli.map((m) => m.nome); return mm.length ? mm : ['tavolo vuoto'] } catch { return [] } },
     ricorda: (aa, d) => { ricordaAperti(ctx, aa, d); ricordaUltimo(ctx, d) },
-    nuovo: () => nuovoTavolo(ctx).codice,
+    nuova: () => nuovoTavolo(ctx).codice,
     rinomina: (t, n) => { nomina(ctx, t, n) },
     allaChiusura: () => app.quit(),
   })
