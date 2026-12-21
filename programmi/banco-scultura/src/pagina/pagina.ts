@@ -12,6 +12,7 @@ import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import { colora } from './vista.ts'
+import { sfogliaLibreria } from './libreria.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
@@ -140,7 +141,7 @@ void (async () => {
   usa('scegli')
   S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? []
   if (!S.sculture.length) { const s = await chiama(() => window.scultura.esempio()); if (s) S.sculture = [s] }
-  await avviaTavolo()
+  await sfogliaLibreria(); await avviaTavolo()
   const sua = sculturaDelTavolo()
   const c = sua && S.sculture.some((s) => s.codice === sua) ? sua : S.sculture[S.sculture.length - 1]?.codice
   if (c) await apri(c, -1)

@@ -8,10 +8,11 @@ import type { Contesto } from '../laboratorio/archivio.ts'
 import { esegui } from '../laboratorio/azioni.ts'
 import { ErroreComune, INTERNO } from '../laboratorio/errori.ts'
 import { CODICE_TAVOLO, FORMATI, aggiungiStudio, nuovo as nuovoTavolo, ricordaUltimo, tavoli, ultimo } from '../laboratorio/tavolo.ts'
-import { cartellaDati, programmi } from './cartella-dati.ts'
+import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
 import { avviaPorta } from './lavoro-diretto.ts'
 
 const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents')) }
+ctx.libreria = cartellaLibreria(process.env.SCULTURA_LIBRERIA, app.getPath('userData'), ctx.dati)
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice (base comune). Nessun errore si perde. */
 const rispondi = <T>(f: () => T) => rispondiComune(f, INTERNO)

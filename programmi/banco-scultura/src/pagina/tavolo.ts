@@ -26,7 +26,7 @@ const chiaveVisibile = `scultura.visibile.${TAVOLO}`
 let scultaVisibile = localStorage.getItem(chiaveVisibile) !== 'no'   // la scultura si può spegnere per guardare solo i modelli
 
 /** I file di un modello diventano un gruppo three (glb e gltf incorporato, obj, stl). */
-async function costruisci (ff: FileModello[]): Promise<THREE.Group> {
+export async function costruisci (ff: FileModello[]): Promise<THREE.Group> {
   const g = new THREE.Group()
   for (const f of ff) {
     const est = f.nome.toLowerCase().split('.').pop(), buf = f.byte.buffer.slice(f.byte.byteOffset, f.byte.byteOffset + f.byte.byteLength) as ArrayBuffer
@@ -45,7 +45,7 @@ async function costruisci (ff: FileModello[]): Promise<THREE.Group> {
 }
 
 /** Le misure di un modello caricato: altezza vera; se è in centimetri o millimetri si porta in metri. */
-function normalizza (g: THREE.Group) {
+export function normalizza (g: THREE.Group) {
   const b = new THREE.Box3().setFromObject(g), h = b.max.y - b.min.y
   const scala = h > 1000 ? 0.001 : h > 20 ? 0.01 : 1
   g.scale.setScalar(scala)
@@ -99,6 +99,7 @@ async function carica (m: ModelloTavolo) {
   try {
     const g = await costruisci(ff), { altezza, scala } = normalizza(g)
     g.name = m.codice; fila.add(g); caricati.set(m.codice, { gruppo: g, altezza, scala })
+    if (m.libreria) dopoCaricato(m, g)
   } catch (e) { avvisa(`«${m.nome}» non si apre: ${(e as Error).message}`, true) }
 }
 
@@ -114,6 +115,13 @@ export async function aggiorna (inquadra = false) {
 /** La scultura aperta in questa finestra: il tavolo la ricorda per la prossima volta. */
 export const sculturaDelTavolo = () => tavolo.scultura
 export const ricordaScultura = async (codice: string) => { const t = await azione<Tavolo>('tavolo.scultura', { tavolo: TAVOLO, codice }); if (t) tavolo = t; elenca() }
+/** Il gruppo three di un modello del tavolo (per le puntine della scheda) e il modello stesso. */
+export const gruppoDi = (codice: string) => caricati.get(codice)?.gruppo
+export const modelliTavolo = () => tavolo.modelli
+/** La libreria si aggancia qui: cosa fare quando un suo modello si apre e quando si chiede la sua scheda. */
+let dopoCaricato: (m: ModelloTavolo, g: THREE.Group) => void = () => {}
+let apriScheda: (m: ModelloTavolo) => void = () => {}
+export function collegaLibreria (caricato: typeof dopoCaricato, scheda: typeof apriScheda) { dopoCaricato = caricato; apriScheda = scheda }
 /** Ciò che sta sul tavolo e non si scolpisce (modelli importati, pezzi separati): per il cursore. */
 export const oggettiTavolo = (): THREE.Object3D[] => [fila, ...reti.values()]
 /** Dopo che la superficie della scultura cambia, la fila si riallinea (la scultura può allargarsi). */
@@ -127,14 +135,25 @@ function elenca () {
         <span class="r"><button type="button" data-pa="lavora" title="Lavora su questo pezzo (l'altro resta sul tavolo)">Lavora qui</button><button type="button" data-pa="fondi" title="Fondi questo pezzo nella scultura su cui lavori: diventa una scultura sola">Fondi</button><button type="button" data-pa="togli" title="Toglilo dal tavolo (la scultura resta nell'archivio)">✕</button></span></li>`).join('') +
     tavolo.modelli.map((m, i) => {
       const c = caricati.get(m.codice)
+      const livelli = c && m.file.some((f) => f.toLowerCase().endsWith('.livelli.glb')) ? elencoLivelli(c.gruppo) : ''
       return `<li data-c="${esc(m.codice)}"><label title="${esc(m.file.join('\n'))}"><input type="checkbox" data-v ${m.visibile ? 'checked' : ''}> ${esc(m.nome)}</label>
         <small>${c ? cm(c.altezza) + (c.scala !== 1 ? ' · era in ' + (c.scala === 0.01 ? 'cm' : 'mm') : '') : 'si apre…'} · ${m.file.length > 1 ? m.file.length + ' file' : '1 file'}</small>
-        <span class="r"><button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span></li>`
+        <span class="r">${m.libreria ? '<button type="button" data-a="scheda" title="Commenti, voti e archivio di questo modello della libreria">Scheda</button>' : ''}<button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span>${livelli}</li>`
     }).join('')
 }
 
+/** Un modello diviso dal dissettore (.livelli.glb): un nodo per gruppo (Corpo, Vestito…), sotto una maglia per pezzo.
+ *  Ogni livello si accende e si spegne qui (solo nella vista: il file non cambia). */
+function elencoLivelli (g: THREE.Group) {
+  const gruppi: THREE.Object3D[] = []
+  g.children.forEach((sc) => sc.children.forEach((n) => gruppi.push(n)))
+  if (!gruppi.length) return ''
+  const riga = (o: THREE.Object3D, figli: boolean) => `<label class="livello"><input type="checkbox" data-livello="${o.id}" ${o.visible ? 'checked' : ''}> ${esc(o.name || 'senza nome')}${figli && o.children.length ? ` <small>${o.children.length}</small>` : ''}</label>`
+  return `<details class="livelli"><summary>Livelli (${gruppi.length})</summary>${gruppi.map((n) => `<div class="gruppo-livelli">${riga(n, true)}${n.children.length > 1 ? `<details><summary>pezzi</summary>${n.children.map((p) => riga(p, false)).join('')}</details>` : ''}</div>`).join('')}</details>`
+}
 $('#tavolo').addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement
+  if (el.dataset.livello) { const o = fila.getObjectById(Number(el.dataset.livello)); if (o) o.visible = el.checked; return }
   if (el.dataset.pv != null) { const c = el.closest<HTMLElement>('li[data-p]')!.dataset.p!; if (el.checked) pezziSpenti.delete(c); else pezziSpenti.add(c); disegnaPezzi(); return }
   if (el.dataset.scultura != null) { scultaVisibile = el.checked; localStorage.setItem(chiaveVisibile, el.checked ? 'si' : 'no'); inFila(); return }
   const c = el.closest<HTMLElement>('li[data-c]')?.dataset.c; if (!c) return
@@ -147,6 +166,7 @@ $('#tavolo').addEventListener('click', (e) => {
   const c = b.closest<HTMLElement>('li[data-c]')!.dataset.c!, m = tavolo.modelli.find((x) => x.codice === c)!
   const fatto = () => aggiorna()
   if (b.dataset.a === 'scolpisci') { void scolpisci(m); return }
+  if (b.dataset.a === 'scheda') { apriScheda(m); return }
   if (b.dataset.a === 'creta') void azione('tavolo.cambia', { tavolo: TAVOLO, codice: c, creta: !m.creta }).then(fatto)
   else if (b.dataset.a === 'su' || b.dataset.a === 'giu') void azione('tavolo.sposta', { tavolo: TAVOLO, codice: c, verso: b.dataset.a === 'su' ? -1 : 1 }).then(fatto)
   else if (b.dataset.a === 'togli') void azione('tavolo.togli', { tavolo: TAVOLO, codice: c }).then(fatto)

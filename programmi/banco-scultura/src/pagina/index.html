@@ -31,8 +31,14 @@
       <button type="submit" class="pieno">Crea</button>
     </form>
   </details>
-  <details id="cStudio" open>
-    <summary>Modelli studio</summary>
+  <details id="cLibreria" open>
+    <summary>Libreria · i nostri modelli</summary>
+    <div class="r"><select id="libFiltro" aria-label="Quali modelli"><option value="attivi">Da guardare</option><option value="archiviati">Archiviati</option><option value="tutti">Tutti</option></select><input id="libCerca" type="search" placeholder="Cerca" aria-label="Cerca nella libreria"></div>
+    <div class="r"><button type="button" id="bLibAggiorna" class="piccolo" title="Rileggi la libreria">Rileggi</button><button type="button" id="bLibAnteprime" class="piccolo" title="Fai le anteprime che mancano (una per volta)">Anteprime mancanti</button></div>
+    <div id="libreria"></div>
+  </details>
+  <details id="cStudio">
+    <summary>Altre cartelle di modelli</summary>
     <div class="r"><button type="button" id="bStudio" class="piccolo">Aggiungi cartella…</button><button type="button" id="bAggiornaStudio" class="piccolo" title="Rileggi le cartelle">Rileggi</button></div>
     <div id="studio"></div>
   </details>
@@ -85,6 +91,7 @@
 <aside id="dx">
   <div id="pannello" role="region" aria-label="Impostazioni dello strumento"></div>
   <div id="scheda"></div>
+  <section id="scheda" hidden aria-label="Scheda del modello della libreria"></section>
   <div id="chat">
     <h2>Chat con lo scultore</h2>
     <div id="msg" aria-live="polite"></div>
@@ -100,5 +107,6 @@
 <div id="avviso" role="status" hidden></div>
 <div id="attesa" hidden>Un momento…</div>
 <script type="module" src="pagina.js"></script>
+<div id="anteprima" hidden></div>
 </body>
 </html>

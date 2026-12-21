@@ -22,6 +22,7 @@ export interface ModelloTavolo {
   file: string[]            // percorsi assoluti
   visibile: boolean
   creta?: boolean           // mostrato color creta, come la scultura (per confrontare le forme senza i colori)
+  libreria?: string         // la sua cartella nella libreria (relativa), se viene da lì: ha la scheda con commenti e voti
 }
 export interface Tavolo { codice: string; modelli: ModelloTavolo[]; scultura?: string; pezzi?: string[] }   // pezzi = altre sculture sul tavolo, separate
 
@@ -63,7 +64,7 @@ export function apriScultura (ctx: Contesto, tav: unknown, codice: unknown) {
   if (typeof codice === 'string' && /^SCU-\d{4}$/.test(codice)) { t.scultura = codice; scrivi(ctx, t) }
   return t
 }
-const formato = (f: string) => (FORMATI as readonly string[]).includes(extname(f).toLowerCase())
+export const formato = (f: string) => (FORMATI as readonly string[]).includes(extname(f).toLowerCase())
 
 export function leggi (ctx: Contesto, tav: unknown): Tavolo {
   const c = codiceTavolo(tav)
@@ -79,7 +80,7 @@ const assoluto = (f: unknown, cosa: string): string => {
 }
 
 /** Mette sul tavolo un modello fatto di uno o più file (stesso modello, pezzi diversi). */
-export function metti (ctx: Contesto, tav: unknown, file: unknown, nome?: unknown): ModelloTavolo {
+export function metti (ctx: Contesto, tav: unknown, file: unknown, nome?: unknown, libreria?: string): ModelloTavolo {
   if (!Array.isArray(file) || !file.length || file.length > 64) throw new ErroreComune('Nessun file da mettere sul tavolo', 'BS-0010')
   const ff = file.map((f) => assoluto(f, 'File del modello'))
   for (const f of ff) {
@@ -90,6 +91,7 @@ export function metti (ctx: Contesto, tav: unknown, file: unknown, nome?: unknow
   const codice = `MOD-${String(Math.max(0, ...usati) + 1).padStart(4, '0')}`
   const n = typeof nome === 'string' && nome.trim() ? nome.trim().slice(0, 120) : nomeDa(ff)
   const m: ModelloTavolo = { codice, nome: n, file: ff, visibile: true }
+  if (libreria) m.libreria = libreria
   t.modelli.push(m); scrivi(ctx, t); registra(ctx, 'tavolo.metti', { tavolo: t.codice, codice, nome: n, file: ff.length })
   return m
 }
