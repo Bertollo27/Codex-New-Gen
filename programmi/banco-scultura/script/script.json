@@ -1,0 +1,14 @@
+{
+  "script": [
+    { "nome": "carica", "motore": "blender", "file": "carica.py", "argomenti": ["corpo", "uscita"],
+      "descrizione": "Legge un corpo (.glb) e lo salva come rete grezza .npz {v, f} con le trasformazioni applicate (z in alto)." },
+    { "nome": "unisci", "motore": "python", "file": "unisci.py", "argomenti": ["anatomico", "uscita", "modo"],
+      "descrizione": "Unisce i pezzi di un modello anatomico .npz in un solo .npz colorato per le foto (modo: anatomico o pastello)." },
+    { "nome": "esporta-anatomico", "motore": "blender", "file": "esporta_anat.py", "argomenti": ["anatomico", "uscita", "parte"],
+      "descrizione": "Esporta un modello anatomico .npz in .glb, un oggetto per muscolo; parte = destro, sinistro o fondo." },
+    { "nome": "viste", "motore": "blender", "file": "rendi_viste.py", "argomenti": ["uscita", "corpo", "viste"], "minuti": 15,
+      "descrizione": "Tavola di viste di un corpo .npz colorato (viste: fronte,tre,lato,retro) in un .png." },
+    { "nome": "profili", "motore": "python", "file": "profili.py", "argomenti": ["corpo"],
+      "descrizione": "Misure di controllo del tronco a varie altezze di un corpo .npz o .npy." }
+  ]
+}

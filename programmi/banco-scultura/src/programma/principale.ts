@@ -8,7 +8,8 @@ import type { Contesto } from '../laboratorio/archivio.ts'
 import { esegui } from '../laboratorio/azioni.ts'
 import { ErroreComune, INTERNO } from '../laboratorio/errori.ts'
 import { FORMATI, aggiungiStudio, nuovo as nuovoTavolo, tavoli } from '../laboratorio/tavolo.ts'
-import { cartellaDati } from './cartella-dati.ts'
+import { cartellaDati, programmi } from './cartella-dati.ts'
+import { avviaPorta } from './lavoro-diretto.ts'
 
 const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents')) }
 
@@ -44,20 +45,36 @@ ipcMain.handle('scultura:cartella-studio', async (e) => {
   return rispondi(() => aggiungiStudio(ctx, r.filePaths[0]))
 })
 
-ipcMain.handle('scultura:finestra', () => rispondi(() => { const t = nuovoTavolo(ctx); finestra(t.codice); return t.codice }))
+ipcMain.handle('scultura:finestra', () => rispondi(() => { const t = nuovoTavolo(ctx); void finestra(t.codice); return t.codice }))
 
 ipcMain.handle('scultura:esempio', () => rispondi(() => esegui(ctx, 'scultura.nuova', { ricetta: leggiRicetta(join(import.meta.dirname, 'esempi', 'busto.json')) })))
 
-/** Una finestra del banco col suo tavolo: più finestre insieme, come le schede di un browser. */
-function finestra (tavolo: string) {
+/** Una finestra del banco col suo tavolo: più finestre insieme, come le schede di un browser. Se il tavolo ha già la
+ *  sua finestra, si porta davanti quella. */
+const finestre = new Map<string, BrowserWindow>()
+function finestra (tavolo: string): Promise<BrowserWindow> {
+  const c = finestre.get(tavolo)
+  if (c && !c.isDestroyed()) { c.show(); c.focus(); return Promise.resolve(c) }
   const w = new BrowserWindow({
-    width: 1500, height: 920, backgroundColor: '#15171c', title: 'Banco di scultura',
+    width: 1500, height: 920, backgroundColor: '#15171c', title: `Banco di scultura · ${tavolo}`,
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
-  w.removeMenu()
-  void w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'), { query: { tavolo } })
+  w.removeMenu(); finestre.set(tavolo, w)
+  w.on('page-title-updated', (e) => e.preventDefault())
+  w.on('closed', () => { if (finestre.get(tavolo) === w) finestre.delete(tavolo) })
+  return w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'), { query: { tavolo } }).then(() => w)
 }
 
-/** All'avvio si riapre l'ultimo tavolo (o il primo, nuovo). */
-app.whenReady().then(() => { const tt = tavoli(ctx); finestra(tt.length ? tt[tt.length - 1] : nuovoTavolo(ctx).codice) })
+/** All'avvio si riapre l'ultimo tavolo (o il primo, nuovo); la porta di Claude si apre insieme. */
+app.whenReady().then(() => {
+  const tt = tavoli(ctx)
+  void finestra(tt.length ? tt[tt.length - 1] : nuovoTavolo(ctx).codice)
+  avviaPorta({
+    ctx,
+    cartelleScript: [join(import.meta.dirname, 'script'), join(ctx.dati, 'script')],
+    programmi: () => programmi(app.getPath('userData')),
+    finestra: (t) => finestra(t ?? nuovoTavolo(ctx).codice),
+    finestraDi: (t) => { const w = finestre.get(t); return w && !w.isDestroyed() ? w : undefined },
+  })
+})
 app.on('window-all-closed', () => app.quit())

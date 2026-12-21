@@ -18,4 +18,9 @@ export interface PortaScultura {
   cartellaStudio(): Promise<Risposta<string[] | null>>
   /** apre un'altra finestra del banco, col suo tavolo (come una scheda nuova del browser) */
   nuovaFinestra(): Promise<Risposta<string>>
+  /** ciò che arriva dal programma senza che la pagina lo chieda (lavoro di Claude dalla porta) */
+  suEvento(f: (x: EventoPagina) => void): void
 }
+
+/** Dal programma alla pagina: «aggiorna» = rileggi tavolo e scultura; «vista» = girati così (per una foto). */
+export type EventoPagina = { tipo: 'aggiorna' } | { tipo: 'vista'; vista: string }

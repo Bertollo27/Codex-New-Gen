@@ -12,3 +12,15 @@ export function cartellaDati (env: string | undefined, cartellaUtente: string, d
   }
   return join(documenti, 'Banco di scultura')
 }
+
+/** Gli altri programmi che il banco usa per gli script (Python, Blender): «python» e «blender» in impostazioni.json. */
+export function programmi (cartellaUtente: string): { python?: string; blender?: string } {
+  const f = join(cartellaUtente, 'impostazioni.json')
+  if (!existsSync(f)) return {}
+  try {
+    const d = JSON.parse(readFileSync(f, 'utf8')), r: { python?: string; blender?: string } = {}
+    if (typeof d?.python === 'string' && isAbsolute(d.python)) r.python = d.python
+    if (typeof d?.blender === 'string' && isAbsolute(d.blender)) r.blender = d.blender
+    return r
+  } catch { return {} }
+}

@@ -69,7 +69,8 @@ function inFila () {
 }
 
 /** Inquadra tutto ciò che si vede sul tavolo (tasto F). */
-export function inquadraTutto () {
+const DIREZIONI: Record<string, [number, number, number]> = { fronte: [0, 0.08, 1], retro: [0, 0.08, -1], lato: [1, 0.08, 0], 'lato-destro': [-1, 0.08, 0], 'tre-quarti': [0.62, 0.12, 0.78], alto: [0, 1, 0.35] }
+export function inquadraTutto (vista = 'fronte') {
   inFila()
   const b = new THREE.Box3()
   if (busto.visible && busto.geometry.attributes.position) b.expandByObject(busto)
@@ -82,8 +83,9 @@ export function inquadraTutto () {
   const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
   const d = Math.max(dim.y, dim.x / (cam.aspect * (1 - coperto))) / 2 / tan * 1.12 + dim.z / 2
   const largo = 2 * d * tan * cam.aspect
-  centro.x -= coperto / 2 * largo
-  ctr.target.copy(centro); cam.position.set(centro.x, centro.y + d * 0.08, centro.z + d); ctr.update()
+  if (vista === 'fronte' || vista === 'retro') centro.x -= (vista === 'fronte' ? 1 : -1) * coperto / 2 * largo
+  const dir = new THREE.Vector3(...(DIREZIONI[vista] ?? DIREZIONI.fronte)).normalize()
+  ctr.target.copy(centro); cam.position.copy(centro).addScaledVector(dir, d); ctr.update()
 }
 
 async function carica (m: ModelloTavolo) {
