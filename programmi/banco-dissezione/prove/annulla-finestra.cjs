@@ -1,6 +1,7 @@
 // Prova di storico, annulla e bozza nella finestra vera (Nico 21/12 15:57): node prove/annulla-finestra.cjs <programma> <modello> <cartella dati>
 // Pennello senza registrare, poi il programma si chiude di botto (SIGKILL): alla riapertura la scelta azzurra torna.
-// Poi due pezzi registrati: «↶ Annulla l'ultima modifica» toglie l'ultimo, anche dopo un'altra chiusura di botto.
+// Poi due pezzi registrati: «↶ Annulla l'ultima modifica» toglie l'ultimo, anche dopo un'altra chiusura di botto;
+// «↷ Ripeti» e Ctrl+Y li rimettono.
 const { _electron } = require('playwright')
 ;(async () => {
   const [dir, file, dati] = process.argv.slice(2)
@@ -42,5 +43,12 @@ const { _electron } = require('playwright')
   out.annullato = { pezzi: await w.$$eval('#zone li input[type=text]:not([placeholder])', l => l.map(i => i.value)), avviso: await w.textContent('#avviso') }
   await w.keyboard.press('Control+z'); await w.waitForTimeout(2500)
   out.ctrlZ = { pezzi: await w.$$eval('#zone li input[type=text]:not([placeholder])', l => l.map(i => i.value)), avviso: await w.textContent('#avviso') }
+  // ↷ RIPETI (Nico 21/12 23:49): il pulsante rimette il primo, Ctrl+Y il secondo; resta anche dopo una chiusura di botto
+  const pezzi = () => w.$$eval('#zone li input[type=text]:not([placeholder])', l => l.map(i => i.value))
+  await w.click('#bRipetiZone'); await w.waitForTimeout(2500); out.ripetuto = { pezzi: await pezzi(), avviso: await w.textContent('#avviso') }
+  await w.keyboard.press('Control+y'); await w.waitForTimeout(2500); out.ctrlY = await pezzi()
+  await w.waitForTimeout(1500); app.process().kill('SIGKILL'); await new Promise(r => setTimeout(r, 1000))
+  ;({ app, w } = await avvia())
+  await entraColore(w, false); out.ripetutoDopoChiusura = await w.$$eval('#zone li input[type=text]:not([placeholder])', l => l.map(i => i.value))
   out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
 })().catch(e => { console.error(e); process.exit(1) })

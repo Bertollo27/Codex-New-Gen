@@ -63,6 +63,14 @@ test('storico: ogni salvataggio tiene la versione di prima; annulla torna indiet
   az(ctx2, 'prova.annulla', { codice, voce: 'pattern' }); assert.deepEqual(az<{ dati: unknown }>(ctx2, 'prova.leggi', { codice, voce: 'pattern' }).dati, { giro: 1 })
   assert.equal(stato(ctx2, codice, 'pattern'), 'fatto')
   assert.throws(() => az(ctx2, 'prova.annulla', { codice, voce: 'pattern' }), (e: unknown) => e instanceof ErroreComune && e.codice === 'BC-0013')
+  // ↷ ripeti: tornano avanti una alla volta, l'annulla dice quante se ne possono ripetere
+  const p1 = az<{ restano: number; ripeti: number }>(ctx2, 'prova.ripeti', { codice, voce: 'pattern' })
+  assert.deepEqual([p1.restano, p1.ripeti], [1, 1]); assert.deepEqual(az<{ dati: unknown }>(ctx2, 'prova.leggi', { codice, voce: 'pattern' }).dati, { giro: 2 })
+  az(ctx2, 'prova.ripeti', { codice, voce: 'pattern' }); assert.deepEqual(az<{ dati: unknown }>(ctx2, 'prova.leggi', { codice, voce: 'pattern' }).dati, { giro: 3 })
+  assert.throws(() => az(ctx2, 'prova.ripeti', { codice, voce: 'pattern' }), (e: unknown) => e instanceof ErroreComune && e.codice === 'BC-0013')
+  assert.equal(az<{ ripeti: number }>(ctx2, 'prova.annulla', { codice, voce: 'pattern' }).ripeti, 1)
+  az(ctx2, 'prova.salva', { codice, voce: 'pattern', versione: '1', dati: { giro: 'nuovo' } })
+  assert.throws(() => az(ctx2, 'prova.ripeti', { codice, voce: 'pattern' }), (e: unknown) => e instanceof ErroreComune && e.codice === 'BC-0013')
   // se ne tengono al massimo STORICO
   for (let i = 0; i < 25; i++) az(ctx, 'prova.salva', { codice, voce: 'pattern', versione: '1', dati: { n: i } })
   assert.equal(az<number>(ctx, 'prova.storico', { codice, voce: 'pattern' }), 20)

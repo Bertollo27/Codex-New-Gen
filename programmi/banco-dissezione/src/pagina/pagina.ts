@@ -218,15 +218,19 @@ function apriSchermata (s: Schermata) {
 }
 // ↶ ANNULLA dallo storico sul disco (Nico 21/12 15:57: «l'annulla delle modifiche e non perdere il lavoro se si chiude
 // di botto»): prima si salva ciò che è in sospeso, poi la voce torna alla versione di prima e si rilegge.
-async function annullaVoce (voce: 'colore' | 'scheletro') {
+async function annullaVoce (voce: 'colore' | 'scheletro') { await riprendiVoce(voce, 'annulla') }
+/** ↷ RIPETI (Nico 21/12 23:49: «oltre all'undo ci deve essere il redo»): torna la versione che l'ultimo annulla ha tolto. */
+async function ripetiVoce (voce: 'colore' | 'scheletro') { await riprendiVoce(voce, 'ripeti') }
+async function riprendiVoce (voce: 'colore' | 'scheletro', verso: 'annulla' | 'ripeti') {
   const codice = aperto; if (!codice) return
   if (voce === 'colore') await colore.salva(); else await pannello.salva()
   if (codice !== aperto) return
-  const r = await chiama(() => window.banco.azione<{ restano: number; catena: StatoCatena[] }>('banco.annulla', { codice, voce }))
+  const r = await chiama(() => window.banco.azione<{ restano: number; ripeti: number; catena: StatoCatena[] }>(`banco.${verso}`, { codice, voce }))
   if (!r || codice !== aperto) return
   disegnaCatena(r.catena)
   if (voce === 'colore') await rileggiColore(r.catena); else await rileggiScheletro(r.catena)
-  avvisa(`Annullata l'ultima modifica ${voce === 'colore' ? 'delle zone' : 'dei punti'}: ${r.restano ? `se ne possono annullare ancora ${r.restano}` : 'non ce ne sono altre da annullare'}.`, true)
+  const cosa = voce === 'colore' ? 'delle zone' : 'dei punti'
+  avvisa(`${verso === 'annulla' ? 'Annullata' : 'Ripetuta'} l'ultima modifica ${cosa}: ${r.restano ? `se ne possono annullare ancora ${r.restano}` : 'non ce ne sono altre da annullare'}${r.ripeti ? `, ripetere ${r.ripeti} (↷ Ripeti, Ctrl+Y)` : ''}.`, true)
 }
 // ⚠ NON SALVATO: se un salvataggio fallisce l'avviso resta in alto finché lo stesso salvataggio non riesce
 const falliti = new Set<string>()
@@ -240,6 +244,10 @@ colore.suAnnullaSalvato = () => void annullaVoce('colore')
 pannello.suAnnullaSalvato = () => void annullaVoce('scheletro')
 $('bAnnullaZone').addEventListener('click', () => void annullaVoce('colore'))
 $('bAnnullaScheletro').addEventListener('click', () => void annullaVoce('scheletro'))
+colore.suRipetiSalvato = () => void ripetiVoce('colore')
+pannello.suRipetiSalvato = () => void ripetiVoce('scheletro')
+$('bRipetiZone').addEventListener('click', () => colore.ripeti())
+$('bRipetiScheletro').addEventListener('click', () => pannello.ripeti())
 
 vista.suSopraModello = (xy) => { if (fase === 'punti') pannello.anteprima(xy) }
 vista.suClicModello = (x, y) => {
