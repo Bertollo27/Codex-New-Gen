@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:">
+  <title>Banco dei movimenti</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header>
+  <b>Banco dei movimenti</b>
+  <span id="nomeTavolo" class="chi" title="Doppio clic sul nome della scheda, in alto, per rinominarla"></span>
+  <button id="bMetti" type="button" title="Metti sul tavolo modelli (.glb .gltf .vrm) o effetti (.effetto.json)">Metti file…</button>
+  <button id="bScheda" type="button" title="Un tavolo nuovo in una scheda nuova (Ctrl+T)">Nuova scheda</button>
+  <span class="spazio"></span>
+  <span class="vedi">Vista
+    <button type="button" data-vista="fronte">Fronte</button><button type="button" data-vista="lato">Lato</button><button type="button" data-vista="retro">Retro</button><button type="button" data-vista="tre-quarti">¾</button><button type="button" data-vista="alto">Alto</button>
+  </span>
+</header>
+
+<aside id="sx">
+  <h2>Libreria</h2>
+  <input id="cerca" type="search" placeholder="Cerca nella libreria…" aria-label="Cerca nella libreria">
+  <div id="libreria" role="tree"></div>
+  <img id="anteprima" alt="" hidden>
+</aside>
+
+<main id="vista">
+  <section id="cartellino" hidden>
+    <button type="button" id="cartellinoChiudi" title="Nascondi il cartellino (resta nel tavolo)">✕</button>
+    <div><b>Cosa guardare</b><p id="guarda"></p></div>
+    <div id="domandaBox"><b>La domanda</b><p id="domanda"></p></div>
+  </section>
+  <button type="button" id="cartellinoApri" hidden title="Mostra cosa guardare e la domanda">Cosa guardare</button>
+  <p id="vuoto" hidden>Tavolo vuoto: scegli un modello o un effetto dalla libreria a sinistra, o «Metti file…».</p>
+</main>
+
+<aside id="dx">
+  <h2>Sul tavolo</h2>
+  <ul id="elementi"></ul>
+</aside>
+
+<footer id="trasporto">
+  <button type="button" id="bInizio" title="Al primo fotogramma (Home)">⏮</button>
+  <button type="button" id="bIndietro" title="Un fotogramma indietro (←)">◀︎|</button>
+  <button type="button" id="bSuona" title="Suona / pausa (barra spaziatrice)">⏸</button>
+  <button type="button" id="bAvanti" title="Un fotogramma avanti (→)">|▶︎</button>
+  <input id="barra" type="range" min="0" max="1" step="0.001" value="0" aria-label="Tempo">
+  <output id="tempo">0,00 s</output>
+  <label title="Velocità di tutto il tavolo">Velocità
+    <select id="velocita"><option value="0.1">0,1×</option><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+  </label>
+  <label title="La stessa animazione su tutti i modelli che ce l'hanno, insieme">Animazione per tutti <select id="clipTutti"><option value="">—</option></select></label>
+</footer>
+
+<div id="attesa" hidden>Un attimo…</div>
+<div id="avviso" role="status" hidden></div>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>

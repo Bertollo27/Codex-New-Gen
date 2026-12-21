@@ -1,0 +1,140 @@
+// LA PAGINA DI UNA SCHEDA: il tavolo coi suoi elementi, il cartellino (cosa guardare e la domanda), la libreria a
+// sinistra e la riproduzione in basso. Solo vista: i file non cambiano mai.
+import * as THREE from 'three'
+import { avvisa, azione, chiama, esc, TAVOLO } from './chiamate.ts'
+import * as EL from './elementi.ts'
+import type { Effetto, Elemento, Tavolo } from './forme.ts'
+import * as LIB from './libreria.ts'
+import { aOgniFotogramma, inquadra, rend } from './vista.ts'
+
+const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
+const lista = $('#elementi'), barra = $<HTMLInputElement>('#barra'), tempoOut = $('#tempo'), bSuona = $('#bSuona')
+const velSel = $<HTMLSelectElement>('#velocita'), clipTutti = $<HTMLSelectElement>('#clipTutti')
+let tav: Tavolo | null = null
+let primaVolta = true
+let trascino = false
+
+// ---------- il tavolo
+async function rileggi () {
+  const t = await azione<Tavolo>('tavolo.leggi', { tavolo: TAVOLO }); if (!t) return
+  tav = t
+  document.title = `Banco dei movimenti · ${t.nome ?? t.codice}`
+  $('#nomeTavolo').textContent = t.nome ? `${t.nome} (${t.codice})` : t.codice
+  if (t.velocita) { EL.orologio.velocita = t.velocita; velSel.value = String(t.velocita) }
+  cartellino(t)
+  // via quelli tolti, dentro quelli nuovi; quelli che restano tengono il loro stato
+  for (const c of [...EL.vivi.keys()]) if (!t.elementi.some((e) => e.codice === c)) EL.togli(c)
+  await Promise.all(t.elementi.filter((e) => !EL.vivi.has(e.codice)).map(carica))
+  for (const e of t.elementi) { const v = EL.vivi.get(e.codice); if (v) { const clipPrima = v.e.clip; v.e = e; if (e.clip !== clipPrima) EL.suona(v, e.clip ?? '') } }
+  EL.disponi(t.elementi.map((e) => e.codice)); disegnaLista(); disegnaClipTutti()
+  $('#vuoto').hidden = t.elementi.length > 0
+  if (primaVolta && t.elementi.length) { primaVolta = false; inquadra('tre-quarti') }
+}
+
+async function carica (e: Elemento) {
+  const r = await chiama(() => window.movimenti.azione<{ tipo: string; byte?: Uint8Array; effetto?: Effetto }>('tavolo.file', { tavolo: TAVOLO, elemento: e.codice }))
+  const vuoto = (errore: string): EL.Vivo => ({ e, gruppo: new THREE.Group(), clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: '', errore })
+  if (!r) { EL.metti(vuoto('Il file non si legge (vedi l\'avviso)')); return }
+  try {
+    EL.metti(r.effetto ? EL.caricaEffetto(e, r.effetto) : await EL.caricaModello(e, r.byte!))
+  } catch (x) { EL.metti(vuoto(`Non si apre: ${(x as Error).message}`)) }
+}
+
+function cartellino (t: Tavolo) {
+  const k = t.cartellino, chiuso = sessionStorage.getItem(`cartellino.${TAVOLO}`) === 'chiuso'
+  $('#cartellino').hidden = !k || chiuso; $('#cartellinoApri').hidden = !k || !chiuso
+  if (!k) return
+  $('#guarda').textContent = k.guarda ?? ''; $('#guarda').parentElement!.hidden = !k.guarda
+  $('#domanda').textContent = k.domanda ?? ''; $('#domandaBox').hidden = !k.domanda
+  $('#cartellino').classList.toggle('solo', !k.guarda || !k.domanda)
+}
+$('#cartellinoChiudi').addEventListener('click', () => { sessionStorage.setItem(`cartellino.${TAVOLO}`, 'chiuso'); if (tav) cartellino(tav) })
+$('#cartellinoApri').addEventListener('click', () => { sessionStorage.removeItem(`cartellino.${TAVOLO}`); if (tav) cartellino(tav) })
+
+// ---------- la colonna degli elementi
+function disegnaLista () {
+  if (!tav) return
+  lista.innerHTML = tav.elementi.map((e) => {
+    const v = EL.vivi.get(e.codice)
+    const clip = v?.clip.length ? `<label>Animazione <select data-clip><option value="">riposo</option>${v.clip.map((c) => `<option ${c.name === e.clip ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''
+    const esp = v?.nomiMorph.length ? `<label>Espressione <select data-esp><option value="">nessuna</option>${v.nomiMorph.map((n) => `<option ${n === e.espressione ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label ${e.espressione ? '' : 'hidden'} title="«Respira»: sale e scende ogni 2 secondi col tempo del tavolo; tolto, resta al peso del cursore"><input type="checkbox" data-respira ${v.respira ? 'checked' : ''}> respira <input type="range" min="0" max="1" step="0.01" value="${v.pesoFisso}" data-peso ${v.respira ? 'disabled' : ''}></label>` : ''
+    const par = v?.effetto ? Object.entries(v.effetto.effetto.parametri).map(([k, p]) => `<label title="${esc(k)}">${esc(p.nome ?? k)} <input type="range" min="${p.min}" max="${p.max}" step="${(p.max - p.min) / 100}" value="${v.effetto!.materiale.uniforms[k].value}" data-par="${esc(k)}"></label>`).join('') : ''
+    return `<li data-c="${e.codice}" class="${e.visibile ? '' : 'spento'}">
+      <div class="testa"><input type="checkbox" data-vis ${e.visibile ? 'checked' : ''} title="Mostra o nascondi"><span class="nome" title="${esc(e.file)}">${esc(e.nome)}</span><button type="button" data-togli title="Togli dal tavolo (il file resta dov'è)">✕</button></div>
+      <div class="tipo">${e.tipo === 'effetto' ? 'effetto grafico' : 'modello'} · ${esc(e.codice)}</div>
+      ${e.nota ? `<p class="nota">${esc(e.nota)}</p>` : ''}
+      ${v?.errore ? `<div class="errore">${esc(v.errore)}</div>` : ''}
+      ${clip}${esp}${par}
+      ${v?.info ? `<div class="info">${esc(v.info)}</div>` : ''}
+      ${v?.effetto?.effetto.descrizione ? `<div class="info">${esc(v.effetto.effetto.descrizione)}</div>` : ''}
+    </li>`
+  }).join('')
+}
+const elDi = (n: HTMLElement) => n.closest<HTMLElement>('li')?.dataset.c ?? ''
+lista.addEventListener('change', async (ev) => {
+  const n = ev.target as HTMLInputElement, c = elDi(n), v = EL.vivi.get(c); if (!v) return
+  if (n.matches('[data-vis]')) { await azione('tavolo.cambia', { tavolo: TAVOLO, elemento: c, visibile: n.checked }); await rileggi() }
+  else if (n.matches('[data-clip]')) { await azione('tavolo.cambia', { tavolo: TAVOLO, elemento: c, clip: n.value }); await rileggi() }
+  else if (n.matches('[data-esp]')) { if (!n.value) EL.esprimi(v, undefined, 0); await azione('tavolo.cambia', { tavolo: TAVOLO, elemento: c, espressione: n.value }); await rileggi() }
+  else if (n.matches('[data-respira]')) { v.respira = n.checked; disegnaLista() }
+})
+lista.addEventListener('input', (ev) => {
+  const n = ev.target as HTMLInputElement, v = EL.vivi.get(elDi(n)); if (!v) return
+  if (n.matches('[data-peso]')) v.pesoFisso = Number(n.value)
+  else if (n.matches('[data-par]') && v.effetto) v.effetto.materiale.uniforms[n.dataset.par!].value = Number(n.value)
+})
+lista.addEventListener('click', async (ev) => {
+  const b = (ev.target as HTMLElement).closest('[data-togli]'); if (!b) return
+  await azione('tavolo.togli', { tavolo: TAVOLO, elemento: elDi(b as HTMLElement) }); await rileggi()
+})
+
+// ---------- la stessa animazione per tutti
+function disegnaClipTutti () {
+  const nomi = [...new Set([...EL.vivi.values()].flatMap((v) => v.clip.map((c) => c.name)))]
+  clipTutti.innerHTML = `<option value="">—</option><option value="·riposo">riposo</option>${nomi.map((n) => `<option>${esc(n)}</option>`).join('')}`
+  clipTutti.parentElement!.hidden = nomi.length === 0
+}
+clipTutti.addEventListener('change', async () => {
+  const n = clipTutti.value === '·riposo' ? '' : clipTutti.value; if (!clipTutti.value) return
+  for (const v of EL.vivi.values()) if (v.clip.length && (!n || v.clip.some((c) => c.name === n))) await azione('tavolo.cambia', { tavolo: TAVOLO, elemento: v.e.codice, clip: n })
+  EL.orologio.tempo = 0; clipTutti.value = ''; await rileggi()
+})
+
+// ---------- la riproduzione
+const fmt = (s: number) => s.toFixed(2).replace('.', ',') + ' s'
+function suona (si: boolean) { EL.orologio.pausa = !si; bSuona.textContent = si ? '⏸' : '▶' }
+bSuona.addEventListener('click', () => suona(EL.orologio.pausa))
+$('#bInizio').addEventListener('click', () => { EL.orologio.tempo = 0 })
+$('#bIndietro').addEventListener('click', () => { suona(false); EL.orologio.tempo = Math.max(0, EL.orologio.tempo - 1 / 30) })
+$('#bAvanti').addEventListener('click', () => { suona(false); EL.orologio.tempo += 1 / 30 })
+velSel.addEventListener('change', async () => { EL.orologio.velocita = Number(velSel.value); await azione('tavolo.velocita', { tavolo: TAVOLO, velocita: EL.orologio.velocita }) })
+barra.addEventListener('input', () => { trascino = true; const d = EL.durata(); EL.orologio.tempo = Math.floor(EL.orologio.tempo / d) * d + Number(barra.value) * d })
+barra.addEventListener('change', () => { trascino = false })
+aOgniFotogramma((dt) => {
+  EL.passo(dt)
+  const d = EL.durata(), t = EL.orologio.tempo % d
+  if (!trascino) barra.value = String(t / d)
+  tempoOut.textContent = `${fmt(t)} / ${fmt(d)}`
+})
+addEventListener('keydown', (ev) => {
+  if ((ev.target as HTMLElement).closest('input, select, textarea')) return
+  if (ev.key === ' ') { ev.preventDefault(); suona(EL.orologio.pausa) } else if (ev.key === 'ArrowLeft') $('#bIndietro').click()
+  else if (ev.key === 'ArrowRight') $('#bAvanti').click()
+  else if (ev.key === 'Home') $('#bInizio').click()
+})
+
+// ---------- viste, file, scheda nuova
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => inquadra(b.dataset.vista))
+$('#bMetti').addEventListener('click', async () => { const r = await chiama(() => window.movimenti.scegliFile(TAVOLO)); if (r?.length) await rileggi() })
+$('#bScheda').addEventListener('click', () => void chiama(() => window.movimenti.nuovaScheda()))
+rend.debug.onShaderError = (_gl, _p, _v, f) => { avvisa(`Un effetto ha lo shader rotto: ${(_gl.getShaderInfoLog(f) ?? '').slice(0, 300)}`) }
+
+// la porta di Claude: dopo un cambio si rilegge; per la foto si gira la vista (e si ferma il tempo dove chiesto)
+window.movimenti.suEvento(async (x) => {
+  if (x.tipo === 'aggiorna' && (!x.tavolo || x.tavolo === TAVOLO)) await rileggi()
+  if (x.tipo === 'vista') { if (typeof x.tempo === 'number') { suona(false); EL.orologio.tempo = x.tempo }; inquadra(x.vista) }
+})
+
+void LIB.carica(() => void rileggi())
+void rileggi()

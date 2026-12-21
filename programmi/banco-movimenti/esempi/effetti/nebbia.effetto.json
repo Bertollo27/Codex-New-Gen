@@ -1,0 +1,15 @@
+{
+  "formato": "effetto-ng/1",
+  "nome": "Nebbia bassa",
+  "descrizione": "Velo di nebbia a terra che scorre piano col vento; bordi sfumati. Fusione normale: copre invece di illuminare.",
+  "forma": "terra",
+  "misura": [6, 6],
+  "ciclo": 10,
+  "fusione": "normale",
+  "colori": { "uColore": "#c9d3dc" },
+  "parametri": {
+    "uDensita": { "valore": 0.55, "min": 0, "max": 1, "nome": "Densità" },
+    "uVento": { "valore": 0.08, "min": 0, "max": 0.5, "nome": "Vento" }
+  },
+  "frammento": "void main() {\n  vec2 uv = vUv;\n  float bordo = smoothstep(0.0, 0.25, uv.x) * smoothstep(1.0, 0.75, uv.x) * smoothstep(0.0, 0.25, uv.y) * smoothstep(1.0, 0.75, uv.y);\n  float n = fbm(uv * 3.0 + vec2(uTempo * uVento, uTempo * uVento * 0.3));\n  float m = fbm(uv * 6.0 - vec2(uTempo * uVento * 0.7, 0.0));\n  float f = clamp((n * 0.7 + m * 0.5 - 0.35) * 1.8, 0.0, 1.0) * bordo * uDensita;\n  gl_FragColor = vec4(uColore, f * uIntensita);\n}"
+}

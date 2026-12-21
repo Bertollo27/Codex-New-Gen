@@ -1,0 +1,15 @@
+{
+  "formato": "effetto-ng/1",
+  "nome": "Cerchio magico",
+  "descrizione": "Cerchio a terra visto dall'alto: due anelli, raggi che girano e un velo che pulsa. Per incantesimi ad area.",
+  "forma": "terra",
+  "misura": [3, 3],
+  "ciclo": 4,
+  "fusione": "somma",
+  "colori": { "uColore": "#8f6bff", "uBordo": "#d9ccff" },
+  "parametri": {
+    "uGiri": { "valore": 0.25, "min": -1, "max": 1, "nome": "Giri al secondo" },
+    "uRaggi": { "valore": 12, "min": 3, "max": 32, "nome": "Raggi" }
+  },
+  "frammento": "void main() {\n  vec2 p = polare(vUv);\n  float r = p.x, a = fract(p.y + uTempo * uGiri);\n  if (r > 1.0) discard;\n  float anello = smoothstep(0.03, 0.0, abs(r - 0.92)) + smoothstep(0.02, 0.0, abs(r - 0.78));\n  float raggi = smoothstep(0.06, 0.0, abs(fract(a * floor(uRaggi)) - 0.5) * 2.0 - 0.9) * step(0.78, r) * step(r, 0.92);\n  float velo = (1.0 - r) * (0.25 + 0.15 * sin(uTempo * 3.1416));\n  float f = clamp(anello + raggi * 0.7 + velo, 0.0, 1.5);\n  vec3 c = mix(uColore, uBordo, clamp(anello, 0.0, 1.0));\n  gl_FragColor = vec4(c * f * uIntensita, clamp(f, 0.0, 1.0) * uIntensita);\n}"
+}

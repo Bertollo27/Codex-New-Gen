@@ -1,0 +1,14 @@
+{
+  "formato": "effetto-ng/1",
+  "nome": "Onda d'urto",
+  "descrizione": "Anello a terra che parte dal centro e si allarga sfumando, una volta per ciclo. Per colpi ed esplosioni.",
+  "forma": "terra",
+  "misura": [4, 4],
+  "ciclo": 1.5,
+  "fusione": "somma",
+  "colori": { "uColore": "#ffb35c" },
+  "parametri": {
+    "uSpessore": { "valore": 0.08, "min": 0.01, "max": 0.3, "nome": "Spessore" }
+  },
+  "frammento": "void main() {\n  vec2 p = polare(vUv);\n  float k = fract(uTempo / 1.5);\n  float fronte = k;\n  float n = fbm(vec2(p.y * 24.0, uTempo)) * 0.06;\n  float f = smoothstep(uSpessore, 0.0, abs(p.x - fronte + n)) * (1.0 - k);\n  if (p.x > 1.0) discard;\n  gl_FragColor = vec4(uColore * f * uIntensita * 1.5, f * uIntensita);\n}"
+}
