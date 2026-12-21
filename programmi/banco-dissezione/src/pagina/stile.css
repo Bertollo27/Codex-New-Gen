@@ -74,3 +74,6 @@ body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body
 #disegno .legenda i.rivedere { background: #7cc4ff } #disegno .legenda i.confermata { background: var(--verde) } #disegno .legenda i.vuota { background: #4a4f5a }
 /* pc2 21/12: un nome lungo (drakorum) usciva dalla colonna della libreria */
 #elenco li { overflow-wrap: anywhere } #sinistra { overflow-x: hidden }
+
+/* salvataggio fallito: resta fisso finché un salvataggio non riesce (pc2 21/12: un'ora di punti persa con l'avviso di 5 s) */
+#nonSalvato { background: #5a1f1f; border: 1px solid var(--rosso); color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 600 }

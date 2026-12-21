@@ -82,6 +82,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   const m = await chiama(f, 'Apro il modello…')
   if (!m) return
   aperto = m.fascicolo.codice
+  falliti.clear(); $('nonSalvato').hidden = true
   libreria(false)
   try {
     const { triangoli, altezza } = await vista.mostra(m.nome, m.contenuto)
@@ -176,6 +177,14 @@ async function annullaVoce (voce: 'colore' | 'scheletro') {
   if (voce === 'colore') await rileggiColore(r.catena); else await rileggiScheletro(r.catena)
   avvisa(`Annullata l'ultima modifica ${voce === 'colore' ? 'delle zone' : 'dei punti'}: ${r.restano ? `se ne possono annullare ancora ${r.restano}` : 'non ce ne sono altre da annullare'}.`, true)
 }
+// ⚠ NON SALVATO: se un salvataggio fallisce l'avviso resta in alto finché lo stesso salvataggio non riesce
+const falliti = new Set<string>()
+function segnaSalvato (cosa: string, ok: boolean) {
+  if (ok) falliti.delete(cosa); else falliti.add(cosa)
+  const b = $('nonSalvato'); b.hidden = !falliti.size
+  b.textContent = `⚠ Non salvato: ${[...falliti].join(', ')}. Il messaggio d'errore dice perché; finché resta qui le modifiche non sono sul disco.`
+}
+pannello.suSalvato = segnaSalvato; colore.suSalvato = segnaSalvato
 colore.suAnnullaSalvato = () => void annullaVoce('colore')
 pannello.suAnnullaSalvato = () => void annullaVoce('scheletro')
 $('bAnnullaZone').addEventListener('click', () => void annullaVoce('colore'))
