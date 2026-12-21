@@ -1,6 +1,6 @@
 {
   "name": "banco-scultura",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Banco di scultura: scolpisce i modelli 3D insieme allo scultore (masse fra attacchi, pennelli, maniglie, chat). Programma a sé per Windows.",
   "type": "module",
@@ -21,6 +21,7 @@
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
     "three": "0.181.2",
+    "three-mesh-bvh": "0.10.1",
     "typescript": "5.9.3"
   },
   "main": "dist/principale.js",

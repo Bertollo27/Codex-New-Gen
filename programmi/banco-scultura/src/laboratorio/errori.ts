@@ -20,6 +20,7 @@ export const CODICI_SCULTURA = {
   'BS-0014': 'Script sconosciuto, descritto male o con argomenti non validi',
   'BS-0015': 'Manca il programma (Python o Blender) che serve allo script',
   'BS-0016': 'Argilla da modello importato (volume) mancante, non valida o non ancora usabile qui',
+  'BS-0020': 'Ritocco di un modello del tavolo non valido (serve un .glb intero)',
   'BS-0019': 'File 3D che non si converte nel nostro formato (.glb): manca Blender o il file è rotto',
   'BS-0018': 'Ricetta a solidi non valida o che non si costruisce (manifold)',
   'BS-0017': 'Libreria dei modelli: non impostata, cartella fuori dalla libreria, scheda o anteprima non valida',

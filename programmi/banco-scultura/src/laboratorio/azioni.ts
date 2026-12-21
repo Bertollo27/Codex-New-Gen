@@ -108,6 +108,8 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
   'tavolo.metti': async (ctx, x) => { const d = oggetto(x, 'tavolo.metti'); return T.metti(ctx, d.tavolo, d.file, d.nome) },
   'tavolo.cambia': (ctx, x) => { const d = oggetto(x, 'tavolo.cambia'); return T.cambia(ctx, d.tavolo, d.codice, d) },
   'tavolo.togli': (ctx, x) => { const d = oggetto(x, 'tavolo.togli'); return T.togli(ctx, d.tavolo, d.codice) },
+  'tavolo.ritocco': (ctx, x) => { const d = oggetto(x, 'tavolo.ritocco'); return T.ritocco(ctx, d.tavolo, d.codice, d.byte) },
+  'tavolo.originale': (ctx, x) => { const d = oggetto(x, 'tavolo.originale'); return T.originale(ctx, d.tavolo, d.codice) },
   'tavolo.sposta': (ctx, x) => { const d = oggetto(x, 'tavolo.sposta'); return T.sposta(ctx, d.tavolo, d.codice, d.verso) },
   // ---------- la libreria dei modelli (originali nostri, studio esterni)
   'libreria.sfoglia': (ctx, x) => L.sfoglia(ctx, x == null ? 'originali' : oggetto(x, 'libreria.sfoglia').parte),

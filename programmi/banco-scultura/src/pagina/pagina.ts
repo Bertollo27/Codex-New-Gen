@@ -15,6 +15,7 @@ import { colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
 import { annullaPasso, riprendi, scarta } from './bozza.ts'
+import { annullaModello, ultimoFuModello } from './maglia.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
@@ -107,6 +108,7 @@ collegaChat((n) => apri(S.codice, n), async () => !S.modificata || !!(await salv
 $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
 function annulla () {
+  if (ultimoFuModello() && annullaModello()) { avvisa('Annullato l\'ultimo gesto sul modello'); return }
   const v = S.versioni[S.att]
   if (annullaPasso()) { void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
   if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')

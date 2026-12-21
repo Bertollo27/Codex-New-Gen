@@ -7,14 +7,34 @@ import { masseVicine } from '../motore/masse.ts'
 import { S, $, avvisa, trova } from './stato.ts'
 import { I, PENNELLI } from './strumenti.ts'
 import { oggettiTavolo } from './tavolo.ts'
-import { aT, colpo, ctr, cursore, daT, gruppo, normaleDati, pianoVista, rend, suPiano, cam } from './vista.ts'
+import { aT, busto, colpo, ctr, cursore, daT, gruppo, normaleDati, pianoVista, rend, suPiano, cam } from './vista.ts'
 import { aggiungi, anteprima, conferma, inizia, ricalcola, segnaModifica } from './lavoro.ts'
 import { maniglie, muoviManiglia, scegli } from './masse.ts'
+import { anteprimaModello, fineGesto, iniziaGesto, lavoroDi, modelloDi, pennellaModello, segnaUltimo } from './maglia.ts'
 import { disegnaSegni, mostraAllegato } from './chat.ts'
 import { disegnaMisure, elencaMisure, righello } from './misure.ts'
 
 const fisso = (v: number[], c = 4) => v.map((x) => +x.toFixed(c)) as V3
-const conSpecchio = (d: Pennellata, simm: boolean, p: V3) => (simm && Math.abs(p[0]) > 0.01 ? [d, specchio(d)] : [d])
+// sui modelli importati lo specchio lo fa maglia.ts, sul centro del modello: qui si manda la pennellata sola
+const conSpecchio = (d: Pennellata, simm: boolean, p: V3) => (simm && !modello && Math.abs(p[0]) > 0.01 ? [d, specchio(d)] : [d])
+/** Il modello importato su cui si sta scolpendo (null = la scultura in argilla). */
+type Lavoro = Exclude<ReturnType<typeof lavoroDi>, string>
+let modello: Lavoro | null = null
+/** Dati (z su, davanti −y) → three, per i modelli importati che vivono nella scena così come sono. */
+const aThree = (d: Pennellata): Pennellata => {
+  const t = (v: V3) => aT(...v).toArray() as V3, o: Pennellata = { ...d, p: t(d.p) }
+  if (d.n) o.n = t(d.n); if (d.dir) o.dir = t(d.dir); if (d.v) o.v = t(d.v); if (d.q) o.q = t(d.q); if (d.zona) o.zona = d.zona.map(t)
+  return o
+}
+const simmAttiva = () => !!I().simm
+// gli stessi verbi per la scultura e per un modello importato
+function aggiungiSu (tr: Tratto, d: Pennellata[]) { if (modello) { tr.push(...d); pennellaModello(d.map(aThree), simmAttiva()) } else aggiungi(tr, d) }
+function anteprimaSu (tr: Tratto, simm = simmAttiva()) { if (modello) anteprimaModello(tr.map(aThree), simm); else anteprima(tr) }
+function confermaSu (tr: Tratto, simm = simmAttiva()) { if (modello) { if (tr.length) anteprimaModello(tr.map(aThree), simm); fineGesto() } else conferma(tr) }
+function iniziaSu () { if (modello) iniziaGesto(modello); else inizia() }
+/** Il colpo del mouse dove si lavora adesso (la scultura o il modello importato). */
+const colpoSu = (e: PointerEvent) => modello ? colpo(e, [modello.gruppo], true) : colpo(e)
+const normaleDi = (h: THREE.Intersection) => daT(h.face!.normal.clone().transformDirection(h.object.matrixWorld))
 const el = rend.domElement
 type Gesto =
   | { tipo: 'gira' | 'nulla' }
@@ -89,18 +109,45 @@ function dab (tr: Tratto, p: V3, n: V3, da?: V3) {
   if (t === 'solco') d.l = v.larghezza / 100
   const giri = t === 'liscia' || t === 'amalgama' ? v.giri : 1, nuove: Pennellata[] = []
   for (let g = 0; g < giri; g++) nuove.push(...conSpecchio(g ? { ...d, inizio: false } : d, v.simm, p))
-  aggiungi(tr, nuove)
+  aggiungiSu(tr, nuove)
 }
 
 el.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return
   const prendi = (g: Gesto) => { gesto = g; ctr.enabled = false; el.setPointerCapture(e.pointerId) }
   if (S.attrezzo === 'scegli' && maniglie.children.length) { const h = colpo(e, maniglie.children); if (h) return prendi({ tipo: 'maniglia-massa', o: h.object, piano: pianoVista(h.object.position.clone()), da: h.object.position.clone() }) }
-  if (S.attrezzo === 'zona' && frecciaZona) { const h = colpo(e, [frecciaZona]); if (h) { inizia(); return prendi({ tipo: 'estrudi', da: h.point.clone(), sposta: 0 }) } }
-  if (S.attrezzo === 'stira' && manigliaStira) { const h = colpo(e, [manigliaStira]); if (h) { inizia(); return prendi({ tipo: 'stira', base: manigliaStira.position.clone(), piano: pianoVista(manigliaStira.position.clone()), v: [0, 0, 0] }) } }
-  const h = colpo(e)
-  if (!h) { gesto = { tipo: 'gira' }; return }
-  const p = daT(h.point), n = normaleDati(h)
+  if (S.attrezzo === 'zona' && frecciaZona) { const h = colpo(e, [frecciaZona]); if (h) { iniziaSu(); return prendi({ tipo: 'estrudi', da: h.point.clone(), sposta: 0 }) } }
+  if (S.attrezzo === 'stira' && manigliaStira) { const h = colpo(e, [manigliaStira]); if (h) { iniziaSu(); return prendi({ tipo: 'stira', base: manigliaStira.position.clone(), piano: pianoVista(manigliaStira.position.clone()), v: [0, 0, 0] }) } }
+  let h = colpo(e)
+  // i pennelli, l'estrusore e «Stira» lavorano anche sui modelli importati del tavolo, direttamente (Nico 21/12)
+  const scolpisce = PENNELLI.includes(S.attrezzo) || S.attrezzo === 'zona' || S.attrezzo === 'stira'
+  if (scolpisce) {
+    const a = colpo(e, oggettiTavolo(), true) ?? (h ? undefined : colpoVicino(e)), g = a ? modelloDi(a.object) : null
+    if (a && g && (!h || a.distance < h.distance)) {
+      if (S.attrezzo === 'proboscide') { avvisa('La proboscide lavora solo sull\'argilla: per un modello importato premi «Scolpisci» accanto al suo nome.'); return prendi({ tipo: 'nulla' }) }
+      const l = lavoroDi(g)
+      if (typeof l === 'string') { avvisa(`Questo modello non si scolpisce direttamente: ${l}.`, true); return prendi({ tipo: 'nulla' }) }
+      if ((S.attrezzo === 'zona' || S.attrezzo === 'stira') && modello !== l && (zona.length || puntiStira.length)) pulisciZone()
+      modello = l; h = a
+    } else if (h) {
+      if ((S.attrezzo === 'zona' || S.attrezzo === 'stira') && modello && (zona.length || puntiStira.length)) pulisciZone()
+      modello = null
+    }
+  }
+  if (!h) {
+    // con un pennello in mano la vista gira solo nel vuoto: sopra un modello (anche nella fessura fra due muscoli) no
+    const sotto = scolpisce ? sopraUnModello(e) : undefined
+    if (sotto) {
+      // nella fessura fra due pezzi: il pennello parte appena il mouse tocca la superficie
+      const l = lavoroDi(sotto)
+      if (typeof l !== 'string' && PENNELLI.includes(S.attrezzo) && S.attrezzo !== 'tira' && S.attrezzo !== 'proboscide') {
+        modello = l; iniziaGesto(l); return prendi({ tipo: 'pennello', tr: [], ultimo: [NaN, NaN, NaN] })
+      }
+      return prendi({ tipo: 'nulla' })
+    }
+    gesto = { tipo: 'gira' }; return
+  }
+  const p = daT(h.point), n = modello && h.object !== busto ? normaleDi(h) : normaleDati(h)
   if (S.attrezzo === 'scegli') { gesto = { tipo: 'clic', x: e.clientX, y: e.clientY, p }; return }
   if (S.attrezzo === 'sezione' || S.attrezzo === 'riferimento') { gesto = { tipo: 'nulla' }; return }
   if (S.attrezzo === 'righello') { gesto = { tipo: 'misura', x: e.clientX, y: e.clientY, p }; return }
@@ -112,10 +159,31 @@ el.addEventListener('pointerdown', (e) => {
   const tr: Tratto = []
   if (S.attrezzo === 'tira' || S.attrezzo === 'proboscide') {
     const r = I().raggio / 100, p0 = S.attrezzo === 'proboscide' ? fisso(p.map((v, i) => v - n[i] * r * 0.5)) : fisso(p)
-    inizia(); return prendi({ tipo: S.attrezzo, tr, p: p0, piano: pianoVista(h.point.clone()), da: h.point.clone() })
+    iniziaSu(); return prendi({ tipo: S.attrezzo, tr, p: p0, piano: pianoVista(h.point.clone()), da: h.point.clone() })
   }
-  S.tratti.push(tr); segnaModifica(); prendi({ tipo: 'pennello', tr, ultimo: p }); dab(tr, p, n)
+  if (modello) iniziaGesto(modello); else { S.tratti.push(tr); segnaModifica(); segnaUltimo('scultura') }
+  prendi({ tipo: 'pennello', tr, ultimo: p }); dab(tr, p, n)
 })
+
+/** Un colpo poco attorno al mouse (fino a 18 pixel): i modelli a pezzi hanno fessure fra un muscolo e l'altro. */
+function colpoVicino (e: PointerEvent) {
+  for (const r of [5, 10, 18]) for (let k = 0; k < 8; k++) {
+    const a = colpo({ clientX: e.clientX + r * Math.cos(k * Math.PI / 4), clientY: e.clientY + r * Math.sin(k * Math.PI / 4) } as PointerEvent, oggettiTavolo(), true)
+    if (a && modelloDi(a.object)) return a
+  }
+  return undefined
+}
+/** Il modello del tavolo nella cui sagoma a schermo (scatola) sta il mouse. */
+function sopraUnModello (e: PointerEvent) {
+  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = -(e.clientY - r.top) / r.height * 2 + 1
+  return (oggettiTavolo()[0].children as THREE.Group[]).find((g) => {
+    if (!g.visible) return false
+    const b = new THREE.Box3().setFromObject(g); if (b.isEmpty()) return false
+    const s = new THREE.Box3()
+    for (let i = 0; i < 8; i++) s.expandByPoint(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam))
+    return x >= s.min.x && x <= s.max.x && y >= s.min.y && y <= s.max.y
+  })
+}
 
 /** Il cursore d'oro sulla scultura, grigio dove il pennello non lavora. */
 function tinta (attivo: boolean) { (cursore.material as THREE.MeshBasicMaterial).color.set(attivo ? '#d6a64a' : '#8a8f99'); if (attivo) suggerisci('') }
@@ -123,7 +191,7 @@ let ultimoSugg = ''
 function suggerisci (t: string) { if (t === ultimoSugg) return; ultimoSugg = t; const s = $('#suggerimento'); s.textContent = t; s.hidden = !t }
 
 el.addEventListener('pointermove', (e) => {
-  const g = gesto, h = !g || g.tipo === 'pennello' || g.tipo === 'zona' || g.tipo === 'freccia' ? colpo(e) : undefined
+  const g = gesto, h = !g ? colpo(e) : g.tipo === 'pennello' || g.tipo === 'zona' ? colpoSu(e) : g.tipo === 'freccia' ? colpo(e) : undefined
   if ((PENNELLI.includes(S.attrezzo) || S.attrezzo === 'zona') && h) {
     const r = I().raggio / 100 * (S.attrezzo === 'zona' ? 0.55 : 1); cursore.visible = true; cursore.position.copy(h.point); cursore.scale.setScalar(r); cursore.lookAt(h.point.clone().add(h.face!.normal))
     tinta(true)
@@ -132,27 +200,28 @@ el.addEventListener('pointermove', (e) => {
     // o nel vuoto alla distanza del centro della vista
     const r = I().raggio / 100 * (S.attrezzo === 'zona' ? 0.55 : 1), a = colpo(e, oggettiTavolo(), true)
     const p = a ? a.point : suPiano(e, pianoVista(ctr.target.clone()))
-    if (p) { cursore.visible = true; cursore.position.copy(p); cursore.scale.setScalar(r); cursore.lookAt(a?.face ? p.clone().add(a.face.normal.clone().transformDirection(a.object.matrixWorld)) : cam.position); tinta(false) } else cursore.visible = false
-    suggerisci(a ? 'Questo modello non si scolpisce: premi «Scolpisci» accanto al suo nome per farne argilla.' : '')
+    const suModello = !!(a && modelloDi(a.object))
+    if (p) { cursore.visible = true; cursore.position.copy(p); cursore.scale.setScalar(r); cursore.lookAt(a?.face ? p.clone().add(a.face.normal.clone().transformDirection(a.object.matrixWorld)) : cam.position); tinta(suModello) } else cursore.visible = false
+    if (!suModello) suggerisci(a ? 'Questo pezzo non si scolpisce: premi «Scolpisci» accanto al suo nome per farne argilla.' : '')
   } else cursore.visible = false
   if (!g) return
   if (g.tipo === 'pennello' && h) {
     const p = daT(h.point), r = I().raggio / 100, d = Math.hypot(p[0] - g.ultimo[0], p[1] - g.ultimo[1], p[2] - g.ultimo[2])
-    if (d > r * 0.3) { const da = g.ultimo; g.ultimo = p; dab(g.tr, p, normaleDati(h), da) }
-  } else if (g.tipo === 'zona' && h) aggiungiZona(daT(h.point), normaleDati(h))
+    if (!Number.isFinite(g.ultimo[0]) || d > r * 0.3) { const da = Number.isFinite(g.ultimo[0]) ? g.ultimo : undefined; g.ultimo = p; dab(g.tr, p, modello ? normaleDi(h) : normaleDati(h), da) }
+  } else if (g.tipo === 'zona' && h) aggiungiZona(daT(h.point), modello ? normaleDi(h) : normaleDati(h))
   else if (g.tipo === 'tira' || g.tipo === 'proboscide') {
     const q = suPiano(e, g.piano); if (!q) return; const v = I()
     const d: Pennellata = g.tipo === 'tira' ? { t: 'tira', p: g.p, r: v.raggio / 100, f: 1, v: fisso(daT(q.clone().sub(g.da))), pr: v.profilo } : { t: 'proboscide', p: g.p, q: fisso(daT(q)), r: v.raggio / 100, rp: v.punta / 100, k: v.raccordo / 100, f: 1 }
-    g.tr.length = 0; g.tr.push(...conSpecchio(d, v.simm, g.p)); anteprima(g.tr)
+    g.tr.length = 0; g.tr.push(...conSpecchio(d, v.simm, g.p)); anteprimaSu(g.tr)
   } else if (g.tipo === 'estrudi') {
     const n = frecciaZona!.userData.n as V3, dir = aT(...n).normalize(), vista = cam.getWorldDirection(new THREE.Vector3())
     const q = suPiano(e, new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3().crossVectors(dir, new THREE.Vector3().crossVectors(dir, vista)).normalize(), g.da)); if (!q) return
     const cmax = I('zona').corsa / 100, t = Math.max(-cmax, Math.min(cmax, q.clone().sub(g.da).dot(dir)))
-    g.sposta = t; frecciaZona!.position.copy(frecciaZona!.userData.base).addScaledVector(dir, t); anteprima(estrusione(t))
+    g.sposta = t; frecciaZona!.position.copy(frecciaZona!.userData.base).addScaledVector(dir, t); anteprimaSu(estrusione(t), I('zona').simm)
   } else if (g.tipo === 'stira') {
     const q = suPiano(e, g.piano); if (!q) return
     let v = daT(q.clone().sub(g.base)); const l = Math.hypot(...v), cmax = I('stira').corsa / 100; if (l > cmax) v = v.map((x) => x * cmax / l) as V3
-    g.v = v; manigliaStira!.position.copy(g.base).add(aT(...v)); anteprima(stiramento(v, false))
+    g.v = v; manigliaStira!.position.copy(g.base).add(aT(...v)); anteprimaSu(stiramento(v, false), I('stira').simm)
   } else if (g.tipo === 'maniglia-massa') {
     const q = suPiano(e, g.piano); if (!q) return
     const m = trova(S.scelta!)!, d = daT(q.clone().sub(g.da)); if (g.o.userData.lato < 0) d[0] *= -1
@@ -167,18 +236,18 @@ function fine (e: PointerEvent) {
   if (g.tipo === 'freccia' && g.b) { S.allegato = { freccia: [g.a, g.b], normale: g.an, masse: masseVicine(S.ric.masse, g.a, 0.008, S.ric.simmetrica !== false) }; mostraAllegato(); disegnaSegni(); $('#testo').focus() }
   if (g.tipo === 'zona' && zona.length) piazzaFreccia()
   if (g.tipo === 'estrudi') {
-    if (Math.abs(g.sposta) > 0.0005) { const tr = estrusione(g.sposta), n = frecciaZona!.userData.n as V3; conferma(tr); frecciaZona!.userData.base = frecciaZona!.position.clone(); zona = zona.map((q) => q.map((v, i) => (i < 3 ? v + n[i] * g.sposta : v))) } else conferma([])
+    if (Math.abs(g.sposta) > 0.0005) { const tr = estrusione(g.sposta), n = frecciaZona!.userData.n as V3; confermaSu(tr, I('zona').simm); frecciaZona!.userData.base = frecciaZona!.position.clone(); zona = zona.map((q) => q.map((v, i) => (i < 3 ? v + n[i] * g.sposta : v))) } else confermaSu([], I('zona').simm)
   }
   if (g.tipo === 'stira') {
-    if (Math.hypot(...g.v) > 0.0005) { conferma(stiramento(g.v, true)); puntiStira = puntiStira.map((q) => q.map((x, i) => (i < 3 ? x + g.v[i] : x))); disegnaStira() } else conferma([])
+    if (Math.hypot(...g.v) > 0.0005) { confermaSu(stiramento(g.v, true), I('stira').simm); puntiStira = puntiStira.map((q) => q.map((x, i) => (i < 3 ? x + g.v[i] : x))); disegnaStira() } else confermaSu([], I('stira').simm)
   }
   if (g.tipo === 'stira-punto' && fermo) { puntiStira.push([...g.p, ...g.n]); disegnaStira() }
   if (g.tipo === 'misura' && fermo) {
     if (!righello.a) { righello.a = g.p; avvisa('Primo punto preso: clicca il secondo.') } else { righello.misure.push([righello.a, g.p]); righello.a = null; elencaMisure() }
     disegnaMisure()
   }
-  if (g.tipo === 'tira' || g.tipo === 'proboscide') conferma(g.tr)
-  if (g.tipo === 'pennello' && !g.tr.length) S.tratti.splice(S.tratti.indexOf(g.tr), 1)
+  if (g.tipo === 'tira' || g.tipo === 'proboscide') confermaSu(g.tr)
+  if (g.tipo === 'pennello') { if (modello) fineGesto(); else if (!g.tr.length) S.tratti.splice(S.tratti.indexOf(g.tr), 1) }
 }
 el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine)
 el.addEventListener('pointerleave', () => { cursore.visible = false; suggerisci('') })

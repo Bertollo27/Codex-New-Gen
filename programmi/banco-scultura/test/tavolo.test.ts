@@ -87,3 +87,21 @@ test('all\'avvio si riapre l\'ultimo tavolo usato, non il più nuovo; il riassun
   assert.equal(ultimo(ctx), 'TAV-0001')
   assert.deepEqual(esegui(ctx, 'tavolo.riassunto'), [{ codice: 'TAV-0001', modelli: ['sedia'] }, { codice: 'TAV-0002', modelli: [] }, { codice: 'TAV-0003', modelli: [] }])
 })
+
+test('il ritocco col pennello si salva nel banco, mai sopra l\'originale; si torna all\'originale (BS-0020)', async () => {
+  const ctx = nuovo(), c = studio(), f = join(c, 'anatomico-maschile', 'destro.glb')
+  esegui(ctx, 'tavolo.nuovo')
+  const m = await esegui(ctx, 'tavolo.metti', { tavolo: 'TAV-0001', file: [f] }) as ModelloTavolo
+  const glb = (n: number) => { const b = new Uint8Array(40); new DataView(b.buffer).setUint32(0, 0x46546c67, true); b[20] = n; return b }
+  for (let i = 1; i <= 7; i++) esegui(ctx, 'tavolo.ritocco', { tavolo: 'TAV-0001', codice: m.codice, byte: glb(i) })
+  const t = esegui(ctx, 'tavolo.leggi', { tavolo: 'TAV-0001' }) as Tavolo, r = t.modelli[0]
+  assert.deepEqual(r.originale, [f]); assert.equal(r.ritocchi, 7); assert.match(r.file[0], /ritocchi.TAV-0001-MOD-0001.r0007\.glb$/)
+  const ff = esegui(ctx, 'tavolo.file', { tavolo: 'TAV-0001', codice: m.codice }) as FileModello[]
+  assert.equal(ff[0].byte[20], 7)
+  const { readdirSync, readFileSync } = await import('node:fs')
+  assert.equal(readdirSync(join(ctx.dati, 'ritocchi', 'TAV-0001-MOD-0001')).length, 5)   // restano gli ultimi 5
+  assert.equal(readFileSync(f, 'utf8'), 'x')                                                // l'originale non si tocca
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.ritocco', { tavolo: 'TAV-0001', codice: m.codice, byte: new Uint8Array(40) })), 'BS-0020')
+  const o = esegui(ctx, 'tavolo.originale', { tavolo: 'TAV-0001', codice: m.codice }) as ModelloTavolo
+  assert.deepEqual(o.file, [f]); assert.equal(o.originale, undefined)
+})
