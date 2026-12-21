@@ -56,7 +56,7 @@ e `%APPDATA%\banco-movimenti\aggiornamento.json` = `{ "sorgente": "<copia del re
 
 | Pezzo | Stato | Dove |
 |---|---|---|
-| Finestra unica coi tavoli in schede come un browser (base comune), schede riaperte all'avvio, icona viola dei banchi, aggiornamento dall'icona | 0.1.0 | `src/programma/principale.ts` |
+| Finestra unica coi tavoli in schede come un browser (base comune, `comune/src/schede.ts`), schede riaperte all'avvio, icona viola dei banchi, aggiornamento dall'icona | 0.1.0 | `src/programma/principale.ts` |
 | Tavoli: elementi (modelli .glb .gltf .vrm, effetti .effetto.json), cartellino cosa guardare / domanda, nota per elemento, velocità | 0.1.0, prove verdi | `src/laboratorio/tavolo.ts`, `schede/tavolo.md` |
 | Libreria in sola lettura: la libreria dei modelli su D: (quella del banco di scultura, con le sue anteprime), altre radici, effetti d'esempio | 0.1.0, prove verdi | `src/laboratorio/libreria.ts`, `src/pagina/libreria.ts` |
 | Riproduzione: animazioni per modello e «per tutti», un orologio per tavolo, barra del tempo, fotogramma per fotogramma, velocità da 0,1× a 2× | 0.1.0 | `src/pagina/elementi.ts`, `src/pagina/pagina.ts` |

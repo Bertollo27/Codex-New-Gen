@@ -1,6 +1,6 @@
 // IL PROGRAMMA (processo principale di Electron): un'unica finestra coi tavoli in schede come un browser (base
 // comune), l'archivio dei tavoli e la porta di Claude. La pagina chiede tutto per nome: non tocca mai il disco.
-import { app, BrowserWindow, WebContentsView, dialog, ipcMain } from 'electron'
+import { app, BrowserWindow, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
 import { join } from 'node:path'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
 import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
@@ -19,7 +19,7 @@ const ICONA = join(import.meta.dirname, 'icona.png')
 const dati = cartellaDati(process.env.MOVIMENTI_DATI, app.getPath('userData'), app.getPath('documents'))
 const ctx: Contesto = { dati, radici: radici(process.env.MOVIMENTI_LIBRERIA, app.getPath('userData'), dati, join(import.meta.dirname, 'esempi', 'effetti')) }
 
-let schede: Schede | undefined
+let schede: Schede<WebContents> | undefined
 const nomeTavolo = (t: string) => { try { return T.leggi(ctx, t).nome ?? t } catch { return t } }
 
 ipcMain.handle('movimenti:azione', (_e, nome: unknown, d: unknown) => rispondi(() => {
@@ -30,7 +30,7 @@ ipcMain.handle('movimenti:azione', (_e, nome: unknown, d: unknown) => rispondi((
 }, INTERNO))
 
 ipcMain.handle('movimenti:scegli-file', async (_e, tavolo: unknown) => {
-  const r = await dialog.showOpenDialog(schede!.w, { title: 'Metti sul tavolo modelli o effetti', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Modelli ed effetti', extensions: ['glb', 'gltf', 'vrm', 'json'] }] })
+  const r = await dialog.showOpenDialog(schede!.w as unknown as BrowserWindow, { title: 'Metti sul tavolo modelli o effetti', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Modelli ed effetti', extensions: ['glb', 'gltf', 'vrm', 'json'] }] })
   if (r.canceled || !r.filePaths.length) return { ok: true, valore: [] }
   return rispondi(() => r.filePaths.map((f) => T.metti(ctx, tavolo, f)), INTERNO)
 })
@@ -38,19 +38,20 @@ ipcMain.handle('movimenti:scegli-file', async (_e, tavolo: unknown) => {
 ipcMain.handle('movimenti:nuova-scheda', () => rispondi(() => { void apri(T.nuovo(ctx).codice); return true }, INTERNO))
 
 function apri (tavolo: string, davanti = true) {
-  schede ??= new Schede({ BrowserWindow, WebContentsView, dialog, ipcMain }, {
+  schede ??= new Schede<WebContents>({ BrowserWindow, WebContentsView, dialog, ipcMain }, {
     titolo: NOME,
     colore: COLORE,
     icona: ICONA,
     preloadPagina: join(import.meta.dirname, 'ponte.cjs'),
     preloadStriscia: join(import.meta.dirname, 'ponte-schede.cjs'),
     pagina: join(import.meta.dirname, 'pagina', 'index.html'),
-    striscia: join(import.meta.dirname, 'striscia', 'schede.html'),
+    striscia: join(import.meta.dirname, 'schede', 'schede.html'),
     parametro: 'tavolo',
     nome: nomeTavolo,
-    modelli: (t) => { try { return T.leggi(ctx, t).elementi.map((e) => e.nome) } catch { return [] } },
-    ricorda: (aa, d) => T.ricordaAperti(ctx, aa, d),
-    nuovo: () => T.nuovo(ctx).codice,
+    codice: (t) => t,
+    dettagli: (t) => { try { const e = T.leggi(ctx, t).elementi; return e.length ? e.map((x) => x.nome) : ['tavolo vuoto'] } catch { return [] } },
+    ricorda: (aa, d) => { try { T.ricordaAperti(ctx, aa, d) } catch { /* non ferma le schede */ } },
+    nuova: () => T.nuovo(ctx).codice,
     rinomina: (t, n) => { T.nomina(ctx, t, n) },
     allaChiusura: () => app.quit(),
   })
@@ -68,7 +69,7 @@ app.whenReady().then(async () => {
     scheda: (t, d) => apri(t, d),
     di: (t) => schede?.di(t),
     davanti: (t) => schede?.attiva(t),
-    cornice: () => schede?.w,
+    cornice: () => schede?.w as unknown as BrowserWindow | undefined,
     tutte: () => schede?.tutte() ?? [],
     dopoCambio: () => schede?.aggiorna(),
   })
