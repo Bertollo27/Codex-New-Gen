@@ -30,6 +30,13 @@
       "licenza": "Apache-2.0"
     },
     {
+      "nome": "three-mesh-bvh",
+      "versione": "0.10.1",
+      "consegna": "dentro",
+      "fonte": "https://www.npmjs.com/package/three-mesh-bvh",
+      "licenza": "MIT"
+    },
+    {
       "nome": "Pose Landmarker heavy (modello)",
       "versione": "float16/1",
       "consegna": "scaricato",

@@ -3,8 +3,11 @@
 import type { RigaElenco, StatoCatena } from '../forme/fascicolo.ts'
 import type { Scheletro, ScheletroFoto } from '../scheletro/forme.ts'
 import { daFoto } from '../scheletro/partenza.ts'
+import type { ZoneColore } from '../colore/forme.ts'
+import { PannelloColore } from './colore.ts'
 import { Fette } from './fette.ts'
 import { PannelloScheletro } from './scheletro.ts'
+import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { Vista3d } from './vista3d.ts'
@@ -14,7 +17,11 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const SEGNO: Record<StatoCatena['stato'], string> = { fatto: '✓', 'da rifare': '↻', cancello: '🔒', manca: '·' }
 const vista = new Vista3d($('vista'))
 const fette = new Fette($('fette'), () => vista.triangoli)
+const strati = new StratiColore(vista, $('vista'))
 let aperto: string | null = null
+/** la fase aperta nel pannello di destra (Nico 20/12 03:54: 0 Colore si apre dopo l'import, 1 Punti) */
+type Fase = 'colore' | 'punti'
+let fase: Fase = (localStorage.getItem('banco.fase') as Fase) || 'colore'
 
 function avvisa (testo: string, info = false) {
   const a = $('avviso'); a.textContent = testo; a.hidden = false; a.classList.toggle('info', info)
@@ -57,14 +64,36 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   ;($('bImporta') as HTMLButtonElement).disabled = false
   ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false
   void rileggiScheletro(m.catena)
+  await rileggiColore(m.catena)
   ;($('bRestituisci') as HTMLButtonElement).disabled = !m.fascicolo.modello
   const cosa = [m.giaDentro ? 'Era già nella libreria: il file che hai scelto è rimasto dov\'era' : '', m.importate.length ? `Analisi del cantiere entrate: ${m.importate.join(', ')}` : '']
   if (cosa.some(Boolean)) avvisa(cosa.filter(Boolean).join(' · '), true)
   disegnaCatena(m.catena); void disegnaElenco()
+apriFase(fase)
 }
 
 const pannello = new PannelloScheletro(vista, fette, chiama, $)
 pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco() }
+const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
+colore.suCatena = pannello.suCatena
+
+function apriFase (f: Fase) {
+  fase = f; localStorage.setItem('banco.fase', f)
+  for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
+  $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'
+  pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'
+  if (f === 'colore') { pannello.scegli(null); colore.entra() } else { colore.esci(); pannello.scegli(null) }
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.addEventListener('click', () => apriFase(b.dataset.fase as Fase))
+
+/** Le zone del colore del modello (rilette dal fascicolo), poi la fase aperta. */
+async function rileggiColore (c: StatoCatena[]) {
+  const codice = aperto
+  const z = codice && c.find((x) => x.voce === 'colore')?.stato !== 'manca' ? await chiama(() => window.banco.azione<{ dati: ZoneColore }>('banco.leggi', { codice, voce: 'colore' })) : null
+  if (codice !== aperto) return
+  colore.carica(codice, z?.dati ?? null)
+  if (fase === 'colore') { $('attesa').textContent = 'Leggo i colori del modello…'; $('attesa').hidden = false; await new Promise((r) => setTimeout(r, 30)); try { colore.entra() } finally { $('attesa').hidden = true } }
+}
 
 /**
  * Lo scheletro del modello: quello ritoccato se è ancora valido; se no si riparte dalle foto, tenendo i ritocchi di
@@ -95,6 +124,7 @@ async function scheletroFoto (base?: number) {
   if (!r) return
   if (codice === aperto) { disegnaCatena(r.catena); await rileggiScheletro(r.catena) }
   void disegnaElenco()
+apriFase(fase)
 }
 
 $('bScheletro').addEventListener('click', () => void scheletroFoto())
@@ -107,6 +137,7 @@ $('bRestituisci').addEventListener('click', async () => {
   avvisa(`Il file è tornato in ${r.percorso}. Le analisi restano nel Banco.`, true)
   ;($('bRestituisci') as HTMLButtonElement).disabled = true
   void disegnaElenco()
+apriFase(fase)
 })
 $('bImporta').addEventListener('click', async () => {
   if (!aperto) return
@@ -116,5 +147,7 @@ $('bImporta').addEventListener('click', async () => {
   const c = await chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
   if (c) disegnaCatena(c)
   void disegnaElenco()
+apriFase(fase)
 })
 void disegnaElenco()
+apriFase(fase)

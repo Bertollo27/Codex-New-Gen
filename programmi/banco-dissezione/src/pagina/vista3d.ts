@@ -1,21 +1,45 @@
-// LA VISTA 3D: mostra il modello (argilla di base, come deciso nel cantiere) e gli strati che arrivano dal programma
-// come dati (per ora lo scheletro). Nessun calcolo del Banco qui. Il modello sta nelle coordinate del suo file: si
-// spostano la camera e la griglia, mai il modello.
+// LA VISTA 3D: mostra il modello (argilla nella fase Punti, la sua texture nella fase Colore) e gli strati che arrivano
+// dal programma come dati (lo scheletro; le zone del colore le disegna vista-colore.ts). Nessun calcolo del Banco qui.
+// Il modello sta nelle coordinate del suo file: si spostano la camera e la griglia, mai il modello.
 import * as THREE from 'three'
+import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js'
 import { leggiModello, triangoliMondo } from '../modello/carica.ts'
 import { OSSA } from '../scheletro/triangola.ts'
 import type { PuntoScheletro, Xyz } from '../scheletro/forme.ts'
 
-const ARGILLA = new THREE.MeshStandardMaterial({ color: 0xb9a58f, roughness: 0.85, metalness: 0 })
+// il puntamento sul modello con un indice (BVH): su un milione di triangoli 0,2 ms invece di 50 (cantiere, Nico 20/12 07:20).
+// «indirect» lascia l'ordine dei triangoli com'è: è l'indice comune delle zone.
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree
+THREE.Mesh.prototype.raycast = acceleratedRaycast
+
+export type ModoVista = 'argilla' | 'texture' | 'scura' | 'terracotta'
+const MATERIALE: Record<Exclude<ModoVista, 'texture'>, THREE.Material> = {
+  argilla: new THREE.MeshStandardMaterial({ color: 0xb9a58f, roughness: 0.85, metalness: 0 }),
+  scura: new THREE.MeshStandardMaterial({ color: 0x46413c, roughness: 0.55, metalness: 0.05 }),
+  terracotta: new THREE.MeshStandardMaterial({ color: 0xb8684a, roughness: 0.8, metalness: 0 }),
+}
+/** il materiale «texture» di una maglia: la sua immagine e il suo rilievo, luce uguale per tutti (come il cantiere) */
+function materialeTexture (m: THREE.Material | THREE.Material[]): THREE.Material {
+  const o = (Array.isArray(m) ? m[0] : m) as THREE.MeshStandardMaterial
+  return new THREE.MeshStandardMaterial({ map: o.map ?? null, normalMap: o.normalMap ?? null, color: o.map ? 0xffffff : (o.color ?? new THREE.Color(0xcccccc)), roughness: 0.75, metalness: 0, side: o.side })
+}
+
+/** Un colpo sul modello: il punto, la normale e il triangolo nell'ordine comune. */
+export interface Colpo { punto: Xyz; normale: Xyz; tri: number }
 const COLORE_PUNTO = (nome: string, p: PuntoScheletro) => p.scarto_cm > 6 ? 0xff3b30 : nome.endsWith('_S') ? 0x2a9d8f : nome.endsWith('_D') ? 0xe76f51 : 0xf2c14e
 
 export class Vista3d {
-  private renderer: THREE.WebGLRenderer
-  private scena = new THREE.Scene()
-  private camera = new THREE.PerspectiveCamera(35, 1, 0.01, 500)
-  private orbita: OrbitControls
+  readonly renderer: THREE.WebGLRenderer
+  readonly scena = new THREE.Scene()
+  readonly camera = new THREE.PerspectiveCamera(35, 1, 0.01, 500)
+  readonly orbita: OrbitControls
+  /** le maglie del modello nell'ordine dei triangoli comuni, col primo triangolo di ognuna */
+  maglie: { me: THREE.Mesh; da: number; tex: THREE.Material }[] = []
+  private modo: ModoVista = 'argilla'
+  /** dopo ogni disegno (il confronto con l'originale e la lente disegnano sopra) */
+  dopoDisegno: () => void = () => {}
   private griglia = new THREE.GridHelper(4, 40, 0x3a3f4a, 0x262a33)
   private modello: THREE.Object3D | null = null
   private scheletro = new THREE.Group()
@@ -62,8 +86,35 @@ export class Vista3d {
       if (colpo) this.suScelta(this.sfere.get(colpo.object) ?? null)
     })
     new ResizeObserver(() => this.misura()).observe(contenitore)
-    const giro = () => { if (this.sporco) { this.sporco = false; this.renderer.render(this.scena, this.camera) } requestAnimationFrame(giro) }   // disegna solo quando serve
+    const giro = () => { if (this.sporco) { this.sporco = false; this.renderer.render(this.scena, this.camera); this.dopoDisegno() } requestAnimationFrame(giro) }   // disegna solo quando serve
     giro()
+  }
+
+  /** Ridisegna al prossimo giro (il disegno avviene solo quando serve). */
+  segnaSporco () { this.sporco = true }
+
+  /** La tela, per chi ascolta i gesti sul modello. */
+  get tela (): HTMLCanvasElement { return this.renderer.domElement }
+
+  /** Lo scheletro si vede solo nella fase Punti. */
+  set scheletroVisibile (v: boolean) { this.scheletro.visible = v; if (!v) this.gizmo.detach(); this.sporco = true }
+
+  /** Argilla (fase Punti), la texture del modello o le due argille della fase Colore. */
+  vista (m: ModoVista) { this.modo = m; this.materiali(m); this.sporco = true }
+  /** Solo i materiali, senza chiedere un nuovo disegno (per le passate in più del confronto). */
+  materiali (m: ModoVista) { for (const x of this.maglie) x.me.material = m === 'texture' ? x.tex : MATERIALE[m] }
+  get modoVista () { return this.modo }
+
+  /** Il modello sotto il puntatore (o null). */
+  colpo (e: { clientX: number; clientY: number }): Colpo | null {
+    if (!this.modello) return null
+    const r = this.tela.getBoundingClientRect(), ray = new THREE.Raycaster()
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera)
+    ;(ray as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true
+    const h = ray.intersectObjects(this.maglie.map((x) => x.me), false)[0]
+    if (!h || h.faceIndex == null || !h.face) return null
+    const da = this.maglie.find((x) => x.me === h.object)!.da, n = h.face.normal.clone().transformDirection(h.object.matrixWorld)
+    return { punto: h.point.toArray() as Xyz, normale: n.toArray() as Xyz, tri: da + h.faceIndex }
   }
 
   private misura () {
@@ -79,9 +130,17 @@ export class Vista3d {
 
   async mostra (nome: string, byte: Uint8Array): Promise<{ triangoli: number; altezza: number }> {
     const m = await leggiModello(nome, byte)
-    m.oggetto.traverse((x) => { if ((x as THREE.Mesh).isMesh) (x as THREE.Mesh).material = ARGILLA })
+    this.maglie = []; let da = 0
+    m.oggetto.traverse((x) => {
+      const me = x as THREE.Mesh
+      if (!me.isMesh) return
+      const g = me.geometry
+      if (!g.index) { const n = g.attributes.position.count, ix = n > 65535 ? new Uint32Array(n) : new Uint16Array(n); for (let i = 0; i < n; i++) ix[i] = i; g.setIndex(new THREE.BufferAttribute(ix, 1)) }
+      g.computeBoundsTree({ indirect: true })
+      this.maglie.push({ me, da, tex: materialeTexture(me.material) }); da += g.index!.count / 3
+    })
     if (this.modello) this.scena.remove(this.modello)
-    this.modello = m.oggetto; this.scena.add(m.oggetto); this.mostraScheletro(null)
+    this.modello = m.oggetto; this.scena.add(m.oggetto); this.mostraScheletro(null); this.vista(this.modo)
     this.triangoli = triangoliMondo(m.oggetto)
     const c = m.box.getCenter(new THREE.Vector3()), altezza = m.box.max.y - m.box.min.y
     this.griglia.position.set(c.x, m.box.min.y, c.z)
