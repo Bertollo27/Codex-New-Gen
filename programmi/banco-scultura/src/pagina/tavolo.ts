@@ -104,7 +104,7 @@ export async function aggiorna (inquadra = false) {
   for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c) }
   elenca()
   for (const m of t.modelli) { await carica(m); vesti(m) }
-  elenca(); inFila(); if (inquadra) inquadraTutto()
+  elenca(); inFila(); void elencaTavoli(); if (inquadra) inquadraTutto()
 }
 /** La scultura aperta in questa finestra: il tavolo la ricorda per la prossima volta. */
 export const sculturaDelTavolo = () => tavolo.scultura
@@ -159,5 +159,16 @@ $('#studio').addEventListener('click', async (e) => {
 $('#bStudio').addEventListener('click', async () => { const r = await chiama(() => window.scultura.cartellaStudio()); if (r) void sfoglia() })
 $('#bAggiornaStudio').addEventListener('click', () => void sfoglia())
 
-/** All'apertura della finestra: tavolo e modelli studio. */
-export async function avviaTavolo () { await sfoglia(); await aggiorna(true) }
+// ---------- gli altri tavoli: si riaprono dalla tendina (ogni tavolo nella sua finestra)
+async function elencaTavoli () {
+  const tt = await azione<{ codice: string; modelli: string[] }[]>('tavolo.riassunto'); if (!tt) return
+  $('#tavoli').innerHTML = tt.map((t) => `<option value="${esc(t.codice)}" ${t.codice === TAVOLO ? 'selected' : ''}>${esc(t.codice)}${t.modelli.length ? ' · ' + esc(t.modelli.slice(0, 3).join(', ')) + (t.modelli.length > 3 ? '…' : '') : ' · vuoto'}</option>`).join('')
+}
+$('#tavoli').addEventListener('focus', () => void elencaTavoli())
+$('#tavoli').addEventListener('change', (e) => {
+  const t = (e.target as HTMLSelectElement).value; (e.target as HTMLSelectElement).value = TAVOLO
+  if (t !== TAVOLO) void chiama(() => window.scultura.apriTavolo(t))
+})
+
+/** All'apertura della finestra: tavolo, altri tavoli e modelli studio. */
+export async function avviaTavolo () { await elencaTavoli(); await sfoglia(); await aggiorna(true) }

@@ -9,5 +9,6 @@ contextBridge.exposeInMainWorld('scultura', {
   importa: (tavolo: string) => ipcRenderer.invoke('scultura:importa', tavolo),
   cartellaStudio: () => ipcRenderer.invoke('scultura:cartella-studio'),
   nuovaFinestra: () => ipcRenderer.invoke('scultura:finestra'),
+  apriTavolo: (t: string) => ipcRenderer.invoke('scultura:apri-tavolo', t),
   suEvento: (f: (x: unknown) => void) => { ipcRenderer.on('scultura:evento', (_e, x) => f(x)) },
 })

@@ -18,6 +18,8 @@ export interface PortaScultura {
   cartellaStudio(): Promise<Risposta<string[] | null>>
   /** apre un'altra finestra del banco, col suo tavolo (come una scheda nuova del browser) */
   nuovaFinestra(): Promise<Risposta<string>>
+  /** apre (o porta davanti) la finestra di un tavolo che c'è già */
+  apriTavolo(tavolo: string): Promise<Risposta<string>>
   /** ciò che arriva dal programma senza che la pagina lo chieda (lavoro di Claude dalla porta) */
   suEvento(f: (x: EventoPagina) => void): void
 }

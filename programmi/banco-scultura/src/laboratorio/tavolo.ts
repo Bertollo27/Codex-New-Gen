@@ -40,6 +40,18 @@ export function tavoli (ctx: Contesto): string[] {
   const d = join(ctx.dati, 'tavoli')
   return existsSync(d) ? readdirSync(d).map((f) => f.replace(/\.json$/, '')).filter((c) => CODICE_TAVOLO.test(c)).sort() : []
 }
+/** L'ultimo tavolo usato (la finestra che ha avuto il fuoco per ultima): all'avvio si riapre quello. */
+const fileUltimo = (ctx: Contesto) => join(ctx.dati, 'tavoli', 'ultimo.json')
+export function ricordaUltimo (ctx: Contesto, tav: unknown) { scriviJson(fileUltimo(ctx), { tavolo: codiceTavolo(tav) }) }
+export function ultimo (ctx: Contesto): string | undefined {
+  const tt = tavoli(ctx)
+  if (existsSync(fileUltimo(ctx))) { try { const t = JSON.parse(readFileSync(fileUltimo(ctx), 'utf8'))?.tavolo; if (tt.includes(t)) return t } catch { /* ricordo rotto: il più recente */ } }
+  return tt[tt.length - 1]
+}
+/** I tavoli con quanto basta per sceglierli: quanti modelli e i loro nomi. */
+export function riassunto (ctx: Contesto) {
+  return tavoli(ctx).map((c) => { const t = leggi(ctx, c); return { codice: c, modelli: t.modelli.map((m) => m.nome) } })
+}
 /** Un tavolo nuovo e vuoto (una finestra nuova). */
 export function nuovo (ctx: Contesto): Tavolo {
   const c = `TAV-${String(Math.max(0, ...tavoli(ctx).map((x) => Number(x.slice(4)))) + 1).padStart(4, '0')}`
