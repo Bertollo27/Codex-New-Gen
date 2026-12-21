@@ -5,12 +5,17 @@ import { app, BrowserWindow, dialog, ipcMain } from 'electron'
 import { readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { catena, leggi } from '../../../comune/src/fascicolo.ts'
-import { rispondi as rispondiComune, type Risposta } from '../../../comune/src/risposta.ts'
+import { rispondi as rispondiComune, rispondiAsync, type Risposta } from '../../../comune/src/risposta.ts'
 import { contesto } from '../archivio/archivio.ts'
 import { esegui } from '../archivio/azioni.ts'
 import { ErroreComune, INTERNO } from '../archivio/errori.ts'
 import { FORMATI, fileModello, incamera } from '../archivio/libreria.ts'
 import type { ModelloAperto } from '../forme/pagina.ts'
+import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
+import { chiudiOfficina, lavora } from './officina.ts'
+import { registraSchema, servi } from './protocollo.ts'
+
+registraSchema()
 
 const ctx = contesto(process.env.BANCO_DATI || join(app.getPath('documents'), 'Banco di Dissezione'))
 const MODELLI = [{ name: 'Modelli 3D', extensions: FORMATI }]
@@ -52,14 +57,23 @@ ipcMain.handle('banco:scegli-analisi', async (e, codice: unknown) => {
   })
 })
 
+// SCHELETRO DALLE FOTO: l'officina fa le foto e riconosce le pose, il programma triangola e salva nel fascicolo.
+ipcMain.handle('banco:scheletro-foto', (_e, codice: unknown, base: unknown) => rispondiAsync(async () => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  if (base != null && (typeof base !== 'number' || !Number.isFinite(base))) throw new ErroreComune('Angolo di partenza non valido', 'BC-0001')
+  const f = fileModello(ctx, codice), nome = basename(f)
+  const foto = await lavora('foto-scheletro', { nome, byte: readFileSync(f), base: base ?? null })
+  return { ...salvaScheletroFoto(ctx, { codice, nome, foto }), catena: catena(ctx, codice) }
+}, INTERNO))
+
 function finestra () {
   const w = new BrowserWindow({
     width: 1500, height: 900, backgroundColor: '#15171c', title: 'Banco di Dissezione',
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
   w.removeMenu()
-  void w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'))
+  void w.loadURL('banco://app/pagina/index.html')
 }
 
-app.whenReady().then(finestra)
-app.on('window-all-closed', () => app.quit())
+app.whenReady().then(() => { servi(import.meta.dirname); finestra() })
+app.on('window-all-closed', () => { chiudiOfficina(); app.quit() })

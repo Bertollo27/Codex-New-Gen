@@ -2,6 +2,7 @@
 // Le voci importate prendono la versione di calcolo «cantiere»: valgono finché la voce non ha una versione definitiva.
 import type { Analisi } from '../../../comune/src/forme.ts'
 import { catena, leggi, leggiVoce, salva, type Contesto } from '../../../comune/src/fascicolo.ts'
+import { improntaDati } from '../../../comune/src/firme.ts'
 import { ErroreComune } from './errori.ts'
 
 /** Chiave del file .banco.json → voce del fascicolo. L'ordine conta: chi dipende da altri viene dopo. */
@@ -14,13 +15,14 @@ export const chiaveDi = (nome: string) => (nome || 'modello').toLowerCase().repl
 export function importa (ctx: Contesto, d: { codice: string; json: Record<string, unknown> }): { importate: string[]; saltate: string[] } {
   const j = d.json
   if (j?.formato !== 'banco-analisi/1') throw new ErroreComune('Il file non è un .banco.json del Banco (banco-analisi/1)', 'BD-0009')
-  leggi(ctx, d.codice)
+  const x = leggi(ctx, d.codice)
   const importate: string[] = [], saltate: string[] = []
   for (const [chiave, voce] of DAL_CANTIERE) {
     const v = j[chiave]
     if (v == null) continue
     const st = catena(ctx, d.codice).find((s) => s.voce === voce)
-    if (st?.stato === 'fatto') { saltate.push(voce); continue }   // il definitivo non si sovrascrive col cantiere
+    // il definitivo non si sovrascrive col cantiere, e lo stesso dato non si importa due volte
+    if (st?.stato === 'fatto' || x.voci[voce]?.contenuto === improntaDati(v)) { saltate.push(voce); continue }
     salva(ctx, { codice: d.codice, voce, versione: VERSIONE_CANTIERE, parametri: { da: 'cantiere', file_quando: j.quando ?? null }, dati: v })
     importate.push(voce)
   }

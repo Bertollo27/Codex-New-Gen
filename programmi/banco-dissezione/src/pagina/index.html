@@ -16,7 +16,15 @@
   </header>
   <aside id="sinistra"><h2>Libreria</h2><ul id="elenco"></ul></aside>
   <main id="vista"></main>
-  <aside id="destra"><h2>Catena</h2><ol id="catena"></ol></aside>
+  <aside id="destra">
+    <h2>Scheletro</h2>
+    <div class="comandi">
+      <button id="bScheletro" type="button" disabled title="Foto del modello da 9 angoli, pose riconosciute in ogni foto, punti 3D dall'incrocio delle viste">🎥 Scheletro dalle foto</button>
+      <button id="bPartiQui" type="button" disabled title="Come sopra, ma il davanti è la vista che hai adesso: gira il modello di fronte e premi">📷 Parti da qui</button>
+    </div>
+    <p id="infoScheletro" class="tenue"></p>
+    <h2>Catena</h2><ol id="catena"></ol>
+  </aside>
   <div id="avviso" role="status" hidden></div>
   <div id="attesa" hidden>Apro il modello…</div>
   <script type="module" src="pagina.js"></script>

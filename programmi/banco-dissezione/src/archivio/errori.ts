@@ -7,6 +7,8 @@ export const CODICI_BANCO = {
   'BD-0009': 'File del Banco nel browser non riconosciuto (formato diverso da banco-analisi/1)',
   'BD-0011': 'Errore interno del programma, non previsto (finisce anche nel registro della console)',
   'BD-0013': 'File del modello illeggibile',
+  'BD-0016': "L'officina (foto e riconoscitore delle pose) non si apre, si è fermata o non ha finito in tempo",
+  'BD-0017': 'Nelle foto non si trova una figura umana in piedi',
 } as const
 
 export type CodiceBanco = keyof typeof CODICI_BANCO

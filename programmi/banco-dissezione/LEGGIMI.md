@@ -36,7 +36,9 @@ copiano qui. Si apre il mestiere che serve (`rifinisci` per ogni pezzo che arriv
 
 ## Prove
 
-Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck` (provano anche la base comune). `npm run avvia` apre la
+Dalla cartella `programmi/banco-dissezione`: `npm ci`, poi `npm test` e `npm run typecheck` (provano anche la base comune).
+`npm run risorse` scarica alla fonte i file grandi (modello delle pose, `risorse.json`, impronta controllata);
+`prove/scheletro-vero.cjs` prova lo scheletro su un modello vero contro uno scheletro di riferimento. `npm run avvia` apre la
 finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella della variabile `BANCO_DATI`).
 
 ## Cosa c'è
@@ -47,4 +49,4 @@ finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella dell
 | Libreria dei modelli (incamerare, restituisci) | rifinito, prove verdi | `../comune/src/libreria.ts` + `src/archivio/libreria.ts`, `specifiche/002-libreria.md` |
 | Finestra (Electron): libreria, vista 3D ad argilla, catena | prima versione | `src/programma/`, `src/pagina/` |
 | Installatore .exe | da fare | `npm run installatore` (su Windows) |
-| Scheletro dalle foto | da fare (primo pezzo validato) | |
+| Scheletro dalle foto (officina con foto e MediaPipe, triangolazione) | rifinito, prove verdi; Harley 5,2 cm di media | `src/officina/`, `src/scheletro/`, `specifiche/003-scheletro-foto.md`, `schede/scheletro-foto.md` |

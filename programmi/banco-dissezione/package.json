@@ -1,6 +1,6 @@
 {
   "name": "banco-dissezione",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Banco di Dissezione: smonta i modelli 3D esterni in pezzi, strati e materiali. Programma a sé per Windows.",
   "type": "module",
@@ -10,22 +10,22 @@
   "scripts": {
     "test": "node --test test/*.test.ts ../comune/test/*.test.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "costruisci": "node costruisci.mjs",
-    "avvia": "node costruisci.mjs && electron .",
-    "installatore": "node costruisci.mjs && electron-builder --win nsis"
+    "costruisci": "node scarica-risorse.mjs && node costruisci.mjs",
+    "avvia": "node scarica-risorse.mjs && node costruisci.mjs && electron .",
+    "installatore": "node scarica-risorse.mjs && node costruisci.mjs && electron-builder --win nsis",
+    "risorse": "node scarica-risorse.mjs"
   },
   "devDependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@types/node": "22.19.3",
     "@types/three": "0.181.0",
     "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
+    "three": "0.181.2",
     "typescript": "5.9.3"
   },
   "main": "dist/principale.js",
-  "dependencies": {
-    "three": "0.181.2"
-  },
   "build": {
     "appId": "it.codexnewgen.banco",
     "productName": "Banco di Dissezione",

@@ -1,6 +1,7 @@
 // FORME fra pagina e programma: ogni risposta è un risultato o un errore col suo codice (forma comune).
 import type { Risposta } from '../../../comune/src/risposta.ts'
-import type { Fascicolo, StatoCatena } from './fascicolo.ts'
+import type { Fascicolo, StatoCatena, VoceSalvata } from './fascicolo.ts'
+import type { ScheletroFoto } from '../scheletro/forme.ts'
 
 export type { Risposta }
 
@@ -20,4 +21,6 @@ export interface PortaBanco {
   scegliModello(): Promise<Risposta<ModelloAperto | null>>
   riapri(codice: string): Promise<Risposta<ModelloAperto>>
   scegliAnalisi(codice: string): Promise<Risposta<{ importate: string[]; saltate: string[] } | null>>
+  /** foto del modello attorno al davanti (base = angolo della tua vista, o null per sceglierlo da sé) e scheletro salvato */
+  scheletroFoto(codice: string, base?: number): Promise<Risposta<{ scheletro: ScheletroFoto; voce: VoceSalvata; catena: StatoCatena[] }>>
 }
