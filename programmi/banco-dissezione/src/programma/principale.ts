@@ -2,6 +2,8 @@
 // pagina solo con le azioni per nome. Il file del modello lo porta lui nella libreria (incamera) e lo legge da lì:
 // la pagina riceve i byte già letti, così non tocca mai il disco.
 import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
+import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { catena, leggi } from '../../../comune/src/fascicolo.ts'
@@ -21,6 +23,7 @@ import { registraSchema, servi } from './protocollo.ts'
 registraSchema()
 
 const ctx = contesto(cartellaDati(process.env.BANCO_DATI, app.getPath('userData'), app.getPath('documents')))
+const ICONA = join(import.meta.dirname, 'icona.png')
 const MODELLI = [{ name: 'Modelli 3D', extensions: FORMATI }]
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice. Nessun errore si perde. */
@@ -105,7 +108,7 @@ ipcMain.handle('banco:scansione', (_e, codice: unknown, nfacce: unknown, avvia: 
 
 function finestra () {
   const w = new BrowserWindow({
-    width: 1500, height: 900, backgroundColor: '#15171c', title: 'Banco di Dissezione',
+    width: 1500, height: 900, backgroundColor: '#15171c', title: 'Banco di Dissezione', icon: ICONA,
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
   // l'officina è una finestra nascosta: chiusa quella del Banco si chiude tutto (pc2 21/12: restava acceso di nascosto)
@@ -114,5 +117,9 @@ function finestra () {
   void w.loadURL('banco://app/pagina/index.html')
 }
 
-app.whenReady().then(() => { servi(import.meta.dirname); finestra() })
+// all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12), poi la finestra
+app.whenReady().then(async () => {
+  if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di Dissezione', COLORI_BANCHI['banco-dissezione'], ICONA)) return
+  servi(import.meta.dirname); finestra()
+})
 app.on('window-all-closed', () => { chiudiOfficina(); app.quit() })
