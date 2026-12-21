@@ -25,6 +25,8 @@ import { costruisciLivelli } from './livelli.ts'
 import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
+import { catenaNelSolco } from '../colore/solco.ts'
+import { salda } from '../colore/superficie.ts'
 
 declare global { interface Window { banco: PortaBanco } }
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -269,7 +271,15 @@ async function rileggiColore (c: StatoCatena[]) {
     const chiave = q ? 'scansione:' + q.contenuto.slice(0, 16) : ''
     if (q && codice === aperto && !colore.applicata(chiave)) {
       if (q.dati.facce !== vista.triangoli.length / 9) avvisa(`La scansione a pezzi è per un modello di ${q.dati.facce} triangoli: questo ne ha ${vista.triangoli.length / 9}. Non la uso.`)
-      else { const pz = await conAttesa('Preparo i pezzi della scansione…', () => pezziDaProposta(q.dati)); colore.applica(chiave, pz); avvisa(`Scansione a pezzi: ${pz.length} pezzi da rivedere, zona per zona. Scegli una zona sul disegno.`, true) }
+      else {
+        // TAGLIO NEL SOLCO a catena (specifica 022): i pezzi si ritagliano lungo i solchi; i tagli incerti «da guardare»
+        const pz = await conAttesa('Taglio i pezzi lungo i solchi…', () => {
+          try { const c = catenaNelSolco(salda(vista.triangoli), q.dati); return pezziDaProposta(c.proposta, 60, c.dubbi) } catch { return pezziDaProposta(q.dati) }
+        })
+        colore.applica(chiave, pz)
+        const dubbi = pz.filter((z) => z.nome.endsWith('da guardare')).length
+        avvisa(`Scansione a pezzi: ${pz.length} pezzi da rivedere${dubbi ? `, ${dubbi} da guardare per primi` : ''}. Scegli una zona sul disegno.`, true)
+      }
     }
   }
   if (fase === 'colore') await conAttesa('Leggo i colori del modello…', () => colore.entra())
