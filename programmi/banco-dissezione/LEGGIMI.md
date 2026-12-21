@@ -71,3 +71,4 @@ finestra; i dati vanno nella cartella scritta in `impostazioni.json` della carte
 | Modello a livelli per la libreria (`<nome>.livelli.glb`); scheletro che non si blocca; storico generico | prove verdi | `src/pagina/livelli.ts`, `src/archivio/livelli.ts`, `../comune/src/storico.ts` |
 | Aggiornamento all'apertura dall'icona; icona dei banchi (rosso) | prove verdi | `../comune/src/aggiorna.ts`, `../comune/src/icona.ts`, `src/programma/principale.ts` |
 | Taglio nel solco a catena dopo la scansione, pezzi incerti «da guardare»; correzione a due pennellate (✂ Vicino, ✂ Nel solco) | prove verdi | `src/colore/solco.ts`, `specifiche/022-taglio-nel-solco.md`, `prove/taglio-solco/` |
+| Misure dei pezzi per osso rispetto ai corpi della base 0 (pezzi-misure/1) | prove verdi | `src/misure/`, `corpi/misure-base0.json`, `specifiche/023-misure-dei-pezzi.md` |

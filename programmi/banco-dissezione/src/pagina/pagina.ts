@@ -26,6 +26,7 @@ import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
 import { catenaNelSolco } from '../colore/solco.ts'
+import { misurePezzi, type CorpoRiferimento, type PezzoDaMisurare, type Xyz } from '../misure/misure.ts'
 import { salda } from '../colore/superficie.ts'
 
 declare global { interface Window { banco: PortaBanco } }
@@ -123,6 +124,21 @@ async function salvaLivelli () {
     const r = await chiama(() => window.banco.azione<{ percorso: string }>('banco.livelli', { codice, byte, pezzi: n }), 'Salvo il modello a livelli…')
     if (r) avvisa(`Modello a livelli salvato accanto all'originale (${n} pezzi): ${r.percorso}`, true)
   } catch (e) { avvisa(`Il modello a livelli non si è salvato: ${(e as Error).message}`) }
+  await salvaMisure(codice, pezzi)
+}
+
+/** MISURE DEI PEZZI (specifica 023): osso per osso rispetto ai corpi della base 0; servono lo scheletro e i pezzi divisi. */
+let corpiBase0: CorpoRiferimento[] | null = null
+async function salvaMisure (codice: string, pezzi: PezzoDaMisurare[]) {
+  const sk = pannello.scheletro; if (!sk || codice !== aperto) return
+  try {
+    corpiBase0 ??= ((await (await fetch('corpi/misure-base0.json')).json()) as { corpi: CorpoRiferimento[] }).corpi
+    const punti = Object.fromEntries(Object.entries(sk.punti).map(([k, p]) => [k, p.xyz])) as Record<string, Xyz>
+    const m = misurePezzi(vista.triangoli, pezzi, punti, corpiBase0)
+    if (codice !== aperto) return
+    const r = await chiama(() => window.banco.azione('banco.misure', { codice, misure: m }), 'Salvo le misure dei pezzi…')
+    if (r && m.riferimento[0]) avvisa(`Misure dei pezzi salvate: il corpo di riferimento più vicino è «${m.riferimento[0].nome.replace('_', ' ')}».`, true)
+  } catch (e) { avvisa(`Le misure dei pezzi non si sono salvate: ${(e as Error).message}`) }
 }
 colore.suCorpi = () => { if (fase === 'colore') { disegno.zone = colore.corpi(); disegno.aggiorna(pannello.scheletro, null) } }
 disegno.suZona = (c) => {
