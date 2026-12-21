@@ -13,7 +13,7 @@ import { FORMATI, fileModello, incamera } from '../archivio/libreria.ts'
 import type { ModelloAperto } from '../forme/pagina.ts'
 import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
 import { portaRiferimento } from '../bambola/riferimenti.ts'
-import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, esitoCompleta, pelleVestito } from '../riconoscitore/lavoro.ts'
+import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, esitoCompleta, pelleVestito, scansione } from '../riconoscitore/lavoro.ts'
 import { cartellaDati } from './cartella-dati.ts'
 import { chiudiOfficina, lavora } from './officina.ts'
 import { registraSchema, servi } from './protocollo.ts'
@@ -96,6 +96,12 @@ ipcMain.handle('banco:completa-esito', (_e, codice: unknown, lavoro: unknown) =>
   if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
   return esitoCompleta(ctx, { codice, lavoro })
 }))
+
+// 🔍 SCANSIONE A PEZZI: il riconoscitore legge il modello dalla libreria e propone i pezzi; la pagina ripassa.
+ipcMain.handle('banco:scansione', (_e, codice: unknown, nfacce: unknown, avvia: unknown) => rispondiAsync(async () => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  return scansione(ctx, { codice, modello: fileModello(ctx, codice), nfacce, avvia: avvia === true })
+}, INTERNO))
 
 function finestra () {
   const w = new BrowserWindow({

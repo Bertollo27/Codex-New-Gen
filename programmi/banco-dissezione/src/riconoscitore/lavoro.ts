@@ -2,12 +2,14 @@
 // le foto del modello nel suo fascicolo (riconoscitore/_zone/<codice>/, info.json per ultimo), chiede il lavoro e,
 // quando il riconoscitore ha scritto la risposta (riconoscitore/<codice>.banco.json, voce «zone» zone/1), la controlla
 // e la salva nel fascicolo come voce «zone». Solo Node: si prova con un riconoscitore finto.
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { cartella, catena, salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { StatoCatena, VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
 import type { ZoneRiconoscitore } from '../colore/riconoscitore.ts'
+import { propostaValida } from '../colore/proposta.ts'
+import { importaProposta } from '../archivio/ponte.ts'
 
 /** Gli angoli delle foto (come il cantiere: 8 attorno) e il lato in pixel. */
 export const ANGOLI_ZONE = [0, 45, 90, 135, 180, 225, 270, 315]
@@ -144,4 +146,57 @@ export function esitoCompleta (ctx: Contesto, d: { codice: string; lavoro: unkno
   if (cop.length !== n) throw new ErroreComune(`Risposta del riconoscitore: copertura per ${cop.length} triangoli invece di ${n}`, 'BD-0019')
   for (let i = 0; i < cop.length; i++) if (cop[i] > 100 && cop[i] !== 255) throw new ErroreComune(`Risposta del riconoscitore: copertura ${cop[i]} al triangolo ${i}`, 'BD-0019')
   return { copertura: cop.toString('base64') }
+}
+
+// 🔍 SCANSIONE A PEZZI (lavoro scansione/1 del riconoscitore, Nico 21/12 06:45: «scansionato a pezzi l'intero modello»).
+// Il Banco scrive solo info.json (il riconoscitore legge da sé il .glb nella libreria, nell'ordine dei triangoli del
+// Banco) in una cartella nuova; il riconoscitore risponde nella stessa cartella con <codice>.pezzi_proposta.json e, per
+// ultimo, fatto.json. La proposta entra nella voce «pezzi_proposta». Un lavoro lasciato a metà (riconoscitore spento)
+// resta lì: il riconoscitore lo prende da solo quando si accende, il Banco non ne chiede un altro per 30 minuti.
+export const cartellaScansioni = (ctx: Contesto, codice: string) => join(cartellaRic(ctx, codice), '_scansione')
+export const ATTESA_SCANSIONE = 30 * 60_000
+
+export type StatoScansione = { stato: 'fatto' | 'in corso' | 'ferma'; catena: StatoCatena[]; lavoro?: string; nota?: string }
+
+/** L'ultimo lavoro di scansione del modello (la cartella più nuova), o null. */
+function ultimaScansione (ctx: Contesto, codice: string): { lavoro: string; dir: string; ms: number } | null {
+  const base = cartellaScansioni(ctx, codice)
+  if (!existsSync(base)) return null
+  const re = new RegExp(`^${codice}-(\\d{10,16})$`)
+  let meglio: { lavoro: string; dir: string; ms: number } | null = null
+  for (const n of readdirSync(base)) { const m = re.exec(n); if (m && (!meglio || +m[1] > meglio.ms)) meglio = { lavoro: n, dir: join(base, n), ms: +m[1] } }
+  return meglio
+}
+
+/**
+ * Un passo della scansione: voce già nel fascicolo → fatto; risposta arrivata → si controlla e si salva; lavoro in
+ * corso → in corso; se no (e «avvia») si scrive il lavoro e lo si chiede. Un riconoscitore spento non blocca: il lavoro
+ * aspetta nella cartella. Un errore del riconoscitore ferma la scansione col suo testo (si riprova con «avvia»).
+ */
+export async function scansione (ctx: Contesto, d: { codice: string; modello: string; nfacce: unknown; avvia: boolean; adesso?: number }): Promise<StatoScansione> {
+  const fine = (stato: StatoScansione['stato'], extra: Partial<StatoScansione> = {}): StatoScansione => ({ stato, catena: catena(ctx, d.codice), ...extra })
+  if (!Number.isInteger(d.nfacce) || (d.nfacce as number) < 1 || (d.nfacce as number) > 2e7) throw new ErroreComune('Scansione: numero di triangoli non valido', 'BC-0001')
+  const n = d.nfacce as number, adesso = d.adesso ?? Date.now()
+  if (catena(ctx, d.codice).find((s) => s.voce === 'pezzi_proposta')?.stato !== 'manca' && !d.avvia) return fine('fatto')
+  const u = ultimaScansione(ctx, d.codice)
+  if (u) {
+    let fatto: { errore?: unknown } | null = null
+    try { fatto = JSON.parse(readFileSync(join(u.dir, 'fatto.json'), 'utf8')) } catch { /* non ancora */ }
+    if (fatto && !fatto.errore) {
+      let p: unknown
+      try { p = JSON.parse(readFileSync(join(u.dir, `${d.codice}.pezzi_proposta.json`), 'utf8')) } catch { throw new ErroreComune('Risposta del riconoscitore: manca la proposta dei pezzi', 'BD-0019') }
+      const q = propostaValida(p)
+      if (q.facce !== n) throw new ErroreComune(`Risposta del riconoscitore: proposta per ${q.facce} triangoli, il modello ne ha ${n}`, 'BD-0019')
+      const r = importaProposta(ctx, { codice: d.codice, json: q as unknown as Record<string, unknown> })
+      if (r.importate.length || !d.avvia) return fine('fatto', { lavoro: u.lavoro })
+    } else if (fatto?.errore && !d.avvia) return fine('ferma', { lavoro: u.lavoro, nota: `il riconoscitore non è riuscito: ${String(fatto.errore).slice(0, 300)}` })
+    else if (!fatto && adesso - u.ms < ATTESA_SCANSIONE) return fine('in corso', { lavoro: u.lavoro, nota: 'il riconoscitore lavora' })
+  }
+  if (!d.avvia) return fine(u ? 'ferma' : 'in corso', u ? { lavoro: u.lavoro, nota: 'il riconoscitore non ha risposto in 30 minuti' } : {})
+  const lavoro = `${d.codice}-${adesso}`, dir = join(cartellaScansioni(ctx, d.codice), lavoro)
+  mkdirSync(dir, { recursive: true })
+  const info = { tipo: 'scansione', formato: 'scansione/1', chiave: d.codice, modello: d.modello, nfacce: n }
+  writeFileSync(join(dir, 'info.json.tmp'), JSON.stringify(info)); renameSync(join(dir, 'info.json.tmp'), join(dir, 'info.json'))
+  try { await chiediLavoro(dir) } catch { return fine('in corso', { lavoro, nota: 'il riconoscitore non risponde: il lavoro aspetta che si accenda' }) }
+  return fine('in corso', { lavoro, nota: 'il riconoscitore lavora' })
 }

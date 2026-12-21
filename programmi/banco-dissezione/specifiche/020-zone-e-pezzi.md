@@ -31,7 +31,21 @@ l'intero modello»). Formato della scansione concordato col thread dello studio 
 - Prova nella finestra (`prove/zone-finestra.cjs`) sull'orco con una scansione finta: 7 zone da rivedere sul disegno; il
   busto mostra i suoi 2 pezzi; pennello + «⤵» sposta i triangoli; gruppo, tag e conferma restano dopo la riapertura.
 
+## Aggiunta 0.4.1: la scansione parte da sola
+
+- All'apertura di un modello senza la voce «pezzi_proposta» il Banco scrive il lavoro **scansione/1** del riconoscitore
+  (concordato col thread del riconoscitore il 21/12): cartella nuova `riconoscitore/_scansione/<codice>-<ms>/` nel
+  fascicolo con `info.json` per ultimo (`tipo`, `formato`, `chiave`, `modello` = percorso del file nella libreria,
+  `nfacce`) e lo chiede a `/lavoro`. Il riconoscitore legge da sé il .glb nell'ordine dei triangoli del Banco e risponde
+  nella stessa cartella con `<codice>.pezzi_proposta.json` e, per ultimo, `fatto.json` (o `{errore}`).
+- La pagina ripassa ogni 10 s per 30 minuti, con lo stato nel riquadro della revisione («Intanto puoi lavorare»):
+  il master non aspetta. Arrivata, la proposta si controlla (forma e numero di triangoli) ed entra nella voce.
+- Riconoscitore spento: il lavoro resta nella cartella (lo prende quando si accende) e per 30 minuti non se ne chiede un
+  altro. Errore del riconoscitore: la scansione si ferma col suo testo e «↻ Riprova la scansione».
+- «↻ Rifai la scansione» chiede un lavoro nuovo anche se la voce c'è già; la stessa proposta non si applica due volte.
+- Prove: `test/scansione.test.ts` (giro completo, spento, errore, lunghezza sbagliata) e `prove/scansione-finestra.cjs`
+  (riconoscitore finto: 14 pezzi da rivedere senza toccare niente).
+
 ## Fuori (prossime consegne)
 
-- La scansione che parte da sola sul pc2 (lavoro nuovo del riconoscitore, da concordare).
 - Superfici col foglio aspirato, verifica e approvazione; Riepilogo spezzato con le schede.
