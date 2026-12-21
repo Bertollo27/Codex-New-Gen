@@ -5,7 +5,11 @@ import type { Fascicolo, StatoCatena, StatoVoce, Voce } from './forme.ts'
 import { firmaVoce } from './firme.ts'
 
 export interface DefVoce { nome: string; dopo: Voce[]; cancello?: string; versione?: string }
-export interface DefCatena { approvazioni: Record<string, { nome: string; approva: Voce }>; voci: Record<Voce, DefVoce> }
+export interface DefCatena {
+  approvazioni: Record<string, { nome: string; approva: Voce }>; voci: Record<Voce, DefVoce>
+  /** versioni dei dati portati da fuori (es. «cantiere») che valgono come fatte finché non arriva il calcolo vero */
+  ponte?: string[]
+}
 
 /** Le voci in un ordine in cui ognuna viene dopo quelle da cui dipende. */
 export function ordine (c: DefCatena): Voce[] {
@@ -36,7 +40,7 @@ export function statoCatena (f: Fascicolo, c: DefCatena): StatoCatena[] {
     if (d.cancello && !approvata(f, c, d.cancello, stati)) { stato = 'cancello'; nota = 'serve: ' + c.approvazioni[d.cancello].nome }
     else if (!s) { stato = 'manca' }
     else if (firmaVoce({ voce: v, versione: s.versione, parametri: s.parametri, ingressi: s.ingressi, contenuto: s.contenuto }) !== s.firma) { stato = 'da rifare'; nota = 'firma che non torna' }
-    else if (d.versione && s.versione !== d.versione) { stato = 'da rifare'; nota = `calcolo aggiornato (${s.versione} → ${d.versione})` }
+    else if (d.versione && s.versione !== d.versione && !c.ponte?.includes(s.versione)) { stato = 'da rifare'; nota = `calcolo aggiornato (${s.versione} → ${d.versione})` }
     else {
       const cambiato = d.dopo.find((p) => stati.get(p) !== 'fatto' || f.voci[p]?.firma !== s.ingressi[p])
       if (cambiato) { stato = 'da rifare'; nota = `è cambiato: ${c.voci[cambiato].nome}` }

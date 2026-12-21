@@ -146,7 +146,15 @@ spezzato.suCatena = pannello.suCatena
 // la bambola appena scelta cambia la catena: si ridisegna (pc2 21/12: restava «manca» finché non si riapriva)
 bambola.suLetta = () => { if (aperto) void chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice: aperto! })).then((c) => { if (c) { disegnaCatena(c); void spezzato.aggiorna(aperto, c); void stratiModello.aggiorna(aperto, c); void pelle.aggiorna(aperto, c) } }) }
 pannello.suPunti = (p) => { bambola.posa(p); disegno.aggiorna(pannello.scheletro, pannello.nomeScelto) }
-pannello.suScelto = (k) => disegno.aggiorna(pannello.scheletro, k)
+pannello.suScelto = (k) => { disegno.aggiorna(pannello.scheletro, k); mostraPuntoInCorso() }
+/** Il nome del punto scelto, grande e centrato in alto sulla vista, mentre si piazzano i punti (Nico 21/12 16:28). */
+function mostraPuntoInCorso () {
+  const b = $('puntoInCorso'), k = fase === 'punti' && pannello.attivo ? pannello.nomeScelto : null
+  b.hidden = !k; if (!k) return
+  const manca = pannello.sceltoMancante; b.classList.toggle('manca', manca)
+  const t = document.createElement('small'); t.textContent = manca ? 'manca: clicca sul modello dove va' : 'clicca sul modello per piazzarlo · trascina la maniglia · C al centro'
+  b.replaceChildren(document.createTextNode(NOMI[k] ?? k), t)
+}
 
 // IL DISEGNO DI RIFERIMENTO guida lo scheletro: scegli il punto sul disegno, piazzalo col clic sul modello
 disegno.suPunto = (k) => {
@@ -213,6 +221,7 @@ async function apriFase (f: Fase) {
   disegno.conPunti = f === 'punti'; disegno.zone = f === 'colore' ? colore.corpi() : null; disegno.aggiorna(pannello.scheletro, null)
   stratiModello.attivo = f === 'strati'; pelle.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
+  mostraPuntoInCorso()
   if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.addEventListener('click', () => void apriFase(b.dataset.fase as Fase))
@@ -297,7 +306,7 @@ $('bPartiQui').addEventListener('click', () => void scheletroFoto(vista.angolo()
 // di prima non coprono i punti nuovi. Mentre si segna lo scheletro e i suoi tasti tacciono.
 const segna = new SegnaAMano(vista, $)
 segna.riposo = () => bambola.riferimento()
-segna.suStato = (a) => { pannello.attivo = !a && fase === 'punti'; vista.scheletroVisibile = !a && fase === 'punti'; if (a) pannello.scegli(null) }
+segna.suStato = (a) => { pannello.attivo = !a && fase === 'punti'; vista.scheletroVisibile = !a && fase === 'punti'; if (a) pannello.scegli(null); mostraPuntoInCorso() }
 segna.suFine = async (punti, base, rif) => {
   if (!aperto) return
   const codice = aperto, nome = $('titolo').textContent?.split(' · ')[0] ?? ''
