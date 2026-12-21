@@ -7,7 +7,11 @@ import { aggiungiRiga, leggiJson, scriviJson } from '../../../comune/src/disco.t
 import type { Autore, Messaggio, Ricetta, Scultura, Tratto, Versione } from '../forme/ricetta.ts'
 import { ErroreComune } from './errori.ts'
 
-export interface Contesto { dati: string; libreria?: string; adesso?: () => string }
+export interface Contesto {
+  dati: string; libreria?: string; adesso?: () => string
+  /** Il convertitore verso il nostro .glb (Blender); senza, si aprono solo i formati che la pagina legge da sola. */
+  converti?: (origine: string, destinazione: string) => Promise<void>
+}
 export const CODICE_SCULTURA = /^SCU-\d{4}$/
 export const ora = (ctx: Contesto) => ctx.adesso?.() ?? new Date().toISOString()
 

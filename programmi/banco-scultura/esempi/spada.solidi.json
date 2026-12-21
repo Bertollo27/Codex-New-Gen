@@ -1,0 +1,22 @@
+{
+ "formato": "solidi/1",
+ "nome": "Spada di prova",
+ "pezzi": [
+  { "nome": "Lama", "forma": { "togli": [
+     { "estrusione": { "profilo": [[-0.02, 0], [0, -0.003], [0.02, 0], [0, 0.003]], "h": 0.7, "cima": 0.05 }, "ruota": [-90, 0, 0], "sposta": [0, 0.16, 0] },
+     { "cubo": [0.008, 0.45, 0.003], "sposta": [0, 0.40, 0.0035] },
+     { "cubo": [0.008, 0.45, 0.003], "sposta": [0, 0.40, -0.0035] } ] } },
+  { "nome": "Guardia", "forma": { "togli": [
+     { "cubo": [0.18, 0.02, 0.03], "sposta": [0, 0.15, 0] },
+     { "cubo": [0.03, 0.03, 0.06], "ruota": [0, 0, 45], "sposta": [0.1, 0.165, 0] },
+     { "cubo": [0.03, 0.03, 0.06], "ruota": [0, 0, 45], "sposta": [-0.1, 0.165, 0] },
+     { "cilindro": { "h": 0.04, "r": 0.005, "lati": 32 }, "ruota": [90, 0, 0], "sposta": [0.065, 0.15, 0] },
+     { "cilindro": { "h": 0.04, "r": 0.005, "lati": 32 }, "ruota": [90, 0, 0], "sposta": [-0.065, 0.15, 0] } ] } },
+  { "nome": "Impugnatura", "forma": { "unisci": [
+     { "cilindro": { "h": 0.12, "r": 0.014 }, "sposta": [0, 0.08, 0] },
+     { "cilindro": { "h": 0.006, "r": 0.017 }, "sposta": [0, 0.04, 0] },
+     { "cilindro": { "h": 0.006, "r": 0.017 }, "sposta": [0, 0.08, 0] },
+     { "cilindro": { "h": 0.006, "r": 0.017 }, "sposta": [0, 0.12, 0] } ] } },
+  { "nome": "Pomolo", "forma": { "unisci": [ { "sfera": { "r": 0.022 } }, { "cilindro": { "h": 0.01, "r": 0.012, "lati": 32 }, "sposta": [0, 0.02, 0] } ] } }
+ ]
+}

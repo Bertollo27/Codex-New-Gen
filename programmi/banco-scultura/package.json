@@ -1,6 +1,6 @@
 {
   "name": "banco-scultura",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "private": true,
   "description": "Banco di scultura: scolpisce i modelli 3D insieme allo scultore (masse fra attacchi, pennelli, maniglie, chat). Programma a sé per Windows.",
   "type": "module",
@@ -37,7 +37,7 @@
     "win": {
       "target": "nsis",
       "icon": "dist/icona.ico",
-      "signAndEditExecutable": false
+      "signExecutable": false
     },
     "nsis": {
       "oneClick": false,
@@ -45,5 +45,8 @@
       "createDesktopShortcut": true,
       "shortcutName": "Banco di scultura"
     }
+  },
+  "dependencies": {
+    "manifold-3d": "4.0.0"
   }
 }

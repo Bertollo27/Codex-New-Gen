@@ -9,6 +9,9 @@ import { rispondi } from './regole.ts'
 import * as T from './tavolo.ts'
 import * as M from './modelli.ts'
 import * as L from './libreria.ts'
+import * as SO from './solidi.ts'
+import { mkdirSync, writeFileSync, renameSync } from 'node:fs'
+import { join } from 'node:path'
 import { grigliaPer } from '../motore/griglia.ts'
 
 const codice = (d: Dati) => testo(d, 'codice', A.CODICE_SCULTURA)
@@ -36,7 +39,7 @@ function messaggio (d: Dati): Omit<Messaggio, 'id' | 'quando'> {
 
 /** Gli spazi di nomi che la finestra può chiamare (il programma rifiuta gli altri). Ogni azione deve stare in uno di
  *  questi: lo controlla test/porta.test.ts, così un'azione nuova non resta fuori dalla finestra (errore della 0.5.0). */
-export const SPAZI_PAGINA = /^(scultura|tavolo|studio|libreria)\./
+export const SPAZI_PAGINA = /^(scultura|tavolo|studio|libreria|solidi)\./
 export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = {
   'scultura.elenco': (ctx) => A.elenco(ctx),
   'scultura.nuova': (ctx, x) => { const d = oggetto(x, 'scultura.nuova'); const r = K.ricetta(d.ricetta); return A.nuova(ctx, r, typeof d.nome === 'string' && d.nome.trim() ? d.nome.slice(0, 120) : r.nome) },
@@ -102,7 +105,7 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
   'tavolo.leggi': (ctx, x) => T.leggi(ctx, oggetto(x, 'tavolo.leggi').tavolo),
   'tavolo.scultura': (ctx, x) => { const d = oggetto(x, 'tavolo.scultura'); return T.apriScultura(ctx, d.tavolo, d.codice) },
   'tavolo.file': (ctx, x) => { const d = oggetto(x, 'tavolo.file'); return T.fileDelModello(ctx, d.tavolo, d.codice) },
-  'tavolo.metti': (ctx, x) => { const d = oggetto(x, 'tavolo.metti'); return T.metti(ctx, d.tavolo, d.file, d.nome) },
+  'tavolo.metti': async (ctx, x) => { const d = oggetto(x, 'tavolo.metti'); return T.metti(ctx, d.tavolo, d.file, d.nome) },
   'tavolo.cambia': (ctx, x) => { const d = oggetto(x, 'tavolo.cambia'); return T.cambia(ctx, d.tavolo, d.codice, d) },
   'tavolo.togli': (ctx, x) => { const d = oggetto(x, 'tavolo.togli'); return T.togli(ctx, d.tavolo, d.codice) },
   'tavolo.sposta': (ctx, x) => { const d = oggetto(x, 'tavolo.sposta'); return T.sposta(ctx, d.tavolo, d.codice, d.verso) },
@@ -116,9 +119,26 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
   'libreria.anteprima': (ctx, x) => L.leggiAnteprima(ctx, oggetto(x, 'libreria.anteprima').cartella),
   'libreria.salvaAnteprima': (ctx, x) => { const d = oggetto(x, 'libreria.salvaAnteprima'); return L.salvaAnteprima(ctx, d.cartella, d.byte) },
   'libreria.file': (ctx, x) => L.file(ctx, oggetto(x, 'libreria.file').cartella),
-  'libreria.metti': (ctx, x) => {
+  'libreria.metti': async (ctx, x) => {
     const d = oggetto(x, 'libreria.metti'), ff = L.percorsi(ctx, d.cartella)
     return T.metti(ctx, d.tavolo, ff, String(d.cartella).split('/').pop(), d.cartella as string)
+  },
+  // ---------- ricette a solidi (manifold-3d): solidi esatti per armi, armature, oggetti; risposta asincrona
+  /** Solo le misure, senza scrivere niente: per provare una ricetta. */
+  'solidi.prova': async (_ctx, x) => { const r = await SO.costruisci(oggetto(x, 'solidi.prova').ricetta); return SO.misure(r.pezzi, r.ms) },
+  /** Costruisce, scrive nella libreria (originali/<tipo>/<nome>/) il .glb, la ricetta e le misure, e se c'è un tavolo ce lo mette. */
+  'solidi.crea': async (ctx, x) => {
+    const d = oggetto(x, 'solidi.crea'), tipo = d.tipo ?? 'oggetti-e-armi'
+    if (!(SO.TIPI_LIBRERIA as readonly unknown[]).includes(tipo)) throw new ErroreComune('Tipo della libreria non valido', 'BS-0018')
+    const r = await SO.costruisci(d.ricetta), nome = SO.nomeCartella(r.ricetta.nome), rel = `originali/${tipo as string}/${nome}`
+    const c = join(L.radice(ctx), ...rel.split('/')); mkdirSync(c, { recursive: true })
+    const scrivi = (f: string, b: Uint8Array | string) => { const t = join(c, f + '.tmp'); writeFileSync(t, b); renameSync(t, join(c, f)) }
+    scrivi(`${nome}.glb`, SO.glb(r.ricetta.nome, r.pezzi))
+    scrivi(`${nome}.solidi.json`, JSON.stringify(r.ricetta, null, 1))
+    const m = SO.misure(r.pezzi, r.ms); scrivi('misure.json', JSON.stringify(m, null, 1))
+    A.registra(ctx, 'solidi.crea', { cartella: rel, pezzi: r.pezzi.length })
+    const modello = typeof d.tavolo === 'string' ? await T.metti(ctx, d.tavolo, L.percorsi(ctx, rel), r.ricetta.nome, rel) : undefined
+    return { cartella: rel, ...m, ...(modello ? { modello } : {}) }
   },
   'studio.cartelle': (ctx) => T.cartelleStudio(ctx),
   'studio.sfoglia': (ctx) => T.sfoglia(ctx),

@@ -33,7 +33,7 @@ function disegna () {
     return `<details ${localStorage.getItem('libreria.chiuso.' + t) ? '' : 'open'} data-tipo="${esc(t)}"><summary>${esc(t.charAt(0).toUpperCase() + t.slice(1).replace(/-/g, ' '))} <small>${vv.length}</small></summary>
       ${vv.map((v) => `<div class="voce${v.archiviato ? ' archiviato' : ''}" data-c="${esc(v.cartella)}">
         <button type="button" class="nome" title="Mettilo sul tavolo">${esc(v.nome)}</button>
-        <small class="meta">${v.voto ? '★' + v.voto : ''}${v.commenti ? ` 💬${v.commenti}` : ''}</small>
+        <small class="meta">${v.daConvertire ? '<span title="Non è ancora nel nostro formato (.glb): si converte da solo quando lo apri">⟳</span> ' : ''}${v.voto ? '★' + v.voto : ''}${v.commenti ? ` 💬${v.commenti}` : ''}</small>
         <button type="button" class="piccolo" data-a="${v.archiviato ? 'ripristina' : 'archivia'}" title="${v.archiviato ? 'Rimettilo fra i modelli da guardare' : 'Archivialo: non compare più nel banco (i file restano, come rimando)'}">${v.archiviato ? '↺' : '⤓'}</button>
       </div>`).join('')}</details>`
   }).join('')
@@ -53,6 +53,7 @@ $('#libreria').addEventListener('click', async (e) => {
   const c = b.closest<HTMLElement>('.voce')?.dataset.c; if (!c) return
   nascondiAnteprima()
   if (b.dataset.a === 'archivia' || b.dataset.a === 'ripristina') { await archivia(c, b.dataset.a === 'archivia'); return }
+  if (b.closest('.voce')?.querySelector('.meta span')) avvisa('Lo converto nel nostro formato (.glb): la prima volta ci vuole qualche secondo')
   const m = await azione<ModelloTavolo>('libreria.metti', { tavolo: TAVOLO, cartella: c })
   if (m) { avvisa(`«${m.nome}» è sul tavolo`); await aggiorna(true); apriScheda(m) }
 })

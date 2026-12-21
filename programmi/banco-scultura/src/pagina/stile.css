@@ -139,3 +139,6 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #tavolo .gruppo-livelli details{margin-left:14px}
 #nonSalvato{margin-left:auto;padding:3px 10px;border-radius:6px;background:#5a3a14;color:#ffd08a;font-size:13px;white-space:nowrap}
 #nonSalvato[hidden]{display:none}
+#cSolidi textarea{width:100%;box-sizing:border-box;font:12px/1.35 ui-monospace,Consolas,monospace;resize:vertical;margin-top:4px}
+#cSolidi .r{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#solEsito{font-size:12px;margin-top:4px}
