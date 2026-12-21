@@ -105,3 +105,21 @@ test('il ritocco col pennello si salva nel banco, mai sopra l\'originale; si tor
   const o = esegui(ctx, 'tavolo.originale', { tavolo: 'TAV-0001', codice: m.codice }) as ModelloTavolo
   assert.deepEqual(o.file, [f]); assert.equal(o.originale, undefined)
 })
+
+test('schede: il tavolo ha un nome, e le schede aperte si ricordano per il prossimo avvio', async () => {
+  const { aperti, ricordaAperti } = await import('../src/laboratorio/tavolo.ts')
+  const ctx = nuovo()
+  const a = esegui(ctx, 'tavolo.nuovo', { nome: '  Confronto normale  ' }) as Tavolo, b = esegui(ctx, 'tavolo.nuovo') as Tavolo
+  assert.equal(a.nome, 'Confronto normale'); assert.equal(b.nome, undefined)
+  assert.equal((esegui(ctx, 'tavolo.nome', { tavolo: b.codice, nome: 'Obesi' }) as Tavolo).nome, 'Obesi')
+  assert.equal((esegui(ctx, 'tavolo.leggi', { tavolo: b.codice }) as Tavolo).nome, 'Obesi')
+  assert.equal((esegui(ctx, 'tavolo.nome', { tavolo: b.codice, nome: ' ' }) as Tavolo).nome, undefined)   // vuoto = torna il codice
+  assert.deepEqual((esegui(ctx, 'tavolo.riassunto') as { nome?: string }[]).map((t) => t.nome), ['Confronto normale', undefined])
+  // senza ricordo: l'ultimo tavolo; col ricordo: tutte le schede, con davanti quella giusta; i tavoli spariti si saltano
+  assert.deepEqual(aperti(ctx), { aperti: [b.codice], davanti: b.codice })
+  ricordaAperti(ctx, [b.codice, a.codice], a.codice)
+  assert.deepEqual(aperti(ctx), { aperti: [b.codice, a.codice], davanti: a.codice })
+  writeFileSync(join(ctx.dati, 'tavoli', 'aperti.json'), JSON.stringify({ aperti: ['TAV-0099', a.codice], davanti: 'TAV-0099' }))
+  assert.deepEqual(aperti(ctx), { aperti: [a.codice], davanti: a.codice })
+  assert.throws(() => esegui(ctx, 'tavolo.nome', { tavolo: 'TAV-xx', nome: 'a' }))
+})

@@ -1,7 +1,7 @@
 // IL LAVORO DIRETTO DI CLAUDE nel programma: ogni secondo guarda la porta, esegue i comandi in ordine e avvisa le
 // finestre. Le azioni sono quelle della pagina (stessi controlli); in più: aprire una finestra, fotografarla da una
 // vista, lanciare uno script del cassetto (e mettere sul tavolo i modelli che produce).
-import { BrowserWindow } from 'electron'
+import type { BrowserWindow, WebContents } from 'electron'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Contesto } from '../laboratorio/archivio.ts'
@@ -15,27 +15,33 @@ export interface Ambiente {
   ctx: Contesto
   cartelleScript: string[]
   programmi: () => S.Programmi
-  finestra: (tavolo?: string) => Promise<BrowserWindow>
-  finestraDi: (tavolo: string) => BrowserWindow | undefined
+  finestra: (tavolo?: string, nome?: string) => Promise<WebContents>   // apre (o porta davanti) la scheda del tavolo
+  finestraDi: (tavolo: string) => WebContents | undefined
+  davanti: (tavolo: string) => void                                     // porta davanti la scheda (per la foto)
+  cornice: () => BrowserWindow                                          // l'unica finestra del banco
+  tutte: () => WebContents[]
+  dopoCambio: () => void                                                // rinfresca i nomi delle schede
 }
 
 const aspetta = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
-const avvisaTutte = () => { for (const w of BrowserWindow.getAllWindows()) w.webContents.send('scultura:evento', { tipo: 'aggiorna' }) }
 
 async function esegui1 (a: Ambiente, c: P.Comando): Promise<{ valore: unknown; extra?: Record<string, unknown> }> {
   const d = c.dati
-  if (c.comando === 'finestra.apri') { const w = await a.finestra(typeof d.tavolo === 'string' ? d.tavolo : undefined); return { valore: { aperta: true, titolo: w.getTitle() } } }
+  const avvisaTutte = () => { for (const w of a.tutte()) w.send('scultura:evento', { tipo: 'aggiorna' }); a.dopoCambio() }
+  // finestra.apri = apre il tavolo in una scheda della finestra del banco (nome facoltativo: il nome della scheda)
+  if (c.comando === 'finestra.apri') { await a.finestra(typeof d.tavolo === 'string' ? d.tavolo : undefined, typeof d.nome === 'string' ? d.nome : undefined); return { valore: { aperta: true, titolo: a.cornice().getTitle() } } }
   if (c.comando === 'finestra.foto') {
     const tav = typeof d.tavolo === 'string' ? d.tavolo : ''
     const vista = typeof d.vista === 'string' && (P.VISTE as readonly string[]).includes(d.vista) ? d.vista : 'fronte'
     const w = a.finestraDi(tav) ?? (tav ? await a.finestra(tav) : undefined)
-    if (!w) throw new ErroreComune(`Nessuna finestra per il tavolo ${tav || '(non detto)'}`, 'BS-0013')
-    // una finestra coperta o ridotta non si disegna e la foto fallisce («display surface not available»): davanti prima
-    if (w.isMinimized()) w.restore()
-    w.showInactive(); w.moveTop()
-    w.webContents.send('scultura:evento', { tipo: 'vista', vista })
+    if (!w) throw new ErroreComune(`Nessuna scheda per il tavolo ${tav || '(non detto)'}`, 'BS-0013')
+    // una finestra coperta o ridotta (o una scheda dietro) non si disegna e la foto fallisce: davanti prima
+    const f = a.cornice()
+    if (f.isMinimized()) f.restore()
+    f.showInactive(); f.moveTop(); a.davanti(tav)
+    w.send('scultura:evento', { tipo: 'vista', vista })
     await aspetta(typeof d.attesa === 'number' ? Math.min(30_000, Math.max(200, d.attesa)) : 1200)
-    const png = (await w.webContents.capturePage()).toPNG(), file = P.filePng(a.ctx, c.nome)
+    const png = (await w.capturePage()).toPNG(), file = P.filePng(a.ctx, c.nome)
     writeFileSync(file, png)
     return { valore: { foto: file, vista }, extra: { foto: `${c.nome}.png` } }
   }

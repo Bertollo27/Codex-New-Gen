@@ -102,7 +102,8 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
   // ---------- il tavolo dei modelli da guardare accanto alla scultura
   'tavolo.elenco': (ctx) => T.tavoli(ctx),
   'tavolo.riassunto': (ctx) => T.riassunto(ctx),
-  'tavolo.nuovo': (ctx) => T.nuovo(ctx),
+  'tavolo.nuovo': (ctx, x) => T.nuovo(ctx, x && typeof x === 'object' ? (x as { nome?: unknown }).nome : undefined),
+  'tavolo.nome': (ctx, x) => { const d = oggetto(x, 'tavolo.nome'); return T.nomina(ctx, d.tavolo, d.nome) },
   'tavolo.leggi': (ctx, x) => T.leggi(ctx, oggetto(x, 'tavolo.leggi').tavolo),
   'tavolo.scultura': (ctx, x) => { const d = oggetto(x, 'tavolo.scultura'); return T.apriScultura(ctx, d.tavolo, d.codice) },
   'tavolo.file': (ctx, x) => { const d = oggetto(x, 'tavolo.file'); return T.fileDelModello(ctx, d.tavolo, d.codice) },
