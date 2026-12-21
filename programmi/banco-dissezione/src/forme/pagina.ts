@@ -23,6 +23,11 @@ export interface PortaBanco {
   azione<T = unknown>(nome: string, dati?: unknown): Promise<Risposta<T>>
   scegliModello(): Promise<Risposta<ModelloAperto | null>>
   riapri(codice: string): Promise<Risposta<ModelloAperto>>
+  /** SCHEDE (Nico 21/12, un modello per scheda): dove aprire un modello della libreria. «qui» = in questa scheda
+   * (vuota); «altrove» = era già aperto e la sua scheda è venuta davanti; «nuova» = aperto in una scheda nuova */
+  apriInScheda(codice: string): Promise<Risposta<'qui' | 'altrove' | 'nuova'>>
+  /** questa scheda ora mostra il modello (nome della scheda e schede da riaprire al prossimo avvio); true = è aperto anche in un'altra scheda */
+  schedaModello(codice: string, nome: string): Promise<Risposta<boolean>>
   scegliAnalisi(codice: string): Promise<Risposta<{ importate: string[]; saltate: string[] } | null>>
   /** foto del modello attorno al davanti (base = angolo della tua vista, o null per sceglierlo da sé) e scheletro salvato */
   scheletroFoto(codice: string, base?: number): Promise<Risposta<{ scheletro: ScheletroFoto; voce: VoceSalvata; catena: StatoCatena[] }>>

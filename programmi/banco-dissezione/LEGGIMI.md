@@ -48,6 +48,7 @@ finestra; i dati vanno nella cartella scritta in `impostazioni.json` della carte
 | Archivio dei fascicoli (salvataggio, firme, catena, cancelli, ponte col cantiere) | rifinito, prove verdi | `src/archivio/`, `specifiche/001-fascicolo.md`, `schede/archivio.md` |
 | Libreria dei modelli (incamerare, restituisci) | rifinito, prove verdi | `../comune/src/libreria.ts` + `src/archivio/libreria.ts`, `specifiche/002-libreria.md` |
 | Finestra (Electron): libreria, vista 3D ad argilla, catena | prima versione | `src/programma/`, `src/pagina/` |
+| Schede stile browser (Nico 21/12): un modello per scheda, + = scheda con la libreria, modello già aperto = va alla sua scheda, al riavvio tornano (`<userData>/schede.json`), striscia col rosso del Banco | prove verdi | `../comune/src/schede.ts`, `src/programma/principale.ts`, `prove/schede-finestra.cjs` |
 | Installatore .exe | da fare | `npm run installatore` (su Windows) |
 | Scheletro dalle foto (officina con foto e MediaPipe, triangolazione) | rifinito, prove verdi; Harley 5,2 cm di media | `src/officina/`, `src/scheletro/`, `specifiche/003-scheletro-foto.md`, `schede/scheletro-foto.md` |
 | Ritocco dello scheletro (maniglia, cursori, fette con sensibilità, centro del volume, ufficiale) | rifinito, prove verdi | `src/scheletro/{sezioni,partenza,ritocco}.ts`, `src/pagina/{scheletro,fette}.ts`, `specifiche/004-ritocco-scheletro.md`, `schede/ritocco-scheletro.md` |

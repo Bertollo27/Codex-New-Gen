@@ -33,6 +33,9 @@ TypeScript strict, Node 22 (prove con `node --test`), niente dipendenze, nessun 
 | `fascicolo.ts` | `Archivio`, `Contesto`, `apri`, `leggi`, `elenco`, `salva`, `leggiVoce`, `catena`, `approva`, `registra`, `cartella`, `fileFascicolo`, `ora` |
 | `libreria.ts` | `incamera(ctx, percorso, opzioni)`, `fileModello`, `restituisci`, `OpzioniLibreria`, `Incamerato` |
 | `azioni.ts` | `oggetto`, `testo`, `numero`, `VOCE`, `azioniFascicolo(spazio, prefisso)`, `esegui(azioni, ctx, nome, dati)`, `Azioni` |
+| `schede.ts` | Le SCHEDE stile browser (Nico 21/12, nate nel banco di scultura): `new Schede({ BrowserWindow, WebContentsView, dialog, ipcMain }, { titolo, colore, icona, preloadPagina, preloadStriscia, pagina (file o indirizzo), striscia, parametro?, query?, nome, codice?, dettagli?, ricorda?, nuova, rinomina?, chiusa?, allaChiusura })`: un'unica finestra, una WebContentsView per scheda (solo quella davanti si vede), `apri(chiave, davanti?)`, `attiva`, `chiudi` (con domanda se la pagina ha `beforeunload`), `di`, `tutte`, `aperte`, `aggiorna`; tasti Ctrl+Tab, Ctrl+1…9, Ctrl+T, Ctrl+W; chiusa la finestra intera le schede restano ricordate |
+| `schede-ponte.ts` | `esponiStriscia(contextBridge, ipcRenderer)`: il ponte della striscia (un file di una riga nel programma) |
+| `pagina/striscia/` | La striscia delle schede (html, css, ts) col colore del banco da `?colore=`; `costruisciStriscia(build, 'dist')` (in `costruisci.ts`) la mette in `dist/schede/` |
 | `pagina/chiama.ts` | `chiama(f, { attesa, avvisa })` col segno d'attesa dopo 0,6 s (`ATTESA_MS`) |
 
 Sul disco ogni programma ha la sua cartella dati; dentro, `fascicoli/<codice>/{fascicolo.json, analisi/<voce>.json,
@@ -43,6 +46,14 @@ modelli 3D): così un lavoro della Bottega si aggancia al modello del Banco.
 
 `npm test` qui (solo Node 22.18 o più, nessuna installazione) oppure dal Banco, che prova anche questa base e ne fa il
 typecheck (`npm test`, `npm run typecheck` in `programmi/banco-dissezione`).
+
+## Come un banco adotta le schede (Nico 21/12: «porta l'impostazione browser in tutti i banchi»)
+
+1. `src/programma/ponte-schede.ts`: `import { contextBridge, ipcRenderer } from 'electron'; esponiStriscia(contextBridge, ipcRenderer)`.
+2. `costruisci.mjs`: il ponte in `dist/ponte-schede.cjs` (cjs, come gli altri ponti) e `await costruisciStriscia(build, 'dist')`.
+3. `principale.ts`: al posto della finestra `new Schede({ BrowserWindow, WebContentsView, dialog, ipcMain }, { titolo, colore: COLORI_BANCHI['<programma>'], … })`, poi `apri(chiave)` per ogni cosa aperta; i dialoghi col genitore `schede.w`.
+4. Pagina: legge la sua chiave (e i suoi parametri) da `location.search`; `beforeunload` se c'è lavoro non salvato.
+5. Prove nella finestra: la prima finestra è la striscia, la pagina è fra `app.context().pages()`; i tasti veri con `webContents.sendInputEvent` (quelli di Playwright non passano da `before-input-event`).
 
 ## Come un banco adotta aggiornamento e icona (Nico 21/12)
 

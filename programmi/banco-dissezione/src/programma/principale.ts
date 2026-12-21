@@ -1,10 +1,12 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene l'archivio dei fascicoli e risponde alla
 // pagina solo con le azioni per nome. Il file del modello lo porta lui nella libreria (incamera) e lo legge da lì:
 // la pagina riceve i byte già letti, così non tocca mai il disco.
-import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { app, BrowserWindow, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
 import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { readFileSync } from 'node:fs'
+import { Schede } from '../../../comune/src/schede.ts'
+import { esiste, leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import { basename, join } from 'node:path'
 import { catena, leggi } from '../../../comune/src/fascicolo.ts'
 import { rispondi as rispondiComune, rispondiAsync, type Risposta } from '../../../comune/src/risposta.ts'
@@ -41,7 +43,7 @@ ipcMain.handle('banco:azione', (_e, nome: unknown, dati: unknown) => rispondi(()
 }))
 
 ipcMain.handle('banco:scegli-modello', async (e) => {
-  const w = BrowserWindow.fromWebContents(e.sender)!
+  const w = cornice(e.sender)
   const r = await dialog.showOpenDialog(w, { title: 'Porta un modello 3D nella libreria del Banco', properties: ['openFile'], filters: MODELLI })
   if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
   return rispondi(() => { const i = incamera(ctx, r.filePaths[0]); return daLibreria(i.fascicolo.codice, { nuovo: i.nuovo, giaDentro: i.giaDentro, importate: i.importate }) })
@@ -53,7 +55,7 @@ ipcMain.handle('banco:riapri', (_e, codice: unknown) => rispondi(() => {
 }))
 
 ipcMain.handle('banco:scegli-analisi', async (e, codice: unknown) => {
-  const w = BrowserWindow.fromWebContents(e.sender)!
+  const w = cornice(e.sender)
   const r = await dialog.showOpenDialog(w, { title: 'Importa le analisi del Banco nel browser', properties: ['openFile'], filters: [{ name: 'Analisi del Banco', extensions: ['json'] }] })
   if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
   return rispondi(() => {
@@ -74,7 +76,7 @@ ipcMain.handle('banco:scheletro-foto', (_e, codice: unknown, base: unknown) => r
 
 // 📥 PORTA UNA BAMBOLA: il file RIF scelto da Nico si controlla e si copia fra i riferimenti del Banco.
 ipcMain.handle('banco:porta-bambola', async (e) => {
-  const w = BrowserWindow.fromWebContents(e.sender)!
+  const w = cornice(e.sender)
   const r = await dialog.showOpenDialog(w, { title: 'Porta una bambola di riferimento nel Banco (rif-*.json)', properties: ['openFile'], filters: [{ name: 'Bambola di riferimento', extensions: ['json'] }] })
   if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
   return rispondi(() => portaRiferimento(ctx, readFileSync(r.filePaths[0])))
@@ -117,20 +119,78 @@ ipcMain.handle('banco:gruppo-esito', (_e, codice: unknown, lavoro: unknown) => r
   return esitoGruppo(ctx, { codice, lavoro })
 }))
 
-function finestra () {
-  const w = new BrowserWindow({
-    width: 1500, height: 900, backgroundColor: '#15171c', title: 'Banco di Dissezione', icon: ICONA,
-    webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
-  })
-  // l'officina è una finestra nascosta: chiusa quella del Banco si chiude tutto (pc2 21/12: restava acceso di nascosto)
-  w.on('closed', () => { chiudiOfficina(); app.quit() })
-  w.removeMenu()
-  void w.loadURL('banco://app/pagina/index.html')
+// SCHEDE (Nico 21/12: «porta l'impostazione browser in tutti i banchi»): un'unica finestra e dentro un modello per
+// scheda, come un browser (base comune, comune/src/schede.ts). La scheda vuota mostra la libreria.
+let schede: Schede<WebContents> | undefined
+let progressivo = 0
+const modelloDi = new Map<string, { codice: string; nome: string }>()   // scheda → modello che mostra
+const FILE_SCHEDE = () => join(app.getPath('userData'), 'schede.json')
+const cornice = (wc?: WebContents) => schede?.w as unknown as BrowserWindow ?? (wc ? BrowserWindow.fromWebContents(wc) : null) ?? BrowserWindow.getAllWindows()[0]
+const chiaveDi = (wc: WebContents) => schede?.aperte().find((k) => schede?.di(k) === wc)
+const schedaCol = (codice: string, tranne?: string) => [...modelloDi].find(([k, m]) => k !== tranne && m.codice === codice)?.[0]
+const daRiaprire = new Map<string, string>()   // scheda nuova → modello da aprire appena carica
+
+function apriScheda (codice?: string, davanti = true): string {
+  const k = `S${++progressivo}`
+  if (codice) daRiaprire.set(k, codice)
+  void schede!.apri(k, davanti).catch(() => undefined)
+  return k
 }
+
+function finestra () {
+  schede = new Schede<WebContents>({ BrowserWindow, WebContentsView, dialog, ipcMain }, {
+    titolo: 'Banco di Dissezione', colore: COLORI_BANCHI['banco-dissezione'], icona: ICONA,
+    preloadPagina: join(import.meta.dirname, 'ponte.cjs'), preloadStriscia: join(import.meta.dirname, 'ponte-schede.cjs'),
+    pagina: 'banco://app/pagina/index.html', striscia: join(import.meta.dirname, 'schede', 'schede.html'),
+    query: (k): Record<string, string> => { const c = daRiaprire.get(k); daRiaprire.delete(k); return c ? { modello: c } : {} },
+    nome: (k) => modelloDi.get(k)?.nome ?? 'Libreria',
+    codice: () => '',
+    dettagli: (k) => { const m = modelloDi.get(k); return m ? [m.codice] : ['nessun modello aperto: scegline uno dalla libreria'] },
+    nuova: () => `S${++progressivo}`,
+    chiusa: (k) => { modelloDi.delete(k); ricorda() },
+    ricorda: () => ricorda(),
+    // l'officina è una finestra nascosta: chiusa quella del Banco si chiude tutto (pc2 21/12: restava acceso di nascosto)
+    allaChiusura: () => { chiudiOfficina(); app.quit() },
+  })
+}
+
+/** Le schede coi modelli, da riaprire al prossimo avvio (<userData>/schede.json). */
+function ricorda () {
+  if (!schede) return
+  const aperte = schede.aperte().flatMap((k) => { const m = modelloDi.get(k); return m ? [m.codice] : [] })
+  const d = modelloDi.get(schede.chiaveDavanti)?.codice ?? null
+  try { scriviJson(FILE_SCHEDE(), { aperte, davanti: d }) } catch { /* non ferma il Banco */ }
+}
+function ricordate (): { aperte: string[]; davanti: string | null } {
+  try {
+    const x = esiste(FILE_SCHEDE()) ? leggiJson<{ aperte?: unknown; davanti?: unknown }>(FILE_SCHEDE(), 'BC-0008', 'Schede') : {}
+    const aperte = Array.isArray(x.aperte) ? x.aperte.filter((c): c is string => typeof c === 'string' && /^[\w-]{1,80}$/.test(c)) : []
+    return { aperte: [...new Set(aperte)], davanti: typeof x.davanti === 'string' ? x.davanti : null }
+  } catch { return { aperte: [], davanti: null } }
+}
+
+ipcMain.handle('banco:apri-in-scheda', (e, codice: unknown) => rispondi(() => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  const qui = chiaveDi(e.sender), gia = schedaCol(codice, qui)
+  if (gia) { schede!.attiva(gia); return 'altrove' as const }
+  if (!qui || !modelloDi.has(qui)) return 'qui' as const
+  apriScheda(codice); return 'nuova' as const
+}))
+
+ipcMain.handle('banco:scheda-modello', (e, codice: unknown, nome: unknown) => rispondi(() => {
+  const k = chiaveDi(e.sender)
+  if (!k || typeof codice !== 'string' || typeof nome !== 'string') return false
+  modelloDi.set(k, { codice, nome: nome.slice(0, 80) }); schede?.aggiorna()
+  return !!schedaCol(codice, k)
+}))
 
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12), poi la finestra
 app.whenReady().then(async () => {
   if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di Dissezione', COLORI_BANCHI['banco-dissezione'], ICONA)) return
   servi(import.meta.dirname); finestra()
+  // si riaprono i modelli dell'ultima volta, ognuno nella sua scheda, con davanti quello che era davanti
+  const r = ricordate()
+  if (!r.aperte.length) apriScheda()
+  for (const c of r.aperte) apriScheda(c, c === r.davanti)
 })
 app.on('window-all-closed', () => { chiudiOfficina(); app.quit() })

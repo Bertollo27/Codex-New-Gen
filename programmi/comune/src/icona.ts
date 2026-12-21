@@ -12,7 +12,7 @@ export const COLORI_BANCHI = {
   'banco-scultura': '#d6a64a',
   'bottega-pittura': '#2f7fc1',
   'riconoscitore-zone': '#3f9d6a',
-  'riserva-1': '#7b5cc4',
+  'banco-movimenti': '#7b5cc4',
   'riserva-2': '#4a5568'
 } as const
 
