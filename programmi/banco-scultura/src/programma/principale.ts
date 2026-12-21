@@ -107,6 +107,7 @@ app.whenReady().then(async () => {
     finestra: (t, n) => finestra(t ?? nuovoTavolo(ctx).codice, n),
     finestraDi: (t) => schede?.di(t),
     davanti: (t) => schede?.attiva(t),
+    qualeDavanti: () => schede?.chiaveDavanti ?? '',
     cornice: () => cornice(),
     tutte: () => schede?.tutte() ?? [],
     dopoCambio: () => schede?.aggiorna(),

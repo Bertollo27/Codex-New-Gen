@@ -17,7 +17,7 @@ comando eseguito passa in `<dati>/porta/fatti/`: è il diario del lavoro diretto
 |---|---|
 | ogni azione della pagina (`scultura.*`, `tavolo.*`, `studio.*`) | stessi controlli della pagina; poi tutte le schede si rileggono |
 | `finestra.apri` `{tavolo?, nome?}` | apre quel tavolo in una scheda e la porta davanti (o un tavolo nuovo); `nome` dà il nome alla scheda. Per mostrare a Nico dei set da guardare: un tavolo per set, col nome del set |
-| `finestra.foto` `{tavolo, vista?, attesa?}` | gira la vista (`fronte`, `retro`, `lato`, `lato-destro`, `tre-quarti`, `alto`, `com-è`), inquadra tutto e salva `<nome>.png` accanto all'esito |
+| `finestra.foto` `{tavolo?, vista?, attesa?}` (senza tavolo: la scheda davanti) | gira la vista (`fronte`, `retro`, `lato`, `lato-destro`, `tre-quarti`, `alto`, `com-è`), inquadra tutto e salva `<nome>.png` accanto all'esito |
 | `script.elenco` | gli script del cassetto |
 | `script.lancia` `{nome, argomenti, tavolo?, nomeModello?}` | lancia uno script; se riesce e produce modelli e c'è `tavolo`, li mette sul tavolo |
 
