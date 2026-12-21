@@ -8,7 +8,7 @@ import type { Analisi, Fascicolo, RigaElenco, StatoCatena, VoceSalvata } from '.
 import { statoCatena, type DefCatena } from './catena.ts'
 import { aggiungiRiga, esiste, leggiJson, scriviJson } from './disco.ts'
 import { ErroreComune } from './errori.ts'
-import { nelloStorico, quanteVersioni, STORICO, ultimaVersione } from './storico.ts'
+import { cartellaRipeti, nelloStorico, quanteDaRipetere, quanteVersioni, STORICO, ultimaVersione } from './storico.ts'
 import { codiceDaImpronta, firmaVoce, formaCodice, improntaDati } from './firme.ts'
 
 /** Ciò che distingue l'archivio di un programma: prefisso dei codici, formato del file, catena delle voci. */
@@ -35,15 +35,30 @@ export function quanteNelloStorico (ctx: Contesto, d: { codice: string; voce: st
  * una chiusura improvvisa, perché lo storico è sul disco. BC-0013 se non c'è niente da riprendere.
  */
 export function ripristina (ctx: Contesto, d: { codice: string; voce: string }): VoceSalvata {
-  const x = leggi(ctx, d.codice), def = defVoce(ctx, d.voce), f = ultimaVersione(cartellaStorico(ctx, d.codice, d.voce))
-  if (!f) throw new ErroreComune(`${def.nome}: niente da annullare`, 'BC-0013')
+  return riprendi(ctx, d, false)
+}
+
+/** ↷ RIPETI: la voce torna alla versione che l'ultimo «Annulla» aveva tolto (Nico 21/12: «oltre all'undo il redo»). */
+export function ripeti (ctx: Contesto, d: { codice: string; voce: string }): VoceSalvata {
+  return riprendi(ctx, d, true)
+}
+
+/** Quante versioni annullate della voce si possono ripetere. */
+export function quanteDaRipetereVoce (ctx: Contesto, d: { codice: string; voce: string }): number { leggi(ctx, d.codice); defVoce(ctx, d.voce); return quanteDaRipetere(cartellaStorico(ctx, d.codice, d.voce)) }
+
+function riprendi (ctx: Contesto, d: { codice: string; voce: string }, avanti: boolean): VoceSalvata {
+  const x = leggi(ctx, d.codice), def = defVoce(ctx, d.voce), dir = cartellaStorico(ctx, d.codice, d.voce)
+  const f = ultimaVersione(avanti ? cartellaRipeti(dir) : dir)
+  if (!f) throw new ErroreComune(`${def.nome}: niente da ${avanti ? 'ripetere' : 'annullare'}`, 'BC-0013')
   const a = leggiJson<Analisi>(f, 'BC-0008', `Storico ${d.voce} di ${d.codice}`)
   if (a.voce !== d.voce || improntaDati(a.dati) !== a.contenuto) throw new ErroreComune(`Storico ${d.voce} di ${d.codice}: la copia è rotta`, 'BC-0008')
+  // la versione di adesso va dall'altra parte: annullando si potrà ripetere, ripetendo si potrà di nuovo annullare
+  nelloStorico(fileVoce(ctx, d.codice, d.voce), avanti ? dir : cartellaRipeti(dir), STORICO, true)
   scriviJson(fileVoce(ctx, d.codice, d.voce), a)
   const meta: VoceSalvata = { versione: a.versione, parametri: a.parametri, ingressi: a.ingressi, contenuto: a.contenuto, firma: a.firma, quando: a.quando }
   x.voci[d.voce] = meta; scriviJson(fileFascicolo(ctx, d.codice), x)
   rmSync(f, { force: true })
-  registra(ctx, d.codice, 'voce.ripristina', { voce: d.voce, firma: meta.firma })
+  registra(ctx, d.codice, avanti ? 'voce.ripeti' : 'voce.ripristina', { voce: d.voce, firma: meta.firma })
   return meta
 }
 

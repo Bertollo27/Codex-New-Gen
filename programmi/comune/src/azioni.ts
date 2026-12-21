@@ -33,7 +33,9 @@ export function azioniFascicolo (spazio: string, prefisso: string): Azioni {
     },
     [`${spazio}.approva`]: (ctx, x) => { const d = oggetto(x, `${spazio}.approva`); return F.approva(ctx, { codice: testo(d, 'codice', CODICE), approvazione: testo(d, 'approvazione', VOCE) }) },
     // ↶ annulla l'ultimo salvataggio di una voce (dallo storico sul disco) e quante versioni restano da riprendere
-    [`${spazio}.annulla`]: (ctx, x) => { const d = oggetto(x, `${spazio}.annulla`), q = { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE) }; return { voce: F.ripristina(ctx, q), restano: F.quanteNelloStorico(ctx, q), catena: F.catena(ctx, q.codice) } },
+    [`${spazio}.annulla`]: (ctx, x) => { const d = oggetto(x, `${spazio}.annulla`), q = { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE) }; return { voce: F.ripristina(ctx, q), restano: F.quanteNelloStorico(ctx, q), ripeti: F.quanteDaRipetereVoce(ctx, q), catena: F.catena(ctx, q.codice) } },
+    // ↷ ripete l'ultimo annulla (Nico 21/12: «oltre all'undo ci deve essere il redo»)
+    [`${spazio}.ripeti`]: (ctx, x) => { const d = oggetto(x, `${spazio}.ripeti`), q = { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE) }; return { voce: F.ripeti(ctx, q), restano: F.quanteNelloStorico(ctx, q), ripeti: F.quanteDaRipetereVoce(ctx, q), catena: F.catena(ctx, q.codice) } },
     [`${spazio}.storico`]: (ctx, x) => { const d = oggetto(x, `${spazio}.storico`); return F.quanteNelloStorico(ctx, { codice: testo(d, 'codice', CODICE), voce: testo(d, 'voce', VOCE) }) },
     [`${spazio}.restituisci`]: (ctx, x) => restituisci(ctx, codice(x, `${spazio}.restituisci`)),
   }

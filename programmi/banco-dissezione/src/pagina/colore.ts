@@ -18,6 +18,7 @@ import { MarginiPagina } from './margini.ts'
 import type { StratiColore } from './vista-colore.ts'
 import type { ModoVista, Vista3d } from './vista3d.ts'
 import type { PezzoLivelli } from './livelli.ts'
+import { eAnnulla, eRipeti } from './tasti.ts'
 
 const INFO: Record<Strumento, string> = {
   colore: 'Clic su un punto del modello: prende il suo colore e accende i punti simili.',
@@ -65,6 +66,8 @@ export class PannelloColore {
   private salto = 25
   private passi: Passo[] = []
   private storia: Uint8Array[] = []
+  /** le scelte annullate, da ripetere con Ctrl+Y / Ctrl+Maiusc+Z; una scelta nuova le svuota */
+  private rifare: Uint8Array[] = []
   /** la bozza della scelta azzurra: si scrive poco dopo ogni cambiamento, solo dopo averla cercata alla riapertura */
   private bozzaPronta = false
   private timerBozza = 0
@@ -72,6 +75,19 @@ export class PannelloColore {
   suSalvato: (cosa: string, ok: boolean) => void = () => {}
   /** Ctrl+Z senza più passi della scelta: si annulla l'ultima modifica salvata delle zone (dallo storico) */
   suAnnullaSalvato: () => void = () => {}
+  /** Ctrl+Y senza più scelte annullate in memoria: si ripete l'ultimo annulla salvato delle zone (dallo storico) */
+  suRipetiSalvato: () => void = () => {}
+
+  /** Un passo nuovo della scelta: si può annullare, e le scelte annullate prima non si ripetono più. */
+  private passo (s: Uint8Array) { this.storia.push(s); this.rifare = [] }
+
+  /** ↷ Ripeti: prima le scelte annullate in memoria, poi l'ultimo «Annulla» salvato. */
+  ripeti () {
+    const s = this.rifare.pop()
+    if (!s) { this.suRipetiSalvato(); return }
+    if (this.scelta) this.storia.push(this.scelta)
+    this.scelta = s; this.ridisegnaScelta(); this.pannello()
+  }
   private strumento: Strumento = 'colore'
   private raggio = 0.015
   private daUnire: string | null = null
@@ -111,7 +127,7 @@ export class PannelloColore {
       giu = { x: e.clientX, y: e.clientY }
       if (aClic()) return
       const c = vista.colpo(e); if (!c) return
-      pennellando = true; vista.orbita.enabled = false; this.storia.push(this.scelta!.slice()); this.pennella(c.punto)
+      pennellando = true; vista.orbita.enabled = false; this.passo(this.scelta!.slice()); this.pennella(c.punto)
     })
     t.addEventListener('pointermove', (e) => {
       if (!this.attivo || aClic() || !this.sup) return
@@ -128,7 +144,10 @@ export class PannelloColore {
     })
     document.addEventListener('keydown', (e) => {
       if (!this.attivo || /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
-      if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); const s = this.storia.pop(); if (s) { this.scelta = s; this.ridisegnaScelta(); this.pannello() } else this.suAnnullaSalvato() }
+      if (eRipeti(e)) { e.preventDefault(); this.ripeti() } else if (eAnnulla(e)) {
+        e.preventDefault(); const s = this.storia.pop()
+        if (s) { if (this.scelta) this.rifare.push(this.scelta); this.scelta = s; this.ridisegnaScelta(); this.pannello() } else this.suAnnullaSalvato()
+      }
       if (e.key === 'Escape') this.spegniColore()
     })
     for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => { vista.vista(b.dataset.vista as ModoVista); this.disegnaZone(); this.pannello() })
@@ -148,7 +167,7 @@ export class PannelloColore {
     $('bAllarga').addEventListener('click', () => { this.tol = Math.min(40, this.tol * 1.15); this.ricalcola(0) })
     $('bAggiungi').addEventListener('click', () => this.metti(1))
     $('bTogli').addEventListener('click', () => this.metti(0))
-    $('bSvuota').addEventListener('click', () => { if (!this.scelta) return; this.storia.push(this.scelta.slice()); this.scelta.fill(0); this.vicino = null; this.passi = []; this.ridisegnaScelta(); this.pannello() })
+    $('bSvuota').addEventListener('click', () => { if (!this.scelta) return; this.passo(this.scelta.slice()); this.scelta.fill(0); this.vicino = null; this.passi = []; this.ridisegnaScelta(); this.pannello() })
     $('bSolco').addEventListener('click', () => this.nelSolco())
     $('bComponi').addEventListener('click', () => { this.accesi = this.accesi ? null : new Set(); if (this.accesi && !A_CLIC.includes(this.strumento)) this.strumento = 'colore'; this.cambiaZone(); if (this.accesi) this.avvisa('Clic sui pezzi del modello: si accendono (un altro clic li spegne). Per i ritocchi di fino 🖌 Pennello e ⤵ nel pezzo; poi dai un nome e «Fai gruppo».', true) })
     $('bFaiGruppo').addEventListener('click', () => this.faiGruppo())
@@ -172,7 +191,7 @@ export class PannelloColore {
   carica (codice: string | null, zone: ZoneColore | null, pieghe: PiegheSalvate | null = null) {
     const stesso = codice === this.codice && this.sup?.nt === this.vista.triangoli.length / 9
     this.codice = codice; if (!stesso) { this.sup = null; this.L = null; this.margini.carica(pieghe) }
-    this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.vicino = null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.daUnire = null
+    this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.vicino = null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.rifare = []; this.daUnire = null
     clearTimeout(this.timerBozza); this.bozzaPronta = false
     if (this.sup) void this.ritrovaBozza()
     const n = this.vista.triangoli.length / 9
@@ -234,7 +253,7 @@ export class PannelloColore {
     for (let t = 0; t < f.length; t++) if (f[t]) z.f[t] = 1
     z.n = conta(z.f); z.facce = impacchetta(z.f); z.passi = z.passi.concat([{ azione: 'messi', triangoli: n }, ...this.passi])
     this.zone = this.zone.filter((a) => a.n > 0)
-    this.storia = []; this.scelta.fill(0); this.vicino = null; this.corrente = null; this.passi = []
+    this.storia = []; this.rifare = []; this.scelta.fill(0); this.vicino = null; this.corrente = null; this.passi = []
     if (z.corpo && this.confermate.delete(z.corpo)) this.suCorpi()
     this.ridisegnaScelta(); this.cambiaZone(); this.avvisa(`${n.toLocaleString('it')} triangoli in «${z.nome}».`, true)
   }
@@ -263,7 +282,7 @@ export class PannelloColore {
   /** Triangoli presi da fuori (✂ dalla fetta) aggiunti alla scelta azzurra, col loro passo. */
   aggiungiAScelta (facce: Uint8Array, passo: Passo) {
     if (!this.sup || !this.scelta) return
-    this.storia.push(this.scelta.slice()); const p = puntiDa(this.sup, facce)
+    this.passo(this.scelta.slice()); const p = puntiDa(this.sup, facce)
     for (let v = 0; v < p.length; v++) if (p[v]) this.scelta[v] = 1
     this.passi.push(passo); this.ridisegnaScelta(); this.pannello()
   }
@@ -297,7 +316,7 @@ export class PannelloColore {
     if (!conta(dentro) || !conta(fuori)) { this.avvisa('Per tagliare nel solco: 🖌 pennella un po\' del pezzo (azzurro) e ✂ un po\' del vicino (arancio), poi «✂ Nel solco».'); return }
     const t0 = performance.now(), x = tagliaInScatola(s, dentro, fuori)
     if (!x) { this.avvisa('Il taglio nel solco non è riuscito: prova a pennellare un po\' di più del pezzo e del vicino.'); return }
-    this.storia.push(this.scelta.slice())
+    this.passo(this.scelta.slice())
     this.scelta = puntiDa(s, x.facce); this.vicino = null; this.corrente = null
     this.passi.push({ azione: 'taglio_solco', solco: x.solco ? x.solco[1] : null, da_guardare: x.daGuardare, triangoli: x.n })
     this.ridisegnaScelta(); this.pannello()
@@ -338,7 +357,7 @@ export class PannelloColore {
 
   private metti (val: 0 | 1) {
     if (!this.corrente || !this.scelta || !this.seme) return
-    this.storia.push(this.scelta.slice())
+    this.passo(this.scelta.slice())
     for (let v = 0; v < this.corrente.length; v++) if (this.corrente[v]) this.scelta[v] = val
     const modo = this.origine?.modo ?? 'colore'
     this.passi.push({ azione: val ? 'aggiungi' : 'togli', strumento: modo, colore_lab: this.seme.map((x) => +x.toFixed(1)), tolleranza: +this.tol.toFixed(2), cola: modo === 'colore' && this.cola ? this.salto : null, ferma_ai_margini: modo === 'colore' && this.cola && this.ferma })
@@ -390,7 +409,7 @@ export class PannelloColore {
     this.zone = this.zone.filter((a) => a.n > 0)
     this.zone.push({ id: `z-${Date.now().toString(36)}`, nome, materiale: mat, ...(this.seme ? { colore_lab: this.seme.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: this.passi, n, facce: impacchetta(f), f, ...(this.corpo ? { corpo: this.corpo } : {}) })
     this.suRegistrata(this.scelta.slice())
-    this.scelta.fill(0); this.vicino = null; this.corrente = null; this.passi = []; this.storia = []; nomeEl.value = ''
+    this.scelta.fill(0); this.vicino = null; this.corrente = null; this.passi = []; this.storia = []; this.rifare = []; nomeEl.value = ''
     this.ridisegnaScelta(); this.disegnaZone(); this.salvaPresto(); this.pannello()
     this.avvisa(`Zona «${nome}» (${mat}): ${n.toLocaleString('it')} triangoli. I passi sono registrati.`, true)
   }
@@ -401,7 +420,7 @@ export class PannelloColore {
   /** Una scelta pronta da fuori (una famiglia di pattern) con nome, materiale e passi proposti. */
   mettiInScelta (punti: Uint8Array, p: { nome: string; materiale: Materiale; passi: Passo[]; seme: Lab }) {
     if (!this.scelta) return
-    this.storia.push(this.scelta.slice()); this.scelta.set(punti); this.corrente = null; this.seme = p.seme; this.passi = p.passi
+    this.passo(this.scelta.slice()); this.scelta.set(punti); this.corrente = null; this.seme = p.seme; this.passi = p.passi
     ;(this.$('nomeNuovo') as HTMLInputElement).value = p.nome; (this.$('materialeNuovo') as HTMLSelectElement).value = p.materiale
     this.ridisegnaScelta(); this.pannello()
   }
@@ -628,7 +647,7 @@ export class PannelloColore {
 
   private riprendi (z: Zona) {
     if (!this.sup || !this.scelta) return
-    this.storia.push(this.scelta.slice()); const p = puntiDa(this.sup, z.f)
+    this.passo(this.scelta.slice()); const p = puntiDa(this.sup, z.f)
     for (let v = 0; v < p.length; v++) if (p[v]) this.scelta[v] = 1
     this.passi = z.passi.slice(); (this.$('nomeNuovo') as HTMLInputElement).value = z.nome; (this.$('materialeNuovo') as HTMLSelectElement).value = z.materiale
     this.zone = this.zone.filter((x) => x !== z); this.ridisegnaScelta(); this.cambiaZone()
