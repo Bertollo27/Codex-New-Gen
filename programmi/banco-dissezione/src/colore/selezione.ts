@@ -8,6 +8,8 @@ export interface RegolaColore {
   seme: Lab; tol: number
   /** «💧 Cola»: dai punti presi si allarga sui vicini finché il colore non salta oltre «salto» rispetto al centro */
   cola?: boolean; salto?: number
+  /** «✏ Ferma ai margini»: la colata non passa i punti segnati qui (i margini) */
+  ferma?: Uint8Array | null
 }
 
 /** I punti col colore entro tol dal centro; con «Cola» anche i vicini collegati entro il salto. */
@@ -15,9 +17,10 @@ export function perColore (s: Superficie, L: Float32Array, r: RegolaColore): Uin
   const [l0, a0, b0] = r.seme, t2 = r.tol * r.tol, s2 = (r.salto ?? 25) ** 2, sel = new Uint8Array(s.nv), coda: number[] = []
   const d2 = (v: number) => { const x = L[v * 3] - l0, y = L[v * 3 + 1] - a0, z = L[v * 3 + 2] - b0; return x * x + y * y + z * z }
   for (let v = 0; v < s.nv; v++) if (d2(v) < t2) { sel[v] = 1; coda.push(v) }
+  const F = r.ferma
   if (r.cola) while (coda.length) {
     const x = coda.pop()!
-    for (let j = s.deg[x]; j < s.deg[x + 1]; j++) { const y = s.adj[j]; if (!sel[y] && d2(y) < s2) { sel[y] = 1; coda.push(y) } }
+    for (let j = s.deg[x]; j < s.deg[x + 1]; j++) { const y = s.adj[j]; if (!sel[y] && d2(y) < s2 && !(F && F[y])) { sel[y] = 1; coda.push(y) } }
   }
   return sel
 }

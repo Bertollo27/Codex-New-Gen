@@ -1,10 +1,12 @@
 // LE VOCI DELLA FASE COLORE nel fascicolo: il programma controlla ciò che arriva dalla pagina e lo salva (zone nella
-// voce «colore», famiglie dei pattern nella voce «famiglie»; «pattern» resta quella del cantiere, col suo formato).
+// voce «colore», famiglie dei pattern nella voce «famiglie», pieghe della forma nella voce «pieghe»; «pattern» e
+// «margini» restano quelle del cantiere, col loro formato).
 import { salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
 import { spacchetta, testoInByte } from './bitset.ts'
-import { MATERIALI, type PatternSalvati, type ZonaColore, type ZoneColore } from './forme.ts'
+import { MATERIALI, type PatternSalvati, type PiegheSalvate, type ZonaColore, type ZoneColore } from './forme.ts'
+import { VERSIONE_MARGINI } from './margini.ts'
 import { FATTA, VERSIONE_PATTERN } from './pattern.ts'
 
 export const VERSIONE_COLORE = '1'
@@ -59,4 +61,18 @@ export function patternValidi (x: unknown): PatternSalvati {
 export function salvaPattern (ctx: Contesto, d: { codice: string; pattern: unknown }): VoceSalvata {
   const p = patternValidi(d.pattern)
   return salva(ctx, { codice: d.codice, voce: 'famiglie', versione: VERSIONE_PATTERN, parametri: { k: p.k }, dati: p })
+}
+
+export function piegheValide (x: unknown): PiegheSalvate {
+  const p = x as PiegheSalvate, no = (t: string) => new ErroreComune(`Pieghe: ${t}`, 'BC-0001')
+  if (!p || typeof p !== 'object' || p.formato !== 'pieghe-banco/1') throw no('formato sconosciuto')
+  if (!Number.isInteger(p.triangoli) || p.triangoli < 1 || p.triangoli > 2e7) throw no('numero di triangoli non valido')
+  if (!Number.isInteger(p.punti) || p.punti < 3 || p.punti > p.triangoli * 3) throw no('numero di punti non valido')
+  try { testoInByte(String(p.valori), p.punti) } catch { throw no('valori in una forma sconosciuta') }
+  return { formato: p.formato, triangoli: p.triangoli, punti: p.punti, valori: p.valori }
+}
+
+export function salvaPieghe (ctx: Contesto, d: { codice: string; pieghe: unknown }): VoceSalvata {
+  const p = piegheValide(d.pieghe)
+  return salva(ctx, { codice: d.codice, voce: 'pieghe', versione: VERSIONE_MARGINI, parametri: { punti: p.punti, giri: 15 }, dati: p })
 }

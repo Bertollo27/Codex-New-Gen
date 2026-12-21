@@ -81,6 +81,7 @@ export class PannelloPattern {
 
   private disegna () {
     const s = this.colore.superficie, f = this.f
+    this.colore.famiglie(f?.fam ?? null)   // i margini seguono le famiglie
     if (!s || !f || !this.mostra) { this.strati.famiglie([]); return }
     const ft = famiglieFacce(s, f.fam), maschere = Array.from({ length: f.k }, () => new Uint8Array(s.nt))
     for (let t = 0; t < s.nt; t++) if (ft[t] !== FATTA) maschere[ft[t]][t] = 1
