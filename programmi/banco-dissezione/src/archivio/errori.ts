@@ -13,6 +13,7 @@ export const CODICI_BANCO = {
   'BD-0019': 'Risposta del riconoscitore a zone in una forma sconosciuta o per un altro modello',
   'BD-0020': 'Il riconoscitore a zone non è riuscito a completare la cosa dal campione',
   'BD-0021': 'Bambola di riferimento illeggibile, incompleta o non ancora portata nel Banco',
+  'BD-0023': 'Spezzato impossibile: nello scheletro mancano anche o spalle',
   'BD-0022': 'Scheletro segnato a mano senza i punti che lo reggono (sommità della testa e anche)',
 } as const
 

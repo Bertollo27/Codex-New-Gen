@@ -14,6 +14,8 @@ type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T |
 
 export class PannelloBambola {
   suCatena: (c: StatoCatena[]) => void = () => {}
+  /** la bambola del modello è stata letta (lo spezzato può partire) */
+  suLetta: () => void = () => {}
   private codice: string | null = null
   private rif: Rif | null = null
   private riposo: Record<string, Xyz> = {}
@@ -77,7 +79,7 @@ export class PannelloBambola {
     const f = await this.chiama(() => window.banco.azione<{ testo: string }>('banco.riferimento', { rif: chiave }), 'Leggo la bambola…')
     if (!f || codice !== this.codice) return
     try { this.rif = leggiRif(JSON.parse(f.testo)) } catch (e) { this.avvisa((e as Error).message); return }
-    this.chiave = chiave; this.riposo = puntiBambola(this.rif); this.costruisci(); this.disegna()
+    this.chiave = chiave; this.riposo = puntiBambola(this.rif); this.costruisci(); this.disegna(); this.suLetta()
     this.info(`${this.rif.nome}: ${this.rif.pezzi.length} pezzi, ${Object.keys(this.rif.gruppi).length} gruppi rigidi, alta ${this.rif.altezza.toLocaleString('it')} m.`)
   }
 
@@ -91,6 +93,9 @@ export class PannelloBambola {
       if (!this.chiave) await this.scegli(r.chiave)
     }
   }
+
+  /** La bambola del modello già letta, se c'è. */
+  get caricata () { return this.rif }
 
   /** La bambola del modello a riposo (per «✋ Segna a mano»), se c'è. */
   riferimento () { return this.rif && this.chiave ? { chiave: this.chiave, punti: this.riposo } : null }

@@ -13,6 +13,7 @@ import { PannelloScheletro } from './scheletro.ts'
 import { PannelloRiconoscitore } from './riconoscitore.ts'
 import { PannelloBambola } from './bambola.ts'
 import { SegnaAMano } from './segna.ts'
+import { PannelloSpezzato } from './spezzato.ts'
 import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
@@ -72,6 +73,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   ;($('bImporta') as HTMLButtonElement).disabled = false
   ;($('bScheletro') as HTMLButtonElement).disabled = false; ($('bPartiQui') as HTMLButtonElement).disabled = false; ($('bSegna') as HTMLButtonElement).disabled = false; ($('bManoS') as HTMLButtonElement).disabled = false; ($('bManoD') as HTMLButtonElement).disabled = false
   void rileggiScheletro(m.catena)
+  void spezzato.aggiorna(aperto, m.catena)
   void bambola.carica(m.fascicolo.codice, m.catena)
   await rileggiColore(m.catena)
   void riconoscitore.apri(m.fascicolo.codice, m.catena)
@@ -83,7 +85,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
 }
 
 const pannello = new PannelloScheletro(vista, fette, chiama, $)
-pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco() }
+pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco(); void spezzato.aggiorna(aperto, c) }
 const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
 colore.suCatena = pannello.suCatena
 colore.margini.suCatena = pannello.suCatena
@@ -98,6 +100,11 @@ async function conAttesa<T> (testo: string, f: () => T): Promise<T> {
 
 const bambola = new PannelloBambola(vista, chiama, $, avvisa)
 bambola.suCatena = pannello.suCatena
+// lo spezzato segue la catena: con lo scheletro ufficiale e la bambola letta il programma lo monta da solo
+const spezzato = new PannelloSpezzato(vista, chiama, $, avvisa)
+spezzato.rif = () => bambola.caricata
+spezzato.suCatena = pannello.suCatena
+bambola.suLetta = () => { if (aperto) void chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice: aperto! })).then((c) => { if (c) void spezzato.aggiorna(aperto, c) }) }
 pannello.suPunti = (p) => bambola.posa(p)
 
 const riconoscitore = new PannelloRiconoscitore(colore, chiama, $, avvisa, conAttesa)
@@ -107,7 +114,7 @@ async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
   $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'
-  pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'
+  pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
   if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.addEventListener('click', () => void apriFase(b.dataset.fase as Fase))
