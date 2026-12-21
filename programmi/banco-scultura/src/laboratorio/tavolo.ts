@@ -27,7 +27,7 @@ export interface ModelloTavolo {
   originale?: string[]      // scolpito direttamente col pennello: i file di partenza (mai toccati); file = l'ultimo ritocco
   ritocchi?: number         // quanti ritocchi salvati
 }
-export interface Tavolo { codice: string; modelli: ModelloTavolo[]; scultura?: string; pezzi?: string[] }   // pezzi = altre sculture sul tavolo, separate
+export interface Tavolo { codice: string; nome?: string; modelli: ModelloTavolo[]; scultura?: string; pezzi?: string[] }   // nome = come si chiama la sua scheda   // pezzi = altre sculture sul tavolo, separate
 
 /** Un modello letto per la pagina: i byte di ogni suo file, col nome (che dice il formato). */
 export interface FileModello { nome: string; byte: Uint8Array }
@@ -47,6 +47,29 @@ export function tavoli (ctx: Contesto): string[] {
 /** L'ultimo tavolo usato (la finestra che ha avuto il fuoco per ultima): all'avvio si riapre quello. */
 const fileUltimo = (ctx: Contesto) => join(ctx.dati, 'tavoli', 'ultimo.json')
 export function ricordaUltimo (ctx: Contesto, tav: unknown) { scriviJson(fileUltimo(ctx), { tavolo: codiceTavolo(tav) }) }
+/** Le schede aperte nella finestra del banco (Nico 21/12: un'unica finestra, i tavoli come le schede di un browser):
+ *  all'avvio si riaprono tutte, con davanti quella che era davanti. */
+const fileAperti = (ctx: Contesto) => join(ctx.dati, 'tavoli', 'aperti.json')
+export function ricordaAperti (ctx: Contesto, aperti: unknown[], davanti: unknown) {
+  scriviJson(fileAperti(ctx), { aperti: aperti.map(codiceTavolo), davanti: codiceTavolo(davanti) })
+}
+export function aperti (ctx: Contesto): { aperti: string[]; davanti?: string } {
+  const tt = tavoli(ctx)
+  try {
+    const a = JSON.parse(readFileSync(fileAperti(ctx), 'utf8')) as { aperti?: unknown; davanti?: unknown }
+    const lista = Array.isArray(a.aperti) ? [...new Set(a.aperti.filter((x): x is string => typeof x === 'string' && tt.includes(x)))] : []
+    if (lista.length) return { aperti: lista, davanti: typeof a.davanti === 'string' && lista.includes(a.davanti) ? a.davanti : lista[lista.length - 1] }
+  } catch { /* nessun ricordo (o rotto): l'ultimo tavolo usato */ }
+  const u = ultimo(ctx)
+  return u ? { aperti: [u], davanti: u } : { aperti: [] }
+}
+/** Dà un nome al tavolo (il nome della sua scheda); vuoto = torna il codice. */
+export function nomina (ctx: Contesto, tav: unknown, nome: unknown): Tavolo {
+  const t = leggi(ctx, tav)
+  if (typeof nome === 'string' && nome.trim()) t.nome = nome.trim().slice(0, 60); else delete t.nome
+  scrivi(ctx, t); registra(ctx, 'tavolo.nome', { tavolo: t.codice, nome: t.nome ?? '' })
+  return t
+}
 export function ultimo (ctx: Contesto): string | undefined {
   const tt = tavoli(ctx)
   if (existsSync(fileUltimo(ctx))) { try { const t = JSON.parse(readFileSync(fileUltimo(ctx), 'utf8'))?.tavolo; if (tt.includes(t)) return t } catch { /* ricordo rotto: il più recente */ } }
@@ -54,12 +77,12 @@ export function ultimo (ctx: Contesto): string | undefined {
 }
 /** I tavoli con quanto basta per sceglierli: quanti modelli e i loro nomi. */
 export function riassunto (ctx: Contesto) {
-  return tavoli(ctx).map((c) => { const t = leggi(ctx, c); return { codice: c, modelli: t.modelli.map((m) => m.nome) } })
+  return tavoli(ctx).map((c) => { const t = leggi(ctx, c); return { codice: c, ...(t.nome ? { nome: t.nome } : {}), modelli: t.modelli.map((m) => m.nome) } })
 }
-/** Un tavolo nuovo e vuoto (una finestra nuova). */
-export function nuovo (ctx: Contesto): Tavolo {
+/** Un tavolo nuovo e vuoto (una scheda nuova), col nome se lo si dà. */
+export function nuovo (ctx: Contesto, nome?: unknown): Tavolo {
   const c = `TAV-${String(Math.max(0, ...tavoli(ctx).map((x) => Number(x.slice(4)))) + 1).padStart(4, '0')}`
-  return scrivi(ctx, { codice: c, modelli: [] })
+  return scrivi(ctx, { codice: c, ...(typeof nome === 'string' && nome.trim() ? { nome: nome.trim().slice(0, 60) } : {}), modelli: [] })
 }
 /** Quale scultura è aperta su questo tavolo (per riaprirla con la finestra). */
 export function apriScultura (ctx: Contesto, tav: unknown, codice: unknown) {
@@ -72,7 +95,7 @@ export function leggi (ctx: Contesto, tav: unknown): Tavolo {
   const c = codiceTavolo(tav)
   if (!existsSync(fileTavolo(ctx, c))) return { codice: c, modelli: [] }
   const t = leggiJson<Tavolo>(fileTavolo(ctx, c), 'BS-0011', `Tavolo ${c}`)
-  return { codice: c, modelli: Array.isArray(t.modelli) ? t.modelli : [], ...(typeof t.scultura === 'string' ? { scultura: t.scultura } : {}), ...(Array.isArray(t.pezzi) ? { pezzi: t.pezzi.filter((x) => typeof x === 'string' && /^SCU-\d{4}$/.test(x)) } : {}) }
+  return { codice: c, ...(typeof t.nome === 'string' && t.nome ? { nome: t.nome } : {}), modelli: Array.isArray(t.modelli) ? t.modelli : [], ...(typeof t.scultura === 'string' ? { scultura: t.scultura } : {}), ...(Array.isArray(t.pezzi) ? { pezzi: t.pezzi.filter((x) => typeof x === 'string' && /^SCU-\d{4}$/.test(x)) } : {}) }
 }
 function scrivi (ctx: Contesto, t: Tavolo) { scriviJson(fileTavolo(ctx, t.codice), t); return t }
 

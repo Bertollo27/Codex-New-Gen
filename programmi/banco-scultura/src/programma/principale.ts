@@ -1,6 +1,7 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene l'archivio delle sculture e risponde alla
 // pagina solo con le azioni per nome. I file (ricette, esempio) li legge lui: la pagina non tocca mai il disco.
 import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { Schede } from './schede.ts'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { rispondi as rispondiComune, rispondiAsync as rispondiAsyncComune } from '../../../comune/src/risposta.ts'
@@ -9,7 +10,7 @@ import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
 import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { esegui, SPAZI_PAGINA } from '../laboratorio/azioni.ts'
 import { ErroreComune, INTERNO } from '../laboratorio/errori.ts'
-import { CODICE_TAVOLO, FORMATI, aggiungiStudio, nuovo as nuovoTavolo, ricordaUltimo, tavoli, ultimo } from '../laboratorio/tavolo.ts'
+import { CODICE_TAVOLO, FORMATI, aggiungiStudio, aperti, leggi as leggiTavolo, nomina, nuovo as nuovoTavolo, ricordaAperti, ricordaUltimo, tavoli } from '../laboratorio/tavolo.ts'
 import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
 import { conBlender } from '../laboratorio/convertitore.ts'
 import { avviaPorta } from './lavoro-diretto.ts'
@@ -33,27 +34,27 @@ ipcMain.handle('scultura:azione', (_e, nome: unknown, dati: unknown) => rispondi
 }))
 
 ipcMain.handle('scultura:scegli-ricetta', async (e) => {
-  const w = BrowserWindow.fromWebContents(e.sender)!
+  const w = cornice(e.sender)
   const r = await dialog.showOpenDialog(w, { title: 'Scegli una ricetta dello scultore', properties: ['openFile'], filters: [{ name: 'Ricetta dello scultore', extensions: ['json'] }] })
   if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
   return rispondi(() => esegui(ctx, 'scultura.nuova', { ricetta: leggiRicetta(r.filePaths[0]) }))
 })
 
 ipcMain.handle('scultura:importa', async (e, tavolo: unknown) => {
-  const w = BrowserWindow.fromWebContents(e.sender)!
+  const w = cornice(e.sender)
   const r = await dialog.showOpenDialog(w, { title: 'Importa uno o più file dello stesso modello', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Modelli 3D', extensions: FORMATI.map((f) => f.slice(1)) }] })
   if (r.canceled || !r.filePaths.length) return { ok: true, valore: null }
   return rispondiA(async () => await esegui(ctx, 'tavolo.metti', { tavolo, file: r.filePaths }))
 })
 
 ipcMain.handle('scultura:cartella-studio', async (e) => {
-  const w = BrowserWindow.fromWebContents(e.sender)!
+  const w = cornice(e.sender)
   const r = await dialog.showOpenDialog(w, { title: 'Scegli una cartella di modelli studio', properties: ['openDirectory'] })
   if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
   return rispondi(() => aggiungiStudio(ctx, r.filePaths[0]))
 })
 
-ipcMain.handle('scultura:finestra', () => rispondi(() => { const t = nuovoTavolo(ctx); void finestra(t.codice); return t.codice }))
+ipcMain.handle('scultura:finestra', () => rispondi(() => { const t = nuovoTavolo(ctx); void finestra(t.codice); return t.codice }))   // Ctrl+N nella pagina = scheda nuova
 
 ipcMain.handle('scultura:apri-tavolo', (_e, t: unknown) => rispondi(() => {
   if (typeof t !== 'string' || !CODICE_TAVOLO.test(t) || !tavoli(ctx).includes(t)) throw new ErroreComune(`Tavolo sconosciuto: ${String(t)}`, 'BS-0011')
@@ -62,35 +63,48 @@ ipcMain.handle('scultura:apri-tavolo', (_e, t: unknown) => rispondi(() => {
 
 ipcMain.handle('scultura:esempio', () => rispondi(() => esegui(ctx, 'scultura.nuova', { ricetta: leggiRicetta(join(import.meta.dirname, 'esempi', 'busto.json')) })))
 
-/** Una finestra del banco col suo tavolo: più finestre insieme, come le schede di un browser. Se il tavolo ha già la
- *  sua finestra, si porta davanti quella. */
-const finestre = new Map<string, BrowserWindow>()
-function finestra (tavolo: string): Promise<BrowserWindow> {
-  const c = finestre.get(tavolo)
-  if (c && !c.isDestroyed()) { c.show(); c.focus(); return Promise.resolve(c) }
-  const w = new BrowserWindow({
-    width: 1500, height: 920, backgroundColor: '#15171c', icon: ICONA, title: `Banco di scultura · ${tavolo}`,
-    webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false },
+/** L'unica finestra del banco, coi tavoli in schede come un browser (Nico 21/12: niente finestre separate). */
+let schede: Schede | undefined
+const nomeTavolo = (t: string) => { try { return leggiTavolo(ctx, t).nome ?? t } catch { return t } }
+const cornice = (wc?: Electron.WebContents) => schede?.w ?? (wc ? BrowserWindow.fromWebContents(wc) : null) ?? BrowserWindow.getAllWindows()[0]
+function finestra (tavolo: string, nome?: string): Promise<Electron.WebContents> {
+  if (nome !== undefined) { try { nomina(ctx, tavolo, nome) } catch { /* il nome non ferma l'apertura */ } }
+  schede ??= new Schede({
+    icona: ICONA,
+    preloadPagina: join(import.meta.dirname, 'ponte.cjs'),
+    preloadStriscia: join(import.meta.dirname, 'ponte-schede.cjs'),
+    pagina: join(import.meta.dirname, 'pagina', 'index.html'),
+    striscia: join(import.meta.dirname, 'schede', 'schede.html'),
+    nome: nomeTavolo,
+    modelli: (t) => { try { return leggiTavolo(ctx, t).modelli.map((m) => m.nome) } catch { return [] } },
+    ricorda: (aa, d) => { ricordaAperti(ctx, aa, d); ricordaUltimo(ctx, d) },
+    nuovo: () => nuovoTavolo(ctx).codice,
+    rinomina: (t, n) => { nomina(ctx, t, n) },
+    allaChiusura: () => app.quit(),
   })
-  w.removeMenu(); finestre.set(tavolo, w)
-  w.on('page-title-updated', (e) => e.preventDefault())
-  w.on('focus', () => { try { ricordaUltimo(ctx, tavolo) } catch { /* non ferma la finestra */ } })
-  try { ricordaUltimo(ctx, tavolo) } catch { /* idem */ }
-  w.on('closed', () => { if (finestre.get(tavolo) === w) finestre.delete(tavolo) })
-  return w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'), { query: { tavolo } }).then(() => w)
+  const r = schede.apri(tavolo)
+  if (nome !== undefined) schede.aggiorna()
+  return r
 }
 
 /** All'avvio si riapre l'ultimo tavolo (o il primo, nuovo); la porta di Claude si apre insieme. */
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12, base comune), poi le finestre
 app.whenReady().then(async () => {
   if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di scultura', COLORI_BANCHI['banco-scultura'], ICONA)) return
-  void finestra(ultimo(ctx) ?? nuovoTavolo(ctx).codice)
+  // si riaprono le schede dell'ultima volta, con davanti quella che era davanti
+  const a = aperti(ctx)
+  if (!a.aperti.length) void finestra(nuovoTavolo(ctx).codice)
+  else { for (const t of a.aperti) await finestra(t).catch(() => undefined); if (a.davanti) schede?.attiva(a.davanti) }
   avviaPorta({
     ctx,
     cartelleScript: [join(import.meta.dirname, 'script'), join(ctx.dati, 'script')],
     programmi: () => programmi(app.getPath('userData')),
-    finestra: (t) => finestra(t ?? nuovoTavolo(ctx).codice),
-    finestraDi: (t) => { const w = finestre.get(t); return w && !w.isDestroyed() ? w : undefined },
+    finestra: (t, n) => finestra(t ?? nuovoTavolo(ctx).codice, n),
+    finestraDi: (t) => schede?.di(t),
+    davanti: (t) => schede?.attiva(t),
+    cornice: () => cornice(),
+    tutte: () => schede?.tutte() ?? [],
+    dopoCambio: () => schede?.aggiorna(),
   })
 })
 app.on('window-all-closed', () => app.quit())

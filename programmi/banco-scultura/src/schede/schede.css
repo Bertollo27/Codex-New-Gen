@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 38px; overflow: hidden; background: #0e0f12; color: #d9d4c7; font: 13px system-ui, 'Segoe UI', sans-serif; user-select: none; }
+body { display: flex; align-items: flex-end; padding: 0 6px; gap: 4px; }
+#schede { display: flex; align-items: flex-end; gap: 2px; min-width: 0; flex: 0 1 auto; overflow: hidden; }
+#schede:has(.scheda:nth-child(5)) { flex: 1 1 auto; }
+.scheda { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 6px 0 12px; min-width: 90px; width: 240px; flex: 0 1 240px;
+  background: #1b1d22; border: 1px solid #2a2d34; border-bottom: none; border-radius: 8px 8px 0 0; cursor: default; }
+.scheda:hover { background: #23262c; }
+.scheda.davanti { background: #15171c; border-color: #3a3e47; box-shadow: inset 0 2px 0 #d6a64a; color: #fff; }
+.scheda .nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scheda .cod { color: #8d8a82; font-size: 11px; }
+.scheda input { flex: 1; min-width: 0; font: inherit; color: #fff; background: #0e0f12; border: 1px solid #d6a64a; border-radius: 4px; padding: 2px 4px; }
+.scheda .x { width: 22px; height: 22px; border: none; border-radius: 4px; background: transparent; color: #a9a59b; font-size: 14px; line-height: 1; cursor: pointer; }
+.scheda .x:hover { background: #3a3e47; color: #fff; }
+.scheda.sopra { outline: 2px dashed #d6a64a; }
+#nuova { flex: 0 0 auto; width: 30px; height: 28px; margin-bottom: 2px; border: none; border-radius: 6px; background: transparent; color: #d9d4c7; font-size: 18px; cursor: pointer; }
+#nuova:hover { background: #2a2d34; }

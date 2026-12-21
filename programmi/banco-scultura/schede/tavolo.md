@@ -1,11 +1,12 @@
 # Scheda: il tavolo dei modelli e i modelli studio
 
 Richiesta di Nico (21/12/2026): il banco accetta i modelli studio e l'importazione di modelli, carica due modelli
-distinti nella stessa finestra e apre più finestre insieme, come un browser.
+distinti nella stessa finestra e apre più tavoli insieme, come un browser. Dalla 0.8.0 (Nico 21/12: «non devono aprirsi
+in schermate separate, ma divise in schede come in un browser») c'è una finestra sola e ogni tavolo è una sua scheda.
 
 ## Come funziona
 
-- **Tavolo** (`src/laboratorio/tavolo.ts`): ogni finestra ha il suo tavolo `TAV-nnnn`, in `<dati>/tavoli/TAV-nnnn.json`.
+- **Tavolo** (`src/laboratorio/tavolo.ts`): ogni scheda ha il suo tavolo `TAV-nnnn`, in `<dati>/tavoli/TAV-nnnn.json`.
   Il tavolo ricorda la scultura aperta e i modelli `MOD-nnnn` messi accanto a lei, ognuno coi percorsi assoluti dei suoi
   file: il modello resta nella sua cartella, il banco non ne fa copie. Togliere un modello toglie solo il segno.
 - **Un modello, più file**: i modelli a pezzi (es. destro, sinistro e fondo dello stesso corpo) si mettono sul tavolo
@@ -14,11 +15,17 @@ distinti nella stessa finestra e apre più finestre insieme, come un browser.
   «metri» si legge in centimetri, più di 1000 in millimetri (lo dice l'elenco).
 - **Fila**: i modelli visibili stanno a destra della scultura, coi piedi a terra e centrati in profondità, a 18 cm l'uno
   dall'altro; ◀ ▶ cambiano il posto. «Creta» li mostra del colore della scultura, per confrontare solo le forme.
-  La scultura si può spegnere (per finestra). F inquadra tutto ciò che si vede, nella parte libera dagli strumenti.
-- **Modelli studio**: cartelle scelte una volta (`<dati>/studio.json`, comuni a tutte le finestre); il banco mostra le
+  La scultura si può spegnere (per scheda). F inquadra tutto ciò che si vede, nella parte libera dagli strumenti.
+- **Modelli studio**: cartelle scelte una volta (`<dati>/studio.json`, comuni a tutte le schede); il banco mostra le
   sottocartelle fino a due livelli che hanno modelli dentro. Clic sul nome = tutta la cartella come un modello; «un file
   solo» = un file.
-- **Finestre**: «Nuova finestra» o Ctrl+N apre un'altra finestra con un tavolo nuovo; all'avvio si riapre l'ultimo tavolo.
+- **Schede** (0.8.0, `src/programma/schede.ts`, striscia in `src/schede/`): una finestra sola; in cima la striscia
+  delle schede, una per tavolo, col nome del tavolo (campo `nome`, azione `tavolo.nome`) o il suo codice. Clic = davanti,
+  ✕ o rotella = chiudi (il tavolo resta salvato; con lavoro non salvato chiede prima), doppio clic = rinomina,
+  trascina = cambia ordine, + o Ctrl+T / Ctrl+N = tavolo nuovo, Ctrl+Tab e Ctrl+Maiusc+Tab = scheda dopo/prima,
+  Ctrl+1…9 = scheda n (9 = ultima), Ctrl+W = chiudi. Ogni scheda è la pagina del banco col suo tavolo (una
+  WebContentsView): solo quella davanti si disegna. All'avvio si riaprono tutte le schede dell'ultima volta
+  (`<dati>/tavoli/aperti.json`), con davanti quella che era davanti; la tendina «Sul tavolo» apre un tavolo nella sua scheda.
 - **Dati**: `SCULTURA_DATI`, poi `dati` in `%APPDATA%\banco-scultura\impostazioni.json`, poi Documenti\Banco di scultura.
 
 ## Errori

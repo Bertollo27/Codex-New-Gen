@@ -16,7 +16,7 @@ import { busto, colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
 import { annullaPasso, riprendi, scarta } from './bozza.ts'
-import { annullaModello, ultimoFuModello } from './maglia.ts'
+import { annullaModello, nonSalvati, ultimoFuModello } from './maglia.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
@@ -128,7 +128,7 @@ $('#traduci').addEventListener('click', async () => {
   await apri(S.codice, v?.n)
 })
 
-// ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il tavolo, Ctrl+N finestra nuova
+// ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il tavolo, Ctrl+N scheda nuova
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('textarea,input,select')) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); annulla(); return }
@@ -136,6 +136,9 @@ addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); void chiama(() => window.scultura.nuovaFinestra()); return }
   if (e.key.toLowerCase() === 'f' && !e.ctrlKey) inquadraTutto()
 })
+
+// ---------- chiudere la scheda con lavoro non salvato: il programma chiede prima (beforeunload)
+addEventListener('beforeunload', (e) => { if (S.modificata || nonSalvati().length) e.preventDefault() })
 
 // ---------- la porta di Claude: quando Claude cambia qualcosa da fuori, la finestra si rilegge; per le foto si gira
 window.scultura.suEvento(async (x) => {
