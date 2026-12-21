@@ -1,11 +1,15 @@
 // LE AZIONI DEL BANCO DI SCULTURA (porta unica fra la pagina e il programma): ogni dato in ingresso si controlla qui,
-// prima di toccare il disco. La pagina chiama solo per nome, sempre con lo spazio «scultura.».
+// prima di toccare il disco. La pagina chiama solo per nome, con gli spazi «scultura.», «tavolo.» e «studio.».
 import type { Autore, Messaggio, V3 } from '../forme/ricetta.ts'
 import { oggetto, testo, type Dati } from '../../../comune/src/azioni.ts'
 import * as A from './archivio.ts'
 import * as K from './controlli.ts'
 import { ErroreComune } from './errori.ts'
 import { rispondi } from './regole.ts'
+import * as T from './tavolo.ts'
+import * as M from './modelli.ts'
+import * as L from './libreria.ts'
+import { grigliaPer } from '../motore/griglia.ts'
 
 const codice = (d: Dati) => testo(d, 'codice', A.CODICE_SCULTURA)
 const intero = (d: Dati, k: string) => { const v = d[k]; if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) throw new ErroreComune(`«${k}» non valido`, 'BC-0001'); return v }
@@ -39,6 +43,14 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
     if (!AUTORI.includes(da)) throw new ErroreComune('Autore non valido', 'BC-0001')
     return A.salvaVersione(ctx, codice(d), { da, nota: typeof d.nota === 'string' ? d.nota : '', ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti) })
   },
+  'scultura.bozza': (ctx, x) => A.bozza(ctx, codice(oggetto(x, 'scultura.bozza'))),
+  'scultura.salvaBozza': (ctx, x) => {
+    const d = oggetto(x, 'scultura.salvaBozza')
+    if (!Array.isArray(d.storico) || d.storico.length > 200) throw new ErroreComune('Storico non valido', 'BC-0001')
+    const storico = d.storico.slice(-A.STORICO).map((p) => { const q = oggetto(p, 'storico'); return { ricetta: K.ricetta(q.ricetta), nTratti: intero({ n: (q.nTratti as number) + 1 }, 'n') - 1 } })
+    return A.salvaBozza(ctx, codice(d), { base: intero(d, 'base'), ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti), storico })
+  },
+  'scultura.scartaBozza': (ctx, x) => A.scartaBozza(ctx, codice(oggetto(x, 'scultura.scartaBozza'))),
   'scultura.annullaVersione': (ctx, x) => { const d = oggetto(x, 'scultura.annullaVersione'); return A.annullaVersione(ctx, codice(d), intero(d, 'n')) },
   /** Nico scrive: il messaggio si salva e le regole dello scultore rispondono subito (proposta o passaggio a Claude). */
   'scultura.scrivi': (ctx, x) => {
@@ -62,6 +74,52 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
     const lista = Array.isArray(d.lista) ? d.lista.filter((y): y is string => typeof y === 'string').slice(0, 60) : undefined
     return A.scrivi(ctx, codice(d), { chi, testo: testo(d, 'testo'), ...(lista ? { lista } : {}), ...(d.versione != null ? { versione: intero(d, 'versione') } : {}) })
   },
+  // ---------- modelli nuovi: un blocco da scolpire, l'argilla da un modello importato, la fusione di due sculture
+  'scultura.nuovoModello': (ctx, x) => {
+    const d = oggetto(x, 'scultura.nuovoModello'), nome = testo(d, 'nome').trim().slice(0, 120)
+    if (typeof d.altezza !== 'number') throw new ErroreComune('Altezza mancante', 'BC-0001')
+    return A.nuova(ctx, M.ricettaNuova(nome, d.altezza, d.simmetrica !== false, d.forma === 'sfera' ? 'sfera' : 'blocco'))
+  },
+  'scultura.daModello': (ctx, x) => {
+    const d = oggetto(x, 'scultura.daModello'), nome = testo(d, 'nome').trim().slice(0, 120)
+    const lo = v3(d.lo), hi = v3(d.hi), byte = d.volume
+    if (!lo || !hi || !(byte instanceof Uint8Array)) throw new ErroreComune('Scatola o volume mancanti', 'BS-0016')
+    const g = grigliaPer(lo, hi, typeof d.passo === 'number' ? Math.max(0.003, Math.min(0.05, d.passo)) : 0.005)
+    if (byte.length !== g.n[0] * g.n[1] * g.n[2] * 2) throw new ErroreComune('Il volume non è della misura della griglia', 'BS-0016')
+    const r = K.ricetta({ formato: 'scultura-ricetta/1', nome, simmetrica: false, griglia: g, volume: { file: 'volume.bin', ...(typeof d.da === 'string' ? { da: d.da.slice(0, 300) } : {}) }, raccordo: 0.01, base: [], masse: [] })
+    const s = A.nuova(ctx, r); A.scriviVolume(ctx, s.codice, 'volume.bin', byte); return s
+  },
+  'scultura.volume': (ctx, x) => { const d = oggetto(x, 'scultura.volume'); return A.leggiVolume(ctx, codice(d), testo(d, 'file')) },
+  'scultura.fondi': (ctx, x) => { const d = oggetto(x, 'scultura.fondi'); return M.fondi(ctx, codice(d), testo(d, 'altra', A.CODICE_SCULTURA)) },
+  'tavolo.pezzi': (ctx, x) => { const d = oggetto(x, 'tavolo.pezzi'); return T.pezzi(ctx, d.tavolo, d.pezzi) },
+  // ---------- il tavolo dei modelli da guardare accanto alla scultura
+  'tavolo.elenco': (ctx) => T.tavoli(ctx),
+  'tavolo.riassunto': (ctx) => T.riassunto(ctx),
+  'tavolo.nuovo': (ctx) => T.nuovo(ctx),
+  'tavolo.leggi': (ctx, x) => T.leggi(ctx, oggetto(x, 'tavolo.leggi').tavolo),
+  'tavolo.scultura': (ctx, x) => { const d = oggetto(x, 'tavolo.scultura'); return T.apriScultura(ctx, d.tavolo, d.codice) },
+  'tavolo.file': (ctx, x) => { const d = oggetto(x, 'tavolo.file'); return T.fileDelModello(ctx, d.tavolo, d.codice) },
+  'tavolo.metti': (ctx, x) => { const d = oggetto(x, 'tavolo.metti'); return T.metti(ctx, d.tavolo, d.file, d.nome) },
+  'tavolo.cambia': (ctx, x) => { const d = oggetto(x, 'tavolo.cambia'); return T.cambia(ctx, d.tavolo, d.codice, d) },
+  'tavolo.togli': (ctx, x) => { const d = oggetto(x, 'tavolo.togli'); return T.togli(ctx, d.tavolo, d.codice) },
+  'tavolo.sposta': (ctx, x) => { const d = oggetto(x, 'tavolo.sposta'); return T.sposta(ctx, d.tavolo, d.codice, d.verso) },
+  // ---------- la libreria dei modelli (originali nostri, studio esterni)
+  'libreria.sfoglia': (ctx, x) => L.sfoglia(ctx, x == null ? 'originali' : oggetto(x, 'libreria.sfoglia').parte),
+  'libreria.scheda': (ctx, x) => L.leggiScheda(ctx, oggetto(x, 'libreria.scheda').cartella),
+  'libreria.commenta': (ctx, x) => { const d = oggetto(x, 'libreria.commenta'); return L.commenta(ctx, d.cartella, d) },
+  'libreria.togliCommento': (ctx, x) => { const d = oggetto(x, 'libreria.togliCommento'); return L.togliCommento(ctx, d.cartella, d.id) },
+  'libreria.vota': (ctx, x) => { const d = oggetto(x, 'libreria.vota'); return L.vota(ctx, d.cartella, d.voto) },
+  'libreria.archivia': (ctx, x) => { const d = oggetto(x, 'libreria.archivia'); return L.archivia(ctx, d.cartella, d.archiviato) },
+  'libreria.anteprima': (ctx, x) => L.leggiAnteprima(ctx, oggetto(x, 'libreria.anteprima').cartella),
+  'libreria.salvaAnteprima': (ctx, x) => { const d = oggetto(x, 'libreria.salvaAnteprima'); return L.salvaAnteprima(ctx, d.cartella, d.byte) },
+  'libreria.file': (ctx, x) => L.file(ctx, oggetto(x, 'libreria.file').cartella),
+  'libreria.metti': (ctx, x) => {
+    const d = oggetto(x, 'libreria.metti'), ff = L.percorsi(ctx, d.cartella)
+    return T.metti(ctx, d.tavolo, ff, String(d.cartella).split('/').pop(), d.cartella as string)
+  },
+  'studio.cartelle': (ctx) => T.cartelleStudio(ctx),
+  'studio.sfoglia': (ctx) => T.sfoglia(ctx),
+  'studio.togli': (ctx, x) => T.togliStudio(ctx, oggetto(x, 'studio.togli').cartella),
 }
 
 export function esegui (ctx: A.Contesto, nome: string, dati?: unknown): unknown {

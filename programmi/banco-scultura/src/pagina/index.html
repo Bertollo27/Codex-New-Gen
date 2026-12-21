@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:">
   <title>Banco di scultura</title>
   <link rel="stylesheet" href="stile.css">
 </head>
@@ -12,10 +12,37 @@
   <select id="sculture" aria-label="Scultura aperta"></select>
   <button id="bEsempio" type="button" title="Una scultura nuova dal busto d'esempio">Nuova dall'esempio</button>
   <button id="bRicetta" type="button" title="Una scultura nuova da una ricetta dello scultore (file .json)">Nuova da una ricetta…</button>
+  <button id="bImporta" type="button" title="Metti sul tavolo uno o più file .glb, .gltf, .obj, .stl dello stesso modello">Importa modello…</button>
+  <button id="bFinestra" type="button" title="Un'altra finestra del banco, col suo tavolo (Ctrl+N)">Nuova finestra</button>
   <span class="chi" id="chi"></span>
+  <span id="nonSalvato" hidden role="status"></span>
 </header>
 
 <aside id="sx">
+  <h2>Sul tavolo <select id="tavoli" aria-label="Apri un altro tavolo" title="Apri la finestra di un altro tavolo"></select></h2>
+  <ul id="tavolo"></ul>
+  <details id="cNuovo">
+    <summary>Modello nuovo</summary>
+    <form id="fNuovo">
+      <label>Nome <input name="nome" value="Modello nuovo" maxlength="120"></label>
+      <label>Altezza <input name="altezza" type="number" min="5" max="300" value="180" step="1"> cm</label>
+      <label>Forma <select name="forma"><option value="blocco">Blocco</option><option value="sfera">Sfera</option></select></label>
+      <label>Simmetria <select name="simmetrica"><option value="si">Simmetrico (corpi: il destro è lo specchio)</option><option value="no">Libero (oggetti, pezzi da una parte)</option></select></label>
+      <label>Con quello di adesso <select name="separato"><option value="no">Prende il suo posto</option><option value="si">Gli sta accanto, separato</option></select></label>
+      <button type="submit" class="pieno">Crea</button>
+    </form>
+  </details>
+  <details id="cLibreria" open>
+    <summary>Libreria · i nostri modelli</summary>
+    <div class="r"><select id="libFiltro" aria-label="Quali modelli"><option value="attivi">Da guardare</option><option value="archiviati">Archiviati</option><option value="tutti">Tutti</option></select><input id="libCerca" type="search" placeholder="Cerca" aria-label="Cerca nella libreria"></div>
+    <div class="r"><button type="button" id="bLibAggiorna" class="piccolo" title="Rileggi la libreria">Rileggi</button><button type="button" id="bLibAnteprime" class="piccolo" title="Fai le anteprime che mancano (una per volta)">Anteprime mancanti</button></div>
+    <div id="libreria"></div>
+  </details>
+  <details id="cStudio">
+    <summary>Altre cartelle di modelli</summary>
+    <div class="r"><button type="button" id="bStudio" class="piccolo">Aggiungi cartella…</button><button type="button" id="bAggiornaStudio" class="piccolo" title="Rileggi le cartelle">Rileggi</button></div>
+    <div id="studio"></div>
+  </details>
   <h2>Masse dello scultore</h2>
   <ul id="masse"></ul>
   <h2>Versioni</h2>
@@ -65,6 +92,7 @@
 <aside id="dx">
   <div id="pannello" role="region" aria-label="Impostazioni dello strumento"></div>
   <div id="scheda"></div>
+  <section id="scheda" hidden aria-label="Scheda del modello della libreria"></section>
   <div id="chat">
     <h2>Chat con lo scultore</h2>
     <div id="msg" aria-live="polite"></div>
@@ -76,8 +104,10 @@
   </div>
 </aside>
 
+<div id="suggerimento" role="status" hidden></div>
 <div id="avviso" role="status" hidden></div>
 <div id="attesa" hidden>Un momento…</div>
 <script type="module" src="pagina.js"></script>
+<div id="anteprima" hidden></div>
 </body>
 </html>

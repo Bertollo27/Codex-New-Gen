@@ -1,0 +1,45 @@
+# Scheda: il tavolo dei modelli e i modelli studio
+
+Richiesta di Nico (21/12/2026): il banco accetta i modelli studio e l'importazione di modelli, carica due modelli
+distinti nella stessa finestra e apre più finestre insieme, come un browser.
+
+## Come funziona
+
+- **Tavolo** (`src/laboratorio/tavolo.ts`): ogni finestra ha il suo tavolo `TAV-nnnn`, in `<dati>/tavoli/TAV-nnnn.json`.
+  Il tavolo ricorda la scultura aperta e i modelli `MOD-nnnn` messi accanto a lei, ognuno coi percorsi assoluti dei suoi
+  file: il modello resta nella sua cartella, il banco non ne fa copie. Togliere un modello toglie solo il segno.
+- **Un modello, più file**: i modelli a pezzi (es. destro, sinistro e fondo dello stesso corpo) si mettono sul tavolo
+  come un modello solo e si muovono insieme.
+- **Formati**: `.glb`, `.gltf` incorporato, `.obj`, `.stl`; al massimo 300 MB per modello. Un modello alto più di 20
+  «metri» si legge in centimetri, più di 1000 in millimetri (lo dice l'elenco).
+- **Fila**: i modelli visibili stanno a destra della scultura, coi piedi a terra e centrati in profondità, a 18 cm l'uno
+  dall'altro; ◀ ▶ cambiano il posto. «Creta» li mostra del colore della scultura, per confrontare solo le forme.
+  La scultura si può spegnere (per finestra). F inquadra tutto ciò che si vede, nella parte libera dagli strumenti.
+- **Modelli studio**: cartelle scelte una volta (`<dati>/studio.json`, comuni a tutte le finestre); il banco mostra le
+  sottocartelle fino a due livelli che hanno modelli dentro. Clic sul nome = tutta la cartella come un modello; «un file
+  solo» = un file.
+- **Finestre**: «Nuova finestra» o Ctrl+N apre un'altra finestra con un tavolo nuovo; all'avvio si riapre l'ultimo tavolo.
+- **Dati**: `SCULTURA_DATI`, poi `dati` in `%APPDATA%\banco-scultura\impostazioni.json`, poi Documenti\Banco di scultura.
+
+## Errori
+
+BS-0010 modello illeggibile, troppo grande o di formato non aperto · BS-0011 modello o tavolo sconosciuto ·
+BS-0012 cartella dei modelli studio sconosciuta.
+
+## Modelli nuovi e argilla (0.4.0)
+
+- **Scolpisci** (accanto a un modello importato): i triangoli diventano un campo di distanza a griglia 5 mm (fascia stretta
+  attorno alla pelle, esterno riempito dal bordo), salvato una volta in `sculture/SCU-…/volume.bin` (Int16). Nasce una
+  scultura libera (non simmetrica) che si lavora con tutti i pennelli.
+- **Modello nuovo**: nome, altezza, forma (blocco o sfera), simmetrico o libero; «separato» lo mette sul tavolo accanto
+  alla scultura attiva come pezzo a sé, altrimenti lo apre al suo posto.
+- **Pezzi**: le altre sculture del tavolo si vedono in argilla; «Lavora qui» la rende attiva, «Fondi» unisce le masse
+  dell'altra in quella attiva (versione nuova con la nota «Fusa con …»), ✕ la toglie dal tavolo (resta in archivio).
+- **Cursore**: con un pennello scelto l'anello si vede su tutta la vista 3D: d'oro sulla scultura, grigio altrove, con
+  l'avviso «premi Scolpisci» sui modelli importati.
+
+BS-0016: le sculture nate da un modello importato non si fondono ancora.
+
+## Limiti di oggi
+
+Fondere due sculture nate da modelli importati; spostare o ruotare un pezzo intero.

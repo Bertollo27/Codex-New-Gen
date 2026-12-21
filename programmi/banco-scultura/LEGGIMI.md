@@ -61,7 +61,12 @@ Per ora lo fa a mano dal pc2; il collegamento diretto è un pezzo futuro.
 | Motore: campo a griglia, masse, pennelli, superficie, «Trasforma in ricetta» | prima versione, prove verdi | `src/motore/`, `schede/motore.md` |
 | Archivio delle sculture, versioni, chat, regole dello scultore, azioni | prima versione, prove verdi | `src/laboratorio/`, `schede/archivio.md` |
 | Finestra: masse, versioni, 20 strumenti coi loro pannelli, chat, misure | prima versione | `src/programma/`, `src/pagina/`, `schede/pagina.md` |
+| Tavolo dei modelli: più modelli nella stessa finestra in fila (.glb .gltf .obj .stl, anche a più file), cartelle dei modelli studio, più finestre insieme ognuna col suo tavolo (Ctrl+N), cartella dei dati da `impostazioni.json` | 0.2.0, prove verdi | `src/laboratorio/tavolo.ts`, `src/pagina/tavolo.ts`, `schede/tavolo.md` |
 | Busto d'esempio (ricetta) | fatto | `esempi/busto.json` |
+| Modelli nuovi (blocco o sfera, simmetrici o liberi) da fondere o tenere separati; «Scolpisci» un modello importato (diventa argilla); «Aggiungi una massa»; pennello visibile in tutta la vista | 0.4.0, prove verdi | `src/laboratorio/modelli.ts`, `src/motore/volume.ts`, `src/motore/griglia.ts`, `schede/tavolo.md` |
+| Libreria dei modelli su D: (originali e studio, per tipo): anteprime, voti, commenti su punti, archivio; versione a livelli dei modelli divisi dal dissettore | 0.5.0, prove verdi | `src/laboratorio/libreria.ts`, `src/pagina/libreria.ts`, `schede/libreria.md` |
+| Bozza sul disco a ogni modifica, Annulla anche dopo un riavvio, avviso fisso «⚠ Non salvato» | 0.5.0, prove verdi | `src/pagina/bozza.ts`, `src/laboratorio/archivio.ts`, `schede/archivio.md` |
 | Esportazione per la Bottega (.glb con `_PEZZO`, UV) | da fare (prossimo pezzo) | concordato col thread della Bottega il 21/12 |
-| Collegamento diretto con Claude, griglia più fine sul pc2 | più avanti | |
+| Porta per il lavoro diretto di Claude (comandi, foto delle finestre) e cassetto degli script Python e Blender | 0.3.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/script.ts`, `src/programma/lavoro-diretto.ts`, `script/`, `schede/porta.md` |
+| Griglia più fine sul pc2 | più avanti | |
 | Pennello con stampo, gabbia delle proporzioni | più avanti | |

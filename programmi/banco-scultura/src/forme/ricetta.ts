@@ -1,6 +1,7 @@
 // FORME DEI DATI del Banco di scultura: la ricetta dello scultore, le pennellate di chi ritocca, le versioni e la chat.
-// Metri; z su, davanti = −y, +x = sinistra del personaggio. Le masse si scrivono solo per il lato sinistro (x ≥ 0):
-// il campo si calcola con |x|, quindi la ricetta è sempre simmetrica; i ritocchi possono esserlo o no.
+// Metri; z su, davanti = −y, +x = sinistra del personaggio. Di base la ricetta è simmetrica: le masse si scrivono solo
+// per il lato sinistro (x ≥ 0) e il destro è lo specchio; con «simmetrica: false» (oggetti, pezzi da una parte sola)
+// ogni massa sta dove è scritta. I ritocchi possono essere specchiati o no.
 
 export type V3 = [number, number, number]
 
@@ -32,6 +33,8 @@ export interface Ricetta {
   formato: 'scultura-ricetta/1'
   nome: string
   griglia: Griglia
+  simmetrica?: boolean                             // di base sì: le masse si scrivono a sinistra e il destro è lo specchio
+  volume?: { file: string; da?: string }           // argilla da un modello importato: campo sulla stessa griglia (volume.bin)
   raccordo?: number                                // raccordo fra le masse e i volumi di base
   argilla?: { passate: number; forza: number }     // passata d'amalgama dello scultore (regola di Nico 21/12)
   tagli?: Taglio[]

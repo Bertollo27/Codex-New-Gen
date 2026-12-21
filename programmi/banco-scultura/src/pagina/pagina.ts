@@ -11,7 +11,10 @@ import { disegnaManiglie, elencoMasse, schedaMassa, suParla } from './masse.ts'
 import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
-import { colora, ctr, cam } from './vista.ts'
+import { colora } from './vista.ts'
+import { sfogliaLibreria } from './libreria.ts'
+import { annullaPasso, riprendi, scarta } from './bozza.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -39,7 +42,7 @@ suImpostazioni((t) => {
   else if (id === 'rGuarda') guardaDa(String(I('riferimento').vista))
   else if (id === 'mCancella') { righello.misure = []; righello.a = null; disegnaMisure(); elencaMisure() }
 })
-dopoRete(() => { disegnaManiglie(); aggiornaSezione() })
+dopoRete(() => { disegnaManiglie(); aggiornaSezione(); dopoScultura() })
 suModifica(() => elencoVersioni())
 suParla(parlaDi)
 
@@ -55,6 +58,7 @@ let confermaT = 0
 function lasciaModifiche () { if (!S.modificata || Date.now() - confermaT < 4000) return true; confermaT = Date.now(); avvisa('Hai modifiche non salvate: clicca di nuovo per lasciarle, oppure «Salva versione».', true); return false }
 $('#versioni').addEventListener('click', (e) => {
   const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-i]'); if (!li || !lasciaModifiche()) return
+  if (S.modificata) void scarta()
   apriVersione(Number(li.dataset.i)); dopoApertura()
 })
 function dopoApertura () { if (S.scelta && !S.ric.masse.some((m) => m.id === S.scelta) && !S.ric.base.some((m) => m.id === S.scelta)) S.scelta = null; elencoMasse(); elencoVersioni(); schedaMassa() }
@@ -63,9 +67,15 @@ function dopoApertura () { if (S.scelta && !S.ric.masse.some((m) => m.id === S.s
 async function apri (codice: string, n?: number) {
   const r = await azione<{ scultura: Scultura; versioni: Versione[]; chat: Messaggio[] }>('scultura.apri', { codice }); if (!r) return
   const cambia = codice !== S.codice; S.codice = codice; S.versioni = r.versioni; S.chat = r.chat
+  if (cambia) await ricordaScultura(codice)
   let i = n == null || n < 0 ? -1 : r.versioni.findIndex((v) => v.n === n)
   if (i < 0) i = n == null && !cambia && !S.modificata ? Math.min(S.att, r.versioni.length - 1) : r.versioni.map((v) => !v.annullata).lastIndexOf(true)
-  if (cambia || n != null || !S.modificata) { apriVersione(i); dopoApertura() } else elencoVersioni()
+  if (cambia || n != null || !S.modificata) {
+    apriVersione(i)
+    // lavoro non salvato di una volta precedente (chiusura improvvisa, o scultura lasciata con modifiche): riprende da lì
+    if (n == null || n < 0) { const b = await riprendi(); if (b) { void ricalcola(); avvisa(`Ripreso il lavoro non salvato del ${ora(b.quando)}: «Salva versione» per tenerlo, Annulla per tornare indietro`) } }
+    dopoApertura()
+  } else elencoVersioni()
   disegnaChat(); disegnaSegni(); elencoSculture()
 }
 function elencoSculture () {
@@ -97,7 +107,8 @@ $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
 function annulla () {
   const v = S.versioni[S.att]
-  if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
+  if (annullaPasso()) { void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
+  if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
 }
 $('#annulla').addEventListener('click', annulla)
 
@@ -112,18 +123,35 @@ $('#traduci').addEventListener('click', async () => {
   await apri(S.codice, v?.n)
 })
 
-// ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il modello
+// ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il tavolo, Ctrl+N finestra nuova
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('textarea,input,select')) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); annulla(); return }
   if ((e.key === '[' || e.key === ']') && 'raggio' in I()) { const v = I(); v.raggio = Math.max(0.5, Math.min(10, v.raggio + (e.key === ']' ? 0.5 : -0.5))); usa(S.attrezzo); return }
-  if (e.key.toLowerCase() === 'f') { const g = S.ric.griglia; ctr.target.set(0, g.lo[2] + g.n[2] * g.passo / 2, 0); cam.position.set(0.66, 0.86, 1.8); ctr.update() }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); void chiama(() => window.scultura.nuovaFinestra()); return }
+  if (e.key.toLowerCase() === 'f' && !e.ctrlKey) inquadraTutto()
 })
 
-// ---------- avvio: l'ultima scultura, oppure una nuova dall'esempio
+// ---------- la porta di Claude: quando Claude cambia qualcosa da fuori, la finestra si rilegge; per le foto si gira
+window.scultura.suEvento(async (x) => {
+  if (x.tipo === 'aggiorna') {
+    await aggiornaTavolo()
+    S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? S.sculture
+    const sua = sculturaDelTavolo()
+    if (sua && sua !== S.codice && !S.modificata) await apri(sua, -1); else if (S.codice) await apri(S.codice)
+  } else if (x.tipo === 'vista' && x.vista !== 'com-è') inquadraTutto(x.vista)
+})
+
+collegaSculture((c) => apri(c, -1), () => S.modificata)
+
+// ---------- avvio: il tavolo di questa finestra, la sua scultura (o l'ultima, o una nuova dall'esempio)
 void (async () => {
   usa('scegli')
   S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? []
   if (!S.sculture.length) { const s = await chiama(() => window.scultura.esempio()); if (s) S.sculture = [s] }
-  if (S.sculture.length) await apri(S.sculture[S.sculture.length - 1].codice, -1)
+  await sfogliaLibreria(); await avviaTavolo()
+  const sua = sculturaDelTavolo()
+  const c = sua && S.sculture.some((s) => s.codice === sua) ? sua : S.sculture[S.sculture.length - 1]?.codice
+  if (c) await apri(c, -1)
+  inquadraTutto()
 })()

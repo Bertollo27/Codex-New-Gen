@@ -11,7 +11,7 @@ export function traduci (c: Campo, r: Ricetta, rete: Rete): { ricetta: Ricetta; 
   for (let i = 0; i < rete.massa.length; i++) {
     const x = v[3 * i], y = v[3 * i + 1], z = v[3 * i + 2], ri = c.campione(c.rit, x, y, z)
     // la massa sotto il ritocco: la superficie si è spostata di |ri|, quindi si cerca un poco più lontano
-    const mi = Math.abs(ri) < 0.0005 ? rete.massa[i] : massaDi(ind, x, y, z, 0.006 + Math.abs(ri)); if (mi < 0) continue
+    const mi = Math.abs(ri) < 0.0005 ? rete.massa[i] : massaDi(ind, x, y, z, 0.006 + Math.abs(ri), r.simmetrica !== false); if (mi < 0) continue
     const s = somma[mi], T = c.tot
     const g: V3 = [c.campione(T, x + h, y, z) - c.campione(T, x - h, y, z), c.campione(T, x, y + h, z) - c.campione(T, x, y - h, z), c.campione(T, x, y, z + h) - c.campione(T, x, y, z - h)]
     const l = Math.hypot(...g) || 1; if (x < 0) g[0] *= -1 // le masse sono scritte per il lato sinistro

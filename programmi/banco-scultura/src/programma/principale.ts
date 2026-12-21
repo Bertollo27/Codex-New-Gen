@@ -7,8 +7,12 @@ import { rispondi as rispondiComune } from '../../../comune/src/risposta.ts'
 import type { Contesto } from '../laboratorio/archivio.ts'
 import { esegui } from '../laboratorio/azioni.ts'
 import { ErroreComune, INTERNO } from '../laboratorio/errori.ts'
+import { CODICE_TAVOLO, FORMATI, aggiungiStudio, nuovo as nuovoTavolo, ricordaUltimo, tavoli, ultimo } from '../laboratorio/tavolo.ts'
+import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
+import { avviaPorta } from './lavoro-diretto.ts'
 
-const ctx: Contesto = { dati: process.env.SCULTURA_DATI || join(app.getPath('documents'), 'Banco di scultura') }
+const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents')) }
+ctx.libreria = cartellaLibreria(process.env.SCULTURA_LIBRERIA, app.getPath('userData'), ctx.dati)
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice (base comune). Nessun errore si perde. */
 const rispondi = <T>(f: () => T) => rispondiComune(f, INTERNO)
@@ -17,7 +21,7 @@ const leggiRicetta = (file: string) => {
 }
 
 ipcMain.handle('scultura:azione', (_e, nome: unknown, dati: unknown) => rispondi(() => {
-  if (typeof nome !== 'string' || !nome.startsWith('scultura.')) throw new ErroreComune('Azione sconosciuta', 'BC-0009')
+  if (typeof nome !== 'string' || !/^(scultura|tavolo|studio)\./.test(nome)) throw new ErroreComune('Azione sconosciuta', 'BC-0009')
   return esegui(ctx, nome, dati)
 }))
 
@@ -28,16 +32,56 @@ ipcMain.handle('scultura:scegli-ricetta', async (e) => {
   return rispondi(() => esegui(ctx, 'scultura.nuova', { ricetta: leggiRicetta(r.filePaths[0]) }))
 })
 
+ipcMain.handle('scultura:importa', async (e, tavolo: unknown) => {
+  const w = BrowserWindow.fromWebContents(e.sender)!
+  const r = await dialog.showOpenDialog(w, { title: 'Importa uno o più file dello stesso modello', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Modelli 3D', extensions: FORMATI.map((f) => f.slice(1)) }] })
+  if (r.canceled || !r.filePaths.length) return { ok: true, valore: null }
+  return rispondi(() => esegui(ctx, 'tavolo.metti', { tavolo, file: r.filePaths }))
+})
+
+ipcMain.handle('scultura:cartella-studio', async (e) => {
+  const w = BrowserWindow.fromWebContents(e.sender)!
+  const r = await dialog.showOpenDialog(w, { title: 'Scegli una cartella di modelli studio', properties: ['openDirectory'] })
+  if (r.canceled || !r.filePaths[0]) return { ok: true, valore: null }
+  return rispondi(() => aggiungiStudio(ctx, r.filePaths[0]))
+})
+
+ipcMain.handle('scultura:finestra', () => rispondi(() => { const t = nuovoTavolo(ctx); void finestra(t.codice); return t.codice }))
+
+ipcMain.handle('scultura:apri-tavolo', (_e, t: unknown) => rispondi(() => {
+  if (typeof t !== 'string' || !CODICE_TAVOLO.test(t) || !tavoli(ctx).includes(t)) throw new ErroreComune(`Tavolo sconosciuto: ${String(t)}`, 'BS-0011')
+  void finestra(t); return t
+}))
+
 ipcMain.handle('scultura:esempio', () => rispondi(() => esegui(ctx, 'scultura.nuova', { ricetta: leggiRicetta(join(import.meta.dirname, 'esempi', 'busto.json')) })))
 
-function finestra () {
+/** Una finestra del banco col suo tavolo: più finestre insieme, come le schede di un browser. Se il tavolo ha già la
+ *  sua finestra, si porta davanti quella. */
+const finestre = new Map<string, BrowserWindow>()
+function finestra (tavolo: string): Promise<BrowserWindow> {
+  const c = finestre.get(tavolo)
+  if (c && !c.isDestroyed()) { c.show(); c.focus(); return Promise.resolve(c) }
   const w = new BrowserWindow({
-    width: 1500, height: 920, backgroundColor: '#15171c', title: 'Banco di scultura',
+    width: 1500, height: 920, backgroundColor: '#15171c', title: `Banco di scultura · ${tavolo}`,
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
-  w.removeMenu()
-  void w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'))
+  w.removeMenu(); finestre.set(tavolo, w)
+  w.on('page-title-updated', (e) => e.preventDefault())
+  w.on('focus', () => { try { ricordaUltimo(ctx, tavolo) } catch { /* non ferma la finestra */ } })
+  try { ricordaUltimo(ctx, tavolo) } catch { /* idem */ }
+  w.on('closed', () => { if (finestre.get(tavolo) === w) finestre.delete(tavolo) })
+  return w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'), { query: { tavolo } }).then(() => w)
 }
 
-app.whenReady().then(finestra)
+/** All'avvio si riapre l'ultimo tavolo (o il primo, nuovo); la porta di Claude si apre insieme. */
+app.whenReady().then(() => {
+  void finestra(ultimo(ctx) ?? nuovoTavolo(ctx).codice)
+  avviaPorta({
+    ctx,
+    cartelleScript: [join(import.meta.dirname, 'script'), join(ctx.dati, 'script')],
+    programmi: () => programmi(app.getPath('userData')),
+    finestra: (t) => finestra(t ?? nuovoTavolo(ctx).codice),
+    finestraDi: (t) => { const w = finestre.get(t); return w && !w.isDestroyed() ? w : undefined },
+  })
+})
 app.on('window-all-closed', () => app.quit())

@@ -1,6 +1,6 @@
 // IL CAMPO DELLO SCULTORE: distanza firmata su una griglia (di solito 5 mm). Tre strati: la ricetta (volumi di base +
 // masse fra attacchi), i ritocchi a pennello (rit) e il totale (tot = fin + rit) da cui esce la superficie.
-// Il lato destro è lo specchio del sinistro: la griglia deve avere il nodo x = 0 al centro.
+// Di base il lato destro è lo specchio del sinistro (la griglia ha il nodo x = 0 al centro); «simmetrica: false» calcola tutto.
 import { DA_FOTO, type Griglia, type Pennellata, type Ricetta, type Tratto, type V3 } from '../forme/ricetta.ts'
 import { dist, len, prepara, smin, type Forma } from './masse.ts'
 import { pennella } from './pennelli.ts'
@@ -13,6 +13,9 @@ export class Campo {
   readonly netto: Uint8Array         // celle delle masse «nette»: la passata d'amalgama non le tocca
   copia: Float32Array | null = null  // il campo com'era all'inizio del gesto (tira, maniglia, proboscide, strato)
   private firmaBase = ''
+  volume: Float32Array | null = null   // argilla da un modello importato (stessa griglia): fa da base
+  volumeNome = ''
+  private sim = true                 // ricetta simmetrica: si calcola il lato sinistro e il destro è lo specchio
 
   constructor (g: Griglia) {
     const [nx, ny, nz] = g.n, mezzo = -g.lo[0] / g.passo
@@ -37,7 +40,7 @@ export class Campo {
       lo = q.C.map((c, i) => c - est[i]); hi = q.C.map((c, i) => c + est[i])
     }
     const g = (v: number, a: number) => Math.round((v - this.LO[a]) / this.P0)
-    return [Math.max(this.MEZZO, g(Math.max(0, lo[0]), 0)), Math.min(this.NX - 1, g(hi[0], 0)), Math.max(0, g(lo[1], 1)), Math.min(this.NY - 1, g(hi[1], 1)), Math.max(0, g(lo[2], 2)), Math.min(this.NZ - 1, g(hi[2], 2))]
+    return [this.sim ? Math.max(this.MEZZO, g(Math.max(0, lo[0]), 0)) : Math.max(0, g(lo[0], 0)), Math.min(this.NX - 1, g(hi[0], 0)), Math.max(0, g(lo[1], 1)), Math.min(this.NY - 1, g(hi[1], 1)), Math.max(0, g(lo[2], 2)), Math.min(this.NZ - 1, g(hi[2], 2))]
   }
 
   private stampa (campo: Float32Array, q: Forma, k: number) {
@@ -50,16 +53,22 @@ export class Campo {
 
   /** Rifà il campo della ricetta (fin) e il totale con i ritocchi che ci sono. La base si tiene finché non cambia. */
   calcola (r: Ricetta): void {
-    const fb = JSON.stringify(r.base)
-    if (fb !== this.firmaBase) { this.base.fill(1); for (const m of r.base) this.stampa(this.base, prepara(m), m.k ?? 0.04); this.firmaBase = fb }
+    const sim = r.simmetrica !== false
+    if (sim !== this.sim) { this.sim = sim; this.firmaBase = '' }
+    const fb = JSON.stringify(r.base) + (r.volume ? '|' + r.volume.file + (this.volume ? '' : '?') : '')
+    if (fb !== this.firmaBase) {
+      if (r.volume && this.volume) this.base.set(this.volume); else this.base.fill(1)
+      for (const m of r.base) this.stampa(this.base, prepara(m), m.k ?? 0.04); this.firmaBase = fb
+    }
     this.mus.fill(1); this.segnaNette(r)
     for (const m of r.masse) if (!m.spenta) this.stampa(this.mus, prepara(m), m.k ?? 0.005)
     const K = r.raccordo ?? 0.02, tagli = r.tagli ?? []
     for (let kk = 0; kk < this.NZ; kk++) {
       const z = this.Z(kk)
       for (let j = 0; j < this.NY; j++) {
-        let p = this.at(this.MEZZO, j, kk)
-        for (let i = this.MEZZO; i < this.NX; i++, p++) {
+        const i0 = sim ? this.MEZZO : 0
+        let p = this.at(i0, j, kk)
+        for (let i = i0; i < this.NX; i++, p++) {
           let d = this.mus[p] >= 1 ? this.base[p] : smin(this.base[p], this.mus[p], K)
           const x = this.X(i)
           for (const t of tagli) {
@@ -67,7 +76,7 @@ export class Campo {
             const c = t.tipo === 'sotto' ? t.z - z : z - t.z
             if (d < c) d = c
           }
-          this.fin[p] = d; this.fin[this.at(2 * this.MEZZO - i, j, kk)] = d
+          this.fin[p] = d; if (sim) this.fin[this.at(2 * this.MEZZO - i, j, kk)] = d
         }
       }
     }
@@ -81,7 +90,7 @@ export class Campo {
       if (!m.netta || m.spenta) continue
       const q = prepara(m), [i0, i1, j0, j1, k0, k1] = this.scatolaMassa(q, 0.005)
       for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-        if (dist(q, this.X(i), this.Y(j), this.Z(k)) < 0.006) { this.netto[this.at(i, j, k)] = 1; this.netto[this.at(2 * this.MEZZO - i, j, k)] = 1 }
+        if (dist(q, this.X(i), this.Y(j), this.Z(k)) < 0.006) { this.netto[this.at(i, j, k)] = 1; if (this.sim) this.netto[this.at(2 * this.MEZZO - i, j, k)] = 1 }
       }
     }
   }

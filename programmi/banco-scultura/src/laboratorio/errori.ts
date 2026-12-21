@@ -13,6 +13,14 @@ export const CODICI_SCULTURA = {
   'BS-0007': 'Messaggio sconosciuto o non valido',
   'BS-0008': 'Archivio delle sculture illeggibile sul disco',
   'BS-0009': 'Errore interno del programma, non previsto (finisce anche nel registro della console)',
+  'BS-0010': 'Modello da importare illeggibile, troppo grande o di un formato che il banco non apre',
+  'BS-0011': 'Modello sul tavolo sconosciuto o tavolo non valido',
+  'BS-0012': 'Cartella dei modelli studio sconosciuta o non raggiungibile',
+  'BS-0013': 'Comando della porta di Claude illeggibile o sconosciuto',
+  'BS-0014': 'Script sconosciuto, descritto male o con argomenti non validi',
+  'BS-0015': 'Manca il programma (Python o Blender) che serve allo script',
+  'BS-0016': 'Argilla da modello importato (volume) mancante, non valida o non ancora usabile qui',
+  'BS-0017': 'Libreria dei modelli: non impostata, cartella fuori dalla libreria, scheda o anteprima non valida',
 } as const
 
 export type CodiceScultura = keyof typeof CODICI_SCULTURA
