@@ -34,4 +34,4 @@ portata sui clic), 21/12 01:14 (i punti si mettono nella vista di sempre: la fot
 
 ## Fuori (per ora)
 
-- Mani e dita (pezzo seguente).
+- Mani e dita (specifica 013).

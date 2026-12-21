@@ -2,6 +2,7 @@
 // sceglie la bambola del modello fra quelle portate nel Banco (voce «bambola»), e la si vede accanto al modello nella
 // stessa posa del suo scheletro: ogni pezzo girato sul suo osso, i giunti attaccati. Si rimette in posa a ogni ritocco.
 import * as THREE from 'three'
+import { stimaMano } from '../bambola/mano.ts'
 import { aMondo, leggiRif, posaDaScheletro, puntiBambola, PUNTO_GRUPPO, trasformi, type Rif, type Xyz } from '../bambola/rif.ts'
 import type { RigaRiferimento } from '../bambola/riferimenti.ts'
 import type { StatoCatena } from '../forme/fascicolo.ts'
@@ -93,6 +94,9 @@ export class PannelloBambola {
 
   /** La bambola del modello a riposo (per «✋ Segna a mano»), se c'è. */
   riferimento () { return this.rif && this.chiave ? { chiave: this.chiave, punti: this.riposo } : null }
+
+  /** La mano (l = '_S' o '_D') della bambola portata sullo scheletro del modello, o null (manca la bambola o il polso). */
+  mano (l: string, punti: Record<string, Xyz>) { return this.rif ? stimaMano(this.rif, this.riposo, punti, l) : null }
 
   /** I punti dello scheletro (o null): la bambola si rimette in posa. */
   posa (punti: Record<string, Xyz> | null) { this.punti = punti; this.disegna() }
