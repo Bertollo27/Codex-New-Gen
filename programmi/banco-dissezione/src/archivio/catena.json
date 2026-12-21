@@ -67,7 +67,8 @@
         "scheletro",
         "bambola"
       ],
-      "cancello": "scheletro_ufficiale"
+      "cancello": "scheletro_ufficiale",
+      "versione": "1"
     },
     "strati": {
       "nome": "Strati",
