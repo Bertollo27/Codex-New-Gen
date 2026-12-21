@@ -1,6 +1,6 @@
 {
   "name": "bottega-pittura",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Bottega di pittura: tiene gli stili di pittura validati, li aggiunge o li toglie e li applica ai modelli 3D. Programma a sé per Windows.",
   "type": "module",
@@ -35,7 +35,7 @@
     "win": {
       "target": "nsis",
       "icon": "dist/icona.ico",
-      "signAndEditExecutable": false
+      "signExecutable": false
     },
     "nsis": {
       "oneClick": false,
