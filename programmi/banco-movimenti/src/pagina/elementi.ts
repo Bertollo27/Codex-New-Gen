@@ -4,6 +4,8 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import * as EF from './effetti.ts'
+import * as MO from './momenti.ts'
+import * as SC from './scheletro.ts'
 import type { Effetto, Elemento } from './forme.ts'
 import { cam, scatola, tavolo } from './vista.ts'
 
@@ -20,11 +22,14 @@ export interface Vivo {
   effetto?: EF.Disegnato
   info: string
   errore?: string
+  scheletro?: SC.Disegno                             // i punti principali (si accendono per tutto il tavolo)
+  momenti: MO.Momento[]                              // della clip in corso
 }
 
 export const CORRETTIVA = /^corr[ _]/i
 export const vivi = new Map<string, Vivo>()
 export const orologio = { tempo: 0, pausa: false, velocita: 1 }
+export const vedi = { scheletro: localStorage.getItem('movimenti.scheletro') === 'si' }
 
 /** Un glb senza materiale (metallo pieno di riserva) esce nero: si fa opaco (lezione del banco di scultura). */
 function sistemaMateriali (g: THREE.Object3D) {
@@ -39,7 +44,7 @@ export async function caricaModello (e: Elemento, byte: Uint8Array): Promise<Viv
   const buf = byte.buffer.slice(byte.byteOffset, byte.byteOffset + byte.byteLength) as ArrayBuffer
   const gltf = await new GLTFLoader().parseAsync(e.file.toLowerCase().endsWith('.gltf') ? new TextDecoder().decode(buf) : buf, '')
   const g = new THREE.Group(); g.add(gltf.scene); sistemaMateriali(gltf.scene)
-  const v: Vivo = { e, gruppo: g, clip: gltf.animations, morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: '' }
+  const v: Vivo = { e, gruppo: g, clip: gltf.animations, morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: '', momenti: [] }
   if (v.clip.length) v.mixer = new THREE.AnimationMixer(gltf.scene)
   const nomi = new Map<string, { mesh: THREE.Mesh; indice: number }[]>()
   let ossa = 0, maglie = 0
@@ -54,21 +59,27 @@ export async function caricaModello (e: Elemento, byte: Uint8Array): Promise<Viv
   const tutte = [...nomi.keys()], correttive = tutte.filter((n) => CORRETTIVA.test(n)).length
   v.nomiMorph = tutte.filter((n) => !CORRETTIVA.test(n)); v.morph = v.nomiMorph.map((n) => nomi.get(n)!)
   v.info = `${maglie} maglie · ${ossa} ossa · ${v.clip.length} animazioni · ${v.nomiMorph.length} espressioni${correttive ? ` · ${correttive} forme correttive` : ''}`
+  // i punti principali dello scheletro, se ci sono ossa che si riconoscono
+  if (ossa) {
+    const b = scatola(gltf.scene), d = SC.disegna(gltf.scene, b.isEmpty() ? 1.7 : b.max.y - b.min.y)
+    if (d.punti.length >= 3) { v.scheletro = d; d.gruppo.visible = vedi.scheletro; g.add(d.gruppo); v.info += ` · ${d.punti.length} punti principali` }
+  }
   if (e.clip) suona(v, e.clip)
   return v
 }
 
 export function caricaEffetto (e: Elemento, x: Effetto): Vivo {
   const d = EF.disegna(x)
-  return { e, gruppo: d.gruppo, clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, effetto: d, info: `${x.forma === 'terra' ? 'a terra' : 'in piedi'} · ${x.misura[0]}×${x.misura[1]} m · ciclo ${x.ciclo} s${x.credito ? ' · ' + x.credito : ''}` }
+  return { e, gruppo: d.gruppo, clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, effetto: d, momenti: [], info: `${x.forma === 'terra' ? 'a terra' : 'in piedi'} · ${x.misura[0]}×${x.misura[1]} m · ciclo ${x.ciclo} s${x.credito ? ' · ' + x.credito : ''}` }
 }
 
 /** Fa partire una clip del modello (vuoto = riposo), legata all'orologio del tavolo. */
 export function suona (v: Vivo, nome: string) {
-  v.azione?.stop(); v.azione = undefined
+  v.azione?.stop(); v.azione = undefined; v.momenti = []
   const c = v.clip.find((x) => x.name === nome)
   if (!c || !v.mixer) { v.gruppo.children[0]?.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) (o as THREE.SkinnedMesh).skeleton.pose() }); return }
   v.azione = v.mixer.clipAction(c); v.azione.play()
+  if (v.scheletro) v.momenti = MO.calcola(v.mixer, c.duration, v.scheletro.punti, v.gruppo.children[0], orologio.tempo)
   v.mixer.setTime(orologio.tempo)
 }
 
@@ -108,6 +119,20 @@ export function disponi (codici = fila.codici) {
   for (const v of vivi.values()) v.gruppo.visible = v.e.visibile
 }
 
+/** Accende o spegne i punti dello scheletro su tutto il tavolo (si ricorda). */
+export function scheletro (si: boolean) { vedi.scheletro = si; localStorage.setItem('movimenti.scheletro', si ? 'si' : 'no') }
+
+/** I momenti chiave sulla barra del tempo: per ogni modello con una clip, ripetuti se la clip è più corta del giro. */
+export function momentiSulGiro (): { t: number; m: MO.Momento; modello: string }[] {
+  const d = durata(), out: { t: number; m: MO.Momento; modello: string }[] = []
+  for (const v of vivi.values()) {
+    if (!v.e.visibile || !v.azione || !v.momenti.length) continue
+    const c = v.azione.getClip().duration
+    for (let base = 0; base < d - 1e-6; base += c) for (const m of v.momenti) if (base + m.t < d) out.push({ t: base + m.t, m, modello: v.e.nome })
+  }
+  return out.sort((a, b) => a.t - b.t)
+}
+
 export function metti (v: Vivo) { vivi.get(v.e.codice)?.gruppo.removeFromParent(); vivi.set(v.e.codice, v); tavolo.add(v.gruppo) }
 export function togli (codice: string) { const v = vivi.get(codice); if (!v) return; v.mixer?.stopAllAction(); v.gruppo.removeFromParent(); vivi.delete(codice) }
 
@@ -116,6 +141,7 @@ export function passo (dt: number) {
   if (!orologio.pausa) orologio.tempo += dt * orologio.velocita
   for (const v of vivi.values()) {
     if (v.mixer) v.mixer.setTime(orologio.tempo)
+    if (v.scheletro) { v.scheletro.gruppo.visible = vedi.scheletro && v.e.visibile; if (v.scheletro.gruppo.visible) v.scheletro.aggiorna() }
     if (v.effetto) EF.aggiorna(v.effetto, orologio.tempo, cam)
     if (v.e.espressione) esprimi(v, v.e.espressione, v.respira ? 0.5 - 0.5 * Math.cos(orologio.tempo * Math.PI) : v.pesoFisso)   // sale in 1 s, scende in 1 s
   }

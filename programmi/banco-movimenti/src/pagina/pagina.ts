@@ -33,14 +33,14 @@ async function rileggi () {
   for (const c of [...EL.vivi.keys()]) if (!t.elementi.some((e) => e.codice === c)) EL.togli(c)
   await Promise.all(t.elementi.filter((e) => !EL.vivi.has(e.codice)).map(carica))
   for (const e of t.elementi) { const v = EL.vivi.get(e.codice); if (v) { const clipPrima = v.e.clip; v.e = e; if (e.clip !== clipPrima) EL.suona(v, e.clip ?? '') } }
-  EL.disponi(t.elementi.map((e) => e.codice)); disegnaLista(); disegnaClipTutti()
+  EL.disponi(t.elementi.map((e) => e.codice)); disegnaLista(); disegnaClipTutti(); disegnaMomenti()
   $('#vuoto').hidden = t.elementi.length > 0
   if (primaVolta && t.elementi.length) { primaVolta = false; inquadra('tre-quarti') }
 }
 
 async function carica (e: Elemento) {
   const r = await chiama(() => window.movimenti.azione<{ tipo: string; byte?: Uint8Array; effetto?: Effetto }>('tavolo.file', { tavolo: TAVOLO, elemento: e.codice }))
-  const vuoto = (errore: string): EL.Vivo => ({ e, gruppo: new THREE.Group(), clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: '', errore })
+  const vuoto = (errore: string): EL.Vivo => ({ e, gruppo: new THREE.Group(), clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: '', errore, momenti: [] })
   if (!r) { EL.metti(vuoto('Il file non si legge (vedi l\'avviso)')); return }
   try {
     EL.metti(r.effetto ? EL.caricaEffetto(e, r.effetto) : await EL.caricaModello(e, r.byte!))
@@ -129,7 +129,43 @@ addEventListener('keydown', (ev) => {
   if (ev.key === ' ') { ev.preventDefault(); suona(EL.orologio.pausa) } else if (ev.key === 'ArrowLeft') $('#bIndietro').click()
   else if (ev.key === 'ArrowRight') $('#bAvanti').click()
   else if (ev.key === 'Home') $('#bInizio').click()
+  else if (ev.key === ']') saltaMomento(1)
+  else if (ev.key === '[') saltaMomento(-1)
+  else if (ev.key.toLowerCase() === 's' && !ev.ctrlKey) bScheletro.click()
 })
+
+// ---------- i momenti chiave sulla barra del tempo e i punti dello scheletro
+const segni = $('#momenti'), bScheletro = $('#bScheletro')
+const COLORE_MOMENTO = { appoggio: '#3f9d6a', stacco: '#e08a3c', estremo: '#b9a4f0' } as const
+let momenti: ReturnType<typeof EL.momentiSulGiro> = []
+function disegnaMomenti () {
+  momenti = EL.momentiSulGiro()
+  const d = EL.durata(), piu = new Set(momenti.map((x) => x.modello)).size > 1
+  // stile dato dal codice (la pagina non ammette stili scritti dentro l'HTML)
+  segni.replaceChildren(...momenti.map((x, i) => {
+    const b = document.createElement('button')
+    b.type = 'button'; b.className = `segno ${x.m.genere}`; b.dataset.i = String(i)
+    b.style.left = `${(x.t / d * 100).toFixed(3)}%`; b.style.background = COLORE_MOMENTO[x.m.genere]
+    b.title = `${fmt(x.t)} · ${x.m.nome}${piu ? ' · ' + x.modello : ''}\nClic: vai qui (tasti [ e ] per il momento prima e dopo)`
+    return b
+  }))
+  $('#legendaMomenti').hidden = momenti.length === 0
+}
+segni.addEventListener('click', (ev) => {
+  const b = (ev.target as HTMLElement).closest<HTMLElement>('.segno'); if (!b) return
+  const x = momenti[Number(b.dataset.i)]; if (!x) return
+  suona(false); const d = EL.durata(); EL.orologio.tempo = Math.floor(EL.orologio.tempo / d) * d + x.t
+})
+function saltaMomento (verso: 1 | -1) {
+  if (!momenti.length) return
+  suona(false)
+  const d = EL.durata(), giro = Math.floor(EL.orologio.tempo / d) * d, t = EL.orologio.tempo - giro
+  const x = verso > 0 ? momenti.find((m) => m.t > t + 1e-3) : [...momenti].reverse().find((m) => m.t < t - 1e-3)
+  EL.orologio.tempo = x ? giro + x.t : verso > 0 ? giro + d + momenti[0].t : Math.max(0, giro - d + momenti[momenti.length - 1].t)
+}
+function accendiScheletro (si: boolean) { EL.scheletro(si); bScheletro.classList.toggle('acceso', si); bScheletro.setAttribute('aria-pressed', String(si)) }
+bScheletro.addEventListener('click', () => accendiScheletro(!EL.vedi.scheletro))
+accendiScheletro(EL.vedi.scheletro)
 
 // ---------- viste, file, scheda nuova
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => inquadra(b.dataset.vista))

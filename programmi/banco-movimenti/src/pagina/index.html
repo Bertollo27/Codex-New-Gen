@@ -13,6 +13,7 @@
   <button id="bMetti" type="button" title="Metti sul tavolo modelli (.glb .gltf .vrm) o effetti (.effetto.json)">Metti file…</button>
   <button id="bScheda" type="button" title="Un tavolo nuovo in una scheda nuova (Ctrl+T)">Nuova scheda</button>
   <span class="spazio"></span>
+  <button id="bScheletro" type="button" aria-pressed="false" title="Accendi o spegni i punti principali dello scheletro (S)">Scheletro</button>
   <span class="vedi">Vista
     <button type="button" data-vista="fronte">Fronte</button><button type="button" data-vista="lato">Lato</button><button type="button" data-vista="retro">Retro</button><button type="button" data-vista="tre-quarti">¾</button><button type="button" data-vista="alto">Alto</button>
   </span>
@@ -45,7 +46,11 @@
   <button type="button" id="bIndietro" title="Un fotogramma indietro (←)">◀︎|</button>
   <button type="button" id="bSuona" title="Suona / pausa (barra spaziatrice)">⏸</button>
   <button type="button" id="bAvanti" title="Un fotogramma avanti (→)">|▶︎</button>
-  <input id="barra" type="range" min="0" max="1" step="0.001" value="0" aria-label="Tempo">
+  <div id="tempoBox">
+    <input id="barra" type="range" min="0" max="1" step="0.001" value="0" aria-label="Tempo">
+    <div id="momenti" aria-label="Momenti chiave"></div>
+  </div>
+  <span id="legendaMomenti" hidden title="Momenti chiave trovati nelle animazioni: clic su un segno per andarci, [ e ] per il precedente e il seguente"><i class="appoggio"></i>appoggio <i class="stacco"></i>stacco <i class="estremo"></i>posa estrema</span>
   <output id="tempo">0,00 s</output>
   <label title="Velocità di tutto il tavolo">Velocità
     <select id="velocita"><option value="0.1">0,1×</option><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>

@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #15171c; color: #d9d4c7; font: 13px system-ui, 'Segoe UI', sans-serif; }
-body { display: grid; grid-template: 'h h h' 40px 's v d' 1fr 't t t' 46px / 270px 1fr 300px; height: 100vh; overflow: hidden; }
+body { display: grid; grid-template: 'h h h' 40px 's v d' 1fr 't t t' 58px / 270px 1fr 300px; height: 100vh; overflow: hidden; }
 header { grid-area: h; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #1b1d22; border-bottom: 1px solid #2a2d34; }
 header b { color: #b9a4f0; }
 .chi { color: #a9a59b; }
@@ -46,7 +46,16 @@ main#vista canvas { display: block; width: 100%; height: 100%; }
 #elementi .info { color: #8d8a82; font-size: 11px; margin-top: 3px; }
 #elementi .errore { color: #ff8a80; }
 footer#trasporto { grid-area: t; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #1b1d22; border-top: 1px solid #2a2d34; }
-#barra { flex: 1; accent-color: #7b5cc4; }
+#tempoBox { flex: 1; display: flex; flex-direction: column-reverse; gap: 3px; }
+#barra { width: 100%; accent-color: #7b5cc4; margin: 0; }
+#momenti { position: relative; margin: 0 8px; height: 14px; border-bottom: 1px solid #2a2d34; }
+#momenti .segno { position: absolute; top: 0; width: 5px; height: 14px; margin-left: -2px; padding: 0; border: none; border-radius: 2px; pointer-events: auto; cursor: pointer; }
+#momenti .segno.estremo { width: 10px; height: 10px; margin-left: -5px; top: 2px; border-radius: 50%; }
+#momenti .segno:hover { transform: scale(1.5); }
+#legendaMomenti { font-size: 11px; color: #a9a59b; white-space: nowrap; }
+#legendaMomenti i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin: 0 3px 0 8px; }
+#legendaMomenti i.appoggio { background: #3f9d6a; } #legendaMomenti i.stacco { background: #e08a3c; } #legendaMomenti i.estremo { background: #b9a4f0; border-radius: 50%; }
+
 #tempo { width: 120px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 #attesa { position: fixed; right: 12px; bottom: 56px; background: #23262c; border: 1px solid #7b5cc4; border-radius: 6px; padding: 6px 10px; }
 #avviso { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: #2a1c1c; border: 1px solid #c25b5b; color: #ffd8d0; padding: 8px 12px; border-radius: 6px; z-index: 9; max-width: 70%; }

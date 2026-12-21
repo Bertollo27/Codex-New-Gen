@@ -64,4 +64,6 @@ e `%APPDATA%\banco-movimenti\aggiornamento.json` = `{ "sorgente": "<copia del re
 | Effetti grafici effetto-ng/1 (piano a terra o in piedi, shader con preludio di rumore comune, cursori), 4 esempi | 0.1.0, prove verdi | `src/laboratorio/effetti.ts`, `src/pagina/effetti.ts`, `schede/effetti.md`, `esempi/effetti/` |
 | Porta di Claude: azioni, `set.apri`, `finestra.apri`, `finestra.foto` | 0.1.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/set.ts`, `src/programma/lavoro-diretto.ts`, `schede/porta.md` |
 | Fila di lato nelle viste Lato (i modelli non si coprono più); foto della porta disegnata dalla pagina, anche con la finestra coperta (pc2 21/12) | 0.1.1 | `src/pagina/elementi.ts`, `src/programma/lavoro-diretto.ts` |
+| Punti principali dello scheletro accendibili (pulsante «Scheletro» o S): 10 parti riconosciute dal nome dell'osso (MakeHuman, Mixamo, VRM, .L/.R), sinistra azzurro, destra rosso, centro oro (Nico 21/12) | 0.2.0 | `src/pagina/scheletro.ts` |
+| Momenti chiave sulla barra del tempo: appoggio e stacco dei piedi, pose estreme; clic per andarci, [ e ] per il precedente e il seguente (Nico 21/12) | 0.2.0 | `src/pagina/momenti.ts`, `schede/tavolo.md` |
 | Creare e modificare movimenti ed effetti | più avanti, prima la demo | |
