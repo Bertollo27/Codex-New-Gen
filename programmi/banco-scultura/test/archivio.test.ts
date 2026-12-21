@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import type { Messaggio, Versione } from '../src/forme/ricetta.ts'
+import type { Messaggio, Scultura, Versione } from '../src/forme/ricetta.ts'
 import { esegui } from '../src/laboratorio/azioni.ts'
 import { leggi } from '../src/laboratorio/regole.ts'
 import { busto, codiceErrore, nuovo } from './aiuto.ts'
@@ -74,4 +74,18 @@ test('un archivio rotto sul disco dà BS-0008, non un errore senza codice', () =
   const ctx = nuovo(); esegui(ctx, 'scultura.nuova', { ricetta: busto() })
   writeFileSync(join(ctx.dati, 'sculture', 'SCU-0001', 'chat.json'), '{rotto')
   assert.equal(codiceErrore(() => esegui(ctx, 'scultura.apri', { codice: 'SCU-0001' })), 'BS-0008')
+})
+
+test('una scultura archiviata non compare più nel banco, i file restano e il codice non si riusa', () => {
+  const ctx = nuovo()
+  const a = esegui(ctx, 'scultura.nuova', { ricetta: JSON.parse(readFileSync(new URL('../esempi/busto.json', import.meta.url), 'utf8')) }) as Scultura
+  esegui(ctx, 'scultura.archivia', { codice: a.codice })
+  assert.deepEqual(esegui(ctx, 'scultura.elenco'), [])
+  assert.equal((esegui(ctx, 'scultura.apri', { codice: a.codice }) as { scultura: Scultura }).scultura.archiviata, true)
+  const b = esegui(ctx, 'scultura.nuova', { ricetta: JSON.parse(readFileSync(new URL('../esempi/busto.json', import.meta.url), 'utf8')) }) as Scultura
+  assert.notEqual(b.codice, a.codice)
+  esegui(ctx, 'scultura.archivia', { codice: a.codice, archiviata: false })
+  assert.equal((esegui(ctx, 'scultura.elenco') as Scultura[]).length, 2)
+  esegui(ctx, 'tavolo.scultura', { tavolo: 'TAV-0001', codice: b.codice })
+  assert.equal((esegui(ctx, 'tavolo.scultura', { tavolo: 'TAV-0001', codice: null }) as { scultura?: string }).scultura, undefined)
 })

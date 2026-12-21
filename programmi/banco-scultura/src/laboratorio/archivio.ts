@@ -27,15 +27,25 @@ export function scultura (ctx: Contesto, codice: string): Scultura {
   return leggiJson<Scultura>(fileScultura(ctx, codice), 'BS-0008', `Scultura ${codice}`)
 }
 
-export function elenco (ctx: Contesto): Scultura[] {
+/** Tutte le sculture, archiviate comprese (per i codici nuovi). */
+function tutte (ctx: Contesto): Scultura[] {
   const d = join(ctx.dati, 'sculture')
   if (!existsSync(d)) return []
   return readdirSync(d).filter((n) => CODICE_SCULTURA.test(n)).sort().map((c) => scultura(ctx, c))
 }
+/** Le sculture del banco: le archiviate non compaiono più. */
+export function elenco (ctx: Contesto): Scultura[] { return tutte(ctx).filter((s) => !s.archiviata) }
+/** Archivia una scultura (o la riporta nel banco): non compare più, ma i suoi file restano. */
+export function archivia (ctx: Contesto, codice: string, si = true): Scultura {
+  const s = scultura(ctx, codice)
+  if (si) s.archiviata = true; else delete s.archiviata
+  scriviJson(fileScultura(ctx, codice), s); registra(ctx, si ? 'scultura.archivia' : 'scultura.ripristina', { codice })
+  return s
+}
 
 /** Una scultura nuova dalla ricetta dello scultore: la v1 è la ricetta com'è, senza ritocchi. */
 export function nuova (ctx: Contesto, ricetta: Ricetta, nome = ricetta.nome): Scultura {
-  const ultimi = elenco(ctx).map((s) => Number(s.codice.slice(4))), codice = `SCU-${String(Math.max(0, ...ultimi) + 1).padStart(4, '0')}`
+  const ultimi = tutte(ctx).map((s) => Number(s.codice.slice(4))), codice = `SCU-${String(Math.max(0, ...ultimi) + 1).padStart(4, '0')}`
   const s: Scultura = { codice, nome, creata: ora(ctx), versioni: 1 }
   const v: Versione = { n: 1, da: 'scultore', nota: 'La ricetta dello scultore', quando: s.creata, ricetta, tratti: [] }
   scriviJson(fileVersione(ctx, codice, 1), v); scriviJson(fileChat(ctx, codice), []); scriviJson(fileScultura(ctx, codice), s)

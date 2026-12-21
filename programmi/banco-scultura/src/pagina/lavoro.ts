@@ -38,6 +38,7 @@ export const conNomeVolume = (codice: string, r: Ricetta): Ricetta => r.volume ?
 /** Rifà tutto dalla ricetta in lavorazione e dai ritocchi (dopo una maniglia, un cursore o una versione aperta). */
 let ricalcoloInCorso = false, ricalcoloDopo = false
 export async function ricalcola () {
+  if (!S.codice) return
   if (ricalcoloInCorso) { ricalcoloDopo = true; return }
   ricalcoloInCorso = true
   try { await preparaVolume(S.codice, S.ric); usa(await chiedi({ op: 'carica', ricetta: conNomeVolume(S.codice, S.ric), tratti: S.tratti })) } catch (e) { male(e as Error) }

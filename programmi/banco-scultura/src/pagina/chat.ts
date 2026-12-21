@@ -2,7 +2,7 @@
 // annullare) e passaggio a Claude. Tutto si salva nel programma; qui si disegna e basta.
 import * as THREE from 'three'
 import type { Messaggio } from '../forme/ricetta.ts'
-import { S, $, esc, trova } from './stato.ts'
+import { S, $, avvisa, esc, trova } from './stato.ts'
 import { aT, ctr, gruppo } from './vista.ts'
 import { azione } from './chiamate.ts'
 import { imp } from './strumenti.ts'
@@ -53,6 +53,7 @@ $('#scrivi').addEventListener('submit', async (e) => {
   const ta = $<HTMLTextAreaElement>('#testo'), t = ta.value.trim(); if (!t && !S.allegato) return
   if (!await salvaSeServe()) return // le regole lavorano sull'ultima versione salvata
   const a = S.allegato ?? { masse: [] }, fam = (a.freccia ? imp.freccia : imp.punto).famiglia
+  if (!S.codice) { avvisa('Apri o crea una scultura per scrivere allo scultore.'); return }
   const r = await azione<{ versione?: number }>('scultura.scrivi', { codice: S.codice, base: S.versioni[S.att].n, testo: t, versione: S.versioni[S.att].n, ...a, famiglia: fam })
   if (!r) return
   ta.value = ''; S.allegato = null; mostraAllegato()

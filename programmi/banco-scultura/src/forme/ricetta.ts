@@ -98,4 +98,5 @@ export interface Scultura {
   nome: string
   creata: string
   versioni: number             // quante versioni ci sono
+  archiviata?: boolean         // non compare più nel banco; resta sul disco (Nico 21/12)
 }
