@@ -25,8 +25,8 @@ function avvisa (testo: string, info = false) {
 /** Ogni chiamata passa da qui (base comune): se va male, Nico vede il messaggio col codice; l'attesa dopo 0,6 s. */
 const chiama = <T>(f: () => Promise<Risposta<T>>) => chiamaComune(f, { attesa: $('attesa'), avvisa: (t) => avvisa(t) })
 /** Le azioni che scrivono sul disco: se una non riesce l'avviso «⚠ Non salvato» resta fisso finché la prossima riesce. */
-const SCRIVONO = new Set(['bottega.aggiungi', 'bottega.togli', 'bottega.rimetti', 'bottega.versione', 'bottega.salvaProfilo', 'bottega.cancellaProfilo', 'bottega.annulla'])
-const COSA: Record<string, string> = { 'bottega.aggiungi': 'lo stile aggiunto', 'bottega.togli': 'lo stile tolto', 'bottega.rimetti': 'lo stile rimesso', 'bottega.versione': 'il cambio di versione', 'bottega.salvaProfilo': 'il profilo', 'bottega.cancellaProfilo': 'il profilo cancellato', 'bottega.annulla': "l'annulla" }
+const SCRIVONO = new Set(['bottega.aggiungi', 'bottega.togli', 'bottega.rimetti', 'bottega.versione', 'bottega.salvaProfilo', 'bottega.cancellaProfilo', 'bottega.annulla', 'bottega.ripeti'])
+const COSA: Record<string, string> = { 'bottega.aggiungi': 'lo stile aggiunto', 'bottega.togli': 'lo stile tolto', 'bottega.rimetti': 'lo stile rimesso', 'bottega.versione': 'il cambio di versione', 'bottega.salvaProfilo': 'il profilo', 'bottega.cancellaProfilo': 'il profilo cancellato', 'bottega.annulla': "l'annulla", 'bottega.ripeti': 'il ripeti' }
 function esito (ok: boolean, cosa: string) {
   const n = $('nonSalvato')
   if (ok) n.hidden = true
@@ -38,10 +38,16 @@ async function azione<T> (nome: string, dati?: unknown): Promise<T | null> {
   return r
 }
 
-/** Il pulsante «↶ Annulla» dice quante modifiche si possono annullare (lo storico sta sul disco). */
+/** «↶ Annulla» e «↷ Ripeti» dicono quante modifiche si possono annullare e ripetere (lo storico sta sul disco). */
 async function contaAnnulla () {
-  const n = await chiama(() => window.bottega.azione<number>('bottega.annullabili'))
+  const [n, r] = await Promise.all([chiama(() => window.bottega.azione<number>('bottega.annullabili')), chiama(() => window.bottega.azione<number>('bottega.ripetibili'))])
   const b = $<HTMLButtonElement>('bAnnulla'); b.disabled = !n; b.textContent = n ? `↶ Annulla (${n})` : '↶ Annulla'
+  const c = $<HTMLButtonElement>('bRipeti'); c.disabled = !r; c.textContent = r ? `↷ Ripeti (${r})` : '↷ Ripeti'
+}
+async function ripetiUltima () {
+  if ($<HTMLButtonElement>('bRipeti').disabled) return
+  const r = await azione<{ chiave: string }>('bottega.ripeti')
+  if (r) { avvisa(r.chiave === 'catalogo' ? 'Ripetuto: il catalogo è tornato come prima dell\'annulla' : `Ripetuto: i profili di ${r.chiave.slice(8)} sono tornati come prima dell'annulla`, true); scelta = {}; await ricarica() }
 }
 async function annullaUltima () {
   if ($<HTMLButtonElement>('bAnnulla').disabled) return
@@ -185,9 +191,14 @@ $('bAggiungi').addEventListener('click', async () => {
 })
 $('bInArrivo').addEventListener('click', () => void chiama(() => window.bottega.apriInArrivo()))
 $('bAnnulla').addEventListener('click', () => void annullaUltima())
+$('bRipeti').addEventListener('click', () => void ripetiUltima())
+// tasti comuni a tutti i banchi: Ctrl+Z annulla, Ctrl+Y e Ctrl+Maiusc+Z ripetono (non dentro un campo di testo)
 document.addEventListener('keydown', (e) => {
   const dentroCampo = e.target instanceof HTMLInputElement && e.target.type !== 'range'
-  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !dentroCampo) { e.preventDefault(); void annullaUltima() }
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || dentroCampo) return
+  const k = e.key.toLowerCase()
+  if (k === 'z' && !e.shiftKey) { e.preventDefault(); void annullaUltima() }
+  else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); void ripetiUltima() }
 })
 // un'altra scheda ha cambiato catalogo o profili: si rilegge (la scelta in corso resta)
 window.bottega.suCambiato(() => { void ricarica(); void contaAnnulla() })

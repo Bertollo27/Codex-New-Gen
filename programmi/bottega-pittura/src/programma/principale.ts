@@ -20,7 +20,7 @@ const ctx: Contesto = { dati: process.env.BOTTEGA_DATI || join(app.getPath('docu
 const rispondi = <T>(f: () => T) => rispondiComune(f, INTERNO)
 
 /** Le azioni che cambiano catalogo o profili: dopo, le altre schede rileggono. */
-const SCRIVONO = new Set(['bottega.aggiungi', 'bottega.togli', 'bottega.rimetti', 'bottega.versione', 'bottega.salvaProfilo', 'bottega.cancellaProfilo', 'bottega.annulla'])
+const SCRIVONO = new Set(['bottega.aggiungi', 'bottega.togli', 'bottega.rimetti', 'bottega.versione', 'bottega.salvaProfilo', 'bottega.cancellaProfilo', 'bottega.annulla', 'bottega.ripeti'])
 const avvisaAltre = (chi?: WebContents) => { for (const wc of schede?.tutte() ?? []) if (wc !== chi) wc.send('bottega:cambiato') }
 
 ipcMain.handle('bottega:azione', (e, nome: unknown, dati: unknown) => {

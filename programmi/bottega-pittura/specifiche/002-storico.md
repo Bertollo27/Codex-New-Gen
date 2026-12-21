@@ -15,11 +15,15 @@ lo stesso sistema del Banco di Dissezione 0.5.0, sulla stessa base comune (`../c
 5. **«↶ Annulla (n)»** in alto e **Ctrl+Z** (non dentro un campo di testo): n = quante modifiche si possono annullare.
    Niente da annullare → BC-0013. Ogni annulla è una riga `annulla` nel registro.
 6. **«⚠ Non salvato»** fisso in alto quando un'azione che scrive non riesce; sparisce al primo salvataggio riuscito.
-7. Annullare un'aggiunta toglie lo stile dal catalogo ma la cartella `stili/STL-nnnn/vN/` resta: riaggiungendo lo
+7. **«↷ Ripeti (n)»**, Ctrl+Y e Ctrl+Maiusc+Z (Nico 21/12: «oltre all'undo ci deve essere il redo», nomi comuni a tutti
+   i banchi): rimette l'ultima modifica annullata, che si può di nuovo annullare. L'ordine dei file annullati sta in
+   `storico/ripeti.json`, le versioni in `storico/<file>/ripeti/` (base comune). Una modifica nuova svuota i ripeti di
+   tutti i file. Niente da ripetere → BC-0013. Ogni ripeti è una riga `ripeti` nel registro.
+8. Annullare un'aggiunta toglie lo stile dal catalogo ma la cartella `stili/STL-nnnn/vN/` resta: riaggiungendo lo
    stesso pacchetto si riusa; con un contenuto diverso è BP-0005.
 
 ## Fatto quando
 
 Prove (`test/storico.test.ts`): prima aggiunta annullata, ordine fra catalogo e profili, programma riaperto, limite di
-20, riaggiunta dopo l'annulla, azioni della pagina. Prova nella finestra (`prove/annulla-finestra.cjs`): aggiungi,
-togli, chiusura di botto, «↶ Annulla», Ctrl+Z, salvataggio rotto con l'avviso fisso e poi riuscito.
+20, riaggiunta dopo l'annulla, azioni della pagina, ripeti fra file diversi, ripeti svuotati da una modifica nuova. Prova nella finestra (`prove/annulla-finestra.cjs`): aggiungi,
+togli, chiusura di botto, «↶ Annulla», Ctrl+Z, Ctrl+Y, «↷ Ripeti», salvataggio rotto con l'avviso fisso e poi riuscito.
