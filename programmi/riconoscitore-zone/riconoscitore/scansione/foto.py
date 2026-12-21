@@ -74,7 +74,7 @@ def contesto():
 class Fotografo:
     """Carica il modello sulla scheda video una volta sola; foto(zona, az, el) → (colore h×w×3 uint8, numeri h×w int32)."""
 
-    def __init__(self, m, zone, lato=LATO, ctx=None):
+    def __init__(self, m, zone=(), lato=LATO, ctx=None):
         self.m, self.zone, self.lato = m, {z['nome']: z for z in zone}, lato
         self.ctx = ctx or contesto()
         V, T = m.v.astype(np.float64), m.t
@@ -116,8 +116,11 @@ class Fotografo:
         return self.sel[zona]
 
     def foto(self, zona, az, el):
+        return self.foto_di(self.triangoli(zona), az, el)
+
+    def foto_di(self, ids, az, el):
+        """Foto dei soli triangoli `ids`, inquadrati su di loro."""
         m, ctx, L = self.m, self.ctx, self.lato
-        ids = self.triangoli(zona)
         if len(ids) == 0:
             return None, None
         dx, dy, fw = matrice(az, el)

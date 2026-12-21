@@ -66,6 +66,16 @@ il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1
 conta, firma) e per ultimo `fatto.json` (con `errore` se qualcosa va storto). Metodo dello studio dei pezzi (21/12).
 In coda dopo «completa» e prima di «zone». `anteprime_scansione: true` in impostazioni.json salva le foto.
 
+## Lavoro «gruppo/1» (dal Banco, che cos'è un gruppo di pezzi)
+
+Il Banco scrive `<…>\_gruppo\<chiave>-<millisecondi>\` con `gruppo.bin` (un byte per triangolo, 1 = nel gruppo) e per
+ultimo `info.json` `{tipo:'gruppo', formato:'gruppo/1', chiave, modello, nfacce, nome}`. Il riconoscitore fotografa SOLO
+il gruppo da 8 direzioni (elevazione 10°), OWLv2 cerca tutti i tipi di `scansione/pezzi.json` e in ogni foto vota il
+tipo del riquadro migliore fra quelli che coprono almeno metà del gruppo. Risposta `<chiave>.gruppo.json`
+(gruppo-proposta/1: `tipi` i primi 3 con sicurezza = voti/foto e punteggio medio, `non_so` sotto 0,4, `colori` dalla
+trama in CIELAB, al massimo 4 con la quota) e per ultimo `fatto.json`. Il nome dato nel Banco non entra nel
+riconoscimento. In coda dopo «scansione» e prima di «zone». Proposta sempre da rivedere (`gruppo.py`).
+
 ## Installare e aggiornare (pc del master, Windows)
 
 Dalla cartella del Codex, in PowerShell:
