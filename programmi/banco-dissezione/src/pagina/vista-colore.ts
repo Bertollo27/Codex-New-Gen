@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import type { Colpo, Vista3d } from './vista3d.ts'
 
 const LUCE = (c: number, o: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
-const GIALLO = LUCE(0xffc83d, 0.85), AZZURRO = LUCE(0x3dd6ff, 0.8)
+const GIALLO = LUCE(0xffc83d, 0.85), AZZURRO = LUCE(0x3dd6ff, 0.8), ARANCIO = LUCE(0xff7a1a, 0.85)
 
 export class StratiColore {
   private v: Vista3d
@@ -69,10 +69,10 @@ export class StratiColore {
 
   private svuota (g: THREE.Group) { for (const c of g.children) (c as THREE.Mesh).geometry?.dispose(); g.clear() }
 
-  /** La scelta azzurra e i punti simili gialli (un byte per triangolo). */
-  scelta (scelta: Uint8Array | null, corrente: Uint8Array | null) {
+  /** La scelta azzurra, i punti simili gialli e il «vicino» arancio del taglio nel solco (un byte per triangolo). */
+  scelta (scelta: Uint8Array | null, corrente: Uint8Array | null, vicino: Uint8Array | null = null) {
     this.svuota(this.sceltaG)
-    for (const [f, m] of [[scelta, AZZURRO], [corrente, GIALLO]] as const) { const x = f && this.maglia(f, m); if (x) this.sceltaG.add(x) }
+    for (const [f, m] of [[scelta, AZZURRO], [corrente, GIALLO], [vicino, ARANCIO]] as const) { const x = f && this.maglia(f, m); if (x) this.sceltaG.add(x) }
     this.v.segnaSporco()
   }
 
@@ -113,10 +113,10 @@ export class StratiColore {
     this.v.segnaSporco()
   }
 
-  /** Il cerchio del pennello (azzurro) o della gomma (rosso) sotto il puntatore. */
-  anello (c: Colpo | null, r: number, gomma: boolean) {
+  /** Il cerchio del pennello (azzurro), della gomma (rosso) o del vicino (arancio) sotto il puntatore. */
+  anello (c: Colpo | null, r: number, gomma: boolean, vicino = false) {
     this.anelloM.visible = !!c
-    if (c) { this.anelloM.position.fromArray(c.punto); this.anelloM.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...c.normale)); this.anelloM.scale.setScalar(r); (this.anelloM.material as THREE.MeshBasicMaterial).color.set(gomma ? 0xff5a5a : 0x3dd6ff) }
+    if (c) { this.anelloM.position.fromArray(c.punto); this.anelloM.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...c.normale)); this.anelloM.scale.setScalar(r); (this.anelloM.material as THREE.MeshBasicMaterial).color.set(gomma ? 0xff5a5a : vicino ? 0xff7a1a : 0x3dd6ff) }
     this.v.segnaSporco()
   }
 

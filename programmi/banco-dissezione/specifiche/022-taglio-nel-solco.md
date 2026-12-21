@@ -21,6 +21,11 @@ fase iniziale del processo dovrebbe partire con il dissettore: rendere riconosci
 4. Parte da sola quando la scansione entra (una volta per scansione, come prima); se il taglio fallisce si usano i pezzi
    della scansione come prima. Ogni pezzo porta il passo `{ azione: 'taglio_solco', da_guardare }`.
 
+5. **Correzione a due pennellate** (Ritocco): «🖌 Pennello» un po' del pezzo (azzurro), «✂ Vicino» un po' del pezzo
+   accanto (arancio), poi «✂ Nel solco»: il taglio fra i due (scatola dei due semi allargata del 4,2%) diventa la scelta
+   azzurra, da ritoccare e mettere nel pezzo giusto con «⤵». I semi sono i triangoli che toccano un punto pennellato.
+   Ctrl+Z torna alla scelta di prima. Se il pezzo era già staccato (nessun lato di bordo) lo prende tutto, senza dubbi.
+
 ## Fatto quando
 
 - Prove pure (`test/solco.test.ts`): su un tubo con una strozzatura il taglio cade nella strozzatura e il solco è alto;
@@ -28,7 +33,9 @@ fase iniziale del processo dovrebbe partire con il dissettore: rendere riconosci
   pezzo al solco e i triangoli tolti non tornano al pezzo; il nome prende «· da guardare».
 - Su Bryvora (834.046 triangoli) la catena fa 28 tagli in 18 s.
 
+- Nella finestra (`prove/solco-finestra.cjs`, orco): due pennellate, «✂ Nel solco» prende la fascia intera in 30 ms,
+  Ctrl+Z torna indietro, nessun errore.
+
 ## Poi
 
-- Correzione a due pennellate («questo è il pezzo», «questo è il vicino») che rifà il taglio nel solco.
 - Misure dei pezzi per osso rispetto alla base 0 (formato pezzi-misure/1, concordato col thread della base 0).
