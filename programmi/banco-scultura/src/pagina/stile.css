@@ -145,3 +145,8 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 /* animazioni dei modelli (tendina sotto la riga del modello) */
 label.anim { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a9a59b; margin-top: 4px; }
 label.anim select { flex: 1; min-width: 0; }
+
+/* il testo dell'interfaccia non si seleziona (un trascinamento o Ctrl+A lo evidenziava tutto e restava così, Nico 21/12);
+   si seleziona solo nei campi e nei messaggi della chat */
+body { user-select: none; -webkit-user-select: none }
+input, textarea, #msg .m { user-select: text; -webkit-user-select: text }
