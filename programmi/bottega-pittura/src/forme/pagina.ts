@@ -13,4 +13,12 @@ export interface PortaBottega {
   esempio(codice: string, n: number): Promise<Risposta<Uint8Array>>
   /** apre in Esplora risorse la cartella dove i laboratori lasciano gli stili in arrivo */
   apriInArrivo(): Promise<Risposta<string>>
+  /** apre uno stile in una scheda sua (o porta davanti quella che c'è già) */
+  apriInScheda(codice: string): Promise<Risposta<boolean>>
+  /** un'altra scheda ha cambiato catalogo o profili: si rilegge */
+  suCambiato(f: () => void): void
 }
+
+/** La chiave di una scheda: «bottega» (il catalogo) o il codice di uno stile aperto da solo. */
+export const CHIAVE_BOTTEGA = 'bottega'
+export const CHIAVE_STILE = /^STL-\d{4}$/

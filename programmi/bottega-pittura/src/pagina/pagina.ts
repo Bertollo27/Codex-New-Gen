@@ -2,7 +2,7 @@
 // nessun salvataggio qui: i valori li calcola il programma (bottega.risolvi), la pagina tiene solo la scelta in corso.
 import type { InArrivo, Risolto, Scelta, StileInBottega, Valori } from '../forme/stile.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
-import type { PortaBottega, Risposta } from '../forme/pagina.ts'
+import { CHIAVE_STILE, type PortaBottega, type Risposta } from '../forme/pagina.ts'
 
 declare global { interface Window { bottega: PortaBottega } }
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -11,6 +11,10 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, testo = '', classe = 
 }
 const PREDEFINITI = new Set(['Valori di base', 'Spento'])
 let stili: StileInBottega[] = [], scelto: string | null = null, scelta: Scelta = {}
+// la scheda (Nico 21/12, schede come un browser): «bottega» = il catalogo; un codice STL = quello stile da solo
+const SCHEDA = new URLSearchParams(location.search).get('scheda') ?? 'bottega'
+const SOLO = CHIAVE_STILE.test(SCHEDA) ? SCHEDA : null
+if (SOLO) { scelto = SOLO; document.body.classList.add('sola') }
 const immagini = new Map<string, string>()
 
 function avvisa (testo: string, info = false) {
@@ -98,7 +102,7 @@ function bottone (testo: string, f: () => void, disabilitato = false, titolo = '
 
 async function disegnaScheda () {
   const m = $('scheda'), x = stili.find((s) => s.riga.codice === scelto)
-  if (!x) { m.replaceChildren(el('p', 'Scegli uno stile a sinistra.', 'tenue')); return }
+  if (!x) { m.replaceChildren(el('p', SOLO ? `${SOLO} non è più in bottega: chiudi la scheda o rimettilo dalla scheda «Bottega».` : 'Scegli uno stile a sinistra.', 'tenue')); return }
   const { riga: r, stile: s } = x
   const risolto = await azione<Risolto>('bottega.risolvi', { codice: r.codice, scelta })
   if (!risolto) return
@@ -110,6 +114,7 @@ async function disegnaScheda () {
     r.stato === 'in_uso'
       ? bottone('Togli dalla bottega', async () => { if (await azione('bottega.togli', { codice: r.codice })) { avvisa(`${r.codice} tolto: resta in archivio, lo rimetti con un clic`, true); await ricarica() } })
       : bottone('Rimetti in bottega', async () => { if (await azione('bottega.rimetti', { codice: r.codice })) await ricarica() }))
+  if (!SOLO) testa.append(bottone('Apri in una scheda', () => void chiama(() => window.bottega.apriInScheda(r.codice)), false, 'Lo stile da solo, in una scheda sua (Ctrl+Tab per passare da una all\'altra)'))
   const dec = el('p', `Deciso da ${s.decisione.chi} il ${s.decisione.quando.replace('T', ' ')}: «${s.decisione.frase}»`, 'tenue')
   const esempi = el('div', '', 'esempi')
   for (let n = 0; n < s.esempi.length; n++) { const u = await immagine(r.codice, r.versione, n); if (u) { const i = el('img'); i.src = u; i.alt = `Esempio ${n + 1}`; esempi.append(i) } }
@@ -184,4 +189,6 @@ document.addEventListener('keydown', (e) => {
   const dentroCampo = e.target instanceof HTMLInputElement && e.target.type !== 'range'
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !dentroCampo) { e.preventDefault(); void annullaUltima() }
 })
+// un'altra scheda ha cambiato catalogo o profili: si rilegge (la scelta in corso resta)
+window.bottega.suCambiato(() => { void ricarica(); void contaAnnulla() })
 void ricarica(); void contaAnnulla()
