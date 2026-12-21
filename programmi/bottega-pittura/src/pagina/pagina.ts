@@ -20,7 +20,30 @@ function avvisa (testo: string, info = false) {
 
 /** Ogni chiamata passa da qui (base comune): se va male, Nico vede il messaggio col codice; l'attesa dopo 0,6 s. */
 const chiama = <T>(f: () => Promise<Risposta<T>>) => chiamaComune(f, { attesa: $('attesa'), avvisa: (t) => avvisa(t) })
-const azione = <T>(nome: string, dati?: unknown) => chiama(() => window.bottega.azione<T>(nome, dati))
+/** Le azioni che scrivono sul disco: se una non riesce l'avviso «⚠ Non salvato» resta fisso finché la prossima riesce. */
+const SCRIVONO = new Set(['bottega.aggiungi', 'bottega.togli', 'bottega.rimetti', 'bottega.versione', 'bottega.salvaProfilo', 'bottega.cancellaProfilo', 'bottega.annulla'])
+const COSA: Record<string, string> = { 'bottega.aggiungi': 'lo stile aggiunto', 'bottega.togli': 'lo stile tolto', 'bottega.rimetti': 'lo stile rimesso', 'bottega.versione': 'il cambio di versione', 'bottega.salvaProfilo': 'il profilo', 'bottega.cancellaProfilo': 'il profilo cancellato', 'bottega.annulla': "l'annulla" }
+function esito (ok: boolean, cosa: string) {
+  const n = $('nonSalvato')
+  if (ok) n.hidden = true
+  else { n.textContent = `⚠ Non salvato: ${cosa}`; n.hidden = false }
+}
+async function azione<T> (nome: string, dati?: unknown): Promise<T | null> {
+  const r = await chiama(() => window.bottega.azione<T>(nome, dati))
+  if (SCRIVONO.has(nome)) { esito(r !== null, COSA[nome] ?? nome); void contaAnnulla() }
+  return r
+}
+
+/** Il pulsante «↶ Annulla» dice quante modifiche si possono annullare (lo storico sta sul disco). */
+async function contaAnnulla () {
+  const n = await chiama(() => window.bottega.azione<number>('bottega.annullabili'))
+  const b = $<HTMLButtonElement>('bAnnulla'); b.disabled = !n; b.textContent = n ? `↶ Annulla (${n})` : '↶ Annulla'
+}
+async function annullaUltima () {
+  if ($<HTMLButtonElement>('bAnnulla').disabled) return
+  const r = await azione<{ chiave: string }>('bottega.annulla')
+  if (r) { avvisa(r.chiave === 'catalogo' ? 'Annullato: il catalogo è tornato com\'era' : `Annullato: i profili di ${r.chiave.slice(8)} sono tornati com'erano`, true); scelta = {}; await ricarica() }
+}
 
 async function ricarica () {
   const [a, b] = await Promise.all([azione<StileInBottega[]>('bottega.elenco'), azione<InArrivo[]>('bottega.inArrivo')])
@@ -153,7 +176,12 @@ $('bAggiungi').addEventListener('click', async () => {
   const r = await chiama(() => window.bottega.scegliPacchetto())
   if (!r) return
   avvisa(r.giaDentro ? `${r.riga.codice} v${r.riga.versione} era già in bottega` : `${r.riga.codice} è in bottega`, true)
-  scelto = r.riga.codice; scelta = {}; await ricarica()
+  esito(true, ''); scelto = r.riga.codice; scelta = {}; await ricarica(); void contaAnnulla()
 })
 $('bInArrivo').addEventListener('click', () => void chiama(() => window.bottega.apriInArrivo()))
-void ricarica()
+$('bAnnulla').addEventListener('click', () => void annullaUltima())
+document.addEventListener('keydown', (e) => {
+  const dentroCampo = e.target instanceof HTMLInputElement && e.target.type !== 'range'
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !dentroCampo) { e.preventDefault(); void annullaUltima() }
+})
+void ricarica(); void contaAnnulla()

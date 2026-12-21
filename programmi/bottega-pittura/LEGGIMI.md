@@ -31,7 +31,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 - La pagina disegna e chiama azioni per nome; la logica e il disco stanno nel programma (`src/catalogo/`).
 - Ogni errore ha un codice fisso: `BP-nnnn` quelli della Bottega (`src/catalogo/errori.ts`), `BC-nnnn` quelli della base comune; nessun errore ingoiato.
 - Ogni pezzo nuovo: specifica in `specifiche/`, prove sul vero (caso normale, limite, errore), scheda in `schede/`.
-- I dati della Bottega stanno in cartelle sue (`stili/`, `profili/`, `lavori/`, `in-arrivo/`, `catalogo.json`,
+- I dati della Bottega stanno in cartelle sue (`stili/`, `profili/`, `lavori/`, `in-arrivo/`, `storico/`, `catalogo.json`,
   `registro.jsonl`), mai in quelle del Banco.
 - Quando Nico deve lanciare un comando su Windows: il comando PowerShell completo, con percorsi assoluti.
 
@@ -39,6 +39,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 
 Dalla cartella `programmi/bottega-pittura`: `npm ci`, poi `npm test` (prove della Bottega e della base comune) e `npm run typecheck`. `npm run avvia` apre la
 finestra; i dati vanno in `Documenti\Bottega di pittura` (o nella cartella della variabile `BOTTEGA_DATI`).
+Prova nella finestra vera: `xvfb-run -a node prove/annulla-finestra.cjs <programma> <pacchetto> <cartella dati vuota>` (Playwright).
 
 ## Cosa c'è
 
@@ -48,5 +49,6 @@ finestra; i dati vanno in `Documenti\Bottega di pittura` (o nella cartella della
 | Profili a matrioska (risolvi, salva, cancella) | prima versione, prove verdi | `src/catalogo/profili.ts` |
 | Finestra (Electron): elenco, in arrivo, esempi, impostazioni | prima versione | `src/programma/`, `src/pagina/` |
 | Aggancio alla base comune | fatto | `../comune/src/` |
+| Salvataggi e annulla (copia a ogni modifica, ultime 20, «↶ Annulla» e Ctrl+Z anche dopo una chiusura, avviso «⚠ Non salvato») | 0.2.0, prove verdi | `src/catalogo/storico.ts`, `specifiche/002-storico.md` |
 | Applica a un modello (lavori firmati, mai ricalcolati) | da fare (prossimo pezzo) | |
 | Pennelli per dipingere a mano | più avanti | |

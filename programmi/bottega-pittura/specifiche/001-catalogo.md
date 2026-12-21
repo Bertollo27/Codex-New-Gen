@@ -33,7 +33,8 @@ predefiniti, il profilo iniziale, gli esempi e i requisiti (testo e minuti previ
 ## Fuori da questa specifica
 
 - Applicare uno stile a un modello (lavori firmati con stile, versione, valori e codice del modello `bd-…` uguale a
-  quello del Banco, mai ricalcolati): specifica 002.
+  quello del Banco, mai ricalcolati): specifica 003.
+- Salvataggi e annulla: specifica 002.
 - Pennelli a mano: più avanti, qui.
 
 ## Fatto quando

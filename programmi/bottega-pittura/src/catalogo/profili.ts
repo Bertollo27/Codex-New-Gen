@@ -4,7 +4,8 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Profili, Risolto, Scelta, Stile, Valori } from '../forme/stile.ts'
-import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
+import { leggiJson } from '../../../comune/src/disco.ts'
+import { salva } from './storico.ts'
 import { ErroreComune } from './errori.ts'
 import { BASE, controllaValori, SPENTO } from './pacchetto.ts'
 
@@ -62,7 +63,7 @@ export function salvaProfilo (ctx: Ctx, s: Stile, nome: string, scelta: Scelta, 
   if (p.profili[n] && !sovrascrivi) throw new ErroreComune(`Hai già un profilo «${n}»`, 'BP-0010')
   const { valori } = risolvi(ctx, s, scelta)
   p.profili[n] = valori
-  scriviJson(fileProfili(ctx, s.codice), p)
+  salva(ctx, `profili/${s.codice}`, p)
   return { nome: n, valori }
 }
 
@@ -71,6 +72,6 @@ export function cancellaProfilo (ctx: Ctx, s: Stile, nome: string): Valori {
   const p = salvati(ctx, s.codice), v = p.profili[nome]
   if (!v) throw new ErroreComune(`${s.codice}: nessun profilo salvato «${nome}»`, 'BP-0008')
   delete p.profili[nome]
-  scriviJson(fileProfili(ctx, s.codice), p)
+  salva(ctx, `profili/${s.codice}`, p)
   return v
 }
