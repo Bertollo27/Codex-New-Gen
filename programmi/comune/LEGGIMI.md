@@ -25,6 +25,9 @@ TypeScript strict, Node 22 (prove con `node --test`), niente dipendenze, nessun 
 | `risposta.ts` | `Risposta<T>`, `rispondi(f, interno)`, `rispondiAsync(f, interno)` |
 | `firme.ts` | `jsonStabile`, `sha256`, `improntaDati`, `firmaVoce`, `codiceDaImpronta(impronta, prefisso = 'bd')`, `formaCodice(prefisso)` |
 | `disco.ts` | `scriviJson` (atomica), `leggiJson`, `aggiungiRiga`, `esiste`, `improntaFile`, `copiaControllata`, `fileDi`, `copiaCartella` |
+| `storico.ts` | `scriviConStorico(file, dati, cartellaStorico, quante)`, `annullaFile(file, cartellaStorico, cosa)`, `quanteVersioni`, `versioni`, `ultimaVersione`, `STORICO` (20) |
+| `aggiorna.ts` | Aggiornamento all'apertura dall'icona: `avvioConAggiornamento({ app, BrowserWindow }, nome, colore, icona)` da chiamare in `app.whenReady()` prima della finestra (true = si sta aggiornando, non aprire). Legge `aggiornamento.json` in userData `{ sorgente, programma, ramo?, spento? }`: git fetch, se `origin/main` ha una versione più nuova → ff-only, `npm ci` se cambia il lock, `npm run installatore`, poi PowerShell staccato che aspetta la chiusura, installa con `/S /D=` nella stessa cartella e riapre. Senza rete o con errore si apre com'è (versione fallita non riprovata per 6 ore). `--senza-aggiornare` salta. |
+| `icona.ts` | L'icona dei banchi: stesso simbolo (banco da lavoro e gemma), colore per programma da `COLORI_BANCHI`; `scriviIcone(colore, cartella)` → `icona.ico` (16-256) e `icona.png` (256) |
 | `forme.ts` | `Fascicolo`, `VoceSalvata`, `Analisi`, `FileIncamerato`, `Approvazione`, `StatoCatena`, `StatoVoce`, `RigaElenco`, `Voce` |
 | `catena.ts` | `DefCatena`, `DefVoce`, `ordine`, `approvata`, `statoCatena` |
 | `fascicolo.ts` | `Archivio`, `Contesto`, `apri`, `leggi`, `elenco`, `salva`, `leggiVoce`, `catena`, `approva`, `registra`, `cartella`, `fileFascicolo`, `ora` |
@@ -40,3 +43,10 @@ modelli 3D): così un lavoro della Bottega si aggancia al modello del Banco.
 
 `npm test` qui (solo Node 22.18 o più, nessuna installazione) oppure dal Banco, che prova anche questa base e ne fa il
 typecheck (`npm test`, `npm run typecheck` in `programmi/banco-dissezione`).
+
+## Come un banco adotta aggiornamento e icona (Nico 21/12)
+
+1. `costruisci.mjs`: `scriviIcone(COLORI_BANCHI['<programma>'], 'dist')` dopo aver pulito `dist/`.
+2. `package.json`: `"build": { "win": { "icon": "dist/icona.ico" } }`; la scorciatoia sul desktop già c'è (`createDesktopShortcut`).
+3. `principale.ts`: `app.whenReady().then(async () => { if (await avvioConAggiornamento({ app, BrowserWindow }, '<Nome>', COLORI_BANCHI['<programma>'], join(import.meta.dirname, 'icona.png'))) return; …finestra… })` e `icon:` nelle finestre.
+4. Sul PC: `%APPDATA%\<nome del pacchetto>\aggiornamento.json` = `{ "sorgente": "<copia del repository>", "programma": "programmi/<programma>" }` (lo scrive chi installa).

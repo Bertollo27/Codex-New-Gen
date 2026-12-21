@@ -3,6 +3,7 @@
 // risorse/: «npm run risorse» li scarica). Nessuna rete qui: tutto viene da node_modules e risorse/ con versioni fissate.
 import { build } from 'esbuild'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { COLORI_BANCHI, scriviIcone } from '../comune/src/icona.ts'
 
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/pagina', { recursive: true }); mkdirSync('dist/officina/wasm', { recursive: true })
 const comune = { bundle: true, sourcemap: true, logLevel: 'warning', legalComments: 'linked' }
@@ -21,3 +22,5 @@ for (const { nome } of JSON.parse(readFileSync('risorse.json', 'utf8')).file) {
   if (!existsSync(`risorse/${nome}`)) throw new Error(`Manca risorse/${nome}: lancia prima «npm run risorse»`)
   cpSync(`risorse/${nome}`, `dist/officina/${nome}`)
 }
+// l'icona dei banchi col colore del Banco di Dissezione (electron-builder la prende da dist/icona.ico)
+scriviIcone(COLORI_BANCHI['banco-dissezione'], 'dist')
