@@ -137,3 +137,5 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #tavolo .livelli{margin-top:4px;font-size:13px}
 #tavolo .livello{display:block;margin-left:6px}
 #tavolo .gruppo-livelli details{margin-left:14px}
+#nonSalvato{margin-left:auto;padding:3px 10px;border-radius:6px;background:#5a3a14;color:#ffd08a;font-size:13px;white-space:nowrap}
+#nonSalvato[hidden]{display:none}

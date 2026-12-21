@@ -1,5 +1,6 @@
 // IL LAVORO IN CORSO: fra la pagina, il motore in sottofondo e il programma. Tiene la superficie aggiornata e dice
 // agli altri pezzi della pagina quando è cambiata (colori, maniglie, sezione). Le versioni le salva il programma.
+import { azzera, dopoModifica } from './bozza.ts'
 import type { Pennellata, Ricetta, Tratto, Versione } from '../forme/ricetta.ts'
 import { azione } from './chiamate.ts'
 import type { Risposta as RispostaMotore } from '../motore/lavoratore.ts'
@@ -53,7 +54,7 @@ export async function traduci () { return chiedi({ op: 'traduci' }) }
 
 export function segnaModifica () {
   if (!S.modificata) { S.modificata = true; for (const f of quandoModifica) f() }
-  aggiornaTitolo()
+  dopoModifica(); aggiornaTitolo()
 }
 const quandoModifica: (() => void)[] = []
 export const suModifica = (f: () => void) => quandoModifica.push(f)
@@ -64,7 +65,7 @@ export function aggiornaTitolo () {
 
 /** Apre una versione: la sua ricetta e i suoi ritocchi diventano il lavoro in corso. */
 export function apriVersione (i: number) {
-  S.att = i; const v = S.versioni[i]; S.ric = copia(v.ricetta); S.tratti = copia(v.tratti); S.modificata = false
+  S.att = i; const v = S.versioni[i]; S.ric = copia(v.ricetta); S.tratti = copia(v.tratti); S.modificata = false; azzera()
   void ricalcola(); void aggiornaFantasma(); aggiornaTitolo()
 }
 /** La versione prima (non annullata), in trasparenza. */

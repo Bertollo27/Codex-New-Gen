@@ -77,6 +77,7 @@ export function salvaVersione (ctx: Contesto, codice: string, x: { da: Autore; n
   const s = scultura(ctx, codice), n = s.versioni + 1
   const v: Versione = { n, da: x.da, nota: x.nota.slice(0, 300), quando: ora(ctx), ricetta: x.ricetta, tratti: x.tratti }
   scriviJson(fileVersione(ctx, codice, n), v); scriviJson(fileScultura(ctx, codice), { ...s, versioni: n })
+  if (x.da === 'nico' && existsSync(fileBozza(ctx, codice))) renameSync(fileBozza(ctx, codice), join(cartella(ctx, codice), 'bozza.salvata.json'))
   registra(ctx, 'versione.salva', { codice, n, da: x.da })
   return v
 }
@@ -104,4 +105,34 @@ export function cambiaMessaggio (ctx: Contesto, codice: string, id: string, f: (
   if (!m) throw new ErroreComune(`Messaggio sconosciuto: ${id}`, 'BS-0007')
   f(m); scriviJson(fileChat(ctx, codice), tutti)
   return m
+}
+
+// ---------- la BOZZA: il lavoro non ancora salvato come versione, copiato sul disco a ogni modifica (come il Banco di
+// dissezione), così una chiusura improvvisa non perde niente. Una per scultura, accanto alle versioni:
+//   sculture/SCU-0001/bozza.json = { base: n della versione da cui parte, quando, ricetta, tratti, storico }
+// storico = le ultime 20 situazioni prima di ogni modifica (ricetta + quanti ritocchi), per «Annulla» anche dopo un riavvio.
+export interface Passo { ricetta: Ricetta; nTratti: number }
+export interface Bozza { base: number; quando: string; ricetta: Ricetta; tratti: Tratto[]; storico: Passo[] }
+export const STORICO = 20
+const fileBozza = (ctx: Contesto, codice: string) => join(cartella(ctx, codice), 'bozza.json')
+
+export function bozza (ctx: Contesto, codice: string): Bozza | null {
+  scultura(ctx, codice)
+  const f = fileBozza(ctx, codice)
+  return existsSync(f) ? leggiJson<Bozza>(f, 'BS-0008', `Bozza di ${codice}`) : null
+}
+export function salvaBozza (ctx: Contesto, codice: string, x: { base: number; ricetta: Ricetta; tratti: Tratto[]; storico: Passo[] }): string {
+  const s = scultura(ctx, codice)
+  if (x.base < 1 || x.base > s.versioni) throw new ErroreComune(`Versione di partenza sconosciuta: v${x.base}`, 'BS-0004')
+  const quando = ora(ctx)
+  scriviJson(fileBozza(ctx, codice), { base: x.base, quando, ricetta: x.ricetta, tratti: x.tratti, storico: x.storico.slice(-STORICO) })
+  return quando
+}
+/** La bozza si toglie quando diventa una versione o quando Nico lascia le modifiche (resta una copia .scartata). */
+export function scartaBozza (ctx: Contesto, codice: string): boolean {
+  scultura(ctx, codice)
+  const f = fileBozza(ctx, codice)
+  if (!existsSync(f)) return false
+  renameSync(f, join(cartella(ctx, codice), 'bozza.scartata.json'))
+  return true
 }

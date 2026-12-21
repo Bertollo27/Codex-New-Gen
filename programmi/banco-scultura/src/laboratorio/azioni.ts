@@ -43,6 +43,14 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
     if (!AUTORI.includes(da)) throw new ErroreComune('Autore non valido', 'BC-0001')
     return A.salvaVersione(ctx, codice(d), { da, nota: typeof d.nota === 'string' ? d.nota : '', ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti) })
   },
+  'scultura.bozza': (ctx, x) => A.bozza(ctx, codice(oggetto(x, 'scultura.bozza'))),
+  'scultura.salvaBozza': (ctx, x) => {
+    const d = oggetto(x, 'scultura.salvaBozza')
+    if (!Array.isArray(d.storico) || d.storico.length > 200) throw new ErroreComune('Storico non valido', 'BC-0001')
+    const storico = d.storico.slice(-A.STORICO).map((p) => { const q = oggetto(p, 'storico'); return { ricetta: K.ricetta(q.ricetta), nTratti: intero({ n: (q.nTratti as number) + 1 }, 'n') - 1 } })
+    return A.salvaBozza(ctx, codice(d), { base: intero(d, 'base'), ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti), storico })
+  },
+  'scultura.scartaBozza': (ctx, x) => A.scartaBozza(ctx, codice(oggetto(x, 'scultura.scartaBozza'))),
   'scultura.annullaVersione': (ctx, x) => { const d = oggetto(x, 'scultura.annullaVersione'); return A.annullaVersione(ctx, codice(d), intero(d, 'n')) },
   /** Nico scrive: il messaggio si salva e le regole dello scultore rispondono subito (proposta o passaggio a Claude). */
   'scultura.scrivi': (ctx, x) => {
