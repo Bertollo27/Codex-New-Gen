@@ -57,6 +57,11 @@ export class PannelloColore {
   private salto = 25
   private passi: Passo[] = []
   private storia: Uint8Array[] = []
+  /** la bozza della scelta azzurra: si scrive poco dopo ogni cambiamento, solo dopo averla cercata alla riapertura */
+  private bozzaPronta = false
+  private timerBozza = 0
+  /** Ctrl+Z senza più passi della scelta: si annulla l'ultima modifica salvata delle zone (dallo storico) */
+  suAnnullaSalvato: () => void = () => {}
   private strumento: Strumento = 'colore'
   private raggio = 0.015
   private daUnire: string | null = null
@@ -109,7 +114,7 @@ export class PannelloColore {
     })
     document.addEventListener('keydown', (e) => {
       if (!this.attivo || /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
-      if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); const s = this.storia.pop(); if (s) { this.scelta = s; this.ridisegnaScelta(); this.pannello() } }
+      if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); const s = this.storia.pop(); if (s) { this.scelta = s; this.ridisegnaScelta(); this.pannello() } else this.suAnnullaSalvato() }
       if (e.key === 'Escape') this.spegniColore()
     })
     for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => { vista.vista(b.dataset.vista as ModoVista); this.disegnaZone(); this.pannello() })
@@ -150,6 +155,8 @@ export class PannelloColore {
     const stesso = codice === this.codice && this.sup?.nt === this.vista.triangoli.length / 9
     this.codice = codice; if (!stesso) { this.sup = null; this.L = null; this.margini.carica(pieghe) }
     this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.daUnire = null
+    clearTimeout(this.timerBozza); this.bozzaPronta = false
+    if (this.sup) void this.ritrovaBozza()
     const n = this.vista.triangoli.length / 9
     this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
     this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
@@ -220,6 +227,7 @@ export class PannelloColore {
       console.info(`Colore: ${s.nt} triangoli, ${s.nv} punti saldati in ${Math.round(t1 - t0)} ms, colori in ${Math.round(performance.now() - t1)} ms`)
       this.suPronta()
       this.margini.prepara(s, this.L, this.codice)
+      void this.ritrovaBozza()
     }
     return this.sup
   }
@@ -286,6 +294,33 @@ export class PannelloColore {
   private ridisegnaScelta () {
     const s = this.sup; if (!s) { this.strati.scelta(null, null); return }
     this.strati.scelta(this.scelta && facceDa(s, this.scelta), this.corrente && facceDa(s, this.corrente))
+    this.bozzaPresto()
+  }
+
+  /** La scelta azzurra non registrata va nella bozza del fascicolo 1,5 s dopo l'ultimo cambiamento (vuota = niente bozza). */
+  private bozzaPresto () {
+    if (!this.bozzaPronta || !this.codice) return
+    clearTimeout(this.timerBozza)
+    const codice = this.codice
+    this.timerBozza = window.setTimeout(() => {
+      if (codice !== this.codice || !this.sup || !this.scelta) return
+      const n = conta(this.scelta), dati = n ? { punti: this.sup.nv, scelta: impacchetta(this.scelta), passi: this.passi } : null
+      void this.chiama(() => window.banco.azione('banco.bozza', { codice, nome: 'scelta_colore', dati }))
+    }, 1500)
+  }
+
+  /** Alla riapertura: la scelta azzurra rimasta a metà (es. dopo una chiusura improvvisa) torna, se è di questo modello. */
+  private async ritrovaBozza () {
+    const codice = this.codice, s = this.sup; if (!codice || !s) return
+    const b = await this.chiama(() => window.banco.azione<{ punti?: number; scelta?: string; passi?: Passo[] } | null>('banco.bozza-leggi', { codice, nome: 'scelta_colore' }))
+    if (codice !== this.codice || s !== this.sup) return
+    if (b && b.punti === s.nv && typeof b.scelta === 'string') {
+      try {
+        const sc = spacchetta(b.scelta, s.nv), n = conta(sc)
+        if (n && this.scelta && !conta(this.scelta)) { this.scelta = sc; this.passi = Array.isArray(b.passi) ? b.passi : []; this.strati.scelta(facceDa(s, sc), null); this.pannello(); this.avvisa(`Ho ritrovato la scelta azzurra che non avevi registrato (${n.toLocaleString('it')} punti): continua, «✓ Registra» o «Svuota».`, true) }
+      } catch { /* bozza di un'altra forma: si lascia perdere */ }
+    }
+    this.bozzaPronta = true
   }
 
   private registra () {

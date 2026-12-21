@@ -174,7 +174,11 @@ export class PannelloScheletro {
   /** I punti dello scheletro (copie), per chi stima altro da loro. */
   get punti (): Record<string, Xyz> | null { return this.sk ? Object.fromEntries(Object.entries(this.sk.punti).map(([k, p]) => [k, [...p.xyz] as Xyz])) : null }
 
+  /** Ctrl+Z senza più ritocchi in memoria (es. dopo una riapertura): si annulla l'ultimo salvataggio, dallo storico */
+  suAnnullaSalvato: () => void = () => {}
+
   private annulla () {
+    if (!this.storia.length && this.sk) { this.suAnnullaSalvato(); return }
     const u = this.storia.pop(); if (!u || !this.sk) return
     if ('aggiunti' in u) { for (const k of u.aggiunti) delete this.sk.punti[k]; if (this.scelto && !this.sk.punti[this.scelto]) this.scelto = null; this.salvaPresto(); this.ridisegna(); return }
     if (!this.sk.punti[u.k]) return

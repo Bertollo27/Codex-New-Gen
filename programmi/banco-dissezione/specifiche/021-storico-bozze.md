@@ -1,0 +1,30 @@
+# 021 · Storico, annulla e bozze; linee e bambole (Banco 0.5.0)
+
+Nico 21/12 15:57: «i punti piazzati dopo che due si sono congiunti da una linea (collo del piede) non vengono poi
+inglobati nel corretto percorso delle linee. poi ho solo il manichino femminile. infine vorrei essere sicuro che il
+banco salva una copia temporanea a ogni modifica. vorrei l'annulla delle modifiche e non perdere il lavoro se si chiude
+di botto».
+
+## Cosa fa
+
+1. **Linee lungo le catene** (`ossaPresenti` in `src/scheletro/triangola.ts`): ogni catena (spalla-gomito-polso,
+   anca-ginocchio-caviglia-collo del piede-punta, spalla-anca, spalle, anche) unisce i punti presenti uno dopo l'altro;
+   un punto aggiunto a mano entra nel suo percorso. Vale nella vista e nella bambola accanto.
+2. **Bambole come pulsanti**: una per bambola, quella del modello accesa (il menu a tendina nascondeva la maschile).
+3. **Storico** (base comune, `comune/src/fascicolo.ts`): ogni salvataggio che cambia una voce tiene la versione di
+   prima in `storico/<voce>/<n>.json` (le ultime 20). Azioni `<spazio>.annulla` e `<spazio>.storico`; BC-0013 se non
+   c'è niente da annullare. Un salvataggio identico non entra nello storico.
+4. **↶ Annulla l'ultima modifica** in Zone e pezzi e in Scheletro (e Ctrl+Z quando i passi in memoria sono finiti):
+   salva ciò che è in sospeso, poi la voce torna alla versione di prima e si rilegge. Vale anche dopo una chiusura.
+5. **Bozza della scelta azzurra** (`src/archivio/bozze.ts`, azioni `banco.bozza` e `banco.bozza-leggi`): 1,5 s dopo
+   ogni cambiamento la scelta non registrata va in `bozze/scelta_colore.json`; alla riapertura torna con un avviso;
+   registrata, messa in un pezzo o svuotata, la bozza si toglie.
+
+Le scritture restano atomiche (file temporaneo + rinomina): una chiusura di botto non lascia file a metà.
+
+## Fatto quando
+
+- `comune/test/comune.test.ts`: storico, annulla una alla volta anche con un contesto nuovo, BC-0013, massimo 20,
+  salvataggio identico fuori dallo storico. `test/archivio.test.ts`: bozza scritta, riletta, tolta, nome sbagliato.
+- `prove/annulla-finestra.cjs` sull'orco: pennello, chiusura con SIGKILL, la scelta torna (14 punti); due pezzi,
+  chiusura di botto, «↶ Annulla» toglie il secondo. `prove/bambola-finestra.cjs`: due pulsanti, la scelta resta.

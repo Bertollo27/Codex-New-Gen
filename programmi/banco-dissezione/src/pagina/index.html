@@ -39,6 +39,7 @@
       <ul id="zone"></ul>
       <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
       <h2>Ritocco</h2>
+      <div class="comandi riga"><button id="bAnnullaZone" type="button" title="Torna alle zone e ai pezzi com'erano prima dell'ultima modifica salvata (anche dopo una chiusura). Ctrl+Z quando la scelta azzurra non ha più passi.">↶ Annulla l'ultima modifica</button><small id="storicoZone" class="tenue"></small></div>
       <p class="tenue piccolo">Prendi i triangoli con gli strumenti (pennello, colore, fino ai margini): diventano azzurri. Poi ⤵ sul pezzo giusto, o «✓ Registra» per un pezzo nuovo.</p>
       <div id="strumentiColore" class="comandi"><button type="button" data-strumento="colore" title="Clic su un punto: prende il suo colore e accende i punti simili">🎯 Colore</button><button type="button" data-strumento="margini" title="Clic dentro una zona: si allarga fino ai margini e finché il colore resta entro il raggio">🔳 Fino ai margini</button><button type="button" data-strumento="linea" title="Clic vicino a una linea di margine: prende tutta la linea">〰 Linea</button><button type="button" data-strumento="pennello" title="Trascina: aggiunge alla scelta azzurra">🖌 Pennello</button><button type="button" data-strumento="gomma" title="Trascina: toglie dalla scelta azzurra">🧽 Gomma</button></div>
       <label id="rigaRaggio" class="cursore" hidden>Raggio <input id="raggio" type="range" min="0.2" max="8" step="0.1" value="1.5"> <span></span></label>
@@ -83,8 +84,11 @@
         <div class="comandi"><button id="bCentro" type="button" class="forte" title="Porta il punto al centro del volume nella fetta di traverso all'osso (tasto C)">⊙ Al centro del volume</button><button id="bOrigine" type="button">Torna al punto delle foto</button></div>
       </div>
       <div class="comandi"><button id="bUfficiale" type="button" disabled title="Fissa questi punti come scheletro ufficiale del modello: apre il cancello della bambola. Un ritocco lo riporta a bozza.">✓ Scheletro ufficiale</button><small id="statoScheletro" class="tenue"></small></div>
+      <div class="comandi riga"><button id="bAnnullaScheletro" type="button" title="Riporta i punti a com'erano prima dell'ultimo salvataggio (anche dopo una chiusura). Ctrl+Z fa lo stesso quando i ritocchi in memoria sono finiti.">↶ Annulla l'ultima modifica</button></div>
       <h2>Bambola</h2>
-      <div class="comandi riga"><select id="sceltaBambola" title="La bambola di riferimento di questo modello (donna, uomo…)"></select><button id="bAccanto" type="button" title="La bambola accanto al modello, nella posa del suo scheletro">👁 Accanto</button></div>
+      <p class="tenue piccolo">La bambola di questo modello (clic per cambiarla):</p>
+      <div id="sceltaBambola" class="comandi riga"></div>
+      <div class="comandi riga"><button id="bAccanto" type="button" title="La bambola accanto al modello, nella posa del suo scheletro">👁 Accanto</button></div>
       <div class="comandi"><button id="bPortaBambola" type="button" title="Porta nel Banco un file rif-*.json (bambola di riferimento): si controlla e si copia nei dati del Banco">📥 Porta una bambola…</button></div>
       <p id="infoBambola" class="tenue piccolo"></p>
       <h2>Manichino</h2>

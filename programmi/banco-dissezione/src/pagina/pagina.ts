@@ -164,6 +164,23 @@ function apriSchermata (s: Schermata) {
   const sk = pannello.scheletro, primo = presenti.find((k) => !sk?.punti[k].ritoccato && !sk?.punti[k].segnato) ?? presenti[0] ?? null
   pannello.scegli(primo)
 }
+// ↶ ANNULLA dallo storico sul disco (Nico 21/12 15:57: «l'annulla delle modifiche e non perdere il lavoro se si chiude
+// di botto»): prima si salva ciò che è in sospeso, poi la voce torna alla versione di prima e si rilegge.
+async function annullaVoce (voce: 'colore' | 'scheletro') {
+  const codice = aperto; if (!codice) return
+  if (voce === 'colore') await colore.salva(); else await pannello.salva()
+  if (codice !== aperto) return
+  const r = await chiama(() => window.banco.azione<{ restano: number; catena: StatoCatena[] }>('banco.annulla', { codice, voce }))
+  if (!r || codice !== aperto) return
+  disegnaCatena(r.catena)
+  if (voce === 'colore') await rileggiColore(r.catena); else await rileggiScheletro(r.catena)
+  avvisa(`Annullata l'ultima modifica ${voce === 'colore' ? 'delle zone' : 'dei punti'}: ${r.restano ? `se ne possono annullare ancora ${r.restano}` : 'non ce ne sono altre da annullare'}.`, true)
+}
+colore.suAnnullaSalvato = () => void annullaVoce('colore')
+pannello.suAnnullaSalvato = () => void annullaVoce('scheletro')
+$('bAnnullaZone').addEventListener('click', () => void annullaVoce('colore'))
+$('bAnnullaScheletro').addEventListener('click', () => void annullaVoce('scheletro'))
+
 vista.suSopraModello = (xy) => { if (fase === 'punti') pannello.anteprima(xy) }
 vista.suClicModello = (x, y) => {
   if (fase !== 'punti' || !pannello.nomeScelto) return

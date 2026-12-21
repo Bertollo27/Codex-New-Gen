@@ -22,7 +22,7 @@ const codiceErrore = (f: () => unknown) => { try { f() } catch (e) { assert.ok(e
 test('il fascicolo del Banco: codice bd-, formato banco-fascicolo/1, tutte le azioni banco.*', () => {
   const ctx = nuovo(), { fascicolo } = apri(ctx, 'h.glb')
   assert.match(fascicolo.codice, /^bd-[0-9a-f]{12}$/); assert.equal(fascicolo.formato, 'banco-fascicolo/1')
-  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.approva', 'banco.apri', 'banco.bambola', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro', 'banco.scheletro-segnato', 'banco.spezzato', 'banco.strati', 'banco.gusci', 'banco.pelle'].sort())
+  assert.deepEqual(Object.keys(AZIONI).sort(), ['banco.annulla', 'banco.approva', 'banco.apri', 'banco.bambola', 'banco.bozza', 'banco.bozza-leggi', 'banco.storico', 'banco.catena', 'banco.colore', 'banco.elenco', 'banco.esporta', 'banco.famiglie', 'banco.importa', 'banco.leggi', 'banco.pieghe', 'banco.restituisci', 'banco.riferimenti', 'banco.riferimento', 'banco.salva', 'banco.scheletro', 'banco.scheletro-segnato', 'banco.spezzato', 'banco.strati', 'banco.gusci', 'banco.pelle'].sort())
   assert.equal(ordine(CATENA).length, Object.keys(CATENA.voci).length)
 })
 
@@ -55,4 +55,14 @@ test('ponte col cantiere: il .banco.json di Bryvora entra ed esce uguale', () =>
   assert.equal(codiceErrore(() => az(ctx, 'banco.importa', { codice, json: { formato: 'altro' } })), 'BD-0009')
   // il definitivo non si sovrascrive: una seconda importazione salta le voci già fatte
   assert.deepEqual(az<{ importate: string[] }>(ctx, 'banco.importa', { codice, json: j }).importate, [])
+})
+
+test('bozza: la scelta a metà si scrive, si rilegge dopo una riapertura e si toglie; nomi sbagliati e bozze rotte non bloccano', () => {
+  const ctx = contesto(mkdtempSync(join(tmpdir(), 'banco-bozza-'))), { codice } = az<{ fascicolo: { codice: string } }>(ctx, 'banco.apri', { nome: 'h.glb', impronta: 'a'.repeat(64), byte: 1 }).fascicolo
+  assert.equal(az(ctx, 'banco.bozza-leggi', { codice, nome: 'scelta_colore' }), null)
+  az(ctx, 'banco.bozza', { codice, nome: 'scelta_colore', dati: { punti: 4, scelta: 'AQ==' } })
+  assert.deepEqual(az(contesto(ctx.dati), 'banco.bozza-leggi', { codice, nome: 'scelta_colore' }), { punti: 4, scelta: 'AQ==' })
+  az(ctx, 'banco.bozza', { codice, nome: 'scelta_colore', dati: null })
+  assert.equal(az(ctx, 'banco.bozza-leggi', { codice, nome: 'scelta_colore' }), null)
+  assert.throws(() => az(ctx, 'banco.bozza', { codice, nome: '../fuori', dati: 1 }), /nome non valido/)
 })

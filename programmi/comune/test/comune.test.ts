@@ -50,6 +50,24 @@ test('lo stesso file con due nomi dà un solo fascicolo; due file diversi con lo
   assert.equal(az<unknown[]>(ctx, 'prova.elenco').length, 2)
 })
 
+test('storico: ogni salvataggio tiene la versione di prima; annulla torna indietro una alla volta, anche dopo una chiusura', () => {
+  const ctx = nuovo(); const { codice } = apri(ctx, 'h.glb').fascicolo
+  for (let i = 1; i <= 3; i++) az(ctx, 'prova.salva', { codice, voce: 'pattern', versione: '1', dati: { giro: i } })
+  assert.equal(az<number>(ctx, 'prova.storico', { codice, voce: 'pattern' }), 2)
+  az(ctx, 'prova.salva', { codice, voce: 'pattern', versione: '1', dati: { giro: 3 } })   // identico: non va nello storico
+  assert.equal(az<number>(ctx, 'prova.storico', { codice, voce: 'pattern' }), 2)
+  const r = az<{ restano: number }>(ctx, 'prova.annulla', { codice, voce: 'pattern' })
+  assert.equal(r.restano, 1); assert.deepEqual(az<{ dati: unknown }>(ctx, 'prova.leggi', { codice, voce: 'pattern' }).dati, { giro: 2 })
+  // un contesto nuovo (il programma riaperto) ritrova lo storico sul disco
+  const ctx2 = { ...ctx }
+  az(ctx2, 'prova.annulla', { codice, voce: 'pattern' }); assert.deepEqual(az<{ dati: unknown }>(ctx2, 'prova.leggi', { codice, voce: 'pattern' }).dati, { giro: 1 })
+  assert.equal(stato(ctx2, codice, 'pattern'), 'fatto')
+  assert.throws(() => az(ctx2, 'prova.annulla', { codice, voce: 'pattern' }), (e: unknown) => e instanceof ErroreComune && e.codice === 'BC-0013')
+  // se ne tengono al massimo STORICO
+  for (let i = 0; i < 25; i++) az(ctx, 'prova.salva', { codice, voce: 'pattern', versione: '1', dati: { n: i } })
+  assert.equal(az<number>(ctx, 'prova.storico', { codice, voce: 'pattern' }), 20)
+})
+
 test('un dato si salva una volta e si rilegge con la sua firma; un ingresso cambiato rende «da rifare» la valle', () => {
   const ctx = nuovo(); const { codice } = apri(ctx, 'h.glb').fascicolo
   assert.equal(stato(ctx, codice, 'pattern'), 'manca')
