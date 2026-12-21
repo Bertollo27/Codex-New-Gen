@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { aggiornaAllAvvio, comandoInstalla, piuNuova, type Ambiente } from '../src/aggiorna.ts'
+import { aggiornaAllAvvio, codifica, comandoInstalla, comandoLancio, piuNuova, type Ambiente } from '../src/aggiorna.ts'
 
 test('versioni a numeri', () => {
   assert.ok(piuNuova('0.5.10', '0.5.9')); assert.ok(piuNuova('1.0', '0.9.9')); assert.ok(!piuNuova('0.5.3', '0.5.3')); assert.ok(!piuNuova('0.5.2', '0.5.3'))
@@ -55,6 +55,31 @@ test('senza rete: il programma si apre com\'è', async () => {
 })
 
 test('il comando d\'installazione aspetta la chiusura, installa in silenzio nella stessa cartella e riapre', () => {
-  const c = comandoInstalla(42, "C:\\Prog\\Banco Setup 0.6.0.exe", "C:\\Users\\n\\AppData\\Local\\Programs\\Banco di Dissezione\\Banco di Dissezione.exe")
-  assert.match(c, /^Wait-Process -Id 42/); assert.match(c, /'\/S', '\/D=C:\\Users\\n\\AppData\\Local\\Programs\\Banco di Dissezione'/); assert.match(c, /Start-Process -FilePath 'C:\\Users.*Dissezione\.exe'$/)
+  const c = comandoInstalla(42, "C:\\Prog\\Banco Setup 0.6.0.exe", "C:\\Users\\n\\AppData\\Local\\Programs\\Banco di Dissezione\\Banco di Dissezione.exe", 'C:\\Users\\n\\AppData\\Roaming\\banco\\aggiornamento.log')
+  const righe = c.split('\n')
+  assert.match(righe[0], /^Start-Transcript -Path 'C:.*aggiornamento\.log' -Append/)
+  assert.match(righe[1], /^Wait-Process -Id 42/)
+  assert.ok(righe.some((r) => /\$_\.Path -eq \$exe/.test(r)), 'aspetta anche i processi d\'aiuto')
+  assert.match(c, /'\/S', '\/D=C:\\Users\\n\\AppData\\Local\\Programs\\Banco di Dissezione'/)
+  assert.match(c, /-PassThru/); assert.match(c, /ExitCode/)
+  assert.match(c, /Start-Process -FilePath 'C:\\Users.*Dissezione\.exe'\n"riaperto"/)
+  assert.match(righe.at(-1)!, /^Stop-Transcript/)
+})
+
+test('lo script parte con WMI fuori dal job del programma, codificato (niente virgolette rotte)', () => {
+  const script = comandoInstalla(7, "C:\\l'apostrofo\\Setup.exe", 'C:\\P\\x.exe')
+  const l = comandoLancio(script)
+  assert.match(l, /Invoke-CimMethod -ClassName Win32_Process -MethodName Create/)
+  assert.match(l, /ReturnValue -ne 0\) \{ exit 1 \}/)
+  const b64 = /-EncodedCommand ([A-Za-z0-9+/=]+)'/.exec(l)![1]
+  assert.equal(Buffer.from(b64, 'base64').toString('utf16le'), script)
+  assert.equal(codifica('ab'), Buffer.from('ab', 'utf16le').toString('base64'))
+  assert.ok(l.length < 32000, 'sta nella riga di comando di Windows')
+})
+
+test('il registro dell\'aggiornamento finisce nelle impostazioni del programma', async () => {
+  const { a } = ambiente('0.6.0')
+  let reg = ''
+  const r = await aggiornaAllAvvio({ ...a, lancia: async (_e, _x, registro) => { reg = registro ?? '' } })
+  assert.equal(r.stato, 'aggiornato'); assert.equal(reg, join(a.impostazioni, 'aggiornamento.log'))
 })
