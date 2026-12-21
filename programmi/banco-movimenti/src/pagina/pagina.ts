@@ -5,7 +5,7 @@ import { avvisa, azione, chiama, esc, TAVOLO } from './chiamate.ts'
 import * as EL from './elementi.ts'
 import type { Effetto, Elemento, Tavolo } from './forme.ts'
 import * as LIB from './libreria.ts'
-import { aOgniFotogramma, inquadra, rend } from './vista.ts'
+import { aOgniFotogramma, inquadra as inquadraVista, rend, scena, cam } from './vista.ts'
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const lista = $('#elementi'), barra = $<HTMLInputElement>('#barra'), tempoOut = $('#tempo'), bSuona = $('#bSuona')
@@ -13,6 +13,13 @@ const velSel = $<HTMLSelectElement>('#velocita'), clipTutti = $<HTMLSelectElemen
 let tav: Tavolo | null = null
 let primaVolta = true
 let trascino = false
+
+/** Inquadra da una vista; di lato la fila va in profondità, sennò da sinistra a destra. */
+function inquadra (vista?: string) {
+  const asse = vista === 'lato' || vista === 'lato-destro' ? 'z' : vista && vista !== 'com-è' ? 'x' : EL.fila.asse
+  if (asse !== EL.fila.asse) { EL.fila.asse = asse; EL.disponi() }
+  inquadraVista(vista)
+}
 
 // ---------- il tavolo
 async function rileggi () {
@@ -134,6 +141,13 @@ rend.debug.onShaderError = (_gl, _p, _v, f) => { avvisa(`Un effetto ha lo shader
 window.movimenti.suEvento(async (x) => {
   if (x.tipo === 'aggiorna' && (!x.tavolo || x.tavolo === TAVOLO)) await rileggi()
   if (x.tipo === 'vista') { if (typeof x.tempo === 'number') { suona(false); EL.orologio.tempo = x.tempo }; inquadra(x.vista) }
+  // la foto della porta: la vista 3D disegnata qui e mandata come PNG, anche se la finestra è coperta (pc2 21/12:
+  // la foto della finestra intera falliva quando un'altra finestra la copriva)
+  if (x.tipo === 'foto' && x.richiesta) {
+    if (typeof x.tempo === 'number') { suona(false); EL.orologio.tempo = x.tempo }
+    inquadra(x.vista); EL.passo(0); rend.render(scena, cam)
+    window.movimenti.foto(x.richiesta, rend.domElement.toDataURL('image/png'))
+  }
 })
 
 void LIB.carica(() => void rileggi())

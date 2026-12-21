@@ -88,18 +88,23 @@ export function durata () {
   return d || 2
 }
 
-/** In fila da sinistra a destra nell'ordine del tavolo, con un po' d'aria fra uno e l'altro, centrati sullo zero. */
-export function disponi (codici: string[]) {
+/** In fila nell'ordine del tavolo, con un po' d'aria fra uno e l'altro, centrati sullo zero. La fila va da sinistra a
+ *  destra; nelle viste di lato va in profondità, così di lato si vedono uno accanto all'altro (pc2 21/12: nella vista
+ *  Lato i quattro archetipi si coprivano). */
+export const fila = { asse: 'x' as 'x' | 'z', codici: [] as string[] }
+export function disponi (codici = fila.codici) {
+  fila.codici = codici
+  const a = fila.asse
   const ordine = codici.map((c) => vivi.get(c)).filter((v): v is Vivo => !!v && v.e.visibile)
   const larghi = ordine.map((v) => {
     v.gruppo.position.set(0, 0, 0)
     const b = scatola(v.gruppo)
-    if (b.isEmpty()) return { v, l: 1, cx: 0 }
-    return { v, l: Math.max(0.3, b.max.x - b.min.x), cx: (b.max.x + b.min.x) / 2 }
+    if (b.isEmpty()) return { v, l: 1, c: 0 }
+    return { v, l: Math.max(0.3, b.max[a] - b.min[a]), c: (b.max[a] + b.min[a]) / 2 }
   })
   const aria = 0.35, tot = larghi.reduce((s, x) => s + x.l, 0) + aria * Math.max(0, larghi.length - 1)
   let x = -tot / 2
-  for (const { v, l, cx } of larghi) { v.gruppo.position.x = x + l / 2 - cx; x += l + aria }
+  for (const { v, l, c } of larghi) { v.gruppo.position[a] = (a === 'z' ? -1 : 1) * (x + l / 2) - c; x += l + aria }
   for (const v of vivi.values()) v.gruppo.visible = v.e.visibile
 }
 

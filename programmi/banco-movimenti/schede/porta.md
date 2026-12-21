@@ -9,7 +9,7 @@ banco, ogni secondo, li esegue uno alla volta in ordine di nome e scrive `<dati>
 | `set.apri` `{nome, guarda, domanda, velocita?, elementi: [file \| {file, nome?, clip?, nota?}]}` | il modo normale di mostrare qualcosa a Nico: tavolo nuovo col cartellino, elementi con animazione e nota, scheda aperta davanti. Se un file manca non nasce nulla |
 | ogni azione della pagina (`tavolo.*`, `libreria.*`) | stessi controlli della pagina; poi le schede si rileggono |
 | `finestra.apri` `{tavolo?, nome?}` | apre (o porta davanti) la scheda del tavolo, o un tavolo nuovo |
-| `finestra.foto` `{tavolo, vista?, tempo?, attesa?}` | inquadra dalla vista (`fronte`, `retro`, `lato`, `lato-destro`, `tre-quarti`, `alto`, `com-è`), ferma il tempo dove chiesto e salva `<nome>.png` |
+| `finestra.foto` `{tavolo, vista?, tempo?, attesa?}` | inquadra dalla vista (`fronte`, `retro`, `lato`, `lato-destro`, `tre-quarti`, `alto`, `com-è`), ferma il tempo dove chiesto e salva `<nome>.png`: è la vista 3D disegnata dalla pagina (non lo schermo), così va anche con la finestra coperta |
 
 ```json
 { "comando": "set.apri", "dati": { "nome": "Camminata", "guarda": "Le ginocchia", "domanda": "Si piegano nel verso giusto?",

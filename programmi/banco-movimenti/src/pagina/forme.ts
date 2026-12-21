@@ -9,6 +9,7 @@ export interface PortaMovimenti {
   azione<T> (nome: string, dati?: unknown): Promise<Risposta<T>>
   scegliFile (tavolo: string): Promise<Risposta<Elemento[]>>
   nuovaScheda (): Promise<Risposta<boolean>>
-  suEvento (f: (x: { tipo: string; tavolo?: string; vista?: string; tempo?: number }) => void): void
+  foto (richiesta: string, png: string): void
+  suEvento (f: (x: { tipo: string; tavolo?: string; vista?: string; tempo?: number; richiesta?: string }) => void): void
 }
 declare global { interface Window { movimenti: PortaMovimenti } }
