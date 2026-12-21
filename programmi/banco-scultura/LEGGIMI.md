@@ -61,7 +61,10 @@ Per ora lo fa a mano dal pc2; il collegamento diretto è un pezzo futuro.
 | Motore: campo a griglia, masse, pennelli, superficie, «Trasforma in ricetta» | prima versione, prove verdi | `src/motore/`, `schede/motore.md` |
 | Archivio delle sculture, versioni, chat, regole dello scultore, azioni | prima versione, prove verdi | `src/laboratorio/`, `schede/archivio.md` |
 | Finestra: masse, versioni, 20 strumenti coi loro pannelli, chat, misure | prima versione | `src/programma/`, `src/pagina/`, `schede/pagina.md` |
+| Tavolo dei modelli: più modelli nella stessa finestra in fila (.glb .gltf .obj .stl, anche a più file), cartelle dei modelli studio, più finestre insieme ognuna col suo tavolo (Ctrl+N), cartella dei dati da `impostazioni.json` | 0.2.0, prove verdi | `src/laboratorio/tavolo.ts`, `src/pagina/tavolo.ts`, `schede/tavolo.md` |
 | Busto d'esempio (ricetta) | fatto | `esempi/busto.json` |
+| Modelli nuovi a pezzi da fondere o tenere separati; modelli importati da scolpire | prossimo pezzo | richiesta di Nico 21/12 |
 | Esportazione per la Bottega (.glb con `_PEZZO`, UV) | da fare (prossimo pezzo) | concordato col thread della Bottega il 21/12 |
-| Collegamento diretto con Claude, griglia più fine sul pc2 | più avanti | |
+| Porta per il lavoro diretto di Claude e i suoi script (anatomia, corpo, intaglio) | prossimo pezzo | richiesta di Nico 21/12 |
+| Griglia più fine sul pc2 | più avanti | |
 | Pennello con stampo, gabbia delle proporzioni | più avanti | |

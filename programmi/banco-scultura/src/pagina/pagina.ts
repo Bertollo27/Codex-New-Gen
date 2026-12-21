@@ -11,7 +11,8 @@ import { disegnaManiglie, elencoMasse, schedaMassa, suParla } from './masse.ts'
 import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
-import { colora, ctr, cam } from './vista.ts'
+import { colora } from './vista.ts'
+import { avviaTavolo, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -39,7 +40,7 @@ suImpostazioni((t) => {
   else if (id === 'rGuarda') guardaDa(String(I('riferimento').vista))
   else if (id === 'mCancella') { righello.misure = []; righello.a = null; disegnaMisure(); elencaMisure() }
 })
-dopoRete(() => { disegnaManiglie(); aggiornaSezione() })
+dopoRete(() => { disegnaManiglie(); aggiornaSezione(); dopoScultura() })
 suModifica(() => elencoVersioni())
 suParla(parlaDi)
 
@@ -63,6 +64,7 @@ function dopoApertura () { if (S.scelta && !S.ric.masse.some((m) => m.id === S.s
 async function apri (codice: string, n?: number) {
   const r = await azione<{ scultura: Scultura; versioni: Versione[]; chat: Messaggio[] }>('scultura.apri', { codice }); if (!r) return
   const cambia = codice !== S.codice; S.codice = codice; S.versioni = r.versioni; S.chat = r.chat
+  if (cambia) ricordaScultura(codice)
   let i = n == null || n < 0 ? -1 : r.versioni.findIndex((v) => v.n === n)
   if (i < 0) i = n == null && !cambia && !S.modificata ? Math.min(S.att, r.versioni.length - 1) : r.versioni.map((v) => !v.annullata).lastIndexOf(true)
   if (cambia || n != null || !S.modificata) { apriVersione(i); dopoApertura() } else elencoVersioni()
@@ -112,18 +114,23 @@ $('#traduci').addEventListener('click', async () => {
   await apri(S.codice, v?.n)
 })
 
-// ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il modello
+// ---------- tasti: Ctrl+Z annulla, [ e ] cambiano la misura del pennello, F inquadra il tavolo, Ctrl+N finestra nuova
 addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement).closest('textarea,input,select')) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); annulla(); return }
   if ((e.key === '[' || e.key === ']') && 'raggio' in I()) { const v = I(); v.raggio = Math.max(0.5, Math.min(10, v.raggio + (e.key === ']' ? 0.5 : -0.5))); usa(S.attrezzo); return }
-  if (e.key.toLowerCase() === 'f') { const g = S.ric.griglia; ctr.target.set(0, g.lo[2] + g.n[2] * g.passo / 2, 0); cam.position.set(0.66, 0.86, 1.8); ctr.update() }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); void chiama(() => window.scultura.nuovaFinestra()); return }
+  if (e.key.toLowerCase() === 'f' && !e.ctrlKey) inquadraTutto()
 })
 
-// ---------- avvio: l'ultima scultura, oppure una nuova dall'esempio
+// ---------- avvio: il tavolo di questa finestra, la sua scultura (o l'ultima, o una nuova dall'esempio)
 void (async () => {
   usa('scegli')
   S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? []
   if (!S.sculture.length) { const s = await chiama(() => window.scultura.esempio()); if (s) S.sculture = [s] }
-  if (S.sculture.length) await apri(S.sculture[S.sculture.length - 1].codice, -1)
+  await avviaTavolo()
+  const sua = sculturaDelTavolo()
+  const c = sua && S.sculture.some((s) => s.codice === sua) ? sua : S.sculture[S.sculture.length - 1]?.codice
+  if (c) await apri(c, -1)
+  inquadraTutto()
 })()

@@ -1,0 +1,78 @@
+// Prove del tavolo dei modelli e delle cartelle dei modelli studio, su cartelle temporanee vere.
+import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { esegui } from '../src/laboratorio/azioni.ts'
+import type { CartellaStudio, FileModello, ModelloTavolo, Tavolo } from '../src/laboratorio/tavolo.ts'
+import { aggiungiStudio } from '../src/laboratorio/tavolo.ts'
+import { cartellaDati } from '../src/programma/cartella-dati.ts'
+import { codiceErrore, nuovo } from './aiuto.ts'
+
+/** Una cartella di modelli studio finta: due corpi a pezzi e un modello sciolto. */
+function studio () {
+  const c = mkdtempSync(join(tmpdir(), 'scultura-studio-'))
+  for (const [d, ff] of [['anatomico-maschile', ['destro.glb', 'sinistro.glb', 'fondo.glb']], ['anatomico-femminile', ['destro.glb', 'fondo.glb', 'note.txt']]] as const) {
+    mkdirSync(join(c, d)); for (const f of ff) writeFileSync(join(c, d, f), 'x')
+  }
+  writeFileSync(join(c, 'sedia.obj'), 'v 0 0 0\n'); writeFileSync(join(c, 'leggimi.md'), '#')
+  return c
+}
+
+test('ogni finestra ha il suo tavolo: due modelli distinti sullo stesso tavolo, l\'altro tavolo resta vuoto', () => {
+  const ctx = nuovo(), c = studio()
+  const t1 = esegui(ctx, 'tavolo.nuovo') as Tavolo, t2 = esegui(ctx, 'tavolo.nuovo') as Tavolo
+  assert.deepEqual([t1.codice, t2.codice], ['TAV-0001', 'TAV-0002'])
+  const uomo = esegui(ctx, 'tavolo.metti', { tavolo: t1.codice, file: ['destro', 'sinistro', 'fondo'].map((f) => join(c, 'anatomico-maschile', f + '.glb')) }) as ModelloTavolo
+  const donna = esegui(ctx, 'tavolo.metti', { tavolo: t1.codice, file: [join(c, 'anatomico-femminile', 'destro.glb')], nome: 'Donna' }) as ModelloTavolo
+  assert.equal(uomo.nome, 'anatomico-maschile'); assert.equal(uomo.codice, 'MOD-0001'); assert.equal(donna.codice, 'MOD-0002')
+  assert.equal((esegui(ctx, 'tavolo.leggi', { tavolo: t1.codice }) as Tavolo).modelli.length, 2)
+  assert.equal((esegui(ctx, 'tavolo.leggi', { tavolo: t2.codice }) as Tavolo).modelli.length, 0)
+  assert.deepEqual(esegui(ctx, 'tavolo.elenco'), ['TAV-0001', 'TAV-0002'])
+  const ff = esegui(ctx, 'tavolo.file', { tavolo: t1.codice, codice: uomo.codice }) as FileModello[]
+  assert.deepEqual(ff.map((f) => f.nome), ['destro.glb', 'sinistro.glb', 'fondo.glb']); assert.equal(ff[0].byte.length, 1)
+})
+
+test('il tavolo si cambia, si riordina, ricorda la scultura e toglie solo il segno', () => {
+  const ctx = nuovo(), c = studio(), tav = 'TAV-0001'
+  const a = esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'sedia.obj')] }) as ModelloTavolo
+  const b = esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'anatomico-femminile', 'fondo.glb')] }) as ModelloTavolo
+  esegui(ctx, 'tavolo.cambia', { tavolo: tav, codice: a.codice, visibile: false, creta: true })
+  esegui(ctx, 'tavolo.sposta', { tavolo: tav, codice: b.codice, verso: -1 })
+  esegui(ctx, 'tavolo.scultura', { tavolo: tav, codice: 'SCU-0003' })
+  let t = esegui(ctx, 'tavolo.leggi', { tavolo: tav }) as Tavolo
+  assert.deepEqual(t.modelli.map((m) => m.codice), [b.codice, a.codice]); assert.equal(t.modelli[1].visibile, false); assert.equal(t.modelli[1].creta, true); assert.equal(t.scultura, 'SCU-0003')
+  t = esegui(ctx, 'tavolo.togli', { tavolo: tav, codice: a.codice }) as Tavolo
+  assert.deepEqual(t.modelli.map((m) => m.codice), [b.codice])
+})
+
+test('file sbagliati, percorsi relativi e modelli sconosciuti non entrano (BS-0010, BS-0011)', () => {
+  const ctx = nuovo(), c = studio(), tav = 'TAV-0001'
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'leggimi.md')] })), 'BS-0010')
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: ['sedia.obj'] })), 'BS-0010')
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [join(c, 'manca.glb')] })), 'BS-0010')
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.metti', { tavolo: tav, file: [] })), 'BS-0010')
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.file', { tavolo: tav, codice: 'MOD-0042' })), 'BS-0011')
+  assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.leggi', { tavolo: '../fuori' })), 'BS-0011')
+})
+
+test('le cartelle studio si sfogliano: sottocartelle coi loro modelli e modelli sciolti; le altre estensioni no', () => {
+  const ctx = nuovo(), c = studio()
+  assert.equal(codiceErrore(() => esegui(ctx, 'studio.togli', { cartella: c })), 'BS-0012')
+  aggiungiStudio(ctx, c); aggiungiStudio(ctx, c)
+  assert.deepEqual(esegui(ctx, 'studio.cartelle'), [c])
+  const [s] = esegui(ctx, 'studio.sfoglia') as CartellaStudio[]
+  assert.deepEqual(s.gruppi.map((g) => [g.nome.replaceAll('\\', '/'), g.file.length]), [[s.nome, 1], ['anatomico-femminile', 2], ['anatomico-maschile', 3]])
+  assert.deepEqual(esegui(ctx, 'studio.togli', { cartella: c }), [])
+})
+
+test('la cartella dei dati: variabile, poi impostazioni.json, poi Documenti', () => {
+  const u = mkdtempSync(join(tmpdir(), 'scultura-utente-'))
+  assert.equal(cartellaDati('/prova', u, '/doc'), '/prova')
+  assert.equal(cartellaDati(undefined, u, '/doc'), join('/doc', 'Banco di scultura'))
+  writeFileSync(join(u, 'impostazioni.json'), JSON.stringify({ dati: '/dati/scultura' }))
+  assert.equal(cartellaDati(undefined, u, '/doc'), '/dati/scultura')
+  writeFileSync(join(u, 'impostazioni.json'), '{rotto')
+  assert.equal(cartellaDati(undefined, u, '/doc'), join('/doc', 'Banco di scultura'))
+})
