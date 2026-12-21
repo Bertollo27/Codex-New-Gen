@@ -146,6 +146,12 @@ export class PannelloColore {
   entra () {
     this.attivo = true; this.strati.acceso = true
     if (this.vista.modoVista === 'argilla') this.vista.vista('texture')
+    this.prepara()
+    this.disegnaZone(); this.disegnaMargini(); this.pannello()
+  }
+
+  /** La superficie, i colori, le famiglie e i margini del modello, se non ci sono ancora (anche da fuori: ✂ dalla fetta). */
+  prepara () {
     if (!this.sup && this.codice && this.vista.triangoli.length) {
       const t0 = performance.now(), s = salda(this.vista.triangoli), t1 = performance.now()
       this.L = labPerPunto(s, coloriAngoli(this.vista.maglie, s.sald.length)); this.sup = s; this.scelta = new Uint8Array(s.nv)
@@ -153,7 +159,15 @@ export class PannelloColore {
       this.suPronta()
       this.margini.prepara(s, this.L, this.codice)
     }
-    this.disegnaZone(); this.disegnaMargini(); this.pannello()
+    return this.sup
+  }
+
+  /** Triangoli presi da fuori (✂ dalla fetta) aggiunti alla scelta azzurra, col loro passo. */
+  aggiungiAScelta (facce: Uint8Array, passo: Passo) {
+    if (!this.sup || !this.scelta) return
+    this.storia.push(this.scelta.slice()); const p = puntiDa(this.sup, facce)
+    for (let v = 0; v < p.length; v++) if (p[v]) this.scelta[v] = 1
+    this.passi.push(passo); this.ridisegnaScelta(); this.pannello()
   }
 
   esci () { this.attivo = false; this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
