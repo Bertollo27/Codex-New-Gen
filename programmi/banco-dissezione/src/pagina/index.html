@@ -44,6 +44,7 @@
       <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
       <h2>Ritocco</h2>
       <div class="comandi riga"><button id="bAnnullaZone" type="button" title="Torna alle zone e ai pezzi com'erano prima dell'ultima modifica salvata (anche dopo una chiusura). Ctrl+Z quando la scelta azzurra non ha più passi.">↶ Annulla l'ultima modifica</button><button id="bRipetiZone" type="button" title="Rimette ciò che l'ultimo annulla ha tolto (anche dopo una chiusura). Ctrl+Y o Ctrl+Maiusc+Z.">↷ Ripeti</button><small id="storicoZone" class="tenue"></small></div>
+      <div id="cronologiaZone" title="Le ultime azioni sulla scelta azzurra: clic su una per tornare a subito dopo"></div>
       <p class="tenue piccolo">Prendi i triangoli con gli strumenti (pennello, colore, fino ai margini): diventano azzurri. Poi ⤵ sul pezzo giusto, o «✓ Registra» per un pezzo nuovo.</p>
       <div id="strumentiColore" class="comandi"><button type="button" data-strumento="colore" title="Clic su un punto: prende il suo colore e accende i punti simili">🎯 Colore</button><button type="button" data-strumento="margini" title="Clic dentro una zona: si allarga fino ai margini e finché il colore resta entro il raggio">🔳 Fino ai margini</button><button type="button" data-strumento="linea" title="Clic vicino a una linea di margine: prende tutta la linea">〰 Linea</button><button type="button" data-strumento="pennello" title="Trascina: aggiunge alla scelta azzurra">🖌 Pennello</button><button type="button" data-strumento="gomma" title="Trascina: toglie dalla scelta azzurra">🧽 Gomma</button><button type="button" data-strumento="vicino" title="Trascina: segna in arancio il pezzo vicino, per «✂ Nel solco»">✂ Vicino</button></div>
       <label id="rigaRaggio" class="cursore" hidden>Raggio <input id="raggio" type="range" min="0.2" max="8" step="0.1" value="1.5"> <span></span></label>
@@ -89,6 +90,7 @@
       </div>
       <div class="comandi"><button id="bUfficiale" type="button" disabled title="Fissa questi punti come scheletro ufficiale del modello: apre il cancello della bambola. Un ritocco lo riporta a bozza.">✓ Scheletro ufficiale</button><small id="statoScheletro" class="tenue"></small></div>
       <div class="comandi riga"><button id="bAnnullaScheletro" type="button" title="Riporta i punti a com'erano prima dell'ultimo salvataggio (anche dopo una chiusura). Ctrl+Z fa lo stesso quando i ritocchi in memoria sono finiti.">↶ Annulla l'ultima modifica</button><button id="bRipetiScheletro" type="button" title="Rimette ciò che l'ultimo annulla ha tolto (anche dopo una chiusura). Ctrl+Y o Ctrl+Maiusc+Z.">↷ Ripeti</button></div>
+      <div id="cronologiaScheletro" title="Gli ultimi ritocchi dei punti: clic su uno per tornare a subito dopo, ✕ per togliere solo quello"></div>
       <h2>Bambola</h2>
       <p class="tenue piccolo">La bambola di questo modello (clic per cambiarla):</p>
       <div id="sceltaBambola" class="comandi riga"></div>

@@ -6,6 +6,7 @@ import type { StatoCatena } from '../forme/fascicolo.ts'
 import type { Risposta } from '../forme/pagina.ts'
 import type { PuntoRitoccato, Scheletro, Xyz } from '../scheletro/forme.ts'
 import { eRipeti } from './tasti.ts'
+import { Cronologia } from '../../../comune/src/pagina/cronologia.ts'
 import { assePunto, centroDelVolume, centroSpessore, normalePalmo } from '../scheletro/sezioni.ts'
 import { eMano, NOMI_MANO } from '../scheletro/mano.ts'
 import type { Fette } from './fette.ts'
@@ -26,6 +27,8 @@ type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T |
 
 /** Un passo di ritocco dei punti: un punto che torna dov'era, punti aggiunti (da togliere) o tolti (da rimettere). */
 type Passo = { k: string; prima: Xyz } | { aggiunti: string[] } | { rimessi: Record<string, PuntoRitoccato> }
+
+const NOMI_ATTREZZI: Record<string, string> = { clic: 'Clic', trascina: 'Trascina', centro: '⊙ Al centro', origine: "All'origine", stima: 'Stimati' }
 
 export class PannelloScheletro {
   private sk: Scheletro | null = null
@@ -51,9 +54,16 @@ export class PannelloScheletro {
   private fette: Fette
   private chiama: Chiama
   private $: (id: string) => HTMLElement
+  /** la cronologia dei ritocchi (base comune): allineata a storia, voce per voce */
+  readonly cron: Cronologia
 
   constructor (vista: Vista3d, fette: Fette, chiama: Chiama, $: (id: string) => HTMLElement) {
     this.vista = vista; this.fette = fette; this.chiama = chiama; this.$ = $
+    this.cron = new Cronologia($('cronologiaScheletro'), {
+      annulla: () => { if (!this.storia.length) return false; this.annulla(); return true },
+      ripeti: () => { if (!this.rifare.length) return false; this.ripeti(); return true },
+      togli: (i) => this.togli(i),
+    }, { chiave: 'banco.cronologia', nomeAttrezzo: (t) => NOMI_ATTREZZI[t] ?? t })
     vista.suScelta = (k) => this.scegli(k)
     vista.suManiglia = (xyz, fine) => this.sposta(xyz, fine)
     fette.suSposta = (xyz, fine) => this.sposta(xyz, fine)
@@ -71,7 +81,7 @@ export class PannelloScheletro {
   /** Lo scheletro del modello aperto (o null): ufficiale = l'approvazione vale ancora. */
   carica (codice: string | null, sk: Scheletro | null, ufficiale: boolean) {
     if (codice !== this.codice) this.daSalvare = false
-    this.codice = codice; this.sk = sk; this.scelto = null; this.storia = []; this.rifare = []; this.ufficiale = ufficiale
+    this.codice = codice; this.sk = sk; this.scelto = null; this.storia = []; this.rifare = []; this.cron.svuota(); this.ufficiale = ufficiale
     this.ridisegna()
   }
 
@@ -105,9 +115,9 @@ export class PannelloScheletro {
     const xyz = c.map((v) => +v.toFixed(4)) as Xyz
     if (!this.sk.punti[k]) {
       this.sk.punti[k] = { xyz, orig: [...xyz], ritoccato: false, viste: [], scarto_cm: 0, segnato: true }
-      this.passo({ aggiunti: [k] }); this.salvaPresto(); this.ridisegna(); return true
+      this.passo({ aggiunti: [k] }, 'clic', `+ ${k}`); this.salvaPresto(); this.ridisegna(); return true
     }
-    this.metti(k, xyz); this.sk.punti[k].segnato = true; return true
+    this.metti(k, xyz, true, 'clic', `${k} col clic`); this.sk.punti[k].segnato = true; return true
   }
 
   /**
@@ -148,13 +158,13 @@ export class PannelloScheletro {
     const p = this.punto; if (!p || !this.scelto) return
     if (!this.gesto || this.gesto.k !== this.scelto) this.gesto = { k: this.scelto, prima: [...p.xyz] }
     p.xyz = xyz.map((v) => +v.toFixed(4)) as Xyz; p.ritoccato = true
-    if (fine) { this.passo(this.gesto); this.gesto = null; this.salvaPresto() }
+    if (fine) { this.passo(this.gesto, 'trascina', `${this.gesto.k} trascinato`); this.gesto = null; this.salvaPresto() }
     this.ridisegna(!fine)
   }
 
-  private metti (k: string, xyz: Xyz, ritoccato = true) {
+  private metti (k: string, xyz: Xyz, ritoccato = true, attrezzo = 'clic', nome = `${k} spostato`) {
     const p = this.sk?.punti[k]; if (!p) return
-    this.passo({ k, prima: [...p.xyz] }); p.xyz = xyz; p.ritoccato = ritoccato; this.salvaPresto(); this.ridisegna()
+    this.passo({ k, prima: [...p.xyz] }, attrezzo, nome); p.xyz = xyz; p.ritoccato = ritoccato; this.salvaPresto(); this.ridisegna()
   }
 
   private alCentro () {
@@ -164,17 +174,17 @@ export class PannelloScheletro {
     const n = NELLO_SPESSORE.test(k) ? normalePalmo(this.sk.punti, k.slice(-2)) : null
     const c = n ? centroSpessore(this.vista.triangoli, p.xyz, n) : centroDelVolume(this.vista.triangoli, p.xyz, assePunto(this.sk.punti, k))
     if (!c) { this.avvisa(n ? 'Fra dorso e palmo non trovo il modello (entro 5 cm): porta il punto sulla mano, poi riprova' : NELLO_SPESSORE.test(k) ? 'Per il centro dello spessore servono palmo e nocche di indice, medio e mignolo' : 'Nella fetta non trovo un volume attorno al punto (entro 15 cm)'); return }
-    this.metti(k, c)
+    this.metti(k, c, true, 'centro', `${k} al centro`)
   }
 
-  private allOrigine () { const p = this.punto; if (p && this.scelto) this.metti(this.scelto, [...p.orig], false) }
+  private allOrigine () { const p = this.punto; if (p && this.scelto) this.metti(this.scelto, [...p.orig], false, 'origine', `${this.scelto} all'origine`) }
 
   /** Punti nuovi (es. la mano stimata dalla bambola): si aggiungono quelli che mancano; Ctrl+Z li toglie. */
   aggiungi (punti: Record<string, Xyz>, stimato: string): number {
     if (!this.sk) return 0
     const nuovi = Object.keys(punti).filter((k) => !this.sk!.punti[k])
     for (const k of nuovi) this.sk.punti[k] = { xyz: [...punti[k]], orig: [...punti[k]], ritoccato: false, viste: [], scarto_cm: 0, stimato }
-    if (nuovi.length) { this.passo({ aggiunti: nuovi }); this.salvaPresto(); this.ridisegna() }
+    if (nuovi.length) { this.passo({ aggiunti: nuovi }, 'stima', nuovi.length === 1 ? `+ ${nuovi[0]} (${stimato})` : `+ ${nuovi.length} punti (${stimato})`); this.salvaPresto(); this.ridisegna() }
     return nuovi.length
   }
 
@@ -188,7 +198,31 @@ export class PannelloScheletro {
   suAnnullaSalvato: () => void = () => {}
 
   /** Un ritocco nuovo: si può annullare, e le cose annullate prima non si ripetono più. */
-  private passo (u: Passo) { this.storia.push(u); this.rifare = [] }
+  private passo (u: Passo, attrezzo: string, nome: string) {
+    this.storia.push(u); this.rifare = []
+    this.cron.nuova(attrezzo, nome, { tocca: 'k' in u ? [u.k] : 'aggiunti' in u ? u.aggiunti : [], togliibile: true })
+  }
+
+  /**
+   * Toglie solo il passo i (Nico 21/12: dalla cronologia, le azioni dopo restano). Uno spostamento: se il punto non è
+   * stato più toccato torna dov'era; se è stato toccato dopo resta dove l'hanno messo le azioni successive (il loro
+   * «annulla» ora porta a prima di questo). Punti aggiunti: si tolgono solo se nessuna azione dopo li tocca.
+   */
+  private togli (i: number): boolean {
+    const u = this.storia[i]; if (!u || !this.sk) return false
+    const dopo = this.storia.slice(i + 1)
+    if ('aggiunti' in u) {
+      if (dopo.some((x) => 'k' in x && u.aggiunti.includes(x.k))) { this.avvisa('Prima togli le azioni dopo su questi punti, poi questa'); return false }
+      for (const k of u.aggiunti) delete this.sk.punti[k]
+      if (this.scelto && !this.sk.punti[this.scelto]) this.scelto = null
+    } else if ('k' in u) {
+      const j = dopo.findIndex((x) => 'k' in x && x.k === u.k)
+      if (j >= 0) (dopo[j] as { k: string; prima: Xyz }).prima = u.prima
+      else { const p = this.sk.punti[u.k]; if (p) { p.xyz = u.prima; p.ritoccato = p.xyz.some((v, n) => Math.abs(v - p.orig[n]) > 1e-4) } }
+    } else return false
+    this.storia.splice(i, 1); this.rifare = []
+    this.salvaPresto(); this.ridisegna(); return true
+  }
 
   /** Applica un passo e dà quello che lo disfa (annullare e ripetere sono la stessa cosa al contrario). */
   private applica (u: Passo): Passo | null {
@@ -210,6 +244,7 @@ export class PannelloScheletro {
     if (!this.storia.length && this.sk) { this.suAnnullaSalvato(); return }
     const u = this.storia.pop(); if (!u) return
     const inv = this.applica(u); if (inv) this.rifare.push(inv)
+    this.cron.annullata()
     this.salvaPresto(); this.ridisegna()
   }
 
@@ -218,6 +253,7 @@ export class PannelloScheletro {
     if (!this.rifare.length) { if (this.sk) this.suRipetiSalvato(); return }
     const u = this.rifare.pop()!
     const inv = this.applica(u); if (inv) this.storia.push(inv)
+    this.cron.rifatta()
     this.salvaPresto(); this.ridisegna()
   }
 
