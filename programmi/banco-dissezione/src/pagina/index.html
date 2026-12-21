@@ -28,12 +28,17 @@
   <aside id="destra">
     <section id="faseColore">
       <p id="infoColore" class="tenue"></p>
-      <h2>Vista</h2>
-      <div id="vistaColore" class="comandi"><button type="button" data-vista="texture">Texture</button><button type="button" data-vista="scura">Argilla scura</button><button type="button" data-vista="terracotta">Terracotta</button></div>
-      <div class="comandi riga"><button id="bConfronto" type="button" title="Confronto con la texture originale: asse da trascinare (a sinistra l'originale) e cerchio sul cursore che mostra l'originale">◐ Originale</button><label id="rigaConfR" class="cursore">◯ <input id="confR" type="range" min="30" max="240" step="10" value="90"></label></div>
-      <div class="comandi riga"><button id="bLente" type="button" title="Lente accanto al cursore">🔍 Lente</button><label id="rigaZoom" class="cursore"><input id="lenteZoom" type="range" min="1.5" max="10" step="0.5" value="3"> <span></span></label></div>
-      <div class="comandi riga"><button id="bMargini" type="button" title="Mostra i margini in nero: dove cambia la famiglia di pattern, dove il colore salta, dove la forma fa una piega netta">✏ Margini</button><label id="rigaPiega" class="cursore" title="Da quale piega della forma (normali lisciate) passa un margine: più basso = più pieghe" hidden>Pieghe oltre <input id="sogliaPiega" type="range" min="5" max="60" step="1" value="52"> <span></span></label></div>
-      <h2>Strumento</h2>
+      <div id="revisione">
+        <div class="comandi riga"><b id="nomeCorpo">Tutto il modello</b><small id="contoCorpo" class="tenue"></small></div>
+        <p id="infoRevisione" class="tenue piccolo"></p>
+        <div class="comandi"><button id="bConferma" type="button" class="forte" disabled title="La divisione di questa zona in pezzi è giusta: si segna in verde sul disegno">✓ Conferma la divisione</button><button id="bTuttoModello" type="button" title="Torna a vedere i pezzi di tutto il modello">Tutto il modello</button></div>
+      </div>
+      <h2>Pezzi della zona</h2>
+      <div class="comandi riga"><small id="statoRic" class="tenue"></small><button id="bRiprova" type="button" title="Chiede di nuovo pelle e vestito al riconoscitore a zone" hidden>↻ Riprova</button></div>
+      <ul id="zone"></ul>
+      <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
+      <h2>Ritocco</h2>
+      <p class="tenue piccolo">Prendi i triangoli con gli strumenti (pennello, colore, fino ai margini): diventano azzurri. Poi ⤵ sul pezzo giusto, o «✓ Registra» per un pezzo nuovo.</p>
       <div id="strumentiColore" class="comandi"><button type="button" data-strumento="colore" title="Clic su un punto: prende il suo colore e accende i punti simili">🎯 Colore</button><button type="button" data-strumento="margini" title="Clic dentro una zona: si allarga fino ai margini e finché il colore resta entro il raggio">🔳 Fino ai margini</button><button type="button" data-strumento="linea" title="Clic vicino a una linea di margine: prende tutta la linea">〰 Linea</button><button type="button" data-strumento="pennello" title="Trascina: aggiunge alla scelta azzurra">🖌 Pennello</button><button type="button" data-strumento="gomma" title="Trascina: toglie dalla scelta azzurra">🧽 Gomma</button></div>
       <label id="rigaRaggio" class="cursore" hidden>Raggio <input id="raggio" type="range" min="0.2" max="8" step="0.1" value="1.5"> <span></span></label>
       <div id="sceltaColore" hidden>
@@ -43,20 +48,22 @@
         <div id="rigaCola" class="comandi riga"><button id="bCola" type="button" title="La scelta si allarga sui vicini finché il colore non salta oltre il salto">💧 Cola</button><button id="bFerma" type="button" title="La colata si ferma anche sui margini">✏ Ferma ai margini</button><label id="rigaSalto" class="cursore">Salto <input id="salto" type="range" min="2" max="60" step="1" value="25"> <span></span></label></div>
         <div class="comandi"><button id="bAggiungi" type="button" class="forte">+ Aggiungi alla scelta</button><button id="bTogli" type="button">− Togli</button><button id="bSpegni" type="button" title="Spegne il colore scelto (Esc)">✕</button></div>
       </div>
-      <h2>Scelta</h2>
       <div class="comandi riga"><small id="contaScelta" class="tenue"></small><button id="bCompleta" type="button" title="Il riconoscitore guarda la scelta azzurra nelle foto, capisce la cosa intera e aggiunge le isole dei pattern che ci cadono dentro">🧠 Completa</button><button id="bSvuota" type="button">Svuota</button></div>
       <div class="comandi riga"><input id="nomeNuovo" type="text" placeholder="nome (es. corsetto)"><select id="materialeNuovo" title="Materiale"></select><button id="bRegistra" type="button" disabled>✓ Registra</button></div>
-      <h2>Zone</h2>
-      <div class="comandi riga"><small id="statoRic" class="tenue"></small><button id="bRiprova" type="button" title="Chiede di nuovo pelle e vestito al riconoscitore a zone" hidden>↻ Riprova</button></div>
-      <ul id="zone"></ul>
-      <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
-      <h2>🧩 Pattern</h2>
+      <details><summary class="tenue piccolo">Vista, confronto, lente, margini</summary>
+      <div id="vistaColore" class="comandi"><button type="button" data-vista="texture">Texture</button><button type="button" data-vista="scura">Argilla scura</button><button type="button" data-vista="terracotta">Terracotta</button></div>
+      <div class="comandi riga"><button id="bConfronto" type="button" title="Confronto con la texture originale: asse da trascinare (a sinistra l'originale) e cerchio sul cursore che mostra l'originale">◐ Originale</button><label id="rigaConfR" class="cursore">◯ <input id="confR" type="range" min="30" max="240" step="10" value="90"></label></div>
+      <div class="comandi riga"><button id="bLente" type="button" title="Lente accanto al cursore">🔍 Lente</button><label id="rigaZoom" class="cursore"><input id="lenteZoom" type="range" min="1.5" max="10" step="0.5" value="3"> <span></span></label></div>
+      <div class="comandi riga"><button id="bMargini" type="button" title="Mostra i margini in nero: dove cambia la famiglia di pattern, dove il colore salta, dove la forma fa una piega netta">✏ Margini</button><label id="rigaPiega" class="cursore" title="Da quale piega della forma (normali lisciate) passa un margine: più basso = più pieghe" hidden>Pieghe oltre <input id="sogliaPiega" type="range" min="5" max="60" step="1" value="52"> <span></span></label></div>
+      </details>
+      <details><summary class="tenue piccolo">🧩 Pattern</summary>
       <p class="tenue piccolo">Il programma divide da solo la texture in famiglie (colore, contrasto, fittezza del dettaglio). Tu correggi nome e materiale, unisci, dividi con due esempi, poi le porti nelle zone.</p>
       <label class="cursore">Famiglie <input id="famiglieK" type="range" min="3" max="16" step="1" value="8"> <span>8</span></label>
       <div class="comandi riga"><button id="bCercaPattern" type="button" title="Analizza tutta la texture e propone le famiglie">🧩 Cerca i pattern</button><button id="bProssima" type="button" class="forte" title="La famiglia più grande che resta va nella scelta: la ritocchi e la registri" hidden>▶ Prendi la prossima</button></div>
       <div class="comandi riga"><button id="bMostraPattern" type="button" hidden>👁 Famiglie</button><button id="bUnisciPattern" type="button" title="Unisce le famiglie segnate con ☑" hidden>⤵ Unisci le segnate</button><button id="bPatternZone" type="button" title="Ogni famiglia che resta diventa una zona" hidden>✓ Tutte in zone</button></div>
       <p id="notaTaglio" class="avviso-piccolo" hidden></p>
       <ul id="famiglie"></ul>
+      </details>
     </section>
     <section id="fasePunti" hidden>
       <h2>Scheletro</h2>

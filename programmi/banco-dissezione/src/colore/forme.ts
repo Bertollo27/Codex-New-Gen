@@ -22,12 +22,27 @@ export interface ZonaColore {
   /** quanti triangoli e quali (base64, un bit per triangolo) */
   n: number
   facce: string
+  /** ZONE E PEZZI (Nico 21/12): la zona del corpo in cui sta il pezzo (testa, busto, braccio_sx…), il gruppo e i tag */
+  corpo?: string
+  gruppo?: Gruppo
+  tag?: string[]
 }
+
+/** I gruppi in cui si classificano i pezzi divisi (demo approvata da Nico il 21/12). */
+export const GRUPPI = ['Corpo', 'Vestito', 'Armatura', 'Accessorio'] as const
+export type Gruppo = typeof GRUPPI[number]
+/** Le zone del corpo in cui si scansiona e si rivede il modello, nell'ordine concordato con lo studio dei pezzi. */
+export const CORPI = ['testa', 'busto', 'braccio_sx', 'braccio_dx', 'mano_sx', 'mano_dx', 'gambe'] as const
+export const nomeCorpo = (c: string) => c.replace(/_sx$/, ' sx').replace(/_dx$/, ' dx').replace(/_/g, ' ')
 
 export interface ZoneColore {
   formato: 'zone-colore/1'; triangoli: number; zone: ZonaColore[]
   /** gli automatismi già messi in zone (es. «riconoscitore:<impronta>», «pezzi»): non tornano anche se Nico toglie le loro zone */
   applicate?: string[]
+  /** le zone del corpo di cui Nico ha confermato la divisione in pezzi */
+  confermate?: string[]
+  /** le zone del corpo aggiunte a mano oltre alle sette (mantello, arma…) */
+  corpi_extra?: string[]
 }
 
 /** I pattern salvati: le famiglie (centro, nome, materiale proposto) e la famiglia di ogni triangolo (255 = già in zona). */

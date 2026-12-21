@@ -37,19 +37,31 @@ export function compagniDi (percorso: string): string[] {
   return [...trovati]
 }
 
+/**
+ * I file del Banco accanto al modello: il .banco.json del cantiere e la scansione a pezzi, col nome a chiave
+ * (vulkaros.pezzi_proposta.json) o col nome del file (VULKAROS — Ember.pezzi_proposta.json, come la scrive lo studio dei
+ * pezzi). Su Windows i nomi non badano alle maiuscole: lo stesso file non si prende due volte.
+ */
+export function accantoDi (p: string): { file: string; sotto: string }[] {
+  const dir = dirname(p), chiave = chiaveDi(basename(p)), nome = basename(p).replace(/\.[^.]+$/, ''), visti = new Set<string>()
+  return [chiave + '.banco.json', chiave + '.pezzi_proposta.json', nome + '.pezzi_proposta.json']
+    .filter((f) => { const k = f.toLowerCase(); if (visti.has(k)) return false; visti.add(k); return true })
+    .map((f) => ({ file: join(dir, f), sotto: 'cantiere' }))
+}
+
 export interface ModelloIncamerato extends Omit<Incamerato, 'accanto'> { importate: string[] }
 
-/** Porta il modello nella libreria; se accanto c'era il suo .banco.json del cantiere, entra in cantiere/ e si importa. */
+/** Porta il modello nella libreria; se accanto c'erano il suo .banco.json del cantiere o la sua scansione a pezzi, entrano in cantiere/ e si importano. */
 export function incamera (ctx: Contesto, percorso: string): ModelloIncamerato {
   const r = incameraComune(ctx, percorso, {
     formati: FORMATI, maxByte: MAX_BYTE, compagni: compagniDi,
-    accanto: (p) => [{ file: join(dirname(p), chiaveDi(basename(p)) + '.banco.json'), sotto: 'cantiere' }],
+    accanto: (p) => accantoDi(p),
   })
   let importate: string[] = []
   for (const f of r.accanto) {
     let j: Record<string, unknown> | null = null
     try { j = JSON.parse(readFileSync(f, 'utf8')) } catch { registra(ctx, r.fascicolo.codice, 'libreria.cantiere_illeggibile', { file: basename(f) }) }
-    if (j) importate = importa(ctx, { codice: r.fascicolo.codice, json: j }).importate
+    if (j) importate = importate.concat(importa(ctx, { codice: r.fascicolo.codice, json: j }).importate)
   }
   return { fascicolo: importate.length ? leggi(ctx, r.fascicolo.codice) : r.fascicolo, nuovo: r.nuovo, giaDentro: r.giaDentro, importate }
 }

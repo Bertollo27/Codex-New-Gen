@@ -4,7 +4,7 @@
 // «〰 Linea» lavorano sui margini (famiglie di pattern, salti di colore, pieghe), che fermano anche «💧 Cola». I conti
 // stanno in src/colore/ (funzioni pure); qui gesti e disegno.
 import { impacchetta, spacchetta } from '../colore/bitset.ts'
-import { MATERIALI, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
+import { CORPI, GRUPPI, MATERIALI, nomeCorpo, type Gruppo, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
 import { finoAiMargini, linea } from '../colore/margini.ts'
 import { cssLab, labInRgb, type Lab } from '../colore/lab.ts'
 import { conta, facceDa, pennella, perColore, puntiDa } from '../colore/selezione.ts'
@@ -27,6 +27,9 @@ export const COLORE_MATERIALE: Record<Materiale, number> = {
   'da taggare': 0xd9d9d9, metallo: 0xd2b04c, armatura: 0x6f7f95, legno: 0x9c6b3e, osso: 0xe8dcc0, tessuto: 0x8e4fb0, cuoio: 0x8a5a33,
   pelle: 0xe3a98c, capelli: 0x3a2a22, pietra: 0x8d8f91, gemma: 0x2ec2b3, altro: 0x9aa39a,
 }
+/** i colori dei pezzi nella revisione di una zona del corpo: vicini e diversi, chiari sopra l'argilla */
+const COLORI_PEZZI = [0xe07a5f, 0x81b29a, 0x7cc4ff, 0xc59cf0, 0xf2cc8f, 0x5fb3b3, 0xe76f9a, 0xb8d86b, 0x9a8cff, 0xffa94d]
+const esa = (c: number) => `#${c.toString(16).padStart(6, '0')}`
 type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
 type Zona = ZonaColore & { f: Uint8Array }
 type Strumento = 'colore' | 'margini' | 'linea' | 'pennello' | 'gomma'
@@ -38,6 +41,12 @@ export class PannelloColore {
   private codice: string | null = null
   private zone: Zona[] = []
   private applicate = new Set<string>()
+  /** ZONE E PEZZI: la zona del corpo che si sta rivedendo (null = tutto il modello), quelle confermate e quelle in più */
+  private corpo: string | null = null
+  private confermate = new Set<string>()
+  private extra: string[] = []
+  /** le zone del corpo sono cambiate (stato, scelta): il disegno di riferimento si ridisegna */
+  suCorpi: () => void = () => {}
   /** le famiglie dei pattern per punto (dal pannello dei pattern), o null */
   private fam: Uint8Array | null = null
   private scelta: Uint8Array | null = null
@@ -123,6 +132,8 @@ export class PannelloColore {
     $('bSvuota').addEventListener('click', () => { if (!this.scelta) return; this.storia.push(this.scelta.slice()); this.scelta.fill(0); this.passi = []; this.ridisegnaScelta(); this.pannello() })
     $('bSpegni').addEventListener('click', () => this.spegniColore())
     $('bRegistra').addEventListener('click', () => this.registra())
+    $('bConferma').addEventListener('click', () => this.conferma())
+    $('bTuttoModello').addEventListener('click', () => this.scegliCorpo(null))
     $('zoneTexture').addEventListener('change', () => this.disegnaZone())
     const sel = $('materialeNuovo') as HTMLSelectElement
     sel.replaceChildren(...MATERIALI.map((m) => new Option(m, m)))
@@ -142,8 +153,55 @@ export class PannelloColore {
     const n = this.vista.triangoli.length / 9
     this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
     this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
+    this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
-    this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello()
+    this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello(); this.suCorpi()
+  }
+
+  /** Le zone del corpo da rivedere (le sette più quelle in più), col loro stato per il disegno. */
+  corpi (): { nome: string; stato: 'vuota' | 'rivedere' | 'confermata'; pezzi: number; scelta: boolean }[] {
+    const tutti = [...CORPI, ...this.extra, ...this.zone.map((z) => z.corpo).filter((c): c is string => !!c && !(CORPI as readonly string[]).includes(c) && !this.extra.includes(c))]
+    return [...new Set(tutti)].map((nome) => { const pezzi = this.zone.filter((z) => z.corpo === nome).length
+      return { nome, pezzi, scelta: nome === this.corpo, stato: this.confermate.has(nome) ? 'confermata' : pezzi ? 'rivedere' : 'vuota' } })
+  }
+
+  /** Si rivede una zona del corpo (o tutto il modello): solo i suoi pezzi si vedono e si elencano. */
+  scegliCorpo (c: string | null) { this.corpo = c; this.disegnaZone(); this.pannello(); this.suCorpi() }
+
+  /** Una zona del corpo in più (mantello, arma…): si sceglie subito. */
+  aggiungiCorpo (nome: string) {
+    const c = nome.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40)
+    if (!/^[a-z]/.test(c)) { this.avvisa('Il nome della zona deve cominciare con una lettera.'); return }
+    if (![...CORPI, ...this.extra].includes(c)) this.extra.push(c)
+    this.scegliCorpo(c); this.salvaPresto()
+  }
+
+  /** I triangoli dei pezzi di una zona del corpo (per inquadrarla), o null se non ha pezzi. */
+  facceCorpo (c: string): Uint8Array | null {
+    const zz = this.zone.filter((z) => z.corpo === c); if (!zz.length) return null
+    const f = new Uint8Array(this.vista.triangoli.length / 9); for (const z of zz) for (let t = 0; t < f.length; t++) if (z.f[t]) f[t] = 1
+    return f
+  }
+
+  private conferma () {
+    const c = this.corpo; if (!c) return
+    if (this.confermate.has(c)) this.confermate.delete(c); else this.confermate.add(c)
+    this.salvaPresto(); this.pannello(); this.suCorpi()
+    if (this.confermate.has(c)) this.avvisa(`Divisione di «${nomeCorpo(c)}» confermata.`, true)
+  }
+
+  /** ⤵ La scelta azzurra va in questo pezzo e lascia gli altri pezzi (un triangolo sta in un pezzo solo). */
+  private mettiInPezzo (z: Zona) {
+    const s = this.sup; if (!s || !this.scelta) return
+    const f = facceDa(s, this.scelta), n = conta(f)
+    if (!n) { this.avvisa('Prima prendi i triangoli: pennello, colore o fino ai margini.'); return }
+    for (const a of this.zone) if (a !== z && a.corpo) { let tolti = 0; for (let t = 0; t < f.length; t++) if (f[t] && a.f[t]) { a.f[t] = 0; tolti++ } if (tolti) { a.n = conta(a.f); a.facce = impacchetta(a.f); a.passi = a.passi.concat([{ azione: 'tolti', verso: z.nome, triangoli: tolti }]) } }
+    for (let t = 0; t < f.length; t++) if (f[t]) z.f[t] = 1
+    z.n = conta(z.f); z.facce = impacchetta(z.f); z.passi = z.passi.concat([{ azione: 'messi', triangoli: n }, ...this.passi])
+    this.zone = this.zone.filter((a) => a.n > 0)
+    this.storia = []; this.scelta.fill(0); this.corrente = null; this.passi = []
+    if (z.corpo && this.confermate.delete(z.corpo)) this.suCorpi()
+    this.ridisegnaScelta(); this.cambiaZone(); this.avvisa(`${n.toLocaleString('it')} triangoli in «${z.nome}».`, true)
   }
 
   /** Entrando nella fase: la superficie (punti saldati) e i colori della texture, una volta per modello. */
@@ -236,7 +294,10 @@ export class PannelloColore {
     if (!n) { this.avvisa('La scelta azzurra è vuota: «+ Aggiungi» o il pennello prima.'); return }
     const mat = (this.$('materialeNuovo') as HTMLSelectElement).value as Materiale, nomeEl = this.$('nomeNuovo') as HTMLInputElement
     const nome = nomeEl.value.trim() || `${mat} ${this.zone.filter((z) => z.materiale === mat).length + 1}`
-    this.zone.push({ id: `z-${Date.now().toString(36)}`, nome, materiale: mat, ...(this.seme ? { colore_lab: this.seme.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: this.passi, n, facce: impacchetta(f), f })
+    // nella revisione di una zona del corpo il pezzo nuovo è di quella zona e prende i suoi triangoli agli altri pezzi
+    if (this.corpo) for (const a of this.zone) if (a.corpo) { let tolti = 0; for (let t = 0; t < f.length; t++) if (f[t] && a.f[t]) { a.f[t] = 0; tolti++ } if (tolti) { a.n = conta(a.f); a.facce = impacchetta(a.f) } }
+    this.zone = this.zone.filter((a) => a.n > 0)
+    this.zone.push({ id: `z-${Date.now().toString(36)}`, nome, materiale: mat, ...(this.seme ? { colore_lab: this.seme.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: this.passi, n, facce: impacchetta(f), f, ...(this.corpo ? { corpo: this.corpo } : {}) })
     this.suRegistrata(this.scelta.slice())
     this.scelta.fill(0); this.corrente = null; this.passi = []; this.storia = []; nomeEl.value = ''
     this.ridisegnaScelta(); this.disegnaZone(); this.salvaPresto(); this.pannello()
@@ -258,7 +319,7 @@ export class PannelloColore {
   applicata (chiave: string) { return this.applicate.has(chiave) }
 
   /** Le zone di un automatismo, tutte insieme, e il segno che non va rimesso (un solo salvataggio). */
-  applica (chiave: string, zone: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab }[]) {
+  applica (chiave: string, zone: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab; corpo?: string }[]) {
     this.applicate.add(chiave)
     for (const z of zone) this.nuovaZona(z)
     this.cambiaZone()
@@ -269,15 +330,18 @@ export class PannelloColore {
     if (this.nuovaZona(z)) this.cambiaZone()
   }
 
-  private nuovaZona (z: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab }) {
+  private nuovaZona (z: { nome: string; materiale: Materiale; facce: Uint8Array; passi: Passo[]; colore_lab?: Lab; corpo?: string }) {
     const n = conta(z.facce); if (!n) return false
-    this.zone.push({ id: `z-${Date.now().toString(36)}-${this.zone.length}`, nome: z.nome, materiale: z.materiale, ...(z.colore_lab ? { colore_lab: z.colore_lab.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: z.passi, n, facce: impacchetta(z.facce), f: z.facce })
+    this.zone.push({ id: `z-${Date.now().toString(36)}-${this.zone.length}`, nome: z.nome, materiale: z.materiale, ...(z.colore_lab ? { colore_lab: z.colore_lab.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: z.passi, n, facce: impacchetta(z.facce), f: z.facce, ...(z.corpo ? { corpo: z.corpo } : {}) })
     return true
   }
 
   private disegnaZone () {
-    this.strati.zone(this.zone.filter((z) => !z.spenta && !z.nascosta).map((z) => ({ facce: z.f, colore: COLORE_MATERIALE[z.materiale] })), this.vista.modoVista === 'texture')
-    if (this.vista.modoVista === 'texture' && !(this.$('zoneTexture') as HTMLInputElement).checked) this.strati.zone([], true)
+    // nella revisione di una zona del corpo si vedono solo i suoi pezzi, ognuno col suo colore (pezzi vicini diversi)
+    const qui = this.zone.filter((z) => !z.spenta && !z.nascosta && (!this.corpo || z.corpo === this.corpo))
+    this.strati.zone(qui.map((z, i) => ({ facce: z.f, colore: this.corpo ? COLORI_PEZZI[i % COLORI_PEZZI.length] : COLORE_MATERIALE[z.materiale] })), this.vista.modoVista === 'texture')
+    // sulla texture le zone si vedono solo a richiesta; i pezzi della zona che si rivede si vedono sempre
+    if (this.vista.modoVista === 'texture' && !this.corpo && !(this.$('zoneTexture') as HTMLInputElement).checked) this.strati.zone([], true)
   }
 
   private nascondi () {
@@ -287,14 +351,15 @@ export class PannelloColore {
     this.strati.nascondi(f)
   }
 
-  private cambiaZone () { this.disegnaZone(); this.nascondi(); this.salvaPresto(); this.pannello() }
+  private cambiaZone () { this.disegnaZone(); this.nascondi(); this.salvaPresto(); this.pannello(); this.suCorpi() }
 
   private salvaPresto () { clearTimeout(this.timerSalva); this.timerSalva = window.setTimeout(() => void this.salva(), 800) }
 
   async salva () {
     clearTimeout(this.timerSalva)
     if (!this.codice) return
-    const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z), ...(this.applicate.size ? { applicate: [...this.applicate] } : {}) }
+    const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z), ...(this.applicate.size ? { applicate: [...this.applicate] } : {}),
+      ...(this.confermate.size ? { confermate: [...this.confermate] } : {}), ...(this.extra.length ? { corpi_extra: this.extra } : {}) }
     if (!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))) return
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)
@@ -326,29 +391,43 @@ export class PannelloColore {
     }
     $('contaScelta').textContent = `scelta: ${nS.toLocaleString('it')} punti`
     ;($('bRegistra') as HTMLButtonElement).disabled = !nS
+    const c = this.corpo, qui = c ? this.zone.filter((z) => z.corpo === c) : this.zone.filter((z) => z.corpo)
+    $('nomeCorpo').textContent = c ? `Zona: ${nomeCorpo(c)}` : 'Tutto il modello'
+    $('contoCorpo').textContent = c ? `${qui.length} pezzi${this.confermate.has(c) ? ' · confermata' : ''}` : `${this.confermate.size} zone confermate su ${this.corpi().filter((x) => x.pezzi).length}`
+    $('infoRevisione').textContent = !this.zone.some((z) => z.corpo) ? 'La scansione a pezzi di questo modello non c\'è ancora: puoi dividere a mano, zona per zona, scegliendola sul disegno.'
+      : c ? 'Guarda i pezzi sul modello. Dove sono sbagliati prendi i triangoli e premi ⤵ sul pezzo giusto. Poi conferma.' : 'Scegli una zona sul disegno a sinistra: il modello mostra solo i suoi pezzi.'
+    const bc = $('bConferma') as HTMLButtonElement; bc.disabled = !c; bc.textContent = c && this.confermate.has(c) ? '↺ Riapri la divisione' : '✓ Conferma la divisione'
+    $('bTuttoModello').hidden = !c
     if (tutto) this.elencoZone()
   }
 
   private elencoZone () {
-    const ul = this.$('zone')
-    ul.replaceChildren(...this.zone.map((z) => {
+    const ul = this.$('zone'), visibili = this.zone.filter((z) => !this.corpo || z.corpo === this.corpo)
+    ul.replaceChildren(...visibili.map((z, i) => {
       const li = document.createElement('li'), b = (t: string, tit: string, f: () => void, on = false) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.title = tit; x.classList.toggle('forte', on); x.addEventListener('click', f); return x }
       const nome = document.createElement('input'); nome.type = 'text'; nome.value = z.nome; nome.title = 'Nome: scrivi e premi Invio'
       nome.addEventListener('change', () => { const t = nome.value.trim(); if (t) { z.nome = t; this.salvaPresto() } else nome.value = z.nome })
       const mat = document.createElement('select'); mat.title = 'Materiale'; mat.replaceChildren(...MATERIALI.map((m) => new Option(m, m, false, m === z.materiale)))
       mat.addEventListener('change', () => { z.materiale = mat.value as Materiale; this.cambiaZone() })
-      const c = document.createElement('i'); c.style.background = `#${COLORE_MATERIALE[z.materiale].toString(16).padStart(6, '0')}`
+      const c = document.createElement('i'); c.style.background = esa(this.corpo ? COLORI_PEZZI[i % COLORI_PEZZI.length] : COLORE_MATERIALE[z.materiale])
       const n = document.createElement('small'); n.textContent = z.n.toLocaleString('it')
       const tasti = document.createElement('span'); tasti.className = 'tasti'
       li.append(b(z.spenta ? '○' : '●', 'Colore della zona acceso o spento', () => { z.spenta = !z.spenta; this.cambiaZone() }, !z.spenta), c, nome, n, mat, tasti)
       n.textContent = `${z.n.toLocaleString('it')} tri`
-      tasti.append(b('⊕', 'Unisci: premi qui, poi sullo stesso pulsante di un\'altra zona', () => this.unisci(z), this.daUnire === z.id),
+      // gruppo e tag: si classifica già qui (Nico 21/12 06:41)
+      const gr = document.createElement('select'); gr.title = 'Gruppo del pezzo'; gr.replaceChildren(new Option('— gruppo', ''), ...GRUPPI.map((g) => new Option(g, g, false, g === z.gruppo)))
+      gr.addEventListener('change', () => { if (gr.value) z.gruppo = gr.value as Gruppo; else delete z.gruppo; this.salvaPresto() })
+      const tg = document.createElement('input'); tg.type = 'text'; tg.placeholder = 'tag, separati da virgola'; tg.value = (z.tag ?? []).join(', '); tg.title = 'Tag del pezzo: scrivi e premi Invio'
+      tg.addEventListener('change', () => { const l = [...new Set(tg.value.split(',').map((x) => x.trim()).filter((x) => x && x.length <= 30))].slice(0, 20); if (l.length) z.tag = l; else delete z.tag; tg.value = l.join(', '); this.salvaPresto() })
+      const cl = document.createElement('span'); cl.className = 'classifica'; cl.append(gr, tg)
+      if (z.corpo) li.append(cl)
+      tasti.append(...(z.corpo ? [b('⤵', 'Metti qui i triangoli della scelta azzurra (li toglie agli altri pezzi)', () => this.mettiInPezzo(z))] : []), b('⊕', 'Unisci: premi qui, poi sullo stesso pulsante di un\'altra zona', () => this.unisci(z), this.daUnire === z.id),
         b(z.nascosta ? '🚫' : '👁', z.nascosta ? 'Rimetti la zona nel modello' : 'Fa sparire la zona dal modello (per vedere sotto)', () => { z.nascosta = !z.nascosta; this.cambiaZone() }, z.nascosta),
         b('↩', 'Riprendi nella scelta azzurra (per allargarla o stringerla e registrarla di nuovo)', () => this.riprendi(z)),
         b('✕', 'Togli la zona', () => { this.zone = this.zone.filter((x) => x !== z); this.cambiaZone() }))
       return li
     }))
-    if (!this.zone.length) { const p = document.createElement('li'); p.className = 'tenue'; p.textContent = 'Nessuna zona registrata.'; ul.append(p) }
+    if (!visibili.length) { const p = document.createElement('li'); p.className = 'tenue'; p.textContent = this.corpo ? 'Nessun pezzo in questa zona: prendi i triangoli e «✓ Registra».' : 'Nessuna zona registrata.'; ul.append(p) }
   }
 
   private unisci (z: Zona) {

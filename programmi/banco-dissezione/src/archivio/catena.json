@@ -56,6 +56,10 @@
       "nome": "Pezzi da taggare",
       "dopo": []
     },
+    "pezzi_proposta": {
+      "nome": "Scansione a pezzi",
+      "dopo": []
+    },
     "bambola": {
       "nome": "Bambola di riferimento",
       "dopo": [],

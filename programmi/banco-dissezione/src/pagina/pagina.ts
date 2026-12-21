@@ -22,6 +22,7 @@ import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
+import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
 
 declare global { interface Window { banco: PortaBanco } }
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -104,6 +105,16 @@ pannello.suCatena = (c) => { disegnaCatena(c); void disegnaElenco(); void spezza
 const colore = new PannelloColore(vista, strati, chiama, $, avvisa)
 colore.suCatena = pannello.suCatena
 colore.margini.suCatena = pannello.suCatena
+// ZONE E PEZZI: il disegno mostra le zone del corpo col loro stato; sceglierne una la inquadra sul modello
+colore.suCorpi = () => { if (fase === 'colore') { disegno.zone = colore.corpi(); disegno.aggiorna(pannello.scheletro, null) } }
+disegno.suZona = (c) => {
+  colore.scegliCorpo(c)
+  const f = colore.facceCorpo(c), t = vista.triangoli; if (!f) return
+  const b = new THREE.Box3(), v = new THREE.Vector3()
+  for (let i = 0; i < f.length; i++) if (f[i]) for (let k = 0; k < 3; k++) b.expandByPoint(v.set(t[i * 9 + k * 3], t[i * 9 + k * 3 + 1], t[i * 9 + k * 3 + 2]))
+  vista.inquadra(b.expandByScalar(0.02))
+}
+disegno.suZonaInPiu = (nome) => colore.aggiungiCorpo(nome)
 const pattern = new PannelloPattern(colore, strati, vista, chiama, $, avvisa)
 pattern.suCatena = pannello.suCatena
 
@@ -162,7 +173,7 @@ async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
   $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'; $('faseStrati').hidden = f !== 'strati'; $('faseRiepilogo').hidden = f !== 'riepilogo'
-  disegno.conPunti = f === 'punti'; disegno.aggiorna(pannello.scheletro, null)
+  disegno.conPunti = f === 'punti'; disegno.zone = f === 'colore' ? colore.corpi() : null; disegno.aggiorna(pannello.scheletro, null)
   stratiModello.attivo = f === 'strati'; pelle.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
   if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
@@ -192,6 +203,16 @@ async function rileggiColore (c: StatoCatena[]) {
   const g = codice && c.find((x) => x.voce === 'pieghe')?.stato === 'fatto' ? await chiama(() => window.banco.azione<{ dati: PiegheSalvate }>('banco.leggi', { codice, voce: 'pieghe' })) : null
   if (codice !== aperto) return
   pattern.carica(p?.dati ?? null); colore.carica(codice, z?.dati ?? null, g?.dati ?? null)
+  // la scansione a pezzi (pezzi-proposta/1) diventa pezzi da rivedere, una volta sola per scansione
+  const sp = c.find((x) => x.voce === 'pezzi_proposta')
+  if (codice && sp && sp.stato !== 'manca') {
+    const q = await chiama(() => window.banco.azione<{ dati: PezziProposta; contenuto: string }>('banco.leggi', { codice, voce: 'pezzi_proposta' }))
+    const chiave = q ? 'scansione:' + q.contenuto.slice(0, 16) : ''
+    if (q && codice === aperto && !colore.applicata(chiave)) {
+      if (q.dati.facce !== vista.triangoli.length / 9) avvisa(`La scansione a pezzi è per un modello di ${q.dati.facce} triangoli: questo ne ha ${vista.triangoli.length / 9}. Non la uso.`)
+      else { const pz = await conAttesa('Preparo i pezzi della scansione…', () => pezziDaProposta(q.dati)); colore.applica(chiave, pz); avvisa(`Scansione a pezzi: ${pz.length} pezzi da rivedere, zona per zona. Scegli una zona sul disegno.`, true) }
+    }
+  }
   if (fase === 'colore') await conAttesa('Leggo i colori del modello…', () => colore.entra())
 }
 

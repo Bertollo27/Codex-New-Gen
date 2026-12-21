@@ -14,6 +14,8 @@ const { join, resolve } = require('node:path')
   const cartella = resolve(__dirname, '..')
   const app = await _electron.launch({ args: ['.', '--no-sandbox', '--use-angle=swiftshader'], cwd: cartella, executablePath: require(join(cartella, 'node_modules/electron')), env: { ...process.env, BANCO_DATI: dati } })
   const w = await app.firstWindow(); await w.waitForLoadState('domcontentloaded')
+  // le voci a scomparsa dell'interfaccia (specifiche 019-020) aperte: le prove cliccano i loro pulsanti
+  await w.evaluate(() => document.querySelectorAll('#destra details, #sinistra details').forEach((d) => { d.open = true }))
   await app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [f] }) }, resolve(modello))
   await w.click('#bApri'); await w.waitForFunction(() => /triangoli/.test(document.getElementById('titolo').textContent), null, { timeout: 120000 })
   const t0 = Date.now(); await w.click('#bScheletro')
