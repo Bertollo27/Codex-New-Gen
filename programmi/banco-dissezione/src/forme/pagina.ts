@@ -2,6 +2,7 @@
 import type { Risposta } from '../../../comune/src/risposta.ts'
 import type { Fascicolo, StatoCatena, VoceSalvata } from './fascicolo.ts'
 import type { ScheletroFoto } from '../scheletro/forme.ts'
+import type { StatoRic } from '../riconoscitore/lavoro.ts'
 
 export type { Risposta }
 
@@ -23,4 +24,6 @@ export interface PortaBanco {
   scegliAnalisi(codice: string): Promise<Risposta<{ importate: string[]; saltate: string[] } | null>>
   /** foto del modello attorno al davanti (base = angolo della tua vista, o null per sceglierlo da sé) e scheletro salvato */
   scheletroFoto(codice: string, base?: number): Promise<Risposta<{ scheletro: ScheletroFoto; voce: VoceSalvata; catena: StatoCatena[] }>>
+  /** pelle e vestito dal riconoscitore a zone: «avvia» fa le foto che mancano e chiede il lavoro; senza, guarda solo se ha risposto */
+  pelleVestito(codice: string, avvia: boolean): Promise<Risposta<StatoRic>>
 }

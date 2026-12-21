@@ -9,6 +9,8 @@ export const CODICI_BANCO = {
   'BD-0013': 'File del modello illeggibile',
   'BD-0016': "L'officina (foto e riconoscitore delle pose) non si apre, si è fermata o non ha finito in tempo",
   'BD-0017': 'Nelle foto non si trova una figura umana in piedi',
+  'BD-0018': 'Il riconoscitore a zone (programma residente) non risponde: spento o non installato',
+  'BD-0019': 'Risposta del riconoscitore a zone in una forma sconosciuta o per un altro modello',
 } as const
 
 export type CodiceBanco = keyof typeof CODICI_BANCO

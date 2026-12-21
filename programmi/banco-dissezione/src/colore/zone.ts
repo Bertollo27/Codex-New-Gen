@@ -34,7 +34,8 @@ export function zoneValide (x: unknown): ZoneColore {
     if (!n) throw no(`«${q.nome}» è vuota`)
     return { id: q.id, nome: q.nome.trim(), materiale: q.materiale, ...(q.colore_lab ? { colore_lab: q.colore_lab.map((v) => +v.toFixed(1)) as ZonaColore['colore_lab'] } : {}), nascosta: !!q.nascosta, spenta: !!q.spenta, passi: q.passi, n, facce: q.facce }
   })
-  return { formato: 'zone-colore/1', triangoli: z.triangoli, zone }
+  if (z.applicate !== undefined && (!Array.isArray(z.applicate) || z.applicate.length > 100 || !z.applicate.every((a) => typeof a === 'string' && a.length <= 80))) throw no('automatismi applicati non validi')
+  return { formato: 'zone-colore/1', triangoli: z.triangoli, zone, ...(z.applicate?.length ? { applicate: [...new Set(z.applicate)] } : {}) }
 }
 
 /** Salva le zone (anche nessuna: Nico le ha tolte tutte). */
