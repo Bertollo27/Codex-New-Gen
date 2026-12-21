@@ -53,7 +53,8 @@ typecheck (`npm test`, `npm run typecheck` in `programmi/banco-dissezione`).
 2. `costruisci.mjs`: il ponte in `dist/ponte-schede.cjs` (cjs, come gli altri ponti) e `await costruisciStriscia(build, 'dist')`.
 3. `principale.ts`: al posto della finestra `new Schede({ BrowserWindow, WebContentsView, dialog, ipcMain }, { titolo, colore: COLORI_BANCHI['<programma>'], … })`, poi `apri(chiave)` per ogni cosa aperta; i dialoghi col genitore `schede.w`.
 4. Pagina: legge la sua chiave (e i suoi parametri) da `location.search`; `beforeunload` se c'è lavoro non salvato.
-5. Prove nella finestra: la prima finestra è la striscia, la pagina è fra `app.context().pages()`; i tasti veri con `webContents.sendInputEvent` (quelli di Playwright non passano da `before-input-event`).
+5. Regola (pc2 21/12): nella striscia ogni pulsante dentro una scheda agisce al `mousedown` e ferma la risalita, perché il mousedown sulla scheda la porta davanti e la striscia si ridisegna prima del `click` (la ✕ non chiudeva).
+6. Prove nella finestra: la prima finestra è la striscia, la pagina è fra `app.context().pages()`; i tasti veri con `webContents.sendInputEvent` (quelli di Playwright non passano da `before-input-event`).
 
 ## Come un banco adotta aggiornamento e icona (Nico 21/12)
 
