@@ -12,7 +12,8 @@ import { chatDelTavolo, collegaChat, disegnaChat, disegnaSegni, parlaDi } from '
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import * as THREE from 'three'
-import { busto, colora } from './vista.ts'
+import { busto, cam, colora, ctr } from './vista.ts'
+import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
 import { annullaPasso, bozzaDaScrivere, collegaPassi, ripetiPasso, riprendi, salvaBozzaOra, scarta } from './bozza.ts'
@@ -205,3 +206,6 @@ void (async () => {
   if (sua && S.sculture.some((s) => s.codice === sua)) { await avviaTavolo(); await apri(sua, -1) } else { senzaScultura(); await avviaTavolo() }
   inquadraTutto()
 })()
+
+// muoversi nella vista coi tasti W A S D (Q/E giù e su, Maiusc più veloce), dalla base comune (Nico 22/12)
+muoviConWasd({ chiave: 'scultura', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update() })
