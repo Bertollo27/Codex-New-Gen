@@ -51,3 +51,4 @@ finestra; i dati vanno in `Documenti\Banco di Dissezione` (o nella cartella dell
 | Installatore .exe | da fare | `npm run installatore` (su Windows) |
 | Scheletro dalle foto (officina con foto e MediaPipe, triangolazione) | rifinito, prove verdi; Harley 5,2 cm di media | `src/officina/`, `src/scheletro/`, `specifiche/003-scheletro-foto.md`, `schede/scheletro-foto.md` |
 | Ritocco dello scheletro (maniglia, cursori, fette con sensibilità, centro del volume, ufficiale) | rifinito, prove verdi | `src/scheletro/{sezioni,partenza,ritocco}.ts`, `src/pagina/{scheletro,fette}.ts`, `specifiche/004-ritocco-scheletro.md`, `schede/ritocco-scheletro.md` |
+| Fase Colore, basi (vista, scelta per colore e Cola, pennello, gomma, zone, confronto con l'originale, lente) | rifinito, prove verdi | `src/colore/`, `src/pagina/{colore,colori,vista-colore}.ts`, `specifiche/005-colore.md`, `schede/colore.md` |

@@ -1,0 +1,279 @@
+// IL PANNELLO DELLA FASE COLORE (cantiere: Nico 20/12 02:57-04:06, 23:49): si sceglie un colore (i punti simili si
+// illuminano), si ritocca con pennello e gomma, si registra la zona con nome e materiale. Le zone si accendono,
+// nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). I conti stanno in
+// src/colore/ (funzioni pure); qui gesti e disegno.
+import { impacchetta, spacchetta } from '../colore/bitset.ts'
+import { MATERIALI, type Materiale, type Passo, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
+import { cssLab, labInRgb, type Lab } from '../colore/lab.ts'
+import { conta, facceDa, pennella, perColore, puntiDa } from '../colore/selezione.ts'
+import { labPerPunto, salda, type Superficie } from '../colore/superficie.ts'
+import type { StatoCatena } from '../forme/fascicolo.ts'
+import type { Risposta } from '../forme/pagina.ts'
+import { coloriAngoli } from './colori.ts'
+import type { StratiColore } from './vista-colore.ts'
+import type { ModoVista, Vista3d } from './vista3d.ts'
+
+export const COLORE_MATERIALE: Record<Materiale, number> = {
+  'da taggare': 0xd9d9d9, metallo: 0xd2b04c, armatura: 0x6f7f95, legno: 0x9c6b3e, osso: 0xe8dcc0, tessuto: 0x8e4fb0, cuoio: 0x8a5a33,
+  pelle: 0xe3a98c, capelli: 0x3a2a22, pietra: 0x8d8f91, gemma: 0x2ec2b3, altro: 0x9aa39a,
+}
+type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
+type Zona = ZonaColore & { f: Uint8Array }
+type Strumento = 'colore' | 'pennello' | 'gomma'
+
+export class PannelloColore {
+  private sup: Superficie | null = null
+  private L: Float32Array | null = null
+  private codice: string | null = null
+  private zone: Zona[] = []
+  private scelta: Uint8Array | null = null
+  private corrente: Uint8Array | null = null
+  private seme: Lab | null = null
+  private tol = 10
+  private cola = false
+  private salto = 25
+  private passi: Passo[] = []
+  private storia: Uint8Array[] = []
+  private strumento: Strumento = 'colore'
+  private raggio = 0.015
+  private daUnire: string | null = null
+  private timer = 0
+  private calcolo = 0
+  attivo = false
+  suCatena: (c: StatoCatena[]) => void = () => {}
+
+  private timerSalva = 0
+  private vista: Vista3d
+  private strati: StratiColore
+  private chiama: Chiama
+  private $: (id: string) => HTMLElement
+  private avvisa: (t: string, info?: boolean) => void
+
+  constructor (vista: Vista3d, strati: StratiColore, chiama: Chiama, $: (id: string) => HTMLElement, avvisa: (t: string, info?: boolean) => void) {
+    this.vista = vista; this.strati = strati; this.chiama = chiama; this.$ = $; this.avvisa = avvisa
+    const t = vista.tela
+    let giu: { x: number; y: number } | null = null, pennellando = false
+    t.addEventListener('pointerdown', (e) => {
+      if (!this.attivo || e.button !== 0 || !this.sup) return
+      giu = { x: e.clientX, y: e.clientY }
+      if (this.strumento === 'colore') return
+      const c = vista.colpo(e); if (!c) return
+      pennellando = true; vista.orbita.enabled = false; this.storia.push(this.scelta!.slice()); this.pennella(c.punto)
+    })
+    t.addEventListener('pointermove', (e) => {
+      if (!this.attivo || this.strumento === 'colore' || !this.sup) return
+      const c = vista.colpo(e); this.strati.anello(c, this.raggio, this.strumento === 'gomma')
+      if (pennellando && c) this.pennella(c.punto)
+    })
+    addEventListener('pointerup', (e) => {
+      if (pennellando) { pennellando = false; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
+      if (!this.attivo || !giu || this.strumento !== 'colore' || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
+      giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
+      const v = this.sup.sald[c.tri * 3]; this.seme = [this.L[v * 3], this.L[v * 3 + 1], this.L[v * 3 + 2]]; this.ricalcola(0)
+    })
+    document.addEventListener('keydown', (e) => {
+      if (!this.attivo || /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
+      if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); const s = this.storia.pop(); if (s) { this.scelta = s; this.ridisegnaScelta(); this.pannello() } }
+      if (e.key === 'Escape') this.spegniColore()
+    })
+    for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => { vista.vista(b.dataset.vista as ModoVista); this.disegnaZone(); this.pannello() })
+    for (const b of $('strumentiColore').querySelectorAll<HTMLButtonElement>('[data-strumento]')) b.addEventListener('click', () => { this.strumento = b.dataset.strumento as Strumento; this.strati.anello(null, 0, false); this.pannello() })
+    this.input('raggio', (v) => { this.raggio = v / 100 })
+    this.input('confR', (v) => { strati.confronto.R = v; vista.segnaSporco() })
+    this.input('lenteZoom', (v) => { strati.lente.zoom = v; vista.segnaSporco() })
+    this.input('tolleranza', (v) => { this.tol = v; this.ricalcola() })
+    this.input('salto', (v) => { this.salto = v; this.ricalcola() })
+    $('bConfronto').addEventListener('click', () => { strati.accendiConfronto(!strati.confronto.acceso); this.pannello() })
+    $('bLente').addEventListener('click', () => { strati.accendiLente(!strati.lente.accesa); this.pannello() })
+    $('bCola').addEventListener('click', () => { this.cola = !this.cola; this.ricalcola(0) })
+    $('bStringi').addEventListener('click', () => { this.tol = Math.max(0.5, this.tol / 1.15); this.ricalcola(0) })
+    $('bAllarga').addEventListener('click', () => { this.tol = Math.min(40, this.tol * 1.15); this.ricalcola(0) })
+    $('bAggiungi').addEventListener('click', () => this.metti(1))
+    $('bTogli').addEventListener('click', () => this.metti(0))
+    $('bSvuota').addEventListener('click', () => { if (!this.scelta) return; this.storia.push(this.scelta.slice()); this.scelta.fill(0); this.passi = []; this.ridisegnaScelta(); this.pannello() })
+    $('bSpegni').addEventListener('click', () => this.spegniColore())
+    $('bRegistra').addEventListener('click', () => this.registra())
+    $('zoneTexture').addEventListener('change', () => this.disegnaZone())
+    const sel = $('materialeNuovo') as HTMLSelectElement
+    sel.replaceChildren(...MATERIALI.map((m) => new Option(m, m)))
+    const pal = $('palette') as HTMLCanvasElement, lb = $('luminosita') as HTMLCanvasElement
+    pal.addEventListener('click', (e) => { if (!this.seme) return; const r = pal.getBoundingClientRect(), H = this.scala(); this.seme = [this.seme[0], this.seme[1] + (((e.clientX - r.left) / r.width) * 2 - 1) * H, this.seme[2] - (((e.clientY - r.top) / r.height) * 2 - 1) * H]; this.ricalcola(0) })
+    pal.addEventListener('wheel', (e) => { e.preventDefault(); this.tol = Math.max(0.5, Math.min(40, this.tol * (e.deltaY < 0 ? 1.1 : 1 / 1.1))); this.ricalcola() }, { passive: false })
+    lb.addEventListener('click', (e) => { if (!this.seme) return; const r = lb.getBoundingClientRect(); this.seme = [100 - ((e.clientY - r.top) / r.height) * 100, this.seme[1], this.seme[2]]; this.ricalcola(0) })
+  }
+
+  private input (id: string, f: (v: number) => void) { const r = this.$(id) as HTMLInputElement; r.addEventListener('input', () => { f(Number(r.value)); this.pannello(false) }) }
+
+  /** Il modello aperto e le sue zone (o null): la superficie si prepara entrando nella fase. */
+  carica (codice: string | null, zone: ZoneColore | null) {
+    const stesso = codice === this.codice && this.sup?.nt === this.vista.triangoli.length / 9
+    this.codice = codice; if (!stesso) { this.sup = null; this.L = null } this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.corrente = null; this.seme = null; this.passi = []; this.storia = []; this.daUnire = null
+    const n = this.vista.triangoli.length / 9
+    this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
+    if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
+    this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello()
+  }
+
+  /** Entrando nella fase: la superficie (punti saldati) e i colori della texture, una volta per modello. */
+  entra () {
+    this.attivo = true; this.strati.acceso = true
+    if (this.vista.modoVista === 'argilla') this.vista.vista('texture')
+    if (!this.sup && this.codice && this.vista.triangoli.length) {
+      const t0 = performance.now(), s = salda(this.vista.triangoli), t1 = performance.now()
+      this.L = labPerPunto(s, coloriAngoli(this.vista.maglie, s.sald.length)); this.sup = s; this.scelta = new Uint8Array(s.nv)
+      console.info(`Colore: ${s.nt} triangoli, ${s.nv} punti saldati in ${Math.round(t1 - t0)} ms, colori in ${Math.round(performance.now() - t1)} ms`)
+    }
+    this.disegnaZone(); this.pannello()
+  }
+
+  esci () { this.attivo = false; this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
+
+  private pennella (p: [number, number, number]) {
+    const s = this.sup!, val = this.strumento === 'pennello' ? 1 : 0
+    pennella(s, this.scelta!, p, this.raggio, val)
+    if (!val && this.corrente) pennella(s, this.corrente, p, this.raggio, 0)
+    cancelAnimationFrame(this.calcolo); this.calcolo = requestAnimationFrame(() => this.ridisegnaScelta())
+  }
+
+  private ricalcola (ms = 60) {
+    clearTimeout(this.timer)
+    this.timer = window.setTimeout(() => {
+      if (!this.sup || !this.L || !this.seme) return
+      const t0 = performance.now()
+      this.corrente = perColore(this.sup, this.L, { seme: this.seme, tol: this.tol, cola: this.cola, salto: this.salto }); this.ridisegnaScelta(); this.pannello()
+      console.info(`Colore scelto: ${Math.round(performance.now() - t0)} ms`)
+    }, ms)
+    this.pannello(false)
+  }
+
+  private metti (val: 0 | 1) {
+    if (!this.corrente || !this.scelta || !this.seme) return
+    this.storia.push(this.scelta.slice())
+    for (let v = 0; v < this.corrente.length; v++) if (this.corrente[v]) this.scelta[v] = val
+    this.passi.push({ azione: val ? 'aggiungi' : 'togli', colore_lab: this.seme.map((x) => +x.toFixed(1)), tolleranza: +this.tol.toFixed(2), cola: this.cola ? this.salto : null })
+    this.corrente = null; this.ridisegnaScelta(); this.pannello()
+  }
+
+  private spegniColore () { this.seme = null; this.corrente = null; this.ridisegnaScelta(); this.pannello() }
+
+  private ridisegnaScelta () {
+    const s = this.sup; if (!s) { this.strati.scelta(null, null); return }
+    this.strati.scelta(this.scelta && facceDa(s, this.scelta), this.corrente && facceDa(s, this.corrente))
+  }
+
+  private registra () {
+    const s = this.sup; if (!s || !this.scelta) return
+    const f = facceDa(s, this.scelta), n = conta(f)
+    if (!n) { this.avvisa('La scelta azzurra è vuota: «+ Aggiungi» o il pennello prima.'); return }
+    const mat = (this.$('materialeNuovo') as HTMLSelectElement).value as Materiale, nomeEl = this.$('nomeNuovo') as HTMLInputElement
+    const nome = nomeEl.value.trim() || `${mat} ${this.zone.filter((z) => z.materiale === mat).length + 1}`
+    this.zone.push({ id: `z-${Date.now().toString(36)}`, nome, materiale: mat, ...(this.seme ? { colore_lab: this.seme.map((x) => +x.toFixed(1)) as Lab } : {}), nascosta: false, spenta: false, passi: this.passi, n, facce: impacchetta(f), f })
+    this.scelta.fill(0); this.corrente = null; this.passi = []; this.storia = []; nomeEl.value = ''
+    this.ridisegnaScelta(); this.disegnaZone(); this.salvaPresto(); this.pannello()
+    this.avvisa(`Zona «${nome}» (${mat}): ${n.toLocaleString('it')} triangoli. I passi sono registrati.`, true)
+  }
+
+  private disegnaZone () {
+    this.strati.zone(this.zone.filter((z) => !z.spenta && !z.nascosta).map((z) => ({ facce: z.f, colore: COLORE_MATERIALE[z.materiale] })), this.vista.modoVista === 'texture')
+    if (this.vista.modoVista === 'texture' && !(this.$('zoneTexture') as HTMLInputElement).checked) this.strati.zone([], true)
+  }
+
+  private nascondi () {
+    const via = this.zone.filter((z) => z.nascosta)
+    if (!via.length) { this.strati.nascondi(null); return }
+    const f = new Uint8Array(this.vista.triangoli.length / 9); for (const z of via) for (let t = 0; t < f.length; t++) if (z.f[t]) f[t] = 1
+    this.strati.nascondi(f)
+  }
+
+  private cambiaZone () { this.disegnaZone(); this.nascondi(); this.salvaPresto(); this.pannello() }
+
+  private salvaPresto () { clearTimeout(this.timerSalva); this.timerSalva = window.setTimeout(() => void this.salva(), 800) }
+
+  async salva () {
+    clearTimeout(this.timerSalva)
+    if (!this.codice) return
+    const codice = this.codice, zone: ZoneColore = { formato: 'zone-colore/1', triangoli: this.vista.triangoli.length / 9, zone: this.zone.map(({ f: _f, ...z }) => z) }
+    if (!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))) return
+    const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
+    if (c && codice === this.codice) this.suCatena(c)
+  }
+
+  private scala () { return Math.max(6, this.tol * 3) }
+
+  /** Il pannello rispecchia lo stato; «tutto» = anche l'elenco delle zone. */
+  private pannello (tutto = true) {
+    const $ = this.$, v = this.vista.modoVista, nS = this.scelta ? conta(this.scelta) : 0
+    for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.classList.toggle('forte', b.dataset.vista === v)
+    for (const b of $('strumentiColore').querySelectorAll<HTMLButtonElement>('[data-strumento]')) b.classList.toggle('forte', b.dataset.strumento === this.strumento)
+    $('rigaRaggio').hidden = this.strumento === 'colore'; ($('raggio') as HTMLInputElement).value = String(this.raggio * 100); $('raggio').nextElementSibling!.textContent = `${(this.raggio * 100).toLocaleString('it', { maximumFractionDigits: 1 })} cm`
+    $('bConfronto').classList.toggle('forte', this.strati.confronto.acceso); $('rigaConfR').hidden = !this.strati.confronto.acceso
+    $('bLente').classList.toggle('forte', this.strati.lente.accesa); $('rigaZoom').hidden = !this.strati.lente.accesa
+    $('lenteZoom').nextElementSibling!.textContent = `×${this.strati.lente.zoom}`
+    $('sceltaColore').hidden = !this.seme
+    $('infoColore').textContent = !this.codice ? 'Apri un modello.' : !this.sup ? 'Preparo i colori del modello…' : this.seme ? '' : this.strumento === 'colore' ? 'Clic su un punto del modello: prende il suo colore e accende i punti simili.' : 'Trascina sul modello.'
+    if (this.seme) {
+      $('campione').style.background = cssLab(this.seme); ($('tolleranza') as HTMLInputElement).value = String(this.tol)
+      $('tolleranza').nextElementSibling!.textContent = `ΔE ${this.tol.toLocaleString('it', { maximumFractionDigits: 1 })}`
+      $('bCola').classList.toggle('forte', this.cola); $('rigaSalto').hidden = !this.cola; ($('salto') as HTMLInputElement).value = String(this.salto); $('salto').nextElementSibling!.textContent = `ΔE ${this.salto}`
+      $('contaColore').textContent = `${(this.corrente ? conta(this.corrente) : 0).toLocaleString('it')} punti simili in giallo`
+      this.palette()
+    }
+    $('contaScelta').textContent = `scelta: ${nS.toLocaleString('it')} punti`
+    ;($('bRegistra') as HTMLButtonElement).disabled = !nS
+    if (tutto) this.elencoZone()
+  }
+
+  private elencoZone () {
+    const ul = this.$('zone')
+    ul.replaceChildren(...this.zone.map((z) => {
+      const li = document.createElement('li'), b = (t: string, tit: string, f: () => void, on = false) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.title = tit; x.classList.toggle('forte', on); x.addEventListener('click', f); return x }
+      const nome = document.createElement('input'); nome.value = z.nome; nome.title = 'Nome: scrivi e premi Invio'
+      nome.addEventListener('change', () => { const t = nome.value.trim(); if (t) { z.nome = t; this.salvaPresto() } else nome.value = z.nome })
+      const mat = document.createElement('select'); mat.title = 'Materiale'; mat.replaceChildren(...MATERIALI.map((m) => new Option(m, m, false, m === z.materiale)))
+      mat.addEventListener('change', () => { z.materiale = mat.value as Materiale; this.cambiaZone() })
+      const c = document.createElement('i'); c.style.background = `#${COLORE_MATERIALE[z.materiale].toString(16).padStart(6, '0')}`
+      const n = document.createElement('small'); n.textContent = z.n.toLocaleString('it')
+      const tasti = document.createElement('span'); tasti.className = 'tasti'
+      li.append(b(z.spenta ? '○' : '●', 'Colore della zona acceso o spento', () => { z.spenta = !z.spenta; this.cambiaZone() }, !z.spenta), c, nome, n, mat, tasti)
+      n.textContent = `${z.n.toLocaleString('it')} tri`
+      tasti.append(b('⊕', 'Unisci: premi qui, poi sullo stesso pulsante di un\'altra zona', () => this.unisci(z), this.daUnire === z.id),
+        b(z.nascosta ? '🚫' : '👁', z.nascosta ? 'Rimetti la zona nel modello' : 'Fa sparire la zona dal modello (per vedere sotto)', () => { z.nascosta = !z.nascosta; this.cambiaZone() }, z.nascosta),
+        b('↩', 'Riprendi nella scelta azzurra (per allargarla o stringerla e registrarla di nuovo)', () => this.riprendi(z)),
+        b('✕', 'Togli la zona', () => { this.zone = this.zone.filter((x) => x !== z); this.cambiaZone() }))
+      return li
+    }))
+    if (!this.zone.length) { const p = document.createElement('li'); p.className = 'tenue'; p.textContent = 'Nessuna zona registrata.'; ul.append(p) }
+  }
+
+  private unisci (z: Zona) {
+    const a = this.zone.find((x) => x.id === this.daUnire)
+    if (!a || a === z) { this.daUnire = a === z ? null : z.id; if (this.daUnire) this.avvisa('Ora premi ⊕ sulla zona da unire a questa.', true); this.pannello(); return }
+    for (let t = 0; t < a.f.length; t++) if (z.f[t]) a.f[t] = 1
+    a.n = conta(a.f); a.facce = impacchetta(a.f); a.passi = a.passi.concat([{ azione: 'unione', con: z.nome }])
+    this.zone = this.zone.filter((x) => x !== z); this.daUnire = null; this.cambiaZone(); this.avvisa(`«${z.nome}» unita a «${a.nome}».`, true)
+  }
+
+  private riprendi (z: Zona) {
+    if (!this.sup || !this.scelta) return
+    this.storia.push(this.scelta.slice()); const p = puntiDa(this.sup, z.f)
+    for (let v = 0; v < p.length; v++) if (p[v]) this.scelta[v] = 1
+    this.passi = z.passi.slice(); (this.$('nomeNuovo') as HTMLInputElement).value = z.nome; (this.$('materialeNuovo') as HTMLSelectElement).value = z.materiale
+    this.zone = this.zone.filter((x) => x !== z); this.ridisegnaScelta(); this.cambiaZone()
+  }
+
+  /** Palette a*b* centrata sul colore scelto (cerchio = raggio), puntini = colori del modello vicini in luminosità. */
+  private palette () {
+    const cv = this.$('palette') as HTMLCanvasElement, lb = this.$('luminosita') as HTMLCanvasElement, s = this.seme!, H = this.scala(), W = cv.width, g = cv.getContext('2d')!, im = g.createImageData(W, W)
+    for (let y = 0; y < W; y += 2) for (let x = 0; x < W; x += 2) {
+      const [r, gg, bb] = labInRgb([s[0], s[1] + (x / W * 2 - 1) * H, s[2] - (y / W * 2 - 1) * H])
+      for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { const o = ((y + dy) * W + x + dx) * 4; im.data[o] = r; im.data[o + 1] = gg; im.data[o + 2] = bb; im.data[o + 3] = 255 }
+    }
+    g.putImageData(im, 0, 0)
+    const L = this.L; if (L) { const k = Math.max(1, Math.floor(L.length / 3 / 4000)), banda = Math.max(this.tol, 6)
+      for (let v = 0; v < L.length / 3; v += k) { if (Math.abs(L[v * 3] - s[0]) > banda) continue; const x = ((L[v * 3 + 1] - s[1]) / H + 1) / 2 * W, y = (1 - (L[v * 3 + 2] - s[2]) / H) / 2 * W; g.fillStyle = L[v * 3] > 55 ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.7)'; g.fillRect(x - 1, y - 1, 2, 2) } }
+    g.lineWidth = 2; g.strokeStyle = '#fff'; g.beginPath(); g.arc(W / 2, W / 2, this.tol / H * W / 2, 0, Math.PI * 2); g.stroke()
+    const h = lb.height, gl = lb.getContext('2d')!
+    for (let y = 0; y < h; y++) { gl.fillStyle = cssLab([100 - y / h * 100, s[1], s[2]]); gl.fillRect(0, y, lb.width, 1) }
+    gl.strokeStyle = '#fff'; gl.lineWidth = 2; const y0 = (100 - (s[0] + this.tol)) / 100 * h, y1 = (100 - (s[0] - this.tol)) / 100 * h; gl.strokeRect(1, y0, lb.width - 2, y1 - y0)
+  }
+}

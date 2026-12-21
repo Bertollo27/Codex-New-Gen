@@ -1,12 +1,13 @@
 // LE AZIONI DEL BANCO (porta unica fra la pagina e il programma): quelle del fascicolo vengono dalla base comune
 // (banco.apri, banco.elenco, banco.catena, banco.leggi, banco.salva, banco.approva, banco.restituisci); qui si aggiungono
-// quelle del ponte col cantiere e lo scheletro ritoccato. Ogni dato in ingresso si controlla prima di toccare il disco.
+// quelle del ponte col cantiere, lo scheletro ritoccato e le zone del colore. Ogni dato in ingresso si controlla prima di toccare il disco.
 import { azioniFascicolo, esegui as eseguiComune, oggetto, testo, type Azioni } from '../../../comune/src/azioni.ts'
 import { formaCodice } from '../../../comune/src/firme.ts'
 import type { Contesto } from '../../../comune/src/fascicolo.ts'
 import { ARCHIVIO } from './archivio.ts'
 import { esporta, importa } from './ponte.ts'
 import { salvaScheletro } from '../scheletro/ritocco.ts'
+import { salvaZoneColore } from '../colore/zone.ts'
 
 const CODICE = formaCodice(ARCHIVIO.prefisso)
 
@@ -14,6 +15,7 @@ export const AZIONI: Azioni = {
   ...azioniFascicolo('banco', ARCHIVIO.prefisso),
   'banco.importa': (ctx, x) => { const d = oggetto(x, 'banco.importa'); return importa(ctx, { codice: testo(d, 'codice', CODICE), json: oggetto(d.json, 'json') }) },
   'banco.esporta': (ctx, x) => esporta(ctx, { codice: testo(oggetto(x, 'banco.esporta'), 'codice', CODICE) }),
+  'banco.colore': (ctx, x) => { const d = oggetto(x, 'banco.colore'); return salvaZoneColore(ctx, { codice: testo(d, 'codice', CODICE), zone: d.zone }) },
   'banco.scheletro': (ctx, x) => { const d = oggetto(x, 'banco.scheletro'); return salvaScheletro(ctx, { codice: testo(d, 'codice', CODICE), scheletro: d.scheletro }) },
 }
 

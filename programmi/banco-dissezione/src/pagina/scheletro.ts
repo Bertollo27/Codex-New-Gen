@@ -27,6 +27,8 @@ export class PannelloScheletro {
   private gesto: { k: string; prima: Xyz } | null = null
   private timer = 0
   private ufficiale = false
+  /** i tasti valgono solo nella fase Punti */
+  attivo = false
   /** la catena è cambiata (dopo un salvataggio o un'approvazione) */
   suCatena: (c: StatoCatena[]) => void = () => {}
   private vista: Vista3d
@@ -43,7 +45,7 @@ export class PannelloScheletro {
     $('bOrigine').addEventListener('click', () => this.allOrigine())
     $('bUfficiale').addEventListener('click', () => void this.approva())
     document.addEventListener('keydown', (e) => {
-      if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
+      if (!this.attivo || /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? '')) return
       if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey) this.alCentro()
       if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.annulla() }
       if (e.key === 'Escape') this.scegli(null)

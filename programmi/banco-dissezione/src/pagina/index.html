@@ -17,19 +17,45 @@
   <aside id="sinistra"><h2>Libreria</h2><ul id="elenco"></ul></aside>
   <main id="vista"><section id="fette" hidden></section></main>
   <aside id="destra">
-    <h2>Scheletro</h2>
-    <div class="comandi">
-      <button id="bScheletro" type="button" disabled title="Foto del modello da 9 angoli, pose riconosciute in ogni foto, punti 3D dall'incrocio delle viste">🎥 Scheletro dalle foto</button>
-      <button id="bPartiQui" type="button" disabled title="Come sopra, ma il davanti è la vista che hai adesso: gira il modello di fronte e premi">📷 Parti da qui</button>
-    </div>
-    <p id="infoScheletro" class="tenue"></p>
-    <div id="puntiScheletro" class="comandi punti"></div>
-    <div id="schedaPunto" hidden>
-      <b id="nomePunto"></b> <small class="tenue">rispetto al punto delle foto · rotella ±1 mm, Maiusc ±1 cm</small>
-      <div id="cursoriPunto"></div>
-      <div class="comandi"><button id="bCentro" type="button" title="Porta il punto al centro del volume nella fetta di traverso all'osso (tasto C)">⊙ Al centro del volume</button><button id="bOrigine" type="button">Torna al punto delle foto</button></div>
-    </div>
-    <div class="comandi"><button id="bUfficiale" type="button" disabled title="Fissa questi punti come scheletro ufficiale del modello: apre il cancello della bambola. Un ritocco lo riporta a bozza.">✓ Scheletro ufficiale</button><small id="statoScheletro" class="tenue"></small></div>
+    <nav id="fasi"><button type="button" data-fase="colore" title="I colori e le zone del modello">0 · Colore</button><button type="button" data-fase="punti" title="Lo scheletro del modello">1 · Punti</button></nav>
+    <section id="faseColore">
+      <p id="infoColore" class="tenue"></p>
+      <h2>Vista</h2>
+      <div id="vistaColore" class="comandi"><button type="button" data-vista="texture">Texture</button><button type="button" data-vista="scura">Argilla scura</button><button type="button" data-vista="terracotta">Terracotta</button></div>
+      <div class="comandi riga"><button id="bConfronto" type="button" title="Confronto con la texture originale: asse da trascinare (a sinistra l'originale) e cerchio sul cursore che mostra l'originale">◐ Originale</button><label id="rigaConfR" class="cursore">◯ <input id="confR" type="range" min="30" max="240" step="10" value="90"></label></div>
+      <div class="comandi riga"><button id="bLente" type="button" title="Lente accanto al cursore">🔍 Lente</button><label id="rigaZoom" class="cursore"><input id="lenteZoom" type="range" min="1.5" max="10" step="0.5" value="3"> <span></span></label></div>
+      <h2>Strumento</h2>
+      <div id="strumentiColore" class="comandi"><button type="button" data-strumento="colore" title="Clic su un punto: prende il suo colore e accende i punti simili">🎯 Colore</button><button type="button" data-strumento="pennello" title="Trascina: aggiunge alla scelta azzurra">🖌 Pennello</button><button type="button" data-strumento="gomma" title="Trascina: toglie dalla scelta azzurra">🧽 Gomma</button></div>
+      <label id="rigaRaggio" class="cursore" hidden>Raggio <input id="raggio" type="range" min="0.2" max="8" step="0.1" value="1.5"> <span></span></label>
+      <div id="sceltaColore" hidden>
+        <div class="comandi riga"><i id="campione" class="campione"></i><small id="contaColore" class="tenue"></small></div>
+        <div class="tavolozza"><canvas id="palette" width="200" height="200" title="Palette centrata sul colore scelto: il cerchio è il raggio, i puntini i colori del modello. Clic = sposta il centro, rotella = allarga o stringi"></canvas><canvas id="luminosita" width="24" height="200" title="Luminosità: la fascia è la parte presa. Clic = cambia la luminosità del centro"></canvas></div>
+        <div class="comandi riga"><button id="bStringi" type="button" title="Stringi il raggio">−</button><label class="cursore">Raggio <input id="tolleranza" type="range" min="0.5" max="40" step="0.25" value="10"> <span></span></label><button id="bAllarga" type="button" title="Allarga il raggio">+</button></div>
+        <div class="comandi riga"><button id="bCola" type="button" title="La scelta si allarga sui vicini finché il colore non salta oltre il salto">💧 Cola</button><label id="rigaSalto" class="cursore">Salto <input id="salto" type="range" min="2" max="60" step="1" value="25"> <span></span></label></div>
+        <div class="comandi"><button id="bAggiungi" type="button" class="forte">+ Aggiungi alla scelta</button><button id="bTogli" type="button">− Togli</button><button id="bSpegni" type="button" title="Spegne il colore scelto (Esc)">✕</button></div>
+      </div>
+      <h2>Scelta</h2>
+      <div class="comandi riga"><small id="contaScelta" class="tenue"></small><button id="bSvuota" type="button">Svuota</button></div>
+      <div class="comandi riga"><input id="nomeNuovo" type="text" placeholder="nome (es. corsetto)"><select id="materialeNuovo" title="Materiale"></select><button id="bRegistra" type="button" disabled>✓ Registra</button></div>
+      <h2>Zone</h2>
+      <ul id="zone"></ul>
+      <label class="tenue piccolo"><input id="zoneTexture" type="checkbox"> zone anche sulla texture</label>
+    </section>
+    <section id="fasePunti" hidden>
+      <h2>Scheletro</h2>
+      <div class="comandi">
+        <button id="bScheletro" type="button" disabled title="Foto del modello da 9 angoli, pose riconosciute in ogni foto, punti 3D dall'incrocio delle viste">🎥 Scheletro dalle foto</button>
+        <button id="bPartiQui" type="button" disabled title="Come sopra, ma il davanti è la vista che hai adesso: gira il modello di fronte e premi">📷 Parti da qui</button>
+      </div>
+      <p id="infoScheletro" class="tenue"></p>
+      <div id="puntiScheletro" class="comandi punti"></div>
+      <div id="schedaPunto" hidden>
+        <b id="nomePunto"></b> <small class="tenue">rispetto al punto delle foto · rotella ±1 mm, Maiusc ±1 cm</small>
+        <div id="cursoriPunto"></div>
+        <div class="comandi"><button id="bCentro" type="button" title="Porta il punto al centro del volume nella fetta di traverso all'osso (tasto C)">⊙ Al centro del volume</button><button id="bOrigine" type="button">Torna al punto delle foto</button></div>
+      </div>
+      <div class="comandi"><button id="bUfficiale" type="button" disabled title="Fissa questi punti come scheletro ufficiale del modello: apre il cancello della bambola. Un ritocco lo riporta a bozza.">✓ Scheletro ufficiale</button><small id="statoScheletro" class="tenue"></small></div>
+    </section>
     <h2>Catena</h2><ol id="catena"></ol>
   </aside>
   <div id="avviso" role="status" hidden></div>
