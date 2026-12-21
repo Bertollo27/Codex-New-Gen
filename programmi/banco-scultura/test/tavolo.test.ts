@@ -123,3 +123,13 @@ test('schede: il tavolo ha un nome, e le schede aperte si ricordano per il pross
   assert.deepEqual(aperti(ctx), { aperti: [a.codice], davanti: a.codice })
   assert.throws(() => esegui(ctx, 'tavolo.nome', { tavolo: 'TAV-xx', nome: 'a' }))
 })
+
+test('le cartelle archiviate nella libreria non compaiono più fra le cartelle di modelli (con le loro sottocartelle)', () => {
+  const ctx = nuovo(), c = studio()
+  mkdirSync(join(c, 'anatomico-maschile', 'vecchio')); writeFileSync(join(c, 'anatomico-maschile', 'vecchio', 'x.glb'), 'x')
+  writeFileSync(join(c, 'anatomico-maschile', '_scheda.json'), JSON.stringify({ commenti: [], archiviato: true }))
+  aggiungiStudio(ctx, c)
+  const g = (esegui(ctx, 'studio.sfoglia') as CartellaStudio[])[0].gruppi.map((x) => x.nome)
+  assert.ok(!g.some((n) => n.startsWith('anatomico-maschile')), g.join(', '))
+  assert.ok(g.includes('anatomico-femminile'))
+})
