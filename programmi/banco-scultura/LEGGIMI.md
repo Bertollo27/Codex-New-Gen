@@ -66,6 +66,7 @@ Per ora lo fa a mano dal pc2; il collegamento diretto è un pezzo futuro.
 | Modelli nuovi (blocco o sfera, simmetrici o liberi) da fondere o tenere separati; «Scolpisci» un modello importato (diventa argilla); «Aggiungi una massa»; pennello visibile in tutta la vista | 0.4.0, prove verdi | `src/laboratorio/modelli.ts`, `src/motore/volume.ts`, `src/motore/griglia.ts`, `schede/tavolo.md` |
 | Libreria dei modelli su D: (originali e studio, per tipo): anteprime, voti, commenti su punti, archivio; versione a livelli dei modelli divisi dal dissettore | 0.5.0, prove verdi | `src/laboratorio/libreria.ts`, `src/pagina/libreria.ts`, `schede/libreria.md` |
 | Bozza sul disco a ogni modifica, Annulla anche dopo un riavvio, avviso fisso «⚠ Non salvato» | 0.5.0, prove verdi | `src/pagina/bozza.ts`, `src/laboratorio/archivio.ts`, `schede/archivio.md` |
+| Aggiornamento all'apertura dall'icona e icona ocra dei banchi (base comune); sul PC serve `%APPDATA%\banco-scultura\aggiornamento.json` = `{ "sorgente": "<copia del repository>", "programma": "programmi/banco-scultura" }` | 0.5.2 | `src/programma/principale.ts`, `costruisci.mjs` |
 | Esportazione per la Bottega (.glb con `_PEZZO`, UV) | da fare (prossimo pezzo) | concordato col thread della Bottega il 21/12 |
 | Porta per il lavoro diretto di Claude (comandi, foto delle finestre) e cassetto degli script Python e Blender | 0.3.0, prove verdi | `src/laboratorio/porta.ts`, `src/laboratorio/script.ts`, `src/programma/lavoro-diretto.ts`, `script/`, `schede/porta.md` |
 | Griglia più fine sul pc2 | più avanti | |
