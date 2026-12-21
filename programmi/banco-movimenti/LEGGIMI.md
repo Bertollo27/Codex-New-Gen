@@ -17,7 +17,7 @@ Segue il metodo **VibeRight** (skill `viberight`): comandamenti, regole e passap
 | Da dove nasce | Nico 21/12/2026 22:02: «credo che il banco sia sprovvisto di un'area dedicata a movimenti ed effetti grafici. Sviluppiamola sempre a partire dalla base comune ma come programma installabile separato. Per il momento me lo programmi solo come visualizzatore dove mi mostri le cose. Riprendi la libreria e l'impostazione "browser" dal banco scultura» |
 | Base comune | `programmi/comune/` (la scrive solo il thread del Banco di Dissezione): errori, risposte, dischi, icona, aggiornamento all'avvio, finestra a schede. Qui si importa e non si copia |
 | Slegato da NG | Vive in `programmi/` ma non importa nulla da NG né NG da lui |
-| Linguaggio e piattaforma | TypeScript; Electron 45 + Node; three 0.181 nella pagina; esbuild; installatore NSIS con electron-builder |
+| Linguaggio e piattaforma | TypeScript; Electron 45 + Node; three 0.182 e three.quarks 0.18 (MIT) nella pagina; esbuild; installatore NSIS con electron-builder |
 | Macchina di collaudo | pc2 (GTX 1060 6 GB, 16 GB RAM, Windows 10) |
 | Obiettivi | clic entro 0,1 s, azioni entro 0,2 s; un set di 4 archetipi da 3 MB si apre in meno di 2 s; righe per file max 400 |
 
@@ -66,4 +66,7 @@ e `%APPDATA%\banco-movimenti\aggiornamento.json` = `{ "sorgente": "<copia del re
 | Fila di lato nelle viste Lato (i modelli non si coprono più); foto della porta disegnata dalla pagina, anche con la finestra coperta (pc2 21/12) | 0.1.1 | `src/pagina/elementi.ts`, `src/programma/lavoro-diretto.ts` |
 | Punti principali dello scheletro accendibili (pulsante «Scheletro» o S): 10 parti riconosciute dal nome dell'osso (MakeHuman, Mixamo, VRM, .L/.R), sinistra azzurro, destra rosso, centro oro (Nico 21/12) | 0.2.0 | `src/pagina/scheletro.ts` |
 | Momenti chiave sulla barra del tempo: appoggio e stacco dei piedi, pose estreme; clic per andarci, [ e ] per il precedente e il seguente (Nico 21/12) | 0.2.0 | `src/pagina/momenti.ts`, `schede/tavolo.md` |
+| Particelle particelle-ng/1 disegnate da three.quarks (MIT): scintille, fumo, faville, polvere magica; ferme in pausa, da capo con ⏮ | 0.3.0, prove verdi | `src/laboratorio/particelle.ts`, `src/pagina/particelle.ts`, `schede/effetti.md` |
+| Mocap .bvh (es. CMU): scheletro coi punti sempre accesi, alto 1,75 m, clip che parte da sola | 0.3.0 | `src/pagina/elementi.ts`, `schede/tavolo.md` |
+| Ricerca degli strumenti per animazioni ed effetti, con le licenze | 21/12 | `schede/strumenti.md` |
 | Creare e modificare movimenti ed effetti | più avanti, prima la demo | |

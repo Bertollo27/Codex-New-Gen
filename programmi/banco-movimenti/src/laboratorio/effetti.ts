@@ -5,9 +5,11 @@
 // Qui solo il controllo del file: il disegno sta nella pagina (src/pagina/effetti.ts).
 import { readFileSync, statSync } from 'node:fs'
 import { ErroreComune } from './errori.ts'
+import * as PA from './particelle.ts'
 
 export const FORMATO = 'effetto-ng/1'
 export const ESTENSIONE = '.effetto.json'
+export const ESTENSIONI = [ESTENSIONE, '.particelle.json'] as const
 export const FORME = ['terra', 'lato'] as const
 export type Forma = typeof FORME[number]
 export const MAX_BYTE = 256 * 1024
@@ -69,12 +71,12 @@ export function controlla (x: unknown): Effetto {
   }
 }
 
-/** Legge e controlla un file .effetto.json. */
-export function leggi (file: string): Effetto {
+/** Legge e controlla un file .effetto.json (shader) o .particelle.json (particelle): lo dice il «formato». */
+export function leggi (file: string): Effetto | PA.Particelle {
   let s: number
   try { s = statSync(file).size } catch { throw new ErroreComune(`L'effetto non c'è: ${file}`, 'MV-0003') }
   if (s > MAX_BYTE) throw sbaglio('file troppo grande (massimo 256 kB)')
   let x: unknown
   try { x = JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) } catch (e) { throw sbaglio(`non si legge: ${(e as Error).message}`) }
-  return controlla(x)
+  return (x as { formato?: unknown })?.formato === PA.FORMATO ? PA.controlla(x) : controlla(x)
 }

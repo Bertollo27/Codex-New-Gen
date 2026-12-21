@@ -1,0 +1,17 @@
+{
+  "formato": "particelle-ng/1",
+  "nome": "Faville del falò",
+  "descrizione": "Faville che salgono da un falò, piccole e lente, ondeggiando: da mettere sopra l'effetto «Fuoco».",
+  "durata": 3,
+  "forma": { "tipo": "cerchio", "raggio": 0.35, "angolo": 0 },
+  "altezza": 0.2,
+  "vita": [1.5, 3],
+  "velocita": [0.5, 1.2],
+  "misura": [0.015, 0.03],
+  "colore": ["#ffcf66", "#ff7a2a"],
+  "emissione": 25,
+  "coloreNelTempo": [[0, "#fff0b0", 1], [0.6, "#ff8a30", 0.9], [1, "#801a00", 0]],
+  "gravita": -0.4,
+  "rumore": 0.8,
+  "fusione": "somma"
+}

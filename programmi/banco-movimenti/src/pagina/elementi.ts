@@ -2,7 +2,10 @@
 // destra. Un unico orologio per tutto il tavolo: le animazioni e gli effetti partono insieme e la barra del tempo li
 // sposta tutti (così due archetipi con la stessa clip si confrontano passo per passo).
 import * as THREE from 'three'
+import { BVHLoader } from 'three/examples/jsm/loaders/BVHLoader.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import type { Particelle } from '../laboratorio/particelle.ts'
+import * as PA from './particelle.ts'
 import * as EF from './effetti.ts'
 import * as MO from './momenti.ts'
 import * as SC from './scheletro.ts'
@@ -20,10 +23,12 @@ export interface Vivo {
   pesoFisso: number                                  // il peso dell'espressione scelta quando non «respira»
   respira: boolean                                   // l'espressione sale e scende col tempo del tavolo
   effetto?: EF.Disegnato
+  particelle?: PA.Disegnate
   info: string
   errore?: string
   scheletro?: SC.Disegno                             // i punti principali (si accendono per tutto il tavolo)
   momenti: MO.Momento[]                              // della clip in corso
+  sempreScheletro?: boolean                          // mocap senza pelle: i punti si vedono sempre
 }
 
 export const CORRETTIVA = /^corr[ _]/i
@@ -40,7 +45,25 @@ function sistemaMateriali (g: THREE.Object3D) {
   })
 }
 
+/** Un .bvh (mocap: solo ossa e movimento, es. CMU): lo scheletro coi punti sempre accesi, alto 1,75 m. */
+function caricaBvh (e: Elemento, testo: string): Vivo {
+  const r = new BVHLoader().parse(testo), radice = r.skeleton.bones[0]
+  const scena = new THREE.Group(); scena.add(radice)
+  scena.updateMatrixWorld(true)
+  const yy = r.skeleton.bones.map((b) => b.getWorldPosition(new THREE.Vector3()).y), alta = Math.max(...yy) - Math.min(...yy)
+  scena.scale.setScalar(alta > 0 ? 1.75 / (alta * 1.08) : 1)     // la testa è un po' sotto la cima del capo
+  const aiuto = new THREE.SkeletonHelper(radice); (aiuto.material as THREE.LineBasicMaterial).depthTest = false; aiuto.renderOrder = 9
+  const g = new THREE.Group(); g.add(scena); g.add(aiuto)
+  r.clip.name ||= 'mocap'
+  const v: Vivo = { e, gruppo: g, clip: [r.clip], mixer: new THREE.AnimationMixer(scena), morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: `mocap .bvh · ${r.skeleton.bones.length} ossa · ${r.clip.duration.toFixed(1)} s`, momenti: [] }
+  const d = SC.disegna(scena, 1.75)
+  if (d.punti.length >= 3) { v.scheletro = d; v.sempreScheletro = true; g.add(d.gruppo); v.info += ` · ${d.punti.length} punti principali` }
+  suona(v, e.clip || r.clip.name)
+  return v
+}
+
 export async function caricaModello (e: Elemento, byte: Uint8Array): Promise<Vivo> {
+  if (e.file.toLowerCase().endsWith('.bvh')) return caricaBvh(e, new TextDecoder().decode(byte))
   const buf = byte.buffer.slice(byte.byteOffset, byte.byteOffset + byte.byteLength) as ArrayBuffer
   const gltf = await new GLTFLoader().parseAsync(e.file.toLowerCase().endsWith('.gltf') ? new TextDecoder().decode(buf) : buf, '')
   const g = new THREE.Group(); g.add(gltf.scene); sistemaMateriali(gltf.scene)
@@ -68,7 +91,11 @@ export async function caricaModello (e: Elemento, byte: Uint8Array): Promise<Viv
   return v
 }
 
-export function caricaEffetto (e: Elemento, x: Effetto): Vivo {
+export function caricaEffetto (e: Elemento, x: Effetto | Particelle): Vivo {
+  if (x.formato === 'particelle-ng/1') {
+    const d = PA.disegna(x)
+    return { e, gruppo: d.gruppo, clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, particelle: d, momenti: [], info: `particelle (three.quarks) · ${x.emissione}/s${x.scoppi.length ? ` · ${x.scoppi.length} scoppi` : ''} · giro ${x.durata} s${x.credito ? ' · ' + x.credito : ''}` }
+  }
   const d = EF.disegna(x)
   return { e, gruppo: d.gruppo, clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, effetto: d, momenti: [], info: `${x.forma === 'terra' ? 'a terra' : 'in piedi'} · ${x.misura[0]}×${x.misura[1]} m · ciclo ${x.ciclo} s${x.credito ? ' · ' + x.credito : ''}` }
 }
@@ -95,6 +122,7 @@ export function durata () {
     if (!v.e.visibile) continue
     if (v.azione) d = Math.max(d, v.azione.getClip().duration)
     if (v.effetto) d = Math.max(d, v.effetto.effetto.ciclo)
+    if (v.particelle) d = Math.max(d, v.particelle.p.durata)
   }
   return d || 2
 }
@@ -134,15 +162,18 @@ export function momentiSulGiro (): { t: number; m: MO.Momento; modello: string }
 }
 
 export function metti (v: Vivo) { vivi.get(v.e.codice)?.gruppo.removeFromParent(); vivi.set(v.e.codice, v); tavolo.add(v.gruppo) }
-export function togli (codice: string) { const v = vivi.get(codice); if (!v) return; v.mixer?.stopAllAction(); v.gruppo.removeFromParent(); vivi.delete(codice) }
+export function togli (codice: string) { const v = vivi.get(codice); if (!v) return; v.mixer?.stopAllAction(); if (v.particelle) PA.togli(v.particelle); v.gruppo.removeFromParent(); vivi.delete(codice) }
 
 /** Un passo dell'orologio: le animazioni seguono il tempo del tavolo, gli effetti pure. */
 export function passo (dt: number) {
-  if (!orologio.pausa) orologio.tempo += dt * orologio.velocita
+  if (!orologio.pausa) { orologio.tempo += dt * orologio.velocita; PA.motore.update(dt * orologio.velocita) }
   for (const v of vivi.values()) {
     if (v.mixer) v.mixer.setTime(orologio.tempo)
-    if (v.scheletro) { v.scheletro.gruppo.visible = vedi.scheletro && v.e.visibile; if (v.scheletro.gruppo.visible) v.scheletro.aggiorna() }
+    if (v.scheletro) { v.scheletro.gruppo.visible = (vedi.scheletro || !!v.sempreScheletro) && v.e.visibile; if (v.scheletro.gruppo.visible) v.scheletro.aggiorna() }
     if (v.effetto) EF.aggiorna(v.effetto, orologio.tempo, cam)
     if (v.e.espressione) esprimi(v, v.e.espressione, v.respira ? 0.5 - 0.5 * Math.cos(orologio.tempo * Math.PI) : v.pesoFisso)   // sale in 1 s, scende in 1 s
   }
 }
+
+/** Da capo: tempo a zero e particelle ripartite. */
+export function daCapo () { orologio.tempo = 0; for (const v of vivi.values()) if (v.particelle) PA.daCapo(v.particelle) }

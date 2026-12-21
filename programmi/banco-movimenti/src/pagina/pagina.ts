@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { avvisa, azione, chiama, esc, TAVOLO } from './chiamate.ts'
 import * as EL from './elementi.ts'
 import type { Effetto, Elemento, Tavolo } from './forme.ts'
+import type { Particelle } from '../laboratorio/particelle.ts'
 import * as LIB from './libreria.ts'
 import { aOgniFotogramma, inquadra as inquadraVista, rend, scena, cam } from './vista.ts'
 
@@ -39,7 +40,7 @@ async function rileggi () {
 }
 
 async function carica (e: Elemento) {
-  const r = await chiama(() => window.movimenti.azione<{ tipo: string; byte?: Uint8Array; effetto?: Effetto }>('tavolo.file', { tavolo: TAVOLO, elemento: e.codice }))
+  const r = await chiama(() => window.movimenti.azione<{ tipo: string; byte?: Uint8Array; effetto?: Effetto | Particelle }>('tavolo.file', { tavolo: TAVOLO, elemento: e.codice }))
   const vuoto = (errore: string): EL.Vivo => ({ e, gruppo: new THREE.Group(), clip: [], morph: [], nomiMorph: [], pesoFisso: 1, respira: true, info: '', errore, momenti: [] })
   if (!r) { EL.metti(vuoto('Il file non si legge (vedi l\'avviso)')); return }
   try {
@@ -63,18 +64,18 @@ function disegnaLista () {
   if (!tav) return
   lista.innerHTML = tav.elementi.map((e) => {
     const v = EL.vivi.get(e.codice)
-    const clip = v?.clip.length ? `<label>Animazione <select data-clip><option value="">riposo</option>${v.clip.map((c) => `<option ${c.name === e.clip ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''
+    const clip = v?.clip.length ? `<label>Animazione <select data-clip><option value="">riposo</option>${v.clip.map((c) => `<option ${c.name === (e.clip || (v.sempreScheletro ? v.clip[0]?.name : '')) ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : ''
     const esp = v?.nomiMorph.length ? `<label>Espressione <select data-esp><option value="">nessuna</option>${v.nomiMorph.map((n) => `<option ${n === e.espressione ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label ${e.espressione ? '' : 'hidden'} title="«Respira»: sale e scende ogni 2 secondi col tempo del tavolo; tolto, resta al peso del cursore"><input type="checkbox" data-respira ${v.respira ? 'checked' : ''}> respira <input type="range" min="0" max="1" step="0.01" value="${v.pesoFisso}" data-peso ${v.respira ? 'disabled' : ''}></label>` : ''
     const par = v?.effetto ? Object.entries(v.effetto.effetto.parametri).map(([k, p]) => `<label title="${esc(k)}">${esc(p.nome ?? k)} <input type="range" min="${p.min}" max="${p.max}" step="${(p.max - p.min) / 100}" value="${v.effetto!.materiale.uniforms[k].value}" data-par="${esc(k)}"></label>`).join('') : ''
     return `<li data-c="${e.codice}" class="${e.visibile ? '' : 'spento'}">
       <div class="testa"><input type="checkbox" data-vis ${e.visibile ? 'checked' : ''} title="Mostra o nascondi"><span class="nome" title="${esc(e.file)}">${esc(e.nome)}</span><button type="button" data-togli title="Togli dal tavolo (il file resta dov'è)">✕</button></div>
-      <div class="tipo">${e.tipo === 'effetto' ? 'effetto grafico' : 'modello'} · ${esc(e.codice)}</div>
+      <div class="tipo">${v?.particelle ? 'particelle' : e.tipo === 'effetto' ? 'effetto grafico' : e.file.toLowerCase().endsWith('.bvh') ? 'mocap' : 'modello'} · ${esc(e.codice)}</div>
       ${e.nota ? `<p class="nota">${esc(e.nota)}</p>` : ''}
       ${v?.errore ? `<div class="errore">${esc(v.errore)}</div>` : ''}
       ${clip}${esp}${par}
       ${v?.info ? `<div class="info">${esc(v.info)}</div>` : ''}
-      ${v?.effetto?.effetto.descrizione ? `<div class="info">${esc(v.effetto.effetto.descrizione)}</div>` : ''}
+      ${(v?.effetto?.effetto.descrizione ?? v?.particelle?.p.descrizione) ? `<div class="info">${esc(v?.effetto?.effetto.descrizione ?? v?.particelle?.p.descrizione ?? '')}</div>` : ''}
     </li>`
   }).join('')
 }
@@ -112,7 +113,7 @@ clipTutti.addEventListener('change', async () => {
 const fmt = (s: number) => s.toFixed(2).replace('.', ',') + ' s'
 function suona (si: boolean) { EL.orologio.pausa = !si; bSuona.textContent = si ? '⏸' : '▶' }
 bSuona.addEventListener('click', () => suona(EL.orologio.pausa))
-$('#bInizio').addEventListener('click', () => { EL.orologio.tempo = 0 })
+$('#bInizio').addEventListener('click', () => EL.daCapo())
 $('#bIndietro').addEventListener('click', () => { suona(false); EL.orologio.tempo = Math.max(0, EL.orologio.tempo - 1 / 30) })
 $('#bAvanti').addEventListener('click', () => { suona(false); EL.orologio.tempo += 1 / 30 })
 velSel.addEventListener('change', async () => { EL.orologio.velocita = Number(velSel.value); await azione('tavolo.velocita', { tavolo: TAVOLO, velocita: EL.orologio.velocita }) })

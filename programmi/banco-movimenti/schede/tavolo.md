@@ -33,3 +33,9 @@ Richiesta di Nico del 21/12: un visualizzatore dove Claude gli mostra movimenti 
 ## Errori
 
 MV-0002 tavolo · MV-0003 elemento o file · MV-0005 libreria.
+
+## Mocap .bvh (0.3.0)
+
+Un `.bvh` (solo ossa e movimento, come le registrazioni CMU) entra sul tavolo come modello: niente pelle, quindi lo
+scheletro e i punti principali si vedono sempre, anche con «Scheletro» spento. Si porta a 1,75 m d'altezza (i file
+mocap sono in centimetri o pollici) e la sua clip parte da sola.
