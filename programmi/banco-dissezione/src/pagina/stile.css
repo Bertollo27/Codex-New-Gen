@@ -19,9 +19,12 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 #attesa { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); background: var(--pannello); border: 1px solid var(--oro); padding: 6px 12px; border-radius: 8px }
 #avviso.info { background: #1f2b22; border-color: var(--verde) }
 .comandi { display: flex; flex-wrap: wrap; gap: 6px } #infoScheletro { font-size: 12px; margin: 6px 0 10px }
+<<<<<<< HEAD
 #puntiScheletro button { padding: 3px 7px; font-size: 12px } #puntiScheletro button.scelto { border-color: var(--oro); background: #3a3426 }
 #schedaPunto { margin: 8px 0; padding: 8px; border: 1px solid var(--linea); border-radius: 8px } #cursoriPunto label { display: grid; grid-template-columns: 60px minmax(0, 1fr) 50px; gap: 6px; align-items: center; font-size: 12px; margin: 4px 0 }
 #statoScheletro { align-self: center } #bUfficiale:not(:disabled) { border-color: var(--oro) }
 #fette { position: absolute; left: 10px; bottom: 10px; background: rgba(21,23,28,.92); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px }
 .fette-testa { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 4px } .fette-testa input { width: 90px; vertical-align: middle }
 .fette-viste { display: flex; gap: 6px } .fette-viste figure { margin: 0; text-align: center; font-size: 11px; color: var(--tenue) } .fette-viste canvas { width: 180px; height: 180px; display: block; border-radius: 4px; cursor: grab }
+=======
+>>>>>>> origin/main

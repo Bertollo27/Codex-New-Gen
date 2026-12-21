@@ -4,7 +4,7 @@
   "gruppo": "3D e animazioni",
   "necessita": "facoltativo",
   "consegna": "dentro",
-  "versione": "0.3.0",
+  "versione": "0.4.1",
   "peso_mb": 5300,
   "licenza": { "nome": "codice di NG; modelli Apache-2.0", "url": "https://huggingface.co/google/owlv2-base-patch16-ensemble", "ridistribuibile": true, "credito": "OWLv2 (Google, Apache-2.0), Segment Anything (Meta, Apache-2.0), PyTorch (BSD-3-Clause), Transformers (Hugging Face, Apache-2.0)" },
   "fonte": "programmi/riconoscitore-zone",

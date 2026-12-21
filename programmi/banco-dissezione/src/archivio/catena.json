@@ -6,7 +6,11 @@
   },
   "voci": {
     "scheletro_foto": { "nome": "Foto e scheletro", "dopo": [], "versione": "1" },
+<<<<<<< HEAD
     "scheletro": { "nome": "Scheletro ritoccato", "dopo": ["scheletro_foto"], "versione": "1" },
+=======
+    "scheletro": { "nome": "Scheletro ritoccato", "dopo": [] },
+>>>>>>> origin/main
     "pattern": { "nome": "Pattern", "dopo": [] },
     "margini": { "nome": "Margini", "dopo": ["pattern"] },
     "zone": { "nome": "Pelle e vestito", "dopo": [] },

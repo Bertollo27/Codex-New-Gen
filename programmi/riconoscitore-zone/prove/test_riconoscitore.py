@@ -46,6 +46,15 @@ class MotoreFinto:
             out.append((parole.index('a dress'), 0.30, [w * 0.55, 0, w, w / 2]))
         return [o for o in out if o[1] >= soglia]
 
+    def ritaglia_punti(self, im, punti):
+        # tre proposte per punto: tutta la metà sinistra (iou 0,9), tutta l'immagine (0,9), un pixel (0,5)
+        k = len(punti)
+        M = np.zeros((k, 3, im.height, im.width), bool)
+        M[:, 0, :, : im.width // 2] = True
+        M[:, 1] = True
+        M[:, 2, 0, 0] = True
+        return M, np.tile([0.9, 0.9, 0.5], (k, 1))
+
     def ritaglia(self, im, riquadri):
         out = []
         for x0, y0, x1, y1 in riquadri:
@@ -155,6 +164,33 @@ class Prove(unittest.TestCase):
         V = lavoro.vicini3(a, b, 3)
         self.assertEqual(sorted(V[1][V[1] >= 0].tolist()), [0, 2])
 
+    def test_completa(self):
+        prepara(self.tmp, 'mod')  # foto in _zone/mod: facce 1 alto-sx, 2 alto-dx, 3 basso-sx, 4 basso-dx, 5 mai vista
+        lav = os.path.join(self.tmp, '_completa', 'mod-123')
+        os.makedirs(lav)
+        np.array([1, 0, 0, 0, 0], np.uint8).tofile(os.path.join(lav, 'campione.bin'))  # campione = faccia 1
+        json.dump({'tipo': 'completa', 'formato': 'completa/1', 'chiave': 'mod', 'nfacce': 5, 'campione': 1,
+                   'foto': '_zone/mod'}, open(os.path.join(lav, 'info.json'), 'w'))
+        ric = Riconoscitore(motore=MotoreFinto())
+        self.assertIn(lav, trova_lavori(self.tmp))
+        self.assertFalse(ric.gia_fatto(lav))
+        ric.fai(lav)
+        cop = np.fromfile(os.path.join(lav, 'copertura.bin'), np.uint8).tolist()
+        # vince la metà sinistra (campione dentro, meno «altro» dell'immagine intera): facce 1 e 3 al 100%
+        self.assertEqual(cop, [100, 0, 100, 0, 255])
+        self.assertTrue(ric.gia_fatto(lav))
+        f = json.load(open(os.path.join(lav, 'fatto.json')))
+        self.assertEqual((f['formato'], f['coperte_60'], f['coperte_60_campione'], f['nuove_60']), ('completa/1', 2, 1, 1))
+
+    def test_completa_errore_scrive_fatto(self):
+        lav = os.path.join(self.tmp, '_completa', 'x-1')
+        os.makedirs(lav)
+        json.dump({'tipo': 'completa', 'nfacce': 5, 'foto': '_zone/manca'}, open(os.path.join(lav, 'info.json'), 'w'))
+        np.zeros(5, np.uint8).tofile(os.path.join(lav, 'campione.bin'))
+        with self.assertRaises(Exception):
+            Riconoscitore(motore=MotoreFinto()).fai(lav)
+        self.assertIn('errore', json.load(open(os.path.join(lav, 'fatto.json'))))
+
     def test_spalla_nuda_ritirata(self):
         d, voci = lavoro.leggi_famiglie(FAM)
         self.assertNotIn('ZON-0004', [v['codice'] for v in voci])
@@ -193,7 +229,7 @@ class Prove(unittest.TestCase):
         ric = Riconoscitore(motore=m)
         self.assertEqual(len(ric.serie(self.tmp)), 2)
         while not ric.coda.empty():
-            c, _f = ric.coda.get()
+            _p, _n, c, _f = ric.coda.get()
             ric.fai(c)
             ric.in_coda.discard(c)
         self.assertEqual(ric.serie(self.tmp), [])

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:">
+  <title>Bottega di pittura</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header>
+    <b>Bottega di pittura</b>
+    <button id="bAggiungi" type="button" title="Entra solo uno stile con la decisione di Nico">Aggiungi da una cartella…</button>
+    <button id="bInArrivo" type="button">Apri la cartella «In arrivo»</button>
+  </header>
+  <aside id="sinistra">
+    <h2>In bottega</h2><ul id="stili"></ul>
+    <h2>In arrivo dai laboratori</h2><ul id="arrivo"></ul>
+  </aside>
+  <main id="scheda"><p class="tenue">Scegli uno stile a sinistra.</p></main>
+  <div id="avviso" role="status" hidden></div>
+  <div id="attesa" hidden>Un momento…</div>
+  <script type="module" src="pagina.js"></script>
+</body>
+</html>

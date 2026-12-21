@@ -31,6 +31,7 @@ export async function leggiModello (nome: string, byte: Uint8Array): Promise<Mod
   })
   return { oggetto: o, scala, triangoli, box: new THREE.Box3().setFromObject(o) }
 }
+<<<<<<< HEAD
 
 /** Tutti i triangoli del modello in coordinate del file (9 numeri per triangolo): per le sezioni e i calcoli. */
 export function triangoliMondo (oggetto: THREE.Object3D): Float32Array {
@@ -48,3 +49,5 @@ export function triangoliMondo (oggetto: THREE.Object3D): Float32Array {
   for (const p of pezzi) { fuori.set(p, o); o += p.length }
   return fuori
 }
+=======
+>>>>>>> origin/main

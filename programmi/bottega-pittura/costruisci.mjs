@@ -1,0 +1,11 @@
+// Costruisce il programma in dist/: processo principale (ESM), ponte (CommonJS, come vuole il sandbox di Electron) e
+// pagina (un solo file). Nessuna rete: tutto viene da node_modules con versioni fissate.
+import { build } from 'esbuild'
+import { cpSync, mkdirSync, rmSync } from 'node:fs'
+
+rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/pagina', { recursive: true })
+const comune = { bundle: true, sourcemap: true, logLevel: 'warning', legalComments: 'linked' }
+await build({ ...comune, entryPoints: ['src/programma/principale.ts'], outfile: 'dist/principale.js', platform: 'node', format: 'esm', target: 'node22', external: ['electron'] })
+await build({ ...comune, entryPoints: ['src/programma/ponte.ts'], outfile: 'dist/ponte.cjs', platform: 'node', format: 'cjs', target: 'node22', external: ['electron'] })
+await build({ ...comune, entryPoints: ['src/pagina/pagina.ts'], outfile: 'dist/pagina/pagina.js', platform: 'browser', format: 'esm', target: 'chrome130' })
+for (const f of ['index.html', 'stile.css']) cpSync(`src/pagina/${f}`, `dist/pagina/${f}`)
