@@ -24,6 +24,7 @@ main { grid-area: vista; position: relative; overflow: hidden } main canvas { di
 #statoScheletro { align-self: center } #bUfficiale:not(:disabled) { border-color: var(--oro) }
 #fette { position: absolute; left: 10px; bottom: 10px; background: rgba(21,23,28,.92); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 8px }
 .fette-testa { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 4px } .fette-testa input { width: 90px; vertical-align: middle }
+.fette-testa button.prendi { padding: 2px 8px; font-size: 12px } #fette.prendi canvas { cursor: crosshair }
 .fette-viste { display: flex; gap: 6px } .fette-viste figure { margin: 0; text-align: center; font-size: 11px; color: var(--tenue) } .fette-viste canvas { width: 180px; height: 180px; display: block; border-radius: 4px; cursor: grab }
 #fasi { display: flex; gap: 4px; margin-bottom: 6px } #fasi button { flex: 1 } #fasi button.forte, button.forte { border-color: var(--oro); background: #3a3426 }
 .riga { align-items: center; margin: 4px 0 } .cursore { display: flex; align-items: center; gap: 6px; font-size: 12px; flex: 1; min-width: 0 } .cursore input { flex: 1; min-width: 0 } .cursore span { min-width: 48px; text-align: right }

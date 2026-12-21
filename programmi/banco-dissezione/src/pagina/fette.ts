@@ -1,9 +1,11 @@
 // LE FETTE (cantiere: Nico 19/12 15:22-17:16, 20/12 22:00): tre sezioni del modello attraverso il punto scelto, come in
 // una TAC (di traverso all'osso, sagittale, frontale), interno pieno, punto al centro. Il punto si trascina dentro la
 // fetta con la SENSIBILITÀ scelta (0,1-1, di base 0,5): Maiusc = 1:1, Alt = un quarto. Rotella = zoom 16/24/36 cm.
+// «✂ Prendi» (Nico 21/12 00:59): il clic su una linea della fetta prende quello strato intero (src/colore/fetta.ts).
 // Qui solo disegno e gesti: le sezioni le calcola src/scheletro/sezioni.ts.
 import { anelli, pianiFette, taglia, triangoliVicini, type NomePiano } from '../scheletro/sezioni.ts'
 import type { Xyz } from '../scheletro/forme.ts'
+import type { Piano } from '../colore/fetta.ts'
 
 const ZOOM = [0.08, 0.12, 0.18]
 const PIANI: [NomePiano, string][] = [['trasversale', 'Trasversale'], ['sagittale', 'Sagittale'], ['frontale', 'Frontale']]
@@ -19,15 +21,20 @@ export class Fette {
   private stato: { c: Xyz; asse: Xyz; altri: [string, Xyz][] } | null = null
   /** il punto trascinato: nuova posizione e se il gesto è finito */
   suSposta: (xyz: Xyz, fine: boolean) => void = () => {}
+  /** «✂ Prendi»: il piano della fetta, il clic nel piano (metri) e quanto si può mancare la linea */
+  suPrendi: (piano: Piano, clic: [number, number], tol: number, nome: NomePiano) => void = () => {}
+  private prendi = false
   private triangoli: () => Float32Array
   private radice: HTMLElement
 
   constructor (radice: HTMLElement, triangoli: () => Float32Array) {
     this.radice = radice; this.triangoli = triangoli
-    radice.innerHTML = `<div class="fette-testa"><b>Fette</b><label title="Quanto si muove il punto rispetto al mouse (Maiusc = 1:1, Alt = un quarto)">🖱 <input type="range" min="0.1" max="1" step="0.05"><span></span></label></div><div class="fette-viste"></div>`
+    radice.innerHTML = `<div class="fette-testa"><b>Fette</b><label title="Quanto si muove il punto rispetto al mouse (Maiusc = 1:1, Alt = un quarto)">🖱 <input type="range" min="0.1" max="1" step="0.05"><span></span></label><button type="button" class="prendi" title="Clic su una linea della fetta: prende quello strato intero (lo segue di fetta in fetta) e lo porta nella scelta azzurra della fase Colore">✂ Prendi</button></div><div class="fette-viste"></div>`
     const sl = radice.querySelector('input')!, et = radice.querySelector('label span')!
     sl.value = String(this.sens); et.textContent = Math.round(this.sens * 100) + '%'
     sl.addEventListener('input', () => { this.sens = Number(sl.value); et.textContent = Math.round(this.sens * 100) + '%'; localStorage.setItem(CHIAVE_SENS, String(this.sens)) })
+    const bp = radice.querySelector<HTMLButtonElement>('button.prendi')!
+    bp.addEventListener('click', () => { this.prendi = !this.prendi; bp.classList.toggle('forte', this.prendi); radice.classList.toggle('prendi', this.prendi) })
     const viste = radice.querySelector('.fette-viste')!
     this.tele = Object.fromEntries(PIANI.map(([k, nome]) => {
       const f = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption')
@@ -38,7 +45,15 @@ export class Fette {
 
   private gesti (c: HTMLCanvasElement, k: NomePiano) {
     let g: { x: number; y: number; inizio: Xyz } | null = null
-    c.addEventListener('pointerdown', (e) => { if (!this.stato) return; e.preventDefault(); c.setPointerCapture(e.pointerId); g = { x: e.clientX, y: e.clientY, inizio: [...this.stato.c] } })
+    c.addEventListener('pointerdown', (e) => {
+      if (!this.stato) return; e.preventDefault()
+      if (this.prendi) {   // in modo «Prendi» il clic non sposta il punto
+        const P = pianiFette(this.stato.asse)[k], r = c.getBoundingClientRect(), sc = r.width / (2 * this.mezzo)
+        this.suPrendi({ o: [...this.stato.c], n: P.n, u: P.u, v: P.v }, [(e.clientX - r.left - r.width / 2) / sc, -(e.clientY - r.top - r.height / 2) / sc], 8 / sc, k)
+        return
+      }
+      c.setPointerCapture(e.pointerId); g = { x: e.clientX, y: e.clientY, inizio: [...this.stato.c] }
+    })
     const muovi = (e: PointerEvent, fine: boolean) => {
       if (!g || !this.stato) return
       const P = pianiFette(this.stato.asse)[k], r = c.getBoundingClientRect(), sc = r.width / (2 * this.mezzo)

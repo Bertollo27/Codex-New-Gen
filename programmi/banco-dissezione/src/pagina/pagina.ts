@@ -6,6 +6,7 @@ import { daFoto } from '../scheletro/partenza.ts'
 import type { PatternSalvati, PiegheSalvate, ZoneColore } from '../colore/forme.ts'
 import { PannelloColore } from './colore.ts'
 import { Fette } from './fette.ts'
+import { prendiDallaFetta } from '../colore/fetta.ts'
 import { PannelloPattern } from './pattern.ts'
 import { PannelloScheletro } from './scheletro.ts'
 import { StratiColore } from './vista-colore.ts'
@@ -70,7 +71,7 @@ async function mostra (f: () => Promise<Risposta<ModelloAperto | null>>) {
   const cosa = [m.giaDentro ? 'Era già nella libreria: il file che hai scelto è rimasto dov\'era' : '', m.importate.length ? `Analisi del cantiere entrate: ${m.importate.join(', ')}` : '']
   if (cosa.some(Boolean)) avvisa(cosa.filter(Boolean).join(' · '), true)
   disegnaCatena(m.catena); void disegnaElenco()
-apriFase(fase)
+  void apriFase(fase)
 }
 
 const pannello = new PannelloScheletro(vista, fette, chiama, $)
@@ -81,14 +82,33 @@ colore.margini.suCatena = pannello.suCatena
 const pattern = new PannelloPattern(colore, strati, vista, chiama, $, avvisa)
 pattern.suCatena = pannello.suCatena
 
-function apriFase (f: Fase) {
+/** Un lavoro lungo della pagina col segno d'attesa (la prima volta i colori di un modello grande chiedono secondi). */
+async function conAttesa<T> (testo: string, f: () => T): Promise<T> {
+  $('attesa').textContent = testo; $('attesa').hidden = false; await new Promise((r) => setTimeout(r, 30))
+  try { return f() } finally { $('attesa').hidden = true }
+}
+
+async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f)
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
   $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'
-  if (f === 'colore') { pannello.scegli(null); colore.entra() } else { colore.esci(); pannello.scegli(null) }
+  if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
 }
-for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.addEventListener('click', () => apriFase(b.dataset.fase as Fase))
+for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.addEventListener('click', () => void apriFase(b.dataset.fase as Fase))
+
+// ✂ PRENDI DALLA FETTA: lo strato cliccato nella fetta, seguito di fetta in fetta, va nella scelta azzurra del Colore
+fette.suPrendi = async (piano, clic, tol, nome) => {
+  const r = await conAttesa('Seguo lo strato di fetta in fetta…', () => {
+    const s = colore.prepara(); if (!s) return null
+    const t0 = performance.now(), p = prendiDallaFetta(s, piano, clic, tol); console.info(`Dalla fetta: ${Math.round(performance.now() - t0)} ms`); return p
+  })
+  if (!r) { avvisa('Nessuna linea del modello sotto il clic: clicca proprio sulla linea della fetta.'); return }
+  const punto = pannello.nomeScelto
+  await apriFase('colore')
+  colore.aggiungiAScelta(r.facce, { azione: 'fetta', piano: nome, punto, triangoli: r.n, su_cm: r.su.cm, giu_cm: r.giu.cm })
+  avvisa(`Dalla fetta: ${r.n.toLocaleString('it')} triangoli nella scelta azzurra (${r.su.cm.toLocaleString('it')} cm da un lato: ${r.su.fine}; ${r.giu.cm.toLocaleString('it')} cm dall'altro: ${r.giu.fine}). Ritocca e «✓ Registra».`, true)
+}
 
 /** Le zone del colore del modello (rilette dal fascicolo), poi la fase aperta. */
 async function rileggiColore (c: StatoCatena[]) {
@@ -100,7 +120,7 @@ async function rileggiColore (c: StatoCatena[]) {
   const g = codice && c.find((x) => x.voce === 'pieghe')?.stato === 'fatto' ? await chiama(() => window.banco.azione<{ dati: PiegheSalvate }>('banco.leggi', { codice, voce: 'pieghe' })) : null
   if (codice !== aperto) return
   pattern.carica(p?.dati ?? null); colore.carica(codice, z?.dati ?? null, g?.dati ?? null)
-  if (fase === 'colore') { $('attesa').textContent = 'Leggo i colori del modello…'; $('attesa').hidden = false; await new Promise((r) => setTimeout(r, 30)); try { colore.entra() } finally { $('attesa').hidden = true } }
+  if (fase === 'colore') await conAttesa('Leggo i colori del modello…', () => colore.entra())
 }
 
 /**

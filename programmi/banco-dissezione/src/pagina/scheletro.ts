@@ -58,6 +58,8 @@ export class PannelloScheletro {
     this.ridisegna()
   }
 
+  /** il nome del punto scelto (per i passi delle zone) */
+  get nomeScelto () { return this.scelto }
   private get punto () { return this.sk && this.scelto ? this.sk.punti[this.scelto] : null }
 
   scegli (k: string | null) { this.scelto = k && this.sk?.punti[k] ? k : null; this.ridisegna() }
