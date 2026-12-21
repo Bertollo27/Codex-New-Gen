@@ -11,7 +11,8 @@ Risposta nella stessa cartella:
 
 Metodo: 8 foto del SOLO gruppo (0-315°, elevazione 10°), inquadrato su di lui. In ogni foto OWLv2 cerca tutti i tipi di
 scansione/pezzi.json; vota il tipo del riquadro col punteggio più alto fra quelli che coprono almeno metà dei pixel del
-gruppo. Sicurezza = voti / foto che vedono il gruppo; non_so se nessun tipo arriva a 0,4. Il nome dato nel Banco non
+gruppo. Sicurezza = voti / foto che vedono il gruppo; non_so se il primo tipo non arriva a 0,4 di sicurezza o a 0,15
+di punteggio medio OWL (corona di Ivorae: «spallaccio» 0,5 ma punteggio 0,114, 21/12). Il nome dato nel Banco non
 entra nel riconoscimento. Colori: trama sotto il centro di ogni triangolo (senza luce), pesati per area, raggruppati in
 CIELAB (k-medie, 4 gruppi, uniti sotto ΔE 12, tolti sotto il 5%).
 """
@@ -28,6 +29,7 @@ FORMATO = 'gruppo/1'
 SOGLIA = 0.08
 COPRE = 0.5
 SICURO = 0.4
+PUNTEGGIO_SICURO = 0.15
 
 
 def leggi_info(cartella):
@@ -151,7 +153,7 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
     ordine = [i for i in np.argsort(-sic, kind='stable') if voti[i] > 0][:3]
     proposta = [{'tipo': tipi[i], 'sicurezza': round(float(sic[i]), 3), 'punteggio': round(float(np.mean(punti[i])), 3)} for i in ordine]
     doc = {'formato': 'gruppo-proposta/1', 'nome': info.get('nome'), 'facce_gruppo': int(ids.size), 'viste': viste,
-           'tipi': proposta, 'non_so': not proposta or proposta[0]['sicurezza'] < SICURO, 'colori': colori(m, ids),
+           'tipi': proposta, 'non_so': not proposta or proposta[0]['sicurezza'] < SICURO or proposta[0]['punteggio'] < PUNTEGGIO_SICURO, 'colori': colori(m, ids),
            'programma': programma}
     uscita = os.path.join(cartella, f'{info["chiave"]}.gruppo.json')
     with open(uscita + '.tmp', 'w', encoding='utf-8') as f:

@@ -72,7 +72,7 @@ Il Banco scrive `<…>\_gruppo\<chiave>-<millisecondi>\` con `gruppo.bin` (un by
 ultimo `info.json` `{tipo:'gruppo', formato:'gruppo/1', chiave, modello, nfacce, nome}`. Il riconoscitore fotografa SOLO
 il gruppo da 8 direzioni (elevazione 10°), OWLv2 cerca tutti i tipi di `scansione/pezzi.json` e in ogni foto vota il
 tipo del riquadro migliore fra quelli che coprono almeno metà del gruppo. Risposta `<chiave>.gruppo.json`
-(gruppo-proposta/1: `tipi` i primi 3 con sicurezza = voti/foto e punteggio medio, `non_so` sotto 0,4, `colori` dalla
+(gruppo-proposta/1: `tipi` i primi 3 con sicurezza = voti/foto e punteggio medio, `non_so` sotto 0,4 di sicurezza o 0,15 di punteggio, `colori` dalla
 trama in CIELAB, al massimo 4 con la quota) e per ultimo `fatto.json`. Il nome dato nel Banco non entra nel
 riconoscimento. In coda dopo «scansione» e prima di «zone». Proposta sempre da rivedere (`gruppo.py`).
 
