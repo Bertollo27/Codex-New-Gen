@@ -342,9 +342,11 @@ async function rileggiScheletro (c: StatoCatena[], senzaRitocchi = false) {
 
 function descriviScheletro (sk: ScheletroFoto, nota = '') {
   const pt = Object.entries(sk.punti), segnati = pt.filter(([, p]) => p.segnato).length
-  if (segnati) { $('infoScheletro').textContent = `${segnati} punti segnati a mano, ${pt.length - segnati} stimati dalla bambola, davanti a ${sk.base}°.${nota}`; return }
+  // lo scheletro rimesso da una copia (es. Vulkaros 22/12) non sa da che angolo è stato fotografato: niente «undefined°»
+  const davanti = typeof sk.base === 'number' ? `, davanti a ${sk.base}°` : ''
+  if (segnati) { $('infoScheletro').textContent = `${segnati} punti segnati a mano, ${pt.length - segnati} stimati dalla bambola${davanti}.${nota}`; return }
   const peggio = pt.reduce((a, b) => (b[1].scarto_cm > a[1].scarto_cm ? b : a), pt[0])
-  $('infoScheletro').textContent = `${pt.length} punti, davanti a ${sk.base}°. Scarto più grande: ${peggio[0].replace('_D', ' dx').replace('_S', ' sx')} ${peggio[1].scarto_cm.toLocaleString('it')} cm.${nota}`
+  $('infoScheletro').textContent = `${pt.length} punti${davanti}. Scarto più grande: ${peggio[0].replace('_D', ' dx').replace('_S', ' sx')} ${peggio[1].scarto_cm.toLocaleString('it')} cm.${nota}`
 }
 
 async function scheletroFoto (base?: number) {
