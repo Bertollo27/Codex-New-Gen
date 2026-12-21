@@ -26,4 +26,7 @@ export interface PortaBanco {
   scheletroFoto(codice: string, base?: number): Promise<Risposta<{ scheletro: ScheletroFoto; voce: VoceSalvata; catena: StatoCatena[] }>>
   /** pelle e vestito dal riconoscitore a zone: «avvia» fa le foto che mancano e chiede il lavoro; senza, guarda solo se ha risposto */
   pelleVestito(codice: string, avvia: boolean): Promise<Risposta<StatoRic>>
+  /** 🧠 Completa: il campione (un byte per triangolo, base64) al riconoscitore; poi l'esito, copertura null finché lavora */
+  completa(codice: string, campione: string): Promise<Risposta<{ lavoro: string; campione: number }>>
+  esitoCompleta(codice: string, lavoro: string): Promise<Risposta<{ copertura: string | null }>>
 }

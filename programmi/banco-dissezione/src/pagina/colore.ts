@@ -38,6 +38,8 @@ export class PannelloColore {
   private codice: string | null = null
   private zone: Zona[] = []
   private applicate = new Set<string>()
+  /** le famiglie dei pattern per punto (dal pannello dei pattern), o null */
+  private fam: Uint8Array | null = null
   private scelta: Uint8Array | null = null
   private corrente: Uint8Array | null = null
   private seme: Lab | null = null
@@ -196,7 +198,13 @@ export class PannelloColore {
   }
 
   /** Le famiglie dei pattern sono cambiate: i margini si rifanno (e si ridisegnano se accesi). */
-  famiglie (fam: Uint8Array | null) { this.margini.famiglie(fam, this.sup, this.L); this.disegnaMargini() }
+  famiglie (fam: Uint8Array | null) { this.fam = fam; this.margini.famiglie(fam, this.sup, this.L); this.disegnaMargini() }
+
+  /** Per 🧠 Completa: la superficie, le famiglie dei pattern (per punto) e i triangoli della scelta azzurra. */
+  perCompleta () {
+    if (!this.sup || !this.scelta) return null
+    return { s: this.sup, fam: this.fam, scelta: facceDa(this.sup, this.scelta) }
+  }
 
   private disegnaMargini () {
     const s = this.sup, M = this.margini.M
