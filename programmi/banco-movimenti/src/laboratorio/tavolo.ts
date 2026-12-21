@@ -12,7 +12,7 @@ import { ErroreComune } from './errori.ts'
 
 export const CODICE_TAVOLO = /^TAV-\d{4}$/
 export const CODICE_ELEMENTO = /^ELM-\d{4}$/
-export const MODELLI = ['.glb', '.gltf', '.vrm'] as const
+export const MODELLI = ['.glb', '.gltf', '.vrm', '.bvh'] as const
 export const MASSIMO = 300 * 1024 * 1024          // 300 MB per file: oltre, la finestra soffre
 
 export type Tipo = 'modello' | 'effetto'
@@ -95,16 +95,16 @@ export function cartellino (ctx: Contesto, tav: unknown, x: unknown): Tavolo {
 
 export const tipoDi = (f: string): Tipo | undefined => {
   const l = f.toLowerCase()
-  if (l.endsWith(E.ESTENSIONE)) return 'effetto'
+  if (E.ESTENSIONI.some((x) => l.endsWith(x))) return 'effetto'
   return (MODELLI as readonly string[]).includes(extname(l)) ? 'modello' : undefined
 }
-const nomeDa = (f: string) => basename(f).replace(/\.effetto\.json$/i, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')
+const nomeDa = (f: string) => basename(f).replace(/\.(effetto|particelle)\.json$/i, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')
 
 /** Mette sul tavolo un modello (.glb .gltf .vrm) o un effetto (.effetto.json). */
 export function metti (ctx: Contesto, tav: unknown, file: unknown, opz: { nome?: unknown; clip?: unknown; nota?: unknown } = {}): Elemento {
   if (typeof file !== 'string' || !isAbsolute(file) || file.length > 1000) throw new ErroreComune('Serve il percorso assoluto del file', 'MV-0003')
   const f = normalize(file), tipo = tipoDi(f)
-  if (!tipo) throw new ErroreComune(`Il banco apre solo ${MODELLI.join(', ')} e ${E.ESTENSIONE}: ${basename(f)}`, 'MV-0003')
+  if (!tipo) throw new ErroreComune(`Il banco apre solo ${MODELLI.join(', ')}, ${E.ESTENSIONI.join(' e ')}: ${basename(f)}`, 'MV-0003')
   if (!existsSync(f)) throw new ErroreComune(`Il file non c'è: ${f}`, 'MV-0003')
   if (statSync(f).size > MASSIMO) throw new ErroreComune(`Il file è troppo grande (oltre 300 MB): ${basename(f)}`, 'MV-0003')
   if (tipo === 'effetto') E.leggi(f)                      // un effetto rotto non entra sul tavolo
@@ -143,7 +143,7 @@ export function velocita (ctx: Contesto, tav: unknown, v: unknown): Tavolo {
 }
 
 /** I byte di un elemento, per la pagina (che non tocca mai il disco). Un effetto arriva già controllato. */
-export function file (ctx: Contesto, tav: unknown, cod: unknown): { tipo: Tipo; byte?: Uint8Array; effetto?: E.Effetto } {
+export function file (ctx: Contesto, tav: unknown, cod: unknown): { tipo: Tipo; byte?: Uint8Array; effetto?: ReturnType<typeof E.leggi> } {
   const e = elemento(leggi(ctx, tav), cod)
   if (!existsSync(e.file)) throw new ErroreComune(`Il file non c'è più: ${e.file}`, 'MV-0003')
   if (e.tipo === 'effetto') return { tipo: 'effetto', effetto: E.leggi(e.file) }

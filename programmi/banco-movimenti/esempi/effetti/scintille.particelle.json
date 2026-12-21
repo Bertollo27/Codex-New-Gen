@@ -1,0 +1,18 @@
+{
+  "formato": "particelle-ng/1",
+  "nome": "Scintille",
+  "descrizione": "Scintille che saltano da un colpo di spada o da un'incudine: uno scoppio all'inizio del giro, poi poche faville; cadono per la gravità.",
+  "durata": 1.5,
+  "forma": { "tipo": "cono", "raggio": 0.05, "angolo": 40 },
+  "altezza": 1,
+  "vita": [0.4, 0.9],
+  "velocita": [2, 4.5],
+  "misura": [0.02, 0.04],
+  "colore": ["#ffd27a", "#ff9a3c"],
+  "emissione": 8,
+  "scoppi": [{ "t": 0, "quante": 60 }],
+  "coloreNelTempo": [[0, "#fff3c4", 1], [0.5, "#ffb347", 1], [1, "#c4320a", 0]],
+  "misuraNelTempo": [[0, 1], [1, 0.3]],
+  "gravita": 6,
+  "fusione": "somma"
+}

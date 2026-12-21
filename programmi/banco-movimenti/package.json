@@ -1,6 +1,6 @@
 {
   "name": "banco-movimenti",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Banco dei movimenti: mostra a Nico animazioni dei corpi, espressioni ed effetti grafici, in tavoli a schede. Programma a sé per Windows.",
   "type": "module",
@@ -16,11 +16,13 @@
   },
   "devDependencies": {
     "@types/node": "22.19.3",
-    "@types/three": "0.181.0",
+    "@types/three": "^0.182.0",
     "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
-    "three": "0.181.2",
+    "quarks.core": "^0.18.0",
+    "three": "^0.182.0",
+    "three.quarks": "^0.18.0",
     "typescript": "5.9.3"
   },
   "main": "dist/principale.js",

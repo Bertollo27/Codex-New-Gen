@@ -1,0 +1,19 @@
+{
+  "formato": "particelle-ng/1",
+  "nome": "Polvere magica",
+  "descrizione": "Lucine azzurre e viola che salgono a spirale da un cerchio a terra: incantesimo in carica, portale, benedizione.",
+  "durata": 2,
+  "forma": { "tipo": "cerchio", "raggio": 0.8, "angolo": 0 },
+  "altezza": 0.05,
+  "vita": [1, 2],
+  "velocita": [0.6, 1.4],
+  "misura": [0.03, 0.06],
+  "colore": ["#7fd4ff", "#b07bff"],
+  "emissione": 60,
+  "scoppi": [{ "t": 0, "quante": 40 }],
+  "coloreNelTempo": [[0, "#ffffff", 0], [0.2, "#9fe0ff", 1], [1, "#6a3cff", 0]],
+  "misuraNelTempo": [[0, 0.5], [0.3, 1.2], [1, 0.2]],
+  "gravita": -0.8,
+  "rumore": 1.2,
+  "fusione": "somma"
+}

@@ -1,0 +1,18 @@
+{
+  "formato": "particelle-ng/1",
+  "nome": "Fumo",
+  "descrizione": "Fumo di un fuoco o di un incendio: sbuffi grigi che salgono lenti, si allargano e svaniscono, mossi dal rumore.",
+  "durata": 4,
+  "forma": { "tipo": "cerchio", "raggio": 0.3, "angolo": 0 },
+  "altezza": 0.3,
+  "vita": [2.5, 4],
+  "velocita": [0.3, 0.6],
+  "misura": [0.4, 0.7],
+  "colore": ["#5a5a5a", "#7a7a72"],
+  "emissione": 14,
+  "coloreNelTempo": [[0, "#6b6b66", 0], [0.15, "#6b6b66", 0.5], [1, "#9a9a94", 0]],
+  "misuraNelTempo": [[0, 0.6], [1, 2.6]],
+  "gravita": -0.15,
+  "rumore": 0.4,
+  "fusione": "normale"
+}

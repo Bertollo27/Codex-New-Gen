@@ -37,7 +37,7 @@ ipcMain.handle('movimenti:azione', (_e, nome: unknown, d: unknown) => rispondi((
 }, INTERNO))
 
 ipcMain.handle('movimenti:scegli-file', async (_e, tavolo: unknown) => {
-  const r = await dialog.showOpenDialog(schede!.w as unknown as BrowserWindow, { title: 'Metti sul tavolo modelli o effetti', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Modelli ed effetti', extensions: ['glb', 'gltf', 'vrm', 'json'] }] })
+  const r = await dialog.showOpenDialog(schede!.w as unknown as BrowserWindow, { title: 'Metti sul tavolo modelli o effetti', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Modelli ed effetti', extensions: ['glb', 'gltf', 'vrm', 'bvh', 'json'] }] })
   if (r.canceled || !r.filePaths.length) return { ok: true, valore: [] }
   return rispondi(() => r.filePaths.map((f) => T.metti(ctx, tavolo, f)), INTERNO)
 })
