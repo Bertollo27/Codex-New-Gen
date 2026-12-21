@@ -92,7 +92,7 @@ main canvas{display:block;width:100%;height:100%;touch-action:none}
 #tavolo li.scultura{border-style:dashed}
 #tavolo label{display:flex;gap:6px;align-items:center;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tavolo small{display:block;color:var(--tenue)}
-#tavolo .r,#cStudio .r{display:flex;gap:4px;margin-top:4px}
+#tavolo .r,#cStudio .r,#cLibreria .r{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #tavolo button[aria-pressed=true]{border-color:var(--oro);color:var(--oro)}
 #cStudio{margin-top:10px}
@@ -107,3 +107,35 @@ button.piccolo,#tavolo .r button{min-height:26px;padding:2px 8px;font-size:13px}
 #fNuovo{display:grid;gap:6px;margin:6px 0}#fNuovo label{display:grid;gap:2px;font-size:13px;color:var(--tenue)}
 #fNuovo input,#fNuovo select{background:#2a2f39;color:var(--testo);border:1px solid var(--linea);border-radius:6px;padding:4px 6px;font:inherit}
 #suggerimento{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(29,32,39,.95);border:1px solid var(--linea);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--tenue);pointer-events:none}
+
+/* ---------- la libreria dei modelli e la scheda */
+#cLibreria .r input[type=search] { flex: 1; min-width: 0 }
+#libreria details > summary { margin-top: 4px }
+#libreria details > summary small { color: #8a8f99; text-transform: none }
+#libreria .voce { display: flex; align-items: center; gap: 4px; margin: 1px 0 1px 10px }
+#libreria .voce .nome { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#libreria .voce .meta { flex: none; color: #d6a64a; font-size: 11px }
+#libreria .voce.archiviato .nome { opacity: .55; font-style: italic }
+#anteprima { position: fixed; z-index: 50; width: 240px; background: #1d2027; border: 1px solid #3a3f4a; border-radius: 8px; padding: 6px; box-shadow: 0 6px 24px #0008; pointer-events: none; display: flex; flex-direction: column; gap: 2px }
+#anteprima[hidden] { display: none }
+#anteprima img { width: 228px; height: 228px; border-radius: 4px; object-fit: contain; background: #15171c }
+#anteprima .vuota { height: 120px; display: grid; place-items: center; text-align: center; color: #8a8f99; font-size: 12px; padding: 8px }
+#anteprima small { color: #8a8f99 }
+#scheda { border-top: 1px solid #2c3039; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-height: 45vh; overflow: auto }
+#scheda[hidden] { display: none }
+#scheda .testa { display: flex; justify-content: space-between; align-items: center; color: #d6a64a }
+#scheda .riga { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+#scheda .stella { padding: 0 3px; min-width: 0; background: none; border: none; color: #4a4f5a; font-size: 18px; line-height: 1 }
+#scheda .stelle.piccole .stella { font-size: 14px }
+#scheda .stella[aria-pressed=true] { color: #d6a64a }
+#scheda .commenti { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px }
+#scheda .commenti li { background: #20232b; border-radius: 6px; padding: 4px 6px; position: relative; padding-right: 24px }
+#scheda .commenti li small { display: block; color: #8a8f99 }
+#scheda .commenti .v { color: #d6a64a }
+#scheda .commenti .togli { position: absolute; right: 2px; top: 2px }
+#scheda textarea { width: 100%; box-sizing: border-box; resize: vertical }
+#tavolo .livelli{margin-top:4px;font-size:13px}
+#tavolo .livello{display:block;margin-left:6px}
+#tavolo .gruppo-livelli details{margin-left:14px}
+#nonSalvato{margin-left:auto;padding:3px 10px;border-radius:6px;background:#5a3a14;color:#ffd08a;font-size:13px;white-space:nowrap}
+#nonSalvato[hidden]{display:none}

@@ -20,6 +20,7 @@ export const CODICI_SCULTURA = {
   'BS-0014': 'Script sconosciuto, descritto male o con argomenti non validi',
   'BS-0015': 'Manca il programma (Python o Blender) che serve allo script',
   'BS-0016': 'Argilla da modello importato (volume) mancante, non valida o non ancora usabile qui',
+  'BS-0017': 'Libreria dei modelli: non impostata, cartella fuori dalla libreria, scheda o anteprima non valida',
 } as const
 
 export type CodiceScultura = keyof typeof CODICI_SCULTURA

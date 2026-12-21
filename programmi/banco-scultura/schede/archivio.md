@@ -9,3 +9,11 @@
 | Errori | BS-0001 … BS-0009; BC-0001 (dato non valido), BC-0009 (azione sconosciuta) della base comune |
 | Prove | `test/archivio.test.ts` (7) + le prove della base comune |
 | Limiti noti | la chat si riscrive intera a ogni messaggio (va bene fino a qualche migliaio di messaggi) |
+
+## Bozza: il lavoro non salvato non si perde (0.5.0)
+
+Come nel Banco di dissezione: ogni modifica non ancora salvata come versione va sul disco entro un secondo e mezzo in
+`sculture/SCU-…/bozza.json` (versione di partenza, ricetta, ritocchi e lo storico delle ultime 20 situazioni). Alla
+riapertura della scultura il lavoro riprende da lì; Ctrl+Z / «Annulla» torna indietro un passo alla volta anche dopo un
+riavvio. «Salva versione» la trasforma in versione (resta `bozza.salvata.json`); lasciare le modifiche la mette da parte
+(`bozza.scartata.json`). In alto l'avviso fisso «⚠ Non salvato» dice l'ora dell'ultima copia sul disco.

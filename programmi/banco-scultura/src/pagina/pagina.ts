@@ -12,6 +12,8 @@ import { collegaChat, disegnaChat, disegnaSegni, parlaDi } from './chat.ts'
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import { colora } from './vista.ts'
+import { sfogliaLibreria } from './libreria.ts'
+import { annullaPasso, riprendi, scarta } from './bozza.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, ricordaScultura, sculturaDelTavolo } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
@@ -56,6 +58,7 @@ let confermaT = 0
 function lasciaModifiche () { if (!S.modificata || Date.now() - confermaT < 4000) return true; confermaT = Date.now(); avvisa('Hai modifiche non salvate: clicca di nuovo per lasciarle, oppure «Salva versione».', true); return false }
 $('#versioni').addEventListener('click', (e) => {
   const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-i]'); if (!li || !lasciaModifiche()) return
+  if (S.modificata) void scarta()
   apriVersione(Number(li.dataset.i)); dopoApertura()
 })
 function dopoApertura () { if (S.scelta && !S.ric.masse.some((m) => m.id === S.scelta) && !S.ric.base.some((m) => m.id === S.scelta)) S.scelta = null; elencoMasse(); elencoVersioni(); schedaMassa() }
@@ -67,7 +70,12 @@ async function apri (codice: string, n?: number) {
   if (cambia) await ricordaScultura(codice)
   let i = n == null || n < 0 ? -1 : r.versioni.findIndex((v) => v.n === n)
   if (i < 0) i = n == null && !cambia && !S.modificata ? Math.min(S.att, r.versioni.length - 1) : r.versioni.map((v) => !v.annullata).lastIndexOf(true)
-  if (cambia || n != null || !S.modificata) { apriVersione(i); dopoApertura() } else elencoVersioni()
+  if (cambia || n != null || !S.modificata) {
+    apriVersione(i)
+    // lavoro non salvato di una volta precedente (chiusura improvvisa, o scultura lasciata con modifiche): riprende da lì
+    if (n == null || n < 0) { const b = await riprendi(); if (b) { void ricalcola(); avvisa(`Ripreso il lavoro non salvato del ${ora(b.quando)}: «Salva versione» per tenerlo, Annulla per tornare indietro`) } }
+    dopoApertura()
+  } else elencoVersioni()
   disegnaChat(); disegnaSegni(); elencoSculture()
 }
 function elencoSculture () {
@@ -99,7 +107,8 @@ $('#confronta').addEventListener('change', () => void aggiornaFantasma())
 
 function annulla () {
   const v = S.versioni[S.att]
-  if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
+  if (annullaPasso()) { void ricalcola(); dopoApertura(); avvisa(S.modificata ? 'Annullata l\'ultima modifica' : `Tornato alla versione v${v.n}`); return }
+  if (S.tratti.length > v.tratti.length) { S.tratti.pop(); void ricalcola(); avvisa('Tolto l\'ultimo ritocco') } else if (S.modificata) { void scarta(); apriVersione(S.att); dopoApertura(); avvisa(`Tornato alla versione v${v.n}`) } else avvisa('Niente da annullare in questa versione: scegli una versione precedente nell\'elenco.')
 }
 $('#annulla').addEventListener('click', annulla)
 
@@ -140,7 +149,7 @@ void (async () => {
   usa('scegli')
   S.sculture = (await azione<Scultura[]>('scultura.elenco')) ?? []
   if (!S.sculture.length) { const s = await chiama(() => window.scultura.esempio()); if (s) S.sculture = [s] }
-  await avviaTavolo()
+  await sfogliaLibreria(); await avviaTavolo()
   const sua = sculturaDelTavolo()
   const c = sua && S.sculture.some((s) => s.codice === sua) ? sua : S.sculture[S.sculture.length - 1]?.codice
   if (c) await apri(c, -1)

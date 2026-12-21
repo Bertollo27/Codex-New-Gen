@@ -8,6 +8,7 @@ import { ErroreComune } from './errori.ts'
 import { rispondi } from './regole.ts'
 import * as T from './tavolo.ts'
 import * as M from './modelli.ts'
+import * as L from './libreria.ts'
 import { grigliaPer } from '../motore/griglia.ts'
 
 const codice = (d: Dati) => testo(d, 'codice', A.CODICE_SCULTURA)
@@ -42,6 +43,14 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
     if (!AUTORI.includes(da)) throw new ErroreComune('Autore non valido', 'BC-0001')
     return A.salvaVersione(ctx, codice(d), { da, nota: typeof d.nota === 'string' ? d.nota : '', ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti) })
   },
+  'scultura.bozza': (ctx, x) => A.bozza(ctx, codice(oggetto(x, 'scultura.bozza'))),
+  'scultura.salvaBozza': (ctx, x) => {
+    const d = oggetto(x, 'scultura.salvaBozza')
+    if (!Array.isArray(d.storico) || d.storico.length > 200) throw new ErroreComune('Storico non valido', 'BC-0001')
+    const storico = d.storico.slice(-A.STORICO).map((p) => { const q = oggetto(p, 'storico'); return { ricetta: K.ricetta(q.ricetta), nTratti: intero({ n: (q.nTratti as number) + 1 }, 'n') - 1 } })
+    return A.salvaBozza(ctx, codice(d), { base: intero(d, 'base'), ricetta: K.ricetta(d.ricetta), tratti: K.tratti(d.tratti), storico })
+  },
+  'scultura.scartaBozza': (ctx, x) => A.scartaBozza(ctx, codice(oggetto(x, 'scultura.scartaBozza'))),
   'scultura.annullaVersione': (ctx, x) => { const d = oggetto(x, 'scultura.annullaVersione'); return A.annullaVersione(ctx, codice(d), intero(d, 'n')) },
   /** Nico scrive: il messaggio si salva e le regole dello scultore rispondono subito (proposta o passaggio a Claude). */
   'scultura.scrivi': (ctx, x) => {
@@ -94,6 +103,20 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
   'tavolo.cambia': (ctx, x) => { const d = oggetto(x, 'tavolo.cambia'); return T.cambia(ctx, d.tavolo, d.codice, d) },
   'tavolo.togli': (ctx, x) => { const d = oggetto(x, 'tavolo.togli'); return T.togli(ctx, d.tavolo, d.codice) },
   'tavolo.sposta': (ctx, x) => { const d = oggetto(x, 'tavolo.sposta'); return T.sposta(ctx, d.tavolo, d.codice, d.verso) },
+  // ---------- la libreria dei modelli (originali nostri, studio esterni)
+  'libreria.sfoglia': (ctx, x) => L.sfoglia(ctx, x == null ? 'originali' : oggetto(x, 'libreria.sfoglia').parte),
+  'libreria.scheda': (ctx, x) => L.leggiScheda(ctx, oggetto(x, 'libreria.scheda').cartella),
+  'libreria.commenta': (ctx, x) => { const d = oggetto(x, 'libreria.commenta'); return L.commenta(ctx, d.cartella, d) },
+  'libreria.togliCommento': (ctx, x) => { const d = oggetto(x, 'libreria.togliCommento'); return L.togliCommento(ctx, d.cartella, d.id) },
+  'libreria.vota': (ctx, x) => { const d = oggetto(x, 'libreria.vota'); return L.vota(ctx, d.cartella, d.voto) },
+  'libreria.archivia': (ctx, x) => { const d = oggetto(x, 'libreria.archivia'); return L.archivia(ctx, d.cartella, d.archiviato) },
+  'libreria.anteprima': (ctx, x) => L.leggiAnteprima(ctx, oggetto(x, 'libreria.anteprima').cartella),
+  'libreria.salvaAnteprima': (ctx, x) => { const d = oggetto(x, 'libreria.salvaAnteprima'); return L.salvaAnteprima(ctx, d.cartella, d.byte) },
+  'libreria.file': (ctx, x) => L.file(ctx, oggetto(x, 'libreria.file').cartella),
+  'libreria.metti': (ctx, x) => {
+    const d = oggetto(x, 'libreria.metti'), ff = L.percorsi(ctx, d.cartella)
+    return T.metti(ctx, d.tavolo, ff, String(d.cartella).split('/').pop(), d.cartella as string)
+  },
   'studio.cartelle': (ctx) => T.cartelleStudio(ctx),
   'studio.sfoglia': (ctx) => T.sfoglia(ctx),
   'studio.togli': (ctx, x) => T.togliStudio(ctx, oggetto(x, 'studio.togli').cartella),
