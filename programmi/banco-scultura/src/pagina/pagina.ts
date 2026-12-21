@@ -15,8 +15,9 @@ import * as THREE from 'three'
 import { busto, colora } from './vista.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
-import { annullaPasso, collegaPassi, ripetiPasso, riprendi, scarta } from './bozza.ts'
-import { annullaModello, collegaGesti, nonSalvati, ripetiModello, togliGesto, ultimoFuModello } from './maglia.ts'
+import { annullaPasso, bozzaDaScrivere, collegaPassi, ripetiPasso, riprendi, salvaBozzaOra, scarta } from './bozza.ts'
+import { registraLavoroNonSalvato } from '../../../comune/src/pagina/chiusura.ts'
+import { annullaModello, collegaGesti, nonSalvati, ripetiModello, salva as salvaRitocco, togliGesto, ultimoFuModello } from './maglia.ts'
 import { collegaCronologia, nuovaAzione, prossimaDaRipetere, segnaAnnullata, segnaRifatta, ultimaFatta } from './cronologia.ts'
 import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, modelliTavolo, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
@@ -158,8 +159,11 @@ addEventListener('keydown', (e) => {
 })
 
 // ---------- chiudere la scheda con lavoro non salvato: il programma chiede prima (beforeunload)
-// la bozza della scultura è già sul disco (bozza.json): chiede solo se un ritocco sta ancora per essere scritto
-addEventListener('beforeunload', (e) => { if (nonSalvati().length) e.preventDefault() })
+// avviso di chiusura della base comune (Nico 22/12): il conto di quello che non è ancora sul disco, con «Salva tutti»
+registraLavoroNonSalvato({
+  conto: () => [...nonSalvati().map((c) => `ritocco di ${modelliTavolo().find((m) => m.codice === c)?.nome ?? c}`), ...(bozzaDaScrivere() ? ['modifiche della scultura (bozza)'] : [])],
+  salvaTutto: async () => { await Promise.all(nonSalvati().map((c) => salvaRitocco(c))); await salvaBozzaOra() },
+})
 
 // ---------- la porta di Claude: quando Claude cambia qualcosa da fuori, la finestra si rilegge; per le foto si gira
 window.scultura.suEvento(async (x) => {
