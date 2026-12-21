@@ -52,6 +52,19 @@ con iou > 0,6 che massimizza campione − 0,5·altro. Risponde nella stessa cart
 foto in cui il triangolo visto cade nella cosa, 255 = mai visto) e per ultimo `fatto.json` (con `errore` se qualcosa
 va storto). Passa davanti ai lavori «zone»: il Banco aspetta al massimo 5 minuti. Le isole le fa il Banco.
 
+## Lavoro «scansione/1» (dal Banco, all'apertura del modello)
+
+Il Banco scrive `<…>\_scansione\<chiave>-<millisecondi>\info.json`
+`{tipo:'scansione', formato:'scansione/1', chiave, modello:<percorso del .glb o .gltf>, nfacce}` e chiama `POST /lavoro`.
+Il riconoscitore legge il modello da sé (`scansione/gltf.py`, triangoli nell'ordine del Banco; .fbx e .obj → errore),
+lo taglia nelle 7 zone di `scansione/segmenti.json` e fa 8 foto per zona sulla scheda video (`scansione/foto.py`,
+moderngl: colore con trama e luce morbida + foto a numeri di triangolo). Per ogni foto OWLv2 cerca solo i pezzi ammessi
+nella zona (`scansione/pezzi.json`, 17 tipi), SAM li ritaglia, vince la maschera più piccola; ogni triangolo visto vota
+il tipo della maggioranza dei suoi pixel, la pelle conta anche a parte. Poi 3 giri di maggioranza sui lati (solo sotto
+il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lab, sicurezza, zona,
+conta, firma) e per ultimo `fatto.json` (con `errore` se qualcosa va storto). Metodo dello studio dei pezzi (21/12).
+In coda dopo «completa» e prima di «zone». `anteprime_scansione: true` in impostazioni.json salva le foto.
+
 ## Installare e aggiornare (pc del master, Windows)
 
 Dalla cartella del Codex, in PowerShell:
@@ -87,7 +100,7 @@ A mano, dalla cartella `programma` con `..\venv\Scripts\python.exe -m riconoscit
 
 ## Prove
 
-`python -m unittest discover -s programmi/riconoscitore-zone/prove` (motore finto, niente modelli né scheda video).
+`python -m unittest discover -s programmi/riconoscitore-zone/prove` (motore finto, niente modelli; le prove della scansione fotografano con moderngl e si saltano senza OpenGL).
 
 ## Provato (20/12/2026, GTX 1060 6 GB)
 

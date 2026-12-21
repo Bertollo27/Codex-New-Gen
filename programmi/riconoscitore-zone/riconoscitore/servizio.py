@@ -18,7 +18,7 @@ import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import CODICE, VERSIONE, banco, completa, lavoro
+from . import CODICE, VERSIONE, banco, completa, lavoro, scansione
 from .motore import Motore, memoria_esaurita
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -55,22 +55,24 @@ def registro(r):
 
 
 def tipo_di(cartella):
-    """«zone» (foto da riconoscere) o «completa» (campione da completare con SAM): lo dice info.json."""
+    """«zone» (foto da riconoscere), «completa» (campione da completare con SAM) o «scansione» (modello da scansionare a
+    pezzi): lo dice info.json."""
     try:
         with open(os.path.join(cartella, 'info.json'), encoding='utf-8') as f:
-            return 'completa' if json.load(f).get('tipo') == 'completa' else 'zone'
+            t = json.load(f).get('tipo')
+        return t if t in ('completa', 'scansione') else 'zone'
     except (OSError, ValueError):
         return 'zone'
 
 
 def trova_lavori(cartella):
     """Tutte le cartelle di lavoro sotto `cartella` (o lei stessa, se è un lavoro): <…>/_zone/<chiave>/ e
-    <…>/_completa/<chiave>-<n>/."""
+    <…>/_completa/<chiave>-<n>/ e <…>/_scansione/<chiave>-<n>/."""
     if os.path.exists(os.path.join(cartella, 'info.json')):
         return [cartella]
     out = []
     for d, sotto, _file in os.walk(cartella):
-        if os.path.basename(d) in ('_zone', '_completa'):
+        if os.path.basename(d) in ('_zone', '_completa', '_scansione'):
             out += [os.path.join(d, s) for s in sorted(sotto) if os.path.exists(os.path.join(d, s, 'info.json'))]
             sotto[:] = []
         else:
@@ -109,16 +111,16 @@ class Riconoscitore:
         if not forza and self.gia_fatto(cartella):
             return False
         self.in_coda.add(cartella)
-        # «completa» passa davanti: il Banco aspetta la risposta al massimo 5 minuti
+        # «completa» passa davanti (il Banco aspetta la risposta al massimo 5 minuti), poi «scansione», poi le zone
         self.contatore += 1
-        self.coda.put((0 if tipo_di(cartella) == 'completa' else 1, self.contatore, cartella, forza))
+        self.coda.put(({'completa': 0, 'scansione': 1}.get(tipo_di(cartella), 2), self.contatore, cartella, forza))
         return True
 
     def serie(self, cartella, forza=False):
         return [c for c in trova_lavori(cartella) if self.metti(c, forza)]
 
     def gia_fatto(self, cartella):
-        if tipo_di(cartella) == 'completa':
+        if tipo_di(cartella) in ('completa', 'scansione'):
             return os.path.exists(os.path.join(cartella, 'fatto.json'))
         try:
             lav = lavoro.leggi_lavoro(cartella)
@@ -128,29 +130,43 @@ class Riconoscitore:
             return False
 
     # ---- un lavoro
-    def completa(self, cartella):
-        self.log.info(f'completa {os.path.basename(cartella)}')
+    def con_risposta(self, cartella, formato, fai):
+        """Lavori a cui il Banco aspetta fatto.json: se la memoria video finisce si rifà sul processore, e anche un errore
+        finisce in fatto.json, invece di far aspettare il Banco per niente."""
         self.motore.carica()
         try:
             try:
-                f = completa.esegui(cartella, self.motore, self.log.info)
+                return fai()
             except Exception as e:  # noqa: BLE001
                 if not memoria_esaurita(e) or self.motore.dispositivo == 'cpu':
                     raise
                 self.log.info('memoria video finita: rifaccio sul processore')
                 self.motore.carica('cpu')
-                f = completa.esegui(cartella, self.motore, self.log.info)
+                return fai()
         except Exception as e:
-            # il Banco aspetta fatto.json: anche un errore glielo dice, invece di farlo aspettare 5 minuti per niente
             with open(os.path.join(cartella, 'fatto.json'), 'w', encoding='utf-8') as fh:
-                json.dump({'formato': completa.FORMATO, 'errore': str(e)}, fh, ensure_ascii=False)
+                json.dump({'formato': formato, 'errore': str(e)}, fh, ensure_ascii=False)
             raise
+
+    def scansione(self, cartella):
+        self.log.info(f'scansione {os.path.basename(cartella)}')
+        prog = {'codice': CODICE, 'versione': VERSIONE}
+        f = self.con_risposta(cartella, scansione.FORMATO,
+                              lambda: scansione.esegui(cartella, self.motore, prog, self.log.info, anteprime=self.imp.get('anteprime_scansione', False)))
+        return {'scansione': os.path.basename(cartella), 'secondi': f['secondi'], 'conta': f['conta']}
+
+    def completa(self, cartella):
+        self.log.info(f'completa {os.path.basename(cartella)}')
+        f = self.con_risposta(cartella, completa.FORMATO, lambda: completa.esegui(cartella, self.motore, self.log.info))
         self.log.info(f'fatto completa in {f["secondi"]} s: campione {f["campione"]}, coperte ≥60% {f["coperte_60"]}')
         return {'completa': os.path.basename(cartella), 'secondi': f['secondi'], 'coperte_60': f['coperte_60']}
 
     def fai(self, cartella):
-        if tipo_di(cartella) == 'completa':
+        t = tipo_di(cartella)
+        if t == 'completa':
             return self.completa(cartella)
+        if t == 'scansione':
+            return self.scansione(cartella)
         lav = lavoro.leggi_lavoro(cartella)
         self.log.info(f'lavoro {lav["chiave"]}: {len(lav["viste"])} viste, {lav["nfacce"]} triangoli')
         imp = lavoro.impronta(lav, self.fam_doc['versione'], VERSIONE)

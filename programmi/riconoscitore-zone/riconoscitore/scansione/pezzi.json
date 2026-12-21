@@ -1,0 +1,124 @@
+{
+ "spiegazione": "Tipi di pezzo che il riconoscitore dei pezzi cerca, con le parole inglesi per OWLv2 (più parole = sinonimi dello stesso tipo). Solo per lo studio delle superfici: niente di questo entra nei pezzi di NG. «pelle» (parole validate del riconoscitore di zone) serve solo a scartare: Nico 21/12 04:32, un «guanto» di Vulkaros aveva preso braccia nude. 21/12 06:40: aggiunti veste (Ivorae: l'abito lungo finiva in «mantello»), scudo e arma (Bryvora: scudo letto spallaccio, spada letta guanto); l'arma resta da confermare a mano nel Banco.",
+ "pezzi": [
+  {
+   "tipo": "spallaccio",
+   "parole": [
+    "a shoulder pad",
+    "a pauldron"
+   ]
+  },
+  {
+   "tipo": "stivale",
+   "parole": [
+    "a boot"
+   ]
+  },
+  {
+   "tipo": "guanto",
+   "parole": [
+    "a gauntlet",
+    "an armored hand"
+   ]
+  },
+  {
+   "tipo": "bracciale",
+   "parole": [
+    "a bracer"
+   ]
+  },
+  {
+   "tipo": "elmo",
+   "parole": [
+    "a helmet"
+   ]
+  },
+  {
+   "tipo": "corazza",
+   "parole": [
+    "a breastplate"
+   ]
+  },
+  {
+   "tipo": "cintura",
+   "parole": [
+    "a belt"
+   ]
+  },
+  {
+   "tipo": "mantello",
+   "parole": [
+    "a cape",
+    "a cloak"
+   ]
+  },
+  {
+   "tipo": "ginocchiera",
+   "parole": [
+    "a knee pad"
+   ]
+  },
+  {
+   "tipo": "schiniere",
+   "parole": [
+    "a greave"
+   ]
+  },
+  {
+   "tipo": "falda",
+   "parole": [
+    "a loincloth",
+    "a skirt"
+   ]
+  },
+  {
+   "tipo": "cappuccio",
+   "parole": [
+    "a hood"
+   ]
+  },
+  {
+   "tipo": "tunica",
+   "parole": [
+    "a tunic"
+   ]
+  },
+  {
+   "tipo": "pelle",
+   "parole": [
+    "a bare arm",
+    "bare skin",
+    "a bare leg",
+    "a bare neck",
+    "a human face",
+    "a muscular arm",
+    "muscles",
+    "a bare chest"
+   ],
+   "scarta": true
+  },
+  {
+   "tipo": "veste",
+   "parole": [
+    "a long dress",
+    "a gown",
+    "a robe"
+   ]
+  },
+  {
+   "tipo": "scudo",
+   "parole": [
+    "a shield"
+   ]
+  },
+  {
+   "tipo": "arma",
+   "parole": [
+    "a sword",
+    "an axe",
+    "a spear",
+    "a weapon"
+   ]
+  }
+ ]
+}
