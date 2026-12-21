@@ -34,3 +34,13 @@ Le scritture restano atomiche (file temporaneo + rinomina): una chiusura di bott
 - pc2 21/12: dalle 14:58 alle 16:07 il Banco 0.4.2 non ha scritto niente (probabile limite dei 50 cm, avviso di 5 s).
   Ora se un salvataggio di punti o zone fallisce, in alto resta «⚠ Non salvato: …» finché lo stesso salvataggio non
   riesce. Prova: `prove/disegno-finestra.cjs` (fascicolo rotto per finta: l'avviso resta; rimesso a posto: sparisce).
+
+## Aggiunta 0.5.2: il lavoro a mano non si perde; nome del punto in alto
+
+- pc2 21/12: su Vulkaros lo scheletro dalle foto veniva dal cantiere (versione «cantiere») e risultava «da rifare»;
+  ogni salvataggio dello scheletro ritoccato era rifiutato (BC-0006). Ora: la catena ha `ponte: ["cantiere"]` (i dati
+  del cantiere valgono come fatti finché non c'è il calcolo vero) e la base comune salva anche se una voce a monte è
+  «da rifare» (la voce salvata resta «da rifare»); blocca solo se manca o se il cancello è chiuso.
+- Nico 21/12 16:28: il nome del punto che stai piazzando, grande e centrato in alto sulla vista (`#puntoInCorso`),
+  con la riga d'aiuto; bordo ambra se il punto manca.
+- Prove: `comune.test.ts` (a monte da rifare si salva; ponte = fatto), `prove/disegno-finestra.cjs` (nome in alto).

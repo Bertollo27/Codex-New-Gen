@@ -77,3 +77,8 @@ body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body
 
 /* salvataggio fallito: resta fisso finché un salvataggio non riesce (pc2 21/12: un'ora di punti persa con l'avviso di 5 s) */
 #nonSalvato { background: #5a1f1f; border: 1px solid var(--rosso); color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 600 }
+
+/* il punto che stai piazzando, grande e centrato in alto sulla vista (Nico 21/12 16:28) */
+#puntoInCorso { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5; pointer-events: none; background: rgba(20, 22, 28, .88); border: 2px solid var(--oro); color: #fff; padding: 6px 18px; border-radius: 10px; font-size: 22px; font-weight: 700; white-space: nowrap; text-align: center }
+#puntoInCorso small { display: block; font-size: 13px; font-weight: 400; color: #d8d8d8 }
+#puntoInCorso.manca { border-color: var(--ambra) }

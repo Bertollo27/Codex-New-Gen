@@ -1,5 +1,6 @@
 {
   "spiegazione": "La catena del Banco definitivo (specs/016-banco-fascicolo): per ogni voce del fascicolo da quali voci dipende e quale approvazione (cancello) serve prima di calcolarla. Ricalca la tabella approvata da Nico il 20/12/2026 05:06; gli spigoli non si salvano (si ricalcolano in un attimo); nel definitivo si salvano le pieghe della forma (2 s su 1,5 milioni di punti) e i margini si rifanno da pieghe e famiglie in un attimo. «versione» è la versione del calcolo definitivo: assente finché la voce esiste solo nel cantiere (il Banco nel browser), e allora vale anche quella importata.",
+  "ponte": ["cantiere"],
   "approvazioni": {
     "scheletro_ufficiale": {
       "nome": "Scheletro ufficiale",

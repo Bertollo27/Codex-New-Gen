@@ -105,7 +105,9 @@ export function salva (ctx: Contesto, d: { codice: string; voce: string; version
   const ingressi: Record<string, string> = {}
   for (const p of def.dopo) {
     const s = x.voci[p]
-    if (!s || stati.get(p)?.stato !== 'fatto') throw new ErroreComune(`${def.nome}: manca prima «${cat(ctx).voci[p].nome}»`, 'BC-0006')
+    // il lavoro a mano non si perde mai: una voce a monte «da rifare» non blocca il salvataggio (pc2 21/12: un'ora di
+    // punti di Vulkaros rifiutata per lo scheletro dalle foto «da rifare»); la voce salvata resta «da rifare» anche lei
+    if (!s || (stati.get(p)?.stato !== 'fatto' && stati.get(p)?.stato !== 'da rifare')) throw new ErroreComune(`${def.nome}: manca prima «${cat(ctx).voci[p].nome}»`, 'BC-0006')
     ingressi[p] = s.firma
   }
   // ingressi dati da fuori (import): valgono solo se sono quelli veri del fascicolo

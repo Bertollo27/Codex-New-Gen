@@ -53,6 +53,7 @@ const fs = require('fs')
   out.centro = await w.textContent('#bCentro')
   await w.click('#disegno circle.punto >> nth=1'); await w.waitForTimeout(800)
   out.sceltoDalDisegno = await w.textContent('#nomePunto')
+  out.inAlto = { visibile: await w.isVisible('#puntoInCorso'), testo: await w.textContent('#puntoInCorso') }
   // clic al centro della vista = piazzato; il prossimo si sceglie da solo
   const r = await w.$eval('#vista > canvas', c => { const b = c.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 } })
   const t0 = Date.now(); await w.mouse.click(r.x, r.y); out.msPiazza = Date.now() - t0; await w.waitForTimeout(800)

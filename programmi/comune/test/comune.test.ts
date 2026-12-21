@@ -180,3 +180,17 @@ test('risposte: risultato, errore col codice, errore imprevisto col codice inter
   assert.throws(() => new ErroreComune('x', 'sbagliato'), /malformato/)
   const f = join(cartella('json-'), 'a', 'b.json'); scriviJson(f, { a: 1 }); assert.equal(readFileSync(f, 'utf8'), '{"a":1}')
 })
+
+test('lavoro mai perso: a monte «da rifare» si salva lo stesso (resta da rifare); i dati del ponte valgono come fatti', () => {
+  const C: DefCatena = { approvazioni: {}, voci: { foto: { nome: 'Foto', dopo: [], versione: '2' }, punti: { nome: 'Punti', dopo: ['foto'], versione: '1' } } }
+  const ctx = nuovo(C); const { codice } = apri(ctx, 'h.glb').fascicolo
+  az(ctx, 'prova.salva', { codice, voce: 'foto', versione: '1', dati: 1 })            // calcolo vecchio: da rifare
+  assert.equal(stato(ctx, codice, 'foto'), 'da rifare')
+  az(ctx, 'prova.salva', { codice, voce: 'punti', versione: '1', dati: { a: 1 } })    // si salva lo stesso
+  assert.equal(stato(ctx, codice, 'punti'), 'da rifare')
+  const ctx2 = nuovo({ ...C, ponte: ['cantiere'] }); const c2 = apri(ctx2, 'h.glb').fascicolo.codice
+  az(ctx2, 'prova.salva', { codice: c2, voce: 'foto', versione: 'cantiere', dati: 1 })
+  assert.equal(stato(ctx2, c2, 'foto'), 'fatto')
+  az(ctx2, 'prova.salva', { codice: c2, voce: 'punti', versione: '1', dati: { a: 1 } })
+  assert.equal(stato(ctx2, c2, 'punti'), 'fatto')
+})
