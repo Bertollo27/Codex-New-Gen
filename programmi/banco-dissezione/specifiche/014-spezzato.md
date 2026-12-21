@@ -36,5 +36,5 @@ manichino»); 21/12 00:56 («procedi con tutto, regole di miglioramento»).
 
 ## Fuori (per ora)
 
-- La taratura della grossezza (fette del modello e della bambola, pezzo per pezzo, affinamento, simmetria): pezzo seguente.
+- La taratura della grossezza: specifica 015.
 - Le dita nello spezzato.
