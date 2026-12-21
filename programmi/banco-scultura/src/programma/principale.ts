@@ -97,7 +97,9 @@ app.whenReady().then(async () => {
   // si riaprono le schede dell'ultima volta, con davanti quella che era davanti
   const a = aperti(ctx)
   if (!a.aperti.length) void finestra(nuovoTavolo(ctx).codice)
-  else { for (const t of a.aperti) await finestra(t).catch(() => undefined); if (a.davanti) schede?.attiva(a.davanti) }
+  // le schede si aprono senza aspettare che le pagine finiscano di caricarsi: una pagina lenta (o una finestra ridotta a
+  // icona, che non carica le schede nascoste) non deve fermare le altre né la porta di Claude
+  else { for (const t of a.aperti) void finestra(t).catch(() => undefined); if (a.davanti) void finestra(a.davanti).catch(() => undefined) }
   avviaPorta({
     ctx,
     cartelleScript: [join(import.meta.dirname, 'script'), join(ctx.dati, 'script')],
