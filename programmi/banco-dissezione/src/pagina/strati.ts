@@ -2,6 +2,8 @@
 // «✓ Approva il manichino» la pagina misura da sola gli strati del modello dalla bambola montata (conto puro in
 // strati/strati.ts) e li divide in gusci; il programma controlla e salva. Qui si vede solo il modello coi colori degli
 // strati; ogni strato e ogni guscio si accende e si spegne (si ricorda), così si sbuccia il modello fino al corpo.
+// «〰 Curve di livello» (Nico 20/12 02:05): sullo stesso modello una linea ogni passo di distanza dal corpo, dalle distanze
+// già salvate negli strati.
 import * as THREE from 'three'
 import { grigliaBambola } from '../bambola/grossezza.ts'
 import type { Rif, Xyz } from '../bambola/rif.ts'
@@ -9,6 +11,7 @@ import type { Spezzato } from '../bambola/spezzato.ts'
 import { salda, type Superficie } from '../colore/superficie.ts'
 import type { Scheletro } from '../scheletro/forme.ts'
 import { gusciDaTesto, gusciInTesto, stratiDaTesto, stratiInTesto, type GusciSalvati, type StratiSalvati } from '../strati/forme.ts'
+import { distanzaAngoli, FRAMMENTO_CURVE, passoValido, PASSO_CURVE, VERTICE_CURVE } from '../strati/curve.ts'
 import { calcolaGusci, COLORE_STRATO, misuraStrati, STRATI, type Gusci, type Strati } from '../strati/strati.ts'
 import type { StatoCatena, VoceSalvata } from '../forme/fascicolo.ts'
 import type { Risposta } from '../forme/pagina.ts'
@@ -34,12 +37,20 @@ export class PannelloStrati {
   private salvaTimer: ReturnType<typeof setTimeout> | undefined
   private maglia: THREE.Mesh | null = null
   private gruppo = new THREE.Group()
+  private curve = localStorage.getItem('banco.curve') === 'si'
+  private matCurve = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: VERTICE_CURVE, fragmentShader: FRAMMENTO_CURVE,
+    uniforms: { passo: { value: passoValido(Number(localStorage.getItem('banco.passoCurve'))) / 1000 }, sole: { value: new THREE.Vector3(-3, 5, 4).normalize() } } })
+  private matBase = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })
   private vista: Vista3d; private chiama: Chiama; private $: (id: string) => HTMLElement; private avvisa: (t: string, info?: boolean) => void
 
   constructor (vista: Vista3d, chiama: Chiama, $: (id: string) => HTMLElement, avvisa: (t: string, info?: boolean) => void) {
     this.vista = vista; this.chiama = chiama; this.$ = $; this.avvisa = avvisa
     this.gruppo.name = 'strati'; this.gruppo.visible = false; vista.scena.add(this.gruppo)
     $('bRicalcolaStrati').addEventListener('click', () => void this.calcola(true))
+    $('bCurve').addEventListener('click', () => { this.curve = !this.curve; localStorage.setItem('banco.curve', this.curve ? 'si' : 'no'); this.materiale() })
+    const sl = $('passoCurve') as HTMLInputElement, et = $('passoCurveEt')
+    sl.min = String(PASSO_CURVE.min); sl.max = String(PASSO_CURVE.max); sl.value = String(this.matCurve.uniforms.passo.value * 1000); et.textContent = sl.value + ' mm'
+    sl.addEventListener('input', () => { const mm = passoValido(Number(sl.value)); this.matCurve.uniforms.passo.value = mm / 1000; et.textContent = mm + ' mm'; localStorage.setItem('banco.passoCurve', String(mm)); this.vista.segnaSporco() })
     $('listaStrati').addEventListener('change', (e) => {
       const el = e.target as HTMLInputElement, g = this.gu; if (!g) return
       if (el.dataset.strato) for (const u of g.gusci) { if (u.strato === el.dataset.strato) u.acceso = el.checked }
@@ -119,8 +130,21 @@ export class PannelloStrati {
     const tinte = g.gusci.map((u, i) => { c.setRGB(...COLORE_STRATO[u.strato]); c.getHSL(hsl); c.setHSL(hsl.h + ((i * 0.07) % 0.12) - 0.06, hsl.s, Math.min(0.85, Math.max(0.25, hsl.l + ((i % 5) - 2) * 0.06))); return c.toArray() })
     for (let f = 0; f < n; f++) { const k = tinte[g.guscio[f]]; for (let v = 0; v < 3; v++) col.set(k, f * 9 + v * 3) }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(t, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals()
-    this.maglia = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); this.maglia.raycast = () => {}
-    this.gruppo.add(this.maglia); this.indice(); this.attivo = this.attivoOra; this.elenco()
+    this.maglia = new THREE.Mesh(geo, this.matBase); this.maglia.raycast = () => {}
+    this.gruppo.add(this.maglia); this.indice(); this.materiale(); this.attivo = this.attivoOra; this.elenco()
+  }
+
+  /** Colori dei gusci o curve di livello; la distanza per angolo si prepara la prima volta che servono. */
+  private materiale () {
+    const m = this.maglia, st = this.st, b = this.$('bCurve')
+    b.classList.toggle('forte', this.curve); b.setAttribute('aria-pressed', String(this.curve)); (this.$('passoCurve') as HTMLInputElement).disabled = !this.curve
+    if (!m || !st) return
+    if (this.curve && !m.geometry.getAttribute('dist')) {
+      const sup = this.superficie() ?? salda(this.vista.triangoli)
+      if (sup.nv !== st.distanze.length) { this.avvisa('Le distanze degli strati non tornano col modello aperto: ricalcola gli strati.'); this.curve = false }
+      else m.geometry.setAttribute('dist', new THREE.BufferAttribute(distanzaAngoli(sup.sald, st.distanze), 1))
+    }
+    m.material = this.curve ? this.matCurve : this.matBase; this.vista.segnaSporco()
   }
 
   /** Solo i triangoli dei gusci accesi. */
@@ -166,5 +190,6 @@ export class PannelloStrati {
     this.$('infoStrati').textContent = !s ? '' : s.stato === 'cancello' ? 'Gli strati si aprono con «✓ Approva il manichino» (fase Punti).'
       : !this.rif() ? 'Serve la bambola del modello.' : s.stato === 'fatto' ? 'Strati misurati dalla bambola montata: spegni gli strati o i gusci per sbucciare il modello.' : 'Misuro gli strati…'
     ;(this.$('bRicalcolaStrati') as HTMLButtonElement).disabled = !s || s.stato === 'cancello' || !this.rif()
+    ;(this.$('bCurve') as HTMLButtonElement).disabled = !s || s.stato === 'cancello'
   }
 }
