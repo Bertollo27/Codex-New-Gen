@@ -5,12 +5,15 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { rispondi as rispondiComune } from '../../../comune/src/risposta.ts'
 import type { Contesto } from '../laboratorio/archivio.ts'
+import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
+import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { esegui, SPAZI_PAGINA } from '../laboratorio/azioni.ts'
 import { ErroreComune, INTERNO } from '../laboratorio/errori.ts'
 import { CODICE_TAVOLO, FORMATI, aggiungiStudio, nuovo as nuovoTavolo, ricordaUltimo, tavoli, ultimo } from '../laboratorio/tavolo.ts'
 import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
 import { avviaPorta } from './lavoro-diretto.ts'
 
+const ICONA = join(import.meta.dirname, 'icona.png')
 const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents')) }
 ctx.libreria = cartellaLibreria(process.env.SCULTURA_LIBRERIA, app.getPath('userData'), ctx.dati)
 
@@ -62,7 +65,7 @@ function finestra (tavolo: string): Promise<BrowserWindow> {
   const c = finestre.get(tavolo)
   if (c && !c.isDestroyed()) { c.show(); c.focus(); return Promise.resolve(c) }
   const w = new BrowserWindow({
-    width: 1500, height: 920, backgroundColor: '#15171c', title: `Banco di scultura · ${tavolo}`,
+    width: 1500, height: 920, backgroundColor: '#15171c', icon: ICONA, title: `Banco di scultura · ${tavolo}`,
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false },
   })
   w.removeMenu(); finestre.set(tavolo, w)
@@ -74,7 +77,9 @@ function finestra (tavolo: string): Promise<BrowserWindow> {
 }
 
 /** All'avvio si riapre l'ultimo tavolo (o il primo, nuovo); la porta di Claude si apre insieme. */
-app.whenReady().then(() => {
+// all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12, base comune), poi le finestre
+app.whenReady().then(async () => {
+  if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di scultura', COLORI_BANCHI['banco-scultura'], ICONA)) return
   void finestra(ultimo(ctx) ?? nuovoTavolo(ctx).codice)
   avviaPorta({
     ctx,
