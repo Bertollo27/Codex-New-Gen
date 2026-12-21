@@ -1,12 +1,13 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene il catalogo e risponde alla pagina solo con
 // le azioni per nome. I file (pacchetti, esempi) li legge lui: la pagina non tocca mai il disco.
 import { app, BrowserWindow, dialog, ipcMain, shell, WebContentsView, type WebContents } from 'electron'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { esegui } from '../catalogo/azioni.ts'
 import { aggiungi, cartellaInArrivo, fileEsempio, leggiCatalogo, type Contesto } from '../catalogo/catalogo.ts'
 import { esiste, leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import { Schede } from '../../../comune/src/schede.ts'
+import { CARTELLA_COPIE, avviaCopieDatate } from '../../../comune/src/copie.ts'
 import { CHIAVE_BOTTEGA, CHIAVE_STILE } from '../forme/pagina.ts'
 import { rispondi as rispondiComune } from '../../../comune/src/risposta.ts'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
@@ -15,6 +16,11 @@ import { ErroreComune, INTERNO } from '../catalogo/errori.ts'
 
 const ICONA = join(import.meta.dirname, 'icona.png')
 const ctx: Contesto = { dati: process.env.BOTTEGA_DATI || join(app.getPath('documents'), 'Bottega di pittura') }
+// COPIE DATATE (Nico 22/12): una ogni ora di lavoro e una alla chiusura in <dati>/copie-datate, solo i file cambiati;
+// fuori «in arrivo» (sono dei laboratori, la Bottega non li cambia)
+const copieDatate = avviaCopieDatate(ctx.dati, { escludi: ['in-arrivo'] }, (riga) => {
+  try { appendFileSync(join(ctx.dati, CARTELLA_COPIE, 'registro.txt'), `${new Date().toISOString().slice(0, 19)} ${riga}\n`) } catch { /* il registro non ferma niente */ }
+})
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice (base comune). Nessun errore si perde. */
 const rispondi = <T>(f: () => T) => rispondiComune(f, INTERNO)
@@ -74,7 +80,7 @@ function finestra () {
     dettagli: (k) => k === CHIAVE_BOTTEGA ? ['il catalogo degli stili'] : [`lo stile ${k} da solo`],
     nuova: () => CHIAVE_BOTTEGA,
     ricorda: (aperte, davanti) => { try { scriviJson(FILE_SCHEDE(), { aperte, davanti }) } catch { /* non ferma la Bottega */ } },
-    allaChiusura: () => app.quit(),
+    allaChiusura: () => esci(),
   })
   const { aperte, davanti } = ricordate()
   for (const k of aperte) void schede.apri(k, k === davanti).catch(() => undefined)
@@ -95,3 +101,10 @@ app.whenReady().then(async () => {
   if (await avvioConAggiornamento({ app, BrowserWindow }, 'Bottega di pittura', COLORI_BANCHI['bottega-pittura'], ICONA)) return
   finestra()
 })
+app.on('window-all-closed', () => esci())
+
+/** Uscita unica: prima la copia datata (al massimo un minuto: il programma si chiude comunque), poi via. */
+let uscendo: Promise<void> | null = null
+function esci () {
+  uscendo ??= Promise.race([copieDatate.allaChiusura(), new Promise((r) => setTimeout(r, 60000))]).then(() => {}, () => {}).finally(() => app.quit())
+}

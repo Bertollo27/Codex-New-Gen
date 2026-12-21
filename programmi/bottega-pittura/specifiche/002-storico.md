@@ -19,11 +19,18 @@ lo stesso sistema del Banco di Dissezione 0.5.0, sulla stessa base comune (`../c
    i banchi): rimette l'ultima modifica annullata, che si può di nuovo annullare. L'ordine dei file annullati sta in
    `storico/ripeti.json`, le versioni in `storico/<file>/ripeti/` (base comune). Una modifica nuova svuota i ripeti di
    tutti i file. Niente da ripetere → BC-0013. Ogni ripeti è una riga `ripeti` nel registro.
-8. Annullare un'aggiunta toglie lo stile dal catalogo ma la cartella `stili/STL-nnnn/vN/` resta: riaggiungendo lo
+8. **Avviso di chiusura** (Nico 22/12, base comune `chiusura.ts`): chiudendo una scheda o la finestra, se c'è qualcosa
+   non sul disco compare il conto con «Salva tutti», «Continua senza salvare», «Annulla». Nella Bottega ogni azione
+   salva da sé: restano i ritocchi ai cursori non salvati come profilo (Salva tutti li salva come profilo «Ritocchi del
+   <data e ora>») e un salvataggio fallito (resta nel conto finché non riesce).
+9. **Copie datate** (Nico 22/12, base comune `copie.ts`): una ogni ora di lavoro e una alla chiusura in
+   `copie-datate/AAAA-MM-GG_HH-MM_<motivo>/`, solo i file cambiati (gli uguali collegati), tutte per 7 giorni e l'ultima
+   del giorno fino a 30; fuori `in-arrivo/`. All'uscita il programma aspetta la copia (al massimo un minuto).
+10. Annullare un'aggiunta toglie lo stile dal catalogo ma la cartella `stili/STL-nnnn/vN/` resta: riaggiungendo lo
    stesso pacchetto si riusa; con un contenuto diverso è BP-0005.
 
 ## Fatto quando
 
 Prove (`test/storico.test.ts`): prima aggiunta annullata, ordine fra catalogo e profili, programma riaperto, limite di
 20, riaggiunta dopo l'annulla, azioni della pagina, ripeti fra file diversi, ripeti svuotati da una modifica nuova. Prova nella finestra (`prove/annulla-finestra.cjs`): aggiungi,
-togli, chiusura di botto, «↶ Annulla», Ctrl+Z, Ctrl+Y, «↷ Ripeti», salvataggio rotto con l'avviso fisso e poi riuscito.
+togli, chiusura di botto, avviso di chiusura e copia datata (`prove/non-salvato-finestra.cjs`), «↶ Annulla», Ctrl+Z, Ctrl+Y, «↷ Ripeti», salvataggio rotto con l'avviso fisso e poi riuscito.

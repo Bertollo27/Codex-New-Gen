@@ -2,6 +2,7 @@
 // nessun salvataggio qui: i valori li calcola il programma (bottega.risolvi), la pagina tiene solo la scelta in corso.
 import type { InArrivo, Risolto, Scelta, StileInBottega, Valori } from '../forme/stile.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
+import { registraLavoroNonSalvato } from '../../../comune/src/pagina/chiusura.ts'
 import { CHIAVE_STILE, type PortaBottega, type Risposta } from '../forme/pagina.ts'
 
 declare global { interface Window { bottega: PortaBottega } }
@@ -27,8 +28,9 @@ const chiama = <T>(f: () => Promise<Risposta<T>>) => chiamaComune(f, { attesa: $
 /** Le azioni che scrivono sul disco: se una non riesce l'avviso «⚠ Non salvato» resta fisso finché la prossima riesce. */
 const SCRIVONO = new Set(['bottega.aggiungi', 'bottega.togli', 'bottega.rimetti', 'bottega.versione', 'bottega.salvaProfilo', 'bottega.cancellaProfilo', 'bottega.annulla', 'bottega.ripeti'])
 const COSA: Record<string, string> = { 'bottega.aggiungi': 'lo stile aggiunto', 'bottega.togli': 'lo stile tolto', 'bottega.rimetti': 'lo stile rimesso', 'bottega.versione': 'il cambio di versione', 'bottega.salvaProfilo': 'il profilo', 'bottega.cancellaProfilo': 'il profilo cancellato', 'bottega.annulla': "l'annulla", 'bottega.ripeti': 'il ripeti' }
+let fallito: string | null = null
 function esito (ok: boolean, cosa: string) {
-  const n = $('nonSalvato')
+  const n = $('nonSalvato'); fallito = ok ? null : cosa
   if (ok) n.hidden = true
   else { n.textContent = `⚠ Non salvato: ${cosa}`; n.hidden = false }
 }
@@ -200,6 +202,27 @@ document.addEventListener('keydown', (e) => {
   if (k === 'z' && !e.shiftKey) { e.preventDefault(); void annullaUltima() }
   else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); void ripetiUltima() }
 })
+// AVVISO DI CHIUSURA (Nico 22/12): prima di chiudere la scheda o la finestra, il conto di ciò che non è sul disco.
+// Tutto il resto si salva da sé a ogni azione; restano i ritocchi ai cursori non salvati come profilo.
+const ritocchi = () => Object.values(scelta.voci ?? {}).reduce((n, b) => n + Object.keys(b ?? {}).length, 0)
+registraLavoroNonSalvato({
+  conto: () => {
+    const v: string[] = []
+    const n = ritocchi(); if (n && scelto) v.push(n === 1 ? `1 ritocco ai cursori di ${scelto}` : `${n} ritocchi ai cursori di ${scelto}`)
+    if (fallito) v.push(fallito)
+    return v
+  },
+  // i ritocchi diventano un profilo col nome della data; un salvataggio fallito si riprova rileggendo
+  salvaTutto: async () => {
+    if (ritocchi() && scelto) {
+      const nome = `Ritocchi del ${new Date().toLocaleString('it').replace(/:\d\d$/, '').replace(/\//g, '-')}`
+      const s = stili.find((x) => x.riga.codice === scelto)
+      if (await azione('bottega.salvaProfilo', { codice: scelto, nome, scelta, sovrascrivi: !!s?.profili.includes(nome) })) scelta = { profilo: nome }
+    }
+    if (fallito) await ricarica()
+  },
+})
+
 // un'altra scheda ha cambiato catalogo o profili: si rilegge (la scelta in corso resta)
 window.bottega.suCambiato(() => { void ricarica(); void contaAnnulla() })
 void ricarica(); void contaAnnulla()
