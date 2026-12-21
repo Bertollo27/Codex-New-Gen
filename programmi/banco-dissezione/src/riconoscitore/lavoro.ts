@@ -109,3 +109,39 @@ export async function pelleVestito (ctx: Contesto, d: { codice: string; nome: st
   await chiediLavoro(cartellaFoto(ctx, d.codice))
   return fine('in corso', `foto pronte (${n.toLocaleString('it')} triangoli), il riconoscitore lavora`)
 }
+
+// 🧠 COMPLETA (lavoro completa/1 del riconoscitore): il campione (un byte per triangolo) in una cartella nuova accanto
+// alle foto, info.json per ultimo; il riconoscitore risponde nella stessa cartella con copertura.bin e fatto.json.
+export const cartellaCompleta = (ctx: Contesto, codice: string, lavoro: string) => join(cartellaRic(ctx, codice), '_completa', lavoro)
+const LAVORO = /^bd-[0-9a-f]{6,64}-\d{10,16}$/
+
+export async function chiediCompleta (ctx: Contesto, d: { codice: string; nome: string; campione: unknown; foto: () => Promise<unknown> }): Promise<{ lavoro: string; campione: number }> {
+  if (typeof d.campione !== 'string') throw new ErroreComune('Completa: campione mancante', 'BC-0001')
+  let n = fotoFatte(ctx, d.codice)
+  if (n == null) n = scriviFotoZone(ctx, { codice: d.codice, nome: d.nome, foto: await d.foto() }).nfacce
+  const c = Buffer.from(d.campione, 'base64')
+  if (c.length !== n) throw new ErroreComune(`Completa: il campione è per ${c.length} triangoli, le foto per ${n}`, 'BC-0001')
+  let quanti = 0; for (let i = 0; i < c.length; i++) if (c[i]) { c[i] = 1; quanti++ }
+  if (!quanti) throw new ErroreComune('Completa: la scelta azzurra è vuota, scegli prima un pezzo della cosa', 'BC-0001')
+  const lavoro = `${d.codice}-${Date.now()}`, dir = cartellaCompleta(ctx, d.codice, lavoro)
+  mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'campione.bin'), c)
+  const info = { tipo: 'completa', formato: 'completa/1', chiave: d.codice, modello: d.nome, nfacce: n, campione: quanti, foto: `_zone/${d.codice}` }
+  writeFileSync(join(dir, 'info.json.tmp'), JSON.stringify(info)); renameSync(join(dir, 'info.json.tmp'), join(dir, 'info.json'))
+  await chiediLavoro(dir)
+  return { lavoro, campione: quanti }
+}
+
+/** L'esito di un lavoro Completa: copertura null se non ancora, se no base64 (un byte per triangolo). */
+export function esitoCompleta (ctx: Contesto, d: { codice: string; lavoro: unknown }): { copertura: string | null } {
+  if (typeof d.lavoro !== 'string' || !LAVORO.test(d.lavoro) || !d.lavoro.startsWith(d.codice + '-')) throw new ErroreComune('Completa: lavoro sconosciuto', 'BC-0001')
+  const dir = cartellaCompleta(ctx, d.codice, d.lavoro)
+  let fatto: { errore?: unknown }
+  try { fatto = JSON.parse(readFileSync(join(dir, 'fatto.json'), 'utf8')) } catch { return { copertura: null } }   // non ancora (o a metà)
+  if (fatto?.errore) throw new ErroreComune(`Il riconoscitore non è riuscito a completare: ${String(fatto.errore).slice(0, 300)}`, 'BD-0020')
+  const n = JSON.parse(readFileSync(join(dir, 'info.json'), 'utf8')).nfacce
+  let cop: Buffer
+  try { cop = readFileSync(join(dir, 'copertura.bin')) } catch { throw new ErroreComune('Risposta del riconoscitore: manca copertura.bin', 'BD-0019') }
+  if (cop.length !== n) throw new ErroreComune(`Risposta del riconoscitore: copertura per ${cop.length} triangoli invece di ${n}`, 'BD-0019')
+  for (let i = 0; i < cop.length; i++) if (cop[i] > 100 && cop[i] !== 255) throw new ErroreComune(`Risposta del riconoscitore: copertura ${cop[i]} al triangolo ${i}`, 'BD-0019')
+  return { copertura: cop.toString('base64') }
+}

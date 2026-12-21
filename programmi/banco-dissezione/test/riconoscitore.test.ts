@@ -14,7 +14,9 @@ import { NON_SO, NON_VISTO, PELLE, VESTITO, pezziDaEtichette, riempiVuoti, zoneD
 import { salda } from '../src/colore/superficie.ts'
 import { zoneValide as zoneColoreValide } from '../src/colore/zone.ts'
 import { impacchetta } from '../src/colore/bitset.ts'
-import { cartellaFoto, chiediLavoro, fileRisposta, pelleVestito, scriviFotoZone, zoneValide } from '../src/riconoscitore/lavoro.ts'
+import { cartellaCompleta, cartellaFoto, chiediCompleta, chiediLavoro, esitoCompleta, fileRisposta, pelleVestito, scriviFotoZone, zoneValide } from '../src/riconoscitore/lavoro.ts'
+import { MAI_VISTO, isoleCoperte, isoleFamiglie } from '../src/colore/completa.ts'
+import { FATTA, famiglieFacce } from '../src/colore/pattern.ts'
 
 /** Striscia di N quadrati da 1 cm (2 triangoli ciascuno): il triangolo 2i e 2i+1 stanno nel quadrato i. */
 function striscia (N = 20) {
@@ -161,4 +163,52 @@ test('zone del colore: gli automatismi già messi si ricordano nel fascicolo (un
   assert.equal(zoneColoreValide({ formato: 'zone-colore/1', triangoli: 3, zone: [] }).applicate, undefined, 'le zone di prima restano valide')
   assert.deepEqual(zoneColoreValide({ formato: 'zone-colore/1', triangoli: 3, zone: [], applicate: ['riconoscitore:imp1'] }).applicate, ['riconoscitore:imp1'], 'anche se Nico ha tolto tutte le zone')
   assert.throws(() => zoneColoreValide({ formato: 'zone-colore/1', triangoli: 3, zone: [], applicate: [3] }), errore('BC-0001'))
+})
+
+test('isole dei pattern: stessa famiglia e un punto in comune; FATTA fuori', () => {
+  const s = striscia(), famT = new Uint8Array(s.nt)
+  famT.fill(0, 0, 10); famT.fill(1, 10, 20); famT.fill(0, 20, 30); famT.fill(FATTA, 30, 40)
+  const r = isoleFamiglie(s, famT)
+  assert.equal(new Set(Array.from(r.slice(0, 10))).size, 1); assert.equal(new Set(Array.from(r.slice(20, 30))).size, 1)
+  assert.notEqual(r[0], r[20], 'la stessa famiglia staccata è un\'altra isola'); assert.notEqual(r[0], r[10])
+  assert.ok(Array.from(r.slice(30)).every((x) => x === -1))
+})
+
+test('🧠 completa: entrano le isole coperte ≥ 60%, non quelle già per metà nella scelta, non le mai viste', () => {
+  const s = striscia(), famT = new Uint8Array(s.nt)
+  famT.fill(0, 0, 10); famT.fill(1, 10, 20); famT.fill(2, 20, 30); famT.fill(3, 30, 40)
+  // famiglie per punto: ogni punto prende la famiglia del suo triangolo a sinistra (come famigliePunti, abbastanza qui)
+  const fam = new Uint8Array(s.nv).fill(FATTA); for (let t = 0; t < s.nt; t++) for (let k = 0; k < 3; k++) { const v = s.sald[t * 3 + k]; if (fam[v] === FATTA || famT[t] < fam[v]) fam[v] = famT[t] }
+  const scelta = new Uint8Array(s.nt); scelta.fill(1, 0, 8)           // il campione: quasi tutta la famiglia 0
+  const cop = new Uint8Array(s.nt).fill(MAI_VISTO)
+  cop.fill(90, 0, 10); cop.fill(70, 10, 20); cop.fill(40, 20, 30)      // la 3 mai vista
+  const x = isoleCoperte(s, fam, scelta, cop)
+  const prese = Array.from(x.facce).map((v, t) => v ? t : -1).filter((t) => t >= 0)
+  assert.ok(prese.length > 0 && prese.every((t) => !scelta[t]), 'solo triangoli nuovi')
+  // ai confini un triangolo va con la famiglia della maggioranza dei suoi punti: si guarda la famiglia per triangolo
+  const ft = famiglieFacce(s, fam)
+  assert.ok(prese.every((t) => ft[t] === 1), 'la 2 (40%) e la 3 (mai vista) no, la 0 è già nella scelta')
+  assert.deepEqual(prese, Array.from(ft).map((f, t) => f === 1 ? t : -1).filter((t) => t >= 0), 'la famiglia 1 (70%) entra tutta')
+  assert.equal(x.n, prese.length)
+  assert.equal(isoleCoperte(s, fam, scelta, cop, 0.75).n, 0, 'con soglia 75% niente')
+})
+
+test('🧠 completa col riconoscitore finto: lavoro scritto, esito atteso, errori', async () => {
+  const { ctx, codice } = nuovo(), { server, lavori } = await finto(false)
+  try {
+    const campione = Buffer.from(new Uint8Array(40).fill(1, 0, 5)).toString('base64')
+    await assert.rejects(chiediCompleta(ctx, { codice, nome: 'h.glb', campione: Buffer.from(new Uint8Array(40)).toString('base64'), foto: async () => foto() }), errore('BC-0001'))
+    await assert.rejects(chiediCompleta(ctx, { codice, nome: 'h.glb', campione: Buffer.from(new Uint8Array(39)).toString('base64'), foto: async () => foto() }), errore('BC-0001'))
+    const r = await chiediCompleta(ctx, { codice, nome: 'h.glb', campione, foto: async () => assert.fail('foto già fatte') })
+    assert.equal(r.campione, 5); const dir = cartellaCompleta(ctx, codice, r.lavoro); assert.equal(lavori.at(-1), dir)
+    const info = JSON.parse(readFileSync(join(dir, 'info.json'), 'utf8'))
+    assert.deepEqual(info, { tipo: 'completa', formato: 'completa/1', chiave: codice, modello: 'h.glb', nfacce: 40, campione: 5, foto: `_zone/${codice}` })
+    assert.equal(readFileSync(join(dir, 'campione.bin')).length, 40)
+    assert.deepEqual(esitoCompleta(ctx, { codice, lavoro: r.lavoro }), { copertura: null })
+    assert.throws(() => esitoCompleta(ctx, { codice, lavoro: '../../x' }), errore('BC-0001'))
+    writeFileSync(join(dir, 'copertura.bin'), new Uint8Array(40).fill(80)); writeFileSync(join(dir, 'fatto.json'), '{"secondi":3}')
+    assert.equal(Buffer.from(esitoCompleta(ctx, { codice, lavoro: r.lavoro }).copertura!, 'base64')[0], 80)
+    writeFileSync(join(dir, 'copertura.bin'), new Uint8Array(39)); assert.throws(() => esitoCompleta(ctx, { codice, lavoro: r.lavoro }), errore('BD-0019'))
+    writeFileSync(join(dir, 'fatto.json'), '{"errore":"SAM senza memoria"}'); assert.throws(() => esitoCompleta(ctx, { codice, lavoro: r.lavoro }), errore('BD-0020'))
+  } finally { server.close() }
 })

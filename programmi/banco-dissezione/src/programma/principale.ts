@@ -12,7 +12,7 @@ import { ErroreComune, INTERNO } from '../archivio/errori.ts'
 import { FORMATI, fileModello, incamera } from '../archivio/libreria.ts'
 import type { ModelloAperto } from '../forme/pagina.ts'
 import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
-import { ANGOLI_ZONE, LATO_ZONE, pelleVestito } from '../riconoscitore/lavoro.ts'
+import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, esitoCompleta, pelleVestito } from '../riconoscitore/lavoro.ts'
 import { chiudiOfficina, lavora } from './officina.ts'
 import { registraSchema, servi } from './protocollo.ts'
 
@@ -74,6 +74,18 @@ ipcMain.handle('banco:pelle-vestito', (_e, codice: unknown, avvia: unknown) => r
   const f = fileModello(ctx, codice), nome = basename(f)
   return pelleVestito(ctx, { codice, nome, avvia: avvia === true, foto: () => lavora('foto-zone', { nome, byte: readFileSync(f), angoli: ANGOLI_ZONE, lato: LATO_ZONE }) })
 }, INTERNO))
+
+// 🧠 COMPLETA: il campione (la scelta azzurra) va al riconoscitore; la pagina chiede l'esito finché non c'è.
+ipcMain.handle('banco:completa', (_e, codice: unknown, campione: unknown) => rispondiAsync(async () => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  const f = fileModello(ctx, codice), nome = basename(f)
+  return chiediCompleta(ctx, { codice, nome, campione, foto: () => lavora('foto-zone', { nome, byte: readFileSync(f), angoli: ANGOLI_ZONE, lato: LATO_ZONE }) })
+}, INTERNO))
+
+ipcMain.handle('banco:completa-esito', (_e, codice: unknown, lavoro: unknown) => rispondi(() => {
+  if (typeof codice !== 'string') throw new ErroreComune('Codice mancante', 'BC-0001')
+  return esitoCompleta(ctx, { codice, lavoro })
+}))
 
 function finestra () {
   const w = new BrowserWindow({
