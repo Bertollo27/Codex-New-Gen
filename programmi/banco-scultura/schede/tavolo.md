@@ -51,3 +51,24 @@ salva `<nome>.glb` accanto all'originale, che resta com'è. `_conversioni.json` 
 convertito e com'era l'originale: si riconverte solo se l'originale cambia. Un `.glb` con lo stesso nome che il banco
 non ha fatto si usa e non si sovrascrive. Di uno stesso modello in più formati la libreria e le cartelle studio
 mostrano uno solo (prima il .glb). Senza Blender .gltf .obj .stl si aprono lo stesso; gli altri danno BS-0019.
+
+## Scolpire direttamente un modello importato (0.7.0)
+
+Con un pennello, l'estrusore o «Stira» in mano, il clic su un modello del tavolo lo scolpisce così com'è, senza
+farne prima argilla («Scolpisci» resta per i cambiamenti grandi e la proboscide). Regole:
+
+- **Vertici saldati**: i vertici doppi del file (cuciture delle UV, spigoli duri) si muovono insieme, la maglia non si
+  strappa; le normali si rifanno solo attorno alla pennellata. Se i triangoli del file girano al contrario, «fuori» lo
+  dicono le normali del file (`src/motore/maglia.ts`, senza three: si prova in Node e si usa per script).
+- **Tutti i pezzi insieme**: un modello a più file (destro, sinistro, fondo, muscoli separati) si scolpisce come uno;
+  lo specchio è sul centro del modello, non sullo zero del mondo.
+- **Fessure**: se il clic cade fra due pezzi, si cerca la superficie fino a 18 pixel attorno; dentro la sagoma di un
+  modello la vista non gira mai, gira solo trascinando nel vuoto.
+- **Annulla**: Ctrl+Z (e «Annulla») toglie l'ultimo gesto sul modello se è l'ultima cosa fatta, sennò agisce sulla
+  scultura; restano gli ultimi 40 gesti.
+- **Salvataggio**: 6 secondi dopo l'ultimo gesto il modello intero va in un .glb in `<dati>/ritocchi/<TAV>-<MOD>/rNNNN.glb`
+  (restano gli ultimi 5); il tavolo apre quello e ricorda i file di partenza in `originale`, che non si toccano mai.
+  «⚠ Salva» lo salva subito, «↺ Originale» torna ai file di partenza (BS-0020 se i byte non sono un .glb).
+- **Raggi veloci**: ogni maglia caricata ha il suo albero di scatole (three-mesh-bvh, MIT), aggiornato a fine gesto.
+- Non ancora sui modelli: la maschera non si vede colorata (protegge comunque), i modelli con ossa (pelle animata)
+  vanno prima fatti argilla.

@@ -8,6 +8,7 @@ import { chiedi } from './motore.ts'
 import { S, $, avvisa, copia } from './stato.ts'
 import { colora, fantasma, mostra } from './vista.ts'
 import { imp } from './strumenti.ts'
+import { segnaUltimo } from './maglia.ts'
 
 const dopo: (() => void)[] = []
 /** Chi vuole sapere quando la superficie è cambiata (sezione, maniglie…). */
@@ -53,6 +54,7 @@ export function conferma (tr: Tratto) { if (tr.length) { S.tratti.push(tr); segn
 export async function traduci () { return chiedi({ op: 'traduci' }) }
 
 export function segnaModifica () {
+  segnaUltimo('scultura')
   if (!S.modificata) { S.modificata = true; for (const f of quandoModifica) f() }
   dopoModifica(); aggiornaTitolo()
 }

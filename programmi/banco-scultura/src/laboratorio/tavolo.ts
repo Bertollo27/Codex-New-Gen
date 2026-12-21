@@ -4,7 +4,7 @@
 // Ogni finestra del banco ha il suo tavolo (TAV-nnnn), così più finestre lavorano insieme come le schede di un browser;
 // le cartelle dei modelli studio invece sono di tutto il banco.
 //   <dati>/tavoli/TAV-0001.json = { modelli, scultura? }   <dati>/studio.json = { cartelle: string[] }
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, isAbsolute, join, normalize, relative } from 'node:path'
 import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import type { Contesto } from './archivio.ts'
@@ -24,6 +24,8 @@ export interface ModelloTavolo {
   visibile: boolean
   creta?: boolean           // mostrato color creta, come la scultura (per confrontare le forme senza i colori)
   libreria?: string         // la sua cartella nella libreria (relativa), se viene da lì: ha la scheda con commenti e voti
+  originale?: string[]      // scolpito direttamente col pennello: i file di partenza (mai toccati); file = l'ultimo ritocco
+  ritocchi?: number         // quanti ritocchi salvati
 }
 export interface Tavolo { codice: string; modelli: ModelloTavolo[]; scultura?: string; pezzi?: string[] }   // pezzi = altre sculture sul tavolo, separate
 
@@ -132,6 +134,29 @@ export function sposta (ctx: Contesto, tav: unknown, codice: unknown, verso: unk
   const t = leggi(ctx, tav), m = trovaModello(t, codice), i = t.modelli.indexOf(m), j = i + (verso === -1 ? -1 : 1)
   if (j >= 0 && j < t.modelli.length) { t.modelli[i] = t.modelli[j]; t.modelli[j] = m; scrivi(ctx, t) }
   return t
+}
+
+// ---------- ritocchi: un modello scolpito direttamente si salva nel banco, mai sopra il suo file
+//   <dati>/ritocchi/<TAV>-<MOD>/r0001.glb … (restano gli ultimi TENUTI; l'originale resta dov'è)
+const TENUTI = 5
+const GLB = 0x46546c67
+/** Salva il ritocco di un modello (un .glb intero, fatto dalla pagina) e da lì in poi il tavolo apre quello. */
+export function ritocco (ctx: Contesto, tav: unknown, codice: unknown, byte: unknown): ModelloTavolo {
+  if (!(byte instanceof Uint8Array) || byte.length < 20 || byte.length > MASSIMO || new DataView(byte.buffer, byte.byteOffset, 4).getUint32(0, true) !== GLB) throw new ErroreComune('Ritocco non valido: serve un .glb', 'BS-0020')
+  const t = leggi(ctx, tav), m = trovaModello(t, codice), d = join(ctx.dati, 'ritocchi', `${t.codice}-${m.codice}`)
+  mkdirSync(d, { recursive: true })
+  const n = (m.ritocchi ?? 0) + 1, f = join(d, `r${String(n).padStart(4, '0')}.glb`), tmp = f + '.tmp'
+  writeFileSync(tmp, byte); renameSync(tmp, f)
+  m.originale ??= m.file; m.file = [f]; m.ritocchi = n
+  scrivi(ctx, t); registra(ctx, 'tavolo.ritocco', { tavolo: t.codice, codice: m.codice, n })
+  for (const x of readdirSync(d).filter((y) => /^r\d{4}\.glb$/.test(y)).sort().slice(0, -TENUTI)) rmSync(join(d, x), { force: true })
+  return m
+}
+/** Torna ai file di partenza (i ritocchi restano nella cartella finché non se ne salvano altri). */
+export function originale (ctx: Contesto, tav: unknown, codice: unknown): ModelloTavolo {
+  const t = leggi(ctx, tav), m = trovaModello(t, codice)
+  if (m.originale) { m.file = m.originale; delete m.originale; scrivi(ctx, t); registra(ctx, 'tavolo.originale', { tavolo: t.codice, codice: m.codice }) }
+  return m
 }
 
 /** I byte dei file di un modello sul tavolo. Solo modelli del tavolo: la pagina non sceglie percorsi a piacere. */

@@ -14,6 +14,7 @@ import { S } from './stato.ts'
 import { azione, chiama } from './chiamate.ts'
 import { $, avvisa, esc } from './stato.ts'
 import { busto, cam, ctr, mostra, scena } from './vista.ts'
+import { collegaSalvataggio, dimentica, lavoroDi, nonSalvati, preparaRaggi, salva } from './maglia.ts'
 
 /** Il tavolo di questa finestra: arriva nell'indirizzo della pagina (ogni finestra il suo). */
 export const TAVOLO = new URLSearchParams(location.search).get('tavolo') ?? 'TAV-0001'
@@ -98,7 +99,8 @@ async function carica (m: ModelloTavolo) {
   const ff = await azione<FileModello[]>('tavolo.file', { tavolo: TAVOLO, codice: m.codice }); if (!ff) return
   try {
     const g = await costruisci(ff), { altezza, scala } = normalizza(g)
-    g.name = m.codice; fila.add(g); caricati.set(m.codice, { gruppo: g, altezza, scala })
+    preparaRaggi(g); g.name = m.codice; fila.add(g); caricati.set(m.codice, { gruppo: g, altezza, scala })
+    setTimeout(() => lavoroDi(g), 50)   // i vertici si saldano subito, così il primo colpo di pennello non aspetta
     if (m.libreria) dopoCaricato(m, g)
   } catch (e) { avvisa(`«${m.nome}» non si apre: ${(e as Error).message}`, true) }
 }
@@ -107,7 +109,7 @@ async function carica (m: ModelloTavolo) {
 export async function aggiorna (inquadra = false) {
   const t = await azione<Tavolo>('tavolo.leggi', { tavolo: TAVOLO }); if (!t) return
   tavolo = t
-  for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c) }
+  for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c); dimentica(c) }
   elenca()
   for (const m of t.modelli) { await carica(m); vesti(m) }
   await disegnaPezzi(); elenca(); inFila(); void elencaTavoli(); if (inquadra) inquadraTutto()
@@ -138,7 +140,7 @@ function elenca () {
       const livelli = c && m.file.some((f) => f.toLowerCase().endsWith('.livelli.glb')) ? elencoLivelli(c.gruppo) : ''
       return `<li data-c="${esc(m.codice)}"><label title="${esc(m.file.join('\n'))}"><input type="checkbox" data-v ${m.visibile ? 'checked' : ''}> ${esc(m.nome)}</label>
         <small>${c ? cm(c.altezza) + (c.scala !== 1 ? ' · era in ' + (c.scala === 0.01 ? 'cm' : 'mm') : '') : 'si apre…'} · ${m.file.length > 1 ? m.file.length + ' file' : '1 file'}</small>
-        <span class="r">${m.libreria ? '<button type="button" data-a="scheda" title="Commenti, voti e archivio di questo modello della libreria">Scheda</button>' : ''}<button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span>${livelli}</li>`
+        <span class="r">${m.libreria ? '<button type="button" data-a="scheda" title="Commenti, voti e archivio di questo modello della libreria">Scheda</button>' : ''}${nonSalvati().includes(m.codice) ? '<button type="button" data-a="salva" class="evidenza" title="Il ritocco col pennello si salva da solo fra pochi secondi: così lo salvi subito">⚠ Salva</button>' : ''}${m.originale ? `<button type="button" data-a="originale" title="Scolpito col pennello (${m.ritocchi ?? 0} salvataggi). Torna al file di partenza, che non è mai stato toccato">↺ Originale</button>` : ''}<button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span>${livelli}</li>`
     }).join('')
 }
 
@@ -167,6 +169,11 @@ $('#tavolo').addEventListener('click', (e) => {
   const fatto = () => aggiorna()
   if (b.dataset.a === 'scolpisci') { void scolpisci(m); return }
   if (b.dataset.a === 'scheda') { apriScheda(m); return }
+  if (b.dataset.a === 'salva') { void salva(c); return }
+  if (b.dataset.a === 'originale') {
+    if (!confirm(`Torno al file di partenza di «${m.nome}»? I ritocchi col pennello restano salvati nel banco, ma il modello sul tavolo torna com'era.`)) return
+    void azione('tavolo.originale', { tavolo: TAVOLO, codice: c }).then(() => { const x = caricati.get(c); if (x) { fila.remove(x.gruppo); caricati.delete(c) } dimentica(c); return aggiorna() }); return
+  }
   if (b.dataset.a === 'creta') void azione('tavolo.cambia', { tavolo: TAVOLO, codice: c, creta: !m.creta }).then(fatto)
   else if (b.dataset.a === 'su' || b.dataset.a === 'giu') void azione('tavolo.sposta', { tavolo: TAVOLO, codice: c, verso: b.dataset.a === 'su' ? -1 : 1 }).then(fatto)
   else if (b.dataset.a === 'togli') void azione('tavolo.togli', { tavolo: TAVOLO, codice: c }).then(fatto)
@@ -288,6 +295,9 @@ $('#fNuovo').addEventListener('submit', async (e) => {
   ;(f.closest('details') as HTMLDetailsElement).open = false
   avvisa(separato ? `${s.codice}: pezzo nuovo; quello di prima resta sul tavolo, separato. «Fondi» li unisce.` : `${s.codice}: modello nuovo`)
 })
+
+// il ritocco di un modello scolpito direttamente: «⚠ Salva» finché non è sul disco
+collegaSalvataggio(TAVOLO, (codice, stato) => { if (stato === 'salvato') void aggiorna(); else elenca(); if (stato === 'salvato') avvisa(`Ritocco di ${tavolo.modelli.find((m) => m.codice === codice)?.nome ?? codice} salvato nel banco`) })
 
 /** All'apertura della finestra: tavolo, altri tavoli e modelli studio. */
 export async function avviaTavolo () { await elencaTavoli(); await sfoglia(); await aggiorna(true) }
