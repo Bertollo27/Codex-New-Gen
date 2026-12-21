@@ -6,8 +6,11 @@ import { join } from 'node:path'
 import { esegui } from '../catalogo/azioni.ts'
 import { aggiungi, cartellaInArrivo, fileEsempio, type Contesto } from '../catalogo/catalogo.ts'
 import { rispondi as rispondiComune } from '../../../comune/src/risposta.ts'
+import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
+import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { ErroreComune, INTERNO } from '../catalogo/errori.ts'
 
+const ICONA = join(import.meta.dirname, 'icona.png')
 const ctx: Contesto = { dati: process.env.BOTTEGA_DATI || join(app.getPath('documents'), 'Bottega di pittura') }
 
 /** Ogni risposta alla pagina: o il risultato o l'errore col suo codice (base comune). Nessun errore si perde. */
@@ -39,12 +42,16 @@ ipcMain.handle('bottega:apri-in-arrivo', async () => {
 
 function finestra () {
   const w = new BrowserWindow({
-    width: 1400, height: 880, backgroundColor: '#15171c', title: 'Bottega di pittura',
+    width: 1400, height: 880, backgroundColor: '#15171c', title: 'Bottega di pittura', icon: ICONA,
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
   w.removeMenu()
   void w.loadFile(join(import.meta.dirname, 'pagina', 'index.html'))
 }
 
-app.whenReady().then(finestra)
+// all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12), poi la finestra
+app.whenReady().then(async () => {
+  if (await avvioConAggiornamento({ app, BrowserWindow }, 'Bottega di pittura', COLORI_BANCHI['bottega-pittura'], ICONA)) return
+  finestra()
+})
 app.on('window-all-closed', () => app.quit())
