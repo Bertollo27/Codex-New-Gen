@@ -75,14 +75,16 @@
       "dopo": [
         "spezzato"
       ],
-      "cancello": "manichino"
+      "cancello": "manichino",
+      "versione": "1"
     },
     "gusci": {
       "nome": "Gusci",
       "dopo": [
         "strati"
       ],
-      "cancello": "manichino"
+      "cancello": "manichino",
+      "versione": "1"
     },
     "pelle": {
       "nome": "Pelle",
