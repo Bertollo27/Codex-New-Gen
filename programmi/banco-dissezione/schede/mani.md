@@ -1,10 +1,11 @@
 # Scheda: punti delle mani
 
-**Cosa fa.** Aggiunge allo scheletro i 21 punti di ogni mano, stimati dalla mano della bambola, da sistemare a mano.
+**Cosa fa.** Aggiunge allo scheletro i 21 punti di ogni mano, stimati dalla mano della bambola, da sistemare a mano;
+la bambola accanto gira il palmo e piega le dita su quei punti.
 Specifica 013.
 
 **Come è fatto.** `src/scheletro/mano.ts` (nomi, ossa, quali punti sono della mano; senza three.js),
-`src/bambola/mano.ts` (punti della mano della bambola e mano portata sul modello), `centroSpessore` e `normalePalmo` in
+`src/bambola/mano.ts` (punti della mano della bambola, mano portata sul modello, palmo e dita della bambola sui punti), `centroSpessore` e `normalePalmo` in
 `src/scheletro/sezioni.ts`; nella pagina `PannelloScheletro.aggiungi` e i pulsanti 🖐 in `src/pagina/pagina.ts`.
 
 **Dati.** Nella voce «scheletro» (punti `palmo_S`, `nocca_indice_S`, `giunto2_indice_S`, `giunto3_indice_S`,
@@ -14,4 +15,4 @@ Specifica 013.
 prova la mano della bambola non combacia con la sua (mano più grossa): C sulle nocche avvisa finché il punto non sta
 sulla mano.
 
-**Prove.** `test/mano.test.ts` (4, bambola finta con le dita) e `prove/mani-finestra.cjs`.
+**Prove.** `test/mano.test.ts` (5, bambola finta con le dita) e `prove/mani-finestra.cjs`.

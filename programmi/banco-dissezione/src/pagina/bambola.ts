@@ -2,7 +2,7 @@
 // sceglie la bambola del modello fra quelle portate nel Banco (voce «bambola»), e la si vede accanto al modello nella
 // stessa posa del suo scheletro: ogni pezzo girato sul suo osso, i giunti attaccati. Si rimette in posa a ogni ritocco.
 import * as THREE from 'three'
-import { stimaMano } from '../bambola/mano.ts'
+import { ditaDaiPunti, puntiManoRif, qManoDaiPunti, stimaMano } from '../bambola/mano.ts'
 import { aMondo, leggiRif, posaDaScheletro, puntiBambola, PUNTO_GRUPPO, trasformi, type Rif, type Xyz } from '../bambola/rif.ts'
 import type { RigaRiferimento } from '../bambola/riferimenti.ts'
 import type { StatoCatena } from '../forme/fascicolo.ts'
@@ -109,7 +109,7 @@ export class PannelloBambola {
       const o = new THREE.Group(); o.name = g
       for (const p of r.pezzi.filter((p) => p.gruppo === g)) {
         const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); geo.setIndex(new THREE.BufferAttribute(p.idx, 1)); geo.computeVertexNormals()
-        const m = new THREE.Mesh(geo, mat); m.position.set(-x.perno[0], -x.perno[1], -x.perno[2]); m.raycast = () => {}; o.add(m)
+        const m = new THREE.Mesh(geo, mat); m.name = p.nome; m.position.set(-x.perno[0], -x.perno[1], -x.perno[2]); m.raycast = () => {}; o.add(m)
       }
       corpo.add(o)
     }
@@ -124,8 +124,23 @@ export class PannelloBambola {
     if (!this.accanto) return
     // la posa dello scheletro (servono anche e spalle; senza, a riposo)
     const M = this.punti && ['anca_S', 'anca_D', 'spalla_S', 'spalla_D'].every((k) => this.punti![k]) ? this.punti : null
-    const T = trasformi(r, posaDaScheletro(r, this.riposo, M))
-    for (const o of corpo.children) { o.position.copy(T[o.name].pos); o.quaternion.copy(T[o.name].q) }
+    const q = posaDaScheletro(r, this.riposo, M), H: Record<string, Record<string, Xyz> | null> = {}
+    // la mano: se lo scheletro ha i punti della mano, il palmo si gira sui suoi punti
+    for (const l of ['_S', '_D']) { H[l] = M ? puntiManoRif(r, l) : null; const qm = M && H[l] && qManoDaiPunti(H[l]!, M, l); if (qm) q['mano' + l] = qm }
+    const T = trasformi(r, q)
+    for (const o of corpo.children) {
+      o.position.copy(T[o.name].pos); o.quaternion.copy(T[o.name].q)
+      const x = r.gruppi[o.name]; for (const m of o.children) { m.position.set(-x.perno[0], -x.perno[1], -x.perno[2]); m.quaternion.identity() }
+    }
+    // le dita sui punti della mano: i punti del modello si riportano nella mano della bambola (dal palmo, in scala)
+    for (const l of ['_S', '_D']) {
+      const h = H[l], g = corpo.getObjectByName('mano' + l), pm = M?.['palmo' + l], nm = M?.['nocca_medio' + l]
+      if (!M || !h || !g || !pm || !nm || !h['palmo' + l] || !h['nocca_medio' + l]) continue
+      const qi = T['mano' + l].q.clone().invert(), V = (a: Xyz) => new THREE.Vector3().fromArray(a)
+      const s = V(nm).distanceTo(V(pm)) / Math.max(1e-6, V(h['nocca_medio' + l]).distanceTo(V(h['palmo' + l])))
+      const F = ditaDaiPunti(r, l, M, (X) => V(X).sub(V(pm)).applyQuaternion(qi).multiplyScalar(1 / s).add(V(h['palmo' + l])))
+      for (const m of g.children) { const f = F[m.name]; if (f) { m.quaternion.copy(f.q); m.position.copy(f.p) } }
+    }
     const P = Object.fromEntries(Object.entries(this.riposo).map(([k, v]) => [k, aMondo(r, T, PUNTO_GRUPPO[k], v).toArray() as Xyz]))
     for (const c of ossa.children) { const m = c as THREE.Mesh; m.geometry.dispose() }
     ossa.clear()

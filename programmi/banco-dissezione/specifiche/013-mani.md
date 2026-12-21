@@ -16,17 +16,22 @@ serve che siano perfette per la prima versione»; 00:56 «procedi con tutto, reg
 3. **Elenco dei punti**: quelli del corpo come prima; quelli della mano in un riquadro per lato, aperto quando il punto
    scelto è della mano. Sfere più piccole per i punti della mano; le ossa della mano si disegnano.
 4. **Salvataggio**: nella voce «scheletro» di sempre (aggiungere la mano cambia la firma: lo scheletro torna bozza).
-5. **Miglioramenti rispetto al cantiere**: nomi, ossa e conti puri e provati fuori dalla pagina; il file della bambola dà
+5. **Le dita della bambola seguono la mano** (bambola accanto): il palmo si gira sui punti della mano (telaio nocche di
+   indice e mignolo, palmo → nocca del medio); ogni falange gira attorno al suo giunto verso il prossimo punto noto del
+   dito, a catena dalla nocca (i punti del modello riportati nella mano della bambola dal palmo, in scala). Come il
+   «pollice libero» del cantiere, per tutte le dita: per ora senza i limiti dei giunti (Nico: non serve che siano perfette).
+6. **Miglioramenti rispetto al cantiere**: nomi, ossa e conti puri e provati fuori dalla pagina; il file della bambola dà
    i giunti delle dita per nome del pezzo (prima si ricostruivano nella pagina).
 
 ## Fatto quando
 
 - Prove pure su una bambola finta con le dita: 21 punti, giunti al loro posto, punta in fondo al dito; mano portata su un
-  modello più grande col braccio in T (scala, polso, direzione); nomi e ossa; centro dello spessore su una lastra.
+  modello più grande col braccio in T (scala, polso, direzione); nomi e ossa; centro dello spessore su una lastra; dita
+  ferme a riposo, 3ª falange piegata verso una punta spostata, palmo girato coi punti.
 - Prova nella finestra (`prove/mani-finestra.cjs`) sull'orco: senza scheletro avvisa; con lo scheletro 21 punti, riquadro
-  della mano, vista vicina, Ctrl+Z li toglie.
+  della mano, vista vicina, Ctrl+Z li toglie; riaprendo la mano resta e la bambola accanto la segue.
 
 ## Fuori (per ora)
 
-- Le dita della bambola che seguono i punti della mano (piega naturale nei limiti, pollice libero): pezzo seguente.
+- I limiti dei giunti delle dita e la piega naturale fra nocca e punta (cantiere: valori clinici AAOS), se servono.
 - Una mano tipo nostra quando il modello non ha bambola.

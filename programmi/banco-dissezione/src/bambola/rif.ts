@@ -112,7 +112,7 @@ export function puntiBambola (r: Rif): Record<string, Xyz> {
 
 const V3 = (a: Xyz) => new THREE.Vector3().fromArray(a)
 const allinea = (q: THREE.Quaternion, dRif: THREE.Vector3, dMod: THREE.Vector3) => { const a = dRif.clone().applyQuaternion(q).normalize(), b = dMod.clone().normalize(); return a.lengthSq() && b.lengthSq() ? new THREE.Quaternion().setFromUnitVectors(a, b).multiply(q) : q.clone() }
-function telaio (lat: THREE.Vector3, su: THREE.Vector3) { const x = lat.clone().normalize(), z = new THREE.Vector3().crossVectors(x, su).normalize(), y = new THREE.Vector3().crossVectors(z, x); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)) }
+export function telaio (lat: THREE.Vector3, su: THREE.Vector3) { const x = lat.clone().normalize(), z = new THREE.Vector3().crossVectors(x, su).normalize(), y = new THREE.Vector3().crossVectors(z, x); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)) }
 
 /**
  * La rotazione di ogni gruppo per portare le ossa della bambola su quelle dello scheletro del modello: bacino e petto dai
