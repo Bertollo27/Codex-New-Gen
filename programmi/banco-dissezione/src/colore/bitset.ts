@@ -14,3 +14,14 @@ export function spacchetta (testo: string, n: number): Uint8Array {
   for (let i = 0; i < n; i++) if (s.charCodeAt(i >> 3) & (1 << (i & 7))) f[i] = 1
   return f
 }
+
+/** Un byte per triangolo (le famiglie dei pattern) in testo. */
+export function byteInTesto (b: Uint8Array): string {
+  let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000))
+  return btoa(s)
+}
+export function testoInByte (t: string, n: number): Uint8Array {
+  const s = atob(t); if (s.length !== n) throw new Error(`lunghezza ${s.length} invece di ${n}`)
+  const b = new Uint8Array(n); for (let i = 0; i < n; i++) b[i] = s.charCodeAt(i)
+  return b
+}

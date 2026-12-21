@@ -12,6 +12,7 @@ export class StratiColore {
   private gruppo = new THREE.Group()
   private zoneG = new THREE.Group()
   private sceltaG = new THREE.Group()
+  private famG = new THREE.Group()
   private pos: THREE.BufferAttribute | null = null
   private nor: THREE.BufferAttribute | null = null
   private anelloM = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 48), new THREE.MeshBasicMaterial({ color: 0x3dd6ff, transparent: true, opacity: 0.9, depthTest: false, side: THREE.DoubleSide }))
@@ -27,7 +28,7 @@ export class StratiColore {
 
   constructor (v: Vista3d, contenitore: HTMLElement) {
     this.v = v; this.anelloM.renderOrder = 1001; this.anelloM.visible = false
-    this.gruppo.add(this.zoneG, this.sceltaG, this.anelloM); this.gruppo.visible = false; v.scena.add(this.gruppo)
+    this.gruppo.add(this.zoneG, this.famG, this.sceltaG, this.anelloM); this.gruppo.visible = false; v.scena.add(this.gruppo)
     v.dopoDisegno = () => { if (this.gruppo.visible && this.confronto.acceso) this.disegnaConfronto(); if (this.gruppo.visible && this.lente.accesa) this.disegnaLente() }
     v.tela.addEventListener('pointermove', (e) => { const r = v.tela.getBoundingClientRect(); this.mouse = [e.clientX - r.left, e.clientY - r.top]; if (this.confronto.acceso || this.lente.accesa) v.segnaSporco() })
     v.tela.addEventListener('pointerleave', () => { this.mouse = null; this.anelloM.visible = false; if (this.lenteEl) this.lenteEl.cv.style.display = 'none'; v.segnaSporco() })
@@ -46,7 +47,7 @@ export class StratiColore {
 
   /** Un modello nuovo: posizioni e normali di tutti i triangoli una volta sola, niente nascosto. */
   nuovoModello () {
-    this.zoneG.clear(); this.sceltaG.clear(); this.indici.clear()
+    this.zoneG.clear(); this.sceltaG.clear(); this.famG.clear(); this.indici.clear()
     const t = this.v.triangoli, n = new Float32Array(t.length), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
     for (let i = 0; i < t.length; i += 9) {
       a.fromArray(t, i); b.fromArray(t, i + 3); c.fromArray(t, i + 6); c.sub(b); b.sub(a); b.cross(c).normalize()
@@ -78,6 +79,14 @@ export class StratiColore {
     for (const c of this.zoneG.children) ((c as THREE.Mesh).material as THREE.Material).dispose()
     this.svuota(this.zoneG)
     for (const q of z) { const m = this.maglia(q.facce, new THREE.MeshLambertMaterial({ color: q.colore, transparent: velate, opacity: velate ? 0.55 : 1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })); if (m) this.zoneG.add(m) }
+    this.v.segnaSporco()
+  }
+
+  /** Le famiglie dei pattern, una tinta piatta per famiglia (velata sopra la texture). */
+  famiglie (f: { facce: Uint8Array; colore: number }[]) {
+    for (const c of this.famG.children) ((c as THREE.Mesh).material as THREE.Material).dispose()
+    this.svuota(this.famG)
+    for (const q of f) { const m = this.maglia(q.facce, new THREE.MeshBasicMaterial({ color: q.colore, transparent: true, opacity: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); if (m) { m.renderOrder = 985; this.famG.add(m) } }
     this.v.segnaSporco()
   }
 

@@ -25,3 +25,11 @@ export interface ZonaColore {
 }
 
 export interface ZoneColore { formato: 'zone-colore/1'; triangoli: number; zone: ZonaColore[] }
+
+/** I pattern salvati: le famiglie (centro, nome, materiale proposto) e la famiglia di ogni triangolo (255 = già in zona). */
+export interface PatternSalvati {
+  formato: 'pattern-banco/1'; triangoli: number; k: number
+  centri: number[][]; media: number[]; scala: number[]
+  voci: { nome: string; materiale: Materiale }[]
+  facce: string
+}
