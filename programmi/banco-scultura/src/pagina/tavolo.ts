@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
+import { dimenticaAnimazioni, preparaAnimazioni, suona, suonaTutti, tendina, tendinaTutti } from './animazioni.ts'
 import type { CartellaStudio, FileModello, ModelloTavolo, Tavolo } from '../laboratorio/tavolo.ts'
 import type { Messaggio, Scultura, V3, Versione } from '../forme/ricetta.ts'
 import { grigliaPer } from '../motore/griglia.ts'
@@ -33,7 +34,7 @@ export async function costruisci (ff: FileModello[]): Promise<THREE.Group> {
     const est = f.nome.toLowerCase().split('.').pop(), buf = f.byte.buffer.slice(f.byte.byteOffset, f.byte.byteOffset + f.byte.byteLength) as ArrayBuffer
     if (est === 'glb' || est === 'gltf') {
       const r = await new GLTFLoader().parseAsync(est === 'gltf' ? new TextDecoder().decode(buf) : buf, '')
-      g.add(r.scene)
+      g.add(r.scene); if (r.animations.length) g.userData.animazioni = [...(g.userData.animazioni ?? []), ...r.animations]
     } else if (est === 'obj') g.add(new OBJLoader().parse(new TextDecoder().decode(buf)))
     else if (est === 'stl') {
       const geo = new STLLoader().parse(buf); geo.rotateX(-Math.PI / 2)     // gli stl hanno z in alto, three y
@@ -41,7 +42,13 @@ export async function costruisci (ff: FileModello[]): Promise<THREE.Group> {
       g.add(new THREE.Mesh(geo, cretaPiena))
     }
   }
-  g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { const m = o as THREE.Mesh; m.userData.originale = m.material } })
+  // un glb senza materiale prende quello di riserva del glTF, metallico al massimo: senza riflessi nel banco sembra nero
+  // (sparisce sullo sfondo scuro). Il metallo pieno senza mappa diventa opaco: solo nella vista, il file non cambia.
+  g.traverse((o) => {
+    const m = o as THREE.Mesh; if (!m.isMesh) return
+    for (const x of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) if (x.isMeshStandardMaterial && x.metalness > 0.5 && !x.metalnessMap) x.metalness = 0
+    m.userData.originale = m.material
+  })
   return g
 }
 
@@ -101,6 +108,7 @@ async function carica (m: ModelloTavolo) {
     const g = await costruisci(ff), { altezza, scala } = normalizza(g)
     preparaRaggi(g); g.name = m.codice; fila.add(g); caricati.set(m.codice, { gruppo: g, altezza, scala })
     setTimeout(() => lavoroDi(g), 50)   // i vertici si saldano subito, così il primo colpo di pennello non aspetta
+    preparaAnimazioni(m.codice, g)
     if (m.libreria) dopoCaricato(m, g)
   } catch (e) { avvisa(`«${m.nome}» non si apre: ${(e as Error).message}`, true) }
 }
@@ -109,7 +117,7 @@ async function carica (m: ModelloTavolo) {
 export async function aggiorna (inquadra = false) {
   const t = await azione<Tavolo>('tavolo.leggi', { tavolo: TAVOLO }); if (!t) return
   tavolo = t
-  for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c); dimentica(c) }
+  for (const [c, x] of caricati) if (!t.modelli.some((m) => m.codice === c)) { fila.remove(x.gruppo); caricati.delete(c); dimentica(c); dimenticaAnimazioni(c) }
   elenca()
   for (const m of t.modelli) { await carica(m); vesti(m) }
   await disegnaPezzi(); elenca(); inFila(); void elencaTavoli(); if (inquadra) inquadraTutto()
@@ -135,12 +143,12 @@ function elenca () {
   $('#tavolo').innerHTML = (S.codice ? `<li class="scultura"><label><input type="checkbox" data-scultura ${scultaVisibile ? 'checked' : ''}> ${esc(`${S.codice} · ${nomeDi(S.codice)}`)}</label><small>ci lavori adesso</small><span class="r"><button type="button" data-archivia title="Non compare più nel banco (i file restano sul disco). Il tavolo resta senza scultura finché non ne apri o crei una.">Archivia</button></span></li>` : '<li class="scultura"><small>Nessuna scultura su questo tavolo: «Nuova dall\'esempio», «Modello nuovo» o «Scolpisci» accanto a un modello. I modelli si scolpiscono anche direttamente.</small></li>') +
     (tavolo.pezzi ?? []).map((c) => `<li class="scultura" data-p="${esc(c)}"><label><input type="checkbox" data-pv ${pezziSpenti.has(c) ? '' : 'checked'}> ${esc(c)} · ${esc(nomeDi(c))}</label><small>pezzo separato</small>
         <span class="r"><button type="button" data-pa="lavora" title="Lavora su questo pezzo (l'altro resta sul tavolo)">Lavora qui</button><button type="button" data-pa="fondi" title="Fondi questo pezzo nella scultura su cui lavori: diventa una scultura sola">Fondi</button><button type="button" data-pa="togli" title="Toglilo dal tavolo (la scultura resta nell'archivio)">✕</button></span></li>`).join('') +
-    tavolo.modelli.map((m, i) => {
+    tendinaTutti() + tavolo.modelli.map((m, i) => {
       const c = caricati.get(m.codice)
       const livelli = c && m.file.some((f) => f.toLowerCase().endsWith('.livelli.glb')) ? elencoLivelli(c.gruppo) : ''
       return `<li data-c="${esc(m.codice)}"><label title="${esc(m.file.join('\n'))}"><input type="checkbox" data-v ${m.visibile ? 'checked' : ''}> ${esc(m.nome)}</label>
         <small>${c ? cm(c.altezza) + (c.scala !== 1 ? ' · era in ' + (c.scala === 0.01 ? 'cm' : 'mm') : '') : 'si apre…'} · ${m.file.length > 1 ? m.file.length + ' file' : '1 file'}</small>
-        <span class="r">${m.libreria ? '<button type="button" data-a="scheda" title="Commenti, voti e archivio di questo modello della libreria">Scheda</button>' : ''}${nonSalvati().includes(m.codice) ? '<button type="button" data-a="salva" class="evidenza" title="Il ritocco col pennello si salva da solo fra pochi secondi: così lo salvi subito">⚠ Salva</button>' : ''}${m.originale ? `<button type="button" data-a="originale" title="Scolpito col pennello (${m.ritocchi ?? 0} salvataggi). Torna al file di partenza, che non è mai stato toccato">↺ Originale</button>` : ''}<button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span>${livelli}</li>`
+        <span class="r">${m.libreria ? '<button type="button" data-a="scheda" title="Commenti, voti e archivio di questo modello della libreria">Scheda</button>' : ''}${nonSalvati().includes(m.codice) ? '<button type="button" data-a="salva" class="evidenza" title="Il ritocco col pennello si salva da solo fra pochi secondi: così lo salvi subito">⚠ Salva</button>' : ''}${m.originale ? `<button type="button" data-a="originale" title="Scolpito col pennello (${m.ritocchi ?? 0} salvataggi). Torna al file di partenza, che non è mai stato toccato">↺ Originale</button>` : ''}<button type="button" data-a="scolpisci" title="Ne fa una scultura in argilla, da lavorare con tutti i pennelli (il modello resta com'è)">Scolpisci</button><button type="button" data-a="creta" aria-pressed="${!!m.creta}" title="Mostralo color creta, come la scultura">Creta</button><button type="button" data-a="su" ${i ? '' : 'disabled'} title="Più vicino alla scultura">◀</button><button type="button" data-a="giu" ${i < tavolo.modelli.length - 1 ? '' : 'disabled'} title="Più lontano">▶</button><button type="button" data-a="togli" title="Toglilo dal tavolo (il file resta dov'è)">✕</button></span>${tendina(m.codice)}${livelli}</li>`
     }).join('')
 }
 
@@ -155,6 +163,8 @@ function elencoLivelli (g: THREE.Group) {
 }
 $('#tavolo').addEventListener('change', (e) => {
   const el = e.target as HTMLInputElement
+  if (el.dataset.animTutti != null) { suonaTutti(el.value); elenca(); return }
+  if (el.dataset.anim) { suona(el.dataset.anim, el.value); return }
   if (el.dataset.livello) { const o = fila.getObjectById(Number(el.dataset.livello)); if (o) o.visible = el.checked; return }
   if (el.dataset.pv != null) { const c = el.closest<HTMLElement>('li[data-p]')!.dataset.p!; if (el.checked) pezziSpenti.delete(c); else pezziSpenti.add(c); disegnaPezzi(); return }
   if (el.dataset.scultura != null) { scultaVisibile = el.checked; localStorage.setItem(chiaveVisibile, el.checked ? 'si' : 'no'); inFila(); return }
