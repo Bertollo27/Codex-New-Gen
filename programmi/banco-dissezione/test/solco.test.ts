@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { byteInTesto, testoInByte } from '../src/colore/bitset.ts'
 import { pezziDaProposta, propostaValida } from '../src/colore/proposta.ts'
-import { catenaNelSolco, tagliaNelSolco } from '../src/colore/solco.ts'
+import { catenaNelSolco, tagliaInScatola, tagliaNelSolco } from '../src/colore/solco.ts'
 import { salda } from '../src/colore/superficie.ts'
 
 /** Un tubo alto 1 m con una strozzatura (il solco) a quota «gola»; con gola = null il tubo è liscio. */
@@ -61,4 +61,13 @@ test('un pezzo tagliato fuori da un solco ha «da guardare» nel nome', () => {
   const p = propostaValida({ formato: 'pezzi-proposta/1', tipi: ['stivale', 'schiniere'], zone: ['gambe'], facce: n, lab: byteInTesto(lab), sicurezza: byteInTesto(sic), zona: byteInTesto(new Uint8Array(n)) })
   const c = catenaNelSolco(s, p)
   assert.ok(pezziDaProposta(c.proposta, 60, c.dubbi).some((q) => q.nome.endsWith('· da guardare')))
+})
+
+test('la correzione a due pennellate taglia nel solco fra il pezzo e il vicino', () => {
+  const { s, z } = tubo(0.55)
+  const dentro = Uint8Array.from(z.map((q) => (q > 0.45 && q < 0.5 ? 1 : 0))), fuori = Uint8Array.from(z.map((q) => (q > 0.6 && q < 0.62 ? 1 : 0)))
+  const x = tagliaInScatola(s, dentro, fuori)
+  assert.ok(x && !x.daGuardare)
+  for (let t = 0; t < z.length; t++) if (z[t] > 0.45 && Math.abs(z[t] - 0.55) > 0.03 && z[t] < 0.62) assert.equal(x.facce[t], z[t] < 0.55 ? 1 : 0, `quota ${z[t]}`)
+  assert.equal(tagliaInScatola(s, dentro, new Uint8Array(z.length)), null)
 })

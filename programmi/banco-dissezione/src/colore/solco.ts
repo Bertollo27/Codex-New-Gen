@@ -18,7 +18,7 @@ export interface Taglio {
   facce: Uint8Array
   n: number
   latiBordo: number
-  /** solco sui lati del bordo: 10°, 50°, 90° percentile (null se il pezzo non ha bordo nella regione) */
+  /** solco sui lati del bordo: 10°, 50°, 90° percentile (null = nessun lato di bordo: il pezzo era già staccato) */
   solco: [number, number, number] | null
   daGuardare: boolean
 }
@@ -89,7 +89,23 @@ export function tagliaNelSolco (s: Superficie, regione: ArrayLike<number>, dentr
   for (let i = 0; i < n; i++) if (lato[i]) { facce[regione[i]] = 1; k++ }
   for (let e = 0; e < m; e++) if (lato[ea[e]] !== lato[eb[e]]) bordo.push(q[e])
   const solco = bordo.length ? [10, 50, 90].map((p) => +percentile(bordo, p).toFixed(3)) as [number, number, number] : null
-  return { facce, n: k, latiBordo: bordo.length, solco, daGuardare: !solco || solco[1] < SOLCO_DUBBIO }
+  // senza lati di bordo il pezzo è già staccato dal vicino (gusci separati): niente da guardare
+  return { facce, n: k, latiBordo: bordo.length, solco, daGuardare: !!solco && solco[1] < SOLCO_DUBBIO }
+}
+
+/**
+ * La correzione a due pennellate: la regione è la scatola dei due semi allargata del 4,2% della figura (come la catena).
+ * null se il taglio non riesce (semi fuori dalla regione).
+ */
+export function tagliaInScatola (s: Superficie, dentro: Uint8Array, fuori: Uint8Array): Taglio | null {
+  const P = s.punti, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], b0 = [...lo], b1 = [...hi]
+  for (let v = 0; v < s.nv; v++) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[v * 3 + k]); hi[k] = Math.max(hi[k], P[v * 3 + k]) }
+  const M = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 0.042
+  const centro = (t: number, k: number) => (P[s.sald[t * 3] * 3 + k] + P[s.sald[t * 3 + 1] * 3 + k] + P[s.sald[t * 3 + 2] * 3 + k]) / 3
+  for (let t = 0; t < s.nt; t++) if (dentro[t] || fuori[t]) for (let k = 0; k < 3; k++) { const x = centro(t, k); b0[k] = Math.min(b0[k], x - M); b1[k] = Math.max(b1[k], x + M) }
+  const regione: number[] = []
+  for (let t = 0; t < s.nt; t++) { let ok = true; for (let k = 0; k < 3 && ok; k++) { const x = centro(t, k); ok = x >= b0[k] && x <= b1[k] } if (ok) regione.push(t) }
+  try { return tagliaNelSolco(s, regione, dentro, fuori) } catch { return null }
 }
 
 /**
