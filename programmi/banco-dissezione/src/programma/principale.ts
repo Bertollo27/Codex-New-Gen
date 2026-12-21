@@ -102,6 +102,8 @@ function finestra () {
     width: 1500, height: 900, backgroundColor: '#15171c', title: 'Banco di Dissezione',
     webPreferences: { preload: join(import.meta.dirname, 'ponte.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   })
+  // l'officina è una finestra nascosta: chiusa quella del Banco si chiude tutto (pc2 21/12: restava acceso di nascosto)
+  w.on('closed', () => { chiudiOfficina(); app.quit() })
   w.removeMenu()
   void w.loadURL('banco://app/pagina/index.html')
 }
