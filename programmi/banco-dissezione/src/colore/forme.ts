@@ -35,6 +35,8 @@ export type Gruppo = typeof GRUPPI[number]
 export const CORPI = ['testa', 'busto', 'braccio_sx', 'braccio_dx', 'mano_sx', 'mano_dx', 'gambe'] as const
 export const nomeCorpo = (c: string) => c.replace(/_sx$/, ' sx').replace(/_dx$/, ' dx').replace(/_/g, ' ')
 
+import type { GruppoProposta } from './gruppo.ts'
+
 export interface ZoneColore {
   formato: 'zone-colore/1'; triangoli: number; zone: ZonaColore[]
   /** gli automatismi già messi in zone (es. «riconoscitore:<impronta>», «pezzi»): non tornano anche se Nico toglie le loro zone */
@@ -47,7 +49,14 @@ export interface ZoneColore {
   insiemi?: Insieme[]
 }
 
-export interface Insieme { id: string; nome: string; pezzi: string[] }
+export interface Insieme {
+  id: string; nome: string; pezzi: string[]
+  /** il lavoro gruppo/1 chiesto al riconoscitore e la sua proposta (che cos'è, colori), finché Nico non sceglie */
+  lavoro?: string
+  proposta?: GruppoProposta
+  /** il tipo scelto da Nico (✓ su una proposta, o scritto) */
+  tipo?: string
+}
 
 /** I pattern salvati: le famiglie (centro, nome, materiale proposto) e la famiglia di ogni triangolo (255 = già in zona). */
 export interface PatternSalvati {

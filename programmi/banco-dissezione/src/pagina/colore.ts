@@ -3,7 +3,7 @@
 // nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). «🔳 Fino ai margini» e
 // «〰 Linea» lavorano sui margini (famiglie di pattern, salti di colore, pieghe), che fermano anche «💧 Cola». I conti
 // stanno in src/colore/ (funzioni pure); qui gesti e disegno.
-import { impacchetta, spacchetta } from '../colore/bitset.ts'
+import { byteInTesto, impacchetta, spacchetta } from '../colore/bitset.ts'
 import { CORPI, GRUPPI, MATERIALI, nomeCorpo, type Gruppo, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
 import { finoAiMargini, linea } from '../colore/margini.ts'
 import { cssLab, labInRgb, type Lab } from '../colore/lab.ts'
@@ -178,7 +178,7 @@ export class PannelloColore {
     const n = this.vista.triangoli.length / 9
     this.zone = zone && zone.triangoli === n ? zone.zone.map((z) => ({ ...z, f: spacchetta(z.facce, n) })) : []
     this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
-    this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.insiemi = zone && zone.triangoli === n ? zone.insiemi ?? [] : []; this.accesi = null; this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
+    this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.insiemi = zone && zone.triangoli === n ? zone.insiemi ?? [] : []; this.accesi = null; this.seguiProposte(); this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
     this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello(); this.suCorpi()
   }
@@ -559,6 +559,34 @@ export class PannelloColore {
     this.insiemi.push({ id: `g-${Date.now().toString(36)}`, nome: nome.slice(0, 80), pezzi: [...this.accesi] })
     const n = this.accesi.size; this.accesi = new Set(); el.value = ''
     this.cambiaZone(); this.avvisa(`Gruppo «${nome}» fatto con ${n} pezzi. Accendi i prossimi, o «🧩 Componi» per uscire.`, true)
+    void this.chiediProposta(this.insiemi[this.insiemi.length - 1])
+  }
+
+  /** Il riconoscitore guarda solo il gruppo e propone che cos'è (lavoro gruppo/1); la proposta arriva da sola. */
+  private async chiediProposta (g: Insieme) {
+    const codice = this.codice; if (!codice) return
+    const nt = this.vista.triangoli.length / 9, f = new Uint8Array(nt)
+    for (const z of this.zone) if (g.pezzi.includes(z.id)) for (let t = 0; t < nt; t++) if (z.f[t]) f[t] = 1
+    const r = await this.chiama(() => window.banco.gruppo(codice, g.nome, byteInTesto(f), nt))
+    if (!r || codice !== this.codice) return
+    g.lavoro = r.lavoro; delete g.proposta; this.salvaPresto(); this.elencoInsiemi(); this.seguiProposte()
+  }
+
+  private timerProposte = 0
+  /** Ogni 10 s guarda se il riconoscitore ha risposto per i gruppi in attesa (al massimo 30 minuti). */
+  private seguiProposte (giro = 0) {
+    clearTimeout(this.timerProposte)
+    const codice = this.codice, attesa = this.insiemi.filter((g) => g.lavoro && !g.proposta && !g.tipo)
+    if (!codice || !attesa.length || giro > 180) return
+    this.timerProposte = window.setTimeout(async () => {
+      for (const g of attesa) {
+        const r = await this.chiama(() => window.banco.esitoGruppo(codice, g.lavoro!))
+        if (codice !== this.codice) return
+        if (r === null) { delete g.lavoro; this.salvaPresto(); continue }   // errore del riconoscitore: si può richiedere
+        if (r.proposta) { g.proposta = r.proposta; this.salvaPresto() }
+      }
+      this.elencoInsiemi(); this.seguiProposte(giro + 1)
+    }, giro ? 10_000 : 3_000)
   }
 
   /** ↺ Riapri: i pezzi del gruppo tornano accesi per cambiarli; il gruppo si rifà con «Fai gruppo». */
@@ -576,6 +604,16 @@ export class PannelloColore {
       const b = (x: string, tit: string, f: () => void) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = x; e.title = tit; e.addEventListener('click', f); return e }
       const orig = this.insiemi.find((x) => x.id === g.id)!
       li.append(t, n, b('↺', 'Riapri: i suoi pezzi tornano accesi per cambiarli', () => this.riapri(orig)), b('✕', 'Sciogli il gruppo (i pezzi restano)', () => { this.insiemi = this.insiemi.filter((x) => x !== orig); this.cambiaZone() }))
+      // proposte: che cos'è (✓ per sceglierlo) e i colori principali; il tipo scelto non lo tocca più nessuna analisi
+      const pr = document.createElement('div'); pr.className = 'proposte'
+      if (orig.tipo) pr.append(b(`✓ ${orig.tipo.replace(/_/g, ' ')}`, 'Tipo scelto da te: clic per tornare alle proposte', () => { delete orig.tipo; this.salvaPresto(); this.elencoInsiemi() }))
+      else if (orig.proposta) {
+        if (orig.proposta.non_so) { const q = document.createElement('small'); q.className = 'tenue'; q.textContent = '🔍 il riconoscitore non sa dire cos\'è; forse:'; pr.append(q) }
+        for (const x of orig.proposta.tipi) pr.append(b(`${x.tipo.replace(/_/g, ' ')} ${Math.round(x.sicurezza * 100)}%`, 'Proposta del riconoscitore: clic per sceglierla', () => { orig.tipo = x.tipo; this.salvaPresto(); this.elencoInsiemi() }))
+      } else if (orig.lavoro) { const q = document.createElement('small'); q.className = 'tenue'; q.textContent = '🔍 il riconoscitore guarda il gruppo…'; pr.append(q) }
+      else pr.append(b('🔍 Chiedi cos\'è', 'Il riconoscitore guarda solo questo gruppo e propone che cos\'è', () => void this.chiediProposta(orig)))
+      for (const c of orig.proposta?.colori ?? []) { const q = document.createElement('i'); q.className = 'tinta'; q.style.background = c.rgb; q.title = `${c.rgb} · ${Math.round(c.quota * 100)}%`; pr.append(q) }
+      li.append(pr)
       return li
     }))
   }

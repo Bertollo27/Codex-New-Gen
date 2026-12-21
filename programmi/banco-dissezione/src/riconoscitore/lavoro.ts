@@ -10,6 +10,7 @@ import { ErroreComune } from '../archivio/errori.ts'
 import type { ZoneRiconoscitore } from '../colore/riconoscitore.ts'
 import { propostaValida } from '../colore/proposta.ts'
 import { importaProposta } from '../archivio/ponte.ts'
+import { propostaGruppoValida, type GruppoProposta } from '../colore/gruppo.ts'
 
 /** Gli angoli delle foto (come il cantiere: 8 attorno) e il lato in pixel. */
 export const ANGOLI_ZONE = [0, 45, 90, 135, 180, 225, 270, 315]
@@ -199,4 +200,37 @@ export async function scansione (ctx: Contesto, d: { codice: string; modello: st
   writeFileSync(join(dir, 'info.json.tmp'), JSON.stringify(info)); renameSync(join(dir, 'info.json.tmp'), join(dir, 'info.json'))
   try { await chiediLavoro(dir) } catch { return fine('in corso', { lavoro, nota: 'il riconoscitore non risponde: il lavoro aspetta che si accenda' }) }
   return fine('in corso', { lavoro, nota: 'il riconoscitore lavora' })
+}
+
+// 🧩 PROPOSTE SUL GRUPPO (lavoro gruppo/1, concordato col riconoscitore il 21/12): il Banco scrive gruppo.bin (un byte
+// per triangolo, 1 = nel gruppo) e per ultimo info.json; il riconoscitore fotografa solo il gruppo e risponde con
+// <codice>.gruppo.json (gruppo-proposta/1) e, per ultimo, fatto.json. Un riconoscitore spento non blocca: il lavoro aspetta.
+export const cartellaGruppi = (ctx: Contesto, codice: string) => join(cartellaRic(ctx, codice), '_gruppo')
+
+export async function chiediGruppo (ctx: Contesto, d: { codice: string; modello: string; nome: unknown; gruppo: unknown; nfacce: unknown; adesso?: number }): Promise<{ lavoro: string; nota?: string }> {
+  if (!Number.isInteger(d.nfacce) || (d.nfacce as number) < 1 || (d.nfacce as number) > 2e7) throw new ErroreComune('Gruppo: numero di triangoli non valido', 'BC-0001')
+  if (typeof d.nome !== 'string' || !d.nome.trim() || d.nome.length > 80) throw new ErroreComune('Gruppo: serve un nome', 'BC-0001')
+  if (typeof d.gruppo !== 'string') throw new ErroreComune('Gruppo: triangoli mancanti', 'BC-0001')
+  const n = d.nfacce as number, g = Buffer.from(d.gruppo, 'base64')
+  if (g.length !== n) throw new ErroreComune(`Gruppo: ${g.length} triangoli invece di ${n}`, 'BC-0001')
+  let quanti = 0; for (let i = 0; i < g.length; i++) if (g[i]) { g[i] = 1; quanti++ }
+  if (!quanti) throw new ErroreComune('Gruppo: è vuoto', 'BC-0001')
+  const lavoro = `${d.codice}-${d.adesso ?? Date.now()}`, dir = join(cartellaGruppi(ctx, d.codice), lavoro)
+  mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'gruppo.bin'), g)
+  const info = { tipo: 'gruppo', formato: 'gruppo/1', chiave: d.codice, modello: d.modello, nfacce: n, nome: d.nome.trim() }
+  writeFileSync(join(dir, 'info.json.tmp'), JSON.stringify(info)); renameSync(join(dir, 'info.json.tmp'), join(dir, 'info.json'))
+  try { await chiediLavoro(dir) } catch { return { lavoro, nota: 'il riconoscitore non risponde: il lavoro aspetta che si accenda' } }
+  return { lavoro }
+}
+
+/** L'esito di un lavoro gruppo/1: null se non ancora; se no la proposta controllata. */
+export function esitoGruppo (ctx: Contesto, d: { codice: string; lavoro: unknown }): { proposta: GruppoProposta | null } {
+  if (typeof d.lavoro !== 'string' || !LAVORO.test(d.lavoro) || !d.lavoro.startsWith(d.codice + '-')) throw new ErroreComune('Gruppo: lavoro sconosciuto', 'BC-0001')
+  const dir = join(cartellaGruppi(ctx, d.codice), d.lavoro)
+  let fatto: { errore?: unknown }
+  try { fatto = JSON.parse(readFileSync(join(dir, 'fatto.json'), 'utf8')) } catch { return { proposta: null } }
+  if (fatto?.errore) throw new ErroreComune(`Il riconoscitore non è riuscito a guardare il gruppo: ${String(fatto.errore).slice(0, 300)}`, 'BD-0020')
+  let p: unknown
+  try { p = JSON.parse(readFileSync(join(dir, `${d.codice}.gruppo.json`), 'utf8')) } catch { throw new ErroreComune('Risposta del riconoscitore: manca la proposta sul gruppo', 'BD-0019') }
+  return { proposta: propostaGruppoValida(p) }
 }

@@ -82,3 +82,11 @@ body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body
 #puntoInCorso { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5; pointer-events: none; background: rgba(20, 22, 28, .88); border: 2px solid var(--oro); color: #fff; padding: 6px 18px; border-radius: 10px; font-size: 22px; font-weight: 700; white-space: nowrap; text-align: center }
 #puntoInCorso small { display: block; font-size: 13px; font-weight: 400; color: #d8d8d8 }
 #puntoInCorso.manca { border-color: var(--ambra) }
+/* 🧩 gruppi composti: nome, pezzi, ↺ ✕, poi le proposte del riconoscitore e i colori (specifica 024) */
+#insiemi { list-style: none; margin: 4px 0; padding: 0 }
+#insiemi li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 4px; padding: 4px 0; border-bottom: 1px solid var(--linea); font-size: 12px }
+#insiemi li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600 } #insiemi li small { color: var(--tenue) }
+#insiemi li button { padding: 2px 5px; font-size: 12px }
+#insiemi .proposte { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
+#insiemi .tinta { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--linea) }
+#rigaGruppo input { min-width: 0; flex: 1 }
