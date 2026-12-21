@@ -70,6 +70,7 @@ export class PannelloScheletro {
 
   /** Lo scheletro del modello aperto (o null): ufficiale = l'approvazione vale ancora. */
   carica (codice: string | null, sk: Scheletro | null, ufficiale: boolean) {
+    if (codice !== this.codice) this.daSalvare = false
     this.codice = codice; this.sk = sk; this.scelto = null; this.storia = []; this.rifare = []; this.ufficiale = ufficiale
     this.ridisegna()
   }
@@ -224,7 +225,9 @@ export class PannelloScheletro {
   suRipetiSalvato: () => void = () => {}
 
   /** Salva un secondo dopo l'ultimo ritocco (o subito, se serve prima di approvare). */
-  private salvaPresto () { clearTimeout(this.timer); this.ufficiale = false; this.timer = window.setTimeout(() => void this.salva(), 1000) }
+  /** c'è un ritocco non ancora sul disco (in attesa del salvataggio o salvataggio fallito) */
+  daSalvare = false
+  private salvaPresto () { clearTimeout(this.timer); this.daSalvare = true; this.ufficiale = false; this.timer = window.setTimeout(() => void this.salva(), 1000) }
 
   async salva (): Promise<boolean> {
     clearTimeout(this.timer)
@@ -233,6 +236,7 @@ export class PannelloScheletro {
     const r = await this.chiama(() => window.banco.azione<{ scartati?: string[] }>('banco.scheletro', { codice, scheletro }))
     this.suSalvato('punti dello scheletro', !!r)
     if (!r) return false
+    if (codice === this.codice) this.daSalvare = false
     if (r.scartati?.length) this.avvisa(`Salvato, ma senza ${r.scartati.join(', ')}: coordinate non valide, rimettili col clic`)
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)

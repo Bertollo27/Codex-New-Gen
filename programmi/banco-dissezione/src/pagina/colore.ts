@@ -190,6 +190,7 @@ export class PannelloColore {
   /** Il modello aperto, le sue zone e le pieghe salvate (o null): la superficie si prepara entrando nella fase. */
   carica (codice: string | null, zone: ZoneColore | null, pieghe: PiegheSalvate | null = null) {
     const stesso = codice === this.codice && this.sup?.nt === this.vista.triangoli.length / 9
+    if (codice !== this.codice) this.daSalvare = false
     this.codice = codice; if (!stesso) { this.sup = null; this.L = null; this.margini.carica(pieghe) }
     this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.vicino = null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.rifare = []; this.daUnire = null
     clearTimeout(this.timerBozza); this.bozzaPronta = false
@@ -470,7 +471,9 @@ export class PannelloColore {
 
   private cambiaZone () { this.disegnaZone(); this.nascondi(); this.salvaPresto(); this.pannello(); this.suCorpi() }
 
-  private salvaPresto () { clearTimeout(this.timerSalva); this.timerSalva = window.setTimeout(() => void this.salva(), 800) }
+  /** c'è una modifica non ancora sul disco (in attesa del salvataggio o salvataggio fallito) */
+  daSalvare = false
+  private salvaPresto () { clearTimeout(this.timerSalva); this.daSalvare = true; this.timerSalva = window.setTimeout(() => void this.salva(), 800) }
 
   async salva () {
     clearTimeout(this.timerSalva)
@@ -481,6 +484,7 @@ export class PannelloColore {
     const ok = !!(await this.chiama(() => window.banco.azione('banco.colore', { codice, zone })))
     this.suSalvato('zone e pezzi', ok)
     if (!ok) return
+    if (codice === this.codice) this.daSalvare = false
     const c = await this.chiama(() => window.banco.azione<StatoCatena[]>('banco.catena', { codice }))
     if (c && codice === this.codice) this.suCatena(c)
   }

@@ -21,6 +21,7 @@ import type { VoceSalvata } from '../../../comune/src/forme.ts'
 import { StratiColore } from './vista-colore.ts'
 import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
+import { registraLavoroNonSalvato } from '../../../comune/src/pagina/chiusura.ts'
 import { costruisciLivelli } from './livelli.ts'
 import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
@@ -417,4 +418,13 @@ apriFase(fase)
 const daAprire = new URLSearchParams(location.search).get('modello')
 if (daAprire) void mostra(() => window.banco.riapri(daAprire))
 // lavoro non salvato: chiudendo la scheda (✕, Ctrl+W) o il Banco si chiede prima
-window.addEventListener('beforeunload', (e) => { if (falliti.size) e.preventDefault() })
+// prima di chiudere la scheda o il programma: il conto di ciò che non è sul disco (base comune, Nico 22/12)
+registraLavoroNonSalvato({
+  conto: () => {
+    const v = new Set(falliti)
+    if (pannello.daSalvare) v.add('punti dello scheletro')
+    if (colore.daSalvare) v.add('zone e pezzi')
+    return [...v]
+  },
+  salvaTutto: async () => { if (colore.daSalvare || falliti.has('zone e pezzi')) await colore.salva(); if (pannello.daSalvare || falliti.has('punti dello scheletro')) await pannello.salva() },
+})

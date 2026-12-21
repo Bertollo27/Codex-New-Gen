@@ -4,6 +4,7 @@
 // una piccola pagina della base comune (pagina/striscia/). Solo la scheda davanti si vede e si disegna.
 // Nato nel banco di scultura (PR 288), qui generico: la chiave di una scheda la sceglie il programma. Electron arriva
 // come parametro (la base comune non importa Electron), come in avvioConAggiornamento.
+import { primaDiChiudere, type PaginaDaChiudere } from './chiusura.ts'
 
 export const ALTEZZA_STRISCIA = 38
 
@@ -77,6 +78,11 @@ export class Schede<WC = PaginaScheda> {
   private davanti = ''
   /** si chiude tutta la finestra: le schede che spariscono non si «dimenticano» (al riavvio si riaprono) */
   private chiudendo = false
+  /** la chiusura della finestra ha già passato il conto del lavoro non salvato */
+  private permessa = false
+  private chiedendo = false
+  /** schede la cui chiusura è già stata confermata: la loro beforeunload non chiede di nuovo */
+  private lasciate = new Set<string>()
   private pronta: Promise<void>
   private o: OpzioniSchede
   private e: PezziSchede
@@ -90,12 +96,16 @@ export class Schede<WC = PaginaScheda> {
     this.w.removeMenu()
     this.w.on('page-title-updated', (ev: { preventDefault (): void }) => ev.preventDefault())
     for (const ev of ['resize', 'show', 'ready-to-show', 'maximize', 'unmaximize', 'restore']) this.w.on(ev, () => this.disponi())
-    this.w.on('close', () => { this.chiudendo = true })
+    // chiusa la finestra: prima il conto degli elementi non salvati in tutte le schede (chiusura.ts)
+    this.w.on('close', (ev?: { preventDefault (): void }) => {
+      if (!this.permessa) { ev?.preventDefault(); void this.chiediEChiudi(); return }
+      this.chiudendo = true
+    })
     this.w.on('closed', () => o.allaChiusura())
     this.pronta = this.w.loadFile(o.striscia, { query: { colore: o.colore } })
     const h = e.ipcMain.handle.bind(e.ipcMain)
     h('schede:attiva', (_e, t) => { if (typeof t === 'string' && this.viste.has(t)) this.attiva(t) })
-    h('schede:chiudi', (_e, t) => { if (typeof t === 'string') this.chiudi(t) })
+    h('schede:chiudi', (_e, t) => { if (typeof t === 'string') void this.chiudi(t) })
     h('schede:nuova', () => { void this.apri(o.nuova()) })
     h('schede:rinomina', (_e, t, n) => { if (o.rinomina && typeof t === 'string' && this.viste.has(t) && typeof n === 'string') { o.rinomina(t, n.slice(0, 60)); this.aggiorna() } })
     h('schede:sposta', (_e, t, verso) => this.sposta(String(t), verso === 1 ? 1 : -1))
@@ -117,6 +127,7 @@ export class Schede<WC = PaginaScheda> {
     wc.on('before-input-event', (ev: { preventDefault (): void }, i: Tasto & { type: string }) => { if (i.type === 'keyDown' && this.tasto(i)) ev.preventDefault() })
     // una scheda con lavoro non salvato chiede prima di chiudersi (la pagina lo dice con beforeunload)
     wc.on('will-prevent-unload', (ev: { preventDefault (): void }) => {
+      if (this.lasciate.has(chiave)) { ev.preventDefault(); return }
       const r = this.e.dialog.showMessageBoxSync(this.w, { type: 'question', buttons: ['Chiudi comunque', 'Annulla'], defaultId: 1, cancelId: 1, title: 'Lavoro non salvato', message: `Su «${this.o.nome(chiave)}» c'è lavoro non salvato. Chiudo la scheda lo stesso?` })
       if (r === 0) ev.preventDefault()
     })
@@ -143,8 +154,30 @@ export class Schede<WC = PaginaScheda> {
     this.aggiorna()
   }
 
-  /** Chiude una scheda (la pagina può chiedere se c'è lavoro non salvato). */
-  chiudi (chiave: string) { this.viste.get(chiave)?.webContents.close({ waitForBeforeUnload: true }) }
+  /** Chiude una scheda: se ha elementi non salvati prima il conto (Salva tutti, Continua senza salvare, Annulla). */
+  async chiudi (chiave: string) {
+    const v = this.viste.get(chiave); if (!v || this.chiedendo) return
+    this.chiedendo = true
+    try {
+      if (!(await primaDiChiudere(this.e.dialog, this.w, [this.daChiudere(chiave, v)]))) return
+      this.lasciate.add(chiave)
+      v.webContents.close({ waitForBeforeUnload: true })
+    } finally { this.chiedendo = false }
+  }
+
+  private daChiudere (chiave: string, v: Vista): PaginaDaChiudere {
+    const wc = v.webContents as unknown as Partial<PaginaDaChiudere>
+    return { nome: this.o.nome(chiave), executeJavaScript: (js, g) => wc.executeJavaScript ? wc.executeJavaScript(js, g) : Promise.resolve(null) }
+  }
+
+  private async chiediEChiudi () {
+    if (this.chiedendo) return
+    this.chiedendo = true
+    let si = false
+    try { si = await primaDiChiudere(this.e.dialog, this.w, this.ordine.map((k) => this.daChiudere(k, this.viste.get(k)!))) } finally { this.chiedendo = false }
+    if (!si || this.w.isDestroyed()) return
+    this.permessa = true; this.w.close()
+  }
 
   private togli (chiave: string) {
     const v = this.viste.get(chiave); if (!v) return
@@ -195,7 +228,7 @@ export class Schede<WC = PaginaScheda> {
     if (k === 'tab' && n > 1) { this.attiva(this.ordine[(p + (i.shift ? n - 1 : 1)) % n]); return true }
     if (/^[1-9]$/.test(k)) { const j = k === '9' ? n - 1 : Number(k) - 1; if (j < n) this.attiva(this.ordine[j]); return true }
     if (k === 't') { void this.apri(this.o.nuova()); return true }
-    if (k === 'w') { if (this.davanti) this.chiudi(this.davanti); return true }
+    if (k === 'w') { if (this.davanti) void this.chiudi(this.davanti); return true }
     return false
   }
 }
