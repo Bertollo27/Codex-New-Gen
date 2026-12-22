@@ -71,7 +71,7 @@ export function punteggio (esiti: EsitoCatena[], prima?: Uint8Array, dopo?: Uint
 }
 
 /** La foto prima/dopo: sopra la scansione grezza, sotto dopo il taglio; di fronte e di tre quarti; un colore per tipo. */
-function fotoPrimaDopo (tri: Float32Array, prima: (t: number) => [number, number, number] | null, dopo: (t: number) => [number, number, number] | null): Immagine {
+export function fotoPrimaDopo (tri: Float32Array, prima: (t: number) => [number, number, number] | null, dopo: (t: number) => [number, number, number] | null): Immagine {
   const L = 360, A = 520, im = nuova(L * 2, A * 2)
   disegna(im, tri, prima, 0, [0, 0, L, A]); disegna(im, tri, prima, 35, [L, 0, L, A])
   disegna(im, tri, dopo, 0, [0, A, L, A]); disegna(im, tri, dopo, 35, [L, A, L, A])
@@ -111,9 +111,19 @@ async function calcolaUno (dati: string, codice: string, uscita: string): Promis
 }
 
 /** Tutti i file sotto una cartella (ricorsivo). */
-function tutti (d: string, out: string[] = []): string[] {
+export function tutti (d: string, out: string[] = []): string[] {
   for (const n of readdirSync(d, { withFileTypes: true })) { const p = join(d, n.name); if (n.isDirectory()) tutti(p, out); else out.push(p) }
   return out
+}
+
+/** Il .glb di un modello studio: il nome del file, o una delle sue cartelle, comincia con la chiave; vince quello coi triangoli giusti. */
+export async function trovaModello (glb: string[], chiave: string, facce: number): Promise<{ tri: Float32Array; nome: string } | null> {
+  const candidati = glb.filter((f) => chiaveDi(basename(f)).startsWith(chiave) || f.split(/[\\/]/).slice(-4, -1).some((d) => chiaveDi(d).startsWith(chiave) || chiaveDi(d).includes(`_${chiave}`)))
+  for (const f of candidati) {
+    const m = await leggiModello(basename(f), senzaTrame(new Uint8Array(readFileSync(f)))), t = triangoliMondo(m.oggetto)
+    if (t.length / 9 === facce) return { tri: t, nome: basename(f) }
+  }
+  return null
 }
 
 /**
@@ -130,13 +140,9 @@ async function calcolaStudio (proposte: string, modelli: string, uscita: string)
       if (vecchio?.v === 2) { r.push(vecchio); console.log(`${chiave}: già fatto`); continue }
       let prop: PezziProposta
       try { prop = propostaValida(JSON.parse(readFileSync(fp, 'utf8'))) } catch (e) { const x = { codice, nome: chiave, esito: `proposta non valida per il Banco: ${e instanceof Error ? e.message : String(e)}`, studio: true }; r.push(x); console.log(`${chiave}: ${x.esito}`); continue }
-      const candidati = glb.filter((f) => chiaveDi(basename(f)).startsWith(chiave) || f.split(/[\\/]/).slice(-4, -1).some((d) => chiaveDi(d).startsWith(chiave) || chiaveDi(d).includes(`_${chiave}`)))
-      let tri: Float32Array | null = null, nome = chiave
-      for (const f of candidati) {
-        const m = await leggiModello(basename(f), senzaTrame(new Uint8Array(readFileSync(f)))), t = triangoliMondo(m.oggetto)
-        if (t.length / 9 === prop.facce) { tri = t; nome = basename(f); break }
-      }
-      if (!tri) { const x = { codice, nome: chiave, esito: candidati.length ? `nessun modello con ${prop.facce} triangoli fra ${candidati.length} trovati: la proposta non combacia più` : 'modello non trovato', studio: true }; r.push(x); console.log(`${chiave}: ${x.esito}`); continue }
+      const m = await trovaModello(glb, chiave, prop.facce)
+      if (!m) { const x = { codice, nome: chiave, esito: `modello non trovato con ${prop.facce} triangoli: la proposta non combacia più`, studio: true }; r.push(x); console.log(`${chiave}: ${x.esito}`); continue }
+      const tri = m.tri, nome = m.nome
       const nt = prop.facce, c = catenaNelSolco(salda(tri), prop), nuovi = pezziDaProposta(c.proposta, 60, c.dubbi)
       const dir = join(uscita, codice); mkdirSync(dir, { recursive: true })
       const lab = testoInByte(prop.lab, nt), dopo = testoInByte(c.proposta.lab, nt)
