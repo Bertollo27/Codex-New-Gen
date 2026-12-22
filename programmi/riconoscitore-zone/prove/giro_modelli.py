@@ -5,7 +5,7 @@ processo figlio, su copie fuori dai fascicoli del Banco.
                                [--prima <cartella delle proposte vecchie>] [--memoria 80] [--solo chiave,chiave]
 
 elenco.txt: righe «chiave|percorso del .glb» (come studio-pezzi/script/elenco.txt); del percorso conta solo la parte dopo
-«Modelli studio/», che si attacca alla cartella data. Con --fascicoli, se un fascicolo del Banco ha già chiesto una
+«Modelli studio/», che si attacca alla cartella data; un percorso assoluto senza «Modelli studio» resta com'è. Con --fascicoli, se un fascicolo del Banco ha già chiesto una
 scansione dello stesso .glb con lo scheletro, si usa quello scheletro. Prima di ogni modello si guarda la memoria del
 PC: sopra --memoria (percento) si aspetta fino a 5 minuti, poi il giro si ferma e lo scrive.
 
@@ -57,9 +57,14 @@ def leggi_elenco(percorso, modelli):
             if not r or r.startswith('#'):
                 continue
             chiave, p = r.split('|', 1)
-            p = p.replace('\\', '/')
-            dopo = p.split('Modelli studio/', 1)[1] if 'Modelli studio/' in p else p
-            righe.append((chiave, os.path.join(modelli, *dopo.split('/'))))
+            q = p.replace('\\', '/')
+            if 'Modelli studio/' in q:
+                dopo = q.split('Modelli studio/', 1)[1]
+                righe.append((chiave, os.path.join(modelli, *dopo.split('/'))))
+            elif os.path.isabs(p) or p[1:3] in (':\\', ':/'):
+                righe.append((chiave, p))          # percorso assoluto (anche D:\… su Windows): così com'è
+            else:
+                righe.append((chiave, os.path.join(modelli, *q.split('/'))))
     return righe
 
 
