@@ -19,13 +19,15 @@ import type { ModelloAperto } from '../forme/pagina.ts'
 import { salvaScheletroFoto } from '../scheletro/calcolo.ts'
 import { portaRiferimento } from '../bambola/riferimenti.ts'
 import { ANGOLI_ZONE, LATO_ZONE, chiediCompleta, chiediGruppo, esitoCompleta, esitoGruppo, pelleVestito, scansione } from '../riconoscitore/lavoro.ts'
-import { cartellaDati } from './cartella-dati.ts'
+import { cartellaDatiSpiegata, scriviAvvio } from './cartella-dati.ts'
 import { chiudiOfficina, lavora } from './officina.ts'
 import { registraSchema, servi } from './protocollo.ts'
 
 registraSchema()
 
-const ctx = contesto(cartellaDati(process.env.BANCO_DATI, app.getPath('userData'), app.getPath('documents')))
+const datiAvvio = cartellaDatiSpiegata(process.env.BANCO_DATI, app.getPath('userData'), app.getPath('documents'))
+scriviAvvio(app.getPath('userData'), app.getVersion(), datiAvvio)
+const ctx = contesto(datiAvvio.dati)
 // COPIE DATATE (Nico 22/12): una ogni ora di lavoro e una alla chiusura in <dati>/copie-datate, solo i file cambiati;
 // fuori i lavori del riconoscitore (si rifanno) e i modelli d'origine (il Banco non li cambia mai)
 const copieDatate = avviaCopieDatate(ctx.dati, { escludi: ['riconoscitore', 'modello', 'taglio-nel-solco'] }, (riga) => {
