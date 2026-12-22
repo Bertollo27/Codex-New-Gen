@@ -4,12 +4,22 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, isAbsolute, join } from 'node:path'
 
-export function cartellaDati (env: string | undefined, cartellaUtente: string, documenti: string): string {
-  if (env) return env
+export function cartellaDati (env: string | undefined, cartellaUtente: string, documenti: string, diario?: (riga: string) => void): string {
+  if (env) { diario?.(`dati da SCULTURA_DATI: ${env}`); return env }
   const f = join(cartellaUtente, 'impostazioni.json')
   if (existsSync(f)) {
-    try { const d = JSON.parse(readFileSync(f, 'utf8'))?.dati; if (typeof d === 'string' && isAbsolute(d)) return d } catch { /* impostazione rotta: Documenti */ }
-  }
+    // il file può essere occupato un attimo (un aggiornamento appena finito, l'antivirus): si riprova prima di cedere
+    // (Nico 22/12: una volta il banco riaperto da solo è partito su Documenti, vuoto, con le impostazioni giuste su D:)
+    let errore = ''
+    for (let i = 0; i < 6; i++) {
+      try {
+        const d = JSON.parse(readFileSync(f, 'utf8').replace(/^\uFEFF/, ''))?.dati
+        if (typeof d === 'string' && isAbsolute(d)) { diario?.(`dati da ${f}: ${d}`); return d }
+        errore = `«dati» manca o non è un percorso assoluto (${JSON.stringify(d)})`; break
+      } catch (e) { errore = (e as Error).message; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250) }
+    }
+    diario?.(`impostazioni ${f} non lette (${errore}): uso Documenti`)
+  } else diario?.(`nessun ${f}: uso Documenti`)
   return join(documenti, 'Banco di scultura')
 }
 
