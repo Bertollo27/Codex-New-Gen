@@ -92,10 +92,10 @@ test('modelli studio: proposta e modello trovati per chiave, foto e tavola in fi
   const m = await leggiModello('c.glb', senzaTrame(b)), nt = triangoliMondo(m.oggetto).length / 9
   const lab = new Uint8Array(nt).map((_, t) => (t < nt / 4 ? 1 : 0))
   const p = (n: number): PezziProposta => ({ formato: 'pezzi-proposta/1', tipi: ['pelle', 'stivale', 'da_classificare'], zone: ['gambe'], facce: n, lab: byteInTesto(lab.subarray(0, n)), sicurezza: byteInTesto(new Uint8Array(n).fill(90)), zona: byteInTesto(new Uint8Array(n)) })
-  writeFileSync(join(prop, 'cilindro.pezzi_proposta.json'), JSON.stringify(p(nt))); writeFileSync(join(prop, 'cilindro_di.pezzi_proposta.json'), JSON.stringify(p(nt - 1)))
+  writeFileSync(join(prop, 'cilindro.pezzi_proposta.json'), JSON.stringify(p(nt))); writeFileSync(join(prop, 'cilindro_di.pezzi_proposta.json'), JSON.stringify(p(nt - 1))); writeFileSync(join(prop, 'cilindro_rotto.pezzi_proposta.json'), JSON.stringify({ ...p(nt), zona: byteInTesto(new Uint8Array(nt).fill(7)) }))
   const script = join(import.meta.dirname, '..', 'src', 'strumenti', 'taglio-tutti.ts')
   const out = execFileSync(process.execPath, [script, dati, 'studio', prop, mod], { encoding: 'utf8' })
-  assert.match(out, /cilindro: [\d.]+ s, punteggio/); assert.match(out, /cilindro_di: nessun modello con/)
+  assert.match(out, /cilindro: [\d.]+ s, punteggio/); assert.match(out, /cilindro_di: nessun modello con/); assert.match(out, /cilindro_rotto: proposta non valida/)
   assert.ok(existsSync(join(dati, 'taglio-nel-solco', 'studio-cilindro', 'prima-dopo.png')))
   assert.match(readFileSync(join(dati, 'taglio-nel-solco', 'tavola.html'), 'utf8'), /riuscita \d+%/)
 })
