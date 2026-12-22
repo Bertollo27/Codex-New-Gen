@@ -28,7 +28,7 @@ registraSchema()
 const ctx = contesto(cartellaDati(process.env.BANCO_DATI, app.getPath('userData'), app.getPath('documents')))
 // COPIE DATATE (Nico 22/12): una ogni ora di lavoro e una alla chiusura in <dati>/copie-datate, solo i file cambiati;
 // fuori i lavori del riconoscitore (si rifanno) e i modelli d'origine (il Banco non li cambia mai)
-const copieDatate = avviaCopieDatate(ctx.dati, { escludi: ['riconoscitore', 'modello'] }, (riga) => {
+const copieDatate = avviaCopieDatate(ctx.dati, { escludi: ['riconoscitore', 'modello', 'taglio-nel-solco'] }, (riga) => {
   try { appendFileSync(join(ctx.dati, CARTELLA_COPIE, 'registro.txt'), `${new Date().toISOString().slice(0, 19)} ${riga}\n`) } catch { /* il registro non ferma niente */ }
 })
 const ICONA = join(import.meta.dirname, 'icona.png')
