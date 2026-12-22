@@ -180,9 +180,11 @@ def carica(percorso):
         raise ValueError('nessun triangolo nel modello')
     v = np.concatenate(V)
     v = np.c_[v[:, 0], -v[:, 2], v[:, 1]]          # glTF Y in alto → Z in alto (come carica.py)
-    v[:, 2] -= v[:, 2].min()
+    base = float(v[:, 2].min())
+    v[:, 2] -= base
     m = Modello()
     m.v = v.astype(np.float32)
+    m.base = base   # quota più bassa del file (Y del glTF): serve a riportare qui i punti dello scheletro del Banco
     m.t = np.concatenate(T).astype(np.int32)
     m.uv = np.concatenate(UV).astype(np.float32)
     m.mat = np.concatenate(MAT)

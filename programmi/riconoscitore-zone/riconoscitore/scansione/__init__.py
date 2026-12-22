@@ -19,7 +19,7 @@ import time
 import numpy as np
 from PIL import Image
 
-from . import foto, gltf
+from . import foto, gltf, regioni, scheletro
 
 FORMATO = 'scansione/1'
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -150,25 +150,45 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
     tipo_parola = [i for i, t in enumerate(PEZZI) for _ in t['parole']]
     scarta = {i for i, t in enumerate(PEZZI) if t.get('scarta')}
     ammessi = {z['nome']: set(z['pezzi']) for z in zone}
+    nomi_zone = [z['nome'] for z in zone]
     conti = (np.zeros(nt, np.int16), np.zeros((nt, K), np.int16), np.zeros((nt, K), np.float32), np.zeros(nt, np.int16))
+    # zone: dallo scheletro del Banco se c'è, se no i riquadri di segmenti.json
+    pt = scheletro.punti_qui(info.get('scheletro'), m)
+    amm = None
     fot = foto.Fotografo(m, zone, lato)
     try:
-        for zona, az, el in foto.viste(zone):
-            col, idb = fot.foto(zona, az, el)
+        if scheletro.basta(pt):
+            parte, lato_p, T, _D, cand, _larg = scheletro.parti(fot.C, pt)
+            zona = scheletro.zone_da_parti(parte, lato_p, T, nomi_zone)
+            gruppi = scheletro.gruppi_foto(cand, fot.H, nomi_zone)
+            amm = scheletro.ammessi(PEZZI, parte, T)
+            avviso(f'zone dallo scheletro ({len(pt)} punti)')
+        else:
+            gruppi = {n: fot.triangoli(n) for n in nomi_zone}
+            zona = zona_di(fot, zone, seg.get('ordine_proposta', nomi_zone))
+        for nome_z, az, el in foto.viste(zone):
+            col, idb = fot.foto_di(gruppi.get(nome_z, np.zeros(0, int)), az, el)
             if col is None:
                 continue
             im = Image.fromarray(col)
-            sel = [(p, ti) for p, ti in zip(parole, tipo_parola) if PEZZI[ti]['tipo'] in ammessi[zona]]
+            sel = [(p, ti) for p, ti in zip(parole, tipo_parola) if PEZZI[ti]['tipo'] in ammessi[nome_z]]
             trovati = motore.trova(im, [p for p, _ in sel], SOGLIA) if sel else []
             maschere = motore.ritaglia(im, [b for _l, _s, b in trovati]) if trovati else []
             vota(idb, maschere, [sel[l][1] for l, _s, _b in trovati], [s for _l, s, _b in trovati], scarta, nt, K, conti)
             if anteprime:
-                im.save(os.path.join(cartella, f'zon_{zona}_{az}_{el}.png'))
-        zona = zona_di(fot, zone, seg.get('ordine_proposta', [z['nome'] for z in zone]))
+                im.save(os.path.join(cartella, f'zon_{nome_z}_{az}_{el}.png'))
     finally:
         fot.libera()
     visto, voti, _punti, nudo = conti
+    if amm is not None:
+        voti = np.where(amm, voti, 0).astype(np.int16)     # un tipo vota solo dove può stare (lo spallaccio non sugli addominali)
     lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
+    # regioni lungo i solchi e i salti di colore: il nome a ogni regione intera
+    A, B, lung = regioni.lati_e_lunghezze(m.v, m.saldati, getattr(m, 'unici', None))
+    vt = voti.astype(np.float64)
+    vt[:, tipi.index('pelle')] = np.maximum(vt[:, tipi.index('pelle')], nudo)
+    lab, sic, n_reg, cambiate = regioni.regionalizza(m, A, B, lung, lab, sic, vt, visto, amm, NON_VISTO)
+    avviso(f'regioni {n_reg}, triangoli cambiati dalle regioni {cambiate}')
     tutti = tipi + ['da_classificare']
     conta = {t: int((lab == i).sum()) for i, t in enumerate(tutti)}
     conta['non_visto'] = int((lab == NON_VISTO).sum())
@@ -185,7 +205,8 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
         json.dump(doc, f, ensure_ascii=False)
     os.replace(tmp, uscita)
     fatto = {'formato': FORMATO, 'chiave': info['chiave'], 'facce': nt, 'secondi': round(time.time() - t0, 1),
-             'dispositivo': getattr(motore, 'dispositivo', None), 'conta': conta, 'proposta': os.path.basename(uscita)}
+             'dispositivo': getattr(motore, 'dispositivo', None), 'conta': conta, 'proposta': os.path.basename(uscita),
+             'metodo': {'scheletro': amm is not None, 'regioni': n_reg, 'cambiate_regioni': cambiate}}
     with open(os.path.join(cartella, 'fatto.json'), 'w', encoding='utf-8') as f:
         json.dump(fatto, f, ensure_ascii=False)
     avviso(f'scansione {info["chiave"]}: {nt} triangoli in {fatto["secondi"]} s')

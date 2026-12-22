@@ -1,17 +1,36 @@
 {
- "spiegazione": "Tipi di pezzo che il riconoscitore dei pezzi cerca, con le parole inglesi per OWLv2 (più parole = sinonimi dello stesso tipo). Solo per lo studio delle superfici: niente di questo entra nei pezzi di NG. «pelle» (parole validate del riconoscitore di zone) serve solo a scartare: Nico 21/12 04:32, un «guanto» di Vulkaros aveva preso braccia nude. 21/12 06:40: aggiunti veste (Ivorae: l'abito lungo finiva in «mantello»), scudo e arma (Bryvora: scudo letto spallaccio, spada letta guanto); l'arma resta da confermare a mano nel Banco. 21/12 19:40 (Banco, gruppi di pezzi): aggiunti in fondo corona, cappello, collana, gioiello, borsa (la corona di Ivorae era letta spallaccio); gli indici dei tipi di prima non cambiano.",
+ "spiegazione": "Tipi di pezzo che il riconoscitore dei pezzi cerca, con le parole inglesi per OWLv2 (più parole = sinonimi dello stesso tipo). Solo per lo studio delle superfici: niente di questo entra nei pezzi di NG. «pelle» (parole validate del riconoscitore di zone) serve solo a scartare: Nico 21/12 04:32, un «guanto» di Vulkaros aveva preso braccia nude. 21/12 06:40: aggiunti veste (Ivorae: l'abito lungo finiva in «mantello»), scudo e arma (Bryvora: scudo letto spallaccio, spada letta guanto); l'arma resta da confermare a mano nel Banco. 21/12 19:40 (Banco, gruppi di pezzi): aggiunti in fondo corona, cappello, collana, gioiello, borsa (la corona di Ivorae era letta spallaccio); gli indici dei tipi di prima non cambiano. 22/12: «dove» = posizioni ammesse lungo lo scheletro del Banco [parte, t_min, t_max] (braccio 0 spalla, 1 gomito, 2 polso, 3 fine mano; gamba 0 anca, 1 ginocchio, 2 caviglia, 3 punta; busto 0 anche, 1 spalle; testa 0 collo, 1 cima); senza «dove» ovunque. Si usa solo quando c'è lo scheletro.",
  "pezzi": [
   {
    "tipo": "spallaccio",
    "parole": [
     "a shoulder pad",
     "a pauldron"
+   ],
+   "dove": [
+    [
+     "braccio",
+     -1,
+     0.7
+    ],
+    [
+     "busto",
+     0.8,
+     1.5
+    ]
    ]
   },
   {
    "tipo": "stivale",
    "parole": [
     "a boot"
+   ],
+   "dove": [
+    [
+     "gamba",
+     1.3,
+     3.5
+    ]
    ]
   },
   {
@@ -19,30 +38,75 @@
    "parole": [
     "a gauntlet",
     "an armored hand"
+   ],
+   "dove": [
+    [
+     "braccio",
+     1.5,
+     3.5
+    ]
    ]
   },
   {
    "tipo": "bracciale",
    "parole": [
     "a bracer"
+   ],
+   "dove": [
+    [
+     "braccio",
+     0.9,
+     2.3
+    ]
    ]
   },
   {
    "tipo": "elmo",
    "parole": [
     "a helmet"
+   ],
+   "dove": [
+    [
+     "testa",
+     -1,
+     2
+    ]
    ]
   },
   {
    "tipo": "corazza",
    "parole": [
     "a breastplate"
+   ],
+   "dove": [
+    [
+     "busto",
+     0.15,
+     1.5
+    ],
+    [
+     "braccio",
+     -1,
+     0.3
+    ]
    ]
   },
   {
    "tipo": "cintura",
    "parole": [
     "a belt"
+   ],
+   "dove": [
+    [
+     "busto",
+     -0.5,
+     0.45
+    ],
+    [
+     "gamba",
+     -1,
+     0.3
+    ]
    ]
   },
   {
@@ -56,12 +120,26 @@
    "tipo": "ginocchiera",
    "parole": [
     "a knee pad"
+   ],
+   "dove": [
+    [
+     "gamba",
+     0.7,
+     1.4
+    ]
    ]
   },
   {
    "tipo": "schiniere",
    "parole": [
     "a greave"
+   ],
+   "dove": [
+    [
+     "gamba",
+     0.9,
+     2.3
+    ]
    ]
   },
   {
@@ -69,18 +147,59 @@
    "parole": [
     "a loincloth",
     "a skirt"
+   ],
+   "dove": [
+    [
+     "busto",
+     -0.5,
+     0.5
+    ],
+    [
+     "gamba",
+     -1,
+     1.1
+    ]
    ]
   },
   {
    "tipo": "cappuccio",
    "parole": [
     "a hood"
+   ],
+   "dove": [
+    [
+     "testa",
+     -1,
+     2
+    ],
+    [
+     "busto",
+     0.8,
+     1.5
+    ]
    ]
   },
   {
    "tipo": "tunica",
    "parole": [
     "a tunic"
+   ],
+   "dove": [
+    [
+     "busto",
+     -0.5,
+     1.5
+    ],
+    [
+     "braccio",
+     -1,
+     1.6
+    ],
+    [
+     "gamba",
+     -1,
+     1.3
+    ]
    ]
   },
   {
@@ -103,6 +222,23 @@
     "a long dress",
     "a gown",
     "a robe"
+   ],
+   "dove": [
+    [
+     "busto",
+     -0.5,
+     1.5
+    ],
+    [
+     "braccio",
+     -1,
+     2.1
+    ],
+    [
+     "gamba",
+     -1,
+     2.6
+    ]
    ]
   },
   {
@@ -125,12 +261,26 @@
    "parole": [
     "a crown",
     "a tiara"
+   ],
+   "dove": [
+    [
+     "testa",
+     -1,
+     2
+    ]
    ]
   },
   {
    "tipo": "cappello",
    "parole": [
     "a hat"
+   ],
+   "dove": [
+    [
+     "testa",
+     -1,
+     2
+    ]
    ]
   },
   {
@@ -138,6 +288,18 @@
    "parole": [
     "a necklace",
     "a pendant"
+   ],
+   "dove": [
+    [
+     "busto",
+     0.55,
+     1.5
+    ],
+    [
+     "testa",
+     -1,
+     0.4
+    ]
    ]
   },
   {
