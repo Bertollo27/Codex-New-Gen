@@ -134,6 +134,49 @@ class Prove(unittest.TestCase):
         self.assertTrue((sic > 0).all() and (sic <= 100).all())
         self.assertEqual(p['firma']['facce'], 4)
 
+    def test_scheletro_dal_banco_e_parti(self):
+        from riconoscitore.scansione import scheletro
+        g = os.path.join(self.tmp, 'm.glb')
+        scrivi_glb(g)
+        m = gltf.carica(g)
+        # spazio banco: scena glTF (Y in alto) × scala del Banco (1 per un modello alto 1,8)
+        sch = {'spazio': 'banco', 'punti': {'spalla_S': [0.2, 1.45, 0], 'spalla_D': [-0.2, 1.45, 0], 'anca_S': [0.1, 0.95, 0],
+                                           'anca_D': [-0.1, 0.95, 0], 'naso': [0, 1.7, 0.05]}}
+        pt = scheletro.punti_qui(sch, m)
+        np.testing.assert_allclose(pt['naso'], [0, -0.05, 1.7])
+        self.assertTrue(scheletro.basta(pt))
+        C = np.array([[0, 0, 1.75], [0, 0, 1.2], [0.0, 0, 0.3]])
+        parte, _lato, T, _D, _c, _l = scheletro.parti(C, pt)
+        self.assertEqual([scheletro.PARTI[p] for p in parte], ['testa', 'busto', 'gamba'])
+        # lo spallaccio non può stare sulla pancia (busto a metà), lo stivale sì in fondo alla gamba
+        from riconoscitore.scansione import leggi_regole
+        _s, PEZZI = leggi_regole()
+        A = scheletro.ammessi(PEZZI, parte, T)
+        tipi = [p['tipo'] for p in PEZZI]
+        self.assertFalse(A[1, tipi.index('spallaccio')])
+        self.assertTrue(A[2, tipi.index('stivale')])
+        self.assertTrue(A[1, tipi.index('mantello')])
+
+    @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
+    def test_scansione_con_scheletro(self):
+        g = os.path.join(self.tmp, 'm.glb')
+        scrivi_glb(g)
+        lav = self.lavoro(g)
+        with open(os.path.join(lav, 'info.json')) as f:
+            info = json.load(f)
+        info['scheletro'] = {'spazio': 'banco', 'punti': {'spalla_S': [0.2, 1.45, 0], 'spalla_D': [-0.2, 1.45, 0],
+                                                          'anca_S': [0.1, 0.95, 0], 'anca_D': [-0.1, 0.95, 0], 'naso': [0, 1.7, 0.05]}}
+        with open(os.path.join(lav, 'info.json'), 'w') as f:
+            json.dump(info, f)
+        Riconoscitore(motore=MotoreFinto()).fai(lav)
+        with open(os.path.join(lav, 'fatto.json')) as f:
+            fatto = json.load(f)
+        self.assertTrue(fatto['metodo']['scheletro'])
+        with open(os.path.join(lav, 'bd-1.pezzi_proposta.json')) as f:
+            p = json.load(f)
+        lab = np.frombuffer(base64.b64decode(p['lab']), np.uint8)
+        self.assertEqual([p['tipi'][i] for i in lab][:2], ['elmo', 'elmo'])
+
     @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
     def test_triangoli_diversi_dal_banco_errore_in_fatto(self):
         g = os.path.join(self.tmp, 'm.glb')
@@ -221,3 +264,20 @@ class Prove(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ZoneFuoriDaiRiquadri(unittest.TestCase):
+    def test_ogni_faccia_ha_una_zona(self):
+        """Il Banco scarta una proposta con zona 255: chi sta fuori da tutti i riquadri va nel più vicino."""
+        from riconoscitore import scansione as S
+        seg, _ = S.leggi_regole()
+
+        class F:
+            H, cx0 = 2.0, 0.0
+            C = np.array([[0, 0, 1.0], [2.2, 0, 1.4], [-2.2, 0, 1.4], [0, 0, 3.0], [0.9, 0, 0.05]])
+        z = S.zona_di(F, seg['zone'], seg.get('ordine_proposta', [x['nome'] for x in seg['zone']]))
+        nomi = [x['nome'] for x in seg['zone']]
+        self.assertTrue((z < len(nomi)).all())
+        self.assertEqual(nomi[z[1]], 'braccio_dx')
+        self.assertEqual(nomi[z[2]], 'braccio_sx')
+        self.assertEqual(nomi[z[3]], 'testa')

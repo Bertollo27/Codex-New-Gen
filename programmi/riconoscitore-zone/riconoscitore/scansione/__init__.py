@@ -19,7 +19,7 @@ import time
 import numpy as np
 from PIL import Image
 
-from . import foto, gltf
+from . import foto, gltf, regioni, scheletro
 
 FORMATO = 'scansione/1'
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +33,11 @@ def leggi_regole():
     with open(os.path.join(QUI, 'pezzi.json'), encoding='utf-8') as f:
         pezzi = json.load(f)['pezzi']
     return seg, pezzi
+
+
+def leggi_decisione():
+    with open(os.path.join(QUI, 'decisione.json'), encoding='utf-8') as f:
+        return json.load(f)
 
 
 def vota(idb, maschere, tipi_maschera, punteggi, scarta, nt, K, conti):
@@ -112,6 +117,31 @@ def proposta(visto, voti, nudo, tipi, saldati, giri=3):
     return lab, sic
 
 
+def decidi(m, visto, voti, nudo, tipi, amm=None, regole=None):
+    """Dai voti alla proposta: posizioni ammesse (se c'è lo scheletro), voto per triangolo e maggioranza dei vicini,
+    poi il nome alle regioni lungo i solchi. Torna (lab, sicurezza, regioni, triangoli cambiati dalle regioni)."""
+    regole = regole or leggi_decisione()
+    nt, K = voti.shape
+    fuori = np.zeros(nt, np.int16)
+    if amm is not None:
+        # un tipo vota solo dove può stare (lo spallaccio non sugli addominali); se i voti tolti superano quelli rimasti
+        # di molto (decisione.json, ignoto_rapporto) il triangolo è «da classificare», non il tipo che resta per ripiego
+        fuori = np.where(amm, 0, voti).max(1).astype(np.int16)
+        voti = np.where(amm, voti, 0).astype(np.int16)
+    lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
+    pel = tipi.index('pelle')
+    ignoto = (np.maximum(voti.max(1), nudo) < regole['ignoto_rapporto'] * fuori) & (lab != NON_VISTO)
+    lab[ignoto] = K
+    # regioni lungo i solchi e i salti di colore: il nome a ogni regione intera («da classificare» conta come un tipo)
+    A, B, lung = regioni.lati_e_lunghezze(m.v, m.saldati, getattr(m, 'unici', None))
+    vt = np.zeros((nt, K + 1))
+    vt[:, :K] = voti
+    vt[:, pel] = np.maximum(vt[:, pel], nudo)
+    vt[:, K] = np.where(ignoto, fuori, 0)
+    return regioni.regionalizza(m, A, B, lung, lab, sic, vt, visto, amm, NON_VISTO,
+                                  regole['regioni'], regole['ammesso_regione'])
+
+
 def zona_di(fot, zone, ordine):
     """Zona del corpo di ogni triangolo: la prima, nell'ordine della proposta, che lo contiene (255 nessuna)."""
     nomi = [z['nome'] for z in zone]
@@ -119,6 +149,21 @@ def zona_di(fot, zone, ordine):
     for n in ordine:
         s = foto.dentro(zone[nomi.index(n)], fot.C, fot.H, fot.cx0)
         zona[s & (zona == 255)] = nomi.index(n)
+    fuori = np.where(zona == 255)[0]
+    if len(fuori):
+        # il Banco vuole una zona per ogni faccia (22/12: 6 modelli scartati per zona 255): chi resta fuori da tutti i
+        # riquadri va nella zona col riquadro più vicino
+        C = fot.C[fuori]
+        dist = np.full((len(fuori), len(ordine)), np.inf)
+        for j, n in enumerate(ordine):
+            for r in [zone[nomi.index(n)]] + zone[nomi.index(n)].get('altri', []):
+                z = C[:, 2] / fot.H
+                d = np.maximum(np.maximum(r['z'][0] - z, z - r['z'][1]), 0)
+                if r.get('x'):
+                    x = (C[:, 0] - fot.cx0) / fot.H
+                    d = np.hypot(d, np.maximum(np.maximum(r['x'][0] - x, x - r['x'][1]), 0))
+                dist[:, j] = np.minimum(dist[:, j], d)
+        zona[fuori] = [nomi.index(ordine[j]) for j in dist.argmin(1)]
     return zona
 
 
@@ -150,25 +195,39 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
     tipo_parola = [i for i, t in enumerate(PEZZI) for _ in t['parole']]
     scarta = {i for i, t in enumerate(PEZZI) if t.get('scarta')}
     ammessi = {z['nome']: set(z['pezzi']) for z in zone}
+    nomi_zone = [z['nome'] for z in zone]
     conti = (np.zeros(nt, np.int16), np.zeros((nt, K), np.int16), np.zeros((nt, K), np.float32), np.zeros(nt, np.int16))
+    # zone: dallo scheletro del Banco se c'è, se no i riquadri di segmenti.json
+    pt = scheletro.punti_qui(info.get('scheletro'), m)
+    amm = None
     fot = foto.Fotografo(m, zone, lato)
     try:
-        for zona, az, el in foto.viste(zone):
-            col, idb = fot.foto(zona, az, el)
+        if scheletro.basta(pt):
+            parte, lato_p, T, _D, _cand, _larg = scheletro.parti(fot.C, pt)
+            zona = scheletro.zone_da_parti(parte, lato_p, T, nomi_zone)
+            amm = scheletro.ammessi(PEZZI, parte, T)
+            avviso(f'posizioni dallo scheletro ({len(pt)} punti)')
+        else:
+            zona = zona_di(fot, zone, seg.get('ordine_proposta', nomi_zone))
+        # le foto restano quelle larghe dei riquadri: OWLv2 riconosce meglio un pezzo col corpo attorno (Vulkaros, 22/12:
+        # con le foto tagliate sullo scheletro il busto da solo diventava «mantello» e le braccia «arma»)
+        gruppi = {n: fot.triangoli(n) for n in nomi_zone}
+        for nome_z, az, el in foto.viste(zone):
+            col, idb = fot.foto_di(gruppi.get(nome_z, np.zeros(0, int)), az, el)
             if col is None:
                 continue
             im = Image.fromarray(col)
-            sel = [(p, ti) for p, ti in zip(parole, tipo_parola) if PEZZI[ti]['tipo'] in ammessi[zona]]
+            sel = [(p, ti) for p, ti in zip(parole, tipo_parola) if PEZZI[ti]['tipo'] in ammessi[nome_z]]
             trovati = motore.trova(im, [p for p, _ in sel], SOGLIA) if sel else []
             maschere = motore.ritaglia(im, [b for _l, _s, b in trovati]) if trovati else []
             vota(idb, maschere, [sel[l][1] for l, _s, _b in trovati], [s for _l, s, _b in trovati], scarta, nt, K, conti)
             if anteprime:
-                im.save(os.path.join(cartella, f'zon_{zona}_{az}_{el}.png'))
-        zona = zona_di(fot, zone, seg.get('ordine_proposta', [z['nome'] for z in zone]))
+                im.save(os.path.join(cartella, f'zon_{nome_z}_{az}_{el}.png'))
     finally:
         fot.libera()
     visto, voti, _punti, nudo = conti
-    lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
+    lab, sic, n_reg, cambiate = decidi(m, visto, voti, nudo, tipi, amm)
+    avviso(f'regioni {n_reg}, triangoli cambiati dalle regioni {cambiate}')
     tutti = tipi + ['da_classificare']
     conta = {t: int((lab == i).sum()) for i, t in enumerate(tutti)}
     conta['non_visto'] = int((lab == NON_VISTO).sum())
@@ -185,7 +244,8 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
         json.dump(doc, f, ensure_ascii=False)
     os.replace(tmp, uscita)
     fatto = {'formato': FORMATO, 'chiave': info['chiave'], 'facce': nt, 'secondi': round(time.time() - t0, 1),
-             'dispositivo': getattr(motore, 'dispositivo', None), 'conta': conta, 'proposta': os.path.basename(uscita)}
+             'dispositivo': getattr(motore, 'dispositivo', None), 'conta': conta, 'proposta': os.path.basename(uscita),
+             'metodo': {'scheletro': amm is not None, 'regioni': n_reg, 'cambiate_regioni': cambiate}}
     with open(os.path.join(cartella, 'fatto.json'), 'w', encoding='utf-8') as f:
         json.dump(fatto, f, ensure_ascii=False)
     avviso(f'scansione {info["chiave"]}: {nt} triangoli in {fatto["secondi"]} s')
