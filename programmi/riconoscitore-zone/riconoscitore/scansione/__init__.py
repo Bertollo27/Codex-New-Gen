@@ -35,6 +35,11 @@ def leggi_regole():
     return seg, pezzi
 
 
+def leggi_decisione():
+    with open(os.path.join(QUI, 'decisione.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
 def vota(idb, maschere, tipi_maschera, punteggi, scarta, nt, K, conti):
     """Voti di una foto (come riconosci.py): dove le maschere si sovrappongono vince la più piccola; ogni triangolo visto
     prende un voto per il tipo della maggioranza dei suoi pixel (se è almeno la metà); la pelle conta a parte («nudo»)."""
@@ -112,19 +117,20 @@ def proposta(visto, voti, nudo, tipi, saldati, giri=3):
     return lab, sic
 
 
-def decidi(m, visto, voti, nudo, tipi, amm=None):
+def decidi(m, visto, voti, nudo, tipi, amm=None, regole=None):
     """Dai voti alla proposta: posizioni ammesse (se c'è lo scheletro), voto per triangolo e maggioranza dei vicini,
     poi il nome alle regioni lungo i solchi. Torna (lab, sicurezza, regioni, triangoli cambiati dalle regioni)."""
+    regole = regole or leggi_decisione()
     nt, K = voti.shape
     fuori = np.zeros(nt, np.int16)
     if amm is not None:
         # un tipo vota solo dove può stare (lo spallaccio non sugli addominali); se i voti tolti superano quelli rimasti
-        # il triangolo è «da classificare», non il tipo che resta per ripiego
+        # di molto (decisione.json, ignoto_rapporto) il triangolo è «da classificare», non il tipo che resta per ripiego
         fuori = np.where(amm, 0, voti).max(1).astype(np.int16)
         voti = np.where(amm, voti, 0).astype(np.int16)
     lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
     pel = tipi.index('pelle')
-    ignoto = (fuori > np.maximum(voti.max(1), nudo)) & (lab != NON_VISTO)
+    ignoto = (np.maximum(voti.max(1), nudo) < regole['ignoto_rapporto'] * fuori) & (lab != NON_VISTO)
     lab[ignoto] = K
     # regioni lungo i solchi e i salti di colore: il nome a ogni regione intera («da classificare» conta come un tipo)
     A, B, lung = regioni.lati_e_lunghezze(m.v, m.saldati, getattr(m, 'unici', None))
@@ -132,7 +138,8 @@ def decidi(m, visto, voti, nudo, tipi, amm=None):
     vt[:, :K] = voti
     vt[:, pel] = np.maximum(vt[:, pel], nudo)
     vt[:, K] = np.where(ignoto, fuori, 0)
-    return regioni.regionalizza(m, A, B, lung, lab, sic, vt, visto, amm, NON_VISTO)
+    return regioni.regionalizza(m, A, B, lung, lab, sic, vt, visto, amm, NON_VISTO,
+                                  regole['regioni'], regole['ammesso_regione'])
 
 
 def zona_di(fot, zone, ordine):

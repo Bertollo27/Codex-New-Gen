@@ -61,6 +61,7 @@ if __name__ == '__main__':
     with open(proposta, encoding='utf-8') as f:
         p = json.load(f)
     m = gltf.carica(modello)
+    p = p.get('dati', p)  # la copia del Banco tiene la proposta dentro «dati»
     lab = np.frombuffer(base64.b64decode(p['lab']), np.uint8)
     if len(lab) != len(m.t):
         sys.exit(f'la proposta ha {len(lab)} triangoli, il modello {len(m.t)}')

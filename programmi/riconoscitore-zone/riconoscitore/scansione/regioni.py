@@ -109,7 +109,7 @@ def regioni(V, T, A, B, lung, colore_lab, solco_max=0.35, colore_max=18.0, minim
     return reg, area
 
 
-def nome_alle_regioni(reg, area, voti_pesati, visto, netto=0.5, max_quota=0.25):
+def nome_alle_regioni(reg, area, voti_pesati, visto, netto=0.5, max_quota=0.5):
     """Per ogni regione il tipo più votato (somma dei voti dei triangoli visti, pesata con l'area). Torna (tipo per
     regione o −1, quota del vincitore). Una regione più grande di max_quota del modello o con voto non netto: −1."""
     nr = reg.max() + 1
@@ -126,25 +126,26 @@ def nome_alle_regioni(reg, area, voti_pesati, visto, netto=0.5, max_quota=0.25):
     return np.where(ok, best, -1), quota
 
 
-def regionalizza(m, A, B, lung, lab, sic, voti_tot, visto, ammessi=None, non_visto=255):
+def regionalizza(m, A, B, lung, lab, sic, voti_tot, visto, ammessi=None, non_visto=255, soglie=None, ammesso_regione=0.5):
     """La proposta per regioni: dove una regione ha un vincitore netto, tutti i suoi triangoli visti prendono quel tipo
     (se lì è ammesso) e la sicurezza diventa la quota del vincitore. Torna (lab, sic, regioni, quante cambiate)."""
     V = m.v.astype(np.float64)
     col = lab_di(colore_triangoli(m))
-    reg, area = regioni(V, m.t, A, B, lung, col)
+    s = soglie or {}
+    reg, area = regioni(V, m.t, A, B, lung, col, s.get('solco_max', 0.35), s.get('colore_max', 18.0), s.get('minimo', 0.002))
     vp = voti_tot / np.maximum(visto, 1)[:, None]
-    rt, quota = nome_alle_regioni(reg, area, vp, visto)
+    rt, quota = nome_alle_regioni(reg, area, vp, visto, s.get('netto', 0.5), s.get('max_quota', 0.5))
     nuovo = rt[reg]
     w = (nuovo >= 0) & (lab != non_visto)
     if ammessi is not None:
-        # il vincitore deve essere ammesso su almeno metà della regione: allora vale per tutta (niente tagli dritti
+        # il vincitore deve essere ammesso su almeno metà della regione (ammesso_regione): allora vale per tutta (niente tagli dritti
         # dove una soglia di posizione passa in mezzo a un pezzo); «da classificare» (indice K) è sempre ammesso
         K = ammessi.shape[1]
         ok = np.ones(len(lab), bool)
         pezzo = (nuovo >= 0) & (nuovo < K)
         ok[pezzo] = ammessi[np.where(pezzo)[0], nuovo[pezzo]]
         quota_ok = np.bincount(reg, weights=area * ok, minlength=len(rt)) / np.maximum(np.bincount(reg, weights=area, minlength=len(rt)), 1e-20)
-        w &= quota_ok[reg] >= 0.5
+        w &= quota_ok[reg] >= ammesso_regione
     lab2, sic2 = lab.copy(), sic.copy()
     cambia = w & (lab2 != nuovo)
     lab2[w] = nuovo[w]
