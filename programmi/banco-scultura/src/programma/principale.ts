@@ -15,6 +15,7 @@ import { cartellaDati, cartellaLibreria, programmi } from './cartella-dati.ts'
 import { conBlender } from '../laboratorio/convertitore.ts'
 import { avviaPorta } from './lavoro-diretto.ts'
 import { avviaCopieDatate } from '../../../comune/src/copie.ts'
+import { Avvisi, impostazioniAvvisi } from '../../../comune/src/avvisi.ts'
 import { registra } from '../laboratorio/archivio.ts'
 
 const ICONA = join(import.meta.dirname, 'icona.png')
@@ -96,6 +97,20 @@ function finestra (tavolo: string, nome?: string): Promise<Electron.WebContents>
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12, base comune), poi le finestre
 app.whenReady().then(async () => {
   if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di scultura', COLORI_BANCHI['banco-scultura'], ICONA)) return
+  // avvisi a Claude (base comune): le note del tavolo partono verso la casella con una foto piccola della scheda (entro i 19.000 caratteri della voce); spenti di base,
+  // si accendono con «avvisi» e «casella» in impostazioni.json (la chiave sta solo lì)
+  const impAvvisi = () => { try { return impostazioniAvvisi(JSON.parse(readFileSync(join(app.getPath('userData'), 'impostazioni.json'), 'utf8'))) } catch { return impostazioniAvvisi(null) } }
+  const av = new Avvisi(ctx.dati, impAvvisi)
+  av.avvia()
+  ctx.avvisi = {
+    metti: async (n) => {
+      let foto: string | undefined
+      try { const wc = schede?.di(n.scheda.codice); if (wc) { const im = await wc.capturePage(); foto = 'data:image/jpeg;base64,' + im.resize({ width: 360 }).toJPEG(55).toString('base64') } } catch { /* senza foto */ }
+      return av.metti({ ...n, banco: { codice: 'banco-scultura', nome: 'Banco di scultura' }, foto })
+    },
+    elenco: () => av.elenco(),
+    acceso: () => impAvvisi().acceso,
+  }
   copie = avviaCopieDatate(ctx.dati, { escludi: ['porta'] }, (riga) => { try { registra(ctx, 'copie', { riga }) } catch { /* il registro non ferma la copia */ } })
   // si riaprono le schede dell'ultima volta, con davanti quella che era davanti
   const a = aperti(ctx)

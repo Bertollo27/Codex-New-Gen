@@ -105,6 +105,12 @@ export const AZIONI: Record<string, (ctx: A.Contesto, x: unknown) => unknown> = 
   'tavolo.nuovo': (ctx, x) => T.nuovo(ctx, x && typeof x === 'object' ? (x as { nome?: unknown }).nome : undefined),
   'tavolo.nome': (ctx, x) => { const d = oggetto(x, 'tavolo.nome'); return T.nomina(ctx, d.tavolo, d.nome) },
   'tavolo.chat': (ctx, x) => T.chat(ctx, oggetto(x, 'tavolo.chat').tavolo),
+  // lo stato degli avvisi a Claude delle note di un tavolo (in attesa, inviata, letta, risposta)
+  'tavolo.avvisi': async (ctx, x) => {
+    const c = T.leggi(ctx, oggetto(x, 'tavolo.avvisi').tavolo).codice
+    const tutti = ctx.avvisi ? await ctx.avvisi.elenco() : []
+    return { acceso: ctx.avvisi?.acceso() ?? false, note: tutti.filter((a) => a.id.startsWith(c + '-')) }
+  },
   'tavolo.scrivi': (ctx, x) => { const d = oggetto(x, 'tavolo.scrivi'); return T.scriviChat(ctx, d.tavolo, messaggio(d)) },
   'tavolo.leggi': (ctx, x) => T.leggi(ctx, oggetto(x, 'tavolo.leggi').tavolo),
   'tavolo.scultura': (ctx, x) => { const d = oggetto(x, 'tavolo.scultura'); return T.apriScultura(ctx, d.tavolo, d.codice) },

@@ -143,3 +143,13 @@ test('senza scultura la chat è del tavolo: nota, puntina e freccia numerate, le
   assert.equal((esegui(ctx, 'tavolo.chat', { tavolo: t.codice }) as unknown[]).length, 3)
   assert.equal(codiceErrore(() => esegui(ctx, 'tavolo.scrivi', { tavolo: t.codice, testo: ' ' })), 'BS-0007')
 })
+
+test('una nota del tavolo parte verso gli avvisi a Claude con scheda, modello e punto', async () => {
+  const ctx = nuovo(), messe: unknown[] = []
+  ctx.avvisi = { metti: async (n) => { messe.push(n) }, elenco: async () => [], acceso: () => true }
+  const t = esegui(ctx, 'tavolo.nuovo', { nome: 'Prova' }) as Tavolo
+  esegui(ctx, 'tavolo.scrivi', { tavolo: t.codice, testo: 'stoffa troppo rigida', punto: [0, 1, 0.1], masse: ['MOD-0003 mantello'] })
+  assert.deepEqual(messe, [{ id: `${t.codice}-m0001`, scheda: { codice: t.codice, nome: 'Prova' }, testo: 'stoffa troppo rigida', modello: 'MOD-0003 mantello', punto: [0, 1, 0.1], freccia: undefined }])
+  const r = await esegui(ctx, 'tavolo.avvisi', { tavolo: t.codice }) as { acceso: boolean }
+  assert.equal(r.acceso, true)
+})

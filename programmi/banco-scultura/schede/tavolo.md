@@ -91,3 +91,11 @@ Senza scultura aperta la chat scrive sul tavolo: `tavolo.scrivi {tavolo, testo, 
 lavorano solo sulle sculture), puntine e frecce numerate. Sui modelli importati `masse` = `["MOD-nnnn nome"]`.
 Salvataggi: il ritocco dei modelli si scrive 0,7 s dopo ogni modifica, la bozza della scultura entro 1,5 s; la scheda
 chiede prima di chiudersi solo se un ritocco non è ancora scritto.
+
+## Avvisi a Claude (0.9.0, Nico 22/12)
+
+Ogni `tavolo.scrivi` mette anche un avviso (base comune, `comune/src/avvisi.ts`) con id `TAV-nnnn-mNNNN`, scheda, modello
+(`MOD-nnnn nome` se la puntina è su un modello), punto o freccia e una foto JPEG della scheda larga 360 px. La coda sta
+in `<dati>/avvisi/coda/` e parte da sola quando c'è rete. `tavolo.avvisi {tavolo}` → `{acceso, note}` per lo stato
+sotto la chat. Si accende in `%APPDATA%\banco-scultura\impostazioni.json` con `"avvisi": true` e
+`"casella": {"indirizzo": "https://…", "chiave": "<campagna>.<chiave di posta>"}`; la chiave non va mai nel repo.

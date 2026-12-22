@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { byteInTesto, testoInByte } from '../src/colore/bitset.ts'
 import { pezziDaProposta, propostaValida } from '../src/colore/proposta.ts'
-import { catenaNelSolco, tagliaInScatola, tagliaNelSolco } from '../src/colore/solco.ts'
+import { catenaNelSolco, tagliaInScatola, tagliaNelSolco, taglioAutomaticoAcceso } from '../src/colore/solco.ts'
 import { salda } from '../src/colore/superficie.ts'
 
 /** Un tubo alto 1 m con una strozzatura (il solco) a quota «gola»; con gola = null il tubo è liscio. */
@@ -70,4 +70,11 @@ test('la correzione a due pennellate taglia nel solco fra il pezzo e il vicino',
   assert.ok(x && !x.daGuardare)
   for (let t = 0; t < z.length; t++) if (z[t] > 0.45 && Math.abs(z[t] - 0.55) > 0.03 && z[t] < 0.62) assert.equal(x.facce[t], z[t] < 0.55 ? 1 : 0, `quota ${z[t]}`)
   assert.equal(tagliaInScatola(s, dentro, new Uint8Array(z.length)), null)
+})
+
+test('il taglio nel solco all\'apertura è spento di base: si accende solo con «si» (Nico 22/12)', () => {
+  assert.equal(taglioAutomaticoAcceso(null), false)
+  assert.equal(taglioAutomaticoAcceso(undefined), false)
+  assert.equal(taglioAutomaticoAcceso('no'), false)
+  assert.equal(taglioAutomaticoAcceso('si'), true)
 })
