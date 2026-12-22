@@ -103,6 +103,8 @@ function scrivi (ctx: Contesto, t: Tavolo) { scriviJson(fileTavolo(ctx, t.codice
 // ---------- la CHAT DEL TAVOLO: note, puntine e frecce sui modelli quando non c'è una scultura aperta (Nico 21/12).
 // <dati>/tavoli/TAV-nnnn.chat.json; le regole lavorano solo sulle sculture, quindi ogni messaggio lo legge Claude.
 const fileChat = (ctx: Contesto, c: string) => join(ctx.dati, 'tavoli', `${c}.chat.json`)
+/** L'id dell'avviso di un messaggio del tavolo (abbina stato e risposta). */
+export const idAvviso = (tavolo: string, messaggio: string) => `${tavolo}-${messaggio}`
 export function chat (ctx: Contesto, tav: unknown): Messaggio[] {
   const c = leggi(ctx, tav).codice, f = fileChat(ctx, c)
   return existsSync(f) ? leggiJson<Messaggio[]>(f, 'BS-0011', `Chat del tavolo ${c}`) : []
@@ -113,6 +115,9 @@ export function scriviChat (ctx: Contesto, tav: unknown, m: Omit<Messaggio, 'id'
   if (m.punto || m.freccia) nuovo.pin = Math.max(0, ...tutti.map((x) => x.pin ?? 0)) + 1
   tutti.push(nuovo); mkdirSync(dirname(fileChat(ctx, c)), { recursive: true }); scriviJson(fileChat(ctx, c), tutti)
   registra(ctx, 'tavolo.scrivi', { tavolo: c, id: nuovo.id })
+  // e parte verso Claude (Nico 22/12: «le note o la chat ti avvisano, se no non serve a molto»); se manca la rete aspetta in coda
+  const t = leggi(ctx, c), mod = nuovo.masse?.find((x) => /^MOD-\d{4}/.test(x))
+  void ctx.avvisi?.metti({ id: idAvviso(c, nuovo.id), scheda: { codice: c, nome: t.nome ?? c }, testo: nuovo.testo || '(solo il segno sul modello)', modello: mod, punto: nuovo.punto, freccia: nuovo.freccia }).catch(() => undefined)
   return tutti
 }
 

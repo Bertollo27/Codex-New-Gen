@@ -7,6 +7,7 @@ import { aT, ctr, gruppo } from './vista.ts'
 import { azione } from './chiamate.ts'
 import { imp } from './strumenti.ts'
 import { TAVOLO } from './tavolo.ts'
+import { mostraAvvisi, type AvvisoVisto } from '../../../comune/src/pagina/avvisi.ts'
 
 let ricarica: (apri?: number) => Promise<void> = async () => {}
 let salvaSeServe: () => Promise<boolean> = async () => true
@@ -24,8 +25,15 @@ export function mostraAllegato () {
 $('#allegato').addEventListener('click', () => { S.allegato = null; mostraAllegato(); disegnaSegni() })
 export function parlaDi (id: string) { S.allegato = { masse: [id] }; mostraAllegato(); $('#testo').focus() }
 
+/** Lo stato degli avvisi a Claude delle note di questo tavolo (base comune): in attesa, inviata, letta, risposta. */
+export async function aggiornaAvvisi () {
+  const r = await azione<{ acceso: boolean; note: AvvisoVisto[] }>('tavolo.avvisi', { tavolo: TAVOLO }); if (!r) return
+  mostraAvvisi($('#avvisi'), r.note.slice(-5), r.acceso)
+}
+setInterval(() => void aggiornaAvvisi(), 30_000)
+
 /** Senza scultura aperta la chat è quella del tavolo. */
-export async function chatDelTavolo () { S.chat = await azione<Messaggio[]>('tavolo.chat', { tavolo: TAVOLO }) ?? []; disegnaChat(); disegnaSegni() }
+export async function chatDelTavolo () { S.chat = await azione<Messaggio[]>('tavolo.chat', { tavolo: TAVOLO }) ?? []; disegnaChat(); disegnaSegni(); void aggiornaAvvisi() }
 
 export function disegnaChat () {
   const box = $('#msg')
@@ -59,7 +67,7 @@ $('#scrivi').addEventListener('submit', async (e) => {
   if (!S.codice) {
     // senza scultura la nota va al tavolo (modelli importati) e la legge Claude
     const r = await azione<Messaggio[]>('tavolo.scrivi', { tavolo: TAVOLO, testo: t, ...a }); if (!r) return
-    ta.value = ''; S.allegato = null; S.chat = r; mostraAllegato(); disegnaChat(); disegnaSegni(); return
+    ta.value = ''; S.allegato = null; S.chat = r; mostraAllegato(); disegnaChat(); disegnaSegni(); setTimeout(() => void aggiornaAvvisi(), 1500); return
   }
   if (!await salvaSeServe()) return // le regole lavorano sull'ultima versione salvata
   const r = await azione<{ versione?: number }>('scultura.scrivi', { codice: S.codice, base: S.versioni[S.att].n, testo: t, versione: S.versioni[S.att].n, ...a, famiglia: fam })

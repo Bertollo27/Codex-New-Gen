@@ -1,6 +1,7 @@
 // L'ARCHIVIO DELLE SCULTURE: ogni scultura ha un codice fisso SCU-nnnn e una cartella sua, con le versioni (una per
 // file, mai riscritte: «annullata» è solo un segno) e la chat con lo scultore. Scritture atomiche della base comune.
 //   <dati>/sculture/SCU-0001/{scultura.json, versioni/v1.json…, chat.json}   <dati>/registro.jsonl
+import type { Avviso, Nota } from '../../../comune/src/avvisi.ts'
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { aggiungiRiga, leggiJson, scriviJson } from '../../../comune/src/disco.ts'
@@ -11,6 +12,13 @@ export interface Contesto {
   dati: string; libreria?: string; adesso?: () => string
   /** Il convertitore verso il nostro .glb (Blender); senza, si aprono solo i formati che la pagina legge da sola. */
   converti?: (origine: string, destinazione: string) => Promise<void>
+  /** Gli avvisi a Claude (base comune, comune/src/avvisi.ts): ogni nota del tavolo parte verso la casella. Senza, restano solo qui. */
+  avvisi?: AvvisiBanco
+}
+export interface AvvisiBanco {
+  metti (n: Omit<Nota, 'banco' | 'foto'>): Promise<unknown>
+  elenco (): Promise<Avviso[]>
+  acceso (): boolean
 }
 export const CODICE_SCULTURA = /^SCU-\d{4}$/
 export const ora = (ctx: Contesto) => ctx.adesso?.() ?? new Date().toISOString()
