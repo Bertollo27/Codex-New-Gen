@@ -16,7 +16,7 @@ import type { ZoneColore } from '../src/colore/forme.ts'
 import { pezziDaProposta, type PezziProposta } from '../src/colore/proposta.ts'
 import { pezzoIntatto, rifaiTaglio } from '../src/colore/rifai.ts'
 import { leggiModello, triangoliMondo } from '../src/modello/carica.ts'
-import { senzaTrame } from '../src/strumenti/taglio-tutti.ts'
+import { punteggio, senzaTrame } from '../src/strumenti/taglio-tutti.ts'
 import { execFileSync } from 'node:child_process'
 import * as THREE from 'three'
 
@@ -98,4 +98,10 @@ test('modelli studio: proposta e modello trovati per chiave, foto e tavola in fi
   assert.match(out, /cilindro: [\d.]+ s, punteggio/); assert.match(out, /cilindro_di: nessun modello con/)
   assert.ok(existsSync(join(dati, 'taglio-nel-solco', 'studio-cilindro', 'prima-dopo.png')))
   assert.match(readFileSync(join(dati, 'taglio-nel-solco', 'tavola.html'), 'utf8'), /riuscita \d+%/)
+})
+
+test('punteggio: chi perde il tipo dei triangoli scende anche con un solco perfetto', () => {
+  const es = [{ tipo: 'ala', n: 10, solco: [1, 1, 1] as [number, number, number], daGuardare: false }], tipi = ['ala', 'da_classificare']
+  assert.equal(punteggio(es, new Uint8Array([0, 0, 0, 0]), new Uint8Array([0, 0, 0, 0]), tipi), 1)
+  assert.equal(punteggio(es, new Uint8Array([0, 0, 0, 0]), new Uint8Array([0, 0, 1, 1]), tipi), 0.5)
 })

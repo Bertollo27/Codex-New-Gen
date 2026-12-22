@@ -52,13 +52,22 @@ export function senzaTrame (b: Uint8Array): Uint8Array {
 interface Riassunto { codice: string; nome: string; esito: string; secondi?: number; punteggio?: number; studio?: boolean; tolti?: number; tenuti?: string[]; messi?: number; daGuardare?: string[]; ceduti?: number; foto?: string }
 
 /**
- * Quanto è riuscito il taglio, da 0 a 1: il solco medio dei tagli (pesato sui triangoli) meno la quota dei tagli «da
- * guardare». Serve solo a mettere in fila la tavola dal più riuscito al peggiore.
+ * Quanto è riuscito il taglio, da 0 a 1: il solco medio dei tagli (pesato sui triangoli) moltiplicato per la quota dei
+ * triangoli che avevano un tipo e lo tengono (non finiscono «da classificare» o in nessun pezzo), meno la quota dei
+ * tagli «da guardare». Il pc2 22/12: col solo solco un modello che perdeva mezze ali prendeva 0,99. Serve solo a
+ * mettere in fila la tavola.
  */
-export function punteggio (esiti: EsitoCatena[]): number {
+export function punteggio (esiti: EsitoCatena[], prima?: Uint8Array, dopo?: Uint8Array, tipi?: string[]): number {
   let n = 0, s = 0, g = 0
   for (const e of esiti) { n += e.n; s += e.n * (e.solco ? e.solco[1] : 0); if (e.daGuardare) g += e.n }
-  return n ? +Math.max(0, s / n - g / n).toFixed(3) : 0
+  let tiene = 1
+  if (prima && dopo && tipi) {
+    const DC = tipi.indexOf('da_classificare'), vero = (x: number) => x !== NON_VISTO && x !== DC && x < tipi.length
+    let a = 0, b = 0
+    for (let t = 0; t < prima.length; t++) if (vero(prima[t])) { a++; if (vero(dopo[t])) b++ }
+    tiene = a ? b / a : 1
+  }
+  return n ? +Math.max(0, (s / n) * tiene - g / n).toFixed(3) : 0
 }
 
 /** La foto prima/dopo: sopra la scansione grezza, sotto dopo il taglio; di fronte e di tre quarti; un colore per tipo. */
@@ -98,7 +107,7 @@ async function calcolaUno (dati: string, codice: string, uscita: string): Promis
   }
   const tipoDopo = (t: number): [number, number, number] | null => dopo[t] < 0 ? [45, 45, 50] : coloreDi(nomiTipo[dopo[t]])
   writeFileSync(join(dir, 'prima-dopo.png'), png(fotoPrimaDopo(tri, tipoPrima, tipoDopo)))
-  return { codice, nome, esito: 'calcolato', punteggio: punteggio(c.esiti), secondi: +((Date.now() - t0) / 1000).toFixed(1), tolti: e.tolti, tenuti: e.tenuti, messi: e.messi, daGuardare: e.daGuardare, ceduti: e.ceduti, foto: `${codice}/prima-dopo.png` }
+  return { codice, nome, esito: 'calcolato', punteggio: punteggio(c.esiti, lab, testoInByte(c.proposta.lab, nt), prop.tipi), secondi: +((Date.now() - t0) / 1000).toFixed(1), tolti: e.tolti, tenuti: e.tenuti, messi: e.messi, daGuardare: e.daGuardare, ceduti: e.ceduti, foto: `${codice}/prima-dopo.png` }
 }
 
 /** Tutti i file sotto una cartella (ricorsivo). */
@@ -117,7 +126,8 @@ async function calcolaStudio (proposte: string, modelli: string, uscita: string)
   for (const fp of tutti(proposte).filter((f) => f.endsWith('.pezzi_proposta.json'))) {
     const chiave = basename(fp).replace('.pezzi_proposta.json', ''), codice = `studio-${chiave}`, t0 = Date.now()
     try {
-      if (existsSync(join(uscita, codice, 'esiti.json'))) { r.push(JSON.parse(readFileSync(join(uscita, codice, 'riassunto.json'), 'utf8'))); console.log(`${chiave}: già fatto`); continue }
+      const fatto = join(uscita, codice, 'riassunto.json'), vecchio = existsSync(fatto) ? JSON.parse(readFileSync(fatto, 'utf8')) as Riassunto & { v?: number } : null
+      if (vecchio?.v === 2) { r.push(vecchio); console.log(`${chiave}: già fatto`); continue }
       const prop = JSON.parse(readFileSync(fp, 'utf8')) as PezziProposta
       const candidati = glb.filter((f) => chiaveDi(basename(f)).startsWith(chiave) || f.split(/[\\/]/).slice(-4, -1).some((d) => chiaveDi(d).startsWith(chiave) || chiaveDi(d).includes(`_${chiave}`)))
       let tri: Float32Array | null = null, nome = chiave
@@ -132,9 +142,9 @@ async function calcolaStudio (proposte: string, modelli: string, uscita: string)
       const col = (b: Uint8Array) => (t: number): [number, number, number] | null => b[t] === NON_VISTO ? null : b[t] >= prop.tipi.length ? [45, 45, 50] : coloreDi(prop.tipi[b[t]])
       writeFileSync(join(dir, 'prima-dopo.png'), png(fotoPrimaDopo(tri, col(lab), col(dopo))))
       const daGuardare = nuovi.filter((p) => p.nome.endsWith('da guardare')).map((p) => p.nome)
-      const x: Riassunto = { codice, nome, esito: 'calcolato (modello studio, fuori dal Banco)', studio: true, punteggio: punteggio(c.esiti), secondi: +((Date.now() - t0) / 1000).toFixed(1), tolti: 0, tenuti: [], messi: nuovi.length, daGuardare, ceduti: 0, foto: `${codice}/prima-dopo.png` }
+      const x: Riassunto = { codice, nome, esito: 'calcolato (modello studio, fuori dal Banco)', studio: true, punteggio: punteggio(c.esiti, lab, dopo, prop.tipi), secondi: +((Date.now() - t0) / 1000).toFixed(1), tolti: 0, tenuti: [], messi: nuovi.length, daGuardare, ceduti: 0, foto: `${codice}/prima-dopo.png` }
       writeFileSync(join(dir, 'esiti.json'), JSON.stringify({ esiti: c.esiti, pezzi: nuovi.map((p) => ({ nome: p.nome, triangoli: p.facce.reduce((a, b) => a + b, 0) })) }, null, 1))
-      writeFileSync(join(dir, 'riassunto.json'), JSON.stringify(x))
+      writeFileSync(join(dir, 'riassunto.json'), JSON.stringify({ ...x, v: 2 }))
       r.push(x); console.log(`${chiave}: ${x.secondi} s, punteggio ${x.punteggio}, ${x.messi} pezzi, da guardare ${daGuardare.length}`)
     } catch (e) { const x = { codice, nome: chiave, esito: `errore: ${e instanceof Error ? e.message : String(e)}`, studio: true }; r.push(x); console.log(`${chiave}: ${x.esito}`) }
   }
