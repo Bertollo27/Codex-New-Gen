@@ -1,0 +1,67 @@
+{
+ "duskward": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\duskward-the-obsidian-sentinel-helmet\\source\\DUSKWARD  The Obsidian Sentinel.glb",
+  "tipi": [
+   "mantello"
+  ],
+  "facce": 1983108
+ },
+ "undead_wizard": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\undead_wizard__the_hollow_magus.glb",
+  "tipi": [
+   "mantello"
+  ],
+  "facce": 2408689
+ },
+ "krovath": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\shadow-wraith-the-silent-blade\\krovath-the-bloodhorn-tyrant\\source\\KROVATH  The Bloodhorn Tyrant.glb",
+  "tipi": [
+   "mantello"
+  ],
+  "facce": 852235
+ },
+ "ivorae": {
+  "glb_pc2": "\\mnt\\project-files\\IVORAE — The Faceless Queen.glb",
+  "tipi": [
+   "veste",
+   "mantello"
+  ],
+  "facce": 1190480
+ },
+ "noctheria": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\noctheria-the-faceless-sovereign\\source\\NOCTHERIA  The Faceless Sovereign.glb",
+  "tipi": [
+   "veste",
+   "mantello"
+  ],
+  "facce": 1001450
+ },
+ "stoneguard": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\stonebound-sentinel-the-iron-bastion\\source\\STONEGUARD.glb",
+  "tipi": [
+   "stivale"
+  ],
+  "facce": 1414525
+ },
+ "thragmor": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\thragmor__the_ironfang_berserker.glb",
+  "tipi": [
+   "stivale"
+  ],
+  "facce": 1899583
+ },
+ "warlord": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\auric-warlord-the-gilded-conqueror\\warlord-the-last-conqueror\\source\\WARLORD.glb",
+  "tipi": [
+   "stivale"
+  ],
+  "facce": 1112570
+ },
+ "vulkaros": {
+  "glb_pc2": "C:\\Users\\nicob\\Desktop\\Modelli studio\\01 Dark fantasy - umanoidi\\vulkaros-the-emberforged-juggernaut\\source\\VULKAROS  The Emberforged Juggernaut.glb",
+  "tipi": [
+   "stivale"
+  ],
+  "facce": 1025096
+ }
+}
