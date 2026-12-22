@@ -19,7 +19,7 @@ import { contesto } from '../archivio/archivio.ts'
 import { esegui } from '../archivio/azioni.ts'
 import { spacchetta, testoInByte } from '../colore/bitset.ts'
 import type { ZoneColore } from '../colore/forme.ts'
-import { NON_VISTO, pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
+import { NON_VISTO, pezziDaProposta, propostaValida, type PezziProposta } from '../colore/proposta.ts'
 import { chiaveTaglio, rifaiTaglio } from '../colore/rifai.ts'
 import { catenaNelSolco } from '../colore/solco.ts'
 import { salda } from '../colore/superficie.ts'
@@ -128,7 +128,8 @@ async function calcolaStudio (proposte: string, modelli: string, uscita: string)
     try {
       const fatto = join(uscita, codice, 'riassunto.json'), vecchio = existsSync(fatto) ? JSON.parse(readFileSync(fatto, 'utf8')) as Riassunto & { v?: number } : null
       if (vecchio?.v === 2) { r.push(vecchio); console.log(`${chiave}: già fatto`); continue }
-      const prop = JSON.parse(readFileSync(fp, 'utf8')) as PezziProposta
+      let prop: PezziProposta
+      try { prop = propostaValida(JSON.parse(readFileSync(fp, 'utf8'))) } catch (e) { const x = { codice, nome: chiave, esito: `proposta non valida per il Banco: ${e instanceof Error ? e.message : String(e)}`, studio: true }; r.push(x); console.log(`${chiave}: ${x.esito}`); continue }
       const candidati = glb.filter((f) => chiaveDi(basename(f)).startsWith(chiave) || f.split(/[\\/]/).slice(-4, -1).some((d) => chiaveDi(d).startsWith(chiave) || chiaveDi(d).includes(`_${chiave}`)))
       let tri: Float32Array | null = null, nome = chiave
       for (const f of candidati) {
