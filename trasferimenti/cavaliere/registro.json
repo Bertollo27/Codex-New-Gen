@@ -68,5 +68,19 @@
   "prompt": "character turnaround sheet, the same knight shown four times side by side: front view, side view, back view, side view, identical armor and colors in every view, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, full body, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
   "seme": 77031,
   "metodo": "A tavola unica"
+ },
+ "C_tavola_s220122": {
+  "secondi": 175,
+  "memoria_prima": 50.9,
+  "prompt": "character turnaround sheet, the same knight shown four times side by side: front view, side view, back view, side view, identical armor and colors in every view, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, full body, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 220122,
+  "metodo": "C fronte fisso + inpaint"
+ },
+ "C_tavola_s77031": {
+  "secondi": 169,
+  "memoria_prima": 79.3,
+  "prompt": "character turnaround sheet, the same knight shown four times side by side: front view, side view, back view, side view, identical armor and colors in every view, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, full body, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 77031,
+  "metodo": "C fronte fisso + inpaint"
  }
 }
