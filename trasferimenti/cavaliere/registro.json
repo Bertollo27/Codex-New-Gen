@@ -1,0 +1,37 @@
+{
+ "B_fronte_s220122": {
+  "secondi": 133,
+  "memoria_prima": 39.2,
+  "prompt": "front view, full body, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 220122,
+  "metodo": "B una vista per volta"
+ },
+ "B_fronte_s77031": {
+  "secondi": 116,
+  "memoria_prima": 67.9,
+  "prompt": "front view, full body, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 77031,
+  "metodo": "B una vista per volta"
+ },
+ "B_lato_sx_s220122": {
+  "secondi": 122,
+  "memoria_prima": 72.8,
+  "prompt": "side view, profile, full body, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 220122,
+  "metodo": "B una vista per volta"
+ },
+ "B_lato_sx_s77031": {
+  "secondi": 110,
+  "memoria_prima": 70.4,
+  "prompt": "side view, profile, full body, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 77031,
+  "metodo": "B una vista per volta"
+ },
+ "B_retro_s220122": {
+  "secondi": 208,
+  "memoria_prima": 74.0,
+  "prompt": "back view, seen from behind, full body, a tall broad-shouldered medieval knight in full plate armor, closed great helm, steel pauldrons, breastplate, gauntlets, armored boots, standing straight, arms slightly away from the body, empty open hands, illustration, digital painting, concept art, character design, medieval fantasy, plain neutral light grey background, flat even lighting, only the subject, no ground, no shadow",
+  "seme": 220122,
+  "metodo": "B una vista per volta"
+ }
+}
