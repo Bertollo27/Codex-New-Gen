@@ -264,3 +264,20 @@ class Prove(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ZoneFuoriDaiRiquadri(unittest.TestCase):
+    def test_ogni_faccia_ha_una_zona(self):
+        """Il Banco scarta una proposta con zona 255: chi sta fuori da tutti i riquadri va nel più vicino."""
+        from riconoscitore import scansione as S
+        seg, _ = S.leggi_regole()
+
+        class F:
+            H, cx0 = 2.0, 0.0
+            C = np.array([[0, 0, 1.0], [2.2, 0, 1.4], [-2.2, 0, 1.4], [0, 0, 3.0], [0.9, 0, 0.05]])
+        z = S.zona_di(F, seg['zone'], seg.get('ordine_proposta', [x['nome'] for x in seg['zone']]))
+        nomi = [x['nome'] for x in seg['zone']]
+        self.assertTrue((z < len(nomi)).all())
+        self.assertEqual(nomi[z[1]], 'braccio_dx')
+        self.assertEqual(nomi[z[2]], 'braccio_sx')
+        self.assertEqual(nomi[z[3]], 'testa')

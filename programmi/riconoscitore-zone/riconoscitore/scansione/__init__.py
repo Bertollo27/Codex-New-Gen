@@ -149,6 +149,21 @@ def zona_di(fot, zone, ordine):
     for n in ordine:
         s = foto.dentro(zone[nomi.index(n)], fot.C, fot.H, fot.cx0)
         zona[s & (zona == 255)] = nomi.index(n)
+    fuori = np.where(zona == 255)[0]
+    if len(fuori):
+        # il Banco vuole una zona per ogni faccia (22/12: 6 modelli scartati per zona 255): chi resta fuori da tutti i
+        # riquadri va nella zona col riquadro più vicino
+        C = fot.C[fuori]
+        dist = np.full((len(fuori), len(ordine)), np.inf)
+        for j, n in enumerate(ordine):
+            for r in [zone[nomi.index(n)]] + zone[nomi.index(n)].get('altri', []):
+                z = C[:, 2] / fot.H
+                d = np.maximum(np.maximum(r['z'][0] - z, z - r['z'][1]), 0)
+                if r.get('x'):
+                    x = (C[:, 0] - fot.cx0) / fot.H
+                    d = np.hypot(d, np.maximum(np.maximum(r['x'][0] - x, x - r['x'][1]), 0))
+                dist[:, j] = np.minimum(dist[:, j], d)
+        zona[fuori] = [nomi.index(ordine[j]) for j in dist.argmin(1)]
     return zona
 
 
