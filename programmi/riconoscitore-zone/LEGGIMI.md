@@ -64,6 +64,13 @@ nella zona (`scansione/pezzi.json`, 22 tipi), SAM li ritaglia, vince la maschera
 il tipo della maggioranza dei suoi pixel, la pelle conta anche a parte. Poi 3 giri di maggioranza sui lati (solo sotto
 il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lab, sicurezza, zona,
 conta, firma) e per ultimo `fatto.json` (con `errore` se qualcosa va storto). Metodo dello studio dei pezzi (21/12).
+Dalla 0.7.0 (22/12): ogni faccia ha una zona (fuori dai riquadri → la più vicina); le **regioni** (`scansione/regioni.py`)
+tagliano il modello lungo i solchi e i salti di colore e danno a ogni regione intera il tipo più votato, così niente
+bordi dritti dei riquadri. Se info.json porta lo `scheletro` del Banco (`{spazio:'banco'|'riconoscitore', punti}`),
+`scansione/scheletro.py` dice dove sta ogni triangolo (testa, busto, braccio, gamba) e i tipi votano solo dove possono
+stare («dove» in pezzi.json: lo spallaccio non sugli addominali); dove vincono di molto i tipi non ammessi resta
+«da classificare». Soglie in `scansione/decisione.json`. Giro di prova su un elenco di modelli: `prove/giro_modelli.py`;
+disegno di una proposta: `prove/vedi_proposta.py`.
 In coda dopo «completa» e prima di «zone». Scansione e gruppo girano in un processo a parte (`a_parte` in
 impostazioni.json, di base entrambi), che restituisce la memoria a Windows quando finisce. `anteprime_scansione: true` in impostazioni.json salva le foto.
 
@@ -119,3 +126,5 @@ A mano, dalla cartella `programma` con `..\venv\Scripts\python.exe -m riconoscit
 Modelli caricati in 1,7 s; una foto 1024 px in circa 1,8 s sulla scheda video; circa 3,2 GB di memoria video
 durante un lavoro, liberati dopo 5 minuti fermo. Installazione completa 5,3 GB (venv 4,4 GB, modelli 0,95 GB).
 Su una figura disegnata a tinte piatte trova poco (solo il collo): le soglie si giudicano sui modelli veri del Banco.
+Scansione 0.7.0 sui 33 modelli studio (22/12, senza scheletro): facce con un tipo vero da 0,58 a 0,68 in media, meglio
+su 30 su 33; restano deboli mantelli lunghi, ali e corpi non umani, e lo scudo letto «arma».
