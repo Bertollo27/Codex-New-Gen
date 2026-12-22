@@ -3,7 +3,7 @@
 // un secondo giro con la stessa scansione non rifà niente.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { leggiVoce, salva } from '../../comune/src/fascicolo.ts'
@@ -84,4 +84,18 @@ test('script: calcola non tocca il fascicolo, applica mette il taglio e salta le
   const z = leggiVoce(ctx, { codice, voce: 'colore' }).dati as ZoneColore
   assert.ok(z.zone.some((x) => x.passi.some((q) => q.azione === 'taglio_rifatto')))
   assert.match(execFileSync(process.execPath, [script, dati, 'calcola'], { encoding: 'utf8' }), /già fatto/)
+})
+
+test('modelli studio: proposta e modello trovati per chiave, foto e tavola in fila, proposta che non combacia segnata', async () => {
+  const dati = mkdtempSync(join(tmpdir(), 'banco-studio-')), prop = mkdtempSync(join(tmpdir(), 'proposte-')), mod = mkdtempSync(join(tmpdir(), 'modelli-'))
+  const b = glbFinto(); mkdirSync(join(mod, 'cilindro-di-prova', 'source'), { recursive: true }); writeFileSync(join(mod, 'cilindro-di-prova', 'source', 'CILINDRO  Di prova.glb'), b)
+  const m = await leggiModello('c.glb', senzaTrame(b)), nt = triangoliMondo(m.oggetto).length / 9
+  const lab = new Uint8Array(nt).map((_, t) => (t < nt / 4 ? 1 : 0))
+  const p = (n: number): PezziProposta => ({ formato: 'pezzi-proposta/1', tipi: ['pelle', 'stivale', 'da_classificare'], zone: ['gambe'], facce: n, lab: byteInTesto(lab.subarray(0, n)), sicurezza: byteInTesto(new Uint8Array(n).fill(90)), zona: byteInTesto(new Uint8Array(n)) })
+  writeFileSync(join(prop, 'cilindro.pezzi_proposta.json'), JSON.stringify(p(nt))); writeFileSync(join(prop, 'cilindro_di.pezzi_proposta.json'), JSON.stringify(p(nt - 1)))
+  const script = join(import.meta.dirname, '..', 'src', 'strumenti', 'taglio-tutti.ts')
+  const out = execFileSync(process.execPath, [script, dati, 'studio', prop, mod], { encoding: 'utf8' })
+  assert.match(out, /cilindro: [\d.]+ s, punteggio/); assert.match(out, /cilindro_di: nessun modello con/)
+  assert.ok(existsSync(join(dati, 'taglio-nel-solco', 'studio-cilindro', 'prima-dopo.png')))
+  assert.match(readFileSync(join(dati, 'taglio-nel-solco', 'tavola.html'), 'utf8'), /riuscita \d+%/)
 })
