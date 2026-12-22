@@ -143,7 +143,8 @@ export function comandoInstalla (pid: number, installatore: string, eseguibile: 
     // /D= va per ultimo e senza virgolette (regola dell'installatore NSIS)
     `$p = Start-Process -Wait -PassThru -FilePath ${q(installatore)} -ArgumentList '/S', ${q('/D=' + win32.dirname(eseguibile))}`,
     '"installatore finito, codice $($p.ExitCode)"',
-    `Start-Process -FilePath ${q(eseguibile)}`,
+    // riaperto con la sua cartella come cartella di lavoro: da WMI sarebbe System32 (scultura sul pc2, 22/12)
+    `Start-Process -FilePath ${q(eseguibile)} -WorkingDirectory ${q(win32.dirname(eseguibile))}`,
     '"riaperto"',
     ...(registro ? ['Stop-Transcript | Out-Null'] : [])
   ].join('\n')

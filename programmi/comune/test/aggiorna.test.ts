@@ -62,7 +62,7 @@ test('il comando d\'installazione aspetta la chiusura, installa in silenzio nell
   assert.ok(righe.some((r) => /\$_\.Path -eq \$exe/.test(r)), 'aspetta anche i processi d\'aiuto')
   assert.match(c, /'\/S', '\/D=C:\\Users\\n\\AppData\\Local\\Programs\\Banco di Dissezione'/)
   assert.match(c, /-PassThru/); assert.match(c, /ExitCode/)
-  assert.match(c, /Start-Process -FilePath 'C:\\Users.*Dissezione\.exe'\n"riaperto"/)
+  assert.match(c, /Start-Process -FilePath 'C:\\Users.*Dissezione\.exe' -WorkingDirectory 'C:\\Users[^']*'\n"riaperto"/)
   assert.match(righe.at(-1)!, /^Stop-Transcript/)
 })
 
