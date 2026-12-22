@@ -170,16 +170,3 @@ def ammessi(PEZZI, parte, T):
         A[:, k] = ok
     return A
 
-
-def gruppi_foto(cand, H, nomi, margine=0.05):
-    """Triangoli di ogni zona per le foto: quelli della zona più quelli entro `margine`·altezza dal suo confine, così un
-    pezzo a cavallo (lo spallaccio fra braccio e busto) resta intero in almeno una foto. {nome zona: indici}."""
-    D = np.stack([c[0] for c in cand])
-    vicino = D <= D.min(0) + margine * H
-    out = {'testa': np.where(vicino[0])[0], 'busto': np.where(vicino[1])[0], 'gambe': np.where(vicino[3] | vicino[5])[0]}
-    for j in (2, 4):
-        d, _p, lato, T = cand[j]
-        nome = 'sx' if lato[0] < 0 else 'dx'
-        out['braccio_' + nome] = np.where(vicino[j] & (T < 2.2))[0]
-        out['mano_' + nome] = np.where(vicino[j] & (T > 1.7))[0]
-    return {n: out[n] for n in nomi if n in out}

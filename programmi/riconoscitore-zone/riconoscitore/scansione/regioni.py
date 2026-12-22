@@ -137,7 +137,14 @@ def regionalizza(m, A, B, lung, lab, sic, voti_tot, visto, ammessi=None, non_vis
     nuovo = rt[reg]
     w = (nuovo >= 0) & (lab != non_visto)
     if ammessi is not None:
-        w &= ammessi[np.arange(len(lab)), np.clip(nuovo, 0, ammessi.shape[1] - 1)]
+        # il vincitore deve essere ammesso su almeno metà della regione: allora vale per tutta (niente tagli dritti
+        # dove una soglia di posizione passa in mezzo a un pezzo); «da classificare» (indice K) è sempre ammesso
+        K = ammessi.shape[1]
+        ok = np.ones(len(lab), bool)
+        pezzo = (nuovo >= 0) & (nuovo < K)
+        ok[pezzo] = ammessi[np.where(pezzo)[0], nuovo[pezzo]]
+        quota_ok = np.bincount(reg, weights=area * ok, minlength=len(rt)) / np.maximum(np.bincount(reg, weights=area, minlength=len(rt)), 1e-20)
+        w &= quota_ok[reg] >= 0.5
     lab2, sic2 = lab.copy(), sic.copy()
     cambia = w & (lab2 != nuovo)
     lab2[w] = nuovo[w]

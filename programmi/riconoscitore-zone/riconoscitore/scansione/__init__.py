@@ -112,6 +112,29 @@ def proposta(visto, voti, nudo, tipi, saldati, giri=3):
     return lab, sic
 
 
+def decidi(m, visto, voti, nudo, tipi, amm=None):
+    """Dai voti alla proposta: posizioni ammesse (se c'è lo scheletro), voto per triangolo e maggioranza dei vicini,
+    poi il nome alle regioni lungo i solchi. Torna (lab, sicurezza, regioni, triangoli cambiati dalle regioni)."""
+    nt, K = voti.shape
+    fuori = np.zeros(nt, np.int16)
+    if amm is not None:
+        # un tipo vota solo dove può stare (lo spallaccio non sugli addominali); se i voti tolti superano quelli rimasti
+        # il triangolo è «da classificare», non il tipo che resta per ripiego
+        fuori = np.where(amm, 0, voti).max(1).astype(np.int16)
+        voti = np.where(amm, voti, 0).astype(np.int16)
+    lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
+    pel = tipi.index('pelle')
+    ignoto = (fuori > np.maximum(voti.max(1), nudo)) & (lab != NON_VISTO)
+    lab[ignoto] = K
+    # regioni lungo i solchi e i salti di colore: il nome a ogni regione intera («da classificare» conta come un tipo)
+    A, B, lung = regioni.lati_e_lunghezze(m.v, m.saldati, getattr(m, 'unici', None))
+    vt = np.zeros((nt, K + 1))
+    vt[:, :K] = voti
+    vt[:, pel] = np.maximum(vt[:, pel], nudo)
+    vt[:, K] = np.where(ignoto, fuori, 0)
+    return regioni.regionalizza(m, A, B, lung, lab, sic, vt, visto, amm, NON_VISTO)
+
+
 def zona_di(fot, zone, ordine):
     """Zona del corpo di ogni triangolo: la prima, nell'ordine della proposta, che lo contiene (255 nessuna)."""
     nomi = [z['nome'] for z in zone]
@@ -158,14 +181,15 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
     fot = foto.Fotografo(m, zone, lato)
     try:
         if scheletro.basta(pt):
-            parte, lato_p, T, _D, cand, _larg = scheletro.parti(fot.C, pt)
+            parte, lato_p, T, _D, _cand, _larg = scheletro.parti(fot.C, pt)
             zona = scheletro.zone_da_parti(parte, lato_p, T, nomi_zone)
-            gruppi = scheletro.gruppi_foto(cand, fot.H, nomi_zone)
             amm = scheletro.ammessi(PEZZI, parte, T)
-            avviso(f'zone dallo scheletro ({len(pt)} punti)')
+            avviso(f'posizioni dallo scheletro ({len(pt)} punti)')
         else:
-            gruppi = {n: fot.triangoli(n) for n in nomi_zone}
             zona = zona_di(fot, zone, seg.get('ordine_proposta', nomi_zone))
+        # le foto restano quelle larghe dei riquadri: OWLv2 riconosce meglio un pezzo col corpo attorno (Vulkaros, 22/12:
+        # con le foto tagliate sullo scheletro il busto da solo diventava «mantello» e le braccia «arma»)
+        gruppi = {n: fot.triangoli(n) for n in nomi_zone}
         for nome_z, az, el in foto.viste(zone):
             col, idb = fot.foto_di(gruppi.get(nome_z, np.zeros(0, int)), az, el)
             if col is None:
@@ -180,14 +204,7 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
     finally:
         fot.libera()
     visto, voti, _punti, nudo = conti
-    if amm is not None:
-        voti = np.where(amm, voti, 0).astype(np.int16)     # un tipo vota solo dove può stare (lo spallaccio non sugli addominali)
-    lab, sic = proposta(visto, voti, nudo, tipi, m.saldati)
-    # regioni lungo i solchi e i salti di colore: il nome a ogni regione intera
-    A, B, lung = regioni.lati_e_lunghezze(m.v, m.saldati, getattr(m, 'unici', None))
-    vt = voti.astype(np.float64)
-    vt[:, tipi.index('pelle')] = np.maximum(vt[:, tipi.index('pelle')], nudo)
-    lab, sic, n_reg, cambiate = regioni.regionalizza(m, A, B, lung, lab, sic, vt, visto, amm, NON_VISTO)
+    lab, sic, n_reg, cambiate = decidi(m, visto, voti, nudo, tipi, amm)
     avviso(f'regioni {n_reg}, triangoli cambiati dalle regioni {cambiate}')
     tutti = tipi + ['da_classificare']
     conta = {t: int((lab == i).sum()) for i, t in enumerate(tutti)}
