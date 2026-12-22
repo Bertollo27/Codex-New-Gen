@@ -27,7 +27,7 @@ import { costruisciLivelli } from './livelli.ts'
 import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
-import { catenaNelSolco } from '../colore/solco.ts'
+import { catenaNelSolco, CHIAVE_TAGLIO_AUTOMATICO, taglioAutomaticoAcceso } from '../colore/solco.ts'
 import { misurePezzi, type CorpoRiferimento, type PezzoDaMisurare, type Xyz } from '../misure/misure.ts'
 import { salda } from '../colore/superficie.ts'
 
@@ -312,10 +312,13 @@ async function rileggiColore (c: StatoCatena[]) {
     if (q && codice === aperto && !colore.applicata(chiave)) {
       if (q.dati.facce !== vista.triangoli.length / 9) avvisa(`La scansione a pezzi è per un modello di ${q.dati.facce} triangoli: questo ne ha ${vista.triangoli.length / 9}. Non la uso.`)
       else {
-        // TAGLIO NEL SOLCO a catena (specifica 022): i pezzi si ritagliano lungo i solchi; i tagli incerti «da guardare»
-        const pz = await conAttesa('Taglio i pezzi lungo i solchi…', () => {
-          try { const c = catenaNelSolco(salda(vista.triangoli), q.dati); return pezziDaProposta(c.proposta, 60, c.dubbi) } catch { return pezziDaProposta(q.dati) }
-        })
+        // TAGLIO NEL SOLCO a catena (specifica 022): SPENTO di base dal 22/12 (interruttore), i pezzi della scansione
+        // entrano come sono; acceso, si ritagliano lungo i solchi e i tagli incerti diventano «da guardare»
+        const pz = taglioAutomaticoAcceso(localStorage.getItem(CHIAVE_TAGLIO_AUTOMATICO))
+          ? await conAttesa('Taglio i pezzi lungo i solchi…', () => {
+            try { const c = catenaNelSolco(salda(vista.triangoli), q.dati); return pezziDaProposta(c.proposta, 60, c.dubbi) } catch { return pezziDaProposta(q.dati) }
+          })
+          : pezziDaProposta(q.dati)
         colore.applica(chiave, pz)
         const dubbi = pz.filter((z) => z.nome.endsWith('da guardare')).length
         avvisa(`Scansione a pezzi: ${pz.length} pezzi da rivedere${dubbi ? `, ${dubbi} da guardare per primi` : ''}. Scegli una zona sul disegno.`, true)

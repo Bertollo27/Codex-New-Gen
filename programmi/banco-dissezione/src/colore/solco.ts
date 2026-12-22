@@ -244,3 +244,11 @@ export function catenaNelSolco (s: Superficie, p: PezziProposta): { proposta: Pe
   for (let t = 0; t < nt; t++) if (lab[t] === 254) lab[t] = DC >= 0 ? DC : NON_VISTO
   return { proposta: { ...p, lab: byteInTesto(lab) }, esiti, dubbi }
 }
+
+/**
+ * Interruttore del taglio nel solco all'apertura (Nico 22/12: nato prima del riconoscitore, oggi peggiora i pezzi):
+ * spento di base, si riaccende solo scrivendo «si» nella chiave. Il taglio a mano (✂ Vicino, ✂ Nel solco) e lo
+ * script taglio-tutti restano.
+ */
+export const CHIAVE_TAGLIO_AUTOMATICO = 'banco.taglioNelSolcoAutomatico'
+export const taglioAutomaticoAcceso = (valore: string | null | undefined): boolean => valore === 'si'
