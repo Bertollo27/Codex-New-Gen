@@ -36,7 +36,9 @@ l'intero modello»). Formato della scansione concordato col thread dello studio 
 - All'apertura di un modello senza la voce «pezzi_proposta» il Banco scrive il lavoro **scansione/1** del riconoscitore
   (concordato col thread del riconoscitore il 21/12): cartella nuova `riconoscitore/_scansione/<codice>-<ms>/` nel
   fascicolo con `info.json` per ultimo (`tipo`, `formato`, `chiave`, `modello` = percorso del file nella libreria,
-  `nfacce`) e lo chiede a `/lavoro`. Il riconoscitore legge da sé il .glb nell'ordine dei triangoli del Banco e risponde
+  `nfacce`; facoltativo dal 22/12 `scheletro` = `{spazio: "banco", punti: {nome: [x, y, z]}}` se il fascicolo ha lo
+  scheletro: coordinate della scena glTF × la scala del Banco, 0,01 sopra 20 unità d'altezza, 0,001 sopra 200) e lo
+  chiede a `/lavoro`. Il riconoscitore legge da sé il .glb nell'ordine dei triangoli del Banco e risponde
   nella stessa cartella con `<codice>.pezzi_proposta.json` e, per ultimo, `fatto.json` (o `{errore}`).
 - La pagina ripassa ogni 10 s per 30 minuti, con lo stato nel riquadro della revisione («Intanto puoi lavorare»):
   il master non aspetta. Arrivata, la proposta si controlla (forma e numero di triangoli) ed entra nella voce.

@@ -4,11 +4,12 @@
 // e la salva nel fascicolo come voce «zone». Solo Node: si prova con un riconoscitore finto.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { cartella, catena, salva, type Contesto } from '../../../comune/src/fascicolo.ts'
+import { cartella, catena, leggiVoce, salva, type Contesto } from '../../../comune/src/fascicolo.ts'
 import type { StatoCatena, VoceSalvata } from '../../../comune/src/forme.ts'
 import { ErroreComune } from '../archivio/errori.ts'
 import type { ZoneRiconoscitore } from '../colore/riconoscitore.ts'
 import { propostaValida } from '../colore/proposta.ts'
+import type { Scheletro } from '../scheletro/forme.ts'
 import { importaProposta } from '../archivio/ponte.ts'
 import { propostaGruppoValida, type GruppoProposta } from '../colore/gruppo.ts'
 
@@ -170,6 +171,23 @@ function ultimaScansione (ctx: Contesto, codice: string): { lavoro: string; dir:
 }
 
 /**
+ * Lo scheletro del modello per il riconoscitore (campo facoltativo «scheletro» di scansione/1, chiesto dal thread del
+ * riconoscitore il 22/12 per ricavare le zone del corpo dalle ossa invece che dai riquadri fissi). Spazio «banco»: le
+ * coordinate della scena del file glTF (Y in alto) moltiplicate per la scala del Banco, cioè ×0,01 se il modello è
+ * alto più di 20 unità, ×0,001 se più di 200, altrimenti ×1 (src/modello/carica.ts). Senza scheletro, niente campo.
+ */
+export function scheletroPerScansione (ctx: Contesto, codice: string): { scheletro?: { spazio: 'banco'; punti: Record<string, [number, number, number]> } } {
+  let s: Scheletro
+  try { s = leggiVoce(ctx, { codice, voce: 'scheletro' }).dati as Scheletro } catch { return {} }
+  const punti: Record<string, [number, number, number]> = {}
+  for (const [nome, p] of Object.entries(s?.punti ?? {})) {
+    const x = p?.xyz
+    if (Array.isArray(x) && x.length === 3 && x.every((v) => Number.isFinite(v))) punti[nome] = [+x[0].toFixed(5), +x[1].toFixed(5), +x[2].toFixed(5)]
+  }
+  return Object.keys(punti).length ? { scheletro: { spazio: 'banco', punti } } : {}
+}
+
+/**
  * Un passo della scansione: voce già nel fascicolo → fatto; risposta arrivata → si controlla e si salva; lavoro in
  * corso → in corso; se no (e «avvia») si scrive il lavoro e lo si chiede. Un riconoscitore spento non blocca: il lavoro
  * aspetta nella cartella. Un errore del riconoscitore ferma la scansione col suo testo (si riprova con «avvia»).
@@ -196,7 +214,7 @@ export async function scansione (ctx: Contesto, d: { codice: string; modello: st
   if (!d.avvia) return fine(u ? 'ferma' : 'in corso', u ? { lavoro: u.lavoro, nota: 'il riconoscitore non ha risposto in 30 minuti' } : {})
   const lavoro = `${d.codice}-${adesso}`, dir = join(cartellaScansioni(ctx, d.codice), lavoro)
   mkdirSync(dir, { recursive: true })
-  const info = { tipo: 'scansione', formato: 'scansione/1', chiave: d.codice, modello: d.modello, nfacce: n }
+  const info = { tipo: 'scansione', formato: 'scansione/1', chiave: d.codice, modello: d.modello, nfacce: n, ...scheletroPerScansione(ctx, d.codice) }
   writeFileSync(join(dir, 'info.json.tmp'), JSON.stringify(info)); renameSync(join(dir, 'info.json.tmp'), join(dir, 'info.json'))
   try { await chiediLavoro(dir) } catch { return fine('in corso', { lavoro, nota: 'il riconoscitore non risponde: il lavoro aspetta che si accenda' }) }
   return fine('in corso', { lavoro, nota: 'il riconoscitore lavora' })
