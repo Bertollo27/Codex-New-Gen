@@ -18,7 +18,10 @@ fase iniziale del processo dovrebbe partire con il dissettore: rendere riconosci
    rimasti fuori prendono il tipo dei vicini (mai quello da cui sono stati tolti), sennò «da classificare».
 3. **Da guardare**: se la mediana del solco sui lati del bordo è sotto 0,3 il taglio non sta in un solco: i suoi triangoli
    si segnano e un pezzo che ne ha almeno un quarto prende «· da guardare» nel nome; l'avviso dice quanti sono.
-4. Parte da sola quando la scansione entra (una volta per scansione, come prima); se il taglio fallisce si usano i pezzi
+4. **Spenta di base dal 22/12** (Nico: nata prima del riconoscitore, sui modelli di studio non ha mai migliorato i pezzi):
+   la scansione entra coi suoi pezzi come sono. Interruttore `banco.taglioNelSolcoAutomatico` = «si» nella memoria della
+   pagina per riaccenderla; il taglio a mano (punto 5) e lo script `taglio-tutti` restano. Accesa, parte da sola quando
+   la scansione entra (una volta per scansione, come prima); se il taglio fallisce si usano i pezzi
    della scansione come prima. Ogni pezzo porta il passo `{ azione: 'taglio_solco', da_guardare }`.
 
 5. **Correzione a due pennellate** (Ritocco): «🖌 Pennello» un po' del pezzo (azzurro), «✂ Vicino» un po' del pezzo
