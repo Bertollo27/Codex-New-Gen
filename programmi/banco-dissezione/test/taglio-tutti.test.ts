@@ -95,7 +95,7 @@ test('modelli studio: proposta e modello trovati per chiave, foto e tavola in fi
   writeFileSync(join(prop, 'cilindro.pezzi_proposta.json'), JSON.stringify(p(nt))); writeFileSync(join(prop, 'cilindro_di.pezzi_proposta.json'), JSON.stringify(p(nt - 1))); writeFileSync(join(prop, 'cilindro_rotto.pezzi_proposta.json'), JSON.stringify({ ...p(nt), zona: byteInTesto(new Uint8Array(nt).fill(7)) }))
   const script = join(import.meta.dirname, '..', 'src', 'strumenti', 'taglio-tutti.ts')
   const out = execFileSync(process.execPath, [script, dati, 'studio', prop, mod], { encoding: 'utf8' })
-  assert.match(out, /cilindro: [\d.]+ s, punteggio/); assert.match(out, /cilindro_di: nessun modello con/); assert.match(out, /cilindro_rotto: proposta non valida/)
+  assert.match(out, /cilindro: [\d.]+ s, punteggio/); assert.match(out, /cilindro_di: modello non trovato con/); assert.match(out, /cilindro_rotto: proposta non valida/)
   assert.ok(existsSync(join(dati, 'taglio-nel-solco', 'studio-cilindro', 'prima-dopo.png')))
   assert.match(readFileSync(join(dati, 'taglio-nel-solco', 'tavola.html'), 'utf8'), /riuscita \d+%/)
 })
@@ -104,4 +104,23 @@ test('punteggio: chi perde il tipo dei triangoli scende anche con un solco perfe
   const es = [{ tipo: 'ala', n: 10, solco: [1, 1, 1] as [number, number, number], daGuardare: false }], tipi = ['ala', 'da_classificare']
   assert.equal(punteggio(es, new Uint8Array([0, 0, 0, 0]), new Uint8Array([0, 0, 0, 0]), tipi), 1)
   assert.equal(punteggio(es, new Uint8Array([0, 0, 0, 0]), new Uint8Array([0, 0, 1, 1]), tipi), 0.5)
+})
+
+test('confronto fra scansione vecchia e nuova: quote, foto, tavola in fila; la vecchia scartata dal Banco si mostra lo stesso', async () => {
+  const { confronta, quote } = await import('../src/strumenti/confronta-scansioni.ts')
+  const vec = mkdtempSync(join(tmpdir(), 'vecchie-')), nuo = mkdtempSync(join(tmpdir(), 'nuove-')), mod = mkdtempSync(join(tmpdir(), 'modelli-')), usc = mkdtempSync(join(tmpdir(), 'confronto-'))
+  const b = glbFinto(); mkdirSync(join(mod, 'cilindro-di-prova'), { recursive: true }); writeFileSync(join(mod, 'cilindro-di-prova', 'CILINDRO.glb'), b)
+  const nt = triangoliMondo((await leggiModello('c.glb', senzaTrame(b))).oggetto).length / 9
+  const p = (lab: Uint8Array, zona = new Uint8Array(nt)): PezziProposta => ({ formato: 'pezzi-proposta/1', tipi: ['pelle', 'stivale', 'da_classificare'], zone: ['gambe'], facce: nt, lab: byteInTesto(lab), sicurezza: byteInTesto(new Uint8Array(nt).fill(90)), zona: byteInTesto(zona) })
+  const vecchia = new Uint8Array(nt).map((_, t) => (t < nt / 2 ? 2 : 0)), nuova = new Uint8Array(nt).map((_, t) => (t < nt / 4 ? 1 : 0))
+  writeFileSync(join(vec, 'cilindro.pezzi_proposta.json'), JSON.stringify(p(vecchia, new Uint8Array(nt).fill(255))))
+  writeFileSync(join(nuo, 'cilindro.pezzi_proposta.json'), JSON.stringify(p(nuova)))
+  writeFileSync(join(nuo, 'sparito.pezzi_proposta.json'), JSON.stringify(p(nuova)))
+  assert.deepEqual(quote(p(nuova)), { tipiVeri: 1, daClassificare: 0, nonVisto: 0 })
+  const r = await confronta(vec, nuo, mod, usc)
+  const c = r.find((x) => x.chiave === 'cilindro')!
+  assert.equal(c.prima!.tipiVeri, 0.5); assert.equal(c.dopo!.tipiVeri, 1); assert.ok(c.pezzi! >= 1)
+  assert.ok(existsSync(join(usc, 'cilindro.png')))
+  assert.match(r.find((x) => x.chiave === 'sparito')!.esito, /modello non trovato/)
+  assert.match(readFileSync(join(usc, 'tavola.html'), 'utf8'), /Migliorano 1, peggiorano 0/)
 })
