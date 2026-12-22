@@ -6,12 +6,12 @@ import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { catena, leggiVoce } from '../../comune/src/fascicolo.ts'
+import { catena, leggiVoce, salva } from '../../comune/src/fascicolo.ts'
 import { contesto } from '../src/archivio/archivio.ts'
 import { ErroreComune } from '../src/archivio/errori.ts'
 import { incamera } from '../src/archivio/libreria.ts'
 import { byteInTesto } from '../src/colore/bitset.ts'
-import { ATTESA_SCANSIONE, cartellaScansioni, scansione } from '../src/riconoscitore/lavoro.ts'
+import { ATTESA_SCANSIONE, cartellaScansioni, scansione, scheletroPerScansione } from '../src/riconoscitore/lavoro.ts'
 
 const nuovo = () => {
   const ctx = contesto(mkdtempSync(join(tmpdir(), 'banco-dati-'))), dir = mkdtempSync(join(tmpdir(), 'origine-')), f = join(dir, 'orco.glb')
@@ -80,4 +80,17 @@ test('errore del riconoscitore: la scansione si ferma col suo testo; proposta di
     assert.equal(catena(b.ctx, b.codice).find((s) => s.voce === 'pezzi_proposta')?.stato, 'manca')
   } finally { s2.server.close() }
   await assert.rejects(scansione(b.ctx, { codice: b.codice, modello: 'x', nfacce: 0, avvia: true }), errore('BC-0001'))
+})
+
+test('lo scheletro del fascicolo va nel lavoro (campo «scheletro», spazio «banco»); senza scheletro niente campo', async () => {
+  const { ctx, codice } = nuovo()
+  assert.deepEqual(scheletroPerScansione(ctx, codice), {})
+  salva(ctx, { codice, voce: 'scheletro_foto', versione: '1', parametri: {}, dati: { base: 0, viste: [], punti: {} } })
+  salva(ctx, { codice, voce: 'scheletro', versione: '1', parametri: {}, dati: { punti: { naso: { xyz: [0.012345678, 1.7, 0.1], orig: [0, 0, 0], ritoccato: true, viste: [] }, rotto: { xyz: [1, null, 2] } } } })
+  const { server, lavori } = await finto('no')
+  try {
+    await scansione(ctx, { codice, modello: 'x', nfacce: 3, avvia: true })
+    const info = JSON.parse(readFileSync(join(lavori[0], 'info.json'), 'utf8'))
+    assert.deepEqual(info.scheletro, { spazio: 'banco', punti: { naso: [0.01235, 1.7, 0.1] } })
+  } finally { server.close() }
 })
