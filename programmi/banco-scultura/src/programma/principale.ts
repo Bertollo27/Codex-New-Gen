@@ -2,7 +2,7 @@
 // pagina solo con le azioni per nome. I file (ricette, esempio) li legge lui: la pagina non tocca mai il disco.
 import { app, BrowserWindow, WebContentsView, dialog, ipcMain } from 'electron'
 import { Schede } from '../../../comune/src/schede.ts'
-import { readFileSync } from 'node:fs'
+import { appendFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { rispondi as rispondiComune, rispondiAsync as rispondiAsyncComune } from '../../../comune/src/risposta.ts'
 import type { Contesto } from '../laboratorio/archivio.ts'
@@ -19,7 +19,10 @@ import { Avvisi, impostazioniAvvisi } from '../../../comune/src/avvisi.ts'
 import { registra } from '../laboratorio/archivio.ts'
 
 const ICONA = join(import.meta.dirname, 'icona.png')
-const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents')) }
+// diario dell'avvio in userData\avvio.log (ultime righe): da dove ha preso i dati, cartella di lavoro, riga di comando
+const diarioAvvio = (riga: string) => { try { appendFileSync(join(app.getPath('userData'), 'avvio.log'), `${new Date().toISOString()} ${riga}\n`) } catch { /* il diario non ferma il banco */ } }
+diarioAvvio(`avvio ${app.getVersion()} · userData ${app.getPath('userData')} · cartella di lavoro ${process.cwd()} · ${process.argv.join(' ')}`)
+const ctx: Contesto = { dati: cartellaDati(process.env.SCULTURA_DATI, app.getPath('userData'), app.getPath('documents'), diarioAvvio) }
 ctx.libreria = cartellaLibreria(process.env.SCULTURA_LIBRERIA, app.getPath('userData'), ctx.dati)
 // ogni file 3D entra nel nostro .glb (Nico 21/12): converte il Blender di impostazioni.json
 ctx.converti = conBlender(() => programmi(app.getPath('userData')).blender, join(import.meta.dirname, 'script'))

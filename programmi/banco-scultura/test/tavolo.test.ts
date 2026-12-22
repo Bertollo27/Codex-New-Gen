@@ -73,8 +73,12 @@ test('la cartella dei dati: variabile, poi impostazioni.json, poi Documenti', ()
   assert.equal(cartellaDati(undefined, u, '/doc'), join('/doc', 'Banco di scultura'))
   writeFileSync(join(u, 'impostazioni.json'), JSON.stringify({ dati: '/dati/scultura' }))
   assert.equal(cartellaDati(undefined, u, '/doc'), '/dati/scultura')
+  writeFileSync(join(u, 'impostazioni.json'), '\uFEFF' + JSON.stringify({ dati: '/dati/bom' }))
+  assert.equal(cartellaDati(undefined, u, '/doc'), '/dati/bom')   // scritto da PowerShell col BOM
   writeFileSync(join(u, 'impostazioni.json'), '{rotto')
-  assert.equal(cartellaDati(undefined, u, '/doc'), join('/doc', 'Banco di scultura'))
+  const diario: string[] = []
+  assert.equal(cartellaDati(undefined, u, '/doc', (r) => diario.push(r)), join('/doc', 'Banco di scultura'))
+  assert.match(diario[0], /non lette/)   // il motivo resta in avvio.log
 })
 
 test('all\'avvio si riapre l\'ultimo tavolo usato, non il più nuovo; il riassunto dice cosa c\'è sopra', async () => {
