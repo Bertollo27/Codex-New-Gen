@@ -1,0 +1,23 @@
+{
+ "formato": "scheda/1",
+ "id": "aperture.testa_aperta",
+ "gruppo": "aperture",
+ "titolo": "Testa aperta",
+ "descrizione": "senza fondo di sopra, il contenuto si vede: grano, chiodi e merci, aringhe, acqua; tini e mastelli sono sempre aperti; mai su una botte coricata o impilata (il contenuto uscirebbe)",
+ "quando": {
+  "funzione": [
+   "funzione.grano_o_farina",
+   "funzione.chiodi_o_merci",
+   "funzione.aringhe_o_carne_salata",
+   "funzione.acqua"
+  ]
+ },
+ "fonte": "scheda delle variabili (coerenza funzione_e_apertura); per tini e mastelli resta l'unica apertura ammessa",
+ "si_applica": [
+  "botte"
+ ],
+ "esclude_con": [
+  "posa=coricata_su_cavalletti",
+  "posa=impilata"
+ ]
+}

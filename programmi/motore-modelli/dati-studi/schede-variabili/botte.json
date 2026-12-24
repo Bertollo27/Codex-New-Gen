@@ -52,9 +52,11 @@
         "primo_rinascimento": 2
        }
       },
-      "stimati": [
-       "V-EPO:alto_medioevo"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
+      }
      }
     ]
    },
@@ -126,9 +128,11 @@
         "caserma": 5
        }
       },
-      "stimati": [
-       "V-EPO:primo_rinascimento"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
      },
      {
       "id": "chiodi_o_merci",
@@ -251,10 +255,12 @@
         "re": 0.67
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "ferro",
@@ -489,5 +495,5 @@
    "fonte": "canonico"
   }
  ],
- "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima; elencati in «stimati» per scala)"
 }

@@ -1,0 +1,17 @@
+{
+ "formato": "scheda/1",
+ "id": "sopra.cuscino_seduta",
+ "gruppo": "sopra",
+ "titolo": "cuscino seduta",
+ "descrizione": "ci sta sopra solo un coperchio piano (coerenza coperchio_e_seduta della scheda, estesa a panni e oggetti)",
+ "quando": {
+  "coperchio": [
+   "coperchio.piatto",
+   "coperchio.ribalta_davanti"
+  ]
+ },
+ "fonte": "scheda delle variabili (coerenza coperchio_e_seduta)",
+ "si_applica": [
+  "cassa"
+ ]
+}

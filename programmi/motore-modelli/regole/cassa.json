@@ -1,0 +1,367 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "cassa",
+ "nodo": "O12211 cavi che si chiudono (casse, cassoni, bauli, madie, cofanetti)",
+ "nota": "Struttura minima della cassa: corpo (fronte, retro, fianchi, fondo) e coperchio. Famiglia, coperchio, piedi, ferramenta, maniglie, sopra, posizione e decoro vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/cassa.json).",
+ "misure": {
+  "larga_cassa_a_tavole": {
+   "campo": [
+    0.7,
+    1.3
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "larga_cassone_ferrato": {
+   "campo": [
+    0.6,
+    2.06
+   ],
+   "moda": 1.36,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, n=14); sotto 0,6 m è un cofanetto ferrato: minimo alzato"
+  },
+  "larga_cassone_nuziale_a_sarcofago": {
+   "campo": [
+    0.9,
+    2.06
+   ],
+   "moda": 1.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met); minimo alzato a 0,9 m per un cassone da camera"
+  },
+  "larga_cofanetto": {
+   "campo": [
+    0.11,
+    0.43
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met)"
+  },
+  "larga_cassa_scavata_nel_tronco": {
+   "campo": [
+    0.6,
+    1.3
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "larga_cassone_a_telaio_pannellato": {
+   "campo": [
+    0.9,
+    1.8
+   ],
+   "moda": 1.3,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "larga_baule_da_viaggio_coperchio_curvo": {
+   "campo": [
+    0.55,
+    1.1
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "larga_madia_per_il_pane": {
+   "campo": [
+    0.8,
+    1.4
+   ],
+   "moda": 1.05,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "alta_su_larga": {
+   "campo": [
+    0.35,
+    0.65
+   ],
+   "moda": 0.5,
+   "fonte": "scheda delle variabili (Met: casse 0,4-0,6); altezza totale con piedi e coperchio"
+  },
+  "alta_madia": {
+   "campo": [
+    0.72,
+    0.85
+   ],
+   "moda": 0.78,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto): la madia si usa in piedi, il piano del coperchio all'altezza di un tavolo"
+  },
+  "profonda_su_larga": {
+   "campo": [
+    0.35,
+    0.55
+   ],
+   "moda": 0.42,
+   "fonte": "scheda delle variabili (misurato)"
+  },
+  "spessore": {
+   "campo": [
+    0.018,
+    0.032
+   ],
+   "moda": 0.024,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto); nei cofanetti scala con la larghezza"
+  },
+  "piede_alto": {
+   "campo": [
+    0.05,
+    0.12
+   ],
+   "moda": 0.08,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "sporgenza_coperchio": {
+   "campo": [
+    0.008,
+    0.03
+   ],
+   "moda": 0.015,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "freccia_coperchio_curvo": {
+   "campo": [
+    0.22,
+    0.38
+   ],
+   "moda": 0.3,
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto): freccia dell'arco su profondità"
+  },
+  "colmo_schiena_d_asino": {
+   "campo": [
+    0.1,
+    0.2
+   ],
+   "moda": 0.14,
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto): colmo su profondità"
+  },
+  "fascia_ferro": {
+   "campo": [
+    0.022,
+    0.045
+   ],
+   "moda": 0.032,
+   "unita": "m",
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "passo_fasce_fitte": {
+   "campo": [
+    0.12,
+    0.22
+   ],
+   "moda": 0.16,
+   "unita": "m",
+   "fonte": "canonico (cassoni ferrati del Met: fasce ogni 12-22 cm), da misurare"
+  }
+ },
+ "struttura": {
+  "assi_fronte": {
+   "opzioni": [
+    1,
+    2,
+    3
+   ],
+   "pesi": [
+    0.35,
+    0.45,
+    0.2
+   ],
+   "fonte": "canonico: la cassa a sei assi ha fronte e retro di un pezzo, le più grandi a due o tre"
+  },
+  "assi_coperchio": {
+   "opzioni": [
+    1,
+    2,
+    3
+   ],
+   "pesi": [
+    0.4,
+    0.4,
+    0.2
+   ],
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  },
+  "specchi_fronte": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "fonte": "canonico (cassoni a telaio: 2-4 specchi sul fronte)"
+  },
+  "panni": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.4,
+    0.4,
+    0.2
+   ],
+   "fonte": "stima (studio sul reale della cassa a misure non ancora fatto)"
+  }
+ },
+ "segni": {
+  "spacco": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il legno del coperchio si è aperto lungo la fibra seccandosi"
+  },
+  "angoli_consumati": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "gli spigoli si consumano dove la si sposta e la si urta"
+  },
+  "ruggine": {
+   "cursore": "eta",
+   "probabilita": 0.55,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "umido sulla ferramenta, più forte in basso"
+  },
+  "toppa": {
+   "cursore": "usura",
+   "probabilita": 0.2,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "un'asse rotta è stata rattoppata con una tavoletta inchiodata (riparazione V-RIP)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "tessuto",
+   "famiglia",
+   "coperchio",
+   "piedi",
+   "ferramenta",
+   "maniglie",
+   "sopra",
+   "posizione",
+   "decoro"
+  ],
+  "materiale": "legno",
+  "tessuto_per": "cuscino",
+  "pronti": {
+   "famiglia": [
+    "famiglia.cassa_a_tavole",
+    "famiglia.cassa_scavata_nel_tronco",
+    "famiglia.cassone_a_telaio_pannellato",
+    "famiglia.cassone_ferrato",
+    "famiglia.baule_da_viaggio_coperchio_curvo",
+    "famiglia.madia_per_il_pane",
+    "famiglia.cassone_nuziale_a_sarcofago",
+    "famiglia.cofanetto"
+   ],
+   "coperchio": [
+    "coperchio.piatto",
+    "coperchio.a_schiena_d_asino",
+    "coperchio.curvo",
+    "coperchio.a_sarcofago",
+    "coperchio.ribalta_davanti"
+   ],
+   "piedi": [
+    "piedi.fianchi_prolungati",
+    "piedi.zoccolo",
+    "piedi.zampe_ferine",
+    "piedi.a_terra"
+   ],
+   "ferramenta": [
+    "ferramenta.nessuna_perni_di_legno",
+    "ferramenta.cerniere_e_serratura",
+    "ferramenta.fasce_di_ferro_fitte",
+    "ferramenta.tre_serrature"
+   ],
+   "maniglie": [
+    "maniglie.nessuna",
+    "maniglie.anelli_di_ferro_ai_fianchi"
+   ],
+   "sopra": [
+    "sopra.niente",
+    "sopra.panni_piegati",
+    "sopra.cuscino_seduta",
+    "sopra.candela_o_oggetti",
+    "sopra.coperta_di_cuoio"
+   ],
+   "posizione": [
+    "posizione.ai_piedi_del_letto",
+    "posizione.contro_il_muro",
+    "posizione.sacrestia_o_tesoro",
+    "posizione.carro",
+    "posizione.bottega"
+   ],
+   "decoro": [
+    "decoro.nessuno",
+    "decoro.intaglio_a_pergamena",
+    "decoro.traforo_gotico",
+    "decoro.dipinto_e_dorato",
+    "decoro.intarsio",
+    "decoro.cuoio_inciso",
+    "decoro.ferri_decorativi_a_volute"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/cassa.json",
+  "scheda": "cassa",
+  "gruppi": {
+   "famiglia": "forma_base.famiglia",
+   "coperchio": "forma_base.coperchio",
+   "ferramenta": "struttura.ferramenta",
+   "sopra": "sopra_addosso.sopra",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "famiglia",
+    "coperchio"
+   ],
+   [
+    "ferramenta",
+    "maniglie",
+    "piedi"
+   ],
+   [
+    "decoro",
+    "sopra"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "nota": "le cinque principali sono quelle della scheda; «tutte» porta nella catena anche piedi, maniglie e decoro"
+ }
+}

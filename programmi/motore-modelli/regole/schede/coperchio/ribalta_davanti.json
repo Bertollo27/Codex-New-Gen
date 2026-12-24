@@ -1,0 +1,17 @@
+{
+ "formato": "scheda/1",
+ "id": "coperchio.ribalta_davanti",
+ "gruppo": "coperchio",
+ "titolo": "Ribalta davanti",
+ "descrizione": "il fronte si abbassa su cerniere: solo nella madia (la scheda scrive «famiglia!=madia_per_il_pane», che il motore legge come «quando»)",
+ "quando": {
+  "famiglia": [
+   "famiglia.madia_per_il_pane"
+  ]
+ },
+ "esclude_con": [],
+ "fonte": "scheda delle variabili",
+ "si_applica": [
+  "cassa"
+ ]
+}

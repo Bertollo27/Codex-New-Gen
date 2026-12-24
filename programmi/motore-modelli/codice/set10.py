@@ -17,10 +17,15 @@ os.makedirs(OUT, exist_ok=True)
 def etichetta(j):
     """Le 2-3 cose che distinguono l'esemplare, in parole."""
     m = j["regole"].get("misure", {})
+    if j.get("righe_pezzo"): return j["righe_pezzo"]          # il pezzo scrive da sé cosa lo distingue (muro)
     if PEZZO not in A_SE:                           # dalla catena: le schede scelte dicono cosa lo distingue
         u = j["regole"]["schede"]["usate"]; t = lambda g: u[g]["titolo"] if g in u else None
         ing = j["ingombro_m"]; vr = j["regole"].get("variabili")
-        if vr:                                           # variabili della scheda (catena con «tutte»)
+        _conf = json.load(open(os.path.join(QUI, "..", "regole", PEZZO + ".json"), encoding="utf-8")).get("variabili", {})
+        if vr and _conf.get("etichetta"):                # righe dell'etichetta scritte nelle regole del pezzo (gruppi per riga)
+            q = lambda k: (", ".join(vr[k]["valore"]) if isinstance(vr[k]["valore"], list) else str(vr[k]["valore"])).replace("_", " ") if k in vr and vr[k].get("valore") not in (None, [], "nessuna", "nessuno", "niente") else None
+            return [f"{ing[0]:.2f} × {ing[1]:.2f} × {ing[2]:.2f} m"] + [" · ".join(x for x in map(q, riga) if x) for riga in _conf["etichetta"]]
+        if vr and "piano" in vr:                         # variabili della scheda del tavolo (catena con «tutte»)
             q = lambda k: (", ".join(vr[k]["valore"]) if isinstance(vr[k]["valore"], list) else str(vr[k]["valore"])).replace("_", " ") if k in vr and vr[k].get("valore") not in (None, [], "nessuna", "nessuno") else None
             return [f"{ing[0]:.2f} × {ing[1]:.2f} m", " · ".join(x for x in (q("piano"), q("sostegno"), t("materiale"), t("livello")) if x),
                     " · ".join(x for x in (q("copertura"), q("apparecchiatura")) if x) or "senza tovaglia",
@@ -46,7 +51,7 @@ for i in range(10):
     else:
         sc_ = {**json.loads(os.environ.get("SCELTE", "{}") or "{}"), **(json.loads(os.environ.get("STRATI", "[]") or "[]") or [{}] * 10)[i]}
         cmd = [os.path.join(QUI, PEZZO + ".py"), str(seme), cart] if PEZZO in A_SE else \
-              [os.path.join(QUI, "catena.py"), json.dumps({"pezzo": PEZZO, "seme": seme, "scelte": sc_}), cart]
+              [os.path.join(QUI, "catena.py"), json.dumps({"pezzo": PEZZO, "seme": seme, "scelte": {k: v for k, v in sc_.items() if k != "lusso"}, **({"lusso": sc_["lusso"]} if "lusso" in sc_ else {})}), cart]
         r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True, env={**os.environ, "SCHEDE": json.dumps(sc_)})
     if r.returncode: print(r.stdout[-2000:], r.stderr[-3000:]); sys.exit(1)
     j = json.load(open(os.path.join(cart, PEZZO + ".json"))); j["n"] = i + 1; REG.append(j)
@@ -72,17 +77,31 @@ def copertura(REG):
     out = []
     if conf.get("tutte"):     # pezzi della catena: ogni modello scrive regole.variabili, nessuna mappa a mano
         sv = json.load(open(os.path.join(RICERCA, conf["file"]), encoding="utf-8"))
-        for nome, chiave in conf["gruppi"].items():
+        gruppi = conf["gruppi"] or json.loads(os.environ.get("GRUPPI", "{}") or "{}")
+        sotto = json.loads(os.environ.get("SOTTOINSIEME", "{}") or "{}")      # set di una parte dell'entità (es. sedute singole)
+        alias = {"sgabello": "sgabello_piantato", "sedia_a_x": "sedia_a_X", "sedia_imbottita": "sedia"}
+        def nv(val):
+            v = str(val).split(".", 1)[-1].replace("-", "_") if isinstance(val, str) and "." in str(val) else str(val)
+            return alias.get(v.lower(), v)
+        for nome, chiave in gruppi.items():
             sez, vid = chiave.split(".", 1); var = next(v for v in sv["sezioni"][sez] if v["id"] == vid)
+            if nome in sotto:
+                tot = sum(x.get("frequenza", 0) for x in var["valori"] if x["id"] in sotto[nome]) or 1
+                var = {**var, "valori": [{**x, "frequenza": x.get("frequenza", 0) / tot} for x in var["valori"] if x["id"] in sotto[nome]]}
             nonc = set(x for j in REG for x in j["regole"].get("variabili", {}).get(nome, {}).get("valori_non_costruibili", []))
+            pz = json.load(open(os.path.join(CARTELLA_REGOLE, PEZZO + ".json"), encoding="utf-8"))
+            gr = conf.get("equivalenze", {}).get(nome)                      # variabile che passa da una scheda d'uso
+            pronti = pz.get("schede", {}).get("pronti", {}).get(gr) if gr else None
+            if pronti is not None:
+                ok_ = {nv(p) for p in pronti}; nonc |= {x["id"] for x in var["valori"] if x["id"] not in ok_}
             valori = []
             for x in var["valori"]:
                 dove, stati = [], set()
                 for j in REG:
                     vv = j["regole"].get("variabili", {}).get(nome, {}); val = vv.get("valore")
-                    if (x["id"] in val) if isinstance(val, list) else (norma(val) == x["id"]): dove.append(j["n"]); stati.add(vv.get("stato", ""))
+                    if (x["id"] in val) if isinstance(val, list) else (nv(val) == x["id"]): dove.append(j["n"]); stati.add(vv.get("stato", ""))
                 f = x.get("frequenza", 0.0)
-                if dove: stato = "troppi" if len(dove) > 10 * f + 2 else ("coperto" if any(st == "costruito" for st in stati) else "scelto, non costruito")
+                if dove: stato = "troppi" if len(dove) > 10 * f + 2 else ("coperto" if any(st == "costruito" or st.startswith("dalle schede") for st in stati) else "scelto, non costruito")
                 elif x["id"] in nonc: stato = "non ancora nel motore"
                 elif f < 0.10: stato = "raro, non richiesto"
                 else: stato = "manca nel set"
@@ -148,8 +167,8 @@ for j in REG:
     o = scritta(f"seme {j['seme']}\n" + "\n".join(righe), x, ys, H + 0.42, 0.07, f"scritta {j['n']}", e); o.location.z = H + 0.12 + 0.07 * 3; o.location.y = ys - y
 # scala: archetipo 0 uomo adulto normale (1,80 m circa), a sinistra della prima colonna
 A = "/mnt/project-files/base-0/"
-V = np.load(A + "archetipi0/ufficiali/A0-019_normale-uomo-adulto.npz")["v"].astype(float)
-F = np.load(A + "pacchetto/archetipi-liv2.npz")["f"]
+_ad = np.load(A + "pacchetto/archetipi0-adulti-liv2.npz")     # vertici e facce dello stesso livello (gli «ufficiali» sono a 61 735 vertici)
+V = _ad["normale_uomo"].astype(float); F = _ad["f"]
 V = V - [V[:, 0].mean(), V[:, 1].min(), V[:, 2].mean()]
 import bmesh
 me = bpy.data.meshes.new("scala"); bm = bmesh.new(); vs = [bm.verts.new((p[0], -p[2], p[1])) for p in V]
