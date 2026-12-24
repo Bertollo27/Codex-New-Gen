@@ -37,6 +37,8 @@ def dalla_stanza(f, fatti, seme, ctx):
 DISPOSIZIONI = {"dalla_stanza": dalla_stanza, "al_centro": al_centro, "attorno_al_tavolo": attorno_al_tavolo}
 
 # ---------------------------------------------------------------- gruppo di sedute attorno a un tavolo
+AVVISI = []          # ciò che la disposizione non ha potuto fare come chiesto (va nel registro e al banco come «avviso»)
+
 def ingombro_seduta(R):
     """Ingombro massimo (largo, profondo, ha_braccioli) di una seduta dalle sue schede risolte: il campo più largo delle misure,
     così la disposizione non mette due sedute dove non ci stanno (sedie lussuose più larghe, braccioli, fianchi)."""
@@ -63,7 +65,10 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
         comp = "singole" if lusso >= Rg["lusso_sedute_singole"]["da"] else "panche"     # a un tavolo da pasto ci si siede
     if comp == "nessuna": return [], comp
     tondo = forma in ("rotondo", "ovale", "poligonale")
-    if tondo and comp in ("panche", "misto"): comp = "singole"        # niente panche diritte attorno a un tavolo tondo
+    AVVISI.clear()
+    if tondo and comp in ("panche", "misto"):                       # niente panche diritte attorno a un tavolo tondo
+        if composizione: AVVISI.append(f"composizione «{composizione}» chiesta, ma attorno a un tavolo {forma} le panche dritte non si mettono: messe sedute singole")
+        comp = "singole"
     uso = Rg["uso"]; sv = Rg["servizio"]; spaiate = lusso < sv["spaiate_sotto_lusso"]
     fam_s = "sgabelli" if comp == "sgabelli" else "singole"
     def tipo_per(seme_t):
@@ -102,6 +107,8 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
         if int(posti) > cap and comp != "panche" and Rg["piu_strette"]["teste"]:
             teste = ["sx", "dx"][: min(2, int(posti) - cap)]
     n = cap if posti in (None, "auto") else max(0, min(int(posti) - len(teste), cap))
+    if posti not in (None, "auto") and n + len(teste) < int(posti):
+        AVVISI.append(f"{posti} posti chiesti, ne stanno {n + len(teste)}: le sedute scelte sono larghe {W:.2f} m")
     if n == 0 and not teste: return [], comp
     seats = []
     def fuori(): return float(r.triangular(0.03, 0.1, 0.25))

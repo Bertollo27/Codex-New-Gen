@@ -77,7 +77,7 @@ else: TX, TY, TA = rt.uniform(-0.4, 0.3), rt.uniform(-0.1, 0.35), rt.choice([0, 
 def in_tavolo(x, y): return ruota(x - TX, y - TY, -TA)                # coordinate locali del tavolo (davanti = -Y)
 # sedute: gruppo attorno al tavolo (codice/disposizioni.py sedute_tavola, regole/sedute.json): funzione nel contesto,
 # poi posti e ingombro, poi lusso, poi seme. Composizione e posti dalla ricetta (SEDUTE='{"composizione":"panche","posti":4}').
-from disposizioni import sedute_tavola
+from disposizioni import sedute_tavola, AVVISI as AVVISI_SEDUTE
 _sed = json.loads(os.environ.get("SEDUTE", "{}") or "{}")
 SEDUTE, COMPOSIZIONE = sedute_tavola(TL, TP, FORMA_T, dove != "libero", RT.lusso if RT.lusso is not None else 0.5, SEME * 10 + 2,
                                      _sed.get("composizione"), _sed.get("posti"), RT.scheda("sedute"), RT.scheda("uso_del_tavolo"))
@@ -197,7 +197,7 @@ if os.environ.get("SOLO_GUSCIO"):
                "sedie": [dict(_posa_sedia(q["xl"], q["yl"], q["giro"], q["ang"]), seme=SEME * 10 + 2 + k, scelte=q.get("scelte", {}),
                               misure=q.get("misure"), uso="attorno_tavola_pasto", lato=q.get("lato"), servizio=q.get("servizio"))
                          for k, q in enumerate(SEDUTE)],
-               "sedute": {"composizione": COMPOSIZIONE, "posti": sum(q.get("posti", 1) for q in SEDUTE), "forma_tavolo": FORMA_T,
+               "sedute": {"avvisi": list(AVVISI_SEDUTE), "composizione": COMPOSIZIONE, "posti": sum(q.get("posti", 1) for q in SEDUTE), "forma_tavolo": FORMA_T,
                           "tavolo": {"lungo": round(TL, 3), "profondo": round(TP, 3)}},
                "posto": POSTO, "difetti_stanza": DIFETTI, "regole": R.registro},
               open(os.path.join(OUT, "stanza.json"), "w"), indent=1, ensure_ascii=False, default=float)

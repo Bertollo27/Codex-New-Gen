@@ -32,7 +32,8 @@ def esegui(S):
         for o in pezzi: o.modifiers.clear()
     S.registro_catena["anelli"] = S.tempi
     j = {"pezzo": nome, "seme": S.seme, "ricetta": S.ricetta, "ingombro_m": ing,
-         "W/H": round(ing[0] / ing[2], 3), "D/H": round(ing[1] / ing[2], 3), "triangoli_pieni": tri, "ingombro_locale": ingombro_locale, "pezzi": len(pezzi),
+         "W/H": round(ing[0] / ing[2], 3), "D/H": round(ing[1] / ing[2], 3), "triangoli_pieni": tri, "ingombro_locale": ingombro_locale,
+         "contorno_piano": [[round(float(x), 4), round(float(y), 4)] for x, y in S.ns["POLY"]] if S.ns.get("POLY") else None, "pezzi": len(pezzi),
          "spigoli_vivi_frazione": legno.REG_SPIGOLI, "difetti": legno.DIFETTI, "misure": S.ns.get("M"), "regole": S.R.registro,
          "passaggio": S.ns.get("LATO_P"), "controllo": getattr(S, "controllo", None), "catena": S.registro_catena}
     json.dump(j, open(os.path.join(S.out, f"{nome}.json"), "w"), indent=1, ensure_ascii=False, default=str)
