@@ -1,0 +1,392 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "scaffale_rastrelliera",
+ "nodo": "O12221 mobile",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "miniature di botteghe e cucine XIV-XV sec. (canonico)",
+  "Met: credenze e armadi a giorno (misurato, solo ricchi)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "mensola_su_mensoloni",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi_su_pioli_nel_muro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "scaffale_a_ripiani",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rastrelliera_per_attrezzi",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 3,
+        "bottega_falegname": 3,
+        "stalla": 2
+       }
+      }
+     },
+     {
+      "id": "rastrelliera_per_armi",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "caserma": 20,
+        "castello": 8,
+        "casa": 0
+       }
+      }
+     },
+     {
+      "id": "portapiatti_a_giorno",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "pioli_per_appendere",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "ripiani",
+    "principale": true,
+    "valori": [
+     {
+      "id": "uno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_tre",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quattro_e_più",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 2,
+        "bottega_vasaio": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     0.6,
+     2.5
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondo",
+    "campo": [
+     0.15,
+     0.45
+    ],
+    "moda": 0.28,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "passo_ripiani",
+    "campo": [
+     0.25,
+     0.45
+    ],
+    "moda": 0.35,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "appoggio",
+    "principale": false,
+    "valori": [
+     {
+      "id": "al_muro",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "libero",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "fianchi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pieni",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sagomati",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vasellame",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "attrezzi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vasi_e_orci",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "merce",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 4
+       }
+      }
+     },
+     {
+      "id": "formaggi_o_pani",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "forno": 4
+       }
+      }
+     },
+     {
+      "id": "vuoto",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cucina",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bottega",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dispensa",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stalla",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "abete_pino",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bordo_sagomato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intaglio",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.ripiani",
+  "sopra_addosso.contenuto",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cucina",
+   "bottega",
+   "cantina",
+   "stalla",
+   "mercato",
+   "camera"
+  ],
+  "esclusi": [
+   "chiesa"
+  ],
+  "per_tipo": {
+   "rastrelliera_per_armi": {
+    "ammessi": [
+     "sala_di_rappresentanza",
+     "bottega"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "ripiani_uguali",
+   "parti": [
+    "ripiani"
+   ],
+   "regola": "stesso spessore e materiale",
+   "fonte": "stima"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}
