@@ -23,6 +23,7 @@ import type { ModelloAperto, PortaBanco, Risposta } from '../forme/pagina.ts'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { registraLavoroNonSalvato } from '../../../comune/src/pagina/chiusura.ts'
 import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
+import { barraZoom } from '../../../comune/src/pagina/zoom.ts'
 import { costruisciLivelli } from './livelli.ts'
 import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
@@ -38,6 +39,9 @@ const SEGNO: Record<StatoCatena['stato'], string> = { fatto: '✓', 'da rifare':
 const vista = new Vista3d($('vista'))
 // WASD per spostarsi nella vista (base comune, Nico 22/12): W/S avanti e indietro, A/D di lato, Q/E giù e su, Maiusc veloce
 muoviConWasd({ chiave: 'banco', camera: vista.camera.position, guardato: vista.orbita.target, aggiorna: () => vista.orbita.update() })
+// zoom a barra sul lato destro della vista, insieme alla rotella (Nico 24/12)
+barraZoom({ contenitore: $('vista'), chiave: 'banco', camera: vista.camera.position, guardato: vista.orbita.target, aggiorna: () => vista.orbita.update(),
+  grandezza: () => { const s = vista.box.getSize(new THREE.Vector3()); return Math.max(s.x, s.y, s.z) }, ascolta: (f) => vista.ascoltaDisegno.add(f) })
 const fette = new Fette($('fette'), () => vista.triangoli)
 const strati = new StratiColore(vista, $('vista'))
 /** Le ore del fascicolo sono in tempo universale (senza «Z»): si mostrano nell'ora del PC (pc2 21/12: era un'ora indietro). */
