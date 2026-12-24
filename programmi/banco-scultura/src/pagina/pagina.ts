@@ -12,15 +12,16 @@ import { chatDelTavolo, collegaChat, disegnaChat, disegnaSegni, parlaDi } from '
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import * as THREE from 'three'
-import { busto, cam, colora, ctr } from './vista.ts'
+import { aOgniFotogramma, busto, cam, colora, ctr, main } from './vista.ts'
 import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
+import { barraZoom } from '../../../comune/src/pagina/zoom.ts'
 import { sfogliaLibreria } from './libreria.ts'
 import './solidi.ts'
 import { annullaPasso, bozzaDaScrivere, collegaPassi, ripetiPasso, riprendi, salvaBozzaOra, scarta } from './bozza.ts'
 import { registraLavoroNonSalvato } from '../../../comune/src/pagina/chiusura.ts'
 import { annullaModello, collegaGesti, nonSalvati, ripetiModello, salva as salvaRitocco, togliGesto, ultimoFuModello } from './maglia.ts'
 import { collegaCronologia, nuovaAzione, prossimaDaRipetere, segnaAnnullata, segnaRifatta, ultimaFatta } from './cronologia.ts'
-import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, inquadraTutto, modelliTavolo, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
+import { aggiorna as aggiornaTavolo, avviaTavolo, collegaSculture, dopoScultura, grandezzaTavolo, inquadraTutto, modelliTavolo, ricordaScultura, sculturaDelTavolo, senzaSculturaSulTavolo, TAVOLO } from './tavolo.ts'
 
 // ---------- strumenti e pannelli
 function usa (t: string) {
@@ -209,3 +210,5 @@ void (async () => {
 
 // muoversi nella vista coi tasti W A S D (Q/E giù e su, Maiusc più veloce), dalla base comune (Nico 22/12)
 muoviConWasd({ chiave: 'scultura', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update() })
+// zoom a barra sul lato destro della vista, insieme alla rotella (base comune, Nico 24/12)
+barraZoom({ contenitore: main, chiave: 'scultura', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update(), grandezza: grandezzaTavolo, ascolta: aOgniFotogramma })
