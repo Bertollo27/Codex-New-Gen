@@ -4,6 +4,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
 import { barraZoom } from '../../../comune/src/pagina/zoom.ts'
@@ -64,7 +65,7 @@ function inquadra (soggetto: THREE.Object3D[]) {
 }
 
 // ---------- i pezzi della scena
-const caricatore = new GLTFLoader()
+const caricatore = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)   // la scena allegata al programma è compressa
 const pezzi = new Map<string, THREE.Object3D>()      // nome#n → oggetto
 const nascosti = new Map<string, THREE.Object3D>()   // pezzi della scena di prima coperti da quelli nuovi del giro in corso
 let arrivati = new Set<string>(), primaVolta = true, giro = 0
@@ -84,6 +85,18 @@ async function metti (nome: string, n: number, glb: string, mioGiro: number) {
   tutto.add(g.scene); pezzi.set(k, g.scene); arrivati.add(k)
   $('#vuoto').hidden = true
   if (primaVolta && pezzi.size === 1) inquadra([])   // la prima cosa che arriva: si guarda tutto, poi i mobili alla fine
+}
+/** Un pezzo della scena già pronta mostrata all'apertura: va solo dove la scena vera non ha ancora niente; la fine
+ *  della vera lo toglie (non è fra gli «arrivati»). */
+async function mettiAnteprima (nome: string, n: number, glb: string) {
+  const byte = await azione<Uint8Array>('scena.glb', { file: glb }); if (!byte) return
+  const g = await caricatore.parseAsync(byte.buffer.slice(byte.byteOffset, byte.byteOffset + byte.byteLength) as ArrayBuffer, '')
+  const k = chiavePezzo(nome, n); if (pezzi.has(k)) { libera(g.scene); return }
+  g.scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true } })
+  tutto.add(g.scene); pezzi.set(k, g.scene); $('#vuoto').hidden = true
+  if (!primaVolta) return
+  const mobili = [...pezzi.entries()].filter(([c]) => !c.startsWith('stanza#')).map(([, o]) => o)
+  inquadra(mobili.length ? mobili : [])   // inquadrata già come sarà la vera: sui mobili
 }
 function libera (o: THREE.Object3D) {
   o.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); for (const t of [m.material].flat()) (t as THREE.Material).dispose() } })
@@ -161,10 +174,12 @@ window.scena.suNotizia((x) => {
   if (x.tipo === 'inizio') {
     rimettiVecchi(); giro++; arrivati = new Set(); $('#vuoto').textContent = 'Preparo la scena…'
     if (avv.classList.contains('fisso')) avv.hidden = true
-    statoEl.classList.toggle('lavora', !x.giaFatta); fatti = []; inizioGiro = Date.now(); scriviStato()
+    statoEl.classList.toggle('lavora', !x.giaFatta); fatti = []; inCostruzione = ''; inizioGiro = Date.now(); scriviStato()
+  } else if (x.tipo === 'pezzo' && x.anteprima) {
+    void mettiAnteprima(x.nome, x.n, x.glb)
   } else if (x.tipo === 'pezzo') {
     if (!statoEl.classList.contains('lavora')) { void metti(x.nome, x.n, x.glb, giro); return }
-    fatti.push(x.nome); scriviStato()
+    fatti.push(x.nome); if (inCostruzione === x.nome) inCostruzione = ''; scriviStato()
     void metti(x.nome, x.n, x.glb, giro)
   } else if (x.tipo === 'fine') {
     const mio = giro
@@ -179,6 +194,8 @@ window.scena.suNotizia((x) => {
     statoEl.classList.remove('lavora'); fatti = []
     statoEl.textContent = x.giaFatta ? '' : `Scena pronta in ${x.secondi.toLocaleString('it-IT')} s`
     if (!x.giaFatta) setTimeout(() => { if (mio === giro && !statoEl.classList.contains('lavora')) statoEl.textContent = '' }, 4000)
+  } else if (x.tipo === 'passo') {
+    inCostruzione = x.nome; scriviStato()
   } else if (x.tipo === 'avviso') {
     // il motore segnala qualcosa nella scena (es. mobili che si compenetrano): resta finché non si clicca o si rigenera
     avvisa(`⚠ ${x.testo}`, true, true); avv.classList.add('giallo')
@@ -190,13 +207,14 @@ window.scena.suNotizia((x) => {
   }
 })
 // ---------- avanzamento: cosa è già pronto e da quanto lavora (il motore vero impiega 2-3 minuti)
-let fatti: string[] = [], inizioGiro = 0
+let fatti: string[] = [], inizioGiro = 0, inCostruzione = ''
 function scriviStato () {
   if (!statoEl.classList.contains('lavora')) return
   const conti = new Map<string, number>(); for (const f of fatti) conti.set(f, (conti.get(f) ?? 0) + 1)
   const pronti = [...conti].map(([n, k]) => k > 1 ? `${k} ${PLURALI[n] ?? n}` : n).join(', ')
   const s = Math.floor((Date.now() - inizioGiro) / 1000)
-  statoEl.textContent = `Genero la scena… ${pronti ? `pronti: ${pronti} · ` : ''}${s} s`
+  const ora = inCostruzione ? `costruisco: ${inCostruzione} · ` : ''
+  statoEl.textContent = `Genero la scena… ${ora}${pronti ? `pronti: ${pronti} · ` : ''}${s} s`
 }
 const PLURALI: Record<string, string> = { sedia: 'sedie', tavolo: 'tavoli', stanza: 'stanze' }
 setInterval(scriviStato, 1000)
@@ -209,5 +227,5 @@ if (r) {
   disegnaCursori(); disegnaSeme()
   if (r.pannello.avviso) console.info(r.pannello.avviso)
   $('#vuoto').hidden = false
-  void azione('scena.genera', { chiave: CHIAVE })
+  void azione('scena.genera', { chiave: CHIAVE, anteprima: true })
 }

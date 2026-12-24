@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { utimesSync } from 'node:fs'
-import { codifica, comandoInstalla, pulisciInstallatori, comandoLancio, comandoScambio, piuNuova, preparaInSottofondo, type Ambiente } from '../src/aggiorna.ts'
+import { codifica, codiceAvvisoBloccato, comandoInstalla, pulisciInstallatori, comandoLancio, comandoScambio, piuNuova, preparaInSottofondo, soloRigenerati, type Ambiente } from '../src/aggiorna.ts'
 
 test('versioni a numeri', () => {
   assert.ok(piuNuova('0.5.10', '0.5.9')); assert.ok(piuNuova('1.0', '0.9.9')); assert.ok(!piuNuova('0.5.3', '0.5.3')); assert.ok(!piuNuova('0.5.2', '0.5.3'))
@@ -121,4 +121,21 @@ test('nella cartella degli installatori restano solo gli ultimi due', () => {
   for (let i = 1; i <= 4; i++) { const f = join(d, `Banco Setup 0.1.${i}.exe`); writeFileSync(f, 'x'); writeFileSync(f + '.blockmap', 'x'); utimesSync(f, i * 1000, i * 1000) }
   const via = pulisciInstallatori(c)
   assert.equal(via.length, 4); assert.ok(via.every((f) => /0\.1\.[12]\.exe/.test(f)))
+})
+
+test('file rigenerati (__pycache__) tracciati e cambiati: si rimettono prima di unire, il resto no', async () => {
+  assert.deepEqual(soloRigenerati(['a/__pycache__/x.cpython-313.pyc', 'b\\c.pyc', 'c/stanza.py', 'LEGGIMI.md']), ['a/__pycache__/x.cpython-313.pyc', 'b\\c.pyc'])
+  const g = ambiente('0.6.0'), vero = g.a.esegui!
+  g.a.esegui = async (c, args, cart, ms) => args[0] === 'ls-files' ? 'm/__pycache__/r.cpython-313.pyc\nm/stanza.py\n' : vero(c, args, cart, ms)
+  const r = await preparaInSottofondo(g.a); assert.equal(r.stato, 'pronto')
+  const i = g.comandi.indexOf('git checkout -- m/__pycache__/r.cpython-313.pyc'), j = g.comandi.indexOf('git merge --ff-only --quiet origin/main')
+  assert.ok(i >= 0 && i < j, 'checkout dei soli rigenerati prima del merge')
+})
+
+test('aggiornamento bloccato: l\'esito porta la versione nuova, la finestra la mostra col perché', async () => {
+  const g = ambiente('0.7.0', 'git merge')
+  const r = await preparaInSottofondo(g.a); assert.equal(r.stato, 'saltato'); assert.equal((r as { nuova?: string }).nuova, '0.7.0')
+  const r2 = await preparaInSottofondo(g.a); assert.equal((r2 as { nuova?: string }).nuova, '0.7.0')
+  const { a } = ambiente('0.6.0', 'git fetch'); assert.equal(((await preparaInSottofondo(a)) as { nuova?: string }).nuova, undefined, 'senza rete non si sa se c\'è una versione nuova')
+  assert.match(codiceAvvisoBloccato('0.7.0', 'Banco', 'guasto finto'), /Banco 0\.7\.0 è uscito ma non si è potuto preparare: guasto finto/)
 })

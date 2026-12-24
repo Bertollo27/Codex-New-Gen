@@ -6,6 +6,7 @@
 //              «sedute.composizione» diventa { "sedute": { "composizione": … } }, vedi perMotore)
 //   risposta:  su stdout una riga json per evento, solo quelle che iniziano con {"evento"
 //              {"evento":"pezzo","glb":"<assoluto>","nome":"sedia","n":3}   glb già montato in coordinate della scena
+//              {"evento":"passo","nome":"tavolo"}  (facoltativo) il pezzo che il motore comincia: il banco lo scrive
 //              {"evento":"avviso","testo":"…"}   qualcosa da far vedere al master (es. mobili compenetrati)
 //              {"evento":"fine","json":"<assoluto>"}   (json manca in modalità banco)
 //   pannello:  <regole>/pannello.json = i cursori da mostrare (vedi pannello.ts)
@@ -21,6 +22,7 @@ export interface Ricetta { id: string; seme: number; lusso: number; cursori?: Re
 export type Evento =
   | { evento: 'pezzo'; glb: string; nome: string; n: number }
   | { evento: 'avviso'; testo: string }
+  | { evento: 'passo'; nome: string }
   | { evento: 'fine'; json?: string }
 export interface Motore {
   python: string                         // eseguibile Python con bpy 5.x (o un altro programma che risponde allo stesso modo)
@@ -85,6 +87,7 @@ export function leggiRiga (riga: string): Evento | null {
   if (d.evento === 'pezzo' && typeof d.glb === 'string' && isAbsolute(d.glb)) {
     return { evento: 'pezzo', glb: d.glb, nome: typeof d.nome === 'string' ? d.nome.slice(0, 60) : 'pezzo', n: Number.isInteger(d.n) ? d.n as number : 0 }
   }
+  if (d.evento === 'passo' && typeof d.nome === 'string' && d.nome.trim()) return { evento: 'passo', nome: d.nome.trim().slice(0, 60) }
   if (d.evento === 'avviso' && typeof d.testo === 'string' && d.testo.trim()) return { evento: 'avviso', testo: d.testo.trim().slice(0, 400) }
   if (d.evento === 'fine') return typeof d.json === 'string' ? { evento: 'fine', json: d.json } : { evento: 'fine' }   // in modalità banco json manca
   return null

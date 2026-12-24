@@ -16,3 +16,4 @@ await build({ ...nodo, entryPoints: ['src/programma/ponte-schede.ts'], outfile: 
 await costruisciStriscia(build, 'dist')
 await build({ ...comune, platform: 'browser', format: 'esm', target: 'chrome130', entryPoints: ['src/pagina/pagina.ts'], outfile: 'dist/pagina/pagina.js' })
 for (const f of ['index.html', 'stile.css']) cpSync(`src/pagina/${f}`, `dist/pagina/${f}`)
+cpSync('scena-di-partenza', 'dist/scena-di-partenza', { recursive: true })   // mostrata alla primissima apertura

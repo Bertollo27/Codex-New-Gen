@@ -1,21 +1,23 @@
 // LA REGIA DELLE SCENE: ogni scheda ha la sua scena (ricetta, seme, cursori) salvata su disco, e al più una
 // generazione in corso. Un cambio mentre si genera ferma la generazione vecchia e parte la nuova; una scena già fatta
 // (fatto.json nella sua cartella) si rimostra subito senza chiamare il motore.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { isAbsolute, join } from 'node:path'
 import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import { ErroreComune } from './errori.ts'
 import { cartellaGenerazione, dentro, ferma, genera, ricetta, semeNuovo, type Evento, type Lavoro, type Motore, type Ricetta } from './motore.ts'
 
-export interface Contesto { dati: string; motore: () => Motore; adesso?: () => string }
+/** partenza: la cartella della scena già pronta allegata al programma (mostrata alla primissima apertura). */
+export interface Contesto { dati: string; motore: () => Motore; adesso?: () => string; partenza?: string }
 export interface Scena { chiave: string; nome: string; ricetta: Ricetta }
 export interface Fatto { formato: 'scena-banco/1'; ricetta: Ricetta; pezzi: { nome: string; n: number; glb: string }[]; avvisi?: string[]; json?: string; secondi: number; quando: string }
 export type Notizia =
   | { tipo: 'inizio'; chiave: string; ricetta: Ricetta; giaFatta: boolean }
-  | { tipo: 'pezzo'; chiave: string; ricetta: Ricetta; nome: string; n: number; glb: string }
+  | { tipo: 'pezzo'; chiave: string; ricetta: Ricetta; nome: string; n: number; glb: string; anteprima?: boolean }
   | { tipo: 'fine'; chiave: string; ricetta: Ricetta; pezzi: number; secondi: number; giaFatta: boolean }
   | { tipo: 'errore'; chiave: string; ricetta: Ricetta; messaggio: string }
   | { tipo: 'avviso'; chiave: string; ricetta: Ricetta; testo: string }
+  | { tipo: 'passo'; chiave: string; ricetta: Ricetta; nome: string }
 
 export const RICETTA_DI_PARTENZA = 'angolo'
 const NOMI: Record<string, string> = { angolo: 'Angolo di stanza' }
@@ -65,8 +67,8 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
   const fatto = join(cartella, 'fatto.json')
   if (existsSync(fatto)) {
     try {
-      const f = JSON.parse(readFileSync(fatto, 'utf8')) as Fatto
-      if (f.pezzi.every((p) => existsSync(p.glb))) {
+      const f = leggiFatto(cartella)
+      if (f) {
         avvisa({ tipo: 'inizio', chiave, ricetta: r, giaFatta: true })
         for (const p of f.pezzi) avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p })
         for (const testo of f.avvisi ?? []) avvisa({ tipo: 'avviso', chiave, ricetta: r, testo })
@@ -87,6 +89,8 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
         const i = pezzi.findIndex((p) => p.nome === e.nome && p.n === e.n); const p = { nome: e.nome, n: e.n, glb: e.glb }
         if (i >= 0) pezzi[i] = p; else pezzi.push(p)
         avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p })
+      } else if (e.evento === 'passo') {
+        avvisa({ tipo: 'passo', chiave, ricetta: r, nome: e.nome })
       } else if (e.evento === 'avviso') {
         avvisi.push(e.testo); avvisa({ tipo: 'avviso', chiave, ricetta: r, testo: e.testo })
       } else json = e.json
@@ -118,6 +122,50 @@ export function messaggioErrore (esito: { codice: number | null; coda: string },
   const perche = [...righe].reverse().find((x) => /^[A-Za-z_.]*(Error|Exception)\b|^Non parte:/.test(x)) ?? righe.at(-1) ?? ''
   const dove = fatti.length ? `dopo ${[...new Set(fatti)].join(', ')}` : 'prima del primo pezzo'
   return [`Il motore si è fermato ${dove}${esito.codice != null ? ` (codice ${esito.codice})` : ''}.`, perche, `Dettagli: ${file}`].filter(Boolean).join('\n')
+}
+
+/** Un fatto.json letto con i glb in percorsi assoluti (quello allegato al programma li ha relativi); null se rotto o
+ *  se manca un glb. */
+function leggiFatto (cartella: string): Fatto | null {
+  try {
+    const f = JSON.parse(readFileSync(join(cartella, 'fatto.json'), 'utf8')) as Fatto
+    const pezzi = f.pezzi.map((p) => ({ ...p, glb: isAbsolute(p.glb) ? p.glb : join(cartella, p.glb) }))
+    return pezzi.length && pezzi.every((p) => existsSync(p.glb)) ? { ...f, pezzi } : null
+  } catch { return null }
+}
+
+/** La scena più recente già fatta di questa ricetta (qualunque seme, lusso o scelta). */
+function ultimaFatta (ctx: Contesto, id: string): string | null {
+  const radice = join(ctx.dati, 'scene', id); let meglio: string | null = null, quando = 0
+  const giu = (d: string, livello: number) => {
+    let voci: string[] = []; try { voci = readdirSync(d) } catch { return }
+    if (voci.includes('fatto.json')) { const t = statSync(join(d, 'fatto.json')).mtimeMs; if (t > quando && leggiFatto(d)) { quando = t; meglio = d } }
+    if (livello < 3) for (const v of voci) { const x = join(d, v); try { if (statSync(x).isDirectory()) giu(x, livello + 1) } catch { /* sparita */ } }
+  }
+  giu(radice, 0); return meglio
+}
+
+/**
+ * L'ANTEPRIMA all'apertura di una scheda: se la scena chiesta non è ancora fatta, si mostra subito la più recente già
+ * fatta (o, alla primissima apertura, quella allegata al programma) mentre il motore genera la nuova, che poi prende
+ * il suo posto pezzo per pezzo. Così non si guarda mai uno schermo vuoto per un minuto (Nico 24/12: «non è mai
+ * apparsa, funziona?»). Restituisce true se ha mostrato qualcosa.
+ */
+export function anteprima (ctx: Contesto, chiave: string, avvisa: (n: Notizia) => void): boolean {
+  const r = scena(ctx, chiave).ricetta
+  if (leggiFatto(cartellaGenerazione(ctx.dati, r))) return false   // la vera è già pronta: la mostra generaScena
+  let cartella = ultimaFatta(ctx, r.id)
+  if (!cartella && ctx.partenza && existsSync(join(ctx.partenza, 'fatto.json'))) {
+    // copiata fra i dati del banco: la pagina può leggere solo i glb che stanno lì
+    cartella = join(ctx.dati, 'scene', r.id, 'partenza')
+    try { if (!existsSync(join(cartella, 'fatto.json'))) cpSync(ctx.partenza, cartella, { recursive: true }) } catch { return false }
+  }
+  const f = cartella ? leggiFatto(cartella) : null
+  if (!f) return false
+  // solo pezzi segnati «anteprima»: la pagina li mette dove la scena vera non è ancora arrivata, e la fine della
+  // vera li toglie (niente inizio/fine propri, che si confonderebbero con quelli della generazione che parte subito)
+  for (const p of f.pezzi) avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p, anteprima: true })
+  return true
 }
 
 export function fermaTutto () { for (const l of inCorso.values()) ferma(l); inCorso.clear() }
