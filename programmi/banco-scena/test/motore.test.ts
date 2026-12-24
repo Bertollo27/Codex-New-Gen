@@ -48,4 +48,5 @@ test('scelte del pannello: controllate, annidate per il motore, nella cartella c
 test('riga di avviso del motore', () => {
   assert.deepEqual(leggiRiga('{"evento":"avviso","testo":"  Mobili compenetrati  "}'), { evento: 'avviso', testo: 'Mobili compenetrati' })
   assert.equal(leggiRiga('{"evento":"avviso","testo":""}'), null)
+  assert.deepEqual(leggiRiga('{"evento":"passo","nome":"tavolo"}'), { evento: 'passo', nome: 'tavolo' })
 })

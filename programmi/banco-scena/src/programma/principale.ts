@@ -18,7 +18,7 @@ const ICONA = join(import.meta.dirname, 'icona.png')
 const utente = app.getPath('userData')
 const dati = cartellaDati(process.env.SCENA_DATI, utente, app.getPath('documents'))
 const leggiMotore = () => motore({ python: process.env.SCENA_PYTHON, motore: process.env.SCENA_MOTORE }, utente)
-const ctx: R.Contesto = { dati, motore: leggiMotore }
+const ctx: R.Contesto = { dati, motore: leggiMotore, partenza: join(import.meta.dirname, 'scena-di-partenza') }
 
 let schede: Schede<WebContents> | undefined
 const amb: Ambiente = {

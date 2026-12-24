@@ -52,7 +52,13 @@ export interface Ambiente {
   adesso?: () => number
 }
 
-export type Esito = { stato: 'pronto'; da: string; a: string; modo: 'cartella' | 'installatore'; percorso: string } | { stato: 'uguale' | 'saltato'; nota: string }
+/** nuova: c'è una versione più nuova ma non si è potuta preparare (la finestra lo dice, non resta in silenzio). */
+export type Esito = { stato: 'pronto'; da: string; a: string; modo: 'cartella' | 'installatore'; percorso: string } | { stato: 'uguale' | 'saltato'; nota: string; nuova?: string }
+
+/** File che un programma rigenera da sé girando (Python compilato): se sono tracciati nel repository e cambiati,
+ *  bloccherebbero l'unione; si rimettono com'erano. Nient'altro si tocca: una modifica vera ferma l'aggiornamento. */
+export const RIGENERATI = /(^|\/)__pycache__\/|\.py[co]$/
+export function soloRigenerati (modificati: string[]): string[] { return modificati.filter((f) => RIGENERATI.test(f.replace(/\\/g, '/'))) }
 
 const RIPROVA_MS = 6 * 3600 * 1000
 const FILE = 'aggiornamento.json', FALLITI = 'aggiornamento-falliti.json', REGISTRO = 'aggiornamento.log', PRONTO = 'aggiornamento-pronto.json'
@@ -128,7 +134,7 @@ export async function preparaInSottofondo (a: Ambiente): Promise<Esito> {
     const nuova = String(pj.version ?? '')
     if (!piuNuova(nuova, a.versione)) return { stato: 'uguale', nota: `${a.versione} è l'ultima` }
     const falliti = leggiFalliti(a.impostazioni)
-    if (falliti[nuova] && ora - falliti[nuova] < RIPROVA_MS) return { stato: 'saltato', nota: `la ${nuova} non è riuscita da poco: si riprova più tardi` }
+    if (falliti[nuova] && ora - falliti[nuova] < RIPROVA_MS) return { stato: 'saltato', nuova, nota: `la ${nuova} non è riuscita da poco: si riprova più tardi` }
     // già preparata in un'apertura di prima (e non ancora scambiata): basta rilanciare lo script per questo processo
     const pronto = leggiPronto(a.impostazioni)
     if (pronto?.versione === nuova && existsSync(pronto.percorso)) {
@@ -138,6 +144,8 @@ export async function preparaInSottofondo (a: Ambiente): Promise<Esito> {
     try {
       dice(`versione ${nuova}: la preparo in sottofondo`)
       const lockPrima = await git(['rev-parse', `HEAD:${imp.programma}/package-lock.json`]).catch(() => '')
+      const rigenerati = soloRigenerati((await git(['ls-files', '-m']).catch(() => '')).split(/\r?\n/).map((x) => x.trim()).filter(Boolean))
+      if (rigenerati.length) { dice(`rimetto ${rigenerati.length} file rigenerati (__pycache__) prima di unire`); await git(['checkout', '--', ...rigenerati]) }
       await git(['merge', '--ff-only', '--quiet', `origin/${ramo}`])
       const lockDopo = await git(['rev-parse', `HEAD:${imp.programma}/package-lock.json`]).catch(() => '')
       const radice = (await git(['rev-parse', '--show-toplevel'])).trim()
@@ -165,7 +173,7 @@ export async function preparaInSottofondo (a: Ambiente): Promise<Esito> {
       return esito
     } catch (e) {
       falliti[nuova] = ora; scriviJson(join(a.impostazioni, FALLITI), falliti)
-      return { stato: 'saltato', nota: `aggiornamento alla ${nuova} non riuscito: ${(e as Error).message}` }
+      return { stato: 'saltato', nuova, nota: `aggiornamento alla ${nuova} non riuscito: ${(e as Error).message}` }
     }
   } catch (e) {
     return { stato: 'saltato', nota: `niente controllo (rete o sorgente): ${(e as Error).message}` }
@@ -281,6 +289,16 @@ export function codiceAvvisoPronta (versione: string, nome: string): string {
   d.addEventListener('click', () => d.remove()); document.body.append(d) })()`
 }
 
+/** L'avviso dell'aggiornamento BLOCCATO (24/12: un git pull fermo teneva un banco sulla versione vecchia in silenzio):
+ *  stesso cartellino, bordo rosso, col perché in breve. */
+export function codiceAvvisoBloccato (versione: string, nome: string, nota: string): string {
+  const testo = JSON.stringify(`⚠ ${nome} ${versione} è uscito ma non si è potuto preparare: ${nota.slice(0, 220)}`)
+  return `(() => { if (document.getElementById('versionePronta')) return
+  const d = document.createElement('div'); d.id = 'versionePronta'; d.textContent = ${testo}; d.title = 'Clic per nascondere'
+  Object.assign(d.style, { position: 'fixed', right: '12px', bottom: '12px', maxWidth: '46vw', zIndex: '9999', background: 'rgba(60,24,28,.95)', color: '#f2e6e6', border: '1px solid #c0455a', borderRadius: '8px', padding: '6px 10px', font: '13px system-ui, sans-serif', cursor: 'pointer' })
+  d.addEventListener('click', () => d.remove()); document.body.append(d) })()`
+}
+
 /** Quanto aspetta dopo l'apertura prima di guardare (il programma intanto finisce di caricare i modelli). */
 export const ATTESA_SOTTOFONDO_MS = 45_000
 
@@ -296,8 +314,10 @@ export async function avvioConAggiornamento (e: PezziElectron, nome: string, _co
     void preparaInSottofondo({ versione: e.app.getVersion(), impostazioni: e.app.getPath('userData'), eseguibile: process.execPath, installato: e.app.isPackaged, avvisa: (x) => console.log(`[aggiornamento] ${nome}: ${x}`) })
       .then((esito) => {
         console.log(`[aggiornamento] ${esito.stato === 'pronto' ? `${esito.da} → ${esito.a} alla chiusura (${esito.modo})` : esito.nota}`)
-        if (esito.stato !== 'pronto' || !e.webContents) return
-        for (const w of e.webContents.getAllWebContents()) if (!w.isDestroyed() && /\/pagina\//.test(w.getURL())) void w.executeJavaScript(codiceAvvisoPronta(esito.a, nome)).catch(() => {})
+        if (!e.webContents) return
+        const codice = esito.stato === 'pronto' ? codiceAvvisoPronta(esito.a, nome) : esito.nuova ? codiceAvvisoBloccato(esito.nuova, nome, esito.nota) : ''
+        if (!codice) return
+        for (const w of e.webContents.getAllWebContents()) if (!w.isDestroyed() && /\/pagina\//.test(w.getURL())) void w.executeJavaScript(codice).catch(() => {})
       }, () => {})
   }, ATTESA_SOTTOFONDO_MS)
   t.unref?.()

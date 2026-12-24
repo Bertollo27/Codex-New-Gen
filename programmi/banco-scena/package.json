@@ -1,6 +1,6 @@
 {
   "name": "banco-scena",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Banco della scena: mostra a Nico una scena generata dal motore dei modelli (catena di regole), con i cursori del pannello e «Nuovo seme». Programma a sé per Windows.",
   "type": "module",

@@ -1,6 +1,7 @@
 // Prove della regia con un motore finto: genera, rimostra senza rigenerare, ferma la vecchia, errori leggibili.
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import * as R from '../src/laboratorio/regia.ts'
@@ -85,4 +86,22 @@ test('scelte: si salvano, null le toglie; avvisi del motore come notizia e di nu
   assert.ok(f2.tipo === 'fine' && f2.giaFatta); assert.equal(n2.filter((x) => x.tipo === 'avviso').length, 1)
   s = R.cambia(ctx, 'angolo', { scelte: { 'sedute.composizione': null } })
   assert.equal(s.ricetta.scelte, undefined)
+})
+
+test('anteprima all\'apertura: la scena allegata la prima volta, poi la più recente; niente se la scena chiesta è già fatta', async () => {
+  const { motore } = motoreFinto(); const ctx = contesto(motore)
+  const p = mkdtempSync(join(tmpdir(), 'partenza-')); mkdirSync(join(p, 'pezzi'))
+  writeFileSync(join(p, 'pezzi', '01-stanza.glb'), 'glb'); writeFileSync(join(p, 'fatto.json'), JSON.stringify({ formato: 'scena-banco/1', ricetta: { id: 'angolo', seme: 1, lusso: 0.5 }, pezzi: [{ nome: 'stanza', n: 1, glb: 'pezzi/01-stanza.glb' }], secondi: 0, quando: '' }))
+  ctx.partenza = p
+  R.cambia(ctx, 'angolo', { seme: 11, lusso: 0.5 })
+  const n: R.Notizia[] = []
+  assert.equal(R.anteprima(ctx, 'angolo', (x) => n.push(x)), true)
+  assert.deepEqual(n.map((x) => x.tipo === 'pezzo' && x.anteprima), [true])
+  const g = n[0]!; assert.ok(g.tipo === 'pezzo' && R.leggiGlb(ctx, g.glb).length === 3, 'il glb allegato si legge dai dati del banco')
+  // generata la vera: la prossima anteprima (altro seme) mostra quella, non l'allegata
+  R.generaScena(ctx, 'angolo', () => {}); await aspettaFine((() => { const m: R.Notizia[] = []; R.generaScena(ctx, 'angolo', (x) => m.push(x)); return m })())
+  assert.equal(R.anteprima(ctx, 'angolo', () => {}), false, 'la scena chiesta è già fatta')
+  R.cambia(ctx, 'angolo', { seme: 12 }); const n2: R.Notizia[] = []
+  assert.equal(R.anteprima(ctx, 'angolo', (x) => n2.push(x)), true)
+  assert.ok(n2.some((x) => x.tipo === 'pezzo' && x.glb.includes('seme-11')))
 })
