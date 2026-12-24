@@ -1,0 +1,972 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "seduta",
+ "nodo": "O12221 (cartella O1223-mobili): sedie, sgabelli, panche, troni",
+ "data": "2026-12-24",
+ "stato": "prima compilazione dal thread oggetti reali: misurato dove c'è lo studio, canonico o scritto dalle fonti, stima dove manca (LIM-X07)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere casa",
+ "fonti_generali": [
+  "Met: 59 sedili dal Medioevo al 1650 (O1223-mobili/esemplari-met-sedili-tavoli.json) e 23 tipi della scala del lusso (O1223-mobili/tipi/)",
+  "V&A: sgabelli piantati e a tavole, panche, banc tournis (canonico)",
+  "miniature XIII-XVI sec. (canonico)"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "famiglia",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ceppo",
+      "frequenza": 0.042,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 4,
+        "contadino": 1.5,
+        "borghese": 0
+       }
+      }
+     },
+     {
+      "id": "sgabello_piantato",
+      "frequenza": 0.229,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 1.8,
+        "nobile": 0.2
+       }
+      }
+     },
+     {
+      "id": "sgabello_a_tavole",
+      "frequenza": 0.125,
+      "fonte": "misurato"
+     },
+     {
+      "id": "panca",
+      "frequenza": 0.26,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 2,
+        "mercato": 1.5,
+        "castello": 1.5
+       }
+      }
+     },
+     {
+      "id": "panca_con_spalliera",
+      "frequenza": 0.042,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 2
+       }
+      }
+     },
+     {
+      "id": "cassapanca",
+      "frequenza": 0.073,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 2
+       }
+      }
+     },
+     {
+      "id": "sedia",
+      "frequenza": 0.073,
+      "fonte": "misurato",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.3,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "sedia_tornita",
+      "frequenza": 0.042,
+      "fonte": "misurato"
+     },
+     {
+      "id": "sedia_a_braccioli",
+      "frequenza": 0.062,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 3,
+        "patrizio": 3
+       }
+      }
+     },
+     {
+      "id": "sedia_a_X",
+      "frequenza": 0.031,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2
+       }
+      }
+     },
+     {
+      "id": "sedia_d_onore",
+      "frequenza": 0.016,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 10,
+        "principe": 8
+       }
+      }
+     },
+     {
+      "id": "faldistorio",
+      "frequenza": 0.005,
+      "fonte": "misurato",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 4
+       }
+      }
+     },
+     {
+      "id": "trono",
+      "frequenza": 0.002,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "re": 100
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "posti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "uno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due",
+      "frequenza": 0.08,
+      "fonte": "stima",
+      "esclude_con": [
+       "famiglia=sedia"
+      ]
+     },
+     {
+      "id": "tre_quattro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "esclude_con": [
+       "famiglia=sedia",
+       "famiglia=sgabello_piantato"
+      ]
+     },
+     {
+      "id": "cinque_e_più",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 3,
+        "castello": 2
+       }
+      },
+      "nota": "solo panche e banchi"
+     }
+    ]
+   },
+   {
+    "id": "schienale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 1.5,
+        "nobile": 0.2
+       }
+      }
+     },
+     {
+      "id": "basso_alle_scapole",
+      "frequenza": 0.2,
+      "fonte": "misurato"
+     },
+     {
+      "id": "alla_nuca",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "sopra_la_testa",
+      "frequenza": 0.07,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "principe": 6
+       }
+      },
+      "nota": "seggi d'onore Met 1,7-2,1 m"
+     },
+     {
+      "id": "a_timpano_con_guglie",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "re": 40
+       }
+      }
+     },
+     {
+      "id": "girevole_banc_tournis",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "basso_medioevo": 2
+       }
+      },
+      "nota": "si ribalta verso il fuoco"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alta",
+    "per_valore": {
+     "sgabello_piantato": {
+      "campo": [
+       0.3,
+       0.5
+      ],
+      "moda": 0.42
+     },
+     "sgabello_a_tavole": {
+      "campo": [
+       0.48,
+       0.57
+      ],
+      "moda": 0.53
+     },
+     "sedia": {
+      "campo": [
+       0.72,
+       0.95
+      ],
+      "moda": 0.85
+     },
+     "sedia_a_braccioli": {
+      "campo": [
+       1.11,
+       1.25
+      ],
+      "moda": 1.21
+     },
+     "sedia_a_X": {
+      "campo": [
+       0.76,
+       1.08
+      ],
+      "moda": 0.94
+     },
+     "sedia_d_onore": {
+      "campo": [
+       1.68,
+       2.06
+      ],
+      "moda": 1.82
+     },
+     "trono": {
+      "campo": [
+       1.9,
+       2.3
+      ],
+      "moda": 2.05
+     }
+    },
+    "unita": "m",
+    "fonte": "misurato (Met) dove c'è; canonico per sgabello piantato e trono"
+   },
+   {
+    "id": "seduta_alta",
+    "campo": [
+     0.38,
+     0.5
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "stima: le schede del Met non la danno (LIM-O1223-05)"
+   },
+   {
+    "id": "lunga_panca",
+    "campo": [
+     1.2,
+     3.0
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "misurato: panche Met 1,83-2,91 m"
+   },
+   {
+    "id": "larga_per_posto",
+    "campo": [
+     0.45,
+     0.6
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "gambe",
+    "valori": [
+     {
+      "id": "tre_piantate",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quattro_piantate",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quattro_a_telaio",
+      "frequenza": 0.3,
+      "fonte": "misurato"
+     },
+     {
+      "id": "fianchi_pieni",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 2
+       }
+      }
+     },
+     {
+      "id": "a_X",
+      "frequenza": 0.07,
+      "fonte": "misurato"
+     },
+     {
+      "id": "cassa_fino_a_terra",
+      "frequenza": 0.03,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "traverse",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "basse_a_scatola",
+      "frequenza": 0.3,
+      "fonte": "misurato"
+     },
+     {
+      "id": "ad_H",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     },
+     {
+      "id": "poggiapiedi_davanti",
+      "frequenza": 0.15,
+      "fonte": "misurato"
+     }
+    ]
+   },
+   {
+    "id": "braccioli",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_stecca",
+      "frequenza": 0.12,
+      "fonte": "misurato"
+     },
+     {
+      "id": "a_pannello",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       }
+      }
+     },
+     {
+      "id": "curvi_a_X",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "esclude_con": [
+       "famiglia!=sedia_a_X"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sedile",
+    "valori": [
+     {
+      "id": "asse_unica",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi_accostate",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_o_giunco",
+      "frequenza": 0.12,
+      "fonte": "stima",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2
+       }
+      }
+     },
+     {
+      "id": "cuoio_teso",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3
+       }
+      }
+     },
+     {
+      "id": "coperchio_di_cassa",
+      "frequenza": 0.05,
+      "fonte": "misurato"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "stoffe",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "cuscino_sciolto",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "drappo_steso_bancale",
+      "frequenza": 0.08,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3
+       }
+      }
+     },
+     {
+      "id": "imbottitura_fissa_con_chiodi",
+      "frequenza": 0.07,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 3
+       }
+      }
+     },
+     {
+      "id": "velluto_con_frange",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "principe": 8,
+        "re": 8
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "oggetti_sopra",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.7,
+      "fonte": "stima"
+     },
+     {
+      "id": "abito_o_mantello",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "attrezzo_o_cesta",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "campo": 2,
+        "stalla": 2
+       }
+      }
+     },
+     {
+      "id": "libro_o_strumento",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "scriptorium": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "al_tavolo",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accanto_al_fuoco",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sulla_porta_esterna",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "su_pedana",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "re": 10
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "compagnia",
+    "valori": [
+     {
+      "id": "sola",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "serie_uguale",
+      "frequenza": 0.35,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.4
+       }
+      },
+      "nota": "Nico 24/12: le sedie dello stesso tavolo sono coordinate, salvo i più poveri"
+     },
+     {
+      "id": "spaiate",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 3,
+        "misero": 4,
+        "borghese": 0.3,
+        "nobile": 0.1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "baldacchino_o_drappo",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.95,
+      "fonte": "canonico"
+     },
+     {
+      "id": "drappo_d_onore",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "principe": 10
+       }
+      }
+     },
+     {
+      "id": "baldacchino",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "principe": 20,
+        "re": 40
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "misurato"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.5,
+        "francese": 1.5
+       }
+      }
+     },
+     {
+      "id": "frassino_olmo",
+      "frequenza": 0.2,
+      "fonte": "misurato"
+     },
+     {
+      "id": "abete_pino",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "metallo",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "esclude_con": [
+       "famiglia!=faldistorio"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "grezza_d_ascia",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2.5
+       }
+      }
+     },
+     {
+      "id": "piallata",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "dipinta",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lucidata_cera",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 2
+       }
+      }
+     },
+     {
+      "id": "dorata",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "principe": 6,
+        "re": 10
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "intaglio_a_pergamena",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "francese": 2,
+        "britannica": 2
+       }
+      }
+     },
+     {
+      "id": "traforo_gotico",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     },
+     {
+      "id": "intarsio",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "tornitura",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.famiglia",
+  "forma_base.posti",
+  "forma_base.schienale",
+  "struttura.braccioli",
+  "sopra_addosso.stoffe",
+  "attorno.posizione"
+ ],
+ "note_motore": [
+  "famiglie oggi nel motore: sgabello, panca, sedia, sedia a braccioli, poltrona, trono; mancano cassapanca, sedia a X, banco con spalliera, seggio a cassa d'onore, faldistorio, banc tournis",
+  "numero di sedute e loro tipo sotto il controllo del master (Nico 24/12: «6 sedute singole o due panche»)"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "attorno_tavola_lavoro",
+   "scrittoio",
+   "focolare",
+   "camera",
+   "sala_di_rappresentanza",
+   "bottega",
+   "cucina",
+   "chiesa",
+   "mercato",
+   "all_aperto"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "trono": {
+    "ammessi": [
+     "sala_di_rappresentanza",
+     "chiesa"
+    ]
+   },
+   "faldistorio": {
+    "ammessi": [
+     "sala_di_rappresentanza",
+     "chiesa",
+     "camera"
+    ],
+    "esclusi": [
+     "attorno_tavola_pasto"
+    ]
+   },
+   "sedia_d_onore": {
+    "ammessi": [
+     "sala_di_rappresentanza",
+     "camera",
+     "attorno_tavola_pasto"
+    ],
+    "nota": "a tavola solo il capotavola"
+   },
+   "girevole_banc_tournis": {
+    "ammessi": [
+     "focolare",
+     "attorno_tavola_pasto"
+    ]
+   },
+   "ceppo": {
+    "esclusi": [
+     "sala_di_rappresentanza",
+     "chiesa",
+     "scrittoio"
+    ]
+   }
+  },
+  "nota": "la sedia imbottita è una sedia e va bene a tavola; poltrona e divano da riposo sono entità a sé (Nico 24/12)"
+ },
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)",
+ "coerenza": [
+  {
+   "id": "imbottitura_intera",
+   "parti": [
+    "sedile",
+    "schienale",
+    "braccioli"
+   ],
+   "regola": "stesso valore: o tutto imbottito o niente",
+   "fonte": "Nico 24/12"
+  },
+  {
+   "id": "cuscino_solo_su_duro",
+   "parti": [
+    "cuscino",
+    "sedile"
+   ],
+   "regola": "se A allora B: cuscino sciolto solo se il sedile non è imbottito",
+   "fonte": "canonico"
+  },
+  {
+   "id": "gambe_gemelle",
+   "parti": [
+    "gambe"
+   ],
+   "regola": "stesso tipo per tutte; differenze solo da fattura o da riparazioni (V-RIP)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "legno_unico",
+   "parti": [
+    "gambe",
+    "sedile",
+    "schienale",
+    "braccioli"
+   ],
+   "regola": "stesso materiale salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "decoro_unico",
+   "parti": [
+    "schienale",
+    "fianchi",
+    "braccioli"
+   ],
+   "regola": "stesso stile di decoro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "braccioli_e_schienale",
+   "parti": [
+    "braccioli",
+    "schienale"
+   ],
+   "regola": "se A allora B: braccioli solo con schienale",
+   "fonte": "canonico"
+  },
+  {
+   "id": "serie_al_tavolo",
+   "parti": [
+    "sedute dello stesso tavolo"
+   ],
+   "regola": "stesso valore di famiglia, legno e decoro salvo i gradini più poveri",
+   "fonte": "Nico 24/12"
+  }
+ ]
+}

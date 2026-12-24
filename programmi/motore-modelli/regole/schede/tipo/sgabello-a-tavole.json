@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sgabello-a-tavole",
+ "gruppo": "tipo",
+ "titolo": "Sgabello a tavole",
+ "si_applica": [
+  "sedia"
+ ],
+ "descrizione": "scheda d'uso solo per dire dove può stare; forma e misure dallo studio O1223",
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "attorno_tavola_lavoro",
+   "scrittoio",
+   "focolare",
+   "camera",
+   "sala",
+   "bottega",
+   "cucina",
+   "all_aperto"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
+}

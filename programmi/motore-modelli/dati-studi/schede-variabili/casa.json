@@ -1,0 +1,1143 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "casa",
+ "nodo": "E221 edificio",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "studio E221 (misurato)",
+  "piante di villaggi scavati e case conservate, iconografia (canonico)",
+  "regole del villaggio: ambienti/schede-villaggio/regole/casa.json"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/casa.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "pianta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rettangolare",
+      "frequenza": 0.6,
+      "fonte": "misurato (E221, 23 case scansionate)"
+     },
+     {
+      "id": "quadrata",
+      "frequenza": 0.1,
+      "fonte": "misurato (E221, 23 case scansionate)"
+     },
+     {
+      "id": "casa_lunga",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 2,
+        "campo": 1.6
+       },
+       "V-REG": {
+        "britannica": 1.6,
+        "nordica": 1.8,
+        "francese": 1.3
+       },
+       "V-INS": {
+        "città": 0.1,
+        "città_murata": 0.1
+       }
+      },
+      "nota": "uomini e bestie sotto lo stesso tetto"
+     },
+     {
+      "id": "a_L",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5,
+        "patrizio": 1.5
+       },
+       "V-INS": {
+        "casale": 1.6
+       }
+      },
+      "nota": "corpo con ala o annesso ad angolo"
+     },
+     {
+      "id": "a_corte",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 2.5,
+        "nobile": 4
+       },
+       "V-REG": {
+        "mediterranea": 2.5,
+        "iberica": 2.5
+       }
+      },
+      "esclude_con": [
+       "piani=1_capanna"
+      ]
+     },
+     {
+      "id": "tonda",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 6,
+        "pieno_medioevo": 0.5,
+        "basso_medioevo": 0.1,
+        "primo_rinascimento": 0
+       },
+       "V-REG": {
+        "britannica": 3
+       }
+      },
+      "esclude_con": [
+       "copertura=coppi",
+       "copertura=tegole_piane"
+      ],
+      "nota": "capanna tonda antica, tetto conico di paglia"
+     },
+     {
+      "id": "a_trapezio_su_lotto",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 4,
+        "città_murata": 5,
+        "isolato": 0
+       }
+      },
+      "nota": "lotto storto in città"
+     }
+    ]
+   },
+   {
+    "id": "piani",
+    "principale": true,
+    "valori": [
+     {
+      "id": "capanna_un_vano",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "contadino": 1.5,
+        "borghese": 0.2,
+        "patrizio": 0
+       },
+       "V-INS": {
+        "città": 0.2
+       }
+      }
+     },
+     {
+      "id": "un_piano",
+      "frequenza": 0.42,
+      "fonte": "misurato (E221, 23 case scansionate)"
+     },
+     {
+      "id": "un_piano_e_soppalco",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 2,
+        "campo": 1.5
+       }
+      },
+      "nota": "fienile o dormitorio sotto il tetto"
+     },
+     {
+      "id": "due_piani",
+      "frequenza": 0.18,
+      "fonte": "misurato (E221, 23 case scansionate)",
+      "sposta": {
+       "V-INS": {
+        "borgo": 2,
+        "città": 3,
+        "città_murata": 3
+       },
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 2.5
+       }
+      }
+     },
+     {
+      "id": "tre_piani_o_più",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 4,
+        "città_murata": 6,
+        "villaggio": 0.3,
+        "isolato": 0
+       }
+      },
+      "esclude_con": [
+       "muro=terra_cruda"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "verso_la_strada",
+    "principale": true,
+    "valori": [
+     {
+      "id": "gronda_sulla_strada",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "timpano_sulla_strada",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 1.8
+       },
+       "V-REG": {
+        "centro_europea": 1.5,
+        "nordica": 1.3,
+        "mediterranea": 0.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "accostamento",
+    "principale": false,
+    "valori": [
+     {
+      "id": "isolata",
+      "frequenza": 0.68,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 0.15,
+        "città_murata": 0.1
+       }
+      }
+     },
+     {
+      "id": "a_schiera",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0,
+        "casale": 0.2,
+        "borgo": 2.5,
+        "città": 4,
+        "città_murata": 5
+       }
+      }
+     },
+     {
+      "id": "addossata_a_un_muro",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "a un muro di cinta, a una roccia, a una chiesa"
+     },
+     {
+      "id": "su_un_pendio_con_piano_seminterrato",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "largo",
+    "campo": [
+     3.5,
+     10
+    ],
+    "moda": 5.5,
+    "unita": "m",
+    "fonte": "canonico (luce delle travi)"
+   },
+   {
+    "id": "lungo_su_largo",
+    "campo": [
+     1.0,
+     2.3
+    ],
+    "moda": 1.5,
+    "fonte": "misurato (E221, 23 case scansionate)",
+    "per_valore": {
+     "casa_lunga": {
+      "campo": [
+       2.0,
+       3.5
+      ],
+      "moda": 2.6
+     }
+    }
+   },
+   {
+    "id": "alto_piano",
+    "campo": [
+     2.1,
+     3.2
+    ],
+    "moda": 2.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "alto_gronda",
+    "campo": [
+     1.6,
+     9.0
+    ],
+    "moda": 2.6,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "capanna 1,6-2,2; una per piano in più +2,5-3"
+   },
+   {
+    "id": "sporto_piano_alto",
+    "campo": [
+     0.0,
+     0.6
+    ],
+    "moda": 0.0,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "solo graticcio a più piani"
+   },
+   {
+    "id": "superficie",
+    "campo": [
+     12,
+     250
+    ],
+    "moda": 40,
+    "unita": "m²",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "porte",
+    "principale": false,
+    "valori": [
+     {
+      "id": "una",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_opposte",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "corridoio passante della casa lunga"
+     },
+     {
+      "id": "tre_o_più",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 2
+       }
+      }
+     },
+     {
+      "id": "carraia_più_pedonale",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3,
+        "campo": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "finestre_per_lato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3
+       },
+       "V-EPO": {
+        "alto_medioevo": 2
+       }
+      }
+     },
+     {
+      "id": "una_o_due",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tre_quattro",
+      "frequenza": 0.28,
+      "fonte": "canonico"
+     },
+     {
+      "id": "molte_e_ai_piani",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3
+       },
+       "V-INS": {
+        "città": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "fuoco",
+    "principale": true,
+    "valori": [
+     {
+      "id": "focolare_centrale_foro_nel_tetto",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3,
+        "pieno_medioevo": 1.5,
+        "basso_medioevo": 0.6,
+        "primo_rinascimento": 0.2
+       },
+       "V-LUS": {
+        "misero": 2
+       }
+      }
+     },
+     {
+      "id": "un_camino",
+      "frequenza": 0.52,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_camini_o_più",
+      "frequenza": 0.13,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3,
+        "nobile": 4
+       },
+       "V-CLI": {
+        "freddo_umido": 1.5,
+        "polare": 2
+       }
+      }
+     },
+     {
+      "id": "forno_addossato",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "forno": 10
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "annessi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_laterale",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stalla_o_porcile",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3,
+        "campo": 2
+       },
+       "V-INS": {
+        "città": 0.4
+       }
+      }
+     },
+     {
+      "id": "loggia_o_portico",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3,
+        "iberica": 2
+       },
+       "V-LUS": {
+        "borghese": 1.5
+       }
+      }
+     },
+     {
+      "id": "scala_esterna",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2,
+        "francese": 1.5
+       }
+      }
+     },
+     {
+      "id": "ballatoio_di_legno",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 5
+       }
+      }
+     },
+     {
+      "id": "bottega_sulla_strada_con_banco",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "borgo": 4,
+        "città": 6
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme ammessi"
+   },
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "buche_pontaie",
+      "frequenza": 0.303,
+      "fonte": "canonico",
+      "nota": "fori delle impalcature nei muri di pietra"
+     },
+     {
+      "id": "travi_sporgenti",
+      "frequenza": 0.303,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sedile_in_pietra_accanto_alla_porta",
+      "frequenza": 0.121,
+      "fonte": "canonico"
+     },
+     {
+      "id": "anello_per_legare_le_bestie",
+      "frequenza": 0.182,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aperture_murate",
+      "frequenza": 0.091,
+      "fonte": "canonico",
+      "sposta": {
+       "V-RIP": {
+        "rattoppo": 2,
+        "parte_sostituita": 2,
+        "riuso": 4,
+        "materiale_di_spoglio": 4
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "su_muri_e_tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.347,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna_accatastata_al_muro",
+      "frequenza": 0.248,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 1.6,
+        "inverno": 1.8,
+        "estate": 0.7
+       }
+      }
+     },
+     {
+      "id": "attrezzi_appesi",
+      "frequenza": 0.119,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trecce_di_aglio_cipolle_pannocchie",
+      "frequenza": 0.059,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 3
+       }
+      }
+     },
+     {
+      "id": "panni_stesi",
+      "frequenza": 0.069,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 0,
+        "neve": 0
+       }
+      }
+     },
+     {
+      "id": "edera_o_rampicante",
+      "frequenza": 0.069,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_anni": 5,
+        "abbandonato_da_decenni": 8
+       }
+      }
+     },
+     {
+      "id": "vite_a_pergola",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 4,
+        "freddo_umido": 0.2,
+        "polare": 0
+       }
+      }
+     },
+     {
+      "id": "insegna_della_bottega",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 15,
+        "bottega_falegname": 15,
+        "forno": 15,
+        "cantina": 10
+       }
+      }
+     },
+     {
+      "id": "croce_o_segno_sopra_la_porta",
+      "frequenza": 0.02,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nido_sul_comignolo",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 3,
+        "slava": 4
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   },
+   {
+    "id": "stagione_e_meteo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve_sul_tetto",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 5,
+        "estate": 0
+       },
+       "V-CLI": {
+        "mediterraneo": 0.2,
+        "caldo_secco": 0
+       }
+      }
+     },
+     {
+      "id": "fumo_dal_camino",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 3
+       },
+       "V-ABB": {
+        "abbandonato_da_mesi": 0,
+        "abbandonato_da_anni": 0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vicino",
+    "principale": true,
+    "valori": [
+     {
+      "id": "orto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aia_o_cortile",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "recinto_bestie",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3
+       }
+      }
+     },
+     {
+      "id": "letamaio",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3,
+        "campo": 2
+       },
+       "V-INS": {
+        "città": 0.3
+       }
+      }
+     },
+     {
+      "id": "albero_accanto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pozzo",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "covone_o_pagliaio",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 2,
+        "autunno": 2
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme; legami di ricetta: casa+orto+recinzione"
+   },
+   {
+    "id": "recinto_della_casa",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vimini",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "staccionata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "siepe",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muretto",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muro_di_cinta",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 4,
+        "nobile": 6
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "muro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "terra_cruda",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:assente": 3
+       },
+       "V-CLI": {
+        "caldo_secco": 3
+       }
+      }
+     },
+     {
+      "id": "tronchi",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 5,
+        "slava": 5
+       },
+       "V-CLI": {
+        "montano": 3
+       }
+      }
+     },
+     {
+      "id": "pietra_non_a_corsi",
+      "frequenza": 0.3,
+      "fonte": "misurato (E2231)"
+     },
+     {
+      "id": "graticcio",
+      "frequenza": 0.24,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.8,
+        "britannica": 1.8,
+        "francese": 1.6,
+        "mediterranea": 0.2
+       },
+       "V-INS": {
+        "città": 1.8
+       }
+      }
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.15,
+      "fonte": "misurato (E2231)"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.08,
+      "fonte": "misurato (E2231)",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2
+       }
+      }
+     },
+     {
+      "id": "conci",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 4,
+        "nobile": 8
+       }
+      }
+     }
+    ],
+    "nota": "dettagli in muro.json"
+   },
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.36,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 4,
+        "nordica": 0
+       }
+      }
+     },
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 5
+       }
+      }
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "zolle_erbose",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 8
+       }
+      }
+     },
+     {
+      "id": "canna",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "dettagli in tetto.json"
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segno",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "marchio o simbolo inciso sull'architrave"
+     },
+     {
+      "id": "dipinto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "intaglio_delle_travi",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2,
+        "nordica": 2
+       }
+      }
+     },
+     {
+      "id": "stemma_o_iscrizione",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 5
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.pianta",
+  "forma_base.piani",
+  "forma_base.verso_la_strada",
+  "struttura.finestre_per_lato",
+  "struttura.fuoco",
+  "sopra_addosso.su_muri_e_tetto",
+  "attorno.vicino",
+  "materiali_finitura_decoro.muro",
+  "materiali_finitura_decoro.copertura"
+ ],
+ "coerenza": [
+  {
+   "id": "stesso_muro_tutt_attorno",
+   "parti": [
+    "muri"
+   ],
+   "regola": "stesso materiale salvo V-RIP",
+   "fonte": "canonico",
+   "nota": "zoccolo di pietra sotto il graticcio ammesso: è una parte, non un rattoppo"
+  },
+  {
+   "id": "copertura_unica",
+   "parti": [
+    "falde",
+    "annessi_coperti"
+   ],
+   "regola": "stesso valore",
+   "fonte": "canonico",
+   "nota": "una tettoia può avere copertura più povera della casa (scandole o tavole sotto paglia o coppi)"
+  },
+  {
+   "id": "aperture_gemelle",
+   "parti": [
+    "finestre dello stesso piano"
+   ],
+   "regola": "stesso tipo e stessa misura",
+   "fonte": "canonico",
+   "nota": "finestre del piano alto possono essere più piccole"
+  },
+  {
+   "id": "camino_e_tetto",
+   "parti": [
+    "fuoco",
+    "copertura"
+   ],
+   "regola": "se paglia o canna allora comignolo alto di pietra o niente camino (foro del fumo)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pianta_e_tetto",
+   "parti": [
+    "pianta",
+    "forma del tetto"
+   ],
+   "regola": "se tonda allora conico; se a_L allora capanna con ali incrociate o due capanne",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pendenza_e_copertura",
+   "parti": [
+    "tetto"
+   ],
+   "regola": "pendenza ≥ minimo della copertura (vincolo duro)",
+   "fonte": "misurato (E221-R04, 11/11)"
+  },
+  {
+   "id": "decoro_unico",
+   "parti": [
+    "porta",
+    "finestre",
+    "travi"
+   ],
+   "regola": "stesso stile di decoro",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "villaggio",
+   "casale",
+   "borgo",
+   "città",
+   "campagna"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "casa_lunga": {
+    "esclusi": [
+     "città",
+     "città_murata"
+    ]
+   },
+   "tre_piani_o_più": {
+    "esclusi": [
+     "isolato",
+     "casale"
+    ]
+   },
+   "capanna_un_vano": {
+    "esclusi": [
+     "città_murata"
+    ]
+   }
+  }
+ }
+}

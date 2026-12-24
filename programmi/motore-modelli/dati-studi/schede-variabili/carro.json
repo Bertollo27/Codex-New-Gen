@@ -1,0 +1,455 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "carro",
+ "nodo": "O31 su terra (cartella O31-carri)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione dal thread oggetti reali: misurato dove c'è lo studio, canonico o scritto dalle fonti, stima dove manca (LIM-X07)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere casa",
+ "fonti_generali": [
+  "Luttrell Psalter (ca. 1330): carri e carretti agricoli (canonico)",
+  "Met: pochissimi carri; vardo di Tarnów studiato (O31-carri, fallisce)",
+  "Oseberg (IX sec.): carro vichingo (canonico)"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "famiglia",
+    "principale": true,
+    "valori": [
+     {
+      "id": "carriola",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.3
+       }
+      }
+     },
+     {
+      "id": "carretto_a_due_ruote",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carro_a_quattro_ruote",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carro_a_sponde_per_fieno",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 4
+       }
+      }
+     },
+     {
+      "id": "slitta_o_treggia",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "polare": 6,
+        "montano": 4
+       }
+      }
+     },
+     {
+      "id": "carro_coperto_da_viaggio",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 5
+       }
+      }
+     },
+     {
+      "id": "carro_da_parata",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "principe": 20,
+        "re": 20
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "traino",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_mano",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asino_o_mulo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2
+       }
+      }
+     },
+     {
+      "id": "cavallo",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.3
+       }
+      }
+     },
+     {
+      "id": "buoi_a_giogo",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "carico",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vuoto",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "fieno_o_paglia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacchi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "botti",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "persone_o_masserizie",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "ruota_diametro",
+    "per_valore": {
+     "carretto_a_due_ruote": {
+      "campo": [
+       1.0,
+       1.5
+      ],
+      "moda": 1.25
+     },
+     "carro_a_quattro_ruote": {
+      "campo": [
+       0.7,
+       1.2
+      ],
+      "moda": 0.9
+     },
+     "carriola": {
+      "campo": [
+       0.3,
+       0.5
+      ],
+      "moda": 0.4
+     }
+    },
+    "unita": "m",
+    "fonte": "stima da iconografia (Luttrell Psalter)"
+   },
+   {
+    "id": "cassone_lungo",
+    "campo": [
+     1.2,
+     3.5
+    ],
+    "moda": 2.2,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "carreggiata",
+    "campo": [
+     1.1,
+     1.5
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "ruote",
+    "principale": true,
+    "valori": [
+     {
+      "id": "piene_a_tavole",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2
+       },
+       "V-LUS": {
+        "contadino": 1.5
+       }
+      }
+     },
+     {
+      "id": "a_raggi",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_raggi_cerchiate_di_ferro",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "primo_rinascimento": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sponde",
+    "valori": [
+     {
+      "id": "nessuna_pianale",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "graticcio_di_vimini",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavole",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rastrelliere_a_pioli",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "avantreno_sterzante",
+    "valori": [
+     {
+      "id": "no",
+      "frequenza": 0.6,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 1.5,
+        "primo_rinascimento": 0.5
+       }
+      }
+     },
+     {
+      "id": "sì",
+      "frequenza": 0.4,
+      "fonte": "scritto",
+      "esclude_con": [
+       "famiglia in (carriola, carretto_a_due_ruote)"
+      ]
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "copertura",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "telo_su_cerchi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassa_chiusa_dipinta",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "aia_o_cortile",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "strada",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "campo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mercato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rimessa",
+      "frequenza": 0.05,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "grezza",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dorata_scolpita",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "principe": 20
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.famiglia",
+  "forma_base.traino",
+  "forma_base.carico",
+  "struttura.ruote",
+  "attorno.posizione"
+ ],
+ "note_motore": [
+  "nessun carro agricolo studiato sul reale: servono scansioni o misure (LIM-O31-01)"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto",
+   "stalla",
+   "mercato"
+  ],
+  "esclusi": [
+   "camera",
+   "cucina",
+   "attorno_tavola_pasto",
+   "chiesa"
+  ],
+  "per_tipo": {
+   "carriola": {
+    "ammessi": [
+     "all_aperto",
+     "stalla",
+     "bottega",
+     "cantina"
+    ]
+   },
+   "carro_da_parata": {
+    "ammessi": [
+     "all_aperto"
+    ]
+   }
+  }
+ },
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)",
+ "coerenza": [
+  {
+   "id": "ruote_coppia",
+   "parti": [
+    "ruote"
+   ],
+   "regola": "stesso tipo e diametro per asse; anteriori ≤ posteriori nei carri a quattro ruote",
+   "fonte": "canonico"
+  },
+  {
+   "id": "traino_e_stanghe",
+   "parti": [
+    "traino",
+    "timone_o_stanghe"
+   ],
+   "regola": "se A allora B: buoi col timone e giogo, cavallo o asino con stanghe nei carretti",
+   "fonte": "canonico"
+  },
+  {
+   "id": "sponde_uguali",
+   "parti": [
+    "sponde"
+   ],
+   "regola": "stesso tipo sui due lati",
+   "fonte": "canonico"
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 #   PEZZO = muro | masso | pavimento (script a sé)  oppure  sedia | tavolo | ... (dalla catena: catena.py con la ricetta
 #   {"pezzo": PEZZO, "seme": s}; schede, lusso e stato estratti dal seme, come farebbe una storia senza preferenze).
 #   SCELTE='{"tipo":"sedia"}': schede fissate per tutto il set (come una ricetta); il seme varia il resto.
+#   STRATI='[{...}, ...]': scelte per esemplare (estrazione a strati per la prova di copertura), una per seme.
 #   TRIANGOLI=80000: tetto di triangoli per esemplare nel .glb del set (la maglia del pezzo resta intera in pezzi/NN/).
 #  -> CARTELLA/<pezzo>-set10.glb, CARTELLA/<pezzo>-set10.json (registro di ogni esemplare), CARTELLA/pezzi/<n>/
 import os, sys, json, subprocess
@@ -24,7 +25,7 @@ def etichetta(j):
         r3 = " · ".join(x for x in (t("gambe"), t("schienale")) if x)
         return [f"{ing[0]:.2f} × {ing[1]:.2f} × {ing[2]:.2f} m", r1, r2] + ([r3] if r3 else [])
     if PEZZO == "pavimento":
-        return [f"{j['ingombro_m'][0]:.2f} × {j['ingombro_m'][1]:.2f} m", f"assi larghe {m['asse_largo'] * 100:.0f} cm, lunghe ~{m['asse_lungo']:.1f} m", j["legno"]]
+        return [f"{j['ingombro_m'][0]:.2f} × {j['ingombro_m'][1]:.2f} m", f"{j.get('tipo', 'assi_di_legno').replace('_', ' ')} · posa {j.get('posa', 'a correre')}", j.get("materiale", j["legno"]) + (" · " + j["sopra"].replace("_", " ") if j.get("sopra") and j["sopra"] != "niente" else "")]
     if PEZZO == "muro":
         um = j["regole"]["segni"].get("umido_piede")
         return [f"{j['ingombro_m'][0]:.2f} × {j['ingombro_m'][2]:.2f} m, spessore {j['ingombro_m'][1]:.2f}",
@@ -38,13 +39,50 @@ for i in range(10):
     if os.environ.get("RIUSA") and os.path.exists(os.path.join(cart, PEZZO + ".json")):   # rifà solo la griglia
         r = subprocess.CompletedProcess([], 0, stdout="già fatto", stderr="")
     else:
+        sc_ = {**json.loads(os.environ.get("SCELTE", "{}") or "{}"), **(json.loads(os.environ.get("STRATI", "[]") or "[]") or [{}] * 10)[i]}
         cmd = [os.path.join(QUI, PEZZO + ".py"), str(seme), cart] if PEZZO in A_SE else \
-              [os.path.join(QUI, "catena.py"), json.dumps({"pezzo": PEZZO, "seme": seme, "scelte": json.loads(os.environ.get("SCELTE", "{}") or "{}")}), cart]
-        r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True)
+              [os.path.join(QUI, "catena.py"), json.dumps({"pezzo": PEZZO, "seme": seme, "scelte": sc_}), cart]
+        r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True, env={**os.environ, "SCHEDE": json.dumps(sc_)})
     if r.returncode: print(r.stdout[-2000:], r.stderr[-3000:]); sys.exit(1)
     j = json.load(open(os.path.join(cart, PEZZO + ".json"))); j["n"] = i + 1; REG.append(j)
     print(i + 1, r.stdout.strip().splitlines()[-1], flush=True)
 
+def copertura(REG):
+    """Prova di copertura (schede delle variabili): per ogni variabile principale i valori coperti, in quali esemplari,
+    e quelli non coperti col motivo. Regole: ogni valore con frequenza ≥10% almeno una volta, nessuno oltre 10×freq+2,
+    almeno 3 valori diversi. La mappa variabile → campo del registro sta in regole/<pezzo>.json, voce «variabili»."""
+    sys.path.insert(0, QUI); from regole import RICERCA, CARTELLA_REGOLE
+    conf = json.load(open(os.path.join(CARTELLA_REGOLE, PEZZO + ".json"), encoding="utf-8")).get("variabili")
+    if not conf: return None
+    sv = json.load(open(os.path.join(RICERCA, "schede-variabili", conf["scheda"] + ".json"), encoding="utf-8"))
+    norma = lambda v: str(v).replace(" ", "_")
+    def valore(j, campo):
+        """Valore di una variabile per un esemplare: campo del registro, valore fisso del motore, segno presente o no,
+        oppure classe di un numero (es. fratture, ingombro più lungo)."""
+        if isinstance(campo, str): return j["regole"].get("scelte", {}).get(campo)
+        if "fisso" in campo: return campo["fisso"]
+        if "segno" in campo: return campo["se"] if j["regole"].get("segni", {}).get(campo["segno"]) else campo["altrimenti"]
+        v = max(j["ingombro_m"]) if campo.get("ingombro_max") else j.get(campo.get("numero"))
+        return [c for soglia, c in campo["classi"] if v >= soglia][-1]
+    out = []
+    for chiave, campo in conf["campi"].items():
+        sez, vid = chiave.split(".", 1); var = next(v for v in sv["sezioni"][sez] if v["id"] == vid)
+        fatti = set(conf.get("fatti", {}).get(chiave, [])); valori = []
+        for x in var["valori"]:
+            dove = [j["n"] for j in REG if norma(valore(j, campo)) == x["id"]]
+            f = x.get("frequenza", 0.0)
+            if dove: stato = "troppi" if len(dove) > 10 * f + 2 else "coperto"
+            elif fatti and x["id"] not in fatti: stato = "non ancora nel motore"
+            elif f < 0.10: stato = "raro, non richiesto"
+            else: stato = "manca nel set"
+            valori.append({"id": x["id"], "frequenza": f, "esemplari": dove, "stato": stato})
+        diversi = sum(1 for v in valori if v["esemplari"])
+        ok = diversi >= 3 and all(v["stato"] not in ("troppi", "manca nel set") for v in valori)
+        out.append({"variabile": chiave, "titolo": vid.replace("_", " "), "valori": valori, "diversi": diversi, "passa": ok})
+    return out
+
+COP = copertura(REG)
+if COP: print("COPERTURA", [(c["variabile"], c["diversi"], "passa" if c["passa"] else "NO") for c in COP])
 import bpy
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 # passo della griglia dall'esemplare più grande
@@ -63,7 +101,13 @@ def scritta(testo, x, y, z, h, nome, dentro=None):
 for j in REG:
     i = j["n"] - 1; col, riga = i % 5, i // 5
     x, y = (col - 2) * W, riga * D
-    with bpy.data.libraries.load(os.path.join(OUT, "pezzi", f"{j['n']:02d}", PEZZO + ".blend")) as (src, dst): dst.objects = list(src.objects)
+    # copia locale prima di caricare: sulla cartella di rete il .blend appena scritto a volte non si apre subito
+    import shutil, tempfile, time
+    loc = os.path.join(tempfile.mkdtemp(), PEZZO + ".blend"); sorg = os.path.join(OUT, "pezzi", f"{j['n']:02d}", PEZZO + ".blend")
+    for _ in range(30):
+        try: shutil.copy(sorg, loc); break
+        except OSError: time.sleep(1)
+    with bpy.data.libraries.load(loc) as (src, dst): dst.objects = list(src.objects)
     e = bpy.data.objects.new(f"{j['n']:02d} · seme {j['seme']}", None); sc.collection.objects.link(e); e.location = (x, y, 0)
     mesh = [o for o in dst.objects if o is not None and o.type == "MESH"]
     tot = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in mesh)
@@ -98,6 +142,6 @@ t.data.materials.append(mg)
 glb = os.path.join(OUT, f"{PEZZO}-set10.glb")
 bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", export_apply=True, export_image_format="JPEG", export_jpeg_quality=85)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f"{PEZZO}-set10.blend"))
-json.dump({"pezzo": PEZZO, "semi": [S0, S0 + 9], "passo_griglia_m": [round(W, 2), round(D, 2)], "esemplari": REG},
+json.dump({"pezzo": PEZZO, "semi": [S0, S0 + 9], "passo_griglia_m": [round(W, 2), round(D, 2)], "copertura": COP, "esemplari": REG},
           open(os.path.join(OUT, f"{PEZZO}-set10.json"), "w"), indent=1, ensure_ascii=False)
 print("SET OK", glb, round(os.path.getsize(glb) / 1e6, 1), "MB")

@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia-d-onore",
+ "gruppo": "tipo",
+ "titolo": "Sedia d onore",
+ "si_applica": [
+  "sedia"
+ ],
+ "descrizione": "scheda d'uso solo per dire dove può stare; forma e misure dallo studio O1223",
+ "dove_puo_stare": {
+  "ammessi": [
+   "sala_di_rappresentanza",
+   "capotavola"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
+}

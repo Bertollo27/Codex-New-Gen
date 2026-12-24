@@ -1,3 +1,29 @@
-{"formato": "controllo/1", "titolo": "Soglie del controllo dei modelli (anello «controllo»)",
- "tocco_m": {"valore": 0.0035, "fonte": "di poco sopra la griglia di rifusione più grossa (2,8-3 mm): sotto questa distanza due superfici si toccano o si incastrano"},
- "staccate": {"valore": "avvisa", "fonte": "il master non è mai bloccato: il controllo scrive l'esito nel registro e lo stampa"}}
+{
+ "formato": "controllo/1",
+ "titolo": "Soglie del controllo dei modelli (anello «controllo»)",
+ "tocco_m": {
+  "valore": 0.0035,
+  "fonte": "di poco sopra la griglia di rifusione più grossa (2,8-3 mm): sotto questa distanza due superfici si toccano o si incastrano"
+ },
+ "staccate": {
+  "valore": "avvisa",
+  "fonte": "il master non è mai bloccato: il controllo scrive l'esito nel registro e lo stampa"
+ },
+ "coerenza": [
+  {
+   "id": "imbottitura_intera",
+   "parti": [
+    "schienale_imbottito",
+    "sedile_imbottito"
+   ],
+   "regola": "tutte o nessuna",
+   "fonte": "Nico 24/12: «o una cosa è imbottita o non lo è, non lo è a pezzi»; vale solo per i pezzi che hanno lo schienale"
+  }
+ ],
+ "compenetrazioni": {
+  "margine_m": 0.01,
+  "regola": "due mobili della scena non si compenetrano: fra sedute tutto l'ingombro, fra seduta e tavolo solo le parti sopra 0,62 m (il sedile entra sotto il piano)",
+  "esito": "la scena è «rifiutata» nel registro e la catena manda un evento «avviso» col nome dei pezzi",
+  "fonte": "difetto visto nel banco della scena il 24/12 (troni compenetrati a lusso 1)"
+ }
+}

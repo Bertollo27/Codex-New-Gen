@@ -71,5 +71,73 @@
   ],
   "materiale": "pietra",
   "nota": "struttura minima nel codice; tipo di pietra in regole/materiali/pietra-*.json, stato in regole/schede/stato/"
+ },
+ "variabili": {
+  "scheda": "masso",
+  "nota": "il motore fa il masso appoggiato, da 0,6 a 1,8 m; spigoloso se le fratture sono 10 o più",
+  "campi": {
+   "forma_base.giacitura": {
+    "fisso": "appoggiato"
+   },
+   "forma_base.forma": {
+    "numero": "K",
+    "classi": [
+     [
+      0,
+      "arrotondato"
+     ],
+     [
+      10,
+      "spigoloso"
+     ]
+    ]
+   },
+   "forma_base.taglia": {
+    "ingombro_max": true,
+    "classi": [
+     [
+      0,
+      "ciottolo_6_25cm"
+     ],
+     [
+      0.25,
+      "masso_piccolo_25_100cm"
+     ],
+     [
+      1.0,
+      "masso_1_4m"
+     ],
+     [
+      4.0,
+      "masso_grande_oltre_4m"
+     ]
+    ]
+   },
+   "sopra_addosso.copertura": {
+    "fisso": "nudo"
+   },
+   "attorno.al_piede": {
+    "fisso": "terra_nuda"
+   }
+  },
+  "fatti": {
+   "forma_base.giacitura": [
+    "appoggiato"
+   ],
+   "forma_base.forma": [
+    "arrotondato",
+    "spigoloso"
+   ],
+   "forma_base.taglia": [
+    "masso_piccolo_25_100cm",
+    "masso_1_4m"
+   ],
+   "sopra_addosso.copertura": [
+    "nudo"
+   ],
+   "attorno.al_piede": [
+    "terra_nuda"
+   ]
+  }
  }
 }

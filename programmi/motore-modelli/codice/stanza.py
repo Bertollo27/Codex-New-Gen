@@ -65,24 +65,23 @@ if rp.random() < 0.5: PORTA = (float(rp.uniform(X0 + 1.6, X1 - 0.5)), Y0)       
 else: PORTA = (X1, float(rp.uniform(Y0 + 0.5, Y1 - 1.4)))                         # muro destro
 # tavolo: misure lette dalle sue regole (stesso seme che userà tavolo.py)
 RT = RegoleSchede("tavolo", SEME * 10 + 1, scelte=json.loads(os.environ.get("SCHEDE", "{}") or "{}"))   # stesse schede della catena: col lusso il tavolo cambia misura
-TL = RT.misura("lungo"); TP = RT.misura("profondo")
+from tavolo_forma import dimensioni
+FORMA_T, TL, TP = dimensioni(RT)                     # stessa forma e misure che costruirà forme/tavolo.py (tondo, ovale, mezzaluna…)
+SCELTE_T = {g: RT.usate[g]["id"] for g in ("piano", "sostegno", "copertura", "apparecchiatura", "sedute") if g in RT.usate}
 dove = R.scelta("tavolo_al_muro", "disposizione"); sc_ = R.campo("tavolo_scosta_muro"); gi = math.radians(R.campo("tavolo_giro"))
 rt = R.caso("tavolo")
 if dove == "muro dietro":   TX, TY, TA = X0 + 0.15 + rt.uniform(0, 0.8) + TL / 2, Y1 - TP / 2 - sc_, gi
 elif dove == "muro sinistro": TX, TY, TA = X0 + TP / 2 + sc_, Y1 - 0.25 - rt.uniform(0, 0.7) - TL / 2, math.pi / 2 + gi
 else: TX, TY, TA = rt.uniform(-0.4, 0.3), rt.uniform(-0.1, 0.35), rt.choice([0, math.pi / 2]) + math.radians(rt.uniform(-15, 15))
 def in_tavolo(x, y): return ruota(x - TX, y - TY, -TA)                # coordinate locali del tavolo (davanti = -Y)
-# sedie: lungo il lato davanti del tavolo (dove ci si siede), scostate e girate di quanto dicono le regole
-nsed = R.scelta("sedie", "disposizione"); rs = R.caso("sedie"); SEDIE = []
-for k in range(nsed):
-    for _ in range(40):   # due sedie non si toccano: centri ad almeno 62 cm
-        xl = rs.uniform(-TL / 2 + 0.28, TL / 2 - 0.28)
-        fuori = R.dati["disposizione"]["sedia_fuori"]; fuori = rs.triangular(fuori["campo"][0], fuori["moda"], fuori["campo"][1])
-        giro = R.dati["disposizione"]["sedia_giro"]; giro = rs.triangular(giro["campo"][0], giro["moda"], giro["campo"][1])
-        yl = -TP / 2 - 0.12 - fuori
-        if all(math.hypot(xl - q[0], yl - q[1]) > 0.62 for q in SEDIE): break
-    else: break
-    SEDIE.append((xl, yl, fuori, giro))
+# sedute: gruppo attorno al tavolo (codice/disposizioni.py sedute_tavola, regole/sedute.json): funzione nel contesto,
+# poi posti e ingombro, poi lusso, poi seme. Composizione e posti dalla ricetta (SEDUTE='{"composizione":"panche","posti":4}').
+from disposizioni import sedute_tavola
+_sed = json.loads(os.environ.get("SEDUTE", "{}") or "{}")
+SEDUTE, COMPOSIZIONE = sedute_tavola(TL, TP, FORMA_T, dove != "libero", RT.lusso if RT.lusso is not None else 0.5, SEME * 10 + 2,
+                                     _sed.get("composizione"), _sed.get("posti"), RT.scheda("sedute"))
+SEDIE = [(q["xl"], q["yl"], q["fuori"], q["giro"]) for q in SEDUTE]
+if not SEDIE: SEDIE = [(0.0, -TP / 2 - 0.5, 0.4, 0.0)]       # nessuna seduta: il passaggio va comunque verso il davanti del tavolo
 # posto a tavola = prima sedia: il passaggio va dalla porta lì
 xl, yl = SEDIE[0][0], SEDIE[0][1]; dx, dy = ruota(xl, yl, TA); POSTO = (TX + dx, TY + dy)
 # lato verso il passaggio: dove sta la porta vista da ogni mobile
@@ -177,8 +176,8 @@ DIFETTI += [{"pezzo": "pavimento", "cosa": "fascia più chiara e liscia dalla po
 # SOLO_GUSCIO=1: muri e pavimento, niente mobili né render; stanza.blend + stanza.json con la disposizione già calcolata.
 # LUSSO (0-1) per ora non cambia muri e pavimento: la pianta a parità di seme resta uguale.
 if os.environ.get("SOLO_GUSCIO"):
-    def _posa_sedia(xl, yl, giro):
-        a = TA + math.pi + math.radians(giro); dx, dy = ruota(xl, yl, TA); x, y = TX + dx, TY + dy
+    def _posa_sedia(xl, yl, giro, ang=180):
+        a = TA + math.radians(ang + giro); dx, dy = ruota(xl, yl, TA); x, y = TX + dx, TY + dy
         px, py = ruota(PORTA[0] - x, PORTA[1] - y, -a)
         return {"posa": [round(x, 4), round(y, 4), round(math.degrees(a), 2)], "contesto": {"passaggio": "sinistra" if px > 0 else "destra"}}
     if os.environ.get("MOTORE_BANCO") == "1":
@@ -192,8 +191,13 @@ if os.environ.get("SOLO_GUSCIO"):
     else: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "stanza.blend"))
     json.dump({"seme": SEME, "cursori": R.cursori, "stanza": {"x": [X0, X1], "y": [Y0, Y1], "muro_alto": HM},
                "porta": [round(PORTA[0], 4), round(PORTA[1], 4)],
-               "tavolo": {"seme": SEME * 10 + 1, "posa": [round(TX, 4), round(TY, 4), round(math.degrees(TA), 2)], "contesto": CTX_T, "dove": dove},
-               "sedie": [dict(_posa_sedia(xl, yl, giro), seme=SEME * 10 + 2 + k) for k, (xl, yl, fuori, giro) in enumerate(SEDIE)],
+               "tavolo": {"seme": SEME * 10 + 1, "posa": [round(TX, 4), round(TY, 4), round(math.degrees(TA), 2)], "contesto": CTX_T, "dove": dove,
+                          "scelte": SCELTE_T},
+               "sedie": [dict(_posa_sedia(q["xl"], q["yl"], q["giro"], q["ang"]), seme=SEME * 10 + 2 + k, scelte=q.get("scelte", {}),
+                              misure=q.get("misure"), uso="attorno_tavola_pasto", lato=q.get("lato"), servizio=q.get("servizio"))
+                         for k, q in enumerate(SEDUTE)],
+               "sedute": {"composizione": COMPOSIZIONE, "posti": sum(q.get("posti", 1) for q in SEDUTE), "forma_tavolo": FORMA_T,
+                          "tavolo": {"lungo": round(TL, 3), "profondo": round(TP, 3)}},
                "posto": POSTO, "difetti_stanza": DIFETTI, "regole": R.registro},
               open(os.path.join(OUT, "stanza.json"), "w"), indent=1, ensure_ascii=False, default=float)
     print("GUSCIO OK"); sys.exit(0)

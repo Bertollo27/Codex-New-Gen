@@ -1,0 +1,559 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "letto",
+ "nodo": "O12221 mobili (cartella O1223-mobili) + O223 imbottiti",
+ "data": "2026-12-24",
+ "stato": "prima compilazione dal thread oggetti reali: misurato dove c'è lo studio, canonico o scritto dalle fonti, stima dove manca (LIM-X07)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere casa",
+ "fonti_generali": [
+  "Roberta Gilchrist (via medievalists.net, «medieval beds»): paglia e materassi arrotolati per i contadini, letti di legno per il ceto medio, baldacchini per l'élite (scritto)",
+  "contratto di Pistoia del 1488: letto, cassoni e lettuccio intarsiati per 25 fiorini (scritto)",
+  "Met: drappi e cortine da letto (misurato, poche misure)"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "famiglia",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia_a_terra",
+      "frequenza": 0.12,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 5,
+        "contadino": 2,
+        "borghese": 0
+       }
+      }
+     },
+     {
+      "id": "pagliericcio_arrotolabile",
+      "frequenza": 0.25,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "cassa_letto_a_tavole",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "letto_a_telaio_con_testata",
+      "frequenza": 0.2,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "letto_estraibile_carriola",
+      "frequenza": 0.05,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "nobile": 2
+       }
+      },
+      "nota": "sotto il letto grande, per servi o bambini"
+     },
+     {
+      "id": "letto_chiuso_ad_armadio",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 5,
+        "britannica": 2,
+        "mediterranea": 0.1
+       },
+       "V-CLI": {
+        "freddo_umido": 3
+       }
+      }
+     },
+     {
+      "id": "letto_a_baldacchino",
+      "frequenza": 0.08,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "principe": 8,
+        "re": 8
+       }
+      }
+     },
+     {
+      "id": "lettuccio_da_giorno",
+      "frequenza": 0.04,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "posti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "uno",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "due",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "famiglia_tre_e_più",
+      "frequenza": 0.2,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      },
+      "nota": "nelle case povere si dormiva in più nello stesso letto"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     1.8,
+     2.2
+    ],
+    "moda": 1.95,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "largo",
+    "per_valore": {
+     "uno": {
+      "campo": [
+       0.8,
+       1.1
+      ],
+      "moda": 0.95
+     },
+     "due": {
+      "campo": [
+       1.3,
+       1.8
+      ],
+      "moda": 1.5
+     }
+    },
+    "unita": "m",
+    "fonte": "stima; letti del Met con drappi larghi 1,4-2,0 m"
+   },
+   {
+    "id": "alto_piano",
+    "campo": [
+     0.0,
+     0.7
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "stima: i letti ricchi sono alti, si sale con uno sgabello"
+   },
+   {
+    "id": "alto_baldacchino",
+    "campo": [
+     2.0,
+     3.0
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "testata",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "semplice",
+      "frequenza": 0.35,
+      "fonte": "scritto"
+     },
+     {
+      "id": "pannellata_alta",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 3
+       }
+      }
+     },
+     {
+      "id": "intarsiata_con_stemma",
+      "frequenza": 0.05,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "fondo",
+    "valori": [
+     {
+      "id": "a_terra",
+      "frequenza": 0.3,
+      "fonte": "scritto"
+     },
+     {
+      "id": "corde_intrecciate",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "biancheria",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia_e_coperta_di_lana",
+      "frequenza": 0.35,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "materasso_di_lana_lenzuola",
+      "frequenza": 0.35,
+      "fonte": "scritto"
+     },
+     {
+      "id": "materasso_di_piuma_lenzuola_capezzale",
+      "frequenza": 0.2,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "nobile": 2
+       }
+      }
+     },
+     {
+      "id": "coltre_ricamata",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4,
+        "principe": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "cortine",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.65,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "una_tenda",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cortine_su_tre_lati",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       }
+      }
+     },
+     {
+      "id": "cielo_e_cortine_complete",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "principe": 8,
+        "re": 8
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "angolo_della_stanza_unica",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "camera_propria",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "nobile": 3
+       }
+      }
+     },
+     {
+      "id": "soppalco",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nicchia_o_armadio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicini",
+    "valori": [
+     {
+      "id": "cassa_ai_piedi",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sgabello_per_salire",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 3
+       }
+      }
+     },
+     {
+      "id": "vaso_da_notte",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "culla",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "abete_pino",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.25,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "tessuti",
+    "valori": [
+     {
+      "id": "lana_grezza",
+      "frequenza": 0.4,
+      "fonte": "scritto"
+     },
+     {
+      "id": "lino",
+      "frequenza": 0.35,
+      "fonte": "scritto"
+     },
+     {
+      "id": "seta_e_velluto",
+      "frequenza": 0.1,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5
+       }
+      }
+     },
+     {
+      "id": "pelli",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2,
+        "polare": 4
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.famiglia",
+  "forma_base.posti",
+  "sopra_addosso.biancheria",
+  "sopra_addosso.cortine",
+  "attorno.posizione"
+ ],
+ "note_motore": [
+  "letto assente nel motore: serve tutto; tessuti dal thread dei tessuti"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "camera"
+  ],
+  "esclusi": [
+   "attorno_tavola_pasto",
+   "bottega",
+   "cantina",
+   "chiesa",
+   "mercato"
+  ],
+  "per_tipo": {
+   "paglia_a_terra": {
+    "ammessi": [
+     "camera",
+     "stalla",
+     "cucina"
+    ],
+    "nota": "nella casa a stanza unica sta vicino al focolare"
+   },
+   "pagliericcio_arrotolabile": {
+    "ammessi": [
+     "camera",
+     "cucina",
+     "focolare",
+     "bottega"
+    ],
+    "nota": "si srotola la sera dove c'è posto"
+   },
+   "lettuccio_da_giorno": {
+    "ammessi": [
+     "camera",
+     "sala_di_rappresentanza"
+    ]
+   }
+  }
+ },
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)",
+ "coerenza": [
+  {
+   "id": "legno_unico",
+   "parti": [
+    "testata",
+    "sponde",
+    "colonne"
+   ],
+   "regola": "stesso materiale salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "baldacchino_e_cortine",
+   "parti": [
+    "colonne",
+    "cielo",
+    "cortine"
+   ],
+   "regola": "se A allora B: cortine complete solo con cielo o baldacchino",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tessili_coordinati",
+   "parti": [
+    "coltre",
+    "cortine",
+    "cielo"
+   ],
+   "regola": "stesso tessuto e colore nei letti da patrizio in su",
+   "fonte": "canonico"
+  },
+  {
+   "id": "biancheria_e_fondo",
+   "parti": [
+    "biancheria",
+    "fondo"
+   ],
+   "regola": "se A allora B: materasso di piuma solo su fondo a corde o assi",
+   "fonte": "canonico"
+  }
+ ]
+}

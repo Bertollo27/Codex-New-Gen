@@ -53,5 +53,14 @@
    "gambe.tornite": 1.0
   }
  },
- "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)",
+ "dove_puo_stare": {
+  "ammessi": [
+   "focolare",
+   "camera",
+   "sala"
+  ],
+  "esclusi": [],
+  "fonte": "Nico 24/12: sedia universale; poltrone e divani mai attorno alla tavola; le sedie imbottite a tavola vanno bene"
+ }
 }

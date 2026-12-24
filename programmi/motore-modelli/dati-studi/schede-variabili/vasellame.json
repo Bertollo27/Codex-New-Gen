@@ -1,0 +1,710 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "vasellame",
+ "nodo": "O1221 cavi (O12212 aperti) e O1215 con manico: brocche, ciotole, piatti, bicchieri, pentole",
+ "data": "2026-12-24",
+ "stato": "prima compilazione dal thread oggetti reali: misurato dove c'è lo studio, canonico o scritto dalle fonti, stima dove manca (LIM-X07)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere casa",
+ "fonti_generali": [
+  "Met: 1.300 pezzi di vasellame europeo fino al 1650 (stat in O1221-cavi/tipi/), molto sbilanciati verso il lusso (LIM-O1222-05)",
+  "Mary Rose (1545): legno, peltro, ceramica di bordo (canonico)",
+  "inventari domestici inglesi (Dyer; scritto)"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ciotola",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scodella_con_tesa",
+      "frequenza": 0.08,
+      "fonte": "misurato"
+     },
+     {
+      "id": "piatto_o_tagliere",
+      "frequenza": 0.14,
+      "fonte": "misurato"
+     },
+     {
+      "id": "brocca",
+      "frequenza": 0.14,
+      "fonte": "misurato"
+     },
+     {
+      "id": "boccale_con_coperchio",
+      "frequenza": 0.04,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "bicchiere_o_coppa",
+      "frequenza": 0.08,
+      "fonte": "misurato"
+     },
+     {
+      "id": "bottiglia_o_fiasca",
+      "frequenza": 0.05,
+      "fonte": "misurato"
+     },
+     {
+      "id": "pentola_tripode",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "forno": 2
+       }
+      }
+     },
+     {
+      "id": "paiolo_appeso",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "padella_con_manico",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     },
+     {
+      "id": "catino_o_bacile",
+      "frequenza": 0.04,
+      "fonte": "misurato"
+     },
+     {
+      "id": "orcio_da_dispensa",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "cantina": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "materiale_principale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "legno_tornito",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 1.8,
+        "borghese": 0.5,
+        "nobile": 0.1
+       }
+      }
+     },
+     {
+      "id": "terracotta_grezza",
+      "frequenza": 0.25,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 1.5
+       }
+      }
+     },
+     {
+      "id": "ceramica_invetriata",
+      "frequenza": 0.18,
+      "fonte": "misurato"
+     },
+     {
+      "id": "gres",
+      "frequenza": 0.04,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 3,
+        "britannica": 1.5,
+        "mediterranea": 0.1
+       }
+      }
+     },
+     {
+      "id": "peltro",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 3,
+        "patrizio": 2
+       }
+      }
+     },
+     {
+      "id": "ottone_bronzo",
+      "frequenza": 0.06,
+      "fonte": "misurato",
+      "sposta": {
+       "V-MES": {
+        "forno": 2
+       }
+      }
+     },
+     {
+      "id": "maiolica",
+      "frequenza": 0.03,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 5,
+        "iberica": 5,
+        "nordica": 0.2
+       },
+       "V-EPO": {
+        "pieno_medioevo": 0.1,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "vetro",
+      "frequenza": 0.03,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 3
+       }
+      }
+     },
+     {
+      "id": "argento",
+      "frequenza": 0.025,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 10,
+        "principe": 15,
+        "re": 15,
+        "contadino": 0,
+        "artigiano": 0
+       }
+      }
+     },
+     {
+      "id": "argento_dorato",
+      "frequenza": 0.005,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "principe": 20,
+        "re": 40,
+        "contadino": 0,
+        "artigiano": 0,
+        "borghese": 0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alta",
+    "per_valore": {
+     "brocca": {
+      "campo": [
+       0.12,
+       0.41
+      ],
+      "moda": 0.21
+     },
+     "bicchiere_o_coppa": {
+      "campo": [
+       0.06,
+       0.26
+      ],
+      "moda": 0.12
+     },
+     "bottiglia_o_fiasca": {
+      "campo": [
+       0.08,
+       0.28
+      ],
+      "moda": 0.13
+     },
+     "ciotola": {
+      "campo": [
+       0.04,
+       0.11
+      ],
+      "moda": 0.08
+     }
+    },
+    "unita": "m",
+    "fonte": "misurato (Met, per forma e materiale: O1221-cavi/tipi, O1215-cavi-con-manico/tipi)"
+   },
+   {
+    "id": "diametro",
+    "per_valore": {
+     "ciotola": {
+      "campo": [
+       0.13,
+       0.28
+      ],
+      "moda": 0.18
+     },
+     "piatto_o_tagliere": {
+      "campo": [
+       0.14,
+       0.47
+      ],
+      "moda": 0.3
+     }
+    },
+    "unita": "m",
+    "fonte": "misurato (Met)"
+   },
+   {
+    "id": "capacità",
+    "campo": [
+     0.1,
+     20
+    ],
+    "moda": 1.0,
+    "unita": "l",
+    "fonte": "stima per forma"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "manici",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.5,
+      "fonte": "misurato"
+     },
+     {
+      "id": "uno",
+      "frequenza": 0.35,
+      "fonte": "misurato"
+     },
+     {
+      "id": "due_anse",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     },
+     {
+      "id": "manico_ad_arco",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "paiolo"
+     }
+    ]
+   },
+   {
+    "id": "bocca",
+    "valori": [
+     {
+      "id": "tonda",
+      "frequenza": 0.6,
+      "fonte": "misurato"
+     },
+     {
+      "id": "beccuccio_pizzicato",
+      "frequenza": 0.25,
+      "fonte": "misurato"
+     },
+     {
+      "id": "beccuccio_a_cannello",
+      "frequenza": 0.05,
+      "fonte": "misurato"
+     },
+     {
+      "id": "trilobata",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "piede",
+    "valori": [
+     {
+      "id": "fondo_piatto",
+      "frequenza": 0.6,
+      "fonte": "misurato"
+     },
+     {
+      "id": "piede_ad_anello",
+      "frequenza": 0.2,
+      "fonte": "misurato"
+     },
+     {
+      "id": "tre_piedi",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "pentole sul fuoco"
+     },
+     {
+      "id": "piede_alto",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "coperchio",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.8,
+      "fonte": "stima"
+     },
+     {
+      "id": "a_cerniera",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "esclude_con": [
+       "materiale_principale=terracotta_grezza"
+      ]
+     },
+     {
+      "id": "appoggiato",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vuoto",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "acqua",
+      "frequenza": 0.12,
+      "fonte": "stima"
+     },
+     {
+      "id": "vino_o_birra",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     },
+     {
+      "id": "zuppa_o_porridge",
+      "frequenza": 0.12,
+      "fonte": "stima"
+     },
+     {
+      "id": "pane_frutta",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "fiori_o_altro",
+      "frequenza": 0.06,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "fuliggine_o_residui",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.7,
+      "fonte": "stima"
+     },
+     {
+      "id": "fuliggine_sul_fondo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "esclude_con": [
+       "forma!=pentola_tripode"
+      ],
+      "nota": "scala V-STA e V-USO separate"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sul_tavolo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sulla_mensola_o_credenza",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_fuoco_o_focolare",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appeso_al_muro",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_terra",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2
+       }
+      }
+     },
+     {
+      "id": "in_cesta",
+      "frequenza": 0.08,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "servizio",
+    "valori": [
+     {
+      "id": "pezzi_spaiati",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 2,
+        "nobile": 0.2
+       }
+      }
+     },
+     {
+      "id": "servizio_coordinato",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 3,
+        "principe": 5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "decoro",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.5,
+      "fonte": "misurato"
+     },
+     {
+      "id": "inciso_o_graffito",
+      "frequenza": 0.15,
+      "fonte": "misurato"
+     },
+     {
+      "id": "stampato_o_a_rotella",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     },
+     {
+      "id": "dipinto",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "sbalzato",
+      "frequenza": 0.07,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       }
+      }
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "colore_vetrina",
+    "valori": [
+     {
+      "id": "verde",
+      "frequenza": 0.4,
+      "fonte": "misurato"
+     },
+     {
+      "id": "giallo_bruno",
+      "frequenza": 0.35,
+      "fonte": "misurato"
+     },
+     {
+      "id": "bianco_smaltato",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "blu",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     }
+    ],
+    "esclude_con": [
+     "materiale_principale in (legno_tornito, terracotta_grezza, peltro, argento)"
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.forma",
+  "forma_base.materiale_principale",
+  "sopra_addosso.contenuto",
+  "attorno.posizione"
+ ],
+ "note_motore": [
+  "il vasellame povero (legno, terracotta) è quasi assente nei musei d'arte: frequenze da inventari e scavi, da misurare (LIM-O1222-05)",
+  "servono forme: pentola tripode, paiolo, padella, orcio, scodella con tesa"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "cucina",
+   "focolare",
+   "cantina",
+   "bottega",
+   "mercato",
+   "camera",
+   "sala_di_rappresentanza"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "pentola_tripode": {
+    "ammessi": [
+     "cucina",
+     "focolare",
+     "all_aperto"
+    ],
+    "esclusi": [
+     "sala_di_rappresentanza"
+    ]
+   },
+   "paiolo_appeso": {
+    "ammessi": [
+     "cucina",
+     "focolare",
+     "all_aperto"
+    ]
+   },
+   "orcio_da_dispensa": {
+    "ammessi": [
+     "cantina",
+     "cucina",
+     "bottega",
+     "mercato"
+    ],
+    "esclusi": [
+     "attorno_tavola_pasto"
+    ]
+   },
+   "catino_o_bacile": {
+    "ammessi": [
+     "camera",
+     "cucina",
+     "bottega",
+     "attorno_tavola_pasto"
+    ],
+    "nota": "a tavola per lavarsi le mani"
+   }
+  }
+ },
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)",
+ "coerenza": [
+  {
+   "id": "servizio",
+   "parti": [
+    "pezzi dello stesso servizio"
+   ],
+   "regola": "stesso materiale e stesso decoro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "vetrina_su_ceramica",
+   "parti": [
+    "colore_vetrina",
+    "materiale_principale"
+   ],
+   "regola": "se A allora B: vetrina solo su ceramica invetriata, gres o maiolica",
+   "fonte": "canonico"
+  },
+  {
+   "id": "coperchio_e_cerniera",
+   "parti": [
+    "coperchio",
+    "manico"
+   ],
+   "regola": "se A allora B: coperchio a cerniera solo su boccale in metallo o gres con manico",
+   "fonte": "canonico"
+  },
+  {
+   "id": "anse_simmetriche",
+   "parti": [
+    "anse"
+   ],
+   "regola": "stesso tipo, poste simmetriche; asimmetria solo di fattura",
+   "fonte": "canonico"
+  }
+ ]
+}

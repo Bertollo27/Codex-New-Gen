@@ -57,6 +57,38 @@
    "moda": 0.07,
    "unita": "m",
    "fonte": "misura d'uso"
+  },
+  "diametro_rotondo": {
+   "campo": [
+    0.6,
+    1.3
+   ],
+   "moda": 0.9,
+   "fonte": "scheda delle variabili del tavolo, diametro_lato per rotondo (stima)"
+  },
+  "diametro_quadrato": {
+   "campo": [
+    0.6,
+    1.2
+   ],
+   "moda": 0.85,
+   "fonte": "scheda delle variabili del tavolo, diametro_lato per quadrato (stima)"
+  },
+  "diametro_poligonale": {
+   "campo": [
+    0.9,
+    1.5
+   ],
+   "moda": 1.1,
+   "fonte": "scheda delle variabili del tavolo, diametro_lato per poligonale (stima)"
+  },
+  "lungo_piede_centrale_max": {
+   "campo": [
+    1.4,
+    1.4
+   ],
+   "moda": 1.4,
+   "fonte": "scheda delle variabili: piede_centrale esclude lungo>1,4"
   }
  },
  "struttura": {
@@ -155,10 +187,132 @@
    "livello",
    "materiale",
    "tessuto",
-   "gambe"
+   "gambe",
+   "piano",
+   "sostegno",
+   "copertura",
+   "apparecchiatura",
+   "oggetti_sopra",
+   "sedute"
   ],
   "materiale": "legno",
-  "nota": "Struttura minima del tavolo; il resto dalle schede comuni (stesse di sedia: livello, stato, materiale, gambe)."
+  "nota": "Struttura minima del tavolo; il resto dalle schede comuni (stesse di sedia: livello, stato, materiale, gambe).",
+  "tessuto_per": "tovaglia",
+  "pronti": {
+   "piano": [
+    "piano.rettangolare",
+    "piano.quadrato",
+    "piano.rotondo",
+    "piano.ovale",
+    "piano.poligonale",
+    "piano.a_mezzaluna_da_muro"
+   ],
+   "sostegno": [
+    "sostegno.gambe_fisse",
+    "sostegno.cavalletti",
+    "sostegno.piede_centrale",
+    "sostegno.a_X"
+   ],
+   "copertura": [
+    "copertura.nessuna",
+    "copertura.tela_grezza",
+    "copertura.tovaglia_intera_bianca",
+    "copertura.tovaglia_doppia_con_sovratovaglia",
+    "copertura.mezza_tovaglia_runner",
+    "copertura.striscia_sul_bordo",
+    "copertura.tovaglia_rigata_o_a_quadri",
+    "copertura.panno_o_tappeto_da_tavolo",
+    "copertura.tovaglia_sporca_o_strappata"
+   ],
+   "apparecchiatura": [
+    "apparecchiatura.vuota",
+    "apparecchiatura.lavoro_in_corso",
+    "apparecchiatura.pasto_quotidiano",
+    "apparecchiatura.convito_imbandito",
+    "apparecchiatura.avanzi_e_disordine",
+    "apparecchiatura.abbandonata"
+   ],
+   "oggetti_sopra": [
+    "oggetti_sopra.candela_o_candeliere",
+    "oggetti_sopra.brocca",
+    "oggetti_sopra.boccali_coppe",
+    "oggetti_sopra.scodelle_legno",
+    "oggetti_sopra.stoviglie_peltro",
+    "oggetti_sopra.ceramica_dipinta",
+    "oggetti_sopra.taglieri_o_fette_di_pane",
+    "oggetti_sopra.cesto_del_pane",
+    "oggetti_sopra.coltello",
+    "oggetti_sopra.saliera",
+    "oggetti_sopra.fruttiera"
+   ],
+   "sedute": [
+    "sedute.panche",
+    "sedute.sgabelli",
+    "sedute.sedie",
+    "sedute.misto",
+    "sedute.nessuna"
+   ],
+   "piano_assi": [
+    "piano_assi.piano_unico",
+    "piano_assi.2_assi",
+    "piano_assi.3_assi",
+    "piano_assi.4_6_assi"
+   ],
+   "giunzione_assi": [
+    "giunzione_assi.accostate_con_traverse_sotto",
+    "giunzione_assi.a_incastro"
+   ],
+   "traverse": [
+    "traverse.nessuna",
+    "traverse.basse_a_H",
+    "traverse.fascia_perimetrale",
+    "traverse.a_croce",
+    "traverse.ripiano_basso"
+   ],
+   "cassetti": [
+    "cassetti.nessuno",
+    "cassetti.uno",
+    "cassetti.due"
+   ],
+   "finitura": [
+    "finitura.grezza",
+    "finitura.piallata",
+    "finitura.oliata_o_cerata",
+    "finitura.dipinta",
+    "finitura.lucidata"
+   ],
+   "decoro": [
+    "decoro.nessuno",
+    "decoro.smussi_e_scanalature",
+    "decoro.intaglio_gotico",
+    "decoro.intarsio",
+    "decoro.ferramenta_decorativa",
+    "decoro.stemma",
+    "decoro.doratura"
+   ]
+  },
+  "nota_pronti": "valori che la forma sa già costruire; gli altri valori della scheda delle variabili restano fuori dall'estrazione e il controllo dello schema li elenca"
  },
- "parti": []
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/tavolo.json",
+  "gruppi": {
+   "piano": "forma_base.piano",
+   "sostegno": "forma_base.sostegno",
+   "copertura": "sopra_addosso.copertura",
+   "apparecchiatura": "sopra_addosso.apparecchiatura",
+   "oggetti_sopra": "sopra_addosso.oggetti_sopra",
+   "sedute": "attorno.sedute"
+  },
+  "insieme": [
+   "oggetti_sopra"
+  ],
+  "nota": "le variabili del tavolo vengono dalla scheda delle variabili dello studio (ricerca-reale/schede-variabili/tavolo.json): frequenze, «sposta» col lusso e col contesto, esclusioni",
+  "tutte": true,
+  "salta": [
+   "gambe",
+   "legno"
+  ],
+  "nota_tutte": "«tutte»: ogni variabile a valori della scheda entra nella catena (estratta con le sue frequenze e scale, fissabile dalla ricetta); «salta»: gambe e legno passano dalle schede d'uso e dai materiali"
+ }
 }

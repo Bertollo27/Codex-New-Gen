@@ -308,12 +308,12 @@
     "tipo.sedia",
     "tipo.sedia-tornita",
     "tipo.sedia-a-braccioli",
-    "tipo.poltrona",
-    "tipo.poltrona-imbottita",
-    "tipo.trono"
+    "tipo.trono",
+    "tipo.sedia-imbottita"
    ]
   },
-  "nota_pronti": "tipi che codice/forme/sedia.py sa costruire; gli altri tipi degli studi (ceppo, cassapanca, sedia a X, faldistorio, sedia d'onore…) aspettano la loro forma"
+  "nota_pronti": "poltrona e poltrona imbottita da riposo sono una classe a parte (Nico 24/12), non ancora costruita: fuori dai pronti",
+  "tessuto_per": "imbottitura"
  },
  "parti": [
   "schienale"

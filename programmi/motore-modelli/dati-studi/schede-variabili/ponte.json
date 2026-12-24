@@ -1,0 +1,483 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "ponte",
+ "nodo": "E222 sopra (ponti)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "torrente o fiume vicino al villaggio, basso medioevo, centro_europea, lusso del comune",
+ "fonti_generali": [
+  "studio E222 ponti (misurato, pochi esemplari)",
+  "ponti medievali conservati (canonico)",
+  "regole del villaggio: regole/ponte.json"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/ponte.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tronco_o_tavole_su_sponde",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 2,
+        "città": 0.2
+       }
+      }
+     },
+     {
+      "id": "passerella_su_cavalletti",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra_su_pile",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 4
+       }
+      },
+      "nota": "clapper bridge"
+     },
+     {
+      "id": "ad_arco_di_pietra",
+      "frequenza": 0.35,
+      "fonte": "misurato (E222: 2 scansioni + 3 archi rilevati, Garozzo 2024)"
+     },
+     {
+      "id": "di_legno_a_campate_su_pali",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "borgo": 2,
+        "città": 2
+       }
+      }
+     },
+     {
+      "id": "coperto",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 4
+       }
+      }
+     },
+     {
+      "id": "guado_con_pietre",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "arco",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_tutto_sesto",
+      "frequenza": 0.45,
+      "fonte": "misurato (freccia/luce 0,38-0,49)"
+     },
+     {
+      "id": "ribassato",
+      "frequenza": 0.3,
+      "fonte": "misurato (freccia/luce 0,16-0,17)"
+     },
+     {
+      "id": "a_sesto_acuto",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "basso_medioevo": 2,
+        "alto_medioevo": 0
+       }
+      }
+     },
+     {
+      "id": "irregolare",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo ponti ad arco"
+   },
+   {
+    "id": "profilo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "piano",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_schiena_d_asino",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "sale verso il centro sopra l'arco più alto"
+     },
+     {
+      "id": "spezzato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "campate",
+    "principale": false,
+    "valori": [
+     {
+      "id": "una",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tre",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "molte",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "luce_campata",
+    "campo": [
+     2,
+     25
+    ],
+    "moda": 8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "freccia_su_luce",
+    "campo": [
+     0.16,
+     0.5
+    ],
+    "fonte": "misurato (E222: 2 scansioni + 3 archi rilevati, Garozzo 2024)"
+   },
+   {
+    "id": "larghezza",
+    "campo": [
+     0.6,
+     6
+    ],
+    "moda": 2.5,
+    "unita": "m",
+    "fonte": "canonico (passerella 0,6-1,2; carrabile 2,5-4)"
+   },
+   {
+    "id": "pendenza_schiena",
+    "campo": [
+     0,
+     15
+    ],
+    "moda": 6,
+    "unita": "°",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "parti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "parapetto_di_pietra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "parapetto_di_legno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessun_parapetto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rostri_contro_la_corrente",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "sulle pile"
+     },
+     {
+      "id": "piazzole_sopra_i_rostri",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "edicola_o_cappella",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2
+       }
+      }
+     },
+     {
+      "id": "torre_o_porta",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città_murata": 8
+       }
+      }
+     },
+     {
+      "id": "rampe_d_accesso",
+      "frequenza": 0.03,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio_ed_edera",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba_fra_le_pietre",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segni_di_piena",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavole_rotte_o_mancanti",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "rotto": 5
+       }
+      }
+     },
+     {
+      "id": "croce_o_statua_del_santo",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 6
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "sotto_e_attorno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "torrente_sassoso",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fiume_lento",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fosso_asciutto",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "salici_e_canne",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mulino_vicino",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lavandaie_o_guado",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materiale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno_o_larice",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stemma_o_iscrizione",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "chiave_d_arco_scolpita",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinto",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.arco",
+  "forma_base.profilo",
+  "sopra_addosso.addosso",
+  "attorno.sotto_e_attorno"
+ ],
+ "coerenza": [
+  {
+   "id": "campate_gemelle",
+   "parti": [
+    "archi"
+   ],
+   "regola": "stesso tipo di arco; il centrale può essere più alto (schiena d'asino)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "materiale_unico",
+   "parti": [
+    "pile",
+    "archi",
+    "parapetto"
+   ],
+   "regola": "stesso materiale salvo parapetto di legno su ponte di pietra o V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "luce_e_tipo",
+   "parti": [
+    "luce",
+    "tipo"
+   ],
+   "regola": "se tronco o tavole allora luce ≤ 6 m; se lastre allora campate ≤ 3 m",
+   "fonte": "stima"
+  },
+  {
+   "id": "profilo_e_arco",
+   "parti": [
+    "profilo",
+    "arco"
+   ],
+   "regola": "se a_schiena_d_asino allora arco a tutto sesto o acuto",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "su torrente",
+   "su fiume",
+   "su fosso",
+   "su forra"
+  ],
+  "esclusi": [
+   "senza acqua o vuoto sotto"
+  ],
+  "per_tipo": {
+   "tronco_o_tavole_su_sponde": {
+    "esclusi": [
+     "fiume largo"
+    ]
+   },
+   "coperto": {
+    "ammessi_preferiti": [
+     "montagna",
+     "fiume largo"
+    ]
+   }
+  }
+ }
+}

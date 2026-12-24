@@ -1,0 +1,44 @@
+{
+ "formato": "materiale/1",
+ "id": "terracotta.mattone",
+ "gruppo": "materiale",
+ "famiglia": "terracotta",
+ "titolo": "Mattone",
+ "peso": 0.4,
+ "descrizione": "mattoni pieni, rosso bruno, cotture diverse",
+ "tinte": [
+  [
+   0.55,
+   0.29,
+   0.19
+  ],
+  [
+   0.5,
+   0.26,
+   0.18
+  ],
+  [
+   0.6,
+   0.33,
+   0.21
+  ],
+  [
+   0.45,
+   0.24,
+   0.17
+  ],
+  [
+   0.58,
+   0.36,
+   0.25
+  ]
+ ],
+ "malta": [
+  0.63,
+  0.59,
+  0.52
+ ],
+ "grana": 0.08,
+ "chiazze": 0.15,
+ "fonte": "colori indicativi a occhio (canonico), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora cotto, mattone, invetriato e terra battuta"
+}

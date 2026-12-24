@@ -1,0 +1,29 @@
+{
+ "formato": "materiale/1",
+ "id": "terra.battuta-bruna",
+ "gruppo": "materiale",
+ "famiglia": "terra",
+ "titolo": "Terra battuta bruna",
+ "peso": 0.6,
+ "descrizione": "argilla e terra pestate, bruno",
+ "tinte": [
+  [
+   0.42,
+   0.34,
+   0.25
+  ],
+  [
+   0.38,
+   0.31,
+   0.23
+  ],
+  [
+   0.46,
+   0.38,
+   0.28
+  ]
+ ],
+ "grana": 0.12,
+ "chiazze": 0.2,
+ "fonte": "colori indicativi a occhio (canonico), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora cotto, mattone, invetriato e terra battuta"
+}

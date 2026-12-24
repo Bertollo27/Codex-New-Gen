@@ -1,0 +1,509 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "pozzo",
+ "nodo": "E2232 segna (pozzi e fontane)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "studio E2232 pozzi (misurato)",
+  "iconografia e pozzi conservati (canonico)",
+  "regole del villaggio: regole/pozzo.json"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/pozzo.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pozzo_a_vera",
+      "frequenza": 0.45,
+      "fonte": "misurato (E2232 pozzi e fontane: 3 tipi, riconoscimento 3/4)"
+     },
+     {
+      "id": "pozzo_a_bilanciere",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "slava": 5,
+        "orientale": 4,
+        "centro_europea": 1.5
+       }
+      },
+      "nota": "lunga pertica a leva su un palo"
+     },
+     {
+      "id": "pozzo_con_argano_e_tettoia",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5
+       }
+      }
+     },
+     {
+      "id": "fontanella_a_calice",
+      "frequenza": 0.05,
+      "fonte": "misurato (E2232 pozzi e fontane: 3 tipi, riconoscimento 3/4)",
+      "sposta": {
+       "V-INS": {
+        "città": 4,
+        "villaggio": 0.3
+       }
+      }
+     },
+     {
+      "id": "fontana_a_vasca_con_cannella",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3
+       },
+       "V-INS": {
+        "borgo": 2
+       }
+      }
+     },
+     {
+      "id": "sorgente_con_lavatoio",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fontana_monumentale_con_statua",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 6,
+        "città_murata": 8,
+        "villaggio": 0.1
+       },
+       "V-LUS": {
+        "nobile": 4
+       }
+      },
+      "nota": "poche scansioni leggibili (LIM-E2232-08)"
+     }
+    ]
+   },
+   {
+    "id": "vera",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tonda",
+      "frequenza": 0.6,
+      "fonte": "misurato (E2232 pozzi e fontane: 3 tipi, riconoscimento 3/4)"
+     },
+     {
+      "id": "quadrata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "poligonale",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3
+       }
+      }
+     },
+     {
+      "id": "di_doghe_o_tronco_cavo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 4,
+        "slava": 4
+       }
+      }
+     }
+    ],
+    "nota": "solo pozzi"
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_esterno_vera",
+    "campo": [
+     1.0,
+     2.0
+    ],
+    "moda": 1.4,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_vera",
+    "campo": [
+     0.6,
+     1.1
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "canonico (all'anca)"
+   },
+   {
+    "id": "spessore_su_diametro",
+    "campo": [
+     0.15,
+     0.27
+    ],
+    "moda": 0.21,
+    "fonte": "misurato (E2232-R22, dubbio: 2 pozzi su 4)"
+   },
+   {
+    "id": "vasca_su_piede_fontanella",
+    "campo": [
+     1.1,
+     1.4
+    ],
+    "moda": 1.25,
+    "fonte": "misurato (E2232 pozzi e fontane: 3 tipi, riconoscimento 3/4)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carrucola_su_due_pali",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arco_di_ferro",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "tettoia_a_due_falde",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "copertura_a_cupola",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3
+       }
+      }
+     },
+     {
+      "id": "coperchio_di_tavole",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo pozzi a vera e con argano"
+   },
+   {
+    "id": "accessori",
+    "principale": false,
+    "valori": [
+     {
+      "id": "secchio_e_corda",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "catena",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mestolo",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abbeveratoio_di_pietra",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3
+       }
+      }
+     },
+     {
+      "id": "lavatoio",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gradino_attorno",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio_e_bagnato",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "felci_e_capelvenere",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "nelle fessure umide"
+     },
+     {
+      "id": "edicola_o_croce",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve_o_ghiaccio",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 6,
+        "estate": 0
+       }
+      }
+     },
+     {
+      "id": "secchio_rotto_o_corda_marcia",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_anni": 6
+       }
+      }
+     },
+     {
+      "id": "pietre_sbreccate",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "logoro": 3
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "selciato",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 3
+       }
+      }
+     },
+     {
+      "id": "erba",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "piazzetta",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "borgo": 2
+       }
+      }
+     },
+     {
+      "id": "albero_vicino",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materiale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     },
+     {
+      "id": "conci_squadrati",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legno",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segno_o_data",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5
+       }
+      }
+     },
+     {
+      "id": "maschera_sulla_cannella",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "nota": "solo fontane"
+     },
+     {
+      "id": "intaglio_della_tettoia",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.vera",
+  "struttura.sopra",
+  "sopra_addosso.addosso",
+  "attorno.attorno"
+ ],
+ "coerenza": [
+  {
+   "id": "vera_e_materiale",
+   "parti": [
+    "vera",
+    "gradino",
+    "abbeveratoio"
+   ],
+   "regola": "stessa pietra salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "sopra_e_tipo",
+   "parti": [
+    "tipo",
+    "sopra"
+   ],
+   "regola": "se bilanciere allora niente tettoia né carrucola; se fontana allora niente secchio a corda",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tettoia_e_tetti",
+   "parti": [
+    "tettoia del pozzo",
+    "tetti vicini"
+   ],
+   "regola": "copertura come le case vicine o più povera",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "piazza",
+   "aia",
+   "cortile",
+   "crocevia",
+   "chiostro"
+  ],
+  "esclusi": [
+   "dentro casa (salvo pozzo in cantina, raro)",
+   "campo aperto lontano dalle case"
+  ],
+  "per_tipo": {
+   "fontana_monumentale_con_statua": {
+    "ammessi_solo": [
+     "piazza di borgo o città"
+    ]
+   },
+   "sorgente_con_lavatoio": {
+    "ammessi_preferiti": [
+     "margine del villaggio",
+     "pendio"
+    ]
+   }
+  }
+ }
+}

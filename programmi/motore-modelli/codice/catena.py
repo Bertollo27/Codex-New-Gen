@@ -61,7 +61,7 @@ def componi(r, out):
     for f in r["figli"]:
         if f.get("guscio"):                       # stanza (muri e pavimento) dallo script del villaggio, senza mobili né foto
             k += 1; cart = os.path.join(out, "pezzi", f"{k:02d}-stanza")
-            e2 = dict(env, SOLO_GUSCIO="1", SCHEDE=json.dumps(comuni))
+            e2 = dict(env, SOLO_GUSCIO="1", SCHEDE=json.dumps(comuni), SEDUTE=json.dumps(r.get("sedute", {})))
             p = subprocess.run([sys.executable, os.path.join(QUI, f.get("script", "stanza.py")), str(seme), cart], capture_output=True, text=True, env=e2)
             if p.returncode: print(p.stdout[-1500:], p.stderr[-3000:]); raise SystemExit("stanza fallita")
             j = json.load(open(os.path.join(cart, "stanza.json"))); ctx["stanza"] = j
@@ -74,8 +74,10 @@ def componi(r, out):
             k += 1
             fr = carica(f["ricetta"]) if "ricetta" in f else {"pezzo": f["pezzo"]}
             fr["seme"] = int(posa.get("seme", seme * 1000 + k))
-            fr["scelte"] = {**comuni, **fr.get("scelte", {}), **f.get("scelte", {})}
-            fr["contesto"] = {**{k: v for k, v in ctx.items() if k in ("luogo",)}, **fr.get("contesto", {}), **posa.get("contesto", {})}
+            fr["scelte"] = {**comuni, **fr.get("scelte", {}), **posa.get("scelte", {}), **f.get("scelte", {})}   # servizio delle sedute dalla disposizione
+            if posa.get("misure"): fr["misure"] = {**fr.get("misure", {}), **posa["misure"]}                     # es. panca lunga quanto i posti
+            fr["contesto"] = {**{k: v for k, v in ctx.items() if k in ("luogo", "abbandono", "scale")}, **fr.get("contesto", {}), **posa.get("contesto", {})}
+            if posa.get("uso"): fr["contesto"]["uso"] = posa["uso"]
             if lusso is not None: fr["lusso"] = lusso
             fr["posa"] = posa["posa"]
             fr["cursori"] = {**cursori, **fr.get("cursori", {})}
@@ -108,9 +110,44 @@ def componi(r, out):
             "glb": f.get("glb"), "schede": {g: u["id"] for g, u in f["json"].get("regole", {}).get("schede", {}).get("usate", {}).items()} if f["pezzo"] != "stanza" else None,
             "parti": f["json"].get("regole", {}).get("schede", {}).get("parti") if f["pezzo"] != "stanza" else None,
             "passaggio": f["json"].get("passaggio"), "controllo": (f["json"].get("controllo") or {}).get("esito")} for f in figli]}
+    reg["controllo_scena"] = compenetrazioni(figli)
+    if reg["controllo_scena"]["esito"] != "ok": evento(evento="avviso", testo="pezzi compenetrati: " + "; ".join(reg["controllo_scena"]["coppie"]))
     pj = os.path.join(out, f"{nome}.json"); json.dump(reg, open(pj, "w"), indent=1, ensure_ascii=False)
     evento(evento="fine", json=os.path.abspath(pj), glb=None if banco else os.path.abspath(os.path.join(out, f"{nome}.glb")))
     return reg
+
+def _rettangolo(box, posa, margine):
+    x0, y0, x1, y1 = box[0] + margine, box[1] + margine, box[3] - margine, box[4] - margine
+    x, y, g = posa; c, s_ = math.cos(math.radians(g)), math.sin(math.radians(g))
+    return [(x + px * c - py * s_, y + px * s_ + py * c) for px, py in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+
+def _si_toccano(a, b):
+    """Due rettangoli orientati si sovrappongono (assi separatori)."""
+    for poly in (a, b):
+        for i in range(4):
+            (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % 4]; nx, ny = y2 - y1, x1 - x2
+            pa = [nx * px + ny * py for px, py in a]; pb = [nx * px + ny * py for px, py in b]
+            if max(pa) < min(pb) or max(pb) < min(pa): return False
+    return True
+
+def compenetrazioni(figli, margine=0.01):
+    """Controllo della scena: due mobili non si compenetrano. Fra sedute si confronta tutto l'ingombro; fra una seduta e
+    il tavolo solo le parti sopra i 62 cm (schienale, braccioli, fianchi), perché il sedile entra sotto il piano.
+    Regola in regole/controllo.json («compenetrazioni»). La stanza ha la sua disposizione e non entra qui."""
+    mob = [f for f in figli if f["pezzo"] != "stanza" and (f["json"].get("ingombro_locale") or {}).get("tutto")]
+    coppie = []
+    for i in range(len(mob)):
+        for j in range(i + 1, len(mob)):
+            a, b = mob[i], mob[j]
+            if "tavolo" in (a["pezzo"], b["pezzo"]):
+                t, s_ = (a, b) if a["pezzo"] == "tavolo" else (b, a)
+                bs = s_["json"]["ingombro_locale"].get("sopra_062")
+                if not bs: continue
+                ra, rb = _rettangolo(t["json"]["ingombro_locale"]["tutto"], t["posa"], margine), _rettangolo(bs, s_["posa"], margine)
+            else:
+                ra, rb = (_rettangolo(f["json"]["ingombro_locale"]["tutto"], f["posa"], margine) for f in (a, b))
+            if _si_toccano(ra, rb): coppie.append(f"{a['n']:02d}-{a['pezzo']} con {b['n']:02d}-{b['pezzo']}")
+    return {"esito": "ok" if not coppie else "rifiutata", "coppie": coppie, "controllati": len(mob)}
 
 def _monta(fg, out, banco=False):
     """Carica il figlio, lo mette al suo posto e ne esporta subito un glb già montato (coordinate della scena).

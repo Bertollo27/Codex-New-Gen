@@ -1,0 +1,669 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "muro",
+ "nodo": "E2231 muro",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "studio E2231 (misurato: corsi, scarpa)",
+  "Klosterformat (scritto)",
+  "Close studding (scritto)",
+  "iconografia e edifici conservati (canonico)"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/parete.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "terra_cruda",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:scarsa": 2,
+        "pietra:assente": 4
+       },
+       "V-CLI": {
+        "caldo_secco": 3
+       }
+      }
+     },
+     {
+      "id": "tronchi",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 5,
+        "slava": 5
+       },
+       "V-CLI": {
+        "montano": 3
+       },
+       "V-DIS": {
+        "legno:abbondante": 2
+       }
+      }
+     },
+     {
+      "id": "pietra_non_a_corsi",
+      "frequenza": 0.3,
+      "fonte": "misurato (E2231)",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 1.8,
+        "pietra:assente": 0
+       },
+       "V-LUS": {
+        "misero": 1.2
+       }
+      }
+     },
+     {
+      "id": "graticcio",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.8,
+        "britannica": 1.8,
+        "mediterranea": 0.2
+       },
+       "V-INS": {
+        "città": 1.8
+       },
+       "V-DIS": {
+        "legno:abbondante": 1.5
+       }
+      }
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.15,
+      "fonte": "misurato (E2231)",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5,
+        "patrizio": 2
+       }
+      }
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.1,
+      "fonte": "misurato (E2231)",
+      "sposta": {
+       "V-DIS": {
+        "argilla:abbondante": 3,
+        "pietra:abbondante": 0.5
+       },
+       "V-REG": {
+        "nordica": 2
+       }
+      }
+     },
+     {
+      "id": "conci_squadrati",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 6,
+        "principe": 8
+       },
+       "V-MES": {
+        "chiesa": 6,
+        "castello": 6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_vista",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intonaco_di_terra",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2
+       }
+      }
+     },
+     {
+      "id": "scialbo_di_calce",
+      "frequenza": 0.25,
+      "fonte": "scritto (ridato ogni anno)"
+     },
+     {
+      "id": "cantonali_squadrati",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "intonaco_dipinto",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 4
+       },
+       "V-MES": {
+        "chiesa": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "profilo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_piombo",
+      "frequenza": 0.6,
+      "fonte": "misurato (E2231: mattoni -1,4..2,5°)"
+     },
+     {
+      "id": "con_scarpa",
+      "frequenza": 0.3,
+      "fonte": "misurato (E2231: a secco 3-4°, sostegno 9-14°)"
+     },
+     {
+      "id": "fuori_piombo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "vecchio": 2,
+        "rotto": 4,
+        "in_rovina": 6
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "spessore",
+    "campo": [
+     0.15,
+     1.4
+    ],
+    "unita": "m",
+    "fonte": "canonico per tipo (muro.*)"
+   },
+   {
+    "id": "scarpa",
+    "campo": [
+     -1.4,
+     14
+    ],
+    "moda": 1,
+    "unita": "°",
+    "fonte": "misurato (E2231)"
+   },
+   {
+    "id": "regolarità_dei_corsi",
+    "campo": [
+     0.12,
+     0.77
+    ],
+    "fonte": "misurato (E2231: soglia corsi 0,122; mattoni 0,43-0,77)"
+   },
+   {
+    "id": "mattone",
+    "unita": "m",
+    "fonte": "scritto (Klosterformat 28-30 × 13-15 × 8,5-12,5 cm; sottile italiano 4,5-7 cm)"
+   },
+   {
+    "id": "passo_montanti_graticcio",
+    "campo": [
+     0.3,
+     1.5
+    ],
+    "moda": 0.9,
+    "unita": "m",
+    "fonte": "scritto (stecche fitte ≤ 60 cm)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "apparecchio",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pietrame_irregolare",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_filari",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_filari_alterni",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_spina_di_pesce",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 4,
+        "pieno_medioevo": 1.5,
+        "basso_medioevo": 0.3
+       }
+      }
+     },
+     {
+      "id": "mattoni_gotico",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni_a_fascia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni_inglese",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_maglia_quadra",
+      "frequenza": 0.03,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_stecche_fitte",
+      "frequenza": 0.01,
+      "fonte": "scritto"
+     },
+     {
+      "id": "graticcio_decorato",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "basso_medioevo": 1,
+        "primo_rinascimento": 3,
+        "pieno_medioevo": 0.1
+       }
+      }
+     }
+    ],
+    "nota": "vale solo col tipo giusto (quando in apparecchio/graticcio)"
+   },
+   {
+    "id": "parti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "zoccolo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cantonali",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contrafforti",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 6
+       }
+      }
+     },
+     {
+      "id": "cornice_di_gronda",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "buche_pontaie",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "catene_di_ferro",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "vecchio": 2
+       }
+      }
+     },
+     {
+      "id": "nicchia",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coronamento_di_pietre_a_coltello",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "solo muri liberi"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "superficie",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "umido_al_piede",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-AMB": {
+        "a_contatto_col_suolo": 2
+       }
+      }
+     },
+     {
+      "id": "muschio_e_licheni",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "intonaco_caduto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 3
+       },
+       "V-ABB": {
+        "abbandonato_da_anni": 4
+       }
+      }
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_anni": 5,
+        "abbandonato_da_decenni": 8
+       }
+      }
+     },
+     {
+      "id": "crepe",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "rotto": 5,
+        "in_rovina": 6
+       }
+      }
+     },
+     {
+      "id": "fuliggine",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rappezzi_e_pietre_di_spoglio",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-RIP": {
+        "riuso": 6,
+        "materiale_di_spoglio": 6
+       }
+      }
+     },
+     {
+      "id": "graffiti_e_segni",
+      "frequenza": 0.02,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "al_piede",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba_alta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fosso_o_cunetta",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna_o_attrezzi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aiuola",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materiale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "nota": "famiglie in regole/materiali/pietra-*"
+     },
+     {
+      "id": "mattone_rosso",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattone_giallo",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legno_di_quercia",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legno_di_abete",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segno",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinto",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intaglio",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stemma_o_iscrizione",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.finitura",
+  "struttura.apparecchio",
+  "sopra_addosso.superficie"
+ ],
+ "coerenza": [
+  {
+   "id": "stessa_cava",
+   "parti": [
+    "pietre"
+   ],
+   "regola": "stesso materiale salvo V-RIP",
+   "fonte": "Nico 24/12 (via thread metodo)",
+   "nota": "pietre di spoglio di altro colore o taglio solo con riparazioni o V-ETA alta (Nico, via thread metodo 24/12)"
+  },
+  {
+   "id": "apparecchio_unico",
+   "parti": [
+    "paramento"
+   ],
+   "regola": "stesso apparecchio su tutta la faccia",
+   "fonte": "canonico",
+   "nota": "cantonali e zoccolo possono essere più regolari del resto"
+  },
+  {
+   "id": "mattoni_dello_stesso_formato",
+   "parti": [
+    "mattoni"
+   ],
+   "regola": "stesso formato salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "graticcio_e_riempimento",
+   "parti": [
+    "travi",
+    "riempimento"
+   ],
+   "regola": "stesso stile per tutta la parete; travi dello stesso legno",
+   "fonte": "canonico"
+  },
+  {
+   "id": "scarpa_e_uso",
+   "parti": [
+    "profilo",
+    "uso"
+   ],
+   "regola": "se muro di sostegno allora scarpa 9-14°",
+   "fonte": "misurato (E2231)"
+  },
+  {
+   "id": "finitura_intera",
+   "parti": [
+    "intonaco"
+   ],
+   "regola": "se intonacato allora tutta la faccia, mancanze solo da V-STA, V-CUR o V-ABB",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "parete di casa",
+   "muro di cinta",
+   "muretto di campo",
+   "muro di sostegno",
+   "edifici speciali"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "terra_cruda": {
+    "esclusi": [
+     "in_acqua",
+     "muro di sostegno"
+    ]
+   },
+   "graticcio": {
+    "esclusi": [
+     "muro di sostegno",
+     "muro di cinta"
+    ]
+   }
+  }
+ }
+}

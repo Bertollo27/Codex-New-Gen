@@ -58,5 +58,20 @@
    "traverse.nessuna": -1.0
   }
  },
- "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)",
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "attorno_tavola_lavoro",
+   "scrittoio",
+   "focolare",
+   "camera",
+   "sala",
+   "bottega",
+   "cucina",
+   "all_aperto"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
 }

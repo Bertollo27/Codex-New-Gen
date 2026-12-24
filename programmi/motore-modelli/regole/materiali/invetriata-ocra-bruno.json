@@ -1,0 +1,42 @@
+{
+ "formato": "materiale/1",
+ "id": "invetriata.ocra-bruno",
+ "gruppo": "materiale",
+ "famiglia": "invetriata",
+ "titolo": "Piastrelle invetriate ocra e bruno",
+ "peso": 0.6,
+ "descrizione": "piastrelle a due colori, vetrina lucida",
+ "tinte": [
+  [
+   0.78,
+   0.58,
+   0.26
+  ],
+  [
+   0.74,
+   0.54,
+   0.24
+  ]
+ ],
+ "tinte_b": [
+  [
+   0.36,
+   0.15,
+   0.09
+  ],
+  [
+   0.32,
+   0.13,
+   0.08
+  ]
+ ],
+ "malta": [
+  0.6,
+  0.56,
+  0.5
+ ],
+ "grana": 0.03,
+ "chiazze": 0.06,
+ "lucido": true,
+ "fonte": "colori indicativi a occhio (canonico), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora cotto, mattone, invetriato e terra battuta"
+}

@@ -52,7 +52,15 @@ def esegui(S):
     for n in nomi: gruppi.setdefault(radice(n), []).append(n)
     blocchi = sorted(gruppi.values(), key=len, reverse=True)
     staccate = [n for g in blocchi[1:] for n in g]
-    esito = "ok" if not unioni and not staccate else "da rivedere"
+    # 3. coerenza fra parti dello stesso oggetto (regole/controllo.json «coerenza»): «tutte o nessuna»
+    regole_c = json.load(open(os.path.join(CARTELLA_REGOLE, "controllo.json"), encoding="utf-8")).get("coerenza", [])
+    incoerenze = []
+    for c in regole_c:
+        ci = [p for p in c["parti"] if any(n == p or n.startswith(p + "_") for n in V)]
+        if c.get("regola") == "tutte o nessuna" and ci and len(ci) < len(c["parti"]):
+            if c["id"] == "imbottitura_intera" and not any(n.startswith("montante") for n in V): continue   # niente schienale: non si applica
+            incoerenze.append({"regola": c["id"], "ci_sono": ci, "mancano": [p for p in c["parti"] if p not in ci]})
+    esito = "ok" if not unioni and not staccate and not incoerenze else "da rivedere"
     S.controllo = {"esito": esito, "soglia_tocco_mm": toll * 1000, "unioni_controllate": sum(len(a) for _, a in legno.UNIONI),
-                   "unioni_mancanti": unioni, "parti_staccate": staccate}
+                   "unioni_mancanti": unioni, "parti_staccate": staccate, "coerenza": incoerenze}
     if esito != "ok": print("CONTROLLO da rivedere:", json.dumps(S.controllo, ensure_ascii=False))

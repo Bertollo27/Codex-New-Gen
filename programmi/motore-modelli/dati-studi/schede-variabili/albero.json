@@ -1,0 +1,631 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "albero",
+ "nodo": "E111 albero",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "campagna attorno al villaggio, clima temperato, regione centro_europea, estate, nessuna scala di lusso (entità naturale)",
+ "fonti_generali": [
+  "studio E111 (misurato: piede, chioma, Leonardo)",
+  "selvicoltura e iconografia (canonico)",
+  "regole del villaggio: regole/albero.json"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/albero.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "specie",
+    "principale": true,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 0.3,
+        "freddo_umido": 1.5
+       }
+      }
+     },
+     {
+      "id": "tiglio",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 2,
+        "montano": 1.5
+       }
+      }
+     },
+     {
+      "id": "frassino",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "salice",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-AMB": {
+        "in_acqua": 5
+       }
+      },
+      "nota": "vicino all'acqua"
+     },
+     {
+      "id": "pioppo",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "betulla",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 4,
+        "slava": 3
+       },
+       "V-CLI": {
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "abete_o_pino",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 5,
+        "polare": 3,
+        "mediterraneo": 1.2
+       }
+      },
+      "nota": "conifere: chioma conica, scheda a sé da fare"
+     },
+     {
+      "id": "melo_pero_o_noce",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "villaggio": 1.5,
+        "casale": 2
+       },
+       "V-MES": {
+        "campo": 2
+       }
+      },
+      "nota": "alberi da frutto vicino alle case"
+     },
+     {
+      "id": "olivo",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 12,
+        "temperato": 0.1,
+        "freddo_umido": 0,
+        "polare": 0,
+        "montano": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "portamento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "di_bosco",
+      "frequenza": 0.3,
+      "fonte": "misurato (E111: piede su 16 tronchi, chioma su 15 alberi laser di Wytham)",
+      "nota": "chioma alta e stretta: base 0,34 H, larga 0,47 H"
+     },
+     {
+      "id": "isolato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "chioma bassa e larga"
+     },
+     {
+      "id": "di_margine",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "chioma sbilanciata verso il sole"
+     },
+     {
+      "id": "capitozzato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 2
+       }
+      },
+      "nota": "tagliato a testa per le pertiche"
+     },
+     {
+      "id": "ceduo_a_più_fusti",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "potato_da_frutto",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "morto_in_piedi",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_decenni": 3
+       }
+      }
+     },
+     {
+      "id": "caduto_o_ceppo",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "età",
+    "principale": true,
+    "valori": [
+     {
+      "id": "giovane",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "adulto",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vecchio",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "monumentale",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "il tiglio o la quercia del villaggio"
+     }
+    ]
+   },
+   {
+    "id": "stagione",
+    "principale": false,
+    "valori": [
+     {
+      "id": "estate_piena_chioma",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 10,
+        "inverno": 0
+       }
+      }
+     },
+     {
+      "id": "primavera_foglie_nuove_o_fiori",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "primavera": 10
+       }
+      }
+     },
+     {
+      "id": "autunno_foglie_colorate",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 10
+       }
+      }
+     },
+     {
+      "id": "inverno_spoglio",
+      "frequenza": 0.2,
+      "fonte": "misurato (Wytham, d'inverno)",
+      "sposta": {
+       "V-STG": {
+        "inverno": 10
+       }
+      }
+     }
+    ],
+    "nota": "le conifere e gli olivi restano verdi"
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza",
+    "campo": [
+     4,
+     30
+    ],
+    "moda": 17,
+    "unita": "m",
+    "fonte": "misurato (Wytham 17-25 m in bosco) + canonico per giovani e da frutto"
+   },
+   {
+    "id": "chioma_larga_su_H",
+    "campo": [
+     0.3,
+     0.73
+    ],
+    "moda": 0.47,
+    "fonte": "misurato (E111: piede su 16 tronchi, chioma su 15 alberi laser di Wytham)"
+   },
+   {
+    "id": "base_chioma_su_H",
+    "campo": [
+     0.15,
+     0.6
+    ],
+    "moda": 0.34,
+    "fonte": "misurato (E111: piede su 16 tronchi, chioma su 15 alberi laser di Wytham)"
+   },
+   {
+    "id": "allargamento_del_piede",
+    "campo": [
+     0.15,
+     1.7
+    ],
+    "moda": 0.5,
+    "fonte": "misurato (E111: piede su 16 tronchi, chioma su 15 alberi laser di Wytham)",
+    "nota": "forma fissa: a 0,5 D resta il 44%, a 1 D il 19%"
+   },
+   {
+    "id": "leonardo_prima_divisione",
+    "campo": [
+     0.67,
+     1.4
+    ],
+    "moda": 1.01,
+    "unita": "Σd²/d²",
+    "fonte": "misurato (E111, prova cieca 4/4)"
+   },
+   {
+    "id": "diametro_a_1_3m",
+    "campo": [
+     0.1,
+     2.0
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "radici_affioranti",
+      "frequenza": 0.312,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavità_nel_tronco",
+      "frequenza": 0.125,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ETA": {
+        "generazioni": 3,
+        "secoli": 3
+       }
+      }
+     },
+     {
+      "id": "ramo_spezzato",
+      "frequenza": 0.125,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronco_inclinato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronco_doppio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cicatrici_di_potatura",
+      "frequenza": 0.125,
+      "fonte": "canonico",
+      "nota": "solo capitozzati e potati"
+     },
+     {
+      "id": "contrafforti_alla_base",
+      "frequenza": 0.062,
+      "fonte": "canonico",
+      "nota": "solo monumentali"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_anni": 3
+       }
+      }
+     },
+     {
+      "id": "muschio_al_piede",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "vischio",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "nota": "su melo, pioppo, tiglio; mai su faggio"
+     },
+     {
+      "id": "funghi_a_mensola",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "nota": "su vecchi e morti"
+     },
+     {
+      "id": "altalena_o_corda",
+      "frequenza": 0.02,
+      "fonte": "canonico"
+     },
+     {
+      "id": "immagine_sacra_o_croce",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2
+       }
+      }
+     },
+     {
+      "id": "nido",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frutti",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 4,
+        "estate": 1.5,
+        "inverno": 0
+       }
+      },
+      "nota": "solo da frutto"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "al_piede",
+    "principale": true,
+    "valori": [
+     {
+      "id": "erba",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "foglie_cadute",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 4
+       }
+      }
+     },
+     {
+      "id": "radici_e_terra",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca_attorno_al_tronco",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "nota": "albero del villaggio"
+     },
+     {
+      "id": "altri_alberi",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "bosco: stesse specie diverse fra loro"
+     },
+     {
+      "id": "cespugli",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "corteccia",
+    "principale": false,
+    "valori": [
+     {
+      "id": "liscia",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "faggio, giovani"
+     },
+     {
+      "id": "a_solchi",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "quercia, castagno, vecchi"
+     },
+     {
+      "id": "a_placche",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "pino, platano"
+     },
+     {
+      "id": "a_strisce_bianche",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "betulla"
+     },
+     {
+      "id": "ruvida_a_scaglie",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "legata alla specie e all'età"
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.specie",
+  "forma_base.portamento",
+  "forma_base.età",
+  "sopra_addosso.addosso",
+  "attorno.al_piede"
+ ],
+ "coerenza": [
+  {
+   "id": "specie_unica",
+   "parti": [
+    "tronco",
+    "corteccia",
+    "foglie",
+    "frutti"
+   ],
+   "regola": "stesso valore (tutto dalla specie)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stagione_unica",
+   "parti": [
+    "chioma",
+    "suolo sotto"
+   ],
+   "regola": "stessa stagione per tutti gli alberi della scena",
+   "fonte": "canonico"
+  },
+  {
+   "id": "portamento_e_contesto",
+   "parti": [
+    "portamento",
+    "attorno"
+   ],
+   "regola": "se di_bosco allora altri alberi vicini; se isolato allora spazio libero attorno",
+   "fonte": "canonico"
+  },
+  {
+   "id": "leonardo",
+   "parti": [
+    "tronco",
+    "rami"
+   ],
+   "regola": "somma delle sezioni dei rami ≈ sezione del tronco sotto (0,67-1,40)",
+   "fonte": "misurato (E111)"
+  },
+  {
+   "id": "bosco_coerente",
+   "parti": [
+    "alberi del bosco"
+   ],
+   "regola": "stessa famiglia di specie, sagome diverse",
+   "fonte": "Nico 24/12 (bosco di conifere tutte conifere ma diverse)"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bosco",
+   "campagna",
+   "margine dei campi",
+   "piazza del villaggio",
+   "orto",
+   "riva"
+  ],
+  "esclusi": [
+   "strada lastricata (in mezzo)",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "olivo": {
+    "esclusi_clima": [
+     "freddo_umido",
+     "polare",
+     "montano"
+    ]
+   },
+   "salice": {
+    "ammessi_preferiti": [
+     "riva",
+     "fosso"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,659 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "pavimento",
+ "nodo": "E (suolo) · interni",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "interno di casa di villaggio, basso medioevo, centro_europea, lusso artigiano",
+ "fonti_generali": [
+  "iconografia, case e palazzi conservati, scavi (canonico)",
+  "Nico 24/12: le assi possono avere disposizioni diverse, es. a spina di pesce"
+ ],
+ "pezzo_motore": "libreria-regole: pavimento (script curato dal thread del villaggio)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "materiale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "contadino": 2,
+        "borghese": 0.3,
+        "patrizio": 0.05
+       }
+      }
+     },
+     {
+      "id": "assi_di_legno",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2,
+        "centro_europea": 1.5,
+        "mediterranea": 0.5
+       },
+       "V-DIS": {
+        "legno:abbondante": 1.5
+       }
+      }
+     },
+     {
+      "id": "cotto_o_pianelle",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3,
+        "francese": 1.5
+       },
+       "V-DIS": {
+        "argilla:abbondante": 2
+       }
+      }
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2
+       },
+       "V-MES": {
+        "cantina": 2,
+        "chiesa": 3
+       }
+      }
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "argilla:abbondante": 3
+       }
+      }
+     },
+     {
+      "id": "ciottoli",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 4
+       }
+      }
+     },
+     {
+      "id": "piastrelle_decorate",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 4,
+        "nobile": 8,
+        "principe": 10
+       },
+       "V-MES": {
+        "chiesa": 4
+       }
+      },
+      "nota": "piastrelle invetriate a due colori, tipo «encaustic»"
+     },
+     {
+      "id": "parquet_a_disegno",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "principe": 10,
+        "re": 10
+       },
+       "V-EPO": {
+        "primo_rinascimento": 4,
+        "pieno_medioevo": 0.2,
+        "alto_medioevo": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "disposizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "libera",
+      "frequenza": 0.284,
+      "fonte": "canonico",
+      "nota": "terra battuta: nessun disegno"
+     },
+     {
+      "id": "a_correre",
+      "frequenza": 0.209,
+      "fonte": "canonico",
+      "nota": "assi o file lunghe parallele"
+     },
+     {
+      "id": "sfalsata",
+      "frequenza": 0.19,
+      "fonte": "canonico",
+      "nota": "giunti a metà"
+     },
+     {
+      "id": "a_spina_di_pesce",
+      "frequenza": 0.066,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3,
+        "nobile": 3
+       }
+      },
+      "nota": "Nico 24/12; assi, mattoni, cotto"
+     },
+     {
+      "id": "a_spina_ungherese",
+      "frequenza": 0.019,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       },
+       "V-EPO": {
+        "primo_rinascimento": 4
+       }
+      },
+      "nota": "spina a punta tagliata a 45°"
+     },
+     {
+      "id": "a_quadri_diagonale",
+      "frequenza": 0.076,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5
+       }
+      },
+      "nota": "piastrelle o lastre ruotate di 45°"
+     },
+     {
+      "id": "a_scacchiera_due_colori",
+      "frequenza": 0.038,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 4
+       },
+       "V-MES": {
+        "chiesa": 3
+       }
+      }
+     },
+     {
+      "id": "a_cassettoni_o_riquadri",
+      "frequenza": 0.028,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "principe": 8
+       }
+      },
+      "nota": "riquadri con fasce di bordo"
+     },
+     {
+      "id": "a_quadrotti",
+      "frequenza": 0.047,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.8,
+        "patrizio": 2.5,
+        "nobile": 2,
+        "misero": 0,
+        "contadino": 0.3
+       },
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "primo_rinascimento": 2
+       }
+      },
+      "nota": "intreccio a cesta (basket weave): quadrati di 4-6 assi o 2-3 mattoni col verso alternato a scacchiera"
+     },
+     {
+      "id": "a_corsi_irregolari",
+      "frequenza": 0.038,
+      "fonte": "canonico",
+      "nota": "lastre di pietra di misure diverse"
+     },
+     {
+      "id": "a_disegni_e_bordure",
+      "frequenza": 0.005,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "principe": 1,
+        "re": 1
+       }
+      },
+      "nota": "frequenza minima: rosoni, labirinti (chiese)"
+     }
+    ],
+    "nota": "separata dal materiale: vale per assi, parquet, cotto, mattoni, pietra, piastrelle; con terra battuta solo «libera»"
+   },
+   {
+    "id": "verso",
+    "principale": false,
+    "valori": [
+     {
+      "id": "lungo_la_stanza",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "di_traverso",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_diagonale",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "asse_larghezza",
+    "campo": [
+     0.15,
+     0.45
+    ],
+    "moda": 0.25,
+    "unita": "m",
+    "fonte": "canonico (assi medievali larghe, spesso diverse fra loro)"
+   },
+   {
+    "id": "asse_lunghezza",
+    "campo": [
+     1.5,
+     6
+    ],
+    "moda": 3,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pianella",
+    "campo": [
+     0.12,
+     0.3
+    ],
+    "moda": 0.2,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "lastra",
+    "campo": [
+     0.3,
+     0.9
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "giunto",
+    "campo": [
+     0.002,
+     0.02
+    ],
+    "moda": 0.006,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "soglia_di_pietra",
+      "frequenza": 0.429,
+      "fonte": "canonico"
+     },
+     {
+      "id": "focolare_a_terra_lastricato",
+      "frequenza": 0.214,
+      "fonte": "canonico",
+      "nota": "riquadro di pietra o cotto attorno al fuoco"
+     },
+     {
+      "id": "botola_della_cantina",
+      "frequenza": 0.114,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gradino_fra_stanze",
+      "frequenza": 0.114,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canaletta_di_scolo",
+      "frequenza": 0.071,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 6,
+        "bottega_macellaio": 5,
+        "conceria": 5
+       }
+      }
+     },
+     {
+      "id": "bordura_lungo_i_muri",
+      "frequenza": 0.057,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "giunchi_o_paglia_sparsi",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 1.5,
+        "nobile": 1
+       },
+       "V-EPO": {
+        "primo_rinascimento": 0.4
+       }
+      },
+      "nota": "giunchi profumati sparsi sul pavimento"
+     },
+     {
+      "id": "stuoia_intrecciata",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tappeto",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 4,
+        "nobile": 8
+       }
+      }
+     },
+     {
+      "id": "pelle_di_animale",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "macchie_e_cenere",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 3
+       }
+      }
+     },
+     {
+      "id": "segatura_o_trucioli",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 15
+       }
+      }
+     },
+     {
+      "id": "fango_portato_dentro",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 3
+       }
+      }
+     },
+     {
+      "id": "polvere_e_detriti",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_anni": 8
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "muri",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "ingombro della stanza"
+     },
+     {
+      "id": "focolare",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scala",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "grezzo",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "consumato_lucido_nei_passaggi",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-USO": {
+        "pesante": 2,
+        "brutale": 2.5
+       }
+      }
+     },
+     {
+      "id": "oliato_o_cerato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2
+       },
+       "V-CUR": {
+        "curato": 3
+       }
+      }
+     },
+     {
+      "id": "invetriato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "solo piastrelle"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 4
+       }
+      }
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo assi e parquet"
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.materiale",
+  "forma_base.disposizione",
+  "sopra_addosso.sopra"
+ ],
+ "coerenza": [
+  {
+   "id": "disposizione_e_materiale",
+   "parti": [
+    "materiale",
+    "disposizione"
+   ],
+   "regola": "se terra battuta allora libera; spina, quadrotti, scacchiera e cassettoni solo con pezzi tagliati (assi, cotto, mattoni, piastrelle, lastre squadrate)",
+   "fonte": "Nico 24/12 (via coordinatore)"
+  },
+  {
+   "id": "stessa_disposizione_per_stanza",
+   "parti": [
+    "pavimento della stanza"
+   ],
+   "regola": "stessa disposizione e stesso verso in tutta la stanza; soglie, focolare e bordure sono parti a sé",
+   "fonte": "canonico"
+  },
+  {
+   "id": "assi_dello_stesso_legno",
+   "parti": [
+    "assi"
+   ],
+   "regola": "stesso materiale salvo V-RIP (assi sostituite più chiare o di altro legno)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pavimento_e_piano",
+   "parti": [
+    "materiale",
+    "piano"
+   ],
+   "regola": "ai piani alti solo assi o parquet (o cotto su assi), mai terra battuta né lastre pesanti",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "camera",
+   "sala_di_rappresentanza",
+   "cucina",
+   "bottega",
+   "cantina",
+   "stalla",
+   "chiesa",
+   "focolare"
+  ],
+  "esclusi": [
+   "all_aperto"
+  ],
+  "per_tipo": {
+   "terra_battuta": {
+    "esclusi": [
+     "piani alti",
+     "sala_di_rappresentanza"
+    ]
+   },
+   "parquet_a_disegno": {
+    "esclusi": [
+     "stalla",
+     "cantina",
+     "bottega",
+     "cucina"
+    ]
+   },
+   "piastrelle_decorate": {
+    "esclusi": [
+     "stalla"
+    ]
+   }
+  }
+ }
+}

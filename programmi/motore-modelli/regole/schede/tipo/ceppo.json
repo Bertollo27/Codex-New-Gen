@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.ceppo",
+ "gruppo": "tipo",
+ "titolo": "Ceppo",
+ "si_applica": [
+  "sedia"
+ ],
+ "descrizione": "scheda d'uso solo per dire dove può stare; forma e misure dallo studio O1223",
+ "dove_puo_stare": {
+  "ammessi": [
+   "focolare",
+   "bottega",
+   "cucina",
+   "all_aperto",
+   "attorno_tavola_lavoro"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
+}

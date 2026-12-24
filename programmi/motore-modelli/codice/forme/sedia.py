@@ -26,8 +26,12 @@ for _k in ("profondo_sedile", "profonda"):
 if not SCHIENALE_SI: ZS_ = H_ if _alta_dal_tipo else ZS_
 if not SCHIENALE_SI: inc_su = 0.0
 nA_ = R.scelta("assi_sedile"); SCHIENALE = nome_("schienale"); nS_ = R.scelta("stecche")
-if R.parte("imbottitura"): SCHIENALE = "imbottito"                        # lo schienale imbottito sostituisce stecche e tavole
-CUSCINO = R.parte("cuscino"); TC = (0.05 + 0.04 * (R.lusso if R.lusso is not None else 0.7)) if CUSCINO else 0.0   # spessore del cuscino (misura d'uso)
+# Imbottitura tutta o niente (Nico 24/12: «o una cosa è imbottita o non lo è, non lo è a pezzi»): schienale imbottito
+# (dalla parte o dalla scheda dello schienale) vuol dire anche sedile imbottito, e viceversa. Il cuscino appoggiato è un accessorio.
+IMBOTTITA = R.parte("imbottitura") or SCHIENALE == "imbottito"
+if IMBOTTITA and SCHIENALE_SI: SCHIENALE = "imbottito"                      # lo schienale imbottito sostituisce stecche e tavole
+CUSCINO = R.parte("cuscino") or IMBOTTITA
+TC = (0.05 + 0.04 * (R.lusso if R.lusso is not None else 0.7)) if CUSCINO else 0.0   # spessore del cuscino o del sedile imbottito (misura d'uso)
 INTAGLIO = R.scelta("intaglio")
 GAMBE = nome_("gambe"); CRESTA = nome_("cresta"); TRAVERSE = nome_("traverse").replace("ad H", "ad H")
 INC_GIU = R.misura("inclina_giu")          # la scheda delle gambe a sciabola la moltiplica
@@ -504,9 +508,10 @@ if CUSCINO:
         return mescola(c, bordo, legno.TES["scuro"], 0.8)
     def posa_c(P, yc=yc):
         P[:, 1] += yc; P[:, 2] += ZS - 0.002; return P
-    pezzo("cuscino", bmc, 0.004, 2, locale=loc_c, extra=ext_c, posa=posa_c, spigoli=0.0, smusso=0.016, materia="tessuto")
-    unisci("cuscino", "sedile_asse_*")
-    difetto("cuscino", f"cuscino in {R.usate.get('tessuto', {}).get('titolo', 'tessuto')}, conca di {CONCA * 1000:.0f} mm al centro", "ci si siede sempre lì")
+    NOME_C = "sedile_imbottito" if IMBOTTITA else "cuscino"
+    pezzo(NOME_C, bmc, 0.004, 2, locale=loc_c, extra=ext_c, posa=posa_c, spigoli=0.0, smusso=0.016, materia="tessuto")
+    unisci(NOME_C, "sedile_asse_*")
+    difetto(NOME_C, f"{'sedile imbottito' if IMBOTTITA else 'cuscino'} in {R.usate.get('tessuto', {}).get('titolo', 'tessuto')}, conca di {CONCA * 1000:.0f} mm al centro", "ci si siede sempre lì")
 
 # ---- fianchi (orecchioni) imbottiti in cima allo schienale, ai due lati
 if R.parte("fianchi") and SCHIENALE_SI:

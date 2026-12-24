@@ -43,3 +43,11 @@ Attrezzi di studio che funzionano solo nella cartella del progetto (leggono gli 
 ## Modalità banco
 
 Con `"banco": true` nella ricetta (o la variabile `MOTORE_BANCO=1`) una ricetta composta scrive solo i glb dei pezzi, già al loro posto nella scena: niente .blend e niente glb unico, e l'evento «fine» arriva subito dopo l'ultimo pezzo (con `"glb": null`). La geometria è la stessa della modalità piena. La decimazione della stanza si ricorda per geometria identica (`codice/cache_decimata.py`, cartella `MOTORE_CACHE` o la cartella temporanea): quando cambia solo il lusso i muri non si ridecimano.
+
+## Variabili degli studi, sedute e compenetrazioni (24/12)
+
+- **Tutte le variabili della scheda dello studio** (`dati-studi/schede-variabili/<pezzo>.json`): con `"variabili": {"tutte": true}` in `regole/<pezzo>.json` ogni variabile a valori entra nella catena, estratta con le sue frequenze, `sposta` ed esclusioni, e si può fissare dalla ricetta (`"scelte": {"piano": "rotondo"}`). `schede.pronti` dice quali valori la forma sa costruire.
+- Ogni modello scrive in `regole.variabili` il valore di ogni variabile e il suo stato: `costruito`, `scelto, la forma non lo costruisce ancora`, `non si applica…`, più i valori non ancora costruibili. Un valore chiesto e non costruibile non si sostituisce in silenzio: avviso e `chiesto_non_costruibile` nel registro.
+- **Tavolo**: forma del piano (6), sostegno (4), copertura (9), apparecchiatura e oggetti sopra, numero di assi, traverse, cassetti, finitura, decoro.
+- **Sedute attorno al tavolo** (`regole/sedute.json`, `disposizioni.sedute_tavola`): posti dall'ingombro vero della seduta scelta, composizione dalla ricetta (`"sedute": {"composizione": "panche", "posti": 4}`) o automatica; sedie di uno stesso tavolo coordinate, spaiate solo ai gradini poveri; attorno al tondo in cerchio.
+- **Controllo della scena**: `controllo_scena` nel json della scena rifiuta i mobili compenetrati (fra sedute tutto l'ingombro, fra seduta e tavolo le parti sopra 0,62 m) e manda l'evento `avviso`.

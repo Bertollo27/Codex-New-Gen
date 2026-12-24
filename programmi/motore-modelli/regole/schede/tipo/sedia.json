@@ -14,5 +14,20 @@
  "scelte": {},
  "parti": {},
  "preferenze": {},
- "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)",
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "attorno_tavola_lavoro",
+   "scrittoio",
+   "focolare",
+   "camera",
+   "sala",
+   "bottega",
+   "cucina",
+   "all_aperto"
+  ],
+  "esclusi": [],
+  "fonte": "Nico 24/12: sedia universale; poltrone e divani mai attorno alla tavola; le sedie imbottite a tavola vanno bene"
+ }
 }

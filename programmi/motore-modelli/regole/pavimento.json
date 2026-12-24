@@ -1,17 +1,156 @@
 {
  "formato": "libreria-regole/1",
- "pezzo": "pavimento in assi di legno posate per il lungo, su travetti, chiodate",
+ "pezzo": "pavimento in assi di legno su travetti, chiodate: posate a correre, a spina di pesce o a quadrotti",
  "misure": {
-  "lato_x": {"campo": [2.4, 4.2], "moda": 3.2, "unita": "m", "fonte": "misura d'uso (tratto di prova, stanza piccola)"},
-  "lato_y": {"campo": [2.0, 3.6], "moda": 2.6, "unita": "m", "fonte": "misura d'uso"},
-  "asse_largo": {"campo": [0.12, 0.24], "moda": 0.18, "unita": "m", "fonte": "misura d'uso (studio pavimenti mancante)"},
-  "asse_lungo": {"campo": [0.9, 2.4], "moda": 1.6, "unita": "m", "fonte": "misura d'uso"},
-  "travetti_passo": {"campo": [0.45, 0.7], "moda": 0.6, "unita": "m", "fonte": "misura d'uso (chiodi a ogni travetto)"}
+  "lato_x": {
+   "campo": [
+    2.4,
+    4.2
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "misura d'uso (tratto di prova, stanza piccola)"
+  },
+  "lato_y": {
+   "campo": [
+    2.0,
+    3.6
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "asse_largo": {
+   "campo": [
+    0.12,
+    0.24
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "misura d'uso (studio pavimenti mancante)"
+  },
+  "asse_lungo": {
+   "campo": [
+    0.9,
+    2.4
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "travetti_passo": {
+   "campo": [
+    0.45,
+    0.7
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "misura d'uso (chiodi a ogni travetto)"
+  }
  },
  "segni": {
-  "passaggio": {"cursore": "usura", "probabilita": 1.0, "intensita": [0.4, 0.8], "dove": "dalla porta a un punto dentro", "motivo": "i piedi consumano vernice e venatura"},
-  "sporco_bordi": {"cursore": "usura", "probabilita": 1.0, "intensita": [0.35, 0.6], "dove": "lungo due lati (muri), fascia 5-12 cm", "motivo": "la scopa non arriva negli angoli"},
-  "assi_storte": {"cursore": "asimmetria", "intensita": [0.0003, 0.0009], "dove": "ogni asse", "motivo": "assi segate a mano e posate in opera: non complanari"}
+  "passaggio": {
+   "cursore": "usura",
+   "probabilita": 1.0,
+   "intensita": [
+    0.4,
+    0.8
+   ],
+   "dove": "dalla porta a un punto dentro",
+   "motivo": "i piedi consumano vernice e venatura"
+  },
+  "sporco_bordi": {
+   "cursore": "usura",
+   "probabilita": 1.0,
+   "intensita": [
+    0.35,
+    0.6
+   ],
+   "dove": "lungo due lati (muri), fascia 5-12 cm",
+   "motivo": "la scopa non arriva negli angoli"
+  },
+  "assi_storte": {
+   "cursore": "asimmetria",
+   "intensita": [
+    0.0003,
+    0.0009
+   ],
+   "dove": "ogni asse",
+   "motivo": "assi segate a mano e posate in opera: non complanari"
+  }
  },
- "schede": {"ordine": ["stato", "materiale"], "materiale": "legno"}
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale"
+  ],
+  "materiale": "legno"
+ },
+ "struttura": {
+  "posa": {
+   "opzioni": [
+    "a correre",
+    "a spina di pesce",
+    "a quadrotti"
+   ],
+   "pesi": [
+    0.55,
+    0.25,
+    0.2
+   ],
+   "fonte": "misura d'uso; la spina di pesce in legno è soprattutto dal Cinquecento in poi (posature canoniche, Nico 24/12: «possono avere anche disposizioni diverse tipo a spina di pesce»)"
+  },
+  "assi_per_modulo": {
+   "opzioni": [
+    4,
+    5,
+    6
+   ],
+   "pesi": [
+    1,
+    1,
+    1
+   ],
+   "fonte": "misura d'uso: lunghezza dell'asse = n × larghezza"
+  }
+ },
+ "variabili": {
+  "scheda": "pavimento",
+  "nota": "campi del registro (regole.scelte) per le variabili principali della scheda in ricerca-reale/schede-variabili/; «fatti» = valori che il motore sa costruire",
+  "campi": {
+   "forma_base.materiale": "tipo",
+   "forma_base.disposizione": "posa",
+   "sopra_addosso.sopra": "sopra"
+  },
+  "fatti": {
+   "forma_base.materiale": [
+    "terra_battuta",
+    "assi_di_legno",
+    "cotto_o_pianelle",
+    "mattoni",
+    "lastre_di_pietra",
+    "ciottoli",
+    "piastrelle_decorate"
+   ],
+   "forma_base.disposizione": [
+    "libera",
+    "a_correre",
+    "sfalsata",
+    "a_spina_di_pesce",
+    "a_quadri_diagonale",
+    "a_scacchiera_due_colori",
+    "a_quadrotti",
+    "a_corsi_irregolari"
+   ],
+   "sopra_addosso.sopra": [
+    "niente",
+    "giunchi_o_paglia_sparsi",
+    "stuoia_intrecciata",
+    "macchie_e_cenere",
+    "fango_portato_dentro",
+    "polvere_e_detriti",
+    "segatura_o_trucioli"
+   ]
+  }
+ }
 }
