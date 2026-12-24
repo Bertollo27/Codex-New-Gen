@@ -28,7 +28,8 @@ export const REGOLE_BASE: RegoleCopie = { ogniOre: 1, giorniTutte: 7, giorniUnaA
 interface Voce { b: number; t: number }
 interface Indice { formato: 'copia-datata/1'; quando: string; motivo: string; file: Record<string, Voce>; copiati: number; collegati: number; byteNuovi: number; saltati: string[] }
 
-export interface EsitoCopia { cartella: string | null; copiati: number; collegati: number; byteNuovi: number; saltati: string[]; tolte: string[] }
+/** cartella = la copia nuova; null se niente è cambiato dall'ultima, che allora sta in «ultima» e vale come copia di adesso. */
+export interface EsitoCopia { cartella: string | null; ultima?: string; copiati: number; collegati: number; byteNuovi: number; saltati: string[]; tolte: string[] }
 
 /** Le regole: quelle del file (se c'è) sopra quelle del banco sopra quelle di base. Il file nasce alla prima copia. */
 export function regoleCopie (dati: string, delBanco: Partial<RegoleCopie> = {}): RegoleCopie {
@@ -76,7 +77,7 @@ export async function copiaDatata (dati: string, motivo: string, delBanco: Parti
   if (ultima) try { prima = JSON.parse(await readFile(join(radice, ultima, 'copia.json'), 'utf8')) as Indice } catch { prima = null }
   const uguale = (k: string, v: Voce) => { const p = prima?.file[k]; return !!p && p.b === v.b && p.t === v.t }
   const cambiato = !prima || ora.size !== Object.keys(prima.file).length || [...ora].some(([k, v]) => !uguale(k, v))
-  if (!cambiato) return { cartella: null, copiati: 0, collegati: 0, byteNuovi: 0, saltati, tolte: await pulisci(dati, r, adesso) }
+  if (!cambiato) return { cartella: null, ultima: join(radice, ultima!), copiati: 0, collegati: 0, byteNuovi: 0, saltati, tolte: await pulisci(dati, r, adesso) }
   let nome = nomeCopia(adesso, motivo), i = 2
   while (existsSync(join(radice, nome))) nome = nomeCopia(adesso, motivo) + '-' + i++
   const dest = join(radice, nome), tmp = dest + '.tmp'
@@ -95,6 +96,16 @@ export async function copiaDatata (dati: string, motivo: string, delBanco: Parti
   await writeFile(join(tmp, 'copia.json'), JSON.stringify(indice))
   await rename(tmp, dest)
   return { cartella: dest, copiati, collegati, byteNuovi, saltati, tolte: await pulisci(dati, r, adesso) }
+}
+
+/**
+ * La copia che protegge i dati adesso: quella nuova, o l'ultima se niente è cambiato. Prima di scrivere nei dati con uno
+ * strumento: senza una copia che si possa indicare, si ferma (errore), mai si scrive senza (Nico 24/12, portatile).
+ */
+export function copiaCheProtegge (e: EsitoCopia): string {
+  const c = e.cartella ?? e.ultima
+  if (!c || !existsSync(join(c, 'copia.json'))) throw new Error('Copia datata non fatta: non tocco niente.')
+  return c
 }
 
 /** Tiene tutte le copie degli ultimi giorniTutte giorni, poi l'ultima di ogni giorno fino a giorniUnaAlGiorno. */
