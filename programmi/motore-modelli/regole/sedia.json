@@ -400,6 +400,13 @@
     },
     "nota": "i tipi che hanno un sedile loro (cassa, X, ceppo) lo portano; gli altri lo estraggono dalla scheda"
    }
+  },
+  "esclude_con": {
+   "stoffe.imbottitura_fissa_con_chiodi": [
+    "sedile=cuoio_teso",
+    "sedile=paglia_o_giunco"
+   ],
+   "nota": "coerenze strutturali del motore (24/12, segnalate dalla prova da 10 del villaggio): l'imbottitura fissa si inchioda su un sedile di assi, non su cuoio teso né su paglia intrecciata; si aggiungono a «esclude_con» dello studio"
   }
  },
  "forme_per_tipo": {

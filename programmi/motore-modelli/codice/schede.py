@@ -113,7 +113,8 @@ def schede_da_variabili(pezzo, gruppo):
     out = []
     for x in voce.get("valori", []):
         out.append({"formato": "scheda/1", "id": f"{gruppo}.{x['id']}", "gruppo": gruppo, "titolo": x["id"].replace("_", " "),
-                    "peso": float(x.get("frequenza", 0)), "sposta": x.get("sposta", {}), "esclude_con": x.get("esclude_con", []),
+                    "peso": float(x.get("frequenza", 0)), "sposta": x.get("sposta", {}),
+                    "esclude_con": x.get("esclude_con", []) + (conf.get("esclude_con") or {}).get(f"{gruppo}.{x['id']}", []),
                     "fonte": x.get("fonte"), "nota": x.get("nota"), "si_applica": [pezzo], "da_variabili": conf["file"],
                     "caso_medio": _json(pf).get("caso_medio", ""),
                     "insieme": str(voce.get("tipo") or "").startswith("insieme") or gruppo in conf.get("insieme", [])})
