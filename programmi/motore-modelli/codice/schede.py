@@ -14,15 +14,25 @@ def _altre():
     cart = [c if os.path.isabs(c) else os.path.join(RICERCA, c) for c in (_json(p)["cartelle"] if os.path.exists(p) else [])]
     return [c for c in cart if os.path.isdir(c)]
 
+_FILE_ALTRE = None
+def _file_altre():
+    """Tutti i .json delle cartelle degli studi, letti una volta sola per processo (prima: una ricerca ricorsiva per gruppo)."""
+    global _FILE_ALTRE
+    if _FILE_ALTRE is None:
+        _FILE_ALTRE = []
+        for c in _altre():
+            for f in sorted(glob.glob(os.path.join(c, "**", "*.json"), recursive=True)):
+                try: _FILE_ALTRE.append((f, _json(f)))
+                except Exception: pass
+    return _FILE_ALTRE
+
 def _schede_del_gruppo(gruppo):
     """Schede del gruppo: regole/schede/<gruppo>/ più le cartelle degli studi (altre-cartelle.json); a parità di id vince lo studio."""
     per_id = {}
     for f in sorted(glob.glob(os.path.join(CARTELLA_REGOLE, "schede", gruppo, "*.json"))):
         s = _json(f); per_id[s["id"]] = s
-    for c in _altre():
-        for f in sorted(glob.glob(os.path.join(c, "**", "*.json"), recursive=True)):
-            try: s = _json(f)
-            except Exception: continue
+    for f, s in _file_altre():
+            s = copy.deepcopy(s)
             if isinstance(s, dict) and s.get("gruppo") == gruppo and "id" in s:
                 # a parità di id vince lo studio; i campi che lo studio non dà restano quelli della scheda d'uso
                 vecchia = per_id.get(s["id"], {})
@@ -39,11 +49,10 @@ def candidate(pezzo, gruppo, famiglia_materiale=None):
     if gruppo in ("materiale", "tessuto"):
         fam = famiglia_materiale if gruppo == "materiale" else "tessuto"
         per_id = {}
-        for c in [os.path.join(CARTELLA_REGOLE, "materiali")] + [os.path.join(a, "**") for a in _altre()]:
-            for f in sorted(glob.glob(os.path.join(c, f"{fam}-*.json"), recursive=True)):
-                try: m = _json(f)
-                except Exception: continue
-                if isinstance(m, dict) and "id" in m: per_id[m["id"]] = m      # materiali degli studi accanto a quelli d'uso
+        for f in sorted(glob.glob(os.path.join(CARTELLA_REGOLE, "materiali", f"{fam}-*.json"))):
+            m = _json(f); per_id[m["id"]] = m
+        for f, m in _file_altre():                                              # materiali degli studi accanto a quelli d'uso
+            if os.path.basename(f).startswith(fam + "-") and isinstance(m, dict) and "id" in m: per_id[m["id"]] = copy.deepcopy(m)
         return list(per_id.values())
     out = []
     for s in _schede_del_gruppo(gruppo):

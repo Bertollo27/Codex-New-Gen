@@ -12,7 +12,7 @@
 import math, os, sys, json
 import numpy as np
 from scipy.spatial import cKDTree
-from scipy.ndimage import zoom
+from scipy.ndimage import zoom, gaussian_filter
 
 def lin(c): c = np.asarray(c, float); return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 def smooth(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -73,6 +73,47 @@ def faccia(L, H, seme, P, du=0.0045, umido=0.0):
         col = col * (1 - 0.35 * pie[..., None])
     return U, V, dep, col
 
+# ---- in Blender: una faccia come griglia, colore in un'immagine (UV piana) + mappa delle normali del dettaglio fine,
+#      poi la maglia si sfoltisce tenendo i bordi. La usano muro.py e pavimento.py.
+from scipy.ndimage import gaussian_filter
+def immagine(nome, arr, colore):
+    import bpy
+    nu, nv = arr.shape[:2]; img = bpy.data.images.new(nome, nu, nv, float_buffer=False)
+    if not colore: img.colorspace_settings.name = "Non-Color"
+    px = np.concatenate([np.clip(arr, 0, 1), np.ones((nu, nv, 1))], -1).transpose(1, 0, 2)   # righe = V
+    img.pixels.foreach_set(px.astype(np.float32).ravel()); img.file_format = "JPEG" if colore else "PNG"; img.pack(); return img
+def lastra_blender(nome, U, V, dep, col, posa, ridotto, ruvido=0.92):
+    """Faccia come griglia; colore in un'immagine (UV piana), poi la maglia si sfoltisce tenendo i bordi."""
+    import bpy
+    nu, nv = U.shape; me = bpy.data.meshes.new(nome)
+    dep = gaussian_filter(dep, 0.8)                                  # orli senza scalini della griglia
+    Pp = posa(U, V, dep).reshape(-1, 3); idx = np.arange(nu * nv).reshape(nu, nv)
+    q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+    me.vertices.add(len(Pp)); me.vertices.foreach_set("co", Pp.ravel())
+    me.loops.add(q.size); me.loops.foreach_set("vertex_index", q.ravel())
+    me.polygons.add(len(q)); me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4)); me.polygons.foreach_set("loop_total", np.full(len(q), 4))
+    me.update()
+    uv = me.uv_layers.new(name="UV"); uu = (U / U.max()).ravel(); vv = (V / V.max()).ravel()
+    uv.data.foreach_set("uv", np.stack([uu[q.ravel()], vv[q.ravel()]], -1).ravel())
+    srgb = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.clip(col, 0, 1) ** (1 / 2.4) - 0.055)
+    img = immagine(nome, srgb, True)
+    # mappa delle normali dal dettaglio fine (sopra ~2 cm): la maglia sfoltita tiene le forme, la mappa scaglie e giunti
+    du_ = U[1, 0] - U[0, 0]; fine = dep - gaussian_filter(dep, 0.02 / du_)
+    gu, gv = np.gradient(gaussian_filter(fine, 1.2), du_)   # 1,2 px: niente scalini della griglia sugli orli
+    nn = np.stack([-gu, -gv, np.ones_like(gu)], -1); nn /= np.linalg.norm(nn, axis=-1, keepdims=True)
+    nimg = immagine(nome + "_normali", nn * 0.5 + 0.5, False)
+    m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    p.inputs["Roughness"].default_value = ruvido
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img; nt.links.new(tx.outputs["Color"], p.inputs["Base Color"])
+    tn = nt.nodes.new("ShaderNodeTexImage"); tn.image = nimg; nm = nt.nodes.new("ShaderNodeNormalMap"); nm.uv_map = "UV"; nm.inputs["Strength"].default_value = 0.7
+    nt.links.new(tn.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], p.inputs["Normal"])
+    me.materials.append(m)
+    o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o)
+    d = o.modifiers.new("sfoltisci", "DECIMATE"); d.ratio = ridotto
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier=d.name)
+    o.data.shade_smooth(); return o
+
+
 # ======================================================================= tratto di muro a sé
 if __name__ == "__main__":
     import bpy
@@ -86,46 +127,10 @@ if __name__ == "__main__":
     UM = R.segno("umido_piede") or 0.0
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 
-    from scipy.ndimage import gaussian_filter
-    def immagine(nome, arr, colore):
-        nu, nv = arr.shape[:2]; img = bpy.data.images.new(nome, nu, nv, float_buffer=False)
-        if not colore: img.colorspace_settings.name = "Non-Color"
-        px = np.concatenate([np.clip(arr, 0, 1), np.ones((nu, nv, 1))], -1).transpose(1, 0, 2)   # righe = V
-        img.pixels.foreach_set(px.astype(np.float32).ravel()); img.file_format = "JPEG" if colore else "PNG"; img.pack(); return img
-    def lastra(nome, U, V, dep, col, posa, ridotto):
-        """Faccia come griglia; colore in un'immagine (UV piana), poi la maglia si sfoltisce tenendo i bordi."""
-        nu, nv = U.shape; me = bpy.data.meshes.new(nome)
-        dep = gaussian_filter(dep, 0.8)                                  # orli senza scalini della griglia
-        Pp = posa(U, V, dep).reshape(-1, 3); idx = np.arange(nu * nv).reshape(nu, nv)
-        q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
-        me.vertices.add(len(Pp)); me.vertices.foreach_set("co", Pp.ravel())
-        me.loops.add(q.size); me.loops.foreach_set("vertex_index", q.ravel())
-        me.polygons.add(len(q)); me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4)); me.polygons.foreach_set("loop_total", np.full(len(q), 4))
-        me.update()
-        uv = me.uv_layers.new(name="UV"); uu = (U / U.max()).ravel(); vv = (V / V.max()).ravel()
-        uv.data.foreach_set("uv", np.stack([uu[q.ravel()], vv[q.ravel()]], -1).ravel())
-        srgb = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.clip(col, 0, 1) ** (1 / 2.4) - 0.055)
-        img = immagine(nome, srgb, True)
-        # mappa delle normali dal dettaglio fine (sopra ~2 cm): la maglia sfoltita tiene le forme, la mappa scaglie e giunti
-        du_ = U[1, 0] - U[0, 0]; fine = dep - gaussian_filter(dep, 0.02 / du_)
-        gu, gv = np.gradient(gaussian_filter(fine, 1.2), du_)   # 1,2 px: niente scalini della griglia sugli orli
-        nn = np.stack([-gu, -gv, np.ones_like(gu)], -1); nn /= np.linalg.norm(nn, axis=-1, keepdims=True)
-        nimg = immagine(nome + "_normali", nn * 0.5 + 0.5, False)
-        m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
-        p.inputs["Roughness"].default_value = 0.92
-        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img; nt.links.new(tx.outputs["Color"], p.inputs["Base Color"])
-        tn = nt.nodes.new("ShaderNodeTexImage"); tn.image = nimg; nm = nt.nodes.new("ShaderNodeNormalMap"); nm.uv_map = "UV"; nm.inputs["Strength"].default_value = 0.7
-        nt.links.new(tn.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], p.inputs["Normal"])
-        me.materials.append(m)
-        o = bpy.data.objects.new(nome, me); sc.collection.objects.link(o)
-        d = o.modifiers.new("sfoltisci", "DECIMATE"); d.ratio = ridotto
-        bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier=d.name)
-        o.data.shade_smooth(); return o
-
     U, V, dep, col = faccia(L, H, SEME * 100 + 3, P, du=0.0045, umido=UM)
-    lastra("davanti", U, V, dep, col, lambda U, V, d: np.stack([U - L / 2, -SP / 2 - d, V], -1), 0.05)
+    lastra_blender("davanti", U, V, dep, col, lambda U, V, d: np.stack([U - L / 2, -SP / 2 - d, V], -1), 0.05)
     U, V, dep, col = faccia(L, H, SEME * 100 + 9, P, du=0.009, umido=UM)
-    lastra("dietro", U, V, dep, col, lambda U, V, d: np.stack([L / 2 - U, SP / 2 + d, V], -1), 0.1)
+    lastra_blender("dietro", U, V, dep, col, lambda U, V, d: np.stack([L / 2 - U, SP / 2 + d, V], -1), 0.1)
     # testa del muro e fianchi: pietrame visto in sezione, piano (lo spessore non è misurato: misura d'uso)
     for nome, (Lx, Hx, posa) in {
         "sopra": (L, SP, lambda U, V, d: np.stack([U - L / 2, V - SP / 2, H + d * 0.5], -1)),
@@ -133,7 +138,7 @@ if __name__ == "__main__":
         "fianco_dx": (SP, H, lambda U, V, d: np.stack([L / 2 + d * 0.5 + 0 * U, SP / 2 - U, V], -1))}.items():
         Q = dict(P, concio_h=P["concio_h"] * 0.8)
         U, V, dep, col = faccia(Lx, Hx, SEME * 100 + 20 + len(nome), Q, du=0.009)
-        lastra(nome, U, V, dep, col, posa, 0.1)
+        lastra_blender(nome, U, V, dep, col, posa, 0.1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "muro.blend"))
     json.dump({"seme": SEME, "pietra": PIETRA, "regole": R.registro, "ingombro_m": [round(L, 3), round(SP, 3), round(H, 3)]},
               open(os.path.join(OUT, "muro.json"), "w"), indent=1, ensure_ascii=False)

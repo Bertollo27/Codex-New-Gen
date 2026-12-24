@@ -1,16 +1,30 @@
 # Prova da 10 (Nico 24/12): 10 esemplari dallo stesso script, semi diversi, in griglia 5x2 in un solo .glb.
 # Sopra ognuno: numero, seme e i valori che lo distinguono. A sinistra l'archetipo 0 uomo adulto normale per la scala.
-# Uso: python3 set10.py PEZZO CARTELLA [SEME_INIZIALE]     (PEZZO = muro | masso; semi SEME_INIZIALE .. +9)
+# Uso: python3 set10.py PEZZO CARTELLA [SEME_INIZIALE]     (semi SEME_INIZIALE .. +9)
+#   PEZZO = muro | masso | pavimento (script a sé)  oppure  sedia | tavolo | ... (dalla catena: catena.py con la ricetta
+#   {"pezzo": PEZZO, "seme": s}; schede, lusso e stato estratti dal seme, come farebbe una storia senza preferenze).
+#   SCELTE='{"tipo":"sedia"}': schede fissate per tutto il set (come una ricetta); il seme varia il resto.
+#   TRIANGOLI=80000: tetto di triangoli per esemplare nel .glb del set (la maglia del pezzo resta intera in pezzi/NN/).
 #  -> CARTELLA/<pezzo>-set10.glb, CARTELLA/<pezzo>-set10.json (registro di ogni esemplare), CARTELLA/pezzi/<n>/
 import os, sys, json, subprocess
 import numpy as np
+A_SE = {"muro", "masso", "pavimento"}            # pezzi con uno script a sé; gli altri passano dalla catena
 QUI = os.path.dirname(os.path.abspath(__file__))
 PEZZO, OUT = sys.argv[1], sys.argv[2]; S0 = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 os.makedirs(OUT, exist_ok=True)
 
 def etichetta(j):
     """Le 2-3 cose che distinguono l'esemplare, in parole."""
-    m = j["regole"]["misure"]
+    m = j["regole"].get("misure", {})
+    if PEZZO not in A_SE:                           # dalla catena: le schede scelte dicono cosa lo distingue
+        u = j["regole"]["schede"]["usate"]; t = lambda g: u[g]["titolo"] if g in u else None
+        ing = j["ingombro_m"]
+        r1 = " · ".join(x for x in (t("tipo"), t("livello")) if x) or PEZZO
+        r2 = " · ".join(x for x in (t("materiale"), t("tessuto") if any(p in j["regole"]["schede"].get("parti", []) for p in ("cuscino", "imbottitura", "tovaglia")) else None, t("stato")) if x)
+        r3 = " · ".join(x for x in (t("gambe"), t("schienale")) if x)
+        return [f"{ing[0]:.2f} × {ing[1]:.2f} × {ing[2]:.2f} m", r1, r2] + ([r3] if r3 else [])
+    if PEZZO == "pavimento":
+        return [f"{j['ingombro_m'][0]:.2f} × {j['ingombro_m'][1]:.2f} m", f"assi larghe {m['asse_largo'] * 100:.0f} cm, lunghe ~{m['asse_lungo']:.1f} m", j["legno"]]
     if PEZZO == "muro":
         um = j["regole"]["segni"].get("umido_piede")
         return [f"{j['ingombro_m'][0]:.2f} × {j['ingombro_m'][2]:.2f} m, spessore {j['ingombro_m'][1]:.2f}",
@@ -24,7 +38,9 @@ for i in range(10):
     if os.environ.get("RIUSA") and os.path.exists(os.path.join(cart, PEZZO + ".json")):   # rifà solo la griglia
         r = subprocess.CompletedProcess([], 0, stdout="già fatto", stderr="")
     else:
-        r = subprocess.run([sys.executable, os.path.join(QUI, PEZZO + ".py"), str(seme), cart], capture_output=True, text=True)
+        cmd = [os.path.join(QUI, PEZZO + ".py"), str(seme), cart] if PEZZO in A_SE else \
+              [os.path.join(QUI, "catena.py"), json.dumps({"pezzo": PEZZO, "seme": seme, "scelte": json.loads(os.environ.get("SCELTE", "{}") or "{}")}), cart]
+        r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True)
     if r.returncode: print(r.stdout[-2000:], r.stderr[-3000:]); sys.exit(1)
     j = json.load(open(os.path.join(cart, PEZZO + ".json"))); j["n"] = i + 1; REG.append(j)
     print(i + 1, r.stdout.strip().splitlines()[-1], flush=True)
@@ -33,7 +49,9 @@ import bpy
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 # passo della griglia dall'esemplare più grande
 dim = np.array([j["ingombro_m"] for j in REG]); W = dim[:, 0].max() * 1.25 + 0.6
-D = dim[:, 1].max() * 1.8 + 1.0 if PEZZO == "masso" else dim[:, 2].max() * 2.2   # muri: la fila davanti non copre quella dietro
+D = dim[:, 2].max() * 2.2 if PEZZO == "muro" else (dim[:, 1].max() * 1.6 + 1.0 if PEZZO == "masso" else dim[:, 1].max() + dim[:, 2].max() * 1.3 + 1.2)   # muri: la fila davanti non copre quella dietro
+if PEZZO == "pavimento": W = dim[:, 0].max() + 0.5; D = dim[:, 1].max() + 0.9
+TETTO = int(os.environ.get("TRIANGOLI", "80000"))
 mt = bpy.data.materials.new("scritta"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]
 b.inputs["Base Color"].default_value = (0.04, 0.04, 0.05, 1); b.inputs["Roughness"].default_value = 0.9
 def scritta(testo, x, y, z, h, nome, dentro=None):
@@ -47,13 +65,17 @@ for j in REG:
     x, y = (col - 2) * W, riga * D
     with bpy.data.libraries.load(os.path.join(OUT, "pezzi", f"{j['n']:02d}", PEZZO + ".blend")) as (src, dst): dst.objects = list(src.objects)
     e = bpy.data.objects.new(f"{j['n']:02d} · seme {j['seme']}", None); sc.collection.objects.link(e); e.location = (x, y, 0)
-    for o in dst.objects:
-        if o is None or o.type != "MESH": continue
-        sc.collection.objects.link(o); o.parent = e
-    H = j["ingombro_m"][2]
-    righe = etichetta(j)
-    scritta(f"{j['n']}", x, y, H + 0.55, 0.28, f"numero {j['n']}", e)
-    scritta(f"seme {j['seme']}\n" + "\n".join(righe), x, y, H + 0.42 - 0.0, 0.07, f"scritta {j['n']}", e).location.z = H + 0.12 + 0.07 * 3
+    mesh = [o for o in dst.objects if o is not None and o.type == "MESH"]
+    tot = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in mesh)
+    for o in mesh:
+        sc.collection.objects.link(o); o.parent = e if o.parent is None or o.parent.name not in sc.objects else o.parent
+        if PEZZO not in A_SE and tot > TETTO:          # sfoltisce la maglia per il set (forma intera in pezzi/NN/)
+            d = o.modifiers.new("set", "DECIMATE"); d.ratio = max(TETTO / tot, 0.02)
+    H = j["ingombro_m"][2] if PEZZO != "pavimento" else 0.0
+    righe = etichetta(j); j["righe"] = righe
+    ys = y - j["ingombro_m"][1] / 2 - 0.25 if PEZZO == "pavimento" else y     # pavimento: scritte in piedi sul bordo davanti
+    scritta(f"{j['n']}", x, ys, H + 0.55, 0.28, f"numero {j['n']}", e).location.y = ys - y
+    o = scritta(f"seme {j['seme']}\n" + "\n".join(righe), x, ys, H + 0.42, 0.07, f"scritta {j['n']}", e); o.location.z = H + 0.12 + 0.07 * 3; o.location.y = ys - y
 # scala: archetipo 0 uomo adulto normale (1,80 m circa), a sinistra della prima colonna
 A = "/mnt/project-files/base-0/"
 V = np.load(A + "archetipi0/ufficiali/A0-019_normale-uomo-adulto.npz")["v"].astype(float)
@@ -69,7 +91,7 @@ o = bpy.data.objects.new("scala · archetipo 0 uomo adulto", me); sc.collection.
 xs = -2 * W - dim[:, 0].max() / 2 - 0.9; o.location = (xs, 0, 0)
 scritta(f"scala: archetipo 0\nuomo adulto {V[:, 1].max():.2f} m", xs, 0, V[:, 1].max() + 0.25, 0.08, "scritta scala")
 # terreno chiaro sotto tutto (aiuta a leggere appoggio e grandezza)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.45, D / 2, -0.002)); t = bpy.context.object; t.name = "terreno"
+bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.45, D / 2, -0.012)); t = bpy.context.object; t.name = "terreno"
 t.scale = (5 * W + 3, 2 * D + 3, 1)
 mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1)
 t.data.materials.append(mg)
