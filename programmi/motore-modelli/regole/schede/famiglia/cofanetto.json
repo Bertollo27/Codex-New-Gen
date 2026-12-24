@@ -1,0 +1,22 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.cofanetto",
+ "gruppo": "famiglia",
+ "titolo": "cofanetto",
+ "descrizione": "un cofanetto non fa da seduta e non regge panni",
+ "esclude_con": [
+  "posizione=ai_piedi_del_letto",
+  "sopra=cuscino_seduta",
+  "sopra=panni_piegati"
+ ],
+ "preferenze": {
+  "decoro": {
+   "decoro.cuoio_inciso": 0.2,
+   "decoro.ferri_decorativi_a_volute": 0.2
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

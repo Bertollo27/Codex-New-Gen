@@ -1,0 +1,12 @@
+[
+ {"famiglia": "paglia_a_terra", "posti": "famiglia_tre_e_più", "biancheria": "paglia_e_coperta_di_lana", "cortine": "nessuna", "posizione": "angolo_della_stanza_unica", "vicini": "culla", "tessuti": "pelli"},
+ {"famiglia": "pagliericcio_arrotolabile", "posti": "uno", "biancheria": "paglia_e_coperta_di_lana", "cortine": "nessuna", "posizione": "soppalco", "vicini": "vaso_da_notte", "tessuti": "lana_grezza"},
+ {"famiglia": "cassa_letto_a_tavole", "posti": "due", "biancheria": "materasso_di_lana_lenzuola", "cortine": "una_tenda", "posizione": "angolo_della_stanza_unica", "testata": "semplice", "fondo": "assi", "vicini": "cassa_ai_piedi", "tessuti": "lana_grezza"},
+ {"famiglia": "letto_a_telaio_con_testata", "posti": "due", "biancheria": "materasso_di_piuma_lenzuola_capezzale", "cortine": "cortine_su_tre_lati", "posizione": "camera_propria", "testata": "pannellata_alta", "fondo": "corde_intrecciate", "vicini": "sgabello_per_salire", "tessuti": "lino"},
+ {"famiglia": "letto_estraibile_carriola", "posti": "uno", "biancheria": "materasso_di_lana_lenzuola", "cortine": "nessuna", "posizione": "camera_propria", "fondo": "corde_intrecciate", "vicini": "niente", "tessuti": "lana_grezza"},
+ {"famiglia": "letto_chiuso_ad_armadio", "posti": "due", "biancheria": "materasso_di_lana_lenzuola", "cortine": "una_tenda", "posizione": "nicchia_o_armadio", "fondo": "assi", "vicini": "cassa_ai_piedi", "tessuti": "lino"},
+ {"famiglia": "letto_a_baldacchino", "posti": "due", "biancheria": "coltre_ricamata", "cortine": "cielo_e_cortine_complete", "posizione": "camera_propria", "testata": "intarsiata_con_stemma", "fondo": "assi", "vicini": "cassa_ai_piedi", "tessuti": "seta_e_velluto"},
+ {"famiglia": "lettuccio_da_giorno", "posti": "uno", "biancheria": "coltre_ricamata", "cortine": "nessuna", "posizione": "camera_propria", "testata": "pannellata_alta", "fondo": "assi", "vicini": "niente", "tessuti": "seta_e_velluto"},
+ {"famiglia": "cassa_letto_a_tavole", "posti": "famiglia_tre_e_più", "biancheria": "paglia_e_coperta_di_lana", "cortine": "nessuna", "posizione": "soppalco", "testata": "nessuna", "fondo": "assi", "vicini": "niente", "tessuti": "pelli"},
+ {"famiglia": "letto_a_telaio_con_testata", "posti": "uno", "biancheria": "materasso_di_lana_lenzuola", "cortine": "nessuna", "posizione": "nicchia_o_armadio", "testata": "semplice", "fondo": "assi", "vicini": "vaso_da_notte", "tessuti": "lana_grezza"}
+]

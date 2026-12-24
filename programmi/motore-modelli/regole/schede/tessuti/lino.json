@@ -1,0 +1,17 @@
+{
+ "formato": "scheda/1",
+ "id": "tessuti.lino",
+ "gruppo": "tessuti",
+ "titolo": "lino",
+ "descrizione": "coperte, coltre e cortine di lino",
+ "preferenze": {
+  "tessuto": {
+   "tessuto.lino-bianco": 100,
+   "tessuto.lino-a-quadri": 100
+  }
+ },
+ "fonte": "collega la variabile «tessuti» delle schede-variabili al materiale (coerenza tessili_coordinati: coltre, cortine e cielo dello stesso tessuto)",
+ "si_applica": [
+  "letto"
+ ]
+}

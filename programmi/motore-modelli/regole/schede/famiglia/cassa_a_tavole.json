@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.cassa_a_tavole",
+ "gruppo": "famiglia",
+ "titolo": "cassa a tavole",
+ "descrizione": "legami della famiglia con le altre variabili della cassa",
+ "preferenze": {
+  "coperchio": {
+   "coperchio.piatto": 0.3
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

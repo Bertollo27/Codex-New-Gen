@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.baule_da_viaggio_coperchio_curvo",
+ "gruppo": "famiglia",
+ "titolo": "baule da viaggio coperchio curvo",
+ "descrizione": "legami della famiglia con le altre variabili della cassa",
+ "preferenze": {
+  "coperchio": {
+   "coperchio.curvo": 3.0
+  },
+  "decoro": {
+   "decoro.cuoio_inciso": 0.3
+  },
+  "posizione": {
+   "posizione.carro": 0.3
+  },
+  "maniglie": {
+   "maniglie.anelli_di_ferro_ai_fianchi": 0.5
+  }
+ },
+ "esclude_con": [
+  "piedi=zampe_ferine",
+  "piedi=zoccolo"
+ ],
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

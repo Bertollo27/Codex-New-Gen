@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "cortine.cielo_e_cortine_complete",
+ "gruppo": "cortine",
+ "titolo": "cielo e cortine complete",
+ "descrizione": "cortine complete solo col cielo del baldacchino (coerenza baldacchino_e_cortine)",
+ "quando": {
+  "famiglia": [
+   "famiglia.letto_a_baldacchino"
+  ]
+ },
+ "fonte": "scheda delle variabili (coerenza baldacchino_e_cortine)",
+ "si_applica": [
+  "letto"
+ ]
+}

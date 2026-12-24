@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.letto_estraibile_carriola",
+ "gruppo": "famiglia",
+ "titolo": "letto estraibile carriola",
+ "descrizione": "telaio basso su rotelle che di giorno sta sotto il letto grande",
+ "esclude_con": [
+  "fondo=a_terra",
+  "testata=semplice",
+  "testata=pannellata_alta",
+  "testata=intarsiata_con_stemma",
+  "cortine=una_tenda",
+  "cortine=cortine_su_tre_lati",
+  "cortine=cielo_e_cortine_complete",
+  "posti=famiglia_tre_e_più",
+  "biancheria=coltre_ricamata",
+  "biancheria=materasso_di_piuma_lenzuola_capezzale",
+  "vicini=sgabello_per_salire",
+  "posizione=nicchia_o_armadio"
+ ],
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}

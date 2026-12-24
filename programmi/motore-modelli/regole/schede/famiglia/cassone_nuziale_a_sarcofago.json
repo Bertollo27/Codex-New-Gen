@@ -1,0 +1,27 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.cassone_nuziale_a_sarcofago",
+ "gruppo": "famiglia",
+ "titolo": "cassone nuziale a sarcofago",
+ "descrizione": "legami della famiglia con le altre variabili della cassa",
+ "preferenze": {
+  "coperchio": {
+   "coperchio.a_sarcofago": 3.0
+  },
+  "decoro": {
+   "decoro.dipinto_e_dorato": 0.5,
+   "decoro.intarsio": 0.3
+  },
+  "posizione": {
+   "posizione.ai_piedi_del_letto": 0.4
+  }
+ },
+ "esclude_con": [
+  "piedi=a_terra",
+  "decoro=nessuno"
+ ],
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

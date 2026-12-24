@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "cortine.cortine_su_tre_lati",
+ "gruppo": "cortine",
+ "titolo": "cortine su tre lati",
+ "descrizione": "tre lati di cortine: da aste o colonne che le reggono",
+ "quando": {
+  "famiglia": [
+   "famiglia.letto_a_baldacchino",
+   "famiglia.letto_a_telaio_con_testata",
+   "famiglia.cassa_letto_a_tavole"
+  ]
+ },
+ "fonte": "scheda delle variabili (coerenza baldacchino_e_cortine), estesa alle aste",
+ "si_applica": [
+  "letto"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.cassone_a_telaio_pannellato",
+ "gruppo": "famiglia",
+ "titolo": "cassone a telaio pannellato",
+ "descrizione": "legami della famiglia con le altre variabili della cassa",
+ "preferenze": {
+  "decoro": {
+   "decoro.intaglio_a_pergamena": 0.4
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

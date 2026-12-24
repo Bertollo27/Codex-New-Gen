@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.pagliericcio_arrotolabile",
+ "gruppo": "famiglia",
+ "titolo": "pagliericcio arrotolabile",
+ "descrizione": "sacco di paglia steso a terra la sera e arrotolato di giorno",
+ "esclude_con": [
+  "fondo=corde_intrecciate",
+  "fondo=assi",
+  "testata=semplice",
+  "testata=pannellata_alta",
+  "testata=intarsiata_con_stemma",
+  "cortine=una_tenda",
+  "cortine=cortine_su_tre_lati",
+  "cortine=cielo_e_cortine_complete",
+  "biancheria=materasso_di_piuma_lenzuola_capezzale",
+  "biancheria=coltre_ricamata",
+  "vicini=sgabello_per_salire"
+ ],
+ "preferenze": {
+  "posizione": {
+   "posizione.soppalco": 0.2
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}

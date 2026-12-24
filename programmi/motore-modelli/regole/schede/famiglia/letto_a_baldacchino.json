@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.letto_a_baldacchino",
+ "gruppo": "famiglia",
+ "titolo": "letto a baldacchino",
+ "descrizione": "quattro colonne alte con il cielo; testata sempre presente",
+ "esclude_con": [
+  "fondo=a_terra",
+  "testata=nessuna",
+  "biancheria=paglia_e_coperta_di_lana",
+  "posti=famiglia_tre_e_più",
+  "posizione=soppalco"
+ ],
+ "preferenze": {
+  "cortine": {
+   "cortine.cielo_e_cortine_complete": 0.6,
+   "cortine.cortine_su_tre_lati": 0.3
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}
