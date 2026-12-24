@@ -11,8 +11,8 @@ con la scena dell'angolo, un cursore del lusso e un pulsante che rigenera il sem
 4. Pezzi mostrati man mano; la scena vecchia resta finché la nuova non la sostituisce; una generazione superata si ferma.
 5. Scene fatte su disco e rimostrate senza motore: una cartella per seme e lusso, con un'impronta corta quando ci sono cursori o scelte.
 6. Errori del motore (manca, Python senza bpy, si ferma) in un avviso leggibile che resta finché non si clicca o si rigenera: dove si è fermato (dopo quali pezzi), il perché in una riga, il file `errore.txt` col registro intero. I pezzi nuovi arrivati a metà si tolgono e torna intera la scena di prima; il banco non si blocca.
-8. All'apertura, se la scena chiesta non è fatta, si mostra subito la più recente già fatta o quella allegata al programma; l'avanzamento dice il pezzo in costruzione, i pezzi pronti e i secondi.
 7. Menu a scelta dal pannello del motore («scelte»: campo della ricetta, valori, predefinito = automatico che non si scrive); avvisi del motore (`{"evento":"avviso"}`) in un avviso giallo fisso, ripetuto quando la scena si rimostra.
+8. All'apertura, se la scena chiesta non è fatta, si mostra subito la più recente già fatta o quella allegata al programma; l'avanzamento dice il pezzo in costruzione, i pezzi pronti e i secondi.
 
 ## Prove
 
