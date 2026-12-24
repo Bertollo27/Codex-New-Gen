@@ -55,3 +55,9 @@ rifinitura hanno la zona del corpo del pezzo da cui prendono i triangoli.
   mouse corre (`src/colore/selezione.ts`: `indiceSpaziale`, `pennellaVeloce`, `triangoliDiPunto`; `test/pennello.test.ts`).
 - **Elenco**: un pezzo che sta in un gruppo si vede solo come gruppo; quelli del gruppo aperto stanno rientrati sotto di
   lui (un clic ne toglie uno, che torna fra i liberi). Prova `prove/pezzi-tratto-finestra.cjs`.
+
+## Zoom a barra 0.19.2 (Nico 24/12 16:20: «vorrei avere lo zoom a barra»)
+
+Una barra sottile sul lato destro della vista, in tutte le fasi (Pezzi compresi), dalla base comune
+(`comune/src/pagina/zoom.ts`, vale per tutti i banchi). Va insieme alla rotella e a ogni spostamento della camera.
+Prove: `../comune/test/zoom.test.ts`, `prove/zoom-finestra.cjs`.

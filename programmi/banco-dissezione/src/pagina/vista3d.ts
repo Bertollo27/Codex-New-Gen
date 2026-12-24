@@ -43,6 +43,8 @@ export class Vista3d {
   private modo: ModoVista = 'argilla'
   /** dopo ogni disegno (il confronto con l'originale e la lente disegnano sopra) */
   dopoDisegno: () => void = () => {}
+  /** chi vuole sapere quando la vista è stata ridisegnata (es. la barra dello zoom, che segue la camera) */
+  readonly ascoltaDisegno = new Set<() => void>()
   private griglia = new THREE.GridHelper(4, 40, 0x3a3f4a, 0x262a33)
   /** il pavimento a quadretti (nello spezzato dei pezzi si toglie: taglierebbe le colonne dei pezzi) */
   set conGriglia (on: boolean) { this.griglia.visible = on; this.sporco = true }
@@ -124,7 +126,7 @@ export class Vista3d {
     this.renderer.domElement.addEventListener('dblclick', (e) => { const c = this.colpo(e); if (c) this.centraSu(c.punto) })
     this.proposta.visible = false; this.proposta.renderOrder = 1002; this.scena.add(this.proposta)
     new ResizeObserver(() => this.misura()).observe(contenitore)
-    const giro = () => { if (this.sporco) { this.sporco = false; this.renderer.render(this.scena, this.camera); this.dopoDisegno() } requestAnimationFrame(giro) }   // disegna solo quando serve
+    const giro = () => { if (this.sporco) { this.sporco = false; this.renderer.render(this.scena, this.camera); this.dopoDisegno(); for (const f of this.ascoltaDisegno) f() } requestAnimationFrame(giro) }   // disegna solo quando serve
     giro()
   }
 
