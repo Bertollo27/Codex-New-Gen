@@ -4,7 +4,8 @@
 // il pezzo nella vista (e viceversa). Solo disegno: le decisioni le prende il pannello del colore.
 
 export interface RigaPezzo { id: string; nome: string; n: number; acceso: boolean }
-export interface RigaGruppo { id: string; nome: string; pezzi: number; aperto: boolean }
+/** un gruppo; quello aperto porta i suoi pezzi, che si vedono sotto di lui (e solo lì: Nico 24/12 16:06) */
+export interface RigaGruppo { id: string; nome: string; pezzi: number; aperto: boolean; figli?: RigaPezzo[] }
 
 export class ElencoPezzi {
   /** clic su un pezzo libero (o del gruppo aperto) */
@@ -26,16 +27,18 @@ export class ElencoPezzi {
 
   disegna (gruppi: RigaGruppo[], pezzi: RigaPezzo[], unitaDi: (id: string) => string) {
     const $ = this.$
-    $('contaPezzi').textContent = `${pezzi.length + gruppi.reduce((s, g) => s + (g.aperto ? 0 : g.pezzi), 0)}`
+    $('contaPezzi').textContent = `${pezzi.length + gruppi.reduce((s, g) => s + g.pezzi, 0)}`
     $('rigaCercaPezzi').hidden = pezzi.length + gruppi.length < 12
     $('titoloGruppi').hidden = !gruppi.length
-    $('gruppiLista').replaceChildren(...gruppi.map((g) => {
-      const li = this.riga(g.id, g.nome, `${g.pezzi} pezzi`, g.aperto, () => this.suGruppo(g.id), g.aperto ? 'Gruppo aperto: clic per chiuderlo' : 'Clic: apri il gruppo (i suoi pezzi tornano al loro posto)')
+    $('gruppiLista').replaceChildren(...gruppi.flatMap((g) => {
+      const li = this.riga(g.id, g.nome, `${g.pezzi} pezzi`, g.aperto, () => this.suGruppo(g.id), g.aperto ? 'Gruppo aperto: clic per chiuderlo' : 'Clic: apri il gruppo (si vedono i suoi pezzi, che tornano al loro posto)')
       li.classList.add('gruppo')
       const x = document.createElement('button'); x.type = 'button'; x.className = 'via'; x.textContent = '✕'; x.title = 'Sciogli il gruppo (i pezzi restano)'
       x.addEventListener('click', (e) => { e.stopPropagation(); this.suSciogli(g.id) })
       li.append(x)
-      return li
+      // i pezzi del gruppo aperto, rientrati sotto di lui: un clic ne toglie uno (torna fra i pezzi liberi)
+      const figli = (g.figli ?? []).map((p) => { const f = this.riga(p.id, p.nome, p.n.toLocaleString('it'), p.acceso, () => this.suPezzo(p.id), 'Nel gruppo: clic per toglierlo (torna fra i pezzi liberi)'); f.classList.add('figlio'); return f })
+      return [li, ...figli]
     }))
     $('pezziLista').replaceChildren(...pezzi.map((p) => this.riga(p.id, p.nome, p.n.toLocaleString('it'), p.acceso, () => this.suPezzo(p.id), p.acceso ? 'Acceso, al suo posto: clic per staccarlo' : 'Clic: torna al suo posto sulla sagoma', unitaDi(p.id))))
     if (!pezzi.length && !gruppi.length) { const li = document.createElement('li'); li.className = 'tenue vuoto'; li.textContent = 'Nessun pezzo: serve la scansione a pezzi.'; $('pezziLista').append(li) }

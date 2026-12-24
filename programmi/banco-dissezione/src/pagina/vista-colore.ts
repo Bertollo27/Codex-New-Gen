@@ -19,6 +19,9 @@ export class StratiColore {
   private nor: THREE.BufferAttribute | null = null
   private anelloM = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 48), new THREE.MeshBasicMaterial({ color: 0x3dd6ff, transparent: true, opacity: 0.9, depthTest: false, side: THREE.DoubleSide }))
   private indici: Map<THREE.BufferGeometry, ArrayLike<number>> = new Map()
+  /** LA SCELTA AZZURRA VIVA (Nico 24/12: «è lento quando uso il tool»): un indice che cambia solo nei triangoli toccati
+   * dalla passata (slot di ogni triangolo, -1 = fuori); si rifà da capo solo quando la scelta cambia tutta */
+  private viva: { me: THREE.Mesh; ix: Uint32Array; slot: Int32Array; n: number; da: number; a: number } | null = null
   /** confronto con l'originale: asse (0-1 della larghezza), raggio del cerchio in px */
   confronto = { acceso: false, asse: 0.5, R: 90 }
   lente = { accesa: false, zoom: 3, D: 200 }
@@ -44,8 +47,8 @@ export class StratiColore {
     new ResizeObserver(() => this.posaAsse()).observe(contenitore)
   }
 
-  /** Con l'esploso famiglie e margini si nascondono: starebbero al posto vero, sopra pezzi che non ci sono più. */
-  set conEsploso (on: boolean) { this.famG.visible = !on; this.margG.visible = !on; this.v.segnaSporco() }
+  /** Nello spezzato dei pezzi le famiglie si nascondono (i margini restano, per la riga e «fino ai margini»). */
+  set conEsploso (on: boolean) { this.famG.visible = !on; this.v.segnaSporco() }
 
   /** Accesi solo nella fase Colore. */
   set acceso (on: boolean) { this.gruppo.visible = on; this.asseEl.hidden = !(on && this.confronto.acceso); if (!on && this.lenteEl) this.lenteEl.cv.style.display = 'none'; this.v.segnaSporco() }
@@ -53,6 +56,7 @@ export class StratiColore {
   /** Un modello nuovo: posizioni e normali di tutti i triangoli una volta sola, niente nascosto. */
   nuovoModello () {
     this.zoneG.clear(); this.sceltaG.clear(); this.famG.clear(); this.margG.clear(); this.indici.clear()
+    if (this.viva) { this.viva.me.geometry.dispose(); this.gruppo.remove(this.viva.me); this.viva = null }
     const t = this.v.triangoli, n = new Float32Array(t.length), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
     for (let i = 0; i < t.length; i += 9) {
       a.fromArray(t, i); b.fromArray(t, i + 3); c.fromArray(t, i + 6); c.sub(b); b.sub(a); b.cross(c).normalize()
@@ -75,7 +79,47 @@ export class StratiColore {
   /** La scelta azzurra, i punti simili gialli e il «vicino» arancio del taglio nel solco (un byte per triangolo). */
   scelta (scelta: Uint8Array | null, corrente: Uint8Array | null, vicino: Uint8Array | null = null) {
     this.svuota(this.sceltaG)
-    for (const [f, m] of [[scelta, AZZURRO], [corrente, GIALLO], [vicino, ARANCIO]] as const) { const x = f && this.maglia(f, m); if (x) this.sceltaG.add(x) }
+    this.impostaViva(scelta)
+    for (const [f, m] of [[corrente, GIALLO], [vicino, ARANCIO]] as const) { const x = f && this.maglia(f, m); if (x) this.sceltaG.add(x) }
+    this.v.segnaSporco()
+  }
+
+  /** La scelta azzurra da capo (un giro su tutti i triangoli). */
+  private impostaViva (f: Uint8Array | null) {
+    if (!this.pos) return
+    const nt = this.pos.count / 3
+    if (!this.viva || this.viva.slot.length !== nt) {
+      if (this.viva) { this.viva.me.geometry.dispose(); this.gruppo.remove(this.viva.me) }
+      const ix = new Uint32Array(nt * 3), g = new THREE.BufferGeometry(), a = new THREE.BufferAttribute(ix, 1); a.setUsage(THREE.DynamicDrawUsage)
+      g.setAttribute('position', this.pos); g.setAttribute('normal', this.nor!); g.setIndex(a)
+      const me = new THREE.Mesh(g, AZZURRO); me.raycast = () => {}; me.renderOrder = 990; me.frustumCulled = false
+      this.gruppo.add(me); this.viva = { me, ix, slot: new Int32Array(nt), n: 0, da: Infinity, a: -1 }
+    }
+    const V = this.viva; V.slot.fill(-1); V.n = 0
+    if (f) for (let t = 0; t < f.length; t++) if (f[t]) { V.slot[t] = V.n; V.ix[V.n * 3] = t * 3; V.ix[V.n * 3 + 1] = t * 3 + 1; V.ix[V.n * 3 + 2] = t * 3 + 2; V.n++ }
+    const ia = V.me.geometry.index!; ia.clearUpdateRanges(); ia.addUpdateRange(0, V.n * 3); ia.needsUpdate = true
+    V.me.geometry.setDrawRange(0, V.n * 3); V.me.visible = V.n > 0; V.da = Infinity; V.a = -1
+  }
+
+  /** Un triangolo entra (on) o esce dalla scelta azzurra: solo il suo posto nell'indice (l'ultimo prende il posto lasciato). */
+  cambiaScelta (t: number, on: boolean) {
+    const V = this.viva; if (!V) return
+    if (on && V.slot[t] < 0) {
+      const k = V.n++; V.slot[t] = k; V.ix[k * 3] = t * 3; V.ix[k * 3 + 1] = t * 3 + 1; V.ix[k * 3 + 2] = t * 3 + 2
+      V.da = Math.min(V.da, k); V.a = Math.max(V.a, k)
+    } else if (!on && V.slot[t] >= 0) {
+      const k = V.slot[t], u = --V.n, tu = V.ix[u * 3] / 3
+      if (k !== u) { V.ix[k * 3] = tu * 3; V.ix[k * 3 + 1] = tu * 3 + 1; V.ix[k * 3 + 2] = tu * 3 + 2; V.slot[tu] = k; V.da = Math.min(V.da, k); V.a = Math.max(V.a, k) }
+      V.slot[t] = -1
+    }
+  }
+
+  /** Dopo i cambi di una passata: si manda alla scheda video solo il tratto d'indice toccato, e si ridisegna. */
+  fineCambi () {
+    const V = this.viva; if (!V) return
+    const ia = V.me.geometry.index!
+    if (V.a >= V.da) { ia.clearUpdateRanges(); ia.addUpdateRange(V.da * 3, (V.a - V.da + 1) * 3); ia.needsUpdate = true }
+    V.me.geometry.setDrawRange(0, V.n * 3); V.me.visible = V.n > 0; V.da = Infinity; V.a = -1
     this.v.segnaSporco()
   }
 

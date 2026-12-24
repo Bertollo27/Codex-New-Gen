@@ -115,3 +115,5 @@ body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body
 #listaPezzi li .via { padding: 0 5px; font-size: 11px; opacity: .6 } #listaPezzi li .via:hover { opacity: 1 }
 #listaPezzi li.vuoto { cursor: default }
 #gruppiLista { margin-bottom: 6px } #pezziLista { border-top: 1px solid var(--linea); padding-top: 4px }
+/* i pezzi del gruppo aperto, rientrati sotto la sua riga (Nico 24/12 16:06: i pezzi di un gruppo solo dentro il gruppo) */
+#listaPezzi li.figlio { margin-left: 14px; border-left: 2px solid var(--oro); border-radius: 0 6px 6px 0 }
