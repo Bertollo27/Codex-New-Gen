@@ -126,7 +126,8 @@ function disegnaCursori () {
     for (const v of c.valori) { const o = document.createElement('option'); o.value = String(v.id); o.textContent = v.testo; m.append(o) }
     m.value = String(sc!.ricetta.scelte?.[c.campo] ?? c.predefinito)
     m.addEventListener('change', () => {
-      const v = c.valori.find((x) => String(x.id) === m.value)!.id
+      const scelto = c.valori.find((x) => String(x.id) === m.value); if (!scelto) return
+      const v = scelto.id
       void cambia({ scelte: { [c.campo]: v === c.predefinito ? null : v } })
     })
     el.append(t, m); return el
