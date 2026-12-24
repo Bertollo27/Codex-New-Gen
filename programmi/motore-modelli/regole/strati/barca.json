@@ -1,0 +1,12 @@
+[
+ {"famiglia": "barchino_a_fondo_piatto", "propulsione": "pertica", "uso": "pesca", "carico": "reti_e_ceste", "posizione": "in_acqua_ormeggiata", "poppa": "a_specchio", "timone": "nessuno", "finitura": "legno_catramato", "lusso": 0.12},
+ {"famiglia": "barca_a_fasciame_sovrapposto", "propulsione": "vela_quadra", "uso": "trasporto_merci", "carico": "sacchi_o_botti", "posizione": "in_acqua_ormeggiata", "poppa": "a_punta", "timone": "remo_laterale", "finitura": "dipinta_a_bande", "lusso": 0.25},
+ {"famiglia": "barca_a_fasciame_a_paro", "propulsione": "vela_latina", "uso": "diporto", "carico": "vuota", "posizione": "in_acqua_ormeggiata", "poppa": "a_specchio", "timone": "timone_assiale", "finitura": "polena_scolpita", "lusso": 0.55},
+ {"famiglia": "barca_a_fasciame_sovrapposto", "propulsione": "remi", "uso": "pesca", "carico": "reti_e_ceste", "posizione": "tirata_in_secco", "poppa": "a_punta", "timone": "remo_laterale", "finitura": "legno_catramato", "lusso": 0.12},
+ {"famiglia": "barchino_a_fondo_piatto", "propulsione": "remi", "uso": "pesca", "carico": "vuota", "posizione": "capovolta_sulla_riva", "poppa": "a_specchio", "timone": "nessuno", "finitura": "dipinta_a_bande", "lusso": 0.12},
+ {"famiglia": "chiatta_o_traghetto", "propulsione": "alaggio_o_corda", "uso": "traghetto", "carico": "sacchi_o_botti", "posizione": "in_acqua_ormeggiata", "poppa": "a_specchio", "timone": "remo_laterale", "finitura": "legno_catramato", "lusso": 0.12},
+ {"famiglia": "piroga_monossile", "propulsione": "pertica", "uso": "pesca", "carico": "reti_e_ceste", "posizione": "tirata_in_secco", "poppa": "a_punta", "timone": "nessuno", "finitura": "legno_catramato", "lusso": 0.0},
+ {"famiglia": "barca_a_fasciame_a_paro", "propulsione": "remi", "uso": "traghetto", "carico": "vuota", "posizione": "tirata_in_secco", "poppa": "a_specchio", "timone": "timone_assiale", "finitura": "dipinta_a_bande", "lusso": 0.25},
+ {"famiglia": "barca_a_fasciame_sovrapposto", "propulsione": "remi", "uso": "guerra", "carico": "vuota", "posizione": "in_cantiere", "poppa": "a_punta", "timone": "remo_laterale", "finitura": "polena_scolpita", "lusso": 0.4},
+ {"famiglia": "barchino_a_fondo_piatto", "propulsione": "vela_quadra", "uso": "trasporto_merci", "carico": "sacchi_o_botti", "posizione": "tirata_in_secco", "poppa": "a_punta", "timone": "remo_laterale", "finitura": "legno_catramato", "lusso": 0.12}
+]
