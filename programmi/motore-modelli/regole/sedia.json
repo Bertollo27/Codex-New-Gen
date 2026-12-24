@@ -309,7 +309,43 @@
     "tipo.sedia-tornita",
     "tipo.sedia-a-braccioli",
     "tipo.trono",
-    "tipo.sedia-imbottita"
+    "tipo.sedia-imbottita",
+    "tipo.ceppo",
+    "tipo.sgabello-a-tavole",
+    "tipo.sedia-a-x",
+    "tipo.faldistorio",
+    "tipo.sedia-d-onore",
+    "tipo.cassapanca",
+    "tipo.panca-con-spalliera"
+   ],
+   "sedile": [
+    "sedile.asse_unica",
+    "sedile.assi_accostate",
+    "sedile.paglia_o_giunco",
+    "sedile.cuoio_teso",
+    "sedile.coperchio_di_cassa"
+   ],
+   "stoffe": [
+    "stoffe.nessuna",
+    "stoffe.cuscino_sciolto",
+    "stoffe.drappo_steso_bancale",
+    "stoffe.imbottitura_fissa_con_chiodi",
+    "stoffe.velluto_con_frange"
+   ],
+   "finitura": [
+    "finitura.grezza_d_ascia",
+    "finitura.piallata",
+    "finitura.dipinta",
+    "finitura.lucidata_cera",
+    "finitura.dorata"
+   ],
+   "decoro": [
+    "decoro.nessuno",
+    "decoro.intaglio_a_pergamena",
+    "decoro.traforo_gotico",
+    "decoro.intarsio",
+    "decoro.tornitura",
+    "decoro.stemma"
    ]
   },
   "nota_pronti": "poltrona e poltrona imbottita da riposo sono una classe a parte (Nico 24/12), non ancora costruita: fuori dai pronti",
@@ -350,7 +386,30 @@
     },
     "altrimenti": "uno",
     "nota": "i posti seguono il tipo (una sedia ha un posto): non si estraggono a caso"
+   },
+   "sedile": {
+    "da": "tipo",
+    "mappa": {
+     "tipo.cassapanca": "coperchio_di_cassa",
+     "tipo.panca-con-spalliera": "coperchio_di_cassa",
+     "tipo.sedia-d-onore": "coperchio_di_cassa",
+     "tipo.sedia-a-x": "cuoio_teso",
+     "tipo.faldistorio": "cuoio_teso",
+     "tipo.ceppo": "asse_unica",
+     "tipo.sgabello-a-tavole": "asse_unica"
+    },
+    "nota": "i tipi che hanno un sedile loro (cassa, X, ceppo) lo portano; gli altri lo estraggono dalla scheda"
    }
   }
- }
+ },
+ "forme_per_tipo": {
+  "tipo.ceppo": "sedute_speciali",
+  "tipo.sgabello-a-tavole": "sedute_speciali",
+  "tipo.sedia-a-x": "sedute_speciali",
+  "tipo.faldistorio": "sedute_speciali",
+  "tipo.sedia-d-onore": "sedute_speciali",
+  "tipo.cassapanca": "sedute_speciali",
+  "tipo.panca-con-spalliera": "sedute_speciali"
+ },
+ "nota_forme_per_tipo": "tipi la cui struttura non è l'ossatura della sedia (gambe, sedile, schienale): la forma sta in codice/forme/sedute_speciali.py"
 }

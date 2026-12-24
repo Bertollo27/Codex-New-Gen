@@ -18,7 +18,7 @@ for k, f in enumerate(FILE):
         if o is None or o.type != "MESH": continue
         sc.collection.objects.link(o); o.parent = e
         alto = max(alto, max((o.matrix_world @ Vector(c)).z for c in o.bound_box))
-    r, c = divmod(k, COL); e.location = (c * PASSO, -r * PASSO, 0)
+    r, c = divmod(k, COL); e.location = (c * PASSO, -r * PASSO, 0); e.rotation_euler = (0, 0, math.radians(float(os.environ.get("GIRO", "0"))))   # GIRO: modelli girati di tre quarti
     # numero in piedi davanti al modello, rivolto alla camera, scuro (materiale a nodi: Cycles ignora diffuse_color)
     t = bpy.data.curves.new(f"n{k}", "FONT"); t.body = (ETICHETTE[k] if k < len(ETICHETTE) else str(k + 1)); t.size = PASSO * 0.11
     t.align_x = "CENTER"; t.extrude = 0.004

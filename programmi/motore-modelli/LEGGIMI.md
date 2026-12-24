@@ -51,3 +51,10 @@ Con `"banco": true` nella ricetta (o la variabile `MOTORE_BANCO=1`) una ricetta 
 - **Tavolo**: forma del piano (6), sostegno (4), copertura (9), apparecchiatura e oggetti sopra, numero di assi, traverse, cassetti, finitura, decoro.
 - **Sedute attorno al tavolo** (`regole/sedute.json`, `disposizioni.sedute_tavola`): posti dall'ingombro vero della seduta scelta, composizione dalla ricetta (`"sedute": {"composizione": "panche", "posti": 4}`) o automatica; sedie di uno stesso tavolo coordinate, spaiate solo ai gradini poveri; attorno al tondo in cerchio.
 - **Controllo della scena**: `controllo_scena` nel json della scena rifiuta i mobili compenetrati (fra sedute tutto l'ingombro, fra seduta e tavolo le parti sopra 0,62 m) e manda l'evento `avviso`.
+
+## Sedute con struttura propria e variabili della seduta (24/12)
+
+- `regole/sedia.json` «forme_per_tipo»: i tipi che non nascono dall'ossatura della sedia (ceppo, sgabello a tavole, sedia a X, faldistorio, sedia d'onore, cassapanca, banco con spalliera) passano da `codice/forme/sedute_speciali.py`. L'anello «forma» sceglie il file dal tipo estratto.
+- Sedute attorno al tavolo (`regole/sedute.json`): cassapanca e banco con spalliera entrano fra le panche e, se hanno spalliera o braccioli, restano fuori dal bordo del piano. Ceppo e sgabello a tavole entrano fra gli sgabelli. Da lusso 0,7 il posto a una testa prende un seggio di rango (deduzione da confermare).
+- Variabili della scheda seduta: sedile (asse unica, assi, paglia, cuoio, coperchio della cassa, che segue il tipo), stoffe (cuscino, frange, imbottitura coi chiodi, bancale), finitura (comune a tutti i mobili in `codice/finiture.py`) e decoro (intarsio, tornitura, stemma, pergamena). Dove la forma non le applica, il registro lo scrive nello stato della variabile.
+- Evento `{"evento":"passo","n":…,"nome":…}` prima di ogni pezzo, per il banco.

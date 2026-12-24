@@ -195,7 +195,7 @@ if os.environ.get("SOLO_GUSCIO"):
                "tavolo": {"seme": SEME * 10 + 1, "posa": [round(TX, 4), round(TY, 4), round(math.degrees(TA), 2)], "contesto": CTX_T, "dove": dove,
                           "scelte": SCELTE_T},
                "sedie": [dict(_posa_sedia(q["xl"], q["yl"], q["giro"], q["ang"]), seme=SEME * 10 + 2 + k, scelte=q.get("scelte", {}),
-                              misure=q.get("misure"), uso="attorno_tavola_pasto", lato=q.get("lato"), servizio=q.get("servizio"))
+                              misure=q.get("misure"), uso=q.get("uso", "attorno_tavola_pasto"), lato=q.get("lato"), servizio=q.get("servizio"))
                          for k, q in enumerate(SEDUTE)],
                "sedute": {"avvisi": list(AVVISI_SEDUTE), "composizione": COMPOSIZIONE, "posti": sum(q.get("posti", 1) for q in SEDUTE), "forma_tavolo": FORMA_T,
                           "tavolo": {"lungo": round(TL, 3), "profondo": round(TP, 3)}},

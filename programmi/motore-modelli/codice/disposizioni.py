@@ -44,7 +44,8 @@ def ingombro_seduta(R):
     così la disposizione non mette due sedute dove non ci stanno (sedie lussuose più larghe, braccioli, fianchi)."""
     m = R.dati["misure"]; hi = lambda k, d: (m.get(k) or {}).get("campo", [d, d])[1]
     H = hi("alta", 0.95); W = H * hi("W_su_H", 0.6); D = H * hi("D_su_H", 0.56)
-    if R.scheda("tipo") in ("sgabello", "sgabello-a-tavole") and H < 0.7: W = D = max(W, D, 0.4)     # sgabello: l'alta è quella del sedile
+    if m.get("profonda", {}).get("campo"): D = hi("profonda", D)                 # cassapanca: profondità misurata direttamente
+    if R.scheda("tipo") in ("sgabello", "sgabello-a-tavole", "ceppo") and H < 0.7: W = D = max(W, D, 0.4)     # sgabello: l'alta è quella del sedile
     alto = R.parte("braccioli") or R.parte("fianchi")
     return W, D, bool(alto)
 
@@ -71,11 +72,13 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
         comp = "singole"
     uso = Rg["uso"]; sv = Rg["servizio"]; spaiate = lusso < sv["spaiate_sotto_lusso"]
     fam_s = "sgabelli" if comp == "sgabelli" else "singole"
-    def tipo_per(seme_t):
-        cand = [c for c in candidate("sedia", "tipo") if c["id"] in Rg["famiglie"][fam_s] and "lusso" in c]
-        cand = [c for c in cand if uso in (c.get("dove_puo_stare") or {}).get("ammessi", [uso])]
+    def tipo_per(seme_t, fam=None):
+        fam = fam or fam_s
+        cand = [c for c in candidate("sedia", "tipo") if c["id"] in Rg["famiglie"][fam] and "lusso" in c]
+        u_ = "capotavola" if fam == "capotavola" else uso
+        cand = [c for c in cand if u_ in (c.get("dove_puo_stare") or {}).get("ammessi", [u_])]
         rr_ = np.random.default_rng([int(seme_t), 991]); mira = lusso + rr_.normal(0, 0.1)
-        return min(cand, key=lambda c: abs(c["lusso"] - mira))["id"] if cand else Rg["famiglie"][fam_s][0]
+        return min(cand, key=lambda c: abs(c["lusso"] - mira))["id"] if cand else Rg["famiglie"][fam][0]
     # 1. il tipo (servizio coordinato, o spaiate ai gradini poveri) e il suo ingombro vero
     servizio = None; tipi_spaiati = []
     if not spaiate:
@@ -86,6 +89,11 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
         tipi_spaiati = [tipo_per(int(seme) * 31 + k) for k in range(12)]
         ing = [ingombro_seduta(RegoleSchede("sedia", 5, scelte={"tipo": t}, lusso=lusso, uso=uso)) for t in sorted(set(tipi_spaiati))]
         W = max(i[0] for i in ing); D = max(i[1] for i in ing); alto = any(i[2] for i in ing)
+    # panche: il tipo segue il lusso (panca, cassapanca, banco con spalliera) e la sua profondità sposta la panca dal bordo
+    tipo_panca = None; Dp, alto_p = 0.3, False
+    if comp in ("panche", "misto"):
+        tipo_panca = tipo_per(int(seme) * 13 + 1, "panche")
+        _, Dp, alto_p = ingombro_seduta(RegoleSchede("sedia", int(seme) * 7 + 5, scelte={"tipo": tipo_panca}, lusso=lusso, uso=uso))
     passo_min = W + Rg["gioco_fra_sedute_m"]["valore"]
     if comp == "panche": passo_min = posto                       # sulle panche il posto è quello di una persona, non di una sedia
     posto = max(posto, passo_min)
@@ -129,21 +137,27 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
             panca_qui = comp == "panche" or (comp == "misto" and l == "davanti")
             if panca_qui:
                 f_ = fuori() * 0.5; lung = min(TL + 0.1, max(0.9, k * Rg["posto_m"]["moda"] + 0.1))
-                seats.append({"xl": float(r.normal(0, 0.03)), "yl": segno * (TP / 2 + 0.18 - 0.08 + f_), "ang": ang, "fuori": f_,
+                # senza spalliera né braccioli la panca entra un poco sotto il piano; con parti sopra il piano resta fuori
+                yp = TP / 2 + (Dp / 2 + 0.03 if alto_p else 0.18 - 0.08) + f_
+                seats.append({"xl": float(r.normal(0, 0.03)), "yl": segno * yp, "ang": ang, "fuori": f_,
                               "giro": float(r.normal(0, 2)), "lato": l, "panca": True, "posti": k, "lunga": round(lung, 3)})
             else:
                 passo = max(passo_min, min(posto + 0.05, (TL - 0.1) / k)) if k > 1 else 0
                 for i in range(k):
                     f_ = fuori(); x = (i - (k - 1) / 2) * passo + float(r.normal(0, 0.02))
                     seats.append({"xl": x, "yl": segno * (TP / 2 + fronte - sotto + f_), "ang": ang, "fuori": f_, "giro": giro(), "lato": l})
+    cap_t = None                    # seggio d'onore a una sola testa (deduzione, regole/sedute.json «capotavola»)
+    if teste and lusso >= Rg["capotavola"]["da_lusso"]:
+        cap_t = tipo_per(int(seme) * 17 + 2, "capotavola")
     for lato_t in teste:            # capotavola: girati verso il tavolo dalle teste
         f_ = fuori(); sg = -1 if lato_t == "sx" else 1
         seats.append({"xl": sg * (TL / 2 + fronte - sotto + f_), "yl": float(r.normal(0, 0.02)), "ang": -90.0 * sg,
                       "fuori": f_, "giro": giro() * 0.5, "lato": "testa_" + lato_t})
     for k, s_ in enumerate(seats):
         if s_.get("panca"):
-            s_["scelte"] = {"tipo": "tipo.panca"}; s_["misure"] = {"lunga": s_["lunga"]}
+            s_["scelte"] = {"tipo": tipo_panca or "tipo.panca"}; s_["misure"] = {"lunga": s_["lunga"]}
             if servizio and "tessuto" in servizio: s_["scelte"]["tessuto"] = servizio["tessuto"]
+        elif cap_t and s_["lato"] == "testa_" + teste[0]: s_["scelte"] = {"tipo": cap_t}; s_["capotavola"] = True; s_["uso"] = "capotavola"
         elif servizio: s_["scelte"] = dict(servizio)
         else: s_["scelte"] = {"tipo": tipi_spaiati[k % len(tipi_spaiati)]}
         s_["scelte"]["posizione"] = "al_tavolo"; s_["scelte"]["compagnia"] = "serie_uguale" if not spaiate else "spaiate"   # variabili dello studio dal contesto
