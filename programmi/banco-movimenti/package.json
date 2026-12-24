@@ -1,6 +1,6 @@
 {
   "name": "banco-movimenti",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "private": true,
   "description": "Banco dei movimenti: mostra a Nico animazioni dei corpi, espressioni ed effetti grafici, in tavoli a schede. Programma a sé per Windows.",
   "type": "module",
@@ -12,7 +12,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "costruisci": "node costruisci.mjs",
     "avvia": "node costruisci.mjs && electron .",
-    "installatore": "node costruisci.mjs && electron-builder --win nsis"
+    "installatore": "node costruisci.mjs && electron-builder --win nsis",
+    "pacchetto": "node costruisci.mjs && electron-builder --win dir"
   },
   "devDependencies": {
     "@types/node": "22.19.3",
