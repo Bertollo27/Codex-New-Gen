@@ -1,0 +1,35 @@
+{
+  "codice": "PRG-0014",
+  "nome": "Banco della scena",
+  "gruppo": "3D e animazioni",
+  "necessita": "facoltativo",
+  "consegna": "dentro",
+  "versione": "0.1.0",
+  "peso_mb": 1,
+  "licenza": {
+    "nome": "codice di NG",
+    "url": "https://github.com/Bertollo27/codex-new-gen",
+    "ridistribuibile": true,
+    "credito": ""
+  },
+  "fonte": "programmi/banco-scena",
+  "dipende_da": ["programmi/motore-modelli"],
+  "componenti": [
+    { "nome": "Node.js", "versione": "22.18 o più", "consegna": "scaricato", "fonte": "https://nodejs.org", "licenza": "MIT" },
+    { "nome": "three.js", "versione": "0.182", "consegna": "dentro", "fonte": "https://threejs.org", "licenza": "MIT" },
+    { "nome": "Python", "versione": "3.13", "consegna": "scaricato", "fonte": "https://www.python.org", "licenza": "PSF" },
+    { "nome": "bpy (Blender come modulo Python)", "versione": "5.3", "consegna": "scaricato", "fonte": "https://pypi.org/project/bpy/", "licenza": "GPL-3.0 (solo attrezzo del motore, non ridistribuito)" },
+    { "nome": "numpy, scipy", "versione": "recenti", "consegna": "scaricato", "fonte": "https://pypi.org", "licenza": "BSD" }
+  ],
+  "installa": [
+    "npm ci nella cartella programmi\\banco-scena, poi npm run installatore (su Windows)",
+    "una volta per PC: strumenti\\prepara-motore.ps1 -Repo <cartella del repository> (Python 3.13 + bpy in %LOCALAPPDATA%\\NG\\motore-modelli\\python)"
+  ],
+  "configura": [
+    "%APPDATA%\\banco-scena\\impostazioni.json { python, motore, dati? } (lo scrive prepara-motore.ps1)",
+    "%APPDATA%\\banco-scena\\aggiornamento.json { sorgente, programma: \"programmi/banco-scena\" } per l'aggiornamento all'apertura"
+  ],
+  "verifica": { "comando": "npm test (dalla cartella programmi\\banco-scena)", "esito_atteso": "tutte le prove passano" },
+  "usato_da": ["Nico, come programma a sé: guarda una scena generata dal motore dei modelli, muove il lusso e rigenera col seme"],
+  "chiamato_da": []
+}

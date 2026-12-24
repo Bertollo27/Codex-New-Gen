@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data:">
+  <title>Banco della scena</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<main id="vista">
+  <p id="stato" role="status"></p>
+  <p id="vuoto" hidden>Preparo la scena…</p>
+</main>
+
+<footer id="comandi">
+  <div id="cursori"></div>
+  <button type="button" id="bSeme" title="Rigenera la scena con un altro seme: stesse regole, esemplare nuovo (R)">🎲 Nuovo seme</button>
+  <span id="seme" title="Il seme di questa scena: stesso seme e stessi cursori = stessa scena"></span>
+</footer>
+
+<div id="attesa" hidden>Un attimo…</div>
+<div id="avviso" role="status" hidden></div>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>
