@@ -1,11 +1,17 @@
-// AGGIORNAMENTO ALL'AVVIO (Nico 21/12: «tutti i banchi si aggiornano in automatico all'ultima versione quando aperti da
-// icona»). All'apertura il programma guarda la sua SORGENTE (la copia del repository sul PC, con git e Node) e, se in
-// origin/main c'è una versione più nuova della sua, la scarica, costruisce l'installatore e lo lancia in silenzio dopo
-// essersi chiuso; finita l'installazione il programma si riapre da solo. Il master non è mai bloccato: senza rete, senza
-// sorgente o con un errore il programma si apre com'è, e una versione fallita non si riprova per 6 ore.
-// Solo Node: la finestra d'attesa la mostra il programma (Electron) con le funzioni che passa qui.
-import { execFile, spawn } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+// AGGIORNAMENTO DEI BANCHI (Nico 21/12: «tutti i banchi si aggiornano in automatico all'ultima versione quando aperti da
+// icona»; 24/12: «le installazioni sono molto lente»). Il programma si apre SUBITO con la versione che ha. Poco dopo, in
+// sottofondo e a bassa priorità (il portatile è debole), guarda la sua SORGENTE (la copia del repository sul PC, con git
+// e Node) e, se in origin/main c'è una versione più nuova, la prepara: scarica, costruisce la cartella del programma
+// senza installatore («npm run pacchetto»: niente compressione) e la copia accanto a quella installata
+// («<cartella>.nuova»). Uno script staccato aspetta la chiusura del programma e scambia le due cartelle con due
+// spostamenti (un attimo); se il secondo non riesce rimette la cartella di prima, che resta sempre apribile. La volta
+// dopo si apre la versione nuova. Senza «pacchetto», o con la cartella del programma non scrivibile, si costruisce
+// l'installatore e lo script lo lancia in silenzio alla chiusura (come prima, ma senza far aspettare all'apertura).
+// Il master non è mai bloccato: senza rete, senza sorgente o con un errore non succede niente, e una versione fallita
+// non si riprova per 6 ore.
+import { execFile, spawn, type ChildProcess } from 'node:child_process'
+import { accessSync, constants as fsc, existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { constants as osc, setPriority } from 'node:os'
 import { join, win32 } from 'node:path'
 import { esiste, leggiJson, scriviJson } from './disco.ts'
 
@@ -30,20 +36,26 @@ export interface Ambiente {
   eseguibile: string
   /** è il programma installato? (in prova da sorgente non si aggiorna) */
   installato: boolean
-  /** mostra o aggiorna la finestra d'attesa */
-  avvisa: (testo: string) => void
+  /** il processo del programma: lo script aspetta che finisca */
+  pid?: number
+  /** messaggi per il registro (facoltativo) */
+  avvisa?: (testo: string) => void
   /** comandi esterni: sostituibili nelle prove */
   esegui?: (comando: string, argomenti: string[], cartella: string, attesaMs: number) => Promise<string>
-  /** lancia l'installazione dopo la chiusura: sostituibile nelle prove */
-  lancia?: (installatore: string, eseguibile: string, registro?: string) => Promise<void>
+  /** lancia lo script che lavora dopo la chiusura: sostituibile nelle prove */
+  lancia?: (script: string) => Promise<void>
+  /** copia una cartella in un'altra (robocopy a bassa priorità): sostituibile nelle prove */
+  copia?: (da: string, a: string) => Promise<void>
+  /** la cartella che contiene il programma installato è scrivibile? sostituibile nelle prove */
+  scrivibile?: (cartella: string) => boolean
   /** l'ora (ms): sostituibile nelle prove */
   adesso?: () => number
 }
 
-export type Esito = { stato: 'aggiornato'; da: string; a: string; installatore: string } | { stato: 'uguale' | 'saltato'; nota: string }
+export type Esito = { stato: 'pronto'; da: string; a: string; modo: 'cartella' | 'installatore'; percorso: string } | { stato: 'uguale' | 'saltato'; nota: string }
 
 const RIPROVA_MS = 6 * 3600 * 1000
-const FILE = 'aggiornamento.json', FALLITI = 'aggiornamento-falliti.json', REGISTRO = 'aggiornamento.log'
+const FILE = 'aggiornamento.json', FALLITI = 'aggiornamento-falliti.json', REGISTRO = 'aggiornamento.log', PRONTO = 'aggiornamento-pronto.json'
 
 /** Confronto di versioni a numeri (0.5.10 > 0.5.9). */
 export function piuNuova (a: string, b: string): boolean {
@@ -52,12 +64,23 @@ export function piuNuova (a: string, b: string): boolean {
   return false
 }
 
+/** Un processo a bassa priorità: i suoi figli (npm, electron-builder) la ereditano, il programma resta svelto. */
+function piano (c: ChildProcess) { try { if (c.pid) setPriority(c.pid, osc.priority.PRIORITY_LOW) } catch { /* non si può: va com'è */ } }
+
 const eseguiVero = (comando: string, argomenti: string[], cartella: string, attesaMs: number) => new Promise<string>((ok, ko) => {
   // npm e npx su Windows sono .cmd: passano dalla shell
-  execFile(comando, argomenti, { cwd: cartella, timeout: attesaMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true, shell: process.platform === 'win32' && /^(npm|npx)$/.test(comando) }, (e, out, err) => {
+  piano(execFile(comando, argomenti, { cwd: cartella, timeout: attesaMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true, shell: process.platform === 'win32' && /^(npm|npx)$/.test(comando) }, (e, out, err) => {
     if (e) ko(new Error(`${comando} ${argomenti.join(' ')}: ${(err || e.message).toString().trim().split('\n').slice(-3).join(' ')}`)); else ok(out.toString())
-  })
+  }))
 })
+
+/** robocopy /MIR a bassa priorità: copia solo ciò che manca o è cambiato; i codici sotto 8 sono riusciti. */
+const copiaVera = (da: string, a: string) => new Promise<void>((ok, ko) => {
+  const c = spawn('robocopy', [da, a, '/MIR', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:2', '/W:1'], { windowsHide: true, stdio: 'ignore' })
+  piano(c); c.once('error', ko); c.once('exit', (n) => (n ?? 16) < 8 ? ok() : ko(new Error(`robocopy: codice ${n}`)))
+})
+
+const scrivibileVera = (cartella: string) => { try { accessSync(cartella, fsc.W_OK); return true } catch { return false } }
 
 /** Le impostazioni, o null se non ci sono (programma che non si aggiorna da solo). */
 export function leggiImpostazioni (cartella: string): ImpostazioniAggiornamento | null {
@@ -69,6 +92,16 @@ export function leggiImpostazioni (cartella: string): ImpostazioniAggiornamento 
   } catch { return null }
 }
 
+/** Nella cartella degli installatori restano solo gli ultimi `tieni` Setup (148 MB l'uno): gli altri si tolgono. */
+export function pulisciInstallatori (cartella: string, tieni = 2): string[] {
+  const dir = join(cartella, 'installatore'); if (!existsSync(dir)) return []
+  const l = readdirSync(dir).filter((n) => /\.exe(\.blockmap)?$/i.test(n)).map((n) => join(dir, n))
+  const exe = l.filter((f) => /\.exe$/i.test(f)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs).slice(tieni)
+  const via = l.filter((f) => exe.some((e) => f === e || f === e + '.blockmap'))
+  for (const f of via) { try { rmSync(f, { force: true }) } catch { /* in uso: alla prossima */ } }
+  return via
+}
+
 /** L'installatore che electron-builder ha appena fatto per questa versione. */
 export function trovaInstallatore (cartella: string, versione: string): string | null {
   const dir = join(cartella, 'installatore'); if (!existsSync(dir)) return null
@@ -78,16 +111,17 @@ export function trovaInstallatore (cartella: string, versione: string): string |
 }
 
 /**
- * Controlla e, se serve, aggiorna. Con esito «aggiornato» il programma deve chiudersi subito: l'installatore parte da
- * solo appena il programma è chiuso, e poi lo riapre. Ogni altro esito: il programma si apre com'è.
+ * In sottofondo: se in origin/main c'è una versione più nuova, la prepara e lancia lo script che la mette al posto di
+ * quella installata appena il programma si chiude. Non chiude e non ferma niente: il programma continua com'è.
  */
-export async function aggiornaAllAvvio (a: Ambiente): Promise<Esito> {
+export async function preparaInSottofondo (a: Ambiente): Promise<Esito> {
   const imp = leggiImpostazioni(a.impostazioni)
   if (!imp) return { stato: 'saltato', nota: 'nessuna sorgente impostata' }
   if (imp.spento) return { stato: 'saltato', nota: 'aggiornamento spento' }
   if (!a.installato) return { stato: 'saltato', nota: 'programma in prova, non installato' }
-  const run = a.esegui ?? eseguiVero, ora = (a.adesso ?? Date.now)(), ramo = imp.ramo ?? 'main'
+  const run = a.esegui ?? eseguiVero, ora = (a.adesso ?? Date.now)(), ramo = imp.ramo ?? 'main', dice = a.avvisa ?? (() => {})
   const git = (args: string[], ms = 60000) => run('git', args, imp.sorgente, ms)
+  const casa = win32.dirname(a.eseguibile), nuovaCasa = casa + '.nuova', registro = join(a.impostazioni, REGISTRO), pid = a.pid ?? process.pid
   try {
     await git(['fetch', '--quiet', 'origin', ramo], 20000)
     const pj = JSON.parse(await git(['show', `origin/${ramo}:${imp.programma}/package.json`]))
@@ -95,23 +129,40 @@ export async function aggiornaAllAvvio (a: Ambiente): Promise<Esito> {
     if (!piuNuova(nuova, a.versione)) return { stato: 'uguale', nota: `${a.versione} è l'ultima` }
     const falliti = leggiFalliti(a.impostazioni)
     if (falliti[nuova] && ora - falliti[nuova] < RIPROVA_MS) return { stato: 'saltato', nota: `la ${nuova} non è riuscita da poco: si riprova più tardi` }
+    // già preparata in un'apertura di prima (e non ancora scambiata): basta rilanciare lo script per questo processo
+    const pronto = leggiPronto(a.impostazioni)
+    if (pronto?.versione === nuova && existsSync(pronto.percorso)) {
+      await (a.lancia ?? lanciaStaccato)(pronto.modo === 'cartella' ? comandoScambio(pid, a.eseguibile, pronto.percorso, registro) : comandoInstalla(pid, pronto.percorso, a.eseguibile, registro, false))
+      return { stato: 'pronto', da: a.versione, a: nuova, modo: pronto.modo, percorso: pronto.percorso }
+    }
     try {
-      a.avvisa(`È uscita la versione ${nuova} (hai la ${a.versione}). La preparo: ci vuole circa un minuto…`)
+      dice(`versione ${nuova}: la preparo in sottofondo`)
       const lockPrima = await git(['rev-parse', `HEAD:${imp.programma}/package-lock.json`]).catch(() => '')
       await git(['merge', '--ff-only', '--quiet', `origin/${ramo}`])
       const lockDopo = await git(['rev-parse', `HEAD:${imp.programma}/package-lock.json`]).catch(() => '')
       const radice = (await git(['rev-parse', '--show-toplevel'])).trim()
       const cartella = join(radice, imp.programma)
-      if (lockPrima.trim() !== lockDopo.trim() || !existsSync(join(cartella, 'node_modules'))) {
-        a.avvisa(`Versione ${nuova}: scarico i pezzi nuovi…`); await run('npm', ['ci', '--no-audit', '--no-fund'], cartella, 15 * 60000)
+      if (lockPrima.trim() !== lockDopo.trim() || !existsSync(join(cartella, 'node_modules'))) await run('npm', ['ci', '--no-audit', '--no-fund'], cartella, 30 * 60000)
+      const conPacchetto = !!JSON.parse(readFileSync(join(cartella, 'package.json'), 'utf8')).scripts?.pacchetto
+      let esito: Esito
+      if (conPacchetto && (a.scrivibile ?? scrivibileVera)(win32.dirname(casa))) {
+        await run('npm', ['run', 'pacchetto'], cartella, 30 * 60000)
+        const da = join(cartella, 'installatore', 'win-unpacked')
+        if (!existsSync(join(da, win32.basename(a.eseguibile)))) throw new Error('cartella del programma nuovo non trovata')
+        await (a.copia ?? copiaVera)(da, nuovaCasa)
+        await (a.lancia ?? lanciaStaccato)(comandoScambio(pid, a.eseguibile, nuovaCasa, registro))
+        esito = { stato: 'pronto', da: a.versione, a: nuova, modo: 'cartella', percorso: nuovaCasa }
+      } else {
+        await run('npm', ['run', 'installatore'], cartella, 30 * 60000)
+        const exe = trovaInstallatore(cartella, nuova)
+        if (!exe) throw new Error('installatore non trovato')
+        await (a.lancia ?? lanciaStaccato)(comandoInstalla(pid, exe, a.eseguibile, registro, false))
+        esito = { stato: 'pronto', da: a.versione, a: nuova, modo: 'installatore', percorso: exe }
       }
-      a.avvisa(`Versione ${nuova}: costruisco l'installatore…`)
-      await run('npm', ['run', 'installatore'], cartella, 15 * 60000)
-      const exe = trovaInstallatore(cartella, nuova)
-      if (!exe) throw new Error('installatore non trovato')
-      a.avvisa(`Versione ${nuova} pronta: installo e riapro il programma…`)
-      await (a.lancia ?? lanciaDopoLaChiusura)(exe, a.eseguibile, join(a.impostazioni, REGISTRO))
-      return { stato: 'aggiornato', da: a.versione, a: nuova, installatore: exe }
+      pulisciInstallatori(cartella)
+      scriviJson(join(a.impostazioni, PRONTO), { versione: nuova, modo: esito.modo, percorso: esito.percorso })
+      dice(`versione ${nuova} pronta: si mette alla chiusura`)
+      return esito
     } catch (e) {
       falliti[nuova] = ora; scriviJson(join(a.impostazioni, FALLITI), falliti)
       return { stato: 'saltato', nota: `aggiornamento alla ${nuova} non riuscito: ${(e as Error).message}` }
@@ -119,6 +170,34 @@ export async function aggiornaAllAvvio (a: Ambiente): Promise<Esito> {
   } catch (e) {
     return { stato: 'saltato', nota: `niente controllo (rete o sorgente): ${(e as Error).message}` }
   }
+}
+
+function leggiPronto (cartella: string): { versione: string; modo: 'cartella' | 'installatore'; percorso: string } | null {
+  try { const f = join(cartella, PRONTO); return esiste(f) ? JSON.parse(readFileSync(f, 'utf8')) : null } catch { return null }
+}
+
+/**
+ * Lo script dello SCAMBIO DELLE CARTELLE: aspetta la chiusura del programma (anche dei processi d'aiuto), porta il
+ * disinstallatore nella cartella nuova, poi due spostamenti: la cartella di prima diventa «.vecchia» e la nuova prende
+ * il suo posto. Se il primo non riesce (programma riaperto, file in uso) non cambia niente; se il secondo non riesce si
+ * rimette la cartella di prima. La «.vecchia» resta fino al prossimo scambio (per tornare indietro a mano).
+ */
+export function comandoScambio (pid: number, eseguibile: string, nuova: string, registro?: string): string {
+  const q = (s: string) => `'${s.replace(/'/g, "''")}'`, casa = win32.dirname(eseguibile), vecchia = casa + '.vecchia'
+  return [
+    ...(registro ? [`Start-Transcript -Path ${q(registro)} -Append | Out-Null`] : []),
+    `Wait-Process -Id ${pid} -ErrorAction SilentlyContinue`,
+    `$exe = ${q(eseguibile)}; $fine = (Get-Date).AddSeconds(30)`,
+    'while ((Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) -and (Get-Date) -lt $fine) { Start-Sleep -Milliseconds 500 }',
+    'Start-Sleep -Seconds 1',
+    `$casa = ${q(casa)}; $nuova = ${q(nuova)}; $vecchia = ${q(vecchia)}`,
+    `if (-not (Test-Path -LiteralPath (Join-Path $nuova ${q(win32.basename(eseguibile))}))) { "manca la versione nuova: niente scambio"; exit }`,
+    "Get-ChildItem -LiteralPath $casa -Filter 'Uninstall*.exe' -ErrorAction SilentlyContinue | Copy-Item -Destination $nuova -ErrorAction SilentlyContinue",
+    'if (Test-Path -LiteralPath $vecchia) { Remove-Item -LiteralPath $vecchia -Recurse -Force -ErrorAction SilentlyContinue }',
+    'try { Move-Item -LiteralPath $casa -Destination $vecchia -ErrorAction Stop } catch { "scambio non riuscito (programma in uso?): resta la versione di prima"; exit }',
+    'try { Move-Item -LiteralPath $nuova -Destination $casa -ErrorAction Stop; "scambiato: versione nuova al suo posto" } catch { Move-Item -LiteralPath $vecchia -Destination $casa; "scambio non riuscito: rimessa la versione di prima" }',
+    ...(registro ? ['Stop-Transcript | Out-Null'] : [])
+  ].join('\n')
 }
 
 function leggiFalliti (cartella: string): Record<string, number> {
@@ -130,7 +209,7 @@ function leggiFalliti (cartella: string): Record<string, number> {
  * installa in silenzio nella stessa cartella e riapre il programma. Scrive tutto in `registro`
  * (aggiornamento.log nelle impostazioni), così si vede a che punto si è fermato.
  */
-export function comandoInstalla (pid: number, installatore: string, eseguibile: string, registro?: string): string {
+export function comandoInstalla (pid: number, installatore: string, eseguibile: string, registro?: string, riapri = true): string {
   const q = (s: string) => `'${s.replace(/'/g, "''")}'`
   return [
     ...(registro ? [`Start-Transcript -Path ${q(registro)} -Append | Out-Null`] : []),
@@ -144,8 +223,7 @@ export function comandoInstalla (pid: number, installatore: string, eseguibile: 
     `$p = Start-Process -Wait -PassThru -FilePath ${q(installatore)} -ArgumentList '/S', ${q('/D=' + win32.dirname(eseguibile))}`,
     '"installatore finito, codice $($p.ExitCode)"',
     // riaperto con la sua cartella come cartella di lavoro: da WMI sarebbe System32 (scultura sul pc2, 22/12)
-    `Start-Process -FilePath ${q(eseguibile)} -WorkingDirectory ${q(win32.dirname(eseguibile))}`,
-    '"riaperto"',
+    ...(riapri ? [`Start-Process -FilePath ${q(eseguibile)} -WorkingDirectory ${q(win32.dirname(eseguibile))}`, '"riaperto"'] : []),
     ...(registro ? ['Stop-Transcript | Out-Null'] : [])
   ].join('\n')
 }
@@ -168,8 +246,7 @@ export function comandoLancio (script: string): string {
  * Lancia lo script staccato dal programma; risponde solo quando è davvero partito (sennò il programma non si chiude).
  * Prima con WMI (fuori dal job); se WMI non va, figlio staccato come prima.
  */
-const lanciaDopoLaChiusura = (installatore: string, eseguibile: string, registro?: string) => {
-  const script = comandoInstalla(process.pid, installatore, eseguibile, registro)
+const lanciaStaccato = (script: string) => {
   const ps = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden']
   const conWmi = () => new Promise<void>((ok, ko) => {
     execFile('powershell.exe', [...ps, '-Command', comandoLancio(script)], { timeout: 30000, windowsHide: true }, (e) => e ? ko(e) : ok())
@@ -189,28 +266,21 @@ export interface PezziElectron {
   BrowserWindow: new (o: Record<string, unknown>) => { loadURL (u: string): Promise<void>; webContents: { executeJavaScript (c: string): Promise<unknown> }; destroy (): void; isDestroyed (): boolean }
 }
 
+/** Quanto aspetta dopo l'apertura prima di guardare (il programma intanto finisce di caricare i modelli). */
+export const ATTESA_SOTTOFONDO_MS = 45_000
+
 /**
- * Da chiamare in app.whenReady() PRIMA di aprire la finestra: true = si sta aggiornando (il programma si chiude, poi
- * l'installatore lo riapre); false = aprire la finestra normale. Con un'altra copia del programma già aperta non si
- * aggiorna (i file sono in uso). `--senza-aggiornare` fra gli argomenti salta il controllo.
+ * Da chiamare in app.whenReady(): risponde subito false (si apre la finestra normale, sempre) e, poco dopo, prepara la
+ * versione nuova in sottofondo; la versione nuova si mette da sola quando il programma si chiude. Con un'altra copia
+ * del programma già aperta non si fa niente. `--senza-aggiornare` fra gli argomenti salta il controllo. Nome, colore e
+ * icona restano per compatibilità con i banchi che la chiamano (non c'è più la finestra d'attesa).
  */
-export async function avvioConAggiornamento (e: PezziElectron, nome: string, colore: string, icona?: string): Promise<boolean> {
+export async function avvioConAggiornamento (e: PezziElectron, nome: string, _colore?: string, _icona?: string): Promise<boolean> {
   if (process.argv.includes('--senza-aggiornare') || !e.app.requestSingleInstanceLock()) return false
-  let w: InstanceType<PezziElectron['BrowserWindow']> | null = null
-  const avvisa = (t: string) => {
-    if (!w) {
-      w = new e.BrowserWindow({ width: 520, height: 170, resizable: false, minimizable: false, maximizable: false, title: nome, autoHideMenuBar: true, backgroundColor: '#1d1f24', ...(icona ? { icon: icona } : {}) })
-      const html = `<!doctype html><meta charset="utf-8"><body style="margin:0;font:15px system-ui;color:#eee;background:#1d1f24;display:flex;flex-direction:column;justify-content:center;height:100vh;padding:0 24px;box-sizing:border-box;border-top:6px solid ${colore}"><b style="font-size:17px;margin-bottom:8px">${nome.replace(/[<&]/g, '')}: aggiornamento</b><div id="t"></div></body>`
-      void w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html)).then(() => w && !w.isDestroyed() && w.webContents.executeJavaScript(`document.getElementById('t').textContent=${JSON.stringify(t)}`))
-      return
-    }
-    if (!w.isDestroyed()) void w.webContents.executeJavaScript(`document.getElementById('t').textContent=${JSON.stringify(t)}`).catch(() => {})
-  }
-  const esito = await aggiornaAllAvvio({ versione: e.app.getVersion(), impostazioni: e.app.getPath('userData'), eseguibile: process.execPath, installato: e.app.isPackaged, avvisa })
-  console.log(`[aggiornamento] ${esito.stato === 'aggiornato' ? `${esito.da} → ${esito.a}` : esito.nota}`)
-  if (esito.stato === 'aggiornato') { e.app.quit(); return true }
-  // la finestra d'attesa si chiude DOPO che il programma ha aperto la sua (sennò «tutte le finestre chiuse» lo chiude)
-  const attesa = w as { isDestroyed (): boolean; destroy (): void } | null
-  if (attesa) setTimeout(() => { if (!attesa.isDestroyed()) attesa.destroy() }, 1500)
+  const t = setTimeout(() => {
+    void preparaInSottofondo({ versione: e.app.getVersion(), impostazioni: e.app.getPath('userData'), eseguibile: process.execPath, installato: e.app.isPackaged, avvisa: (x) => console.log(`[aggiornamento] ${nome}: ${x}`) })
+      .then((esito) => console.log(`[aggiornamento] ${esito.stato === 'pronto' ? `${esito.da} → ${esito.a} alla chiusura (${esito.modo})` : esito.nota}`), () => {})
+  }, ATTESA_SOTTOFONDO_MS)
+  t.unref?.()
   return false
 }
