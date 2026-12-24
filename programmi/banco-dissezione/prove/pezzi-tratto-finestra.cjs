@@ -24,7 +24,7 @@ const { _electron } = require('playwright')
   const riga = async (nome) => {
     await w.click('#strumentiPezzi [data-strumento="linea"]'); await w.waitForTimeout(300)
     const prima = await w.textContent('#contaGruppo')
-    for (const fy of [0.3, 0.35, 0.4, 0.45, 0.5]) { await w.mouse.click(cx, box.y + box.height * fy); await w.waitForTimeout(700); if (await w.locator('#sceltaColore').isVisible()) { yRiga = box.y + box.height * fy; break } }
+    for (const fy of [0.3, 0.35, 0.4, 0.45, 0.5]) { await w.mouse.click(cx, box.y + box.height * fy); await w.waitForTimeout(700); if (await w.locator('#sceltaColore').isVisible() && /^[1-9]/.test(await w.textContent('#contaColore'))) { yRiga = box.y + box.height * fy; break } }
     out[nome] = { accesiPrima: prima, accesiDopo: await w.textContent('#contaGruppo'), giallo: await w.evaluate(() => document.getElementById('contaColore').textContent), avviso: await w.evaluate(() => document.getElementById('avviso').hidden ? '' : document.getElementById('avviso').textContent) }
     await w.keyboard.press('Escape')
   }
@@ -54,5 +54,9 @@ const { _electron } = require('playwright')
   for (const fy of [0.3, 0.35, 0.4, 0.45, 0.5]) { await w.mouse.click(cx, box.y + box.height * fy); await w.waitForTimeout(700); if (await w.locator('#sceltaColore').isVisible()) break }
   out.rigaStrumenti = await w.evaluate(() => document.getElementById('contaColore').textContent)
   await foto(3)
+  // la riga dopo il pennello, di nuovo nei Pezzi (Nico 24/12 17:19: «non si attiva»)
+  await w.click('[data-schermata="pezzi"]'); await w.waitForTimeout(800)
+  await w.click('#strumentiPezzi [data-strumento="pennello"]'); await w.mouse.move(cx, yRiga); await w.mouse.down(); await w.mouse.move(cx + 6, yRiga + 4, { steps: 3 }); await w.mouse.up(); await w.waitForTimeout(400)
+  await riga('rigaDopoPennello')
   out.err = err; console.log(JSON.stringify(out, null, 1)); await app.close()
 })().catch(e => { console.error(e); process.exit(1) })

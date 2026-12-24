@@ -1,7 +1,7 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene l'archivio dei fascicoli e risponde alla
 // pagina solo con le azioni per nome. Il file del modello lo porta lui nella libreria (incamera) e lo legge da lì:
 // la pagina riceve i byte già letti, così non tocca mai il disco.
-import { app, BrowserWindow, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
+import { app, BrowserWindow, webContents, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
 import { COLORI_BANCHI } from '../../../comune/src/icona.ts'
 import { appendFileSync, readFileSync } from 'node:fs'
@@ -195,7 +195,7 @@ ipcMain.handle('banco:scheda-modello', (e, codice: unknown, nome: unknown) => ri
 
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12), poi la finestra
 app.whenReady().then(async () => {
-  if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di Dissezione', COLORI_BANCHI['banco-dissezione'], ICONA)) return
+  if (await avvioConAggiornamento({ app, BrowserWindow, webContents }, 'Banco di Dissezione', COLORI_BANCHI['banco-dissezione'], ICONA)) return
   servi(import.meta.dirname); finestra()
   // si riaprono i modelli dell'ultima volta, ognuno nella sua scheda, con davanti quello che era davanti
   const r = ricordate()

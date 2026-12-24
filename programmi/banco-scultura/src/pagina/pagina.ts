@@ -12,7 +12,7 @@ import { chatDelTavolo, collegaChat, disegnaChat, disegnaSegni, parlaDi } from '
 import { disegnaStira, pulisciZone } from './gesti.ts'
 import { PANNELLO_RIGHELLO, PANNELLO_SEZIONE, aggiornaSezione, caricaRiferimento, disegnaMisure, elencaMisure, guardaDa, piazzaRif, righello } from './misure.ts'
 import * as THREE from 'three'
-import { aOgniFotogramma, busto, cam, colora, ctr, main } from './vista.ts'
+import { aOgniFotogramma, busto, cam, colora, ctr, main, rend } from './vista.ts'
 import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
 import { barraZoom } from '../../../comune/src/pagina/zoom.ts'
 import { sfogliaLibreria } from './libreria.ts'
@@ -211,4 +211,5 @@ void (async () => {
 // muoversi nella vista coi tasti W A S D (Q/E giù e su, Maiusc più veloce), dalla base comune (Nico 22/12)
 muoviConWasd({ chiave: 'scultura', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update() })
 // zoom a barra sul lato destro della vista, insieme alla rotella (base comune, Nico 24/12)
-barraZoom({ contenitore: main, chiave: 'scultura', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update(), grandezza: grandezzaTavolo, ascolta: aOgniFotogramma })
+barraZoom({ contenitore: main, chiave: 'scultura', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update(), grandezza: grandezzaTavolo, ascolta: aOgniFotogramma, rotella: rend.domElement })
+ctr.enableZoom = false   // la rotella la fa la barra, a passo fisso

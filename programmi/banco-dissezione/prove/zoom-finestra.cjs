@@ -25,7 +25,10 @@ const { _electron } = require('playwright')
   await foto(1)
   const tela = await w.locator('#vista > canvas').boundingBox()
   await w.mouse.move(tela.x + tela.width / 2, tela.y + tela.height / 2)
-  for (let i = 0; i < 6; i++) { await w.mouse.wheel(0, 300); await w.waitForTimeout(80) }
+  // la rotella: stesso passo che giri piano (100) o in fretta (300) (Nico 24/12: «sempre alla velocità massima»)
+  const a0 = await pos(); await w.mouse.wheel(0, 100); await w.waitForTimeout(300); const a1 = await pos(); await w.mouse.wheel(0, 300); await w.waitForTimeout(300); const a2 = await pos()
+  out.passoPiano = +(a1 - a0).toFixed(2); out.passoFretta = +(a2 - a1).toFixed(2)
+  for (let i = 0; i < 4; i++) { await w.mouse.wheel(0, 100); await w.waitForTimeout(80) }
   await w.waitForTimeout(400)
   out.dopoRotella = await pos()
   await w.click('[data-fase="colore"]')

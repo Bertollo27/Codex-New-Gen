@@ -1,6 +1,6 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene il catalogo e risponde alla pagina solo con
 // le azioni per nome. I file (pacchetti, esempi) li legge lui: la pagina non tocca mai il disco.
-import { app, BrowserWindow, dialog, ipcMain, shell, WebContentsView, type WebContents } from 'electron'
+import { app, BrowserWindow, webContents, dialog, ipcMain, shell, WebContentsView, type WebContents } from 'electron'
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { esegui } from '../catalogo/azioni.ts'
@@ -98,7 +98,7 @@ function ricordate (): { aperte: string[]; davanti: string } {
 
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12), poi la finestra
 app.whenReady().then(async () => {
-  if (await avvioConAggiornamento({ app, BrowserWindow }, 'Bottega di pittura', COLORI_BANCHI['bottega-pittura'], ICONA)) return
+  if (await avvioConAggiornamento({ app, BrowserWindow, webContents }, 'Bottega di pittura', COLORI_BANCHI['bottega-pittura'], ICONA)) return
   finestra()
 })
 app.on('window-all-closed', () => esci())

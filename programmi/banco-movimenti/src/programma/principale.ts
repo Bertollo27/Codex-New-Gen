@@ -1,6 +1,6 @@
 // IL PROGRAMMA (processo principale di Electron): un'unica finestra coi tavoli in schede come un browser (base
 // comune), l'archivio dei tavoli e la porta di Claude. La pagina chiede tutto per nome: non tocca mai il disco.
-import { app, BrowserWindow, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
+import { app, BrowserWindow, webContents, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
 import { appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
@@ -77,7 +77,7 @@ function apri (tavolo: string, davanti = true) {
 
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (base comune), poi la finestra
 app.whenReady().then(async () => {
-  if (await avvioConAggiornamento({ app, BrowserWindow }, NOME, COLORE, ICONA)) return
+  if (await avvioConAggiornamento({ app, BrowserWindow, webContents }, NOME, COLORE, ICONA)) return
   const a = T.aperti(ctx)
   if (!a.aperti.length) await apri(T.nuovo(ctx, 'Primo tavolo').codice)
   else { for (const t of a.aperti) await apri(t, false).catch(() => undefined); if (a.davanti) schede?.attiva(a.davanti) }
