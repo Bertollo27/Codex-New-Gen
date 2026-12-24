@@ -16,7 +16,7 @@ meno cose a schermo e più chiarezza grafica». Quindi: scena a tutto schermo, s
   Senza pannello mostra solo il lusso.
 - Il cursore genera quando lo si lascia; «🎲 Nuovo seme» (o il tasto R) rigenera con un altro seme.
 - Mentre il motore lavora resta la scena di prima: ogni pezzo nuovo prende il posto del suo appena arriva (prima la
-  stanza, poi tavolo e sedie). Un cambio a metà ferma la generazione vecchia.
+  stanza, poi tavolo e sedie). Un cambio a metà ferma la generazione vecchia. Se il motore si ferma, un avviso fisso dice dove e perché (registro intero in `errore.txt` nella cartella della generazione) e torna intera la scena di prima.
 - Ogni scena fatta resta su disco (`<dati>/scene/<ricetta>/seme-N/lusso-LLLL/`): tornare a un lusso già visto è
   immediato. Con un lusso nuovo il motore rifà tutto (la stanza costa ~5 s e le sedie si mettono secondo le misure del
   tavolo, che cambiano col lusso); i pezzi arrivano man mano, le sedie in parallelo (l'ordine è il campo `n`).

@@ -62,3 +62,10 @@ test('motore mancante: errore SC-0003 come notizia; glb fuori dalla cartella rif
   assert.equal(n[0]?.tipo, 'errore'); assert.match(n[0]?.tipo === 'errore' ? n[0].messaggio : '', /Motore non trovato/)
   assert.throws(() => R.leggiGlb(ctx, '/etc/passwd.glb'), (e: Error & { codice?: string }) => e.codice === 'SC-0004')
 })
+
+test('messaggio quando il motore si ferma: dove, perché in una riga, file dei dettagli', () => {
+  const coda = 'Traceback (most recent call last):\n  File "stanza.py", line 40, in <module>\nFileNotFoundError: [Errno 2] No such file: dati-studi/ambienti/E2231.json\nAltro rumore'
+  const m = R.messaggioErrore({ codice: 1, coda }, [], '/x/errore.txt')
+  assert.match(m, /^Il motore si è fermato prima del primo pezzo \(codice 1\)\.\nFileNotFoundError: .*E2231\.json\nDettagli: \/x\/errore\.txt$/)
+  assert.match(R.messaggioErrore({ codice: 2, coda: 'boh' }, ['stanza', 'sedia', 'sedia'], 'f'), /dopo stanza, sedia \(codice 2\)\.\nboh/)
+})

@@ -10,7 +10,7 @@ con la scena dell'angolo, un cursore del lusso e un pulsante che rigenera il sem
 3. Il cursore genera al rilascio; il seme nuovo è sempre diverso da quello di prima; stesso seme e cursori = stessa scena.
 4. Pezzi mostrati man mano; la scena vecchia resta finché la nuova non la sostituisce; una generazione superata si ferma.
 5. Scene fatte su disco e rimostrate senza motore.
-6. Errori del motore (manca, Python senza bpy, si ferma) in un avviso leggibile col pezzo di registro che serve; il banco non si blocca.
+6. Errori del motore (manca, Python senza bpy, si ferma) in un avviso leggibile che resta finché non si clicca o si rigenera: dove si è fermato (dopo quali pezzi), il perché in una riga, il file `errore.txt` col registro intero. I pezzi nuovi arrivati a metà si tolgono e torna intera la scena di prima; il banco non si blocca.
 
 ## Prove
 

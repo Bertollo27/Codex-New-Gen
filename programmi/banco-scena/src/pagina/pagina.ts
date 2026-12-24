@@ -18,10 +18,12 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySele
 const CHIAVE = new URLSearchParams(location.search).get('scena') ?? 'angolo'
 const avv = $('#avviso'), statoEl = $('#stato')
 let timerAvviso = 0
-function avvisa (testo: string, errore = true) {
-  avv.textContent = testo; avv.classList.toggle('buono', !errore); avv.hidden = false
-  clearTimeout(timerAvviso); timerAvviso = window.setTimeout(() => { avv.hidden = true }, errore ? 9000 : 2500)
+/** fisso = resta finché non si clicca o parte una generazione nuova (il motore che si ferma non deve sparire da solo). */
+function avvisa (testo: string, errore = true, fisso = false) {
+  avv.textContent = testo; avv.classList.toggle('buono', !errore); avv.classList.toggle('fisso', fisso); avv.hidden = false
+  clearTimeout(timerAvviso); if (!fisso) timerAvviso = window.setTimeout(() => { avv.hidden = true }, errore ? 9000 : 2500)
 }
+avv.addEventListener('click', () => { avv.hidden = true })
 const chiama = <T>(f: () => Promise<Risposta<T>>) => chiamaComune(f, { attesa: $('#attesa'), avvisa: (t) => avvisa(t) })
 const azione = <T>(nome: string, dati?: unknown) => chiama(() => window.scena.azione<T>(nome, dati))
 
@@ -64,6 +66,7 @@ function inquadra (soggetto: THREE.Object3D[]) {
 // ---------- i pezzi della scena
 const caricatore = new GLTFLoader()
 const pezzi = new Map<string, THREE.Object3D>()      // nome#n → oggetto
+const nascosti = new Map<string, THREE.Object3D>()   // pezzi della scena di prima coperti da quelli nuovi del giro in corso
 let arrivati = new Set<string>(), primaVolta = true, giro = 0
 const chiavePezzo = (nome: string, n: number) => `${nome}#${n}`
 
@@ -74,7 +77,10 @@ async function metti (nome: string, n: number, glb: string, mioGiro: number) {
   if (mioGiro !== giro) return
   g.scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true } })
   const k = chiavePezzo(nome, n), vecchio = pezzi.get(k)
-  if (vecchio) { tutto.remove(vecchio); libera(vecchio) }
+  if (vecchio) {
+    // si nasconde e basta: se il motore si ferma a metà torna al suo posto
+    if (nascosti.has(k)) { tutto.remove(vecchio); libera(vecchio) } else { vecchio.visible = false; nascosti.set(k, vecchio) }
+  }
   tutto.add(g.scene); pezzi.set(k, g.scene); arrivati.add(k)
   $('#vuoto').hidden = true
   if (primaVolta && pezzi.size === 1) inquadra([])   // la prima cosa che arriva: si guarda tutto, poi i mobili alla fine
@@ -85,6 +91,14 @@ function libera (o: THREE.Object3D) {
 /** Finita una generazione: via i pezzi che la scena nuova non ha (es. una sedia in meno). */
 function togliVecchi () {
   for (const [k, o] of pezzi) if (!arrivati.has(k)) { tutto.remove(o); libera(o); pezzi.delete(k) }
+  for (const o of nascosti.values()) { tutto.remove(o); libera(o) }
+  nascosti.clear(); arrivati = new Set()
+}
+/** Generazione fermata a metà: via i pezzi nuovi, torna intera la scena di prima. */
+function rimettiVecchi () {
+  for (const [k, o] of nascosti) { const nuovo = pezzi.get(k); if (nuovo && nuovo !== o) { tutto.remove(nuovo); libera(nuovo) } o.visible = true; pezzi.set(k, o) }
+  for (const k of arrivati) if (!nascosti.has(k)) { const o = pezzi.get(k); if (o) { tutto.remove(o); libera(o); pezzi.delete(k) } }
+  nascosti.clear(); arrivati = new Set()
 }
 
 // ---------- cursori e seme
@@ -125,7 +139,8 @@ addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.ctrlK
 window.scena.suNotizia((x) => {
   if (x.chiave !== CHIAVE) return
   if (x.tipo === 'inizio') {
-    giro++; arrivati = new Set()
+    rimettiVecchi(); giro++; arrivati = new Set(); $('#vuoto').textContent = 'Preparo la scena…'
+    if (avv.classList.contains('fisso')) avv.hidden = true
     statoEl.textContent = x.giaFatta ? '' : 'Genero la scena…'; statoEl.classList.toggle('lavora', !x.giaFatta)
   } else if (x.tipo === 'pezzo') {
     if (!statoEl.classList.contains('lavora')) { void metti(x.nome, x.n, x.glb, giro); return }
@@ -146,7 +161,9 @@ window.scena.suNotizia((x) => {
     if (!x.giaFatta) setTimeout(() => { if (mio === giro && !statoEl.classList.contains('lavora')) statoEl.textContent = '' }, 4000)
   } else if (x.tipo === 'errore') {
     statoEl.classList.remove('lavora'); statoEl.textContent = ''
-    avvisa(x.messaggio)
+    giro++; rimettiVecchi()
+    avvisa(pezzi.size ? `${x.messaggio}\nResta la scena di prima.` : x.messaggio, true, true)
+    if (!pezzi.size) $('#vuoto').textContent = 'Nessuna scena: il motore si è fermato.'
   }
 })
 const nomeBello = (n: string) => ({ stanza: 'stanza', tavolo: 'tavolo', sedia: 'sedia' } as Record<string, string>)[n] ?? n
