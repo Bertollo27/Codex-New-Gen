@@ -127,7 +127,8 @@ function avviaMotore (ctx: Contesto, chiave: string, r: Ricetta, cartella: strin
   inCorso.set(chiave, l); ctx.registra?.(`motore lanciato (${chiave}, seme ${r.seme}, lusso ${r.lusso}, pid ${l.processo.pid ?? '—'})`)
   if (conInizio) avvisa({ tipo: 'inizio', chiave, ricetta: r, giaFatta: false })
   void l.finito.then((esito) => {
-    ctx.registra?.(`motore chiuso (${chiave}, seme ${r.seme}, codice ${esito.codice ?? '—'}${l.fermato ? ', fermato' : ''}, ${Math.round((Date.now() - t0) / 1000)} s)`)
+    const sec = (ms?: number) => ms === undefined ? '—' : `${(ms / 1000).toFixed(1)} s`
+    ctx.registra?.(`motore chiuso (${chiave}, seme ${r.seme}, codice ${esito.codice ?? '—'}${l.fermato ? ', fermato' : ''}, ${Math.round((Date.now() - t0) / 1000)} s; prima riga dopo ${sec(l.tempi.primaRiga)}, primo evento dopo ${sec(l.tempi.primoEvento)})`)
     if (!vivo()) return
     inCorso.delete(chiave)
     if (l.fermato) return

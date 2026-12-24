@@ -112,6 +112,8 @@ export function dentro (dati: string, file: string): boolean {
 
 export interface Lavoro {
   ricetta: Ricetta
+  /** ms dall'avvio alla prima riga del motore e al primo evento (quanto pesano Python e l'import di bpy) */
+  tempi: { primaRiga?: number; primoEvento?: number }
   cartella: string
   processo: ChildProcess
   fermato: boolean
@@ -125,14 +127,16 @@ export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: E
   if (!existsSync(join(m.codice, m.script))) throw new ErroreComune(`Motore non trovato: manca ${join(m.codice, m.script)}`, 'SC-0003')
   mkdirSync(cartella, { recursive: true }); if (cache) mkdirSync(cache, { recursive: true })
   const p = spawn(m.python, [m.script, JSON.stringify(perMotore(r)), cartella], { cwd: m.codice, windowsHide: true, detached: process.platform !== 'win32', env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', MOTORE_BANCO: '1', ...(cache ? { MOTORE_CACHE: cache } : {}) } })
-  const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false }
+  const t0 = Date.now(), tempi: Lavoro['tempi'] = {}
+  const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false, tempi }
   let resto = '', coda: string[] = []
   const ricorda = (s: string) => { for (const x of s.split(/\r?\n/)) if (x.trim()) coda.push(x.slice(0, 400)); if (coda.length > 30) coda = coda.slice(-30) }
   p.stdout.setEncoding('utf8'); p.stderr.setEncoding('utf8')
   p.stdout.on('data', (s: string) => {
+    tempi.primaRiga ??= Date.now() - t0
     resto += s
     const righe = resto.split(/\r?\n/); resto = righe.pop() ?? ''
-    for (const riga of righe) { const e = leggiRiga(riga); if (e) suEvento(e); else ricorda(riga) }
+    for (const riga of righe) { const e = leggiRiga(riga); if (e) { tempi.primoEvento ??= Date.now() - t0; suEvento(e) } else ricorda(riga) }
   })
   p.stderr.on('data', (s: string) => ricorda(s))
   l.finito = new Promise((ok) => {
