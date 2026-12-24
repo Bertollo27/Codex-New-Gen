@@ -1,0 +1,491 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "letto",
+ "nodo": "O12221 mobili (cartella O1223-mobili) + O223 imbottiti",
+ "nota": "Struttura minima del letto: un piano su cui si dorme (a terra, su telaio, in una cassa o in un armadio) e ciò che ci sta sopra. Famiglia, posti, testata, fondo, biancheria, cortine, posizione, vicini, legno e tessuti vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/letto.json).",
+ "misure": {
+  "lungo": {
+   "campo": [
+    1.8,
+    2.2
+   ],
+   "moda": 1.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "largo_uno": {
+   "campo": [
+    0.8,
+    1.1
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "largo_due": {
+   "campo": [
+    1.3,
+    1.8
+   ],
+   "moda": 1.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima; letti del Met con drappi larghi 1,4-2,0 m)"
+  },
+  "largo_famiglia": {
+   "campo": [
+    1.7,
+    2.1
+   ],
+   "moda": 1.9,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): tre e più nello stesso letto, oltre il «due» della scheda"
+  },
+  "lungo_carriola": {
+   "campo": [
+    1.5,
+    1.8
+   ],
+   "moda": 1.65,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): sta sotto il letto grande, più corta"
+  },
+  "alto_piano_cassa_letto_a_tavole": {
+   "campo": [
+    0.35,
+    0.5
+   ],
+   "moda": 0.42,
+   "unita": "m",
+   "fonte": "scheda delle variabili (alto_piano 0-0,7) ristretta alla famiglia: stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "alto_piano_letto_a_telaio_con_testata": {
+   "campo": [
+    0.45,
+    0.65
+   ],
+   "moda": 0.52,
+   "unita": "m",
+   "fonte": "scheda delle variabili (alto_piano) ristretta alla famiglia: stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "alto_piano_letto_estraibile_carriola": {
+   "campo": [
+    0.2,
+    0.3
+   ],
+   "moda": 0.24,
+   "unita": "m",
+   "fonte": "scheda delle variabili (alto_piano) ristretta alla famiglia: entra sotto il letto grande"
+  },
+  "alto_piano_letto_chiuso_ad_armadio": {
+   "campo": [
+    0.45,
+    0.65
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "scheda delle variabili (alto_piano) ristretta alla famiglia: stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "alto_piano_letto_a_baldacchino": {
+   "campo": [
+    0.55,
+    0.7
+   ],
+   "moda": 0.62,
+   "unita": "m",
+   "fonte": "scheda delle variabili: i letti ricchi sono alti, si sale con uno sgabello"
+  },
+  "alto_piano_lettuccio_da_giorno": {
+   "campo": [
+    0.4,
+    0.5
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "canonico: il lettuccio fiorentino è una cassapanca da seduta"
+  },
+  "alto_baldacchino": {
+   "campo": [
+    2.0,
+    3.0
+   ],
+   "moda": 2.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "alto_aste_tenda": {
+   "campo": [
+    1.8,
+    2.1
+   ],
+   "moda": 1.95,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): aste prolungate dalle gambe per una tenda senza cielo"
+  },
+  "alto_armadio": {
+   "campo": [
+    1.8,
+    2.2
+   ],
+   "moda": 1.95,
+   "unita": "m",
+   "fonte": "canonico (lit clos bretone, letto chiuso scozzese): poco sotto il soffitto basso"
+  },
+  "lettuccio_spalliera": {
+   "campo": [
+    1.3,
+    1.9
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "canonico (lettuccio fiorentino, contratto di Pistoia 1488): spalliera alta con cornice"
+  },
+  "lettuccio_profondo": {
+   "campo": [
+    0.6,
+    0.8
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "canonico (lettuccio fiorentino)"
+  },
+  "testata_semplice_sopra": {
+   "campo": [
+    0.3,
+    0.55
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): altezza della testata sopra il piano"
+  },
+  "testata_alta_sopra": {
+   "campo": [
+    0.8,
+    1.3
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): testata a pannelli sopra il piano"
+  },
+  "pediera_sopra": {
+   "campo": [
+    0.1,
+    0.3
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): pediera bassa sopra il piano"
+  },
+  "gamba": {
+   "campo": [
+    0.06,
+    0.1
+   ],
+   "moda": 0.075,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): lato della gamba quadra"
+  },
+  "colonna_baldacchino": {
+   "campo": [
+    0.08,
+    0.13
+   ],
+   "moda": 0.1,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): diametro delle colonne tornite"
+  },
+  "sponda_alta": {
+   "campo": [
+    0.12,
+    0.2
+   ],
+   "moda": 0.15,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "sponda_spessa": {
+   "campo": [
+    0.035,
+    0.05
+   ],
+   "moda": 0.042,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "materasso_lana": {
+   "campo": [
+    0.1,
+    0.16
+   ],
+   "moda": 0.13,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto) (materasso di lana)"
+  },
+  "materasso_piuma": {
+   "campo": [
+    0.2,
+    0.3
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto) (materasso più piumino)"
+  },
+  "pagliericcio": {
+   "campo": [
+    0.14,
+    0.24
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto) (sacco di paglia)"
+  },
+  "mucchio_paglia": {
+   "campo": [
+    0.12,
+    0.28
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto) (paglia a terra)"
+  },
+  "caduta_coperta": {
+   "campo": [
+    0.15,
+    0.3
+   ],
+   "moda": 0.22,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto): quanto la coperta ricade dai lati"
+  },
+  "ruota_carriola": {
+   "campo": [
+    0.04,
+    0.06
+   ],
+   "moda": 0.05,
+   "unita": "m",
+   "fonte": "canonico (trundle bed su rotelle)"
+  },
+  "cielo_balza": {
+   "campo": [
+    0.18,
+    0.35
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "canonico (balza del cielo del baldacchino, Met: drappi)"
+  },
+  "soppalco_alto": {
+   "campo": [
+    1.6,
+    2.2
+   ],
+   "moda": 1.9,
+   "unita": "m",
+   "fonte": "canonico: soppalco sopra la stalla o il magazzino, sotto il tetto (stima dell'altezza)"
+  }
+ },
+ "struttura": {
+  "cuscini_per_posto": {
+   "opzioni": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.6,
+    0.4
+   ],
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "passo_corde": {
+   "opzioni": [
+    0.1,
+    0.12,
+    0.15
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "canonico (rope bed: corde a 10-15 cm)"
+  },
+  "specchi_testata": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto)"
+  },
+  "assi_sponda": {
+   "opzioni": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.6,
+    0.4
+   ],
+   "fonte": "stima (studio sul reale del letto a misure non ancora fatto) (cassa letto: fianchi di una o due assi)"
+  }
+ },
+ "segni": {
+  "macchie": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "sudore, candela e vino macchiano lenzuola e coperte"
+  },
+  "toppa": {
+   "cursore": "usura",
+   "probabilita": 0.3,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "la coperta consumata è rattoppata con una pezza di altro panno (riparazione V-RIP)"
+  },
+  "tarlo": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "fori del tarlo nel legno vecchio, più fitti in basso"
+  },
+  "paglia_che_esce": {
+   "cursore": "usura",
+   "probabilita": 0.55,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il sacco consumato lascia uscire la paglia dalle cuciture"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "legno",
+   "materiale",
+   "famiglia",
+   "posti",
+   "testata",
+   "fondo",
+   "biancheria",
+   "cortine",
+   "tessuti",
+   "tessuto",
+   "posizione",
+   "vicini"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "famiglia": [
+    "famiglia.paglia_a_terra",
+    "famiglia.pagliericcio_arrotolabile",
+    "famiglia.cassa_letto_a_tavole",
+    "famiglia.letto_a_telaio_con_testata",
+    "famiglia.letto_estraibile_carriola",
+    "famiglia.letto_chiuso_ad_armadio",
+    "famiglia.letto_a_baldacchino",
+    "famiglia.lettuccio_da_giorno"
+   ],
+   "posti": [
+    "posti.uno",
+    "posti.due",
+    "posti.famiglia_tre_e_più"
+   ],
+   "testata": [
+    "testata.nessuna",
+    "testata.semplice",
+    "testata.pannellata_alta",
+    "testata.intarsiata_con_stemma"
+   ],
+   "fondo": [
+    "fondo.a_terra",
+    "fondo.corde_intrecciate",
+    "fondo.assi"
+   ],
+   "biancheria": [
+    "biancheria.paglia_e_coperta_di_lana",
+    "biancheria.materasso_di_lana_lenzuola",
+    "biancheria.materasso_di_piuma_lenzuola_capezzale",
+    "biancheria.coltre_ricamata"
+   ],
+   "cortine": [
+    "cortine.nessuna",
+    "cortine.una_tenda",
+    "cortine.cortine_su_tre_lati",
+    "cortine.cielo_e_cortine_complete"
+   ],
+   "posizione": [
+    "posizione.angolo_della_stanza_unica",
+    "posizione.camera_propria",
+    "posizione.soppalco",
+    "posizione.nicchia_o_armadio"
+   ],
+   "vicini": [
+    "vicini.cassa_ai_piedi",
+    "vicini.sgabello_per_salire",
+    "vicini.vaso_da_notte",
+    "vicini.culla",
+    "vicini.niente"
+   ],
+   "legno": [
+    "legno.quercia",
+    "legno.abete_pino",
+    "legno.noce"
+   ],
+   "tessuti": [
+    "tessuti.lana_grezza",
+    "tessuti.lino",
+    "tessuti.seta_e_velluto",
+    "tessuti.pelli"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/letto.json",
+  "scheda": "letto",
+  "gruppi": {
+   "famiglia": "forma_base.famiglia",
+   "posti": "forma_base.posti",
+   "biancheria": "sopra_addosso.biancheria",
+   "cortine": "sopra_addosso.cortine",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "famiglia",
+    "posti"
+   ],
+   [
+    "testata",
+    "fondo"
+   ],
+   [
+    "biancheria",
+    "cortine",
+    "tessuti"
+   ],
+   [
+    "posizione",
+    "vicini"
+   ]
+  ],
+  "nota": "le cinque principali sono quelle della scheda; «tutte» porta nella catena anche testata, fondo, vicini, legno e tessuti"
+ }
+}

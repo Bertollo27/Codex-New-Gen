@@ -1,0 +1,35 @@
+{
+ "formato": "materiale/1",
+ "id": "tessuto.pelliccia",
+ "gruppo": "tessuto",
+ "famiglia": "tessuto",
+ "titolo": "Pelli col pelo",
+ "lusso": 0.25,
+ "fonte_lusso": "stima: pelli di pecora o capra, coperta dei climi freddi (scheda delle variabili del letto, tessuti.pelli)",
+ "descrizione": "pelli di pecora o capra conciate col pelo, cucite insieme",
+ "colori": {
+  "base": [
+   0.48,
+   0.38,
+   0.27
+  ],
+  "scuro": [
+   0.25,
+   0.18,
+   0.12
+  ],
+  "chiaro": [
+   0.7,
+   0.62,
+   0.5
+  ]
+ },
+ "disegno": "liscio",
+ "passo": 0.04,
+ "lucido": 0.0,
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti",
+ "per_parte": [
+  "coltre"
+ ],
+ "fonte_per_parte": "le pelli coprono il letto, non si usano per cuscini o tovaglie"
+}

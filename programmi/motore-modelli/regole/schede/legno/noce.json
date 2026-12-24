@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "legno.noce",
+ "gruppo": "legno",
+ "titolo": "noce",
+ "descrizione": "il legno scelto porta con sé il materiale legno.noce",
+ "preferenze": {
+  "materiale": {
+   "legno.noce": 10
+  }
+ },
+ "fonte": "collega la variabile «legno» delle schede-variabili al materiale",
+ "si_applica": [
+  "*"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "formato": "scheda/1",
+ "id": "tessuti.seta_e_velluto",
+ "gruppo": "tessuti",
+ "titolo": "seta e velluto",
+ "descrizione": "coltre e cortine di velluto",
+ "preferenze": {
+  "tessuto": {
+   "tessuto.velluto-rosso": 100,
+   "tessuto.velluto-verde": 100
+  }
+ },
+ "fonte": "collega la variabile «tessuti» delle schede-variabili al materiale (coerenza tessili_coordinati: coltre, cortine e cielo dello stesso tessuto)",
+ "si_applica": [
+  "letto"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.lettuccio_da_giorno",
+ "gruppo": "famiglia",
+ "titolo": "lettuccio da giorno",
+ "descrizione": "cassapanca lunga con la spalliera alta a pannelli: per il riposo di giorno, un posto",
+ "esclude_con": [
+  "fondo=a_terra",
+  "fondo=corde_intrecciate",
+  "testata=nessuna",
+  "testata=semplice",
+  "posti=due",
+  "posti=famiglia_tre_e_più",
+  "cortine=una_tenda",
+  "cortine=cortine_su_tre_lati",
+  "cortine=cielo_e_cortine_complete",
+  "biancheria=paglia_e_coperta_di_lana",
+  "posizione=soppalco",
+  "posizione=nicchia_o_armadio",
+  "vicini=culla"
+ ],
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}

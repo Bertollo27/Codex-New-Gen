@@ -1,0 +1,15 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.cassa_letto_a_tavole",
+ "gruppo": "famiglia",
+ "titolo": "cassa letto a tavole",
+ "descrizione": "cassa di tavole chiusa fino a terra con il giaciglio dentro",
+ "esclude_con": [
+  "fondo=a_terra",
+  "cortine=cielo_e_cortine_complete"
+ ],
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}

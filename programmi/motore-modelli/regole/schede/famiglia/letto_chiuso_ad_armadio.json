@@ -1,0 +1,27 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.letto_chiuso_ad_armadio",
+ "gruppo": "famiglia",
+ "titolo": "letto chiuso ad armadio",
+ "descrizione": "armadio di tavole col letto dentro, ante scorrevoli; la parete di fondo fa da testata",
+ "esclude_con": [
+  "fondo=a_terra",
+  "fondo=corde_intrecciate",
+  "testata=semplice",
+  "testata=pannellata_alta",
+  "testata=intarsiata_con_stemma",
+  "cortine=cortine_su_tre_lati",
+  "cortine=cielo_e_cortine_complete",
+  "biancheria=coltre_ricamata",
+  "posizione=soppalco"
+ ],
+ "preferenze": {
+  "posizione": {
+   "posizione.nicchia_o_armadio": 1.0
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}

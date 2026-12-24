@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.madia_per_il_pane",
+ "gruppo": "famiglia",
+ "titolo": "madia per il pane",
+ "descrizione": "madia: trogolo svasato su gambe, coperchio piatto o a ribalta",
+ "esclude_con": [
+  "piedi=a_terra",
+  "piedi=zampe_ferine",
+  "ferramenta=tre_serrature",
+  "coperchio=curvo",
+  "coperchio=a_sarcofago",
+  "coperchio=a_schiena_d_asino"
+ ],
+ "preferenze": {
+  "posizione": {
+   "posizione.bottega": 0.2,
+   "posizione.contro_il_muro": 0.3
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "biancheria.materasso_di_piuma_lenzuola_capezzale",
+ "gruppo": "biancheria",
+ "titolo": "materasso di piuma lenzuola capezzale",
+ "descrizione": "materasso di piuma solo su fondo a corde o ad assi (coerenza biancheria_e_fondo)",
+ "esclude_con": [
+  "fondo=a_terra"
+ ],
+ "fonte": "scheda delle variabili (coerenza biancheria_e_fondo)",
+ "si_applica": [
+  "letto"
+ ]
+}

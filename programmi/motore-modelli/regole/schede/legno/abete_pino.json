@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "legno.abete_pino",
+ "gruppo": "legno",
+ "titolo": "abete pino",
+ "descrizione": "il legno scelto porta con sé il materiale legno.abete",
+ "preferenze": {
+  "materiale": {
+   "legno.abete": 10
+  }
+ },
+ "fonte": "collega la variabile «legno» delle schede-variabili al materiale",
+ "si_applica": [
+  "*"
+ ]
+}

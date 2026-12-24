@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "tessuti.lana_grezza",
+ "gruppo": "tessuti",
+ "titolo": "lana grezza",
+ "descrizione": "coperte, coltre e cortine di lana grezza",
+ "preferenze": {
+  "tessuto": {
+   "tessuto.lana-grezza": 100
+  }
+ },
+ "fonte": "collega la variabile «tessuti» delle schede-variabili al materiale (coerenza tessili_coordinati: coltre, cortine e cielo dello stesso tessuto)",
+ "si_applica": [
+  "letto"
+ ]
+}

@@ -28,9 +28,11 @@
         "re": 0
        }
       },
-      "stimati": [
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
      },
      {
       "id": "pagliericcio_arrotolabile",
@@ -43,10 +45,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "cassa_letto_a_tavole",
@@ -64,10 +68,12 @@
         "re": 2
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "letto_estraibile_carriola",
@@ -82,10 +88,12 @@
        }
       },
       "nota": "sotto il letto grande, per servi o bambini",
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "letto_chiuso_ad_armadio",
@@ -114,9 +122,11 @@
         "re": 8
        }
       },
-      "stimati": [
-       "V-LUS:misero"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
+      }
      },
      {
       "id": "lettuccio_da_giorno",
@@ -156,10 +166,12 @@
        }
       },
       "nota": "nelle case povere si dormiva in più nello stesso letto",
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    }
@@ -242,10 +254,12 @@
         "re": 3
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "intarsiata_con_stemma",
@@ -258,10 +272,12 @@
         "re": 4
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    },
@@ -302,10 +318,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "materasso_di_lana_lenzuola",
@@ -324,10 +342,12 @@
         "re": 2
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "coltre_ricamata",
@@ -341,10 +361,12 @@
         "re": 5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    },
@@ -363,10 +385,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "una_tenda",
@@ -384,10 +408,12 @@
         "re": 4
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "cielo_e_cortine_complete",
@@ -400,9 +426,11 @@
         "re": 8
        }
       },
-      "stimati": [
-       "V-LUS:misero"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
+      }
      }
     ]
    }
@@ -423,10 +451,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "camera_propria",
@@ -440,10 +470,12 @@
         "re": 3
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "soppalco",
@@ -476,10 +508,12 @@
         "re": 3
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "vaso_da_notte",
@@ -549,10 +583,12 @@
         "re": 5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "pelli",
@@ -658,5 +694,5 @@
    "fonte": "canonico"
   }
  ],
- "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima; elencati in «stimati» per scala)"
 }

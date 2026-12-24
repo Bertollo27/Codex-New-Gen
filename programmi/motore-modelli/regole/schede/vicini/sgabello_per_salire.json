@@ -1,0 +1,19 @@
+{
+ "formato": "scheda/1",
+ "id": "vicini.sgabello_per_salire",
+ "gruppo": "vicini",
+ "titolo": "sgabello per salire",
+ "descrizione": "lo sgabello serve solo ai letti alti",
+ "quando": {
+  "famiglia": [
+   "famiglia.letto_a_baldacchino",
+   "famiglia.letto_a_telaio_con_testata",
+   "famiglia.cassa_letto_a_tavole",
+   "famiglia.letto_chiuso_ad_armadio"
+  ]
+ },
+ "fonte": "scheda delle variabili (alto_piano: i letti ricchi sono alti, si sale con uno sgabello)",
+ "si_applica": [
+  "letto"
+ ]
+}

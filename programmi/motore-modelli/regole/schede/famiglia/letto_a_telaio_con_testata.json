@@ -1,0 +1,15 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.letto_a_telaio_con_testata",
+ "gruppo": "famiglia",
+ "titolo": "letto a telaio con testata",
+ "descrizione": "telaio su quattro gambe con testata; il fondo è a corde o ad assi",
+ "esclude_con": [
+  "fondo=a_terra",
+  "cortine=cielo_e_cortine_complete"
+ ],
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Gilchrist, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "letto"
+ ]
+}

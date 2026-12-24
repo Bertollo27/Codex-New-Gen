@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "famiglia.cassa_scavata_nel_tronco",
+ "gruppo": "famiglia",
+ "titolo": "cassa scavata nel tronco",
+ "descrizione": "un tronco scavato: coperchio piatto o curvo, a terra o sui fianchi, niente decori di bottega fine",
+ "esclude_con": [
+  "piedi=zampe_ferine",
+  "piedi=zoccolo",
+  "coperchio=a_sarcofago",
+  "coperchio=a_schiena_d_asino",
+  "decoro=traforo_gotico",
+  "decoro=intarsio",
+  "decoro=dipinto_e_dorato"
+ ],
+ "preferenze": {
+  "piedi": {
+   "piedi.a_terra": 1.0
+  }
+ },
+ "fonte": "legami canonici fra famiglia e parti (iconografia, Met); le preferenze sono stime da tarare",
+ "si_applica": [
+  "cassa"
+ ]
+}

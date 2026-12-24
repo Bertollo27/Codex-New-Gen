@@ -1,0 +1,19 @@
+{
+ "formato": "scheda/1",
+ "id": "cortine.una_tenda",
+ "gruppo": "cortine",
+ "titolo": "una tenda",
+ "descrizione": "una tenda su un'asta: serve qualcosa che la regga",
+ "quando": {
+  "famiglia": [
+   "famiglia.letto_a_baldacchino",
+   "famiglia.letto_a_telaio_con_testata",
+   "famiglia.cassa_letto_a_tavole",
+   "famiglia.letto_chiuso_ad_armadio"
+  ]
+ },
+ "fonte": "canonico",
+ "si_applica": [
+  "letto"
+ ]
+}
