@@ -1,4 +1,4 @@
-// Motore dei modelli (programmi/motore-modelli, in prova): la copia nel repository deve bastare a sé stessa.
+// Motore dei modelli (programmi/motore-modelli, in prova): la copia nel repository deve bastare a sé stessa. Si lancia con: node --test programmi/motore-modelli/test/*.test.ts
 // Nato dal 24/12/2026: sul portatile di Nico mancava dati-studi/ambienti (escluso da .gitignore) e la ricetta passata
 // come file non si componeva. Qui: ogni file che le regole citano esiste ed è nel repository; la ricetta da file si compone.
 import { test } from 'node:test'
@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 
-const RADICE = join(import.meta.dirname, '..')
+const RADICE = join(import.meta.dirname, '..', '..', '..')
 const M = join(RADICE, 'programmi', 'motore-modelli')
 const REG = join(M, 'regole')
 const STUDI = join(M, 'dati-studi')
