@@ -158,6 +158,9 @@ async function salvaMisure (codice: string, pezzi: (PezzoDaMisurare & { insieme?
   } catch (e) { avvisa(`Le misure dei pezzi non si sono salvate: ${(e as Error).message}`) }
 }
 colore.suCorpi = () => { if (fase === 'colore') { disegno.zone = colore.corpi(); disegno.aggiorna(pannello.scheletro, null) } }
+/** SPEZZATO (Nico 24/12 14:47): nella schermata dei pezzi a sinistra c'è l'elenco dei pezzi al posto del disegno. */
+function colonnaSinistra () { const pezzi = fase === 'colore' && colore.schermata === 'pezzi'; $('disegno').hidden = pezzi; $('listaPezzi').hidden = !pezzi }
+colore.suSchermata = colonnaSinistra
 disegno.suZona = (c) => {
   colore.scegliCorpo(c)
   const f = colore.facceCorpo(c), t = vista.triangoli; if (!f) return
@@ -274,6 +277,7 @@ async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
   $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'; $('faseStrati').hidden = f !== 'strati'; $('faseRiepilogo').hidden = f !== 'riepilogo'
+  colonnaSinistra()
   disegno.conPunti = f === 'punti'; disegno.zone = f === 'colore' ? colore.corpi() : null; disegno.aggiorna(pannello.scheletro, null)
   stratiModello.attivo = f === 'strati'; pelle.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'

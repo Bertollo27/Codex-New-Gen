@@ -22,23 +22,48 @@
       <button id="bRestituisci" type="button" disabled title="Rimette il file del modello nella cartella da cui era venuto; le analisi restano">Restituisci il file</button></div></details>
   </aside>
   <aside id="disegno" aria-label="Disegno di riferimento"></aside>
+  <aside id="listaPezzi" aria-label="Pezzi del modello" hidden>
+    <h2>Pezzi <small id="contaPezzi" class="tenue"></small></h2>
+    <div id="rigaCercaPezzi"><input id="cercaPezzi" type="search" placeholder="cerca un pezzo"></div>
+    <h2 id="titoloGruppi">Gruppi</h2>
+    <ul id="gruppiLista"></ul>
+    <ul id="pezziLista"></ul>
+  </aside>
   <main id="vista"><div id="puntoInCorso" aria-live="polite" hidden></div><section id="fette" hidden></section>
     <div id="segnaVista" hidden><b>✋ Segna a mano</b><span id="segnaMsg"></span>
       <button id="bSegnaIndietro" type="button" title="Toglie l'ultimo punto (Backspace, Ctrl+Z)">↶ Indietro</button><button id="bSegnaSalta" type="button">Salta questo</button>
       <button id="bSegnaFatto" type="button" class="forte">✓ Fatto</button><button id="bSegnaChiudi" type="button" title="Esci senza cambiare lo scheletro (Esc)">✕</button></div></main>
   <aside id="destra">
     <section id="faseColore">
+      <div id="schermate" class="interruttore" role="group" aria-label="Schermata"><button type="button" data-schermata="pezzi" title="La sagoma al centro, i pezzi attorno: accendili per formare i gruppi">🧩 Pezzi</button><button type="button" data-schermata="strumenti" title="Zone del disegno, pattern, vista e tutti gli altri strumenti">🛠 Strumenti</button></div>
       <p id="infoColore" class="tenue"></p>
+      <div id="pannelloPezzi">
+        <p id="infoPezzi" class="guida"></p>
+        <div id="postoScansione"></div>
+        <div id="riquadroGruppo" class="riquadro">
+          <div class="comandi riga"><b id="titoloGruppo"></b><small id="contaGruppo" class="tenue"></small></div>
+          <div class="comandi riga"><input id="nomeGruppoP" type="text" placeholder="nome (es. stivale sx)" maxlength="80"><button id="bSalvaGruppo" type="button" class="forte">✓ Salva il gruppo</button></div>
+          <div class="comandi riga"><button id="bSpegniTutti" type="button" title="Tutti i pezzi accesi tornano accanto alla sagoma">Spegni tutti</button><button id="bSciogliGruppo" type="button" title="Il gruppo sparisce, i suoi pezzi restano">Sciogli il gruppo</button></div>
+          <div id="propostaGruppo" class="proposte"></div>
+        </div>
+        <h2>Rifinisci</h2>
+        <div id="strumentiPezzi" class="comandi"><button type="button" data-strumento="scegli" title="Clic su un pezzo: si accende o si spegne">👆 Scegli</button><button type="button" data-strumento="pennello" title="Trascina: aggiunge alla scelta azzurra">🖌 Pennello</button><button type="button" data-strumento="gomma" title="Trascina: toglie dalla scelta azzurra">🧽 Gomma</button><button type="button" data-strumento="colore" title="Clic su un punto: prende il suo colore e accende i punti simili">🎯 Colore</button><button type="button" data-strumento="linea" title="Clic vicino a una linea di margine: prende tutta la linea">〰 Riga</button><button type="button" data-strumento="margini" title="Clic dentro una zona: si allarga fino ai margini">🔳 Fino ai margini</button></div>
+        <div id="postoRifinisci"></div>
+        <div class="comandi riga"><small id="contaSceltaP" class="tenue"></small></div>
+        <div class="comandi riga"><button id="bAggiungiAccesi" type="button" title="I triangoli azzurri entrano nel gruppo acceso (nel pezzo che toccano di più)">＋ Aggiungi al gruppo</button><button id="bTogliAccesi" type="button" title="I triangoli azzurri escono dai pezzi accesi e diventano un pezzo a parte">− Togli dal gruppo</button><button id="bSvuotaP" type="button">Svuota</button></div>
+        <div class="comandi riga"><button id="bAnnullaP" type="button" title="Annulla l'ultimo passo (Ctrl+Z)">↶ Annulla</button><button id="bRipetiP" type="button" title="Ripeti (Ctrl+Y)">↷ Ripeti</button></div>
+        <div id="fineDivisione" class="comandi riga"><small id="statoDivisione" class="tenue"></small><button id="bFineDivisione" type="button" title="Tutti i pezzi e i gruppi sono giusti: si scrive il modello a livelli">✓ Divisione finita</button></div>
+      </div>
+      <div id="pannelloStrumenti">
       <div id="revisione">
         <div class="comandi riga"><b id="nomeCorpo">Tutto il modello</b><small id="contoCorpo" class="tenue"></small></div>
         <p id="infoRevisione" class="tenue piccolo"></p>
-        <div class="comandi riga"><small id="statoScansione" class="tenue"></small><button id="bScansiona" type="button" title="Chiede al riconoscitore di dividere tutto il modello in pezzi da rivedere" hidden>🔍 Scansiona a pezzi</button></div>
+        <div id="rigaScansione" class="comandi riga"><small id="statoScansione" class="tenue"></small><button id="bScansiona" type="button" title="Chiede al riconoscitore di dividere tutto il modello in pezzi da rivedere" hidden>🔍 Scansiona a pezzi</button></div>
         <div class="comandi"><button id="bConferma" type="button" class="forte" disabled title="La divisione di questa zona in pezzi è giusta: si segna in verde sul disegno">✓ Conferma la divisione</button><button id="bTuttoModello" type="button" title="Torna a vedere i pezzi di tutto il modello">Tutto il modello</button><button id="bLivelli" type="button" hidden title="Scrive accanto al modello originale la sua versione a livelli (un livello per pezzo, raccolti per gruppo): la libreria apre quella">🗂 Salva a livelli</button></div>
       </div>
       <h2>Pezzi della zona</h2>
       <div class="comandi riga"><small id="statoRic" class="tenue"></small><button id="bRiprova" type="button" title="Chiede di nuovo pelle e vestito al riconoscitore a zone" hidden>↻ Riprova</button></div>
       <ul id="zone"></ul>
-      <div class="comandi riga"><button id="bEsploso" type="button" title="Stacca i pezzi dal modello: quelli che accendi tornano al loro posto (Nico 24/12)" hidden>💥 Esploso</button><label id="rigaEsploso" class="tenue piccolo" hidden>distanza <input id="distEsploso" type="range" min="0" max="150" value="60"></label></div>
       <div class="comandi"><button id="bComponi" type="button" title="Accendi i pezzi con un clic sul modello e falli diventare un gruppo (i pezzi restano, il gruppo si riapre)">🧩 Componi</button><small id="contaAccesi" class="tenue"></small></div>
       <div id="rigaGruppo" class="comandi riga" hidden><input id="nomeGruppo" type="text" placeholder="nome del gruppo (es. stivale sx)" maxlength="80"><button id="bFaiGruppo" type="button" class="forte">Fai gruppo</button></div>
       <ul id="insiemi"></ul>
@@ -72,6 +97,7 @@
       <p id="notaTaglio" class="avviso-piccolo" hidden></p>
       <ul id="famiglie"></ul>
       </details>
+      </div>
     </section>
     <section id="fasePunti" hidden>
       <h2>Scheletro</h2>
