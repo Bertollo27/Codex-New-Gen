@@ -171,6 +171,21 @@ mat_t = bpy.data.materials.new("tessuto"); mat_t.use_nodes = True; _p = mat_t.no
 _p.inputs["Roughness"].default_value = 0.88
 _a = mat_t.node_tree.nodes.new("ShaderNodeAttribute"); _a.attribute_name = "Col"; mat_t.node_tree.links.new(_a.outputs["Color"], _p.inputs["Base Color"])
 
+mat_o = bpy.data.materials.new("oggetto"); mat_o.use_nodes = True; _po = mat_o.node_tree.nodes["Principled BSDF"]
+_po.inputs["Roughness"].default_value = 0.5
+_ao = mat_o.node_tree.nodes.new("ShaderNodeAttribute"); _ao.attribute_name = "Col"; mat_o.node_tree.links.new(_ao.outputs["Color"], _po.inputs["Base Color"])
+
+def dipingi_oggetto(o, seme, colore, extra=None):
+    """Oggetti sopra il tavolo (stoviglie, candele, pane): colore pieno, cavi più scuri, rilievi più chiari."""
+    P, N, k = curvatura(o)
+    c = np.repeat(np.asarray(colore, float)[None, :], len(P), 0)
+    m = smooth(-0.8, 0.9, rumore(P, 30, n=3, seme=seme + 3)); c = c * (1 - 0.1 * m[:, None])
+    cav = (np.clip(k * 6.0, 0, 1) * 0.6)[:, None]; ril = (np.clip(-k * 5.0, 0, 1) * 0.4)[:, None]
+    c = c * (1 - cav) + c * 0.55 * cav; c = c * (1 - ril) + np.minimum(c * 1.6 + 0.03, 1) * ril
+    if extra: c = extra(P, N, c)
+    at = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    at.data.foreach_set("color", np.concatenate([np.clip(c, 0, 1), np.ones((len(c), 1))], 1).ravel())
+
 def dipingi_tessuto(o, seme, extra=None):
     """Tessuto: colore della scheda, pieghe più scure nei cavi, lucido sui rilievi (velluto), disegno (quadri, righe, bordo)."""
     P, N, k = curvatura(o)
@@ -227,12 +242,13 @@ def _usura(L):
 
 def _superficie(L):
     if L.get("materia") == "tessuto": dipingi_tessuto(L["o"], L["seme"], L["extra"])
+    elif L.get("materia") == "oggetto": dipingi_oggetto(L["o"], L["seme"], L["colore"], L["extra"])
     else: dipingi(L["o"], L["asse"], L["seme"], L["extra"])
 
 def _montaggio(L):
     o = L["o"]
     if L["posa"]: P, N = leggi(o); scrivi(o, L["posa"](P.copy()))
-    o.data.materials.append(mat_t if L.get("materia") == "tessuto" else mat); o.data.shade_smooth()
+    o.data.materials.append({"tessuto": mat_t, "oggetto": mat_o}.get(L.get("materia"), mat)); o.data.shade_smooth()
 
 FASI = {"forma": _forma, "usura": _usura, "superficie": _superficie, "montaggio": _montaggio}
 
@@ -241,12 +257,12 @@ def esegui_fase(fase):
     for fn in DOPO.pop(fase, []): fn()
 
 def pezzo(nome, bm, voxel, asse, smusso=0.002, locale=None, spigoli=0.0015, incidi=None, extra=None, posa=None, seme=None,
-          materia="legno", foglio=None):
+          materia="legno", foglio=None, colore=None):
     seme = (seme if seme is not None else (sum(map(ord, nome)) * 7) % 10007) + SEME * 7919
     me = bpy.data.meshes.new(nome); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o)
     L = {"o": o, "voxel": voxel, "asse": asse, "smusso": smusso, "locale": locale, "spigoli": spigoli, "incidi": incidi,
-         "extra": extra, "posa": posa, "seme": seme, "materia": materia, "foglio": foglio}
+         "extra": extra, "posa": posa, "seme": seme, "materia": materia, "foglio": foglio, "colore": colore}
     pezzi.append(o)
     if DIFFERITO: LAVORI.append(L)
     else:

@@ -1,0 +1,1231 @@
+{
+ "formato": "variabili-domande/1",
+ "data": "2026-12-22",
+ "stato": "bozza, in attesa di Nico",
+ "nota": "Catalogo variabile → domande minime. Ogni nodo della maglia dichiara le variabili che aggiunge (campo «variabili»), i figli le ereditano. Domande di uno studio = parte comune + domande delle variabili ereditate. Effetti e animazioni esclusi (Nico 22/12). Lo stile non si studia qui: arriva dopo come pesi. Valori di realtà concordati col thread della mappa (22/12). Campi parametro e valori_ammessi (22/12, chiesti dal lettore della mappa): valori iniziali, si allargano con gli studi.",
+ "comune": [
+  {
+   "codice": "Q0.1",
+   "domanda": "Quali esemplari reali rappresentano il nodo (almeno 5, con fonte, licenza, epoca, stato)?"
+  },
+  {
+   "codice": "Q0.2",
+   "domanda": "Serve uno zero? Se sì: forma media pulita, riferimento e padre; se no, perché."
+  },
+  {
+   "codice": "Q0.3",
+   "domanda": "Quali parametri descrivono le varianti, con media, dispersione, minimo e massimo?"
+  },
+  {
+   "codice": "Q0.4",
+   "domanda": "Quali parole usa una descrizione per questo nodo e a quali valori portano?"
+  },
+  {
+   "codice": "Q0.5",
+   "domanda": "La prova cieca (lasciare fuori un esemplare) passa? Quanto vale l'errore?"
+  }
+ ],
+ "variabili": [
+  {
+   "codice": "V-REA",
+   "nome": "Realtà (campo «realta» della chiave)",
+   "si_applica": "tutti",
+   "valori": {
+    "reale": "esiste così",
+    "alterato": "esiste ma con uno scarto (ragno gigante, lupo crudele)",
+    "composto": "parti reali unite (centauro, grifone)",
+    "inventato": "senza analogo diretto (melma, beholder)"
+   },
+   "domande": {
+    "reale": [
+     "Nessuna domanda in più: si misura direttamente."
+    ],
+    "alterato": [
+     "Da quale reale si misura?",
+     "Qual è lo scarto (scala, proporzioni, aggiunte) e quali vincoli del reale regge ancora?"
+    ],
+    "composto": [
+     "Quali parti reali lo compongono?",
+     "Dove e come si saldano le parti?",
+     "Quale parte comanda le proporzioni?"
+    ],
+    "inventato": [
+     "Qual è il reale più vicino per ogni sua parte?",
+     "Quali vincoli fisici si tengono e quali si rompono?"
+    ]
+   },
+   "produce": [
+    "legame",
+    "vincolo"
+   ],
+   "natura_cambio": [
+    "struttura"
+   ],
+   "parametro": "realta",
+   "valori_ammessi": [
+    "reale",
+    "alterato",
+    "composto",
+    "inventato"
+   ]
+  },
+  {
+   "codice": "V-SCA",
+   "nome": "Scala e proporzioni",
+   "si_applica": "tutti",
+   "domande": [
+    "Dimensioni reali e rapporti fra le parti?",
+    "Quali rapporti restano fissi al variare della taglia?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "scala",
+   "valori_ammessi": {
+    "unita": "m",
+    "tipo": "continuo"
+   },
+   "fonti_parola": [
+    {
+     "nome": "classi di Zingg",
+     "dominio": "forma (b/a, c/b): disco, sfera, lama, bastoncino",
+     "fonte": "sedimentologia"
+    },
+    {
+     "nome": "scala di Wentworth",
+     "dominio": "grandezza dei clasti: ghiaia, ciottolo, masso…",
+     "fonte": "sedimentologia",
+     "nota": "serve la scala assoluta"
+    }
+   ]
+  },
+  {
+   "codice": "V-SIM",
+   "nome": "Simmetria",
+   "si_applica": "tutti",
+   "domande": [
+    "Nasce simmetrico o asimmetrico nella forma?",
+    "Dove e quanto si scosta dalla simmetria nel reale?"
+   ],
+   "produce": [
+    "parametro"
+   ],
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "simmetria",
+   "valori_ammessi": [
+    "simmetrico",
+    "asimmetrico_caratterizzato",
+    "asimmetrico_nella_forma"
+   ]
+  },
+  {
+   "codice": "V-SUP",
+   "nome": "Superficie",
+   "si_applica": "tutti",
+   "domande": [
+    "Grana, incisioni, spigoli vivi o smussati: a che scala e quanto profondi?",
+    "Colori e loro variazione?"
+   ],
+   "produce": [
+    "parametro"
+   ],
+   "natura_cambio": [
+    "superficie"
+   ],
+   "parametro": "superficie",
+   "valori_ammessi": {
+    "tipo": "insieme di parametri inc_, grana_, colore_"
+   }
+  },
+  {
+   "codice": "V-ETA",
+   "nome": "Età (tempo trascorso)",
+   "si_applica": "tutti",
+   "domande": [
+    "Che cosa cambia da nuovo a vecchio (forma, superficie, colore), e in che ordine?"
+   ],
+   "produce": [
+    "legame"
+   ],
+   "natura_cambio": [
+    "continua",
+    "struttura",
+    "superficie"
+   ],
+   "parametro": "eta",
+   "valori_ammessi": [
+    "recente",
+    "pochi_anni",
+    "decenni",
+    "generazioni",
+    "secoli"
+   ],
+   "livello": "entità",
+   "nota_gradini": "il tempo trascorso, distinto dall'uso: un mobile vecchio e curato è antico ma non logoro",
+   "anelli": [
+    "usura",
+    "superficie"
+   ],
+   "combinazioni": {
+    "materiale": "non additivo (corrosione per materia: esempio in passo 2)",
+    "clima": "non additivo",
+    "cura": "accoppiata"
+   },
+   "prova": "patine e corrosione per materiale (studio usura), dendro/legno scurito",
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-AMB",
+   "nome": "Esposizione",
+   "si_applica": "tutti",
+   "domande": [
+    "Come lo cambiano umidità, sole, sporco, acqua?"
+   ],
+   "produce": [
+    "legame"
+   ],
+   "natura_cambio": [
+    "superficie",
+    "continua"
+   ],
+   "parametro": "esposizione",
+   "valori_ammessi": [
+    "interno_asciutto",
+    "interno_umido",
+    "riparato",
+    "all_aperto",
+    "a_contatto_col_suolo",
+    "in_acqua",
+    "sepolto"
+   ],
+   "livello": "entità",
+   "nota_gradini": "estende V-AMB (asciutto/umido/bagnato/salino/sepolto); salino resta come scala di clima",
+   "anelli": [
+    "usura",
+    "superficie"
+   ],
+   "combinazioni": {
+    "clima": "non additivo",
+    "materiale": "non additivo",
+    "eta": "non additivo"
+   },
+   "prova": "studio usura per materiale; marciume al piede, ruggine",
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-ANA",
+   "nome": "Anatomia",
+   "si_applica": "MC1 creature",
+   "domande": [
+    "Scheletro e articolazioni con i loro limiti?",
+    "Masse principali e dove si attaccano?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "natura_cambio": [
+    "struttura",
+    "continua"
+   ],
+   "parametro": "anatomia",
+   "valori_ammessi": {
+    "tipo": "struttura dello scheletro del nodo"
+   }
+  },
+  {
+   "codice": "V-RIV",
+   "nome": "Rivestimento del corpo",
+   "si_applica": "MC1 creature",
+   "domande": [
+    "Pelle, pelo, squame o piume: come si dispongono e quanto spessore hanno?"
+   ],
+   "produce": [
+    "parametro"
+   ],
+   "natura_cambio": [
+    "superficie",
+    "struttura"
+   ],
+   "parametro": "rivestimento",
+   "valori_ammessi": [
+    "pelle",
+    "pelo",
+    "squame",
+    "piume",
+    "guscio",
+    "nessuno"
+   ]
+  },
+  {
+   "codice": "V-COR",
+   "nome": "Corporatura e dimorfismo",
+   "si_applica": "MC1 creature",
+   "domande": [
+    "Come variano le forme con corporatura, età e sesso?"
+   ],
+   "produce": [
+    "parametro",
+    "legame"
+   ],
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "corporatura",
+   "valori_ammessi": [
+    "esile",
+    "secco",
+    "normale",
+    "possente",
+    "robusto",
+    "grasso",
+    "obeso"
+   ]
+  },
+  {
+   "codice": "V-MAT",
+   "nome": "Materiale",
+   "si_applica": "MC2 oggetti, MC3 ambiente non vegetale",
+   "domande": [
+    "Di che materiale è fatto e quali limiti fisici impone (spessore minimo, piega, rottura)?"
+   ],
+   "produce": [
+    "vincolo",
+    "legame"
+   ],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "parametro": "materia",
+   "valori_ammessi": [
+    "ferro",
+    "acciaio",
+    "bronzo",
+    "rame",
+    "ottone",
+    "oro",
+    "argento",
+    "legno",
+    "pietra",
+    "cuoio",
+    "tessuto",
+    "osso",
+    "corno",
+    "vetro",
+    "ceramica"
+   ]
+  },
+  {
+   "codice": "V-FAT",
+   "nome": "Fattura (abilità di chi costruisce)",
+   "si_applica": "oggetti, arredi, costruzioni, tessuti",
+   "domande": [
+    "Come è stato fatto e quali segni lascia la lavorazione?",
+    "Che differenza c'è fra fattura povera, media e fine?"
+   ],
+   "produce": [
+    "parametro",
+    "legame"
+   ],
+   "natura_cambio": [
+    "continua",
+    "superficie",
+    "struttura"
+   ],
+   "parametro": "fattura",
+   "valori_ammessi": [
+    "improvvisato",
+    "autocostruito",
+    "artigiano",
+    "maestro",
+    "bottega_di_corte"
+   ],
+   "livello": "entità",
+   "nota_gradini": "sostituisce V-FAT (povera/media/fine): chi l'ha fatto, indipendente da chi lo possiede",
+   "anelli": [
+    "struttura (giunti)",
+    "forma (asimmetria di fattura)",
+    "superficie (finiture, decori)"
+   ],
+   "combinazioni": {
+    "lusso": "accoppiata",
+    "funzione": "indipendente"
+   },
+   "prova": "precisione dei giunti, asimmetria di fattura misurata (studio usura M05: 0,2-1,0%), segni d'attrezzo",
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-USO",
+   "nome": "Intensità d'uso",
+   "si_applica": "oggetti, arredi, attrezzi, armi, pavimenti e soglie",
+   "domande": [
+    "Dove si consuma con l'uso e come?",
+    "Che cosa cambia la cura o l'abbandono?"
+   ],
+   "produce": [
+    "legame"
+   ],
+   "natura_cambio": [
+    "superficie",
+    "continua"
+   ],
+   "parametro": "uso",
+   "valori_ammessi": [
+    "mai",
+    "leggero",
+    "normale",
+    "pesante",
+    "brutale"
+   ],
+   "livello": "entità",
+   "nota_gradini": "sostituisce V-USO (mai/leggero/intenso); «brutale» = battaglia, bottega del fabbro, macello",
+   "anelli": [
+    "usura",
+    "superficie",
+    "struttura (riparazioni)"
+   ],
+   "combinazioni": {
+    "funzione": "accoppiata: decide DOVE si consuma",
+    "stato": "accoppiata"
+   },
+   "prova": "usura d'uso: lame d'uso misurate; armature da battaglia mancanti (LIM-USU-M01)",
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-PAD",
+   "nome": "Padre e aggancio",
+   "si_applica": "MC2 oggetti",
+   "domande": [
+    "È indossato, impugnato, appeso o appoggiato? A che cosa si aggancia e con quali ancore?",
+    "Quanto gioco c'è col padre?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "padre",
+   "valori_ammessi": [
+    "indossato",
+    "impugnato",
+    "appeso",
+    "appoggiato",
+    "fissato"
+   ]
+  },
+  {
+   "codice": "V-CRE",
+   "nome": "Crescita",
+   "si_applica": "MC3 ambiente vegetale",
+   "domande": [
+    "Come cresce (ramificazione, densità, direzione)?",
+    "Che cosa cambiano stagione e salute?"
+   ],
+   "produce": [
+    "parametro",
+    "legame"
+   ],
+   "natura_cambio": [
+    "struttura",
+    "continua"
+   ],
+   "parametro": "crescita",
+   "valori_ammessi": {
+    "tipo": "parametri della regola generativa"
+   }
+  },
+  {
+   "codice": "V-SUO",
+   "nome": "Rapporto col suolo",
+   "si_applica": "MC3 ambiente",
+   "domande": [
+    "Come si radica o si appoggia e come cambia il terreno intorno?"
+   ],
+   "produce": [
+    "vincolo",
+    "parametro"
+   ],
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "suolo",
+   "valori_ammessi": [
+    "radicato",
+    "appoggiato",
+    "interrato",
+    "sospeso"
+   ]
+  },
+  {
+   "codice": "V-ARTI",
+   "nome": "Arti e snodi",
+   "si_applica": "creature articolate e guscio",
+   "domande": [
+    "Quanti arti e di che tipo?",
+    "Dove sono gli snodi e quali sono i loro limiti?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "origine": "chiave del thread della mappa, 22/12",
+   "natura_cambio": [
+    "struttura",
+    "continua"
+   ],
+   "parametro": "arti",
+   "valori_ammessi": {
+    "tipo": "numero e tipo di arti, limiti degli snodi"
+   }
+  },
+  {
+   "codice": "V-POS",
+   "nome": "Postura",
+   "si_applica": "creature su due arti",
+   "domande": [
+    "Com'è il busto rispetto al suolo?",
+    "Dove cade il baricentro?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "origine": "chiave del thread della mappa, 22/12",
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "postura",
+   "valori_ammessi": [
+    "eretta",
+    "semieretta",
+    "orizzontale"
+   ]
+  },
+  {
+   "codice": "V-APP",
+   "nome": "Appendici",
+   "si_applica": "creature con ossa coperte",
+   "domande": [
+    "Ali, coda, corna, creste: ci sono?",
+    "Quanto misurano rispetto al corpo e dove si attaccano?"
+   ],
+   "produce": [
+    "parametro"
+   ],
+   "origine": "chiave del thread della mappa, 22/12",
+   "natura_cambio": [
+    "struttura",
+    "continua"
+   ],
+   "parametro": "appendici",
+   "valori_ammessi": {
+    "tipo": "scelte_struttura: ali, coda, corna, creste"
+   }
+  },
+  {
+   "codice": "V-BIL",
+   "nome": "Bilanciamento",
+   "si_applica": "oggetti con impugnatura",
+   "domande": [
+    "Peso e lunghezza?",
+    "Dove sta il baricentro rispetto alla mano?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "origine": "chiave del thread della mappa, 22/12",
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "bilanciamento",
+   "valori_ammessi": {
+    "unita": "% della lunghezza dalla mano",
+    "tipo": "continuo"
+   }
+  },
+  {
+   "codice": "V-TES",
+   "nome": "Tessuto",
+   "si_applica": "oggetti flessibili",
+   "domande": [
+    "Spessore, rigidità e peso al metro quadro?",
+    "Come cade?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "origine": "chiave del thread della mappa, 22/12",
+   "natura_cambio": [
+    "continua"
+   ],
+   "parametro": "tessuto",
+   "valori_ammessi": {
+    "tipo": "spessore_mm, rigidita, peso_g_m2"
+   }
+  },
+  {
+   "codice": "V-PIA",
+   "nome": "Piani e aperture",
+   "si_applica": "costruzioni in cui si entra",
+   "domande": [
+    "Quanti piani e di che altezza?",
+    "Porte e finestre: quante, dove, di che misura?"
+   ],
+   "produce": [
+    "parametro",
+    "vincolo"
+   ],
+   "origine": "chiave del thread della mappa, 22/12",
+   "natura_cambio": [
+    "struttura",
+    "continua"
+   ],
+   "parametro": "piani",
+   "valori_ammessi": {
+    "tipo": "numero, altezze_m, aperture"
+   }
+  },
+  {
+   "codice": "V-LUS",
+   "nome": "Lusso (rango)",
+   "parametro": "lusso",
+   "livello": "entità",
+   "valori_ammessi": [
+    "misero",
+    "contadino",
+    "artigiano",
+    "borghese",
+    "patrizio",
+    "nobile",
+    "principe",
+    "re"
+   ],
+   "valori": [
+    0,
+    0.12,
+    0.25,
+    0.4,
+    0.55,
+    0.7,
+    0.85,
+    1.0
+   ],
+   "nota_gradini": "nomi per rango sociale (concordati col thread oggetti); valori 0-1 della libreria (lusso.json); «misero» aggiunto",
+   "anelli": [
+    "materiale",
+    "struttura",
+    "forma",
+    "superficie"
+   ],
+   "combinazioni": {
+    "abilita": "accoppiata",
+    "epoca": "accoppiata (il lusso di un'epoca è il comune della successiva)",
+    "disponibilita": "vincola i materiali importati sotto «patrizio»"
+   },
+   "prova": "inventari e corredi datati, prezzi; forme canoniche per i decori",
+   "si_applica": "oggetti, costruzioni, tessuti, materiali (es. legno: abete → quercia → noce → ebano)",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)"
+  },
+  {
+   "codice": "V-STA",
+   "nome": "Stato",
+   "parametro": "stato",
+   "livello": "entità",
+   "valori_ammessi": [
+    "nuovo",
+    "usato",
+    "vecchio",
+    "logoro",
+    "rotto",
+    "in_rovina",
+    "rudere"
+   ],
+   "nota_gradini": "unifica V-ETA (nuovo/usato/vecchio/rovinato) e le schede stato della libreria; «rotto» = parti mancanti o spezzate ma riconoscibile; «rudere» solo costruzioni",
+   "anelli": [
+    "struttura",
+    "usura",
+    "superficie"
+   ],
+   "combinazioni": {
+    "eta": "accoppiata",
+    "abbandono": "accoppiata forte",
+    "cura": "accoppiata inversa"
+   },
+   "prova": "studio usura (ricerca-reale/usura): scansioni conservato/di scavo; stati intermedi da fonti scritte e canoniche",
+   "si_applica": "tutto il non vivente",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0,
+    0.2,
+    0.4,
+    0.55,
+    0.7,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-FUN",
+   "nome": "Funzione specifica",
+   "parametro": "funzione",
+   "livello": "entità",
+   "valori_ammessi": "per tipo: lo stesso oggetto per usi diversi (botte: vino, acqua, aringhe, polvere) cambia forma e misure; elenco nella scheda del tipo",
+   "nota_gradini": "a che cosa e per chi serve: cambia parti e misure (banco del fabbro ≠ scrittoio) e dove si consuma",
+   "anelli": [
+    "struttura",
+    "forma",
+    "usura"
+   ],
+   "combinazioni": {
+    "mestiere": "accoppiata",
+    "capacita": "accoppiata"
+   },
+   "prova": "trattati e iconografia dei mestieri (canonico), inventari di bottega, reperti",
+   "si_applica": "oggetti, arredi, ambienti interni, edifici",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-CUR",
+   "nome": "Cura",
+   "parametro": "cura",
+   "livello": "entità",
+   "valori_ammessi": [
+    "trascurato",
+    "normale",
+    "curato",
+    "restaurato"
+   ],
+   "nota_gradini": "separata dall'uso: pulizia, oli e cere, lucidatura; «restaurato» = raddrizzato e ripulito (i pezzi da museo)",
+   "anelli": [
+    "usura",
+    "superficie"
+   ],
+   "combinazioni": {
+    "stato": "accoppiata inversa",
+    "lusso": "accoppiata"
+   },
+   "prova": "pezzi museali «conservati» = curato/restaurato (avviso del campione, studio usura)",
+   "si_applica": "oggetti, arredi, armi",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.33,
+    0.67,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-RIP",
+   "nome": "Riparazioni e riusi",
+   "parametro": "riparazioni",
+   "livello": "entità",
+   "valori_ammessi": [
+    "nessuna",
+    "rattoppo",
+    "parte_sostituita",
+    "riuso",
+    "materiale_di_spoglio"
+   ],
+   "nota_gradini": "parte sostituita = legno o colore diverso; riuso = oggetto rifatto da un altro (asse di botte, pietra di un altro edificio)",
+   "anelli": [
+    "struttura (parti spaiate)",
+    "materiale",
+    "superficie"
+   ],
+   "combinazioni": {
+    "lusso": "accoppiata inversa",
+    "stato": "accoppiata",
+    "abbandono": "indipendente"
+   },
+   "prova": "archeologia (spolia, rattoppi su tessuti e calderoni), canonico",
+   "si_applica": "oggetti, arredi, costruzioni, tessuti",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-DEC",
+   "nome": "Decoro",
+   "parametro": "decoro",
+   "livello": "entità",
+   "valori_ammessi": [
+    "nessuno",
+    "segno",
+    "dipinto",
+    "intaglio",
+    "intarsio",
+    "doratura",
+    "stemma_o_iscrizione"
+   ],
+   "nota_gradini": "non una scala crescente pura: più gradini si possono sommare; segno = marchio del proprietario o simbolo",
+   "anelli": [
+    "forma (intagli)",
+    "superficie"
+   ],
+   "combinazioni": {
+    "lusso": "accoppiata",
+    "epoca": "vincola gli stili decorativi",
+    "funzione": "accoppiata (religioso → simboli)"
+   },
+   "prova": "canonico ammesso per i motivi (Nico 24/12), approssimando le inezie",
+   "si_applica": "oggetti, arredi, tessuti, facciate",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-CLI",
+   "nome": "Clima",
+   "parametro": "clima",
+   "livello": "scena",
+   "valori_ammessi": [
+    "polare",
+    "freddo_umido",
+    "temperato",
+    "mediterraneo",
+    "caldo_secco",
+    "montano",
+    "costiero_salino"
+   ],
+   "anelli": [
+    "materiale",
+    "struttura (pendenza tetti, spessore muri, aperture)",
+    "usura",
+    "superficie"
+   ],
+   "combinazioni": {
+    "disponibilita": "accoppiata",
+    "stagione": "vincola (neve solo dove può nevicare)",
+    "esposizione": "non additivo"
+   },
+   "prova": "architettura vernacolare (pendenze per neve, studio E221: 22-55°), flora per clima",
+   "si_applica": "tutto (costruzioni soprattutto), piante",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-REG",
+   "nome": "Tradizione regionale",
+   "parametro": "regione",
+   "livello": "scena",
+   "valori_ammessi": [
+    "mediterranea",
+    "iberica",
+    "francese",
+    "centro_europea",
+    "britannica",
+    "nordica",
+    "slava",
+    "orientale"
+   ],
+   "nota_gradini": "regione culturale reale; serve da base per gli stili inventati (stile = pesi)",
+   "anelli": [
+    "stile",
+    "struttura",
+    "forma",
+    "superficie"
+   ],
+   "combinazioni": {
+    "epoca": "accoppiata",
+    "clima": "accoppiata",
+    "disponibilita": "accoppiata"
+   },
+   "prova": "musei e cataloghi per area; canonico",
+   "si_applica": "tutto il costruito e il fabbricato",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-EPO",
+   "nome": "Epoca",
+   "parametro": "epoca",
+   "livello": "scena",
+   "valori_ammessi": [
+    "alto_medioevo",
+    "pieno_medioevo",
+    "basso_medioevo",
+    "primo_rinascimento"
+   ],
+   "nota_gradini": "circa 500-1000, 1000-1300, 1300-1500, 1500-1600; si possono aggiungere antichità e oltre",
+   "anelli": [
+    "struttura (quali tipi esistono)",
+    "forma",
+    "materiale",
+    "superficie"
+   ],
+   "combinazioni": {
+    "lusso": "accoppiata",
+    "area_culturale": "accoppiata",
+    "decoro": "vincola"
+   },
+   "prova": "datazione dei pezzi museali (le schede la danno sempre)",
+   "si_applica": "tutto il costruito e il fabbricato",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.33,
+    0.67,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-DIS",
+   "nome": "Disponibilità dei materiali",
+   "parametro": "disponibilita",
+   "livello": "scena",
+   "valori_ammessi": [
+    "abbondante",
+    "normale",
+    "scarsa",
+    "importata",
+    "assente"
+   ],
+   "nota_gradini": "una scala per famiglia di materiale (legno, pietra, argilla/mattone, paglia/canna, metallo, tessuto pregiato)",
+   "anelli": [
+    "materiale",
+    "struttura (graticcio dove manca la pietra)"
+   ],
+   "combinazioni": {
+    "clima": "accoppiata",
+    "lusso": "vincola: «importata» solo da patrizio in su (scavalcabile)"
+   },
+   "prova": "geologia e boschi locali, architettura vernacolare",
+   "si_applica": "materiali di tutto il costruito e il fabbricato",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-INS",
+   "nome": "Insediamento",
+   "parametro": "insediamento",
+   "livello": "scena",
+   "valori_ammessi": [
+    "isolato",
+    "casale",
+    "villaggio",
+    "borgo",
+    "città",
+    "città_murata"
+   ],
+   "anelli": [
+    "struttura (piani, densità, muri condivisi)",
+    "materiale"
+   ],
+   "combinazioni": {
+    "lusso": "accoppiata",
+    "disponibilita": "accoppiata"
+   },
+   "prova": "piante di villaggi e borghi; studio E221",
+   "si_applica": "costruzioni, strade, recinzioni",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-ABB",
+   "nome": "Abbandono",
+   "parametro": "abbandono",
+   "livello": "scena",
+   "valori_ammessi": [
+    "abitato",
+    "poco_frequentato",
+    "abbandonato_da_mesi",
+    "abbandonato_da_anni",
+    "abbandonato_da_decenni",
+    "rovina_antica"
+   ],
+   "nota_gradini": "estende i luoghi della libreria (casa-abitata, tenuta-abbandonata): il lusso resta quello di chi ci viveva",
+   "anelli": [
+    "struttura (crolli, parti mancanti)",
+    "usura",
+    "superficie (polvere, muschio, edera)"
+   ],
+   "combinazioni": {
+    "stato": "accoppiata forte",
+    "clima": "non additivo (vegetazione che invade)",
+    "lusso": "indipendente"
+   },
+   "prova": "ruderi e edifici abbandonati documentati; tempi di degrado per materiale",
+   "si_applica": "tutta la scena",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "ordinale (cursore 0-1, la scheda più vicina al cursore)",
+   "valori": [
+    0,
+    0.15,
+    0.35,
+    0.6,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "codice": "V-STG",
+   "nome": "Stagione",
+   "parametro": "stagione",
+   "livello": "scena",
+   "valori_ammessi": [
+    "inverno",
+    "primavera",
+    "estate",
+    "autunno"
+   ],
+   "anelli": [
+    "forma (fogliame)",
+    "superficie",
+    "contesto (quali oggetti ci sono)"
+   ],
+   "combinazioni": {
+    "clima": "vincolata",
+    "meteo": "accoppiata"
+   },
+   "prova": "fenologia delle piante, calendari agricoli medievali (canonico)",
+   "si_applica": "piante, suolo, ambienti esterni; oggetti presenti (legna, covoni)",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-MET",
+   "nome": "Meteo",
+   "parametro": "meteo",
+   "livello": "scena",
+   "valori_ammessi": [
+    "asciutto",
+    "umido",
+    "bagnato",
+    "neve",
+    "gelo"
+   ],
+   "nota_gradini": "il momento, non il clima: solo aspetto",
+   "anelli": [
+    "superficie"
+   ],
+   "combinazioni": {
+    "clima": "vincolata",
+    "stagione": "vincolata"
+   },
+   "prova": "materiali bagnati/innevati (scurimento, riflesso)",
+   "si_applica": "superfici esterne",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-MES",
+   "nome": "Mestiere o ambiente d'uso",
+   "parametro": "mestiere",
+   "livello": "entità (ereditata dal luogo)",
+   "valori_ammessi": [
+    "casa",
+    "bottega_fabbro",
+    "bottega_falegname",
+    "bottega_tessitore",
+    "bottega_vasaio",
+    "bottega_macellaio",
+    "forno",
+    "conceria",
+    "scriptorium",
+    "cantina",
+    "stalla",
+    "campo",
+    "mercato",
+    "chiesa",
+    "castello",
+    "caserma",
+    "viaggio"
+   ],
+   "nota_gradini": "dove e da chi è usato: cambia parti, misure e dove si consuma (banco del fabbro ≠ scrittoio)",
+   "anelli": [
+    "struttura",
+    "forma",
+    "usura"
+   ],
+   "combinazioni": {
+    "intensita_uso": "accoppiata: decide DOVE si consuma",
+    "lusso": "accoppiata",
+    "funzione": "accoppiata"
+   },
+   "prova": "trattati e iconografia dei mestieri (canonico), inventari di bottega, reperti",
+   "si_applica": "oggetti, arredi, ambienti interni",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  },
+  {
+   "codice": "V-CAP",
+   "nome": "Capacità o taglia nominale",
+   "parametro": "capacita",
+   "livello": "entità",
+   "valori_ammessi": "numero con unità d'epoca (litri, braccia, palmi) convertita in metri/litri; per contenitori e tessuti",
+   "anelli": [
+    "forma"
+   ],
+   "combinazioni": {
+    "funzione": "accoppiata"
+   },
+   "prova": "misure nominali storiche (botti, staia, braccia di tela)",
+   "si_applica": "contenitori, tessuti, misure nominali",
+   "domande": [],
+   "natura_cambio": [
+    "continua",
+    "superficie"
+   ],
+   "scala": true,
+   "tipo_scala": "categorica"
+  }
+ ],
+ "natura_cambio_legenda": {
+  "continua": "interpola le misure su una struttura fissa: cursore",
+  "struttura": "aggiunge, toglie o sposta parti: parte accendibile o scelta discreta",
+  "superficie": "strato sopra la forma (incisioni, grana, usura, colore)"
+ },
+ "regole_scale": {
+  "indipendenza": "Ogni scala è indipendente e si incrocia con le altre (Nico 24/12). «accoppiata» = sposta solo i pesi di partenza dell'altra, mai la blocca; «vincola» = esclude opzioni (vincolo_duro o solo/esclude), sempre scavalcabile dal master con avviso.",
+  "gradini": "I gradini si allungano quando servono (Nico 24/12: «non prendermi sempre alla lettera»). Ogni gradino ha id stabile; i titoli si possono cambiare.",
+  "livelli": "scena = scelta una volta per la ricetta e passata ai figli (come il luogo); entità = propria di ogni pezzo, coi pesi spostati dalle scale di scena.",
+  "fonti": "Ogni gradino porta la fonte. sotto_fonte «canonico» (Nico 24/12): disegni, dipinti e forme famose ammessi per dettagli (intagli, trame, decori), tenuti distinti dal misurato; per proporzioni e misure prevale misurato/scansione.",
+  "anelli": "Anelli della catena (metodi/script-generatori.md): contesto, stile, materiale, struttura, forma, usura, superficie, montaggio.",
+  "ordinali": "Nel motore ogni scala ordinale è un cursore continuo 0-1; i nomi sono etichette dei gradini. Le categoriche si scelgono per nome.",
+  "accoppiata_forte": "il cursore della scena sposta quello di ogni pezzo; il master lo scavalca pezzo per pezzo (concordato con la libreria di regole 24/12)"
+ },
+ "scale_da_valutare": [
+  "ricchezza della comunità (diversa dal lusso del singolo)",
+  "religione e simboli",
+  "guerra o assedio recente (danni, fortificazioni improvvisate)",
+  "età di chi usa (oggetti per bambini)",
+  "mano dominante e corporatura di chi usa (impugnature, sedute)"
+ ],
+ "nota_scale": "Scale aggiunte il 24/12 (Nico: ogni entità ha le sue scale, indipendenti e incrociate). PROPOSTA del thread del metodo, nomi concordati col thread oggetti; da concordare con la libreria di regole."
+}

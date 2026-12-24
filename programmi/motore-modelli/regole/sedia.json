@@ -308,14 +308,49 @@
     "tipo.sedia",
     "tipo.sedia-tornita",
     "tipo.sedia-a-braccioli",
-    "tipo.poltrona",
-    "tipo.poltrona-imbottita",
-    "tipo.trono"
+    "tipo.trono",
+    "tipo.sedia-imbottita"
    ]
   },
-  "nota_pronti": "tipi che codice/forme/sedia.py sa costruire; gli altri tipi degli studi (ceppo, cassapanca, sedia a X, faldistorio, sedia d'onore…) aspettano la loro forma"
+  "nota_pronti": "poltrona e poltrona imbottita da riposo sono una classe a parte (Nico 24/12), non ancora costruita: fuori dai pronti",
+  "tessuto_per": "imbottitura"
  },
  "parti": [
   "schienale"
- ]
+ ],
+ "variabili": {
+  "file": "schede-variabili/seduta.json",
+  "tutte": true,
+  "gruppi": {},
+  "salta": [
+   "famiglia",
+   "schienale",
+   "traverse",
+   "braccioli",
+   "legno",
+   "gambe"
+  ],
+  "equivalenze": {
+   "famiglia": "tipo",
+   "schienale": "schienale",
+   "traverse": "traverse",
+   "braccioli": "tipo",
+   "legno": "materiale",
+   "gambe": "gambe"
+  },
+  "insieme": [],
+  "nota": "variabili della scheda dello studio (ricerca-reale/schede-variabili/seduta.json). Le sei in «salta» passano già dalle schede d'uso (tipo, schienale, traverse, gambe) e dai materiali: nel registro compaiono con il valore della scheda usata («equivalenze»); le altre sono estratte e scritte, costruite solo se in schede.pronti",
+  "deriva": {
+   "posti": {
+    "da": "tipo",
+    "mappa": {
+     "tipo.panca": "tre_quattro",
+     "tipo.panca-con-spalliera": "tre_quattro",
+     "tipo.cassapanca": "due"
+    },
+    "altrimenti": "uno",
+    "nota": "i posti seguono il tipo (una sedia ha un posto): non si estraggono a caso"
+   }
+  }
+ }
 }

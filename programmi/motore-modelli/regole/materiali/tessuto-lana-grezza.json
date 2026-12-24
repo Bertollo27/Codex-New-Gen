@@ -27,5 +27,10 @@
  "disegno": "liscio",
  "passo": 0.04,
  "lucido": 0.0,
- "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti",
+ "per_parte": [
+  "imbottitura",
+  "cuscino"
+ ],
+ "fonte_per_parte": "USU-X05 (ricerca-reale/usura, canonica): tovaglia di lino; cuscini e coperture delle sedie di lana tinta o velluto, mai la stessa stoffa"
 }

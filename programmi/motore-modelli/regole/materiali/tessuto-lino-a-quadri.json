@@ -27,5 +27,9 @@
  "disegno": "quadri",
  "passo": 0.05,
  "lucido": 0.0,
- "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti",
+ "per_parte": [
+  "tovaglia"
+ ],
+ "fonte_per_parte": "USU-X05 (ricerca-reale/usura, canonica): tovaglia di lino; cuscini e coperture delle sedie di lana tinta o velluto, mai la stessa stoffa"
 }

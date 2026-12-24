@@ -84,5 +84,40 @@
   ],
   "materiale": "pietra",
   "nota": "struttura minima nel codice; tipo di pietra in regole/materiali/pietra-*.json, stato in regole/schede/stato/"
+ },
+ "variabili": {
+  "scheda": "muro",
+  "nota": "il motore fa per ora solo il muro in pietra non a corsi, a vista, pietrame irregolare",
+  "campi": {
+   "forma_base.tipo": {
+    "fisso": "pietra_non_a_corsi"
+   },
+   "forma_base.finitura": {
+    "fisso": "a_vista"
+   },
+   "struttura.apparecchio": {
+    "fisso": "pietrame_irregolare"
+   },
+   "sopra_addosso.superficie": {
+    "segno": "umido_piede",
+    "se": "umido_al_piede",
+    "altrimenti": "pulito"
+   }
+  },
+  "fatti": {
+   "forma_base.tipo": [
+    "pietra_non_a_corsi"
+   ],
+   "forma_base.finitura": [
+    "a_vista"
+   ],
+   "struttura.apparecchio": [
+    "pietrame_irregolare"
+   ],
+   "sopra_addosso.superficie": [
+    "pulito",
+    "umido_al_piede"
+   ]
+  }
  }
 }

@@ -1,0 +1,693 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "suolo",
+ "nodo": "E (suolo)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "iconografia e scavi di villaggi (canonico)",
+  "regole del villaggio: regole/suolo.json",
+  "Nico 24/12: la disposizione (es. spina di pesce) è una variabile a sé"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/suolo.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 1.5,
+        "città": 0.3,
+        "città_murata": 0.15
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "sentiero_d_erba",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ghiaia_o_breccia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ciottolato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "borgo": 2,
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "lastricato",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 4,
+        "isolato": 0.25,
+        "città_murata": 4
+       },
+       "V-LUS": {
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ],
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "mattoni_a_terra",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "argilla:abbondante": 4,
+        "argilla:assente": 0.25
+       }
+      },
+      "stimati": {
+       "V-DIS": [
+        "argilla:assente"
+       ]
+      }
+     },
+     {
+      "id": "tavolato_su_fango",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 6,
+        "slava": 6
+       }
+      }
+     },
+     {
+      "id": "aia_battuta_o_lastricata",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 4
+       }
+      }
+     },
+     {
+      "id": "prato",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "disposizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "libera",
+      "frequenza": 0.441,
+      "fonte": "canonico",
+      "nota": "terra, ghiaia, erba: nessun disegno"
+     },
+     {
+      "id": "a_correre",
+      "frequenza": 0.147,
+      "fonte": "canonico",
+      "nota": "file parallele, giunti allineati"
+     },
+     {
+      "id": "sfalsata",
+      "frequenza": 0.147,
+      "fonte": "canonico",
+      "nota": "file con giunti a metà"
+     },
+     {
+      "id": "a_spina_di_pesce",
+      "frequenza": 0.078,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 2.5,
+        "misero": 0.4,
+        "re": 2.5
+       },
+       "V-EPO": {
+        "alto_medioevo": 1.5,
+        "primo_rinascimento": 0.67
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      },
+      "nota": "Nico 24/12; ciottoli a coltello, mattoni"
+     },
+     {
+      "id": "a_ventaglio_o_archi",
+      "frequenza": 0.049,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "a_corsi_irregolari",
+      "frequenza": 0.078,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_quadri_o_riquadri",
+      "frequenza": 0.039,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "riquadri con cordoli di pietra"
+     },
+     {
+      "id": "a_disegni",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "principe": 8,
+        "misero": 0.12,
+        "re": 8
+       },
+       "V-MES": {
+        "chiesa": 4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "rosoni o motivi con ciottoli di due colori"
+     }
+    ],
+    "nota": "vale per lastricato, ciottolato, mattoni e tavolato; con terra, ghiaia ed erba solo «libera»"
+   },
+   {
+    "id": "sezione",
+    "principale": false,
+    "valori": [
+     {
+      "id": "piatta",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_schiena_con_cunette_ai_lati",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_conca_con_scolo_al_centro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "a_gradoni",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza_strada",
+    "campo": [
+     1,
+     8
+    ],
+    "moda": 3,
+    "unita": "m",
+    "fonte": "canonico (sentiero 1, carraia 3-4, via di borgo 4-8)"
+   },
+   {
+    "id": "pietra_ciottolo",
+    "campo": [
+     0.06,
+     0.2
+    ],
+    "moda": 0.12,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "lastra",
+    "campo": [
+     0.3,
+     1.0
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "profondità_dei_solchi",
+    "campo": [
+     0,
+     0.25
+    ],
+    "moda": 0.08,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "solchi_dei_carri",
+      "frequenza": 0.429,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 2
+       }
+      }
+     },
+     {
+      "id": "cordolo_o_bordo",
+      "frequenza": 0.171,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietre_di_guado",
+      "frequenza": 0.071,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canaletta_di_scolo",
+      "frequenza": 0.171,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gradini_su_pendio",
+      "frequenza": 0.086,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tombino_o_ponticello",
+      "frequenza": 0.043,
+      "fonte": "canonico"
+     },
+     {
+      "id": "chiusino_del_pozzo_nero",
+      "frequenza": 0.029,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pozzanghere",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 4,
+        "asciutto": 0.1
+       }
+      }
+     },
+     {
+      "id": "fango",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 4
+       },
+       "V-STG": {
+        "autunno": 2,
+        "primavera": 1.5
+       }
+      }
+     },
+     {
+      "id": "letame_e_paglia",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3,
+        "mercato": 2
+       }
+      }
+     },
+     {
+      "id": "erba_fra_le_pietre",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_mesi": 3,
+        "abbandonato_da_anni": 6,
+        "abitato": 1.0,
+        "rovina_antica": 6
+       }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
+      }
+     },
+     {
+      "id": "foglie",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 5
+       }
+      }
+     },
+     {
+      "id": "neve_o_brina",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "neve": 10,
+        "gelo": 6
+       }
+      }
+     },
+     {
+      "id": "polvere",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "asciutto": 3
+       },
+       "V-CLI": {
+        "caldo_secco": 3
+       }
+      }
+     },
+     {
+      "id": "impronte_di_zoccoli",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "ai_bordi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fosso",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muretto_o_siepe",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "case",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_miliare_o_croce",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paracarri",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materiale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "terra_locale",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattone",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legno",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ghiaia_di_fiume",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "colore_dei_ciottoli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "un_colore",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_colori_a_disegno",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.disposizione",
+  "sopra_addosso.sopra"
+ ],
+ "coerenza": [
+  {
+   "id": "disposizione_e_tipo",
+   "parti": [
+    "tipo",
+    "disposizione"
+   ],
+   "regola": "se terra, ghiaia, erba o prato allora disposizione libera",
+   "fonte": "Nico 24/12 (via coordinatore): la disposizione è separata dal materiale"
+  },
+  {
+   "id": "stessa_disposizione_per_tratto",
+   "parti": [
+    "tratto di strada o aia"
+   ],
+   "regola": "stessa disposizione fino a un cordolo, una soglia o un incrocio; rappezzi solo con V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stessa_pietra",
+   "parti": [
+    "ciottoli",
+    "lastre"
+   ],
+   "regola": "stessa pietra salvo disegno a due colori o V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "meteo_unico",
+   "parti": [
+    "pozzanghere",
+    "fango",
+    "neve"
+   ],
+   "regola": "stesso meteo per tutta la scena",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "strada",
+   "aia",
+   "piazza",
+   "cortile",
+   "sentiero",
+   "mercato"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "tavolato_su_fango": {
+    "ammessi_preferiti": [
+     "terreno bagnato",
+     "nord"
+    ]
+   },
+   "lastricato": {
+    "esclusi": [
+     "sentiero di campagna"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "masso",
+ "nodo": "E2111 masso",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "campagna attorno al villaggio, clima temperato, regione centro_europea, estate, nessuna scala di lusso (entità naturale)",
+ "fonti_generali": [
+  "studio E211 (misurato: proporzioni Zingg, appoggio, rugosità)",
+  "classi Wentworth (scritto)",
+  "geomorfologia, foto (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole (masso, dagli zeri E211)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "giacitura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "appoggiato",
+      "frequenza": 0.55,
+      "fonte": "misurato (E211, 15-23 massi scansionati)"
+     },
+     {
+      "id": "interrato",
+      "frequenza": 0.35,
+      "fonte": "misurato (E211, 15-23 massi scansionati)"
+     },
+     {
+      "id": "accatastato_o_a_gruppo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3
+       }
+      },
+      "nota": "due o tre massi uno sull'altro"
+     }
+    ]
+   },
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "arrotondato",
+      "frequenza": 0.35,
+      "fonte": "misurato (E211, 15-23 massi scansionati)",
+      "sposta": {
+       "V-AMB": {
+        "in_acqua": 4
+       }
+      },
+      "nota": "ciottolo, masso di fiume o morenico"
+     },
+     {
+      "id": "spigoloso",
+      "frequenza": 0.35,
+      "fonte": "misurato (E211, 15-23 massi scansionati)",
+      "sposta": {
+       "V-CLI": {
+        "montano": 2,
+        "polare": 2
+       }
+      },
+      "nota": "crollo, gelo"
+     },
+     {
+      "id": "lastra",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "c/b basso, rocce a strati"
+     },
+     {
+      "id": "blocco_squadrato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "giunti a squadra (c4c05fdb)"
+     },
+     {
+      "id": "spaccato_in_due",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "polare": 3,
+        "montano": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "taglia",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ciottolo_6_25cm",
+      "frequenza": 0.25,
+      "fonte": "scritto (Wentworth)"
+     },
+     {
+      "id": "masso_piccolo_25_100cm",
+      "frequenza": 0.4,
+      "fonte": "scritto"
+     },
+     {
+      "id": "masso_1_4m",
+      "frequenza": 0.28,
+      "fonte": "scritto"
+     },
+     {
+      "id": "masso_grande_oltre_4m",
+      "frequenza": 0.07,
+      "fonte": "scritto",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "b_su_a",
+    "campo": [
+     0.6,
+     0.99
+    ],
+    "moda": 0.83,
+    "fonte": "misurato (E211, 15-23 massi scansionati)"
+   },
+   {
+    "id": "c_su_b",
+    "campo": [
+     0.46,
+     0.79
+    ],
+    "moda": 0.64,
+    "fonte": "misurato (E211, 15-23 massi scansionati)"
+   },
+   {
+    "id": "c_su_a",
+    "campo": [
+     0.4,
+     0.71
+    ],
+    "moda": 0.53,
+    "fonte": "misurato (E211, 15-23 massi scansionati)",
+    "nota": "un masso nuovo della prova cieca stava sotto: lastra"
+   },
+   {
+    "id": "rugosità_sigma_su_r",
+    "campo": [
+     0.03,
+     0.06
+    ],
+    "moda": 0.046,
+    "fonte": "misurato (E211 giro 3, a 0,04 L)"
+   },
+   {
+    "id": "affondamento_interrato",
+    "campo": [
+     0.15,
+     0.6
+    ],
+    "moda": 0.35,
+    "unita": "frazione di c",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "superficie",
+    "principale": false,
+    "valori": [
+     {
+      "id": "grezza",
+      "frequenza": 0.55,
+      "fonte": "misurato (E211, 15-23 massi scansionati)"
+     },
+     {
+      "id": "levigata_dall_acqua",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-AMB": {
+        "in_acqua": 5
+       }
+      }
+     },
+     {
+      "id": "a_strati_o_venature",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fratturata_a_giunti",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni_umani",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.9,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segni_di_cava_o_cunei",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "castello": 3,
+        "chiesa": 3
+       }
+      }
+     },
+     {
+      "id": "coppelle_o_incisioni",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.5
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
+     },
+     {
+      "id": "pietra_di_confine",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "nota": "rimanda al cippo E2232"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nudo",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "licheni",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "costiero_salino": 2,
+        "montano": 1.5
+       }
+      }
+     },
+     {
+      "id": "muschio_sul_lato_a_nord",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2.5,
+        "caldo_secco": 0.1
+       },
+       "V-AMB": {
+        "riparato": 2
+       }
+      }
+     },
+     {
+      "id": "erba_e_terra_sopra",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "rovina_antica": 2,
+        "abitato": 1.0
+       }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato"
+       ]
+      }
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 6,
+        "estate": 0
+       }
+      }
+     },
+     {
+      "id": "alghe_e_bagnato",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-AMB": {
+        "in_acqua": 10
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "al_piede",
+    "principale": true,
+    "valori": [
+     {
+      "id": "erba",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietrisco_staccato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3
+       }
+      }
+     },
+     {
+      "id": "felci_o_cespugli",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_nuda",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "acqua",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "altri_massi_più_piccoli",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "pietra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "granito",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calcare",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arenaria",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ardesia_o_scisto",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "basalto",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gneiss",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "famiglie in libreria-regole/regole/materiali/pietra-*; legata alla regione e al muro del villaggio (stessa pietra)"
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.giacitura",
+  "forma_base.forma",
+  "forma_base.taglia",
+  "sopra_addosso.copertura",
+  "attorno.al_piede"
+ ],
+ "coerenza": [
+  {
+   "id": "stessa_pietra_del_luogo",
+   "parti": [
+    "massi vicini",
+    "muri del villaggio"
+   ],
+   "regola": "stessa famiglia di pietra nella stessa zona",
+   "fonte": "canonico",
+   "nota": "i massi erratici fanno eccezione (raro)"
+  },
+  {
+   "id": "muschio_e_esposizione",
+   "parti": [
+    "muschio",
+    "orientamento"
+   ],
+   "regola": "muschio sul lato a nord o in ombra, licheni sul lato al sole",
+   "fonte": "canonico"
+  },
+  {
+   "id": "interrato_e_suolo",
+   "parti": [
+    "giacitura",
+    "piede"
+   ],
+   "regola": "se interrato allora erba o terra che sale sul masso, nessuna base visibile",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "campagna",
+   "bosco",
+   "pendio",
+   "torrente",
+   "margine dei campi",
+   "villaggio (raro)"
+  ],
+  "esclusi": [
+   "strada lastricata",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "masso_grande_oltre_4m": {
+    "esclusi": [
+     "orto",
+     "aia"
+    ]
+   }
+  }
+ }
+}

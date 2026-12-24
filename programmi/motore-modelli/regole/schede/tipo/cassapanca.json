@@ -1,0 +1,19 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.cassapanca",
+ "gruppo": "tipo",
+ "titolo": "Cassapanca",
+ "si_applica": [
+  "sedia"
+ ],
+ "descrizione": "scheda d'uso solo per dire dove può stare; forma e misure dallo studio O1223",
+ "dove_puo_stare": {
+  "ammessi": [
+   "camera",
+   "sala",
+   "attorno_tavola_pasto"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
+}

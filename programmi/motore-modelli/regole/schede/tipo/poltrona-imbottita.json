@@ -2,7 +2,7 @@
  "formato": "scheda/1",
  "id": "tipo.poltrona-imbottita",
  "gruppo": "tipo",
- "titolo": "Poltrona imbottita",
+ "titolo": "Poltrona imbottita (da riposo)",
  "lusso": 0.85,
  "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
  "peso": 1.0,
@@ -51,5 +51,14 @@
    "gambe.a-sciabola": 1.0
   }
  },
- "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)",
+ "dove_puo_stare": {
+  "ammessi": [
+   "focolare",
+   "camera",
+   "sala"
+  ],
+  "esclusi": [],
+  "fonte": "Nico 24/12: sedia universale; poltrone e divani mai attorno alla tavola; le sedie imbottite a tavola vanno bene"
+ }
 }

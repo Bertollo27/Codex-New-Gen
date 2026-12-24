@@ -1,0 +1,1402 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "tavolo",
+ "nodo": "O1223-mobili (tavoli)",
+ "data": "2026-12-24",
+ "stato": "esempio completo dello schema; frequenze da fonti canoniche e scritte o stime: lo studio sul reale le sostituisce",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere casa",
+ "fonti_generali": [
+  "iconografia di banchetti e interni XIII-XVI sec. (canonico: es. Très Riches Heures, gennaio: tavola a cavalletti con tovaglia bianca, nave da sale, dossale)",
+  "inventari domestici e di bottega (scritto)",
+  "tavoli conservati nei musei (misurato, da fare: LIM nel registro)"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "piano",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rettangolare",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quadrato",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "casa": 1.1,
+        "scriptorium": 1.5
+       }
+      }
+     },
+     {
+      "id": "rotondo",
+      "frequenza": 0.11,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 1.6
+       },
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "borghese": 1.3,
+        "patrizio": 1.4,
+        "re": 1.4
+       }
+      },
+      "esclude_con": [
+       "sostegno=cavalletti"
+      ],
+      "nota": "piccolo, da camera o da gioco; il convito rotondo è raro"
+     },
+     {
+      "id": "ovale",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0.2,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 3.0
+       }
+      },
+      "esclude_con": [
+       "sostegno=cavalletti"
+      ]
+     },
+     {
+      "id": "poligonale",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 2,
+        "principe": 2.5,
+        "re": 2.5
+       }
+      },
+      "nota": "ottagonale, su piede centrale"
+     },
+     {
+      "id": "a_mezzaluna_da_muro",
+      "frequenza": 0.08,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "cantina": 1.5
+       }
+      },
+      "nota": "addossato alla parete, per servire o appoggiare"
+     }
+    ]
+   },
+   {
+    "id": "sostegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "gambe_fisse",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavalletti",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "castello": 2,
+        "mercato": 2
+       },
+       "V-EPO": {
+        "alto_medioevo": 1.5,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 0.6
+       }
+      },
+      "nota": "piano posato su cavalletti, si smonta: tavola da convito e da mercato"
+     },
+     {
+      "id": "piede_centrale",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "esclude_con": [
+       "misure.lungo>1.4"
+      ]
+     },
+     {
+      "id": "a_X",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 1.5,
+        "iberica": 1.5
+       }
+      }
+     },
+     {
+      "id": "ribalta_gambe_a_cancello",
+      "frequenza": 0.04,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0,
+        "basso_medioevo": 0.3,
+        "primo_rinascimento": 2.5
+       }
+      },
+      "nota": "tardo: XVI sec. in poi"
+     },
+     {
+      "id": "cassapanca_tavolo",
+      "frequenza": 0.07,
+      "fonte": "scritto",
+      "nota": "piano su cassone: tavolo e contenitore"
+     },
+     {
+      "id": "a_muro_ribaltabile",
+      "frequenza": 0.05,
+      "fonte": "stima",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0.2,
+        "villaggio": 1.0,
+        "città": 1.5,
+        "città_murata": 1.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "uso_del_tavolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pasto_quotidiano",
+      "frequenza": 0.4,
+      "fonte": "scritto"
+     },
+     {
+      "id": "cucina_lavoro",
+      "frequenza": 0.25,
+      "fonte": "scritto",
+      "sposta": {
+       "V-MES": {
+        "forno": 3,
+        "bottega_macellaio": 3
+       }
+      }
+     },
+     {
+      "id": "convito",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "principe": 4,
+        "re": 5
+       },
+       "V-MES": {
+        "castello": 3,
+        "chiesa": 1.5
+       }
+      }
+     },
+     {
+      "id": "banco_bottega",
+      "frequenza": 0.12,
+      "fonte": "scritto",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 5,
+        "bottega_tessitore": 4,
+        "bottega_vasaio": 4,
+        "bottega_fabbro": 2
+       }
+      }
+     },
+     {
+      "id": "scrittoio",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "scriptorium": 8,
+        "chiesa": 2
+       }
+      }
+     },
+     {
+      "id": "da_gioco",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "patrizio": 2,
+        "nobile": 3,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "servizio_credenza",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "borghese": 1.5,
+        "nobile": 2,
+        "re": 2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto",
+    "campo": [
+     0.68,
+     0.8
+    ],
+    "moda": 0.74,
+    "unita": "m",
+    "fonte": "stima (misure d'uso)"
+   },
+   {
+    "id": "lungo",
+    "per_valore": {
+     "rettangolare": {
+      "campo": [
+       0.9,
+       2.2
+      ],
+      "moda": 1.3
+     },
+     "convito": {
+      "campo": [
+       2.0,
+       6.0
+      ],
+      "moda": 3.0
+     }
+    },
+    "unita": "m",
+    "fonte": "stima; convito da iconografia (canonico)"
+   },
+   {
+    "id": "profondo",
+    "campo": [
+     0.55,
+     0.95
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "diametro_lato",
+    "per_valore": {
+     "rotondo": {
+      "campo": [
+       0.6,
+       1.3
+      ],
+      "moda": 0.9
+     },
+     "quadrato": {
+      "campo": [
+       0.6,
+       1.2
+      ],
+      "moda": 0.85
+     },
+     "poligonale": {
+      "campo": [
+       0.9,
+       1.5
+      ],
+      "moda": 1.1
+     }
+    },
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "capienza",
+    "regola": "circa 0,6 m di bordo per persona; convito con un lato libero per il servizio",
+    "fonte": "scritto"
+   },
+   {
+    "id": "sporgenza_piano",
+    "campo": [
+     0.03,
+     0.25
+    ],
+    "moda": 0.08,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "i cavalletti stanno molto rientrati"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "piano_assi",
+    "valori": [
+     {
+      "id": "piano_unico",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 2,
+        "principe": 3,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "2_assi",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "3_assi",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "4_6_assi",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "castello": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "giunzione_assi",
+    "valori": [
+     {
+      "id": "accostate_con_traverse_sotto",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "a_incastro",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "borghese": 1.5,
+        "nobile": 2,
+        "re": 2
+       }
+      }
+     },
+     {
+      "id": "con_cornice",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "patrizio": 2,
+        "nobile": 2.5,
+        "re": 2.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "traverse",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "esclude_con": [
+       "sostegno=gambe_fisse&piano=rettangolare&lungo>1.6"
+      ]
+     },
+     {
+      "id": "basse_a_H",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fascia_perimetrale",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "a_croce",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "ripiano_basso",
+      "frequenza": 0.05,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "gambe",
+    "valori": [
+     {
+      "id": "squadrate",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "smussate",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     },
+     {
+      "id": "tornite",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "a_balaustro",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0,
+        "basso_medioevo": 0.3,
+        "primo_rinascimento": 3
+       }
+      }
+     },
+     {
+      "id": "intagliate",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "a_zampa",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "principe": 4,
+        "re": 5
+       }
+      }
+     },
+     {
+      "id": "a_sciabola",
+      "frequenza": 0.0,
+      "fonte": "scritto",
+      "nota": "settecentesca: esclusa nel medioevo, oggi nella libreria come scheda (da togliere o vincolare a epoca)"
+     }
+    ]
+   },
+   {
+    "id": "cassetti",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.8,
+      "fonte": "scritto"
+     },
+     {
+      "id": "uno",
+      "frequenza": 0.15,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0.2,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "due",
+      "frequenza": 0.05,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "artigiano": 1.0,
+        "nobile": 0.3,
+        "principe": 0.1,
+        "re": 0.05
+       },
+       "V-ABB": {
+        "abitato": 1.0,
+        "abbandonato_da_anni": 2,
+        "rovina_antica": 2
+       }
+      }
+     },
+     {
+      "id": "tela_grezza",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "re": 0.1
+       }
+      }
+     },
+     {
+      "id": "tovaglia_intera_bianca",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "borghese": 2,
+        "nobile": 4,
+        "principe": 5,
+        "re": 5
+       }
+      }
+     },
+     {
+      "id": "tovaglia_doppia_con_sovratovaglia",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 4,
+        "principe": 6,
+        "re": 8
+       }
+      }
+     },
+     {
+      "id": "mezza_tovaglia_runner",
+      "frequenza": 0.08,
+      "fonte": "stima"
+     },
+     {
+      "id": "striscia_sul_bordo",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
+       }
+      },
+      "nota": "striscia per pulirsi lungo il lato dei commensali"
+     },
+     {
+      "id": "tovaglia_rigata_o_a_quadri",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 1.4
+       }
+      }
+     },
+     {
+      "id": "panno_o_tappeto_da_tavolo",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 4
+       },
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "patrizio": 2,
+        "nobile": 3,
+        "re": 3
+       }
+      },
+      "nota": "tappeto orientale sul tavolo, fuori dai pasti"
+     },
+     {
+      "id": "tovaglia_sporca_o_strappata",
+      "frequenza": 0.03,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.2,
+        "usato": 1.0,
+        "logoro": 3,
+        "in_rovina": 5,
+        "rudere": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "apparecchiatura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vuota",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "lavoro_in_corso",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 3,
+        "forno": 3
+       }
+      },
+      "nota": "attrezzi, impasto, verdure, pezzi in lavorazione"
+     },
+     {
+      "id": "pasto_quotidiano",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "convito_imbandito",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 4,
+        "principe": 6,
+        "re": 8
+       }
+      }
+     },
+     {
+      "id": "avanzi_e_disordine",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "abbandonata",
+      "frequenza": 0.05,
+      "fonte": "stima",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 1.0,
+        "abbandonato_da_mesi": 6,
+        "abbandonato_da_anni": 10,
+        "rovina_antica": 10
+       }
+      },
+      "nota": "polvere, cocci, ragnatele, foglie"
+     }
+    ]
+   },
+   {
+    "id": "oggetti_sopra",
+    "tipo": "insieme (ognuno con la sua probabilità, si sommano)",
+    "valori": [
+     {
+      "id": "candela_o_candeliere",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "brocca",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "boccali_coppe",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scodelle_legno",
+      "frequenza": 0.25,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "nobile": 0.3,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "stoviglie_peltro",
+      "frequenza": 0.08,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "borghese": 2,
+        "nobile": 3,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "ceramica_dipinta",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2,
+        "iberica": 2
+       }
+      }
+     },
+     {
+      "id": "taglieri_o_fette_di_pane",
+      "frequenza": 0.2,
+      "fonte": "scritto"
+     },
+     {
+      "id": "cesto_del_pane",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coltello",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "saliera",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nave_da_sale",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "principe": 20,
+        "re": 40
+       }
+      }
+     },
+     {
+      "id": "fruttiera",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fiori_o_erbe",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "primavera": 2,
+        "estate": 2
+       }
+      }
+     },
+     {
+      "id": "acquamanile_e_bacile",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 5,
+        "re": 5
+       }
+      }
+     },
+     {
+      "id": "libro_o_carte",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "scriptorium": 10
+       }
+      }
+     },
+     {
+      "id": "dadi_o_scacchiera",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "sedute",
+    "principale": true,
+    "valori": [
+     {
+      "id": "panche",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sgabelli",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sedie",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "borghese": 2,
+        "nobile": 3,
+        "re": 3
+       }
+      },
+      "nota": "anche imbottite (per intero, sedile e schienale)"
+     },
+     {
+      "id": "scranno_a_capotavola",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 5,
+        "principe": 6,
+        "re": 6
+       }
+      },
+      "nota": "seggio alto del padrone di casa, con le panche per gli altri"
+     },
+     {
+      "id": "misto",
+      "frequenza": 0.13,
+      "fonte": "stima"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.11,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "forno": 3,
+        "bottega_macellaio": 3
+       }
+      }
+     }
+    ],
+    "ricetta": "le sedute ereditano lusso e materiale del tavolo; numero = capienza",
+    "esclusi": [
+     "poltrona_da_riposo",
+     "divano",
+     "trono"
+    ],
+    "regola": "attorno a una tavola da pasto solo i tipi con «attorno_tavola_pasto» in dove_puo_stare: le sedie imbottite sì, poltrone e divani da riposo no (Nico 24/12)"
+   },
+   {
+    "id": "posizione",
+    "valori": [
+     {
+      "id": "centro_stanza",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "commensali da un solo lato, come la tavola alta"
+     },
+     {
+      "id": "in_angolo",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     },
+     {
+      "id": "all_aperto",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "rappresentanza",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.92,
+      "fonte": "stima"
+     },
+     {
+      "id": "pedana",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 6,
+        "re": 6
+       }
+      }
+     },
+     {
+      "id": "dossale_o_baldacchino",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 6,
+        "principe": 10,
+        "re": 10
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "vicini",
+    "valori": [
+     {
+      "id": "camino",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "credenza",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "finestra",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "cassapanca",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ],
+    "tipo": "insieme"
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "rimanda": "libreria-regole/regole/materiali/legno-*.json",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "scritto"
+     },
+     {
+      "id": "abete_o_pino",
+      "frequenza": 0.25,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2
+       },
+       "V-LUS": {
+        "misero": 1.5,
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "re": 0.1
+       }
+      }
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.12,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2
+       }
+      }
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.1,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.08,
+      "fonte": "scritto"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.06,
+      "fonte": "scritto"
+     },
+     {
+      "id": "ciliegio",
+      "frequenza": 0.04,
+      "fonte": "scritto"
+     }
+    ]
+   },
+   {
+    "id": "legni_spaiati",
+    "valori": [
+     {
+      "id": "no",
+      "frequenza": 0.9,
+      "fonte": "stima"
+     },
+     {
+      "id": "si",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-RIP": {
+        "nessuna": 1.0,
+        "parte_sostituita": 5,
+        "riuso": 5,
+        "materiale_di_spoglio": 5
+       }
+      }
+     }
+    ],
+    "nota": "piano e gambe di legni diversi"
+   },
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "grezza",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "re": 0.1
+       }
+      }
+     },
+     {
+      "id": "piallata",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "oliata_o_cerata",
+      "frequenza": 0.25,
+      "fonte": "scritto"
+     },
+     {
+      "id": "dipinta",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "il mobile medievale era spesso dipinto (rosso, verde, motivi)"
+     },
+     {
+      "id": "lucidata",
+      "frequenza": 0.05,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "rimanda": "V-DEC",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "smussi_e_scanalature",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     },
+     {
+      "id": "intaglio_gotico",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 1.0,
+        "basso_medioevo": 1.5,
+        "primo_rinascimento": 1.0
+       }
+      }
+     },
+     {
+      "id": "intarsio",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.0,
+        "basso_medioevo": 1.0,
+        "primo_rinascimento": 3
+       },
+       "V-REG": {
+        "mediterranea": 2
+       }
+      }
+     },
+     {
+      "id": "ferramenta_decorativa",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 5,
+        "re": 5
+       }
+      }
+     },
+     {
+      "id": "doratura",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "principe": 5,
+        "re": 8
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.piano",
+  "forma_base.sostegno",
+  "forma_base.uso_del_tavolo",
+  "sopra_addosso.copertura",
+  "sopra_addosso.apparecchiatura",
+  "attorno.sedute"
+ ],
+ "note_motore": [
+  "oggi il motore fa solo piano rettangolare su gambe fisse: mancano rotondo, quadrato, ovale, poligonale, mezzaluna, cavalletti, piede centrale, a X, ribalta, cassapanca",
+  "tovaglie: mancano mezza tovaglia, doppia, striscia, rigata, panno; centrotavola e stoviglie da fare come pezzi a sé (vasellame nel thread oggetti)",
+  "gambe a sciabola: da vincolare a epoca fuori dal medioevo",
+  "nella libreria poltrona, poltrona imbottita e trono stanno oggi fra i tipi della sedia, scelti dal lusso: vanno separati come entità con il loro dove_puo_stare, così il lusso alto attorno alla tavola non produce poltrone",
+  "le sedie della prova (Nico 24/12): la n. 4 aveva schienale imbottito e sedile no: serve la coerenza «imbottitura_intera» nella scheda della sedia"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "sala",
+   "cucina",
+   "attorno_tavola_pasto",
+   "bottega",
+   "scrittoio",
+   "camera",
+   "all_aperto",
+   "mercato",
+   "chiesa"
+  ],
+  "esclusi": [],
+  "nota": "il contesto sceglie uso_del_tavolo: cucina → cucina_lavoro, bottega → banco_bottega"
+ },
+ "coerenza": [
+  {
+   "id": "gambe_gemelle",
+   "parti": [
+    "gambe"
+   ],
+   "regola": "stesso tipo e stessa sezione per tutte; differenze solo da asimmetria di fattura o V-RIP"
+  },
+  {
+   "id": "legno_uniforme",
+   "parti": [
+    "piano",
+    "gambe",
+    "traverse"
+   ],
+   "regola": "stesso materiale salvo legni_spaiati (V-RIP)"
+  },
+  {
+   "id": "decoro_coerente",
+   "parti": [
+    "piano",
+    "gambe",
+    "fascia"
+   ],
+   "regola": "stesso stile di decoro; intarsio sul piano solo con gambe almeno smussate"
+  },
+  {
+   "id": "tovaglia_e_apparecchiatura",
+   "parti": [
+    "copertura",
+    "apparecchiatura"
+   ],
+   "regola": "convito_imbandito solo con tovaglia intera o doppia; panno da tavolo solo se apparecchiatura vuota"
+  },
+  {
+   "id": "sedute_gemelle",
+   "parti": [
+    "sedute"
+   ],
+   "regola": "attorno alla stessa tavola le sedute dello stesso tipo hanno lo stesso modello; lo scranno a capotavola è l'eccezione voluta"
+  }
+ ]
+}

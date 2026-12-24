@@ -40,7 +40,9 @@ class Regole:
         m = self.dati["misure"][nome]
         if "regola" in m: lo, mo, hi = self._da_studio(m)
         else: (lo, hi), mo = m["campo"], m.get("moda", sum(m["campo"]) / 2)
-        v = float(self.caso("misura:" + nome).triangular(lo, mo, hi))
+        rr = self.caso("misura:" + nome)       # estratto sempre, così le altre misure non si spostano
+        if hi - lo < 1e-9: rr.random(); v = float(lo)                 # campo chiuso (es. uno studio con un solo esemplare)
+        else: v = float(rr.triangular(lo, min(max(mo, lo), hi), hi))
         self.registro["misure"][nome] = round(v, 4); return v
 
     def campo(self, nome, chiave="disposizione"):

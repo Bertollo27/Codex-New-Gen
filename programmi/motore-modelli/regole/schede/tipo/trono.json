@@ -62,5 +62,13 @@
    "gambe.tornite": 1.5
   }
  },
- "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)",
+ "dove_puo_stare": {
+  "ammessi": [
+   "sala_di_rappresentanza",
+   "capotavola"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
 }

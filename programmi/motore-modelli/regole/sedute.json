@@ -1,0 +1,80 @@
+{
+ "formato": "sedute/1",
+ "titolo": "Sedute attorno a un tavolo (gruppo di sedute)",
+ "descrizione": "Ordine di scelta (Nico 24/12): prima la funzione nel contesto (uso «attorno_tavola_pasto»: poltrone e divani esclusi), poi posti e ingombro, poi il lusso, poi il seme. Quello che il master fissa (posti, composizione) vince sempre. I posti si contano dall'ingombro vero della seduta scelta (largo e profondo massimi delle sue schede): se non ci stanno se ne mettono meno.",
+ "posto_m": {
+  "campo": [
+   0.55,
+   0.62
+  ],
+  "moda": 0.58,
+  "fonte": "misura d'uso: larghezza di un commensale a tavola (0,55-0,6 m), da verificare con lo studio"
+ },
+ "composizioni": {
+  "singole": "sedute singole tutte dello stesso servizio",
+  "panche": "una panca per lato, lunga quanto i posti di quel lato",
+  "sgabelli": "sgabelli singoli",
+  "misto": "una panca su un lato e sedute singole sull'altro (o alle teste)",
+  "nessuna": "nessuna seduta (si sta in piedi: bottega, forno)"
+ },
+ "da_variabile": {
+  "panche": "panche",
+  "sgabelli": "sgabelli",
+  "sedie": "singole",
+  "misto": "misto",
+  "nessuna": "nessuna"
+ },
+ "famiglie": {
+  "singole": [
+   "tipo.sedia",
+   "tipo.sedia-tornita",
+   "tipo.sedia-a-braccioli",
+   "tipo.sedia-imbottita"
+  ],
+  "sgabelli": [
+   "tipo.sgabello"
+  ],
+  "panche": [
+   "tipo.panca"
+  ]
+ },
+ "servizio": {
+  "gruppi": [
+   "gambe",
+   "traverse",
+   "schienale",
+   "cresta",
+   "tessuto"
+  ],
+  "spaiate_sotto_lusso": 0.2,
+  "fonte": "Nico 24/12: le sedie di un tavolo vanno tutte coordinate, a meno delle situazioni più povere (misero, contadino)"
+ },
+ "uso": "attorno_tavola_pasto",
+ "lati": {
+  "al_muro": [
+   "davanti"
+  ],
+  "libero": [
+   "davanti",
+   "dietro"
+  ]
+ },
+ "posti_al_muro_max": {
+  "valore": 3,
+  "fonte": "scelta di inquadratura dell'angolo (la camera guarda l'angolo): non è una regola del reale"
+ },
+ "gioco_fra_sedute_m": {
+  "valore": 0.06,
+  "fonte": "misura d'uso: spazio fra due sedute vicine perché non si tocchino e ci si alzi"
+ },
+ "sotto_il_piano_m": {
+  "senza": 0.12,
+  "con_braccioli": -0.03,
+  "fonte": "misura d'uso: il sedile senza braccioli entra di ~12 cm sotto il piano; braccioli e fianchi restano 3 cm fuori dal bordo"
+ },
+ "lusso_sedute_singole": {
+  "da": 0.55,
+  "regola": "in automatico, dal gradino patrizio in su panche e sgabelli della variabile del tavolo diventano sedute singole (servizio); se il master fissa la composizione vince la sua",
+  "fonte": "stima canonica: alla tavola dei ricchi sedie e scranni, panche e sgabelli nelle case comuni; da verificare con lo studio"
+ }
+}

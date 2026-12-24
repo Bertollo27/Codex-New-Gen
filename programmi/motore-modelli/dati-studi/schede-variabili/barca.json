@@ -1,0 +1,439 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "barca",
+ "nodo": "O32 sull'acqua (cartella O32-barche)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione dal thread oggetti reali: misurato dove c'è lo studio, canonico o scritto dalle fonti, stima dove manca (LIM-X07)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere viaggio",
+ "fonti_generali": [
+  "scafi a fasciame studiati (O32-barche: 9 scansioni, provvisorio)",
+  "canonico: barche del Bayeux, cogghe, navi di Gokstad e Oseberg"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "famiglia",
+    "principale": true,
+    "valori": [
+     {
+      "id": "piroga_monossile",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.5
+       }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
+     },
+     {
+      "id": "barchino_a_fondo_piatto",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "più frequente sui fiumi e negli stagni"
+     },
+     {
+      "id": "barca_a_fasciame_sovrapposto",
+      "frequenza": 0.3,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3,
+        "britannica": 2,
+        "mediterranea": 0.3
+       }
+      }
+     },
+     {
+      "id": "barca_a_fasciame_a_paro",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 4,
+        "iberica": 3
+       }
+      }
+     },
+     {
+      "id": "chiatta_o_traghetto",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nave_da_carico_cogga",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 3
+       }
+      }
+     },
+     {
+      "id": "galea",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "propulsione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "remi",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pertica",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vela_quadra",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3
+       }
+      }
+     },
+     {
+      "id": "vela_latina",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 5
+       }
+      }
+     },
+     {
+      "id": "alaggio_o_corda",
+      "frequenza": 0.03,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "uso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pesca",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "traghetto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trasporto_merci",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "guerra",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "caserma": 4
+       }
+      }
+     },
+     {
+      "id": "diporto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
+       }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lunga",
+    "per_valore": {
+     "barchino_a_fondo_piatto": {
+      "campo": [
+       3,
+       6
+      ],
+      "moda": 4
+     },
+     "barca_a_fasciame_sovrapposto": {
+      "campo": [
+       4,
+       12
+      ],
+      "moda": 6
+     },
+     "cogga": {
+      "campo": [
+       15,
+       30
+      ],
+      "moda": 22
+     }
+    },
+    "unita": "m",
+    "fonte": "stima; scafi studiati: lunghezza/altezza 4,6-9,3 (O32-barche)"
+   },
+   {
+    "id": "lunga_su_alta",
+    "campo": [
+     4.6,
+     9.3
+    ],
+    "moda": 5.2,
+    "unita": "m",
+    "fonte": "misurato (O32-barche, 7 scafi)"
+   },
+   {
+    "id": "larga_su_alta",
+    "campo": [
+     1.2,
+     3.2
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "misurato (O32-barche)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "poppa",
+    "valori": [
+     {
+      "id": "a_punta",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_specchio",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.5,
+        "primo_rinascimento": 2
+       }
+      },
+      "stimati": [
+       "V-EPO:alto_medioevo"
+      ]
+     },
+     {
+      "id": "tonda",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "timone",
+    "valori": [
+     {
+      "id": "remo_laterale",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.2
+       }
+      }
+     },
+     {
+      "id": "timone_assiale",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "carico",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vuota",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "reti_e_ceste",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacchi_o_botti",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "persone",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "animali",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_acqua_ormeggiata",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tirata_in_secco",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "capovolta_sulla_riva",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_cantiere",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "legno_catramato",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinta_a_bande",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "polena_scolpita",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
+       }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.famiglia",
+  "forma_base.propulsione",
+  "forma_base.uso",
+  "sopra_addosso.carico",
+  "attorno.posizione"
+ ],
+ "note_motore": [
+  "propulsione e attrezzatura (alberi, vele) non studiate"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto"
+  ],
+  "esclusi": [
+   "camera",
+   "cucina",
+   "bottega",
+   "chiesa"
+  ],
+  "per_tipo": {
+   "piroga_monossile": {
+    "ammessi": [
+     "all_aperto",
+     "stalla"
+    ]
+   }
+  },
+  "nota": "solo su acqua o riva; in cantiere sulla riva"
+ },
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)",
+ "coerenza": [
+  {
+   "id": "fasciame_unico",
+   "parti": [
+    "fasciame"
+   ],
+   "regola": "stesso sistema (sovrapposto o a paro) su tutto lo scafo",
+   "fonte": "canonico"
+  },
+  {
+   "id": "remi_coppia",
+   "parti": [
+    "remi",
+    "scalmi"
+   ],
+   "regola": "remi in coppia simmetrica salvo barca a remo singolo da poppa",
+   "fonte": "canonico"
+  },
+  {
+   "id": "vela_e_regione",
+   "parti": [
+    "vela",
+    "scafo"
+   ],
+   "regola": "se A allora B: vela latina con scafo a paro mediterraneo; quadra con fasciame sovrapposto nordico",
+   "fonte": "canonico"
+  }
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+}

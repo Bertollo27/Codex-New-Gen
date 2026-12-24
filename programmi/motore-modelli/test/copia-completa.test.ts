@@ -61,3 +61,11 @@ test('motore: una ricetta passata come file {"id":…} si compone con la ricetta
     assert.equal(esito.seme, 2); assert.equal(esito.lusso, 0.3)
   } finally { rmSync(d, { recursive: true, force: true }) }
 })
+
+test('motore: le schede delle variabili citate dai pezzi («variabili.file») stanno in dati-studi e nel repository', () => {
+  for (const n of readdirSync(REG).filter((x) => x.endsWith('.json'))) {
+    const v = json(join(REG, n)).variabili
+    if (!v || typeof v.file !== 'string') continue
+    assert.ok(nelRepo(join(STUDI, v.file)), `regole/${n} legge dati-studi/${v.file}, che manca o non è nel repository`)
+  }
+})

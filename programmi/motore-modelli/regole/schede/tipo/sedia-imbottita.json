@@ -1,0 +1,70 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia-imbottita",
+ "gruppo": "tipo",
+ "titolo": "Sedia imbottita",
+ "lusso": 0.85,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "sedia da tavola ricca: schienale e sedile imbottiti (tutti e due, mai uno solo), braccioli, fianchi; è ancora una sedia, non una poltrona da riposo",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.08,
+    1.25
+   ],
+   "moda": 1.15,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "W_su_H": {
+   "campo": [
+    0.55,
+    0.66
+   ],
+   "moda": 0.6,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "D_su_H": {
+   "campo": [
+    0.46,
+    0.58
+   ],
+   "moda": 0.5,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  }
+ },
+ "scelte": {},
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "fianchi"
+  ]
+ },
+ "preferenze": {
+  "gambe": {
+   "gambe.a-sciabola": 1.0
+  }
+ },
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)",
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "attorno_tavola_lavoro",
+   "scrittoio",
+   "focolare",
+   "camera",
+   "sala",
+   "bottega",
+   "cucina",
+   "all_aperto"
+  ],
+  "esclusi": [],
+  "fonte": "Nico 24/12: sedia universale; poltrone e divani mai attorno alla tavola; le sedie imbottite a tavola vanno bene"
+ }
+}

@@ -1,0 +1,671 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "recinzione",
+ "nodo": "E2233 recinzione",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "iconografia, agricoltura storica, villaggi ricostruiti (canonico)",
+  "muro a secco: studio E2231 (misurato)",
+  "regole del villaggio: regole/recinzione.json"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/recinzione.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vimini_intrecciato",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "legno:abbondante": 1.5,
+        "legno:assente": 0.67
+       }
+      },
+      "stimati": {
+       "V-DIS": [
+        "legno:assente"
+       ]
+      },
+      "nota": "graticcio di nocciolo o salice fra paletti"
+     },
+     {
+      "id": "staccionata_a_pali_e_traverse",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "steccato_a_tavole",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "palizzata_a_pali_appuntiti",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.33
+       },
+       "V-MES": {
+        "castello": 3
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
+     },
+     {
+      "id": "siepe_viva",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 3,
+        "francese": 2
+       }
+      }
+     },
+     {
+      "id": "muretto_a_secco",
+      "frequenza": 0.15,
+      "fonte": "misurato (E2231)",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 3,
+        "pietra:assente": 0
+       },
+       "V-CLI": {
+        "montano": 2,
+        "mediterraneo": 2
+       }
+      }
+     },
+     {
+      "id": "muro_di_cinta_intonacato",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 4,
+        "nobile": 6,
+        "misero": 0.17,
+        "re": 6
+       },
+       "V-INS": {
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "a_zig_zag_di_tronchi",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "slava": 4,
+        "nordica": 3
+       },
+       "V-CLI": {
+        "montano": 2
+       }
+      },
+      "nota": "staccionata a serpente, senza pali infissi"
+     },
+     {
+      "id": "argine_con_fosso",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "nota": "terrapieno e fosso, spesso con siepe sopra"
+     }
+    ]
+   },
+   {
+    "id": "andamento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "dritto",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "che_segue_il_terreno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "curvo_attorno_al_campo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_zig_zag",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "solo col tipo a zig zag"
+     }
+    ]
+   },
+   {
+    "id": "cosa_chiude",
+    "principale": false,
+    "valori": [
+     {
+      "id": "orto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "recinto_bestie",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3
+       }
+      }
+     },
+     {
+      "id": "campo_o_pascolo",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cortile_della_casa",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cimitero_o_chiesa",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 10
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza",
+    "campo": [
+     0.5,
+     2.5
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "canonico",
+    "per_valore": {
+     "palizzata_a_pali_appuntiti": {
+      "campo": [
+       1.8,
+       3.0
+      ],
+      "moda": 2.2
+     },
+     "siepe_viva": {
+      "campo": [
+       0.8,
+       2.5
+      ],
+      "moda": 1.4
+     },
+     "muro_di_cinta_intonacato": {
+      "campo": [
+       1.8,
+       3.0
+      ],
+      "moda": 2.2
+     }
+    }
+   },
+   {
+    "id": "passo_dei_pali",
+    "campo": [
+     0.4,
+     3.0
+    ],
+    "moda": 1.5,
+    "unita": "m",
+    "fonte": "canonico (vimini 0,4-0,6; staccionata 2-3)"
+   },
+   {
+    "id": "spessore_muretto",
+    "campo": [
+     0.4,
+     0.9
+    ],
+    "moda": 0.6,
+    "unita": "m",
+    "fonte": "misurato (E2231) + regola di mestiere base = H/2"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "aperture",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "varco_aperto",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cancello_di_pali",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cancello_a_tavole",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scavalco_a_scalini",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 4
+       }
+      },
+      "nota": "pietre sporgenti o scaletta per passare il muro"
+     },
+     {
+      "id": "portone_coperto",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 4,
+        "misero": 0.25,
+        "re": 4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "portale con tettoia"
+     },
+     {
+      "id": "passaggio_a_buca_per_le_pecore",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pali_storti",
+      "frequenza": 0.303,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legacci_di_vimini_o_corda",
+      "frequenza": 0.303,
+      "fonte": "canonico"
+     },
+     {
+      "id": "copertina_di_pietre_a_coltello",
+      "frequenza": 0.152,
+      "fonte": "canonico",
+      "nota": "solo muretti"
+     },
+     {
+      "id": "tratto_rattoppato",
+      "frequenza": 0.152,
+      "fonte": "canonico",
+      "sposta": {
+       "V-RIP": {
+        "rattoppo": 3,
+        "parte_sostituita": 3,
+        "riuso": 5,
+        "materiale_di_spoglio": 5,
+        "nessuna": 1.0
+       }
+      },
+      "stimati": {
+       "V-RIP": [
+        "nessuna"
+       ]
+      }
+     },
+     {
+      "id": "tratto_caduto",
+      "frequenza": 0.091,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "rotto": 4,
+        "in_rovina": 6,
+        "nuovo": 0.17,
+        "rudere": 6
+       },
+       "V-ABB": {
+        "abbandonato_da_anni": 4,
+        "abitato": 1.0,
+        "rovina_antica": 4
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ],
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rovi_e_ortiche",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abbandonato_da_mesi": 2,
+        "abbandonato_da_anni": 4,
+        "abitato": 1.0,
+        "rovina_antica": 4
+       }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
+      }
+     },
+     {
+      "id": "panni_o_pelli_stese",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio_e_licheni",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "muretti e pali vecchi"
+     },
+     {
+      "id": "zucche_o_rampicanti",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 2,
+        "autunno": 3
+       }
+      }
+     },
+     {
+      "id": "teschio_o_amuleto",
+      "frequenza": 0.02,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 6,
+        "estate": 0
+       }
+      }
+     },
+     {
+      "id": "fiori_della_siepe",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "primavera": 4
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "lungo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba_alta",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sentiero",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fosso",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "alberi_in_filare",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bestie",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3
+       }
+      }
+     },
+     {
+      "id": "orto",
+      "frequenza": 0.13,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materiale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nocciolo_o_salice",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno_o_quercia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattone",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "grezzo",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinto_o_imbiancato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.andamento",
+  "struttura.aperture",
+  "sopra_addosso.addosso"
+ ],
+ "coerenza": [
+  {
+   "id": "un_tipo_per_tratto",
+   "parti": [
+    "tratti"
+   ],
+   "regola": "stesso tipo fino a un angolo o un cancello; tratti rifatti solo con V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pali_gemelli",
+   "parti": [
+    "pali"
+   ],
+   "regola": "stesso legno, stesso passo; storture solo da fattura e V-STA",
+   "fonte": "canonico"
+  },
+  {
+   "id": "cancello_e_recinto",
+   "parti": [
+    "cancello",
+    "recinzione"
+   ],
+   "regola": "cancello dello stesso materiale o più ricco, mai più povero",
+   "fonte": "canonico"
+  },
+  {
+   "id": "cosa_chiude_e_altezza",
+   "parti": [
+    "cosa_chiude",
+    "altezza"
+   ],
+   "regola": "se recinto bestie allora ≥ 1,1 m; se orto allora fitto (vimini, siepe, muretto)",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno a orto",
+   "attorno a campo",
+   "recinto bestie",
+   "cortile",
+   "cimitero",
+   "lungo la strada"
+  ],
+  "esclusi": [
+   "in mezzo alla strada",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "palizzata_a_pali_appuntiti": {
+    "ammessi_solo": [
+     "difesa",
+     "castello",
+     "villaggio fortificato"
+    ]
+   }
+  }
+ }
+}

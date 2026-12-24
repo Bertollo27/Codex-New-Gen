@@ -8,6 +8,10 @@ def esegui(S):
     pezzi = legno.pezzi; nome = S.pezzo
     tri = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in pezzi)
     xs = np.concatenate([legno.leggi(o)[0] for o in pezzi]); ing = (xs.max(0) - xs.min(0)).round(3).tolist()
+    # ingombro nelle coordinate del pezzo (prima della posa), intero e oltre i 62 cm: serve al controllo delle compenetrazioni
+    alto = xs[xs[:, 2] > 0.62]
+    ingombro_locale = {"tutto": np.r_[xs.min(0), xs.max(0)].round(4).tolist(),
+                       "sopra_062": np.r_[alto.min(0), alto.max(0)].round(4).tolist() if len(alto) else None}
     if os.environ.get("MOTORE_BANCO") == "1" and S.ricetta.get("posa") is not None:
         # modalità banco: niente .blend; un solo glb già al suo posto nella scena (stessa decimazione del montaggio, 20%)
         import math, mathutils
@@ -28,7 +32,7 @@ def esegui(S):
         for o in pezzi: o.modifiers.clear()
     S.registro_catena["anelli"] = S.tempi
     j = {"pezzo": nome, "seme": S.seme, "ricetta": S.ricetta, "ingombro_m": ing,
-         "W/H": round(ing[0] / ing[2], 3), "D/H": round(ing[1] / ing[2], 3), "triangoli_pieni": tri, "pezzi": len(pezzi),
+         "W/H": round(ing[0] / ing[2], 3), "D/H": round(ing[1] / ing[2], 3), "triangoli_pieni": tri, "ingombro_locale": ingombro_locale, "pezzi": len(pezzi),
          "spigoli_vivi_frazione": legno.REG_SPIGOLI, "difetti": legno.DIFETTI, "misure": S.ns.get("M"), "regole": S.R.registro,
          "passaggio": S.ns.get("LATO_P"), "controllo": getattr(S, "controllo", None), "catena": S.registro_catena}
     json.dump(j, open(os.path.join(S.out, f"{nome}.json"), "w"), indent=1, ensure_ascii=False, default=str)

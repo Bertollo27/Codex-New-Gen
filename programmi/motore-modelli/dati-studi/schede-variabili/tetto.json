@@ -1,0 +1,707 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "tetto",
+ "nodo": "E221 edificio",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "studio E221 (misurato: pendenza e minimo per materiale)",
+  "FAO Rural structures tab. 5.10/5.15 (scritto)",
+  "guida irlandese della paglia 2015 (scritto)",
+  "architettura vernacolare (canonico)"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/tetto.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "capanna",
+      "frequenza": 0.55,
+      "fonte": "misurato (E221, 23 case scansionate)"
+     },
+     {
+      "id": "padiglione",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "costiero_salino": 2
+       }
+      }
+     },
+     {
+      "id": "mezzo_padiglione",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2,
+        "britannica": 1.5
+       }
+      }
+     },
+     {
+      "id": "una_falda",
+      "frequenza": 0.13,
+      "fonte": "canonico"
+     },
+     {
+      "id": "conico_o_piramidale",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "nota": "torri, case tonde, colombaie"
+     },
+     {
+      "id": "capanna_con_ali_incrociate",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "capanna_bassa_fino_a_terra",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 4,
+        "primo_rinascimento": 0.25
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      },
+      "nota": "falde che scendono quasi al suolo"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.34,
+      "fonte": "scritto (min 45°)"
+     },
+     {
+      "id": "canna",
+      "frequenza": 0.05,
+      "fonte": "scritto"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.15,
+      "fonte": "scritto (min 35°)"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.12,
+      "fonte": "scritto (min 35-40°)"
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.06,
+      "fonte": "scritto (22,5-45° secondo la taglia)"
+     },
+     {
+      "id": "zolle_erbose",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 8
+       },
+       "V-CLI": {
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "corteccia",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 5,
+        "slava": 5
+       }
+      }
+     },
+     {
+      "id": "piombo_o_rame",
+      "frequenza": 0.01,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 20,
+        "castello": 8
+       }
+      }
+     }
+    ],
+    "nota": "spostamenti per lusso, disponibilità, regione, clima e insediamento in regole/schede/copertura/*.json (campo scale)"
+   },
+   {
+    "id": "profilo_della_falda",
+    "principale": true,
+    "valori": [
+     {
+      "id": "dritta",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     },
+     {
+      "id": "avvallata",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "vecchio": 2,
+        "logoro": 3,
+        "in_rovina": 4,
+        "nuovo": 0.25,
+        "rudere": 4
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "a_campana_svasata_in_basso",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2,
+        "orientale": 3
+       }
+      },
+      "nota": "coda di rondine alla gronda"
+     },
+     {
+      "id": "tonda_morbida",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "nota": "solo paglia e canna"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "pendenza",
+    "campo": [
+     22,
+     55
+    ],
+    "moda": 30,
+    "unita": "°",
+    "fonte": "misurato (E221, 23 case scansionate); vincolo: ≥ minimo della copertura (E221-R04, 11/11)"
+   },
+   {
+    "id": "sporto_gronda",
+    "campo": [
+     0.15,
+     0.7
+    ],
+    "moda": 0.35,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "sporto_timpano",
+    "campo": [
+     0.0,
+     0.4
+    ],
+    "moda": 0.15,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "spessore_manto",
+    "campo": [
+     0.005,
+     0.4
+    ],
+    "unita": "m",
+    "fonte": "scritto/canonico",
+    "nota": "per copertura in copertura/*.json"
+   },
+   {
+    "id": "colmo_sopra_gronda",
+    "fonte": "geometria",
+    "regola": "largo/2 × tan(pendenza)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "colmo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "avvolto_di_paglia",
+      "frequenza": 0.3,
+      "fonte": "scritto"
+     },
+     {
+      "id": "coppi_di_colmo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavole",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "zolle_o_lastre",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cresta_decorata",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "intreccio a disegni sulla paglia, creste di cotto"
+     }
+    ]
+   },
+   {
+    "id": "bordo_del_timpano",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavola_di_bordo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavola_intagliata",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2,
+        "nordica": 3
+       }
+      }
+     },
+     {
+      "id": "teste_di_cavallo_o_corna_incrociate",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 4,
+        "slava": 4
+       }
+      }
+     },
+     {
+      "id": "muro_del_timpano_sopra_il_tetto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      },
+      "nota": "tagliafuoco in città, a gradoni al nord"
+     }
+    ]
+   },
+   {
+    "id": "sul_tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "comignolo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abbaino",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "primo_rinascimento": 3,
+        "alto_medioevo": 0.33
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
+      }
+     },
+     {
+      "id": "foro_o_lanterna_del_fumo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.33
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
+     },
+     {
+      "id": "pietre_di_zavorra",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 8
+       }
+      },
+      "nota": "pietre sulle scandole o lastre contro il vento"
+     },
+     {
+      "id": "pertiche_per_la_paglia",
+      "frequenza": 0.03,
+      "fonte": "scritto"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "superficie",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2,
+        "caldo_secco": 0.1
+       },
+       "V-ETA": {
+        "generazioni": 3,
+        "secoli": 3,
+        "recente": 0.33
+       }
+      },
+      "stimati": {
+       "V-ETA": [
+        "recente"
+       ]
+      }
+     },
+     {
+      "id": "licheni",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba_e_semprevivi",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "semprevivi piantati sui tetti contro i fulmini"
+     },
+     {
+      "id": "pezzi_mancanti",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "logoro": 3,
+        "rotto": 5,
+        "in_rovina": 8,
+        "nuovo": 0.12,
+        "rudere": 8
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "rattoppi_di_altro_materiale",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-RIP": {
+        "rattoppo": 3,
+        "parte_sostituita": 3,
+        "riuso": 5,
+        "materiale_di_spoglio": 5,
+        "nessuna": 1.0
+       }
+      },
+      "stimati": {
+       "V-RIP": [
+        "nessuna"
+       ]
+      }
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 8,
+        "estate": 0
+       }
+      }
+     },
+     {
+      "id": "foglie_e_rami",
+      "frequenza": 0.02,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "alberi_che_lo_sovrastano",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tetto_vicino_che_si_tocca",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 4,
+        "isolato": 0.25,
+        "città_murata": 4
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "scala_appoggiata",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "logoro": 2,
+        "nuovo": 0.5,
+        "rudere": 2
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "tinta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "paglia gialla, cotto vivo, scandole chiare"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vecchio_scuro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ETA": {
+        "generazioni": 3,
+        "secoli": 3,
+        "recente": 0.33
+       }
+      },
+      "stimati": {
+       "V-ETA": [
+        "recente"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.forma",
+  "forma_base.copertura",
+  "forma_base.profilo_della_falda",
+  "struttura.sul_tetto",
+  "sopra_addosso.superficie"
+ ],
+ "coerenza": [
+  {
+   "id": "manto_e_finiture",
+   "parti": [
+    "manto",
+    "colmo",
+    "gronda",
+    "bordo del timpano"
+   ],
+   "regola": "colmo e gronda coerenti col manto",
+   "fonte": "canonico",
+   "nota": "paglia → colmo avvolto di paglia e gronda tonda senza canale; coppi → coppi di colmo; ardesia → colmo di coppi, piombo o lastre"
+  },
+  {
+   "id": "falde_uguali",
+   "parti": [
+    "falde"
+   ],
+   "regola": "stessa pendenza e stesso manto salvo V-RIP",
+   "fonte": "canonico",
+   "nota": "il rattoppo usa un materiale vicino (paglia nuova su vecchia, coppi di altro colore)"
+  },
+  {
+   "id": "pendenza_minima",
+   "parti": [
+    "falde",
+    "manto"
+   ],
+   "regola": "pendenza ≥ minimo del manto (vincolo duro, influenza bloccata)",
+   "fonte": "misurato (E221-R04) + scritto (FAO tab. 5.10)"
+  },
+  {
+   "id": "profilo_e_manto",
+   "parti": [
+    "profilo della falda",
+    "manto"
+   ],
+   "regola": "se tonda_morbida allora paglia o canna; se a_campana allora coppi, tegole o scandole",
+   "fonte": "canonico"
+  },
+  {
+   "id": "peso_e_struttura",
+   "parti": [
+    "manto",
+    "muri"
+   ],
+   "regola": "se lastre di pietra allora muri di pietra o tronchi (non graticcio leggero)",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "sopra casa",
+   "sopra annessi",
+   "sopra edifici speciali",
+   "sopra pozzo",
+   "sopra ponte coperto"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "piombo_o_rame": {
+    "ammessi_solo": [
+     "chiesa",
+     "castello",
+     "torre"
+    ]
+   }
+  }
+ }
+}

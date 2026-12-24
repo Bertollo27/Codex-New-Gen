@@ -1,0 +1,493 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "botte",
+ "nodo": "O12211 cavi che si chiudono (cartella O1221-cavi)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione dal thread oggetti reali: misurato dove c'è lo studio, canonico o scritto dalle fonti, stima dove manca (LIM-X07)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano, mestiere casa",
+ "fonti_generali": [
+  "Mary Rose (1545): botti e barili, «Staved containers from the wreck of the Mary Rose» (canonico; misure da leggere)",
+  "iconografia di cantine e mercati (canonico)",
+  "unità di misura d'epoca: tun, pipe, hogshead, barrel, firkin (scritto)"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "botte_a_pancia",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "barile_piccolo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tino_aperto",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "cantina": 2,
+        "conceria": 4
+       }
+      }
+     },
+     {
+      "id": "mastello_basso",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "botte_ovale",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.5,
+        "primo_rinascimento": 2
+       }
+      },
+      "stimati": [
+       "V-EPO:alto_medioevo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "funzione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vino",
+      "frequenza": 0.35,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2,
+        "francese": 2
+       }
+      }
+     },
+     {
+      "id": "birra",
+      "frequenza": 0.2,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 2,
+        "britannica": 2,
+        "mediterranea": 0.2
+       }
+      }
+     },
+     {
+      "id": "acqua",
+      "frequenza": 0.15,
+      "fonte": "scritto",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 3
+       }
+      }
+     },
+     {
+      "id": "aringhe_o_carne_salata",
+      "frequenza": 0.12,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3,
+        "britannica": 2
+       }
+      }
+     },
+     {
+      "id": "grano_o_farina",
+      "frequenza": 0.1,
+      "fonte": "scritto"
+     },
+     {
+      "id": "polvere_da_sparo",
+      "frequenza": 0.03,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0,
+        "primo_rinascimento": 3
+       },
+       "V-MES": {
+        "castello": 5,
+        "caserma": 5
+       }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
+     },
+     {
+      "id": "chiodi_o_merci",
+      "frequenza": 0.05,
+      "fonte": "scritto",
+      "sposta": {
+       "V-MES": {
+        "mercato": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coricata_su_cavalletti",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "cantina": 3
+       }
+      }
+     },
+     {
+      "id": "impilata",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 2,
+        "cantina": 2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "capacità",
+    "per_valore": {
+     "barile_piccolo": {
+      "campo": [
+       10,
+       60
+      ],
+      "moda": 36
+     },
+     "botte_a_pancia": {
+      "campo": [
+       120,
+       480
+      ],
+      "moda": 240
+     },
+     "tun": {
+      "campo": [
+       900,
+       1000
+      ],
+      "moda": 950
+     }
+    },
+    "unita": "l",
+    "fonte": "scritto: firkin ~40 l, barrel ~150 l, hogshead ~240 l, tun ~950 l (unità inglesi tardomedievali, variano per merce)"
+   },
+   {
+    "id": "alta_su_diametro",
+    "campo": [
+     1.15,
+     1.5
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "stima: botti da trasporto più slanciate, tini più bassi"
+   },
+   {
+    "id": "pancia_su_testa",
+    "campo": [
+     1.1,
+     1.25
+    ],
+    "moda": 1.15,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "doghe",
+    "campo": [
+     14,
+     30
+    ],
+    "moda": 20,
+    "unita": "n",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cerchi",
+    "principale": true,
+    "valori": [
+     {
+      "id": "legno_nocciolo_o_salice",
+      "frequenza": 0.65,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "contadino": 1.5,
+        "re": 0.67
+       }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
+     },
+     {
+      "id": "ferro",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "misti",
+      "frequenza": 0.05,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "numero_cerchi",
+    "valori": [
+     {
+      "id": "pochi_4_6",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "esclude_con": [
+       "cerchi=legno_nocciolo_o_salice"
+      ]
+     },
+     {
+      "id": "molti_a_gruppi",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "i cerchi di legno vanno a fasci vicini alle teste"
+     }
+    ]
+   },
+   {
+    "id": "aperture",
+    "valori": [
+     {
+      "id": "cocchiume_sul_fianco",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rubinetto_sulla_testa",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "esclude_con": [
+       "posa=impilata"
+      ]
+     },
+     {
+      "id": "testa_aperta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "marchio_a_fuoco",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gesso_numero",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cantina_in_fila",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cortile",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carro",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nave",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bottega_o_taverna",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicini",
+    "valori": [
+     {
+      "id": "cavalletti",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio_e_mestolo",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     },
+     {
+      "id": "imbuto",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ]
+ },
+ "variabili_principali": [
+  "forma_base.forma",
+  "forma_base.funzione",
+  "forma_base.posa",
+  "struttura.cerchi",
+  "attorno.posizione"
+ ],
+ "note_motore": [
+  "nessuno studio sul reale: da fare con le botti del Mary Rose e scansioni libere (LIM-O1222-06)",
+  "il bottaio è un mestiere: aggiungere bottega_bottaio a V-MES?"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cantina",
+   "bottega",
+   "mercato",
+   "all_aperto",
+   "cucina",
+   "stalla"
+  ],
+  "esclusi": [
+   "camera",
+   "scrittoio",
+   "sala_di_rappresentanza",
+   "chiesa"
+  ],
+  "per_tipo": {
+   "tino_aperto": {
+    "ammessi": [
+     "cantina",
+     "bottega",
+     "all_aperto"
+    ]
+   }
+  }
+ },
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)",
+ "coerenza": [
+  {
+   "id": "doghe_uguali",
+   "parti": [
+    "doghe"
+   ],
+   "regola": "stesso legno e stessa larghezza circa (±20%), una doga sostituita solo da V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "cerchi_uguali",
+   "parti": [
+    "cerchi"
+   ],
+   "regola": "stesso materiale salvo V-RIP; disposti a gruppi simmetrici fra le due teste",
+   "fonte": "canonico"
+  },
+  {
+   "id": "funzione_e_apertura",
+   "parti": [
+    "funzione",
+    "aperture"
+   ],
+   "regola": "se A allora B: rubinetto per vino e birra in mescita; testa aperta per grano, chiodi, aringhe",
+   "fonte": "canonico"
+  }
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+}

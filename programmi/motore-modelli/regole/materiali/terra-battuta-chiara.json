@@ -1,0 +1,29 @@
+{
+ "formato": "materiale/1",
+ "id": "terra.battuta-chiara",
+ "gruppo": "materiale",
+ "famiglia": "terra",
+ "titolo": "Terra battuta chiara (con calce)",
+ "peso": 0.4,
+ "descrizione": "terra con calce o argilla chiara",
+ "tinte": [
+  [
+   0.56,
+   0.5,
+   0.41
+  ],
+  [
+   0.52,
+   0.46,
+   0.38
+  ],
+  [
+   0.6,
+   0.54,
+   0.45
+  ]
+ ],
+ "grana": 0.1,
+ "chiazze": 0.18,
+ "fonte": "colori indicativi a occhio (canonico), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora cotto, mattone, invetriato e terra battuta"
+}

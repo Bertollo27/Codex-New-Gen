@@ -1,0 +1,19 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.faldistorio",
+ "gruppo": "tipo",
+ "titolo": "Faldistorio",
+ "si_applica": [
+  "sedia"
+ ],
+ "descrizione": "scheda d'uso solo per dire dove può stare; forma e misure dallo studio O1223",
+ "dove_puo_stare": {
+  "ammessi": [
+   "sala_di_rappresentanza",
+   "chiesa",
+   "capotavola"
+  ],
+  "esclusi": [],
+  "fonte": "deduzione dalla funzione (da confermare)"
+ }
+}
