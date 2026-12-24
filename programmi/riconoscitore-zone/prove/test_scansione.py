@@ -125,6 +125,7 @@ class Prove(unittest.TestCase):
         f = json.load(open(os.path.join(lav, 'fatto.json')))
         self.assertEqual((f['formato'], f['chiave'], f['facce']), ('scansione/1', 'bd-1', 4))
         p = json.load(open(os.path.join(lav, 'bd-1.pezzi_proposta.json')))
+        self.assertEqual(p['lati'], 'modello')   # il Banco non dipende dal numero di versione (24/12)
         self.assertEqual(p['formato'], 'pezzi-proposta/1')
         lab = np.frombuffer(base64.b64decode(p['lab']), np.uint8)
         zona = np.frombuffer(base64.b64decode(p['zona']), np.uint8)
@@ -288,3 +289,24 @@ class ZoneFuoriDaiRiquadri(unittest.TestCase):
         self.assertEqual(nomi[z[1]], 'braccio_sx')
         self.assertEqual(nomi[z[2]], 'braccio_dx')
         self.assertEqual(nomi[z[3]], 'testa')
+
+
+class RegioniGrandi(unittest.TestCase):
+    def test_regione_grande_si_ridivide(self):
+        """Una regione oltre «grande» si ridivide a soglie più strette (Ivorae: abito, pelle e velo in una regione)."""
+        from riconoscitore.scansione import regioni as R
+        n = 20
+        xs, ys = np.meshgrid(np.arange(n + 1, dtype=float), np.arange(2, dtype=float))
+        V = np.c_[xs.ravel(), ys.ravel(), np.zeros(xs.size)]
+        T = []
+        for i in range(n):
+            a, b, c, d = i, i + 1, n + 1 + i, n + 2 + i
+            T += [[a, b, c], [b, d, c]]
+        T = np.array(T)
+        A, B, lung = R.lati_e_lunghezze(V, T, V)
+        col = np.zeros((len(T), 3))
+        col[len(T) // 2:, 0] = 8.0                 # salto di colore debole a metà
+        reg, _ = R.regioni(V, T, A, B, lung, col)
+        self.assertEqual(len(np.unique(reg)), 1)
+        reg, _ = R.regioni(V, T, A, B, lung, col, grande=0.3, livelli=[[0.2, 6]])
+        self.assertEqual(len(np.unique(reg)), 2)

@@ -62,7 +62,7 @@ lo taglia nelle 7 zone di `scansione/segmenti.json` e fa 8 foto per zona sulla s
 moderngl: colore con trama e luce morbida + foto a numeri di triangolo). Per ogni foto OWLv2 cerca solo i pezzi ammessi
 nella zona (`scansione/pezzi.json`, 22 tipi), SAM li ritaglia, vince la maschera più piccola; ogni triangolo visto vota
 il tipo della maggioranza dei suoi pixel, la pelle conta anche a parte. Poi 3 giri di maggioranza sui lati (solo sotto
-il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lab, sicurezza, zona,
+il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lati «modello», lab, sicurezza, zona,
 conta, firma) e per ultimo `fatto.json` (con `errore` se qualcosa va storto). Metodo dello studio dei pezzi (21/12).
 Dalla 0.7.0 (22/12): ogni faccia ha una zona (fuori dai riquadri → la più vicina); le **regioni** (`scansione/regioni.py`)
 tagliano il modello lungo i solchi e i salti di colore e danno a ogni regione intera il tipo più votato, così niente
@@ -71,6 +71,10 @@ bordi dritti dei riquadri. Se info.json porta lo `scheletro` del Banco (`{spazio
 stare («dove» in pezzi.json: lo spallaccio non sugli addominali); dove vincono di molto i tipi non ammessi resta
 «da classificare». Soglie in `scansione/decisione.json`. Giro di prova su un elenco di modelli: `prove/giro_modelli.py`;
 disegno di una proposta: `prove/vedi_proposta.py`.
+Regioni grandi (0.7.2, 24/12): le regioni si nominano come nella 0.7.0; dentro quelle grandi rimaste senza nome
+(oltre `grande` dell'area) i pezzi di una ridivisione a soglie più strette (`livelli`) riempiono solo i triangoli incerti,
+con un voto di almeno `netto_ridivise`. La proposta porta `lati: "modello"`. Sui 34 modelli studio: 23 meglio, 11
+uguali, nessuno peggio; su un oggetto singolo (maschera) il grigio può diventare mantello.
 Lati (0.7.1, 24/12): «sx» è la sinistra del MODELLO, mai di chi guarda; il modello guarda verso la foto a 0° (+Z del
 glTF), quindi sx = x positiva; con lo scheletro il lato viene dal nome del punto (_S, _D). Fino alla 0.7.0 le zone sx e
 dx delle proposte erano scambiate (i tipi no).
