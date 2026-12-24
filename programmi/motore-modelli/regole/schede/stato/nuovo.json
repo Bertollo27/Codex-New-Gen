@@ -1,6 +1,6 @@
 {
  "formato": "scheda/1",
- "id": "stato.nuova",
+ "id": "stato.nuovo",
  "gruppo": "stato",
  "titolo": "Nuova",
  "descrizione": "appena uscita dalla bottega: quasi nessun segno d'uso",
@@ -13,5 +13,7 @@
  "fonte": "preset dei cursori; il master li rifinisce uno per uno",
  "si_applica": [
   "*"
- ]
+ ],
+ "stato": 0,
+ "scala": "V-STA (ricerca-reale/variabili.json)"
 }

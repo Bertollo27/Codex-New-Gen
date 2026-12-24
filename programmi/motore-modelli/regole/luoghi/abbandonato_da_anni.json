@@ -1,0 +1,13 @@
+{
+ "formato": "luogo/1",
+ "id": "abbandono.abbandonato_da_anni",
+ "titolo": "Tenuta abbandonata",
+ "descrizione": "dimora di un signore caduto in rovina: il lusso resta quello di chi ci viveva, lo stato diventa «in rovina» per tutta la scena",
+ "scelte": {
+  "stato": "stato.in_rovina"
+ },
+ "cursori": {},
+ "fonte": "esempio di Nico (24/12): tavolo da nobile malconcio in una tenuta dismessa",
+ "abbandono": 0.6,
+ "scala": "V-ABB (ricerca-reale/variabili.json)"
+}
