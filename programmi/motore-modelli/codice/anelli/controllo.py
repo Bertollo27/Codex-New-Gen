@@ -26,8 +26,13 @@ def esegui(S):
         (a0, a1), (b0, b1) = box[a], box[b]
         if np.any(a1 < b0) or np.any(b1 < a0): memo[k] = False; return False
         p, q = (a, b) if len(V[a]) <= len(V[b]) else (b, a)
-        d, _ = albero(q).query(V[p][::2], distance_upper_bound=toll)
-        memo[k] = bool(np.isfinite(d).any()); return memo[k]
+        # prima un vertice ogni due (rapido), poi tutti i vertici e nei due versi:
+        # dopo la rifusione i vertici vicini al contatto possono cadere tutti fra quelli saltati
+        ok = False
+        for x, y, passo in ((p, q, 2), (p, q, 1), (q, p, 1)):
+            d, _ = albero(y).query(V[x][::passo], distance_upper_bound=toll)
+            if np.isfinite(d).any(): ok = True; break
+        memo[k] = ok; return ok
     def espandi(nome):
         return [n for n in V if (n.startswith(nome[:-1]) if nome.endswith("*") else n == nome)]
     unioni = []
@@ -38,7 +43,7 @@ def esegui(S):
             if not cand: continue
             ok = any(tocca(parte, c) for c in cand)
             if not ok:
-                P = V[parte]; dmin = min(float(albero(c).query(P[::4])[0].min()) for c in cand)
+                P = V[parte]; dmin = min(min(float(albero(c).query(P)[0].min()), float(albero(parte).query(V[c])[0].min())) for c in cand)
                 unioni.append({"parte": parte, "con": a, "distanza_mm": round(dmin * 1000, 1)})
     # blocchi: parti collegate fra loro per contatto
     nomi = list(V); padre = {n: n for n in nomi}
