@@ -32,17 +32,6 @@ test('genera: pezzi in ordine, fine, fatto.json; la seconda volta si rimostra se
   assert.ok(f2.tipo === 'fine' && f2.giaFatta); assert.equal(chiamate(codice), 1)
 })
 
-test('lusso nuovo: la stanza dello stesso seme si riusa, i mobili no', async () => {
-  const { motore } = motoreFinto(); const ctx = contesto(motore)
-  R.cambia(ctx, 'angolo', { seme: 5, lusso: 0.5 }); const n: R.Notizia[] = []
-  R.generaScena(ctx, 'angolo', (x) => n.push(x)); await aspettaFine(n)
-  const s = R.cambia(ctx, 'angolo', { lusso: 1 }); const n2: R.Notizia[] = []
-  R.generaScena(ctx, 'angolo', (x) => n2.push(x)); await aspettaFine(n2)
-  const stanza = n2.find((x) => x.tipo === 'pezzo' && x.nome === 'stanza')
-  assert.ok(stanza && stanza.tipo === 'pezzo'); assert.equal(readFileSync(stanza.glb, 'utf8'), 'glb stanza lusso 0.5')
-  assert.equal(s.ricetta.seme, 5)
-})
-
 test('seme «nuovo» cambia il seme; un cambio durante la generazione ferma la vecchia', async () => {
   const { motore } = motoreFinto('lento'); const ctx = contesto(motore)
   const prima = R.cambia(ctx, 'angolo', { seme: 9 }).ricetta.seme

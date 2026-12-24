@@ -9,8 +9,8 @@
 //   pannello:  <regole>/pannello.json = i cursori da mostrare (vedi pannello.ts)
 // Il motore resta in un posto solo: qui ci sono solo la chiamata e la lettura delle risposte.
 import { spawn, type ChildProcess } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, cpSync } from 'node:fs'
-import { dirname, isAbsolute, join, resolve, sep } from 'node:path'
+import { existsSync, mkdirSync } from 'node:fs'
+import { isAbsolute, join, resolve, sep } from 'node:path'
 import { ErroreComune } from './errori.ts'
 
 export interface Ricetta { id: string; seme: number; lusso: number; cursori?: Record<string, number> }
@@ -63,29 +63,11 @@ export function leggiRiga (riga: string): Evento | null {
   return null
 }
 
-/** La cartella di una generazione: una per seme (il motore riusa la stanza già fatta per quel seme) e, dentro, una
- *  per livello di lusso, così tornare a un lusso già visto non rigenera niente. */
+/** La cartella di una generazione: una per seme e, dentro, una per livello di lusso, così tornare a un lusso già
+ *  visto non rigenera niente. (La stanza si rifà sempre: le sedie si mettono secondo le misure del tavolo, che
+ *  cambiano col lusso.) */
 export function cartellaGenerazione (dati: string, r: Ricetta): string {
   return join(dati, 'scene', r.id, `seme-${r.seme}`, `lusso-${String(Math.round(r.lusso * 1000)).padStart(4, '0')}`)
-}
-
-/** Prima di generare un lusso nuovo, si porta la stanza già fatta per lo stesso seme (pezzi/01-*): il motore la
- *  trova e rigenera solo i mobili. La stanza non dipende dal lusso. */
-export function portaStanza (cartella: string): boolean {
-  const dest = join(cartella, 'pezzi')
-  if (existsSync(dest) && readdirSync(dest).some((f) => f.startsWith('01-'))) return false
-  const seme = dirname(cartella)
-  if (!existsSync(seme)) return false
-  for (const altra of readdirSync(seme)) {
-    const p = join(seme, altra, 'pezzi')
-    if (join(seme, altra) === cartella || !existsSync(join(seme, altra, 'fatto.json')) || !existsSync(p)) continue
-    const stanza = readdirSync(p).filter((f) => f.startsWith('01-'))
-    if (!stanza.length) continue
-    mkdirSync(dest, { recursive: true })
-    for (const f of stanza) cpSync(join(p, f), join(dest, f), { recursive: true })
-    return true
-  }
-  return false
 }
 
 /** Il file sta davvero dentro la cartella dei dati (la pagina può chiedere solo i glb del banco). */
@@ -106,7 +88,6 @@ export interface Lavoro {
 export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: Evento) => void): Lavoro {
   if (!existsSync(join(m.codice, m.script))) throw new ErroreComune(`Motore non trovato: manca ${join(m.codice, m.script)}`, 'SC-0003')
   mkdirSync(cartella, { recursive: true })
-  portaStanza(cartella)
   const p = spawn(m.python, [m.script, JSON.stringify(r), cartella], { cwd: m.codice, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1' } })
   const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false }
   let resto = '', coda: string[] = []

@@ -9,7 +9,7 @@ con la scena dell'angolo, un cursore del lusso e un pulsante che rigenera il sem
 2. Scena 3D a tutto schermo; sotto, una barra con i cursori letti dal pannello del motore e «🎲 Nuovo seme» col numero del seme.
 3. Il cursore genera al rilascio; il seme nuovo è sempre diverso da quello di prima; stesso seme e cursori = stessa scena.
 4. Pezzi mostrati man mano; la scena vecchia resta finché la nuova non la sostituisce; una generazione superata si ferma.
-5. Scene fatte su disco e rimostrate senza motore; la stanza dello stesso seme si riusa al cambio del lusso.
+5. Scene fatte su disco e rimostrate senza motore.
 6. Errori del motore (manca, Python senza bpy, si ferma) in un avviso leggibile col pezzo di registro che serve; il banco non si blocca.
 
 ## Prove

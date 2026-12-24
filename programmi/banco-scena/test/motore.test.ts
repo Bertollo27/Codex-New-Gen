@@ -1,10 +1,9 @@
-// Prove del punto di contatto col motore: ricetta, righe di risposta, cartelle, stanza riusata.
+// Prove del punto di contatto col motore: ricetta, righe di risposta, cartelle.
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { cartellaGenerazione, dentro, leggiRiga, portaStanza, ricetta, semeNuovo } from '../src/laboratorio/motore.ts'
+import { cartellaGenerazione, dentro, leggiRiga, ricetta, semeNuovo } from '../src/laboratorio/motore.ts'
 
 test('ricetta: valida, arrotondata, cursori puliti', () => {
   assert.deepEqual(ricetta({ id: 'angolo', seme: 12, lusso: 0.33333, cursori: { usura: 2, 'rotto!': 1, eta: 'x' } }), { id: 'angolo', seme: 12, lusso: 0.333, cursori: { usura: 2 } })
@@ -31,14 +30,4 @@ test('cartelle: una per seme, dentro una per lusso; dentro la cartella dei dati'
   const c = cartellaGenerazione('/d', { id: 'angolo', seme: 7, lusso: 0.05 })
   assert.equal(c, join('/d', 'scene', 'angolo', 'seme-7', 'lusso-0050'))
   assert.ok(dentro('/d', c)); assert.ok(!dentro('/d', '/d/../e/x.glb')); assert.ok(!dentro('/d', '/dati/x.glb'))
-})
-test('stanza riusata: si porta da un lusso già fatto dello stesso seme, non da uno a metà', () => {
-  const d = mkdtempSync(join(tmpdir(), 'st-'))
-  const a = cartellaGenerazione(d, { id: 'angolo', seme: 7, lusso: 0.5 }), b = cartellaGenerazione(d, { id: 'angolo', seme: 7, lusso: 1 })
-  mkdirSync(join(a, 'pezzi'), { recursive: true }); writeFileSync(join(a, 'pezzi', '01-stanza.glb'), 'x'); writeFileSync(join(a, 'pezzi', '02-tavolo.glb'), 'x')
-  assert.equal(portaStanza(b), false, 'a metà (senza fatto.json) non si porta')
-  writeFileSync(join(a, 'fatto.json'), '{}')
-  assert.equal(portaStanza(b), true)
-  assert.ok(existsSync(join(b, 'pezzi', '01-stanza.glb'))); assert.ok(!existsSync(join(b, 'pezzi', '02-tavolo.glb')))
-  assert.equal(portaStanza(b), false, 'già portata')
 })
