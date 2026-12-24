@@ -31,8 +31,35 @@ def vrum(shape, cella, seme):
     r = np.random.default_rng(seme); g = r.normal(size=(shape[0] // cella + 3, shape[1] // cella + 3))
     z = zoom(g, cella, order=3)[:shape[0], :shape[1]]; return z / (z.std() + 1e-9)
 
+BANCO_RADO = bool(os.environ.get("SOLO_GUSCIO")) and os.environ.get("MOTORE_BANCO") == "1"
+def griglia_rada(nome, U, V, pos, col, rough, passo=int(os.environ.get("PASSO_RADO", "3"))):
+    """Modalità banco: colori in un'immagine alla risoluzione piena, maglia presa un punto ogni `passo` (~1,4 cm):
+    aspetto come la griglia decimata al 6%, senza la decimazione (34 s a cache vuota nel container)."""
+    from muro import immagine
+    nu, nv = U.shape; iu = np.r_[0:nu:passo, nu - 1] if (nu - 1) % passo else np.r_[0:nu:passo]
+    iv = np.r_[0:nv:passo, nv - 1] if (nv - 1) % passo else np.r_[0:nv:passo]
+    P = pos[np.ix_(iu, iv)]; mu, mv = len(iu), len(iv)
+    me = bpy.data.meshes.new(nome); idx = np.arange(mu * mv).reshape(mu, mv)
+    q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+    me.vertices.add(mu * mv); me.vertices.foreach_set("co", P.reshape(-1, 3).ravel())
+    me.loops.add(q.size); me.loops.foreach_set("vertex_index", q.ravel())
+    me.polygons.add(len(q)); me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4)); me.polygons.foreach_set("loop_total", np.full(len(q), 4))
+    me.update(); me.validate()
+    uu = np.repeat((iu / (nu - 1))[:, None], mv, 1).ravel(); vv = np.repeat((iv / (nv - 1))[None, :], mu, 0).ravel()
+    me.uv_layers.new(name="UV").data.foreach_set("uv", np.stack([uu[q.ravel()], vv[q.ravel()]], -1).ravel())
+    c = np.clip(col, 0, 1); srgb = np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+    img = immagine(nome, srgb, True)
+    # niente mappa delle normali: provata (24/12), dava una grana a bolle che la griglia piena non ha; la maglia a ~1,4 cm tiene giunti e rilievi
+    m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    p.inputs["Roughness"].default_value = rough
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img; nt.links.new(tx.outputs["Color"], p.inputs["Base Color"])
+    me.materials.append(m)
+    o = bpy.data.objects.new(nome, me); sc.collection.objects.link(o); me.shade_smooth(); o["rada"] = 1
+    return o
+
 def griglia(nome, U, V, pos, col, rough):
     """Superficie a griglia: pos (nu, nv, 3) posizioni, col (nu, nv, 3) colori lineari."""
+    if BANCO_RADO: return griglia_rada(nome, U, V, pos, col, rough)
     nu, nv = U.shape
     me = bpy.data.meshes.new(nome)
     P = pos.reshape(-1, 3)
@@ -192,10 +219,11 @@ if os.environ.get("SOLO_GUSCIO"):
         from cache_decimata import decima
         bpy.ops.object.select_all(action="DESELECT")
         for o in list(bpy.context.scene.objects):
+            if o.type == "MESH" and o.get("rada"): o.select_set(True); continue      # già rada: niente decimazione
             if o.type == "MESH": TEMPI["cache_" + o.name] = decima(o, 0.06); print("decimazione", o.name, TEMPI["cache_" + o.name]); o.select_set(True)
         _segna("decimazione")
         bpy.ops.export_scene.gltf(filepath=os.path.abspath(OUT.rstrip("/\\") + ".glb"), export_format="GLB", use_selection=True,
-                                  export_apply=True, export_vertex_color="ACTIVE")
+                                  export_apply=True, export_vertex_color="ACTIVE", export_image_format="JPEG", export_jpeg_quality=88)
     else: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "stanza.blend"))
     _segna("scrittura")
     json.dump({"seme": SEME, "cursori": R.cursori, "stanza": {"x": [X0, X1], "y": [Y0, Y1], "muro_alto": HM},
