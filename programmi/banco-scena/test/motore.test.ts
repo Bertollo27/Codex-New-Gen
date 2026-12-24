@@ -22,6 +22,7 @@ test('righe del motore: solo gli eventi, il resto si scarta', () => {
   const g = join(tmpdir(), 'a.glb')
   assert.deepEqual(leggiRiga(JSON.stringify({ evento: 'pezzo', glb: g, nome: 'sedia', n: 3 })), { evento: 'pezzo', glb: g, nome: 'sedia', n: 3 })
   assert.deepEqual(leggiRiga('{"evento":"fine","json":"/x/scena.json"}\r'), { evento: 'fine', json: '/x/scena.json' })
+  assert.deepEqual(leggiRiga('{"evento":"fine","glb":null}'), { evento: 'fine' })   // modalità banco
   assert.equal(leggiRiga('Blender 5.3.1'), null)
   assert.equal(leggiRiga('{"evento":"pezzo","glb":"relativo.glb"}'), null)   // percorso non assoluto
   assert.equal(leggiRiga('{"evento": rotto'), null)

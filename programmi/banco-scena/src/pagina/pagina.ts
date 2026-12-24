@@ -141,10 +141,10 @@ window.scena.suNotizia((x) => {
   if (x.tipo === 'inizio') {
     rimettiVecchi(); giro++; arrivati = new Set(); $('#vuoto').textContent = 'Preparo la scena…'
     if (avv.classList.contains('fisso')) avv.hidden = true
-    statoEl.textContent = x.giaFatta ? '' : 'Genero la scena…'; statoEl.classList.toggle('lavora', !x.giaFatta)
+    statoEl.classList.toggle('lavora', !x.giaFatta); fatti = []; inizioGiro = Date.now(); scriviStato()
   } else if (x.tipo === 'pezzo') {
     if (!statoEl.classList.contains('lavora')) { void metti(x.nome, x.n, x.glb, giro); return }
-    statoEl.textContent = `Genero la scena… ${nomeBello(x.nome)} pronto`
+    fatti.push(x.nome); scriviStato()
     void metti(x.nome, x.n, x.glb, giro)
   } else if (x.tipo === 'fine') {
     const mio = giro
@@ -156,17 +156,27 @@ window.scena.suNotizia((x) => {
       if (primaVolta) { primaVolta = false; inquadra([...pezzi.entries()].filter(([k]) => !k.startsWith('stanza#')).map(([, o]) => o)) }
     }
     aspetta()
-    statoEl.classList.remove('lavora')
+    statoEl.classList.remove('lavora'); fatti = []
     statoEl.textContent = x.giaFatta ? '' : `Scena pronta in ${x.secondi.toLocaleString('it-IT')} s`
     if (!x.giaFatta) setTimeout(() => { if (mio === giro && !statoEl.classList.contains('lavora')) statoEl.textContent = '' }, 4000)
   } else if (x.tipo === 'errore') {
-    statoEl.classList.remove('lavora'); statoEl.textContent = ''
+    statoEl.classList.remove('lavora'); statoEl.textContent = ''; fatti = []
     giro++; rimettiVecchi()
     avvisa(pezzi.size ? `${x.messaggio}\nResta la scena di prima.` : x.messaggio, true, true)
     if (!pezzi.size) $('#vuoto').textContent = 'Nessuna scena: il motore si è fermato.'
   }
 })
-const nomeBello = (n: string) => ({ stanza: 'stanza', tavolo: 'tavolo', sedia: 'sedia' } as Record<string, string>)[n] ?? n
+// ---------- avanzamento: cosa è già pronto e da quanto lavora (il motore vero impiega 2-3 minuti)
+let fatti: string[] = [], inizioGiro = 0
+function scriviStato () {
+  if (!statoEl.classList.contains('lavora')) return
+  const conti = new Map<string, number>(); for (const f of fatti) conti.set(f, (conti.get(f) ?? 0) + 1)
+  const pronti = [...conti].map(([n, k]) => k > 1 ? `${k} ${PLURALI[n] ?? n}` : n).join(', ')
+  const s = Math.floor((Date.now() - inizioGiro) / 1000)
+  statoEl.textContent = `Genero la scena… ${pronti ? `pronti: ${pronti} · ` : ''}${s} s`
+}
+const PLURALI: Record<string, string> = { sedia: 'sedie', tavolo: 'tavoli', stanza: 'stanze' }
+setInterval(scriviStato, 1000)
 
 // ---------- avvio
 const r = await azione<{ scena: Scena; pannello: Pannello }>('scena.leggi', { chiave: CHIAVE })

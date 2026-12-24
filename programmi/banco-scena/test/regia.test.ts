@@ -26,6 +26,8 @@ test('genera: pezzi in ordine, fine, fatto.json; la seconda volta si rimostra se
   assert.equal(f.tipo, 'fine')
   assert.deepEqual(n.filter((x) => x.tipo === 'pezzo').map((x) => x.tipo === 'pezzo' && x.nome), ['stanza', 'tavolo', 'sedia'])
   assert.equal(JSON.parse(readFileSync(join(codice, 'chiamate.txt'), 'utf8')).lusso, 0.2)
+  // sempre in modalità banco, con la cache del motore fra i dati del banco
+  assert.deepEqual(JSON.parse(readFileSync(join(codice, 'ambiente.json'), 'utf8')), { banco: '1', cache: join(ctx.dati, 'cache-motore') })
   const n2: R.Notizia[] = []
   R.generaScena(ctx, 'angolo', (x) => n2.push(x))
   const f2 = await aspettaFine(n2)

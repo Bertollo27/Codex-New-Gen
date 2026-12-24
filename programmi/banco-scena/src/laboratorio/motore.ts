@@ -16,7 +16,7 @@ import { ErroreComune } from './errori.ts'
 export interface Ricetta { id: string; seme: number; lusso: number; cursori?: Record<string, number> }
 export type Evento =
   | { evento: 'pezzo'; glb: string; nome: string; n: number }
-  | { evento: 'fine'; json: string }
+  | { evento: 'fine'; json?: string }
 export interface Motore {
   python: string                         // eseguibile Python con bpy 5.x (o un altro programma che risponde allo stesso modo)
   codice: string                         // cartella del codice del motore (catena.py)
@@ -59,7 +59,7 @@ export function leggiRiga (riga: string): Evento | null {
   if (d.evento === 'pezzo' && typeof d.glb === 'string' && isAbsolute(d.glb)) {
     return { evento: 'pezzo', glb: d.glb, nome: typeof d.nome === 'string' ? d.nome.slice(0, 60) : 'pezzo', n: Number.isInteger(d.n) ? d.n as number : 0 }
   }
-  if (d.evento === 'fine' && typeof d.json === 'string') return { evento: 'fine', json: d.json }
+  if (d.evento === 'fine') return typeof d.json === 'string' ? { evento: 'fine', json: d.json } : { evento: 'fine' }   // in modalità banco json manca
   return null
 }
 
@@ -84,11 +84,13 @@ export interface Lavoro {
   finito: Promise<{ ok: boolean; codice: number | null; coda: string }>
 }
 
-/** Lancia il motore. A ogni evento chiama suEvento; finito dice com'è andata (coda = ultime righe, per l'avviso). */
-export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: Evento) => void): Lavoro {
+/** Lancia il motore. A ogni evento chiama suEvento; finito dice com'è andata (coda = ultime righe, per l'avviso).
+ *  Sempre in modalità banco (MOTORE_BANCO=1: un glb per pezzo, niente .blend né montaggio finale); cache = dove il
+ *  motore ricorda i pezzi costosi già fatti (la decimazione della stanza), così un cambio di lusso non rifà i muri. */
+export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: Evento) => void, cache?: string): Lavoro {
   if (!existsSync(join(m.codice, m.script))) throw new ErroreComune(`Motore non trovato: manca ${join(m.codice, m.script)}`, 'SC-0003')
-  mkdirSync(cartella, { recursive: true })
-  const p = spawn(m.python, [m.script, JSON.stringify(r), cartella], { cwd: m.codice, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1' } })
+  mkdirSync(cartella, { recursive: true }); if (cache) mkdirSync(cache, { recursive: true })
+  const p = spawn(m.python, [m.script, JSON.stringify(r), cartella], { cwd: m.codice, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', MOTORE_BANCO: '1', ...(cache ? { MOTORE_CACHE: cache } : {}) } })
   const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false }
   let resto = '', coda: string[] = []
   const ricorda = (s: string) => { for (const x of s.split(/\r?\n/)) if (x.trim()) coda.push(x.slice(0, 400)); if (coda.length > 30) coda = coda.slice(-30) }

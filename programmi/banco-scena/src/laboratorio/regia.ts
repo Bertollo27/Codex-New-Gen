@@ -83,7 +83,7 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
         if (i >= 0) pezzi[i] = p; else pezzi.push(p)
         avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p })
       } else json = e.json
-    })
+    }, join(ctx.dati, 'cache-motore'))
   } catch (x) {
     avvisa({ tipo: 'errore', chiave, ricetta: r, messaggio: (x as Error).message }); return
   }
