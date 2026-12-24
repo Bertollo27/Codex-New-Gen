@@ -66,41 +66,10 @@ def solco_lati(V, T, A, B, giri=3):
     return 2 * piega(M) + piega(N), area
 
 
-def regioni(V, T, A, B, lung, colore_lab, solco_max=0.35, colore_max=18.0, minimo=0.002, etichette=None,
-            solco_debole=None, colore_debole=None, grande=None, livelli=(), ridivise=False):
-    """Etichetta di regione per triangolo. Si taglia dove il solco supera solco_max o il colore cambia più di colore_max
-    (ΔE); con `etichette` (la proposta per triangolo) si taglia anche dove i voti cambiano tipo e c'è almeno un solco o
-    un cambio di colore debole (cintura e busto di Vulkaros, maniche e veste del vescovo, 22/12). Le regioni sotto
-    `minimo` dell'area si uniscono alla vicina con più bordo in comune. Le regioni più grandi di `grande` (quota
-    dell'area) si ridividono con soglie più strette, un livello alla volta (`livelli` = [[solco, colore], …]): su Ivorae
-    abito, pelle e velo erano una regione sola (99,5%). Con `ridivise` torna anche la maschera dei triangoli che stavano
-    in una regione grande (le loro regioni sono pezzi di ridivisione, meno affidabili)."""
+def _unisci_piccole(reg, area, A, B, lung, minimo):
+    """Le regioni sotto `minimo` dell'area si uniscono alla vicina con più bordo in comune."""
     from scipy import sparse
-    from scipy.sparse.csgraph import connected_components
-    nt = len(T)
-    q, area = solco_lati(V, T, A, B)
-    dE = np.linalg.norm(colore_lab[A] - colore_lab[B], axis=1)
-    tieni = (q < solco_max) & (dE < colore_max)
-    if etichette is not None and (solco_debole is not None or colore_debole is not None):
-        debole = np.zeros(len(A), bool)
-        if solco_debole is not None:
-            debole |= q >= solco_debole
-        if colore_debole is not None:
-            debole |= dE >= colore_debole
-        tieni &= ~(debole & (etichette[A] != etichette[B]))
-    g = sparse.coo_matrix((np.ones(tieni.sum()), (A[tieni], B[tieni])), shape=(nt, nt))
-    _n, reg = connected_components(g, directed=False)
     tot = area.sum()
-    rid = np.zeros(nt, bool)
-    for sl, cl in (livelli if grande else ()):
-        ar = np.bincount(reg, weights=area)
-        big = (ar > grande * tot)[reg]
-        if not big.any():
-            break
-        rid |= big
-        tieni &= ~(big[A] & big[B] & ((q >= sl) | (dE >= cl)))
-        g = sparse.coo_matrix((np.ones(tieni.sum()), (A[tieni], B[tieni])), shape=(nt, nt))
-        _n, reg = connected_components(g, directed=False)
     for _ in range(8):
         ar = np.bincount(reg, weights=area)
         piccola = ar[reg] < minimo * tot
@@ -129,7 +98,47 @@ def regioni(V, T, A, B, lung, colore_lab, solco_max=0.35, colore_max=18.0, minim
             mappa = nuova
         reg = mappa[reg]
         _u, reg = np.unique(reg, return_inverse=True)
-    return (reg, area, rid) if ridivise else (reg, area)
+    return reg
+
+
+def regioni(V, T, A, B, lung, colore_lab, solco_max=0.35, colore_max=18.0, minimo=0.002, etichette=None,
+            solco_debole=None, colore_debole=None, grande=None, livelli=(), ridivise=False):
+    """Etichetta di regione per triangolo. Si taglia dove il solco supera solco_max o il colore cambia più di colore_max
+    (ΔE); con `etichette` (la proposta per triangolo) si taglia anche dove i voti cambiano tipo e c'è almeno un solco o
+    un cambio di colore debole (cintura e busto di Vulkaros, maniche e veste del vescovo, 22/12). Le regioni sotto
+    `minimo` dell'area si uniscono alla vicina con più bordo in comune. Le regioni più grandi di `grande` (quota
+    dell'area) si ridividono con soglie più strette, un livello alla volta (`livelli` = [[solco, colore], …]): su Ivorae
+    abito, pelle e velo erano una regione sola (99,5%). Con `ridivise` torna anche la maschera dei triangoli che stavano
+    in una regione grande (le loro regioni sono pezzi di ridivisione, meno affidabili)."""
+    from scipy import sparse
+    from scipy.sparse.csgraph import connected_components
+    nt = len(T)
+    q, area = solco_lati(V, T, A, B)
+    dE = np.linalg.norm(colore_lab[A] - colore_lab[B], axis=1)
+    tieni = (q < solco_max) & (dE < colore_max)
+    if etichette is not None and (solco_debole is not None or colore_debole is not None):
+        debole = np.zeros(len(A), bool)
+        if solco_debole is not None:
+            debole |= q >= solco_debole
+        if colore_debole is not None:
+            debole |= dE >= colore_debole
+        tieni &= ~(debole & (etichette[A] != etichette[B]))
+    g = sparse.coo_matrix((np.ones(tieni.sum()), (A[tieni], B[tieni])), shape=(nt, nt))
+    _n, reg = connected_components(g, directed=False)
+    tot = area.sum()
+    rid = np.zeros(nt, bool)
+    reg0 = reg.copy()
+    for sl, cl in (livelli if grande else ()):
+        ar = np.bincount(reg, weights=area)
+        big = (ar > grande * tot)[reg]
+        if not big.any():
+            break
+        rid |= big
+        tieni &= ~(big[A] & big[B] & ((q >= sl) | (dE >= cl)))
+        g = sparse.coo_matrix((np.ones(tieni.sum()), (A[tieni], B[tieni])), shape=(nt, nt))
+        _n, reg = connected_components(g, directed=False)
+    reg = _unisci_piccole(reg, area, A, B, lung, minimo)
+    return (reg, area, rid, _unisci_piccole(reg0, area, A, B, lung, minimo)) if ridivise else (reg, area)
 
 
 def nome_alle_regioni(reg, area, voti_pesati, visto, netto=0.5, max_quota=0.5):
@@ -155,20 +164,24 @@ def regionalizza(m, A, B, lung, lab, sic, voti_tot, visto, ammessi=None, non_vis
     V = m.v.astype(np.float64)
     col = lab_di(colore_triangoli(m))
     s = soglie or {}
-    reg, area, rid = regioni(V, m.t, A, B, lung, col, s.get('solco_max', 0.35), s.get('colore_max', 18.0),
-                             s.get('minimo', 0.002), lab, s.get('solco_debole'), s.get('colore_debole'), s.get('grande'),
-                             s.get('livelli', ()), ridivise=True)
+    reg1, area, rid, reg0 = regioni(V, m.t, A, B, lung, col, s.get('solco_max', 0.35), s.get('colore_max', 18.0),
+                                    s.get('minimo', 0.002), lab, s.get('solco_debole'), s.get('colore_debole'),
+                                    s.get('grande'), s.get('livelli', ()), ridivise=True)
     vp = voti_tot / np.maximum(visto, 1)[:, None]
-    rt, quota = nome_alle_regioni(reg, area, vp, visto, s.get('netto', 0.5), s.get('max_quota', 0.5))
-    nuovo = rt[reg]
+    # 1) come la 0.7.0: le regioni intere con un vincitore netto prendono il suo nome
+    rt0, q0 = nome_alle_regioni(reg0, area, vp, visto, s.get('netto', 0.5), s.get('max_quota', 0.5))
+    nominata = rt0[reg0] >= 0
+    # 2) dentro le regioni grandi rimaste senza nome, i pezzi della ridivisione: cambiano solo i triangoli incerti
+    # («da classificare» o sicurezza bassa) e solo con un voto più netto (24/12: lasciate libere facevano diventare
+    # mantello elmi e maschere; applicate anche alle regioni già nominate rompevano il torace di Osskaroth)
+    rt1, q1 = nome_alle_regioni(reg1, area, vp, visto, s.get('netto', 0.5), s.get('max_quota', 0.5))
+    incerto = (lab == voti_tot.shape[1] - 1) | (sic < s.get('sicurezza_incerta', 60))
+    usa1 = ~nominata & rid & incerto & (rt1[reg1] >= 0) & (q1[reg1] >= s.get('netto_ridivise', 0.7))
+    reg = np.where(nominata, reg0, reg1 + reg0.max() + 1)
+    rt = np.r_[rt0, rt1]
+    quota = np.r_[q0, q1]
+    nuovo = np.where(nominata | usa1, rt[reg], -1)
     w = (nuovo >= 0) & (lab != non_visto)
-    if rid.any():
-        # pezzi di una regione grande ridivisa (24/12: elmi e maschere diventati mantello, il torace di ossa di
-        # Osskaroth diventato spallaccio): cambiano solo i triangoli incerti («da classificare» o sicurezza bassa)
-        # e solo con un voto più netto
-        incerto = (lab == voti_tot.shape[1] - 1) | (sic < s.get('sicurezza_incerta', 60))
-        netto_r = s.get('netto_ridivise', 0.7)
-        w &= ~rid | (incerto & (quota[reg] >= netto_r))
     if ammessi is not None:
         # il vincitore deve essere ammesso su almeno metà della regione (ammesso_regione): allora vale per tutta (niente tagli dritti
         # dove una soglia di posizione passa in mezzo a un pezzo); «da classificare» (indice K) è sempre ammesso
@@ -182,4 +195,4 @@ def regionalizza(m, A, B, lung, lab, sic, voti_tot, visto, ammessi=None, non_vis
     cambia = w & (lab2 != nuovo)
     lab2[w] = nuovo[w]
     sic2[w] = np.round(100 * quota[reg][w])
-    return lab2, sic2, int(reg.max() + 1), int(cambia.sum())
+    return lab2, sic2, int(len(np.unique(reg))), int(cambia.sum())
