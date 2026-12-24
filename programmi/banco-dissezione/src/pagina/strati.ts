@@ -34,6 +34,8 @@ export class PannelloStrati {
   private gu: Gusci | null = null
   private occupato = false
   private attivoOra = false
+  /** il modello vero l'ha spento questa fase (e solo allora lo riaccende) */
+  private spento = false
   private salvaTimer: ReturnType<typeof setTimeout> | undefined
   private maglia: THREE.Mesh | null = null
   private gruppo = new THREE.Group()
@@ -63,7 +65,8 @@ export class PannelloStrati {
   /** La fase Strati: si vede solo il modello coi colori degli strati (il modello vero si spegne sotto). */
   set attivo (on: boolean) {
     this.attivoOra = on; this.gruppo.visible = on && !!this.maglia
-    for (const m of this.vista.maglie) m.me.visible = !this.gruppo.visible
+    // il modello vero si riaccende solo se l'aveva spento lui (lo spezzato dei pezzi lo spegne per conto suo)
+    if (this.gruppo.visible) { for (const m of this.vista.maglie) m.me.visible = false; this.spento = true } else if (this.spento) { for (const m of this.vista.maglie) m.me.visible = true; this.spento = false }
     this.vista.segnaSporco()
   }
 

@@ -1,57 +1,95 @@
-// Prove dell'aggiornamento all'avvio (aggiorna.ts) con comandi finti: nessun git né npm veri.
+// Prove dell'aggiornamento in sottofondo (aggiorna.ts) con comandi finti: nessun git, npm o robocopy veri.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { aggiornaAllAvvio, codifica, comandoInstalla, comandoLancio, piuNuova, type Ambiente } from '../src/aggiorna.ts'
+import { utimesSync } from 'node:fs'
+import { codifica, comandoInstalla, pulisciInstallatori, comandoLancio, comandoScambio, piuNuova, preparaInSottofondo, type Ambiente } from '../src/aggiorna.ts'
 
 test('versioni a numeri', () => {
   assert.ok(piuNuova('0.5.10', '0.5.9')); assert.ok(piuNuova('1.0', '0.9.9')); assert.ok(!piuNuova('0.5.3', '0.5.3')); assert.ok(!piuNuova('0.5.2', '0.5.3'))
 })
 
-function ambiente (versioneRemota: string, guasto?: string) {
-  const imp = mkdtempSync(join(tmpdir(), 'agg-')), sorg = mkdtempSync(join(tmpdir(), 'sorg-')), comandi: string[] = [], avvisi: string[] = []
+function ambiente (versioneRemota: string, guasto?: string, conPacchetto = true) {
+  const imp = mkdtempSync(join(tmpdir(), 'agg-')), sorg = mkdtempSync(join(tmpdir(), 'sorg-')), comandi: string[] = [], script: string[] = [], copie: string[][] = []
+  const prog = join(sorg, 'programmi/banco'); mkdirSync(join(prog, 'node_modules'), { recursive: true })
+  writeFileSync(join(prog, 'package.json'), JSON.stringify({ version: versioneRemota, scripts: conPacchetto ? { pacchetto: 'x', installatore: 'y' } : { installatore: 'y' } }))
   writeFileSync(join(imp, 'aggiornamento.json'), JSON.stringify({ sorgente: sorg, programma: 'programmi/banco' }))
   const a: Ambiente = {
-    versione: '0.5.3', impostazioni: imp, eseguibile: join(sorg, 'Banco.exe'), installato: true, avvisa: (t) => avvisi.push(t), adesso: () => 1000,
+    versione: '0.5.3', impostazioni: imp, eseguibile: 'C:\\Users\\n\\AppData\\Local\\Programs\\Banco\\Banco.exe', installato: true, pid: 42, adesso: () => 1000,
+    scrivibile: () => true, copia: async (da, x) => { copie.push([da, x]) }, lancia: async (sc) => { script.push(sc) },
     esegui: async (c, args) => {
       const riga = `${c} ${args.join(' ')}`; comandi.push(riga)
       if (guasto && riga.includes(guasto)) throw new Error('guasto finto')
       if (args[0] === 'show') return JSON.stringify({ version: versioneRemota })
       if (args[0] === 'rev-parse' && args[1] === '--show-toplevel') return sorg
-      if (riga === 'npm run installatore') { mkdirSync(join(sorg, 'programmi/banco/installatore'), { recursive: true }); writeFileSync(join(sorg, 'programmi/banco/installatore', `Banco Setup ${versioneRemota}.exe`), 'x') }
+      if (riga === 'npm run pacchetto') { mkdirSync(join(prog, 'installatore/win-unpacked'), { recursive: true }); writeFileSync(join(prog, 'installatore/win-unpacked/Banco.exe'), 'x') }
+      if (riga === 'npm run installatore') { mkdirSync(join(prog, 'installatore'), { recursive: true }); writeFileSync(join(prog, 'installatore', `Banco Setup ${versioneRemota}.exe`), 'x') }
       return 'abc'
     }
   }
-  return { a, comandi, avvisi, imp }
+  return { a, comandi, script, copie, imp, prog }
 }
 
 test('stessa versione: niente da fare; senza impostazioni o non installato: saltato', async () => {
   const { a, comandi } = ambiente('0.5.3')
-  assert.equal((await aggiornaAllAvvio(a)).stato, 'uguale'); assert.ok(!comandi.some((c) => c.startsWith('npm')))
-  assert.equal((await aggiornaAllAvvio({ ...a, installato: false })).stato, 'saltato')
-  assert.equal((await aggiornaAllAvvio({ ...a, impostazioni: mkdtempSync(join(tmpdir(), 'vuota-')) })).stato, 'saltato')
+  assert.equal((await preparaInSottofondo(a)).stato, 'uguale'); assert.ok(!comandi.some((c) => c.startsWith('npm')))
+  assert.equal((await preparaInSottofondo({ ...a, installato: false })).stato, 'saltato')
+  assert.equal((await preparaInSottofondo({ ...a, impostazioni: mkdtempSync(join(tmpdir(), 'vuota-')) })).stato, 'saltato')
 })
 
-test('versione nuova: avanza la sorgente, costruisce l\'installatore e lo trova; un errore apre il programma com\'è e non riprova subito', async () => {
-  const { a, comandi, avvisi } = ambiente('0.6.0')
-  const lanciati: string[] = []
-  const r = await aggiornaAllAvvio({ ...a, lancia: async (exe) => { lanciati.push(exe) } })
-  assert.equal(r.stato, 'aggiornato'); assert.equal(lanciati.length, 1)
-  assert.ok(comandi.includes('git merge --ff-only --quiet origin/main')); assert.ok(comandi.includes('npm run installatore'))
-  assert.ok(avvisi[0].includes('0.6.0'))
-  if (r.stato === 'aggiornato') assert.match(r.installatore, /Setup 0\.6\.0\.exe$/)
-  const g = ambiente('0.7.0', 'npm run installatore')
-  const e1 = await aggiornaAllAvvio(g.a); assert.equal(e1.stato, 'saltato'); assert.match((e1 as { nota: string }).nota, /non riuscito/)
-  const e2 = await aggiornaAllAvvio(g.a); assert.match((e2 as { nota: string }).nota, /da poco/)
-  const e3 = await aggiornaAllAvvio({ ...g.a, adesso: () => 1000 + 7 * 3600e3, esegui: async (c, args) => { if (c === 'npm') throw new Error('ancora'); return args[0] === 'show' ? JSON.stringify({ version: '0.7.0' }) : 'x' } })
-  assert.match((e3 as { nota: string }).nota, /non riuscito/)
+test('versione nuova: cartella senza installatore, copiata accanto, scambio alla chiusura; la seconda apertura non ricostruisce', async () => {
+  const { a, comandi, script, copie, prog } = ambiente('0.6.0')
+  const r = await preparaInSottofondo(a)
+  assert.equal(r.stato, 'pronto'); if (r.stato !== 'pronto') return
+  assert.equal(r.modo, 'cartella'); assert.match(r.percorso, /Programs\\Banco\.nuova$/)
+  assert.ok(comandi.includes('git merge --ff-only --quiet origin/main')); assert.ok(comandi.includes('npm run pacchetto')); assert.ok(!comandi.includes('npm run installatore'))
+  assert.deepEqual(copie, [[join(prog, 'installatore', 'win-unpacked'), r.percorso]])
+  assert.equal(script.length, 1); assert.match(script[0], /Wait-Process -Id 42/); assert.match(script[0], /Move-Item/)
 })
 
-test('senza rete: il programma si apre com\'è', async () => {
+test('riaperto prima dello scambio: niente da ricostruire, si rilancia solo lo script per il processo nuovo', async () => {
+  const g = ambiente('0.6.0'), casa = mkdtempSync(join(tmpdir(), 'casa-'))
+  g.a.eseguibile = join(casa, 'Banco', 'Banco.exe')
+  const r = await preparaInSottofondo(g.a); assert.equal(r.stato, 'pronto'); if (r.stato !== 'pronto') return
+  mkdirSync(r.percorso, { recursive: true })   // la copia (finta qui) l'avrebbe fatta robocopy
+  const n = g.comandi.length
+  const r2 = await preparaInSottofondo({ ...g.a, pid: 99 })
+  assert.equal(r2.stato, 'pronto'); assert.ok(!g.comandi.slice(n).some((c) => c.startsWith('npm')), 'niente npm la seconda volta')
+  assert.equal(g.script.length, 2); assert.match(g.script[1], /Wait-Process -Id 99/)
+})
+
+test('senza «pacchetto» o con la cartella non scrivibile: installatore in silenzio alla chiusura, senza riaprire', async () => {
+  for (const g of [ambiente('0.6.0', undefined, false), (() => { const x = ambiente('0.6.0'); x.a.scrivibile = () => false; return x })()]) {
+    const r = await preparaInSottofondo(g.a)
+    assert.equal(r.stato, 'pronto'); if (r.stato !== 'pronto') continue
+    assert.equal(r.modo, 'installatore'); assert.match(r.percorso, /Setup 0\.6\.0\.exe$/)
+    assert.match(g.script[0], /'\/S'/); assert.doesNotMatch(g.script[0], /riaperto/)
+  }
+})
+
+test('un errore non ferma niente e non riprova subito; senza rete: saltato', async () => {
+  const g = ambiente('0.7.0', 'npm run pacchetto')
+  const e1 = await preparaInSottofondo(g.a); assert.equal(e1.stato, 'saltato'); assert.match((e1 as { nota: string }).nota, /non riuscito/)
+  const e2 = await preparaInSottofondo(g.a); assert.match((e2 as { nota: string }).nota, /da poco/)
+  assert.equal(g.script.length, 0, 'nessuno script se la preparazione non riesce')
   const { a } = ambiente('0.6.0', 'git fetch')
-  const r = await aggiornaAllAvvio(a); assert.equal(r.stato, 'saltato'); assert.match((r as { nota: string }).nota, /rete/)
+  const r = await preparaInSottofondo(a); assert.equal(r.stato, 'saltato'); assert.match((r as { nota: string }).nota, /rete/)
+})
+
+test('lo scambio: aspetta la chiusura, e se il secondo spostamento non riesce rimette la cartella di prima', () => {
+  const c = comandoScambio(7, 'C:\\P\\Banco\\Banco.exe', 'C:\\P\\Banco.nuova', 'C:\\r\\aggiornamento.log')
+  const r = c.split('\n')
+  assert.match(r[0], /^Start-Transcript/); assert.match(r[1], /^Wait-Process -Id 7/)
+  assert.match(c, /\$casa = 'C:\\P\\Banco'; \$nuova = 'C:\\P\\Banco\.nuova'; \$vecchia = 'C:\\P\\Banco\.vecchia'/)
+  assert.match(c, /Test-Path -LiteralPath \(Join-Path \$nuova 'Banco\.exe'\)/, 'senza la nuova non si tocca niente')
+  const primo = r.findIndex((x) => /Move-Item -LiteralPath \$casa -Destination \$vecchia/.test(x)), secondo = r.findIndex((x) => /Move-Item -LiteralPath \$nuova -Destination \$casa/.test(x))
+  assert.ok(primo > 0 && secondo > primo)
+  assert.match(r[primo], /catch \{ "scambio non riuscito[^}]*exit \}/)
+  assert.match(r[secondo], /catch \{ Move-Item -LiteralPath \$vecchia -Destination \$casa/)
+  assert.ok(r.some((x) => /Uninstall\*\.exe/.test(x)), 'il disinstallatore resta')
+  assert.match(r.at(-1)!, /^Stop-Transcript/)
 })
 
 test('il comando d\'installazione aspetta la chiusura, installa in silenzio nella stessa cartella e riapre', () => {
@@ -77,9 +115,10 @@ test('lo script parte con WMI fuori dal job del programma, codificato (niente vi
   assert.ok(l.length < 32000, 'sta nella riga di comando di Windows')
 })
 
-test('il registro dell\'aggiornamento finisce nelle impostazioni del programma', async () => {
-  const { a } = ambiente('0.6.0')
-  let reg = ''
-  const r = await aggiornaAllAvvio({ ...a, lancia: async (_e, _x, registro) => { reg = registro ?? '' } })
-  assert.equal(r.stato, 'aggiornato'); assert.equal(reg, join(a.impostazioni, 'aggiornamento.log'))
+
+test('nella cartella degli installatori restano solo gli ultimi due', () => {
+  const c = mkdtempSync(join(tmpdir(), 'inst-')), d = join(c, 'installatore'); mkdirSync(d)
+  for (let i = 1; i <= 4; i++) { const f = join(d, `Banco Setup 0.1.${i}.exe`); writeFileSync(f, 'x'); writeFileSync(f + '.blockmap', 'x'); utimesSync(f, i * 1000, i * 1000) }
+  const via = pulisciInstallatori(c)
+  assert.equal(via.length, 4); assert.ok(via.every((f) => /0\.1\.[12]\.exe/.test(f)))
 })

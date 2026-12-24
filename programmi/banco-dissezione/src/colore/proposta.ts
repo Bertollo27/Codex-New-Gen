@@ -20,6 +20,8 @@ export interface PezziProposta {
   programma?: unknown
   firma?: unknown
   conta?: unknown
+  /** «modello» = sx e dx sono del modello (riconoscitore 0.7.1 in poi, o file già girato); senza = scansione vecchia, lati di chi guarda */
+  lati?: 'modello'
 }
 
 export const NON_VISTO = 255
@@ -39,7 +41,7 @@ export function propostaValida (x: unknown): PezziProposta {
     const max = k === 'lab' ? p.tipi.length : k === 'zona' ? p.zone.length : 101
     for (let t = 0; t < b.length; t++) if (b[t] >= max && !(k === 'lab' && b[t] === NON_VISTO)) throw no(`«${k}» del triangolo ${t} fuori scala`)
   }
-  return { formato: p.formato, tipi: p.tipi, zone: p.zone, facce: p.facce, lab: p.lab, sicurezza: p.sicurezza, zona: p.zona, ...(p.programma ? { programma: p.programma } : {}), ...(p.firma ? { firma: p.firma } : {}) }
+  return { formato: p.formato, tipi: p.tipi, zone: p.zone, facce: p.facce, lab: p.lab, sicurezza: p.sicurezza, zona: p.zona, ...(p.programma ? { programma: p.programma } : {}), ...(p.firma ? { firma: p.firma } : {}), ...(p.lati === 'modello' ? { lati: 'modello' as const } : {}) }
 }
 
 export interface PezzoProposto { nome: string; materiale: Materiale; corpo: string; facce: Uint8Array; passi: Passo[]; incerti: number; dubbi?: number }

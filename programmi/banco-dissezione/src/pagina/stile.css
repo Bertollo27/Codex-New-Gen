@@ -90,3 +90,28 @@ body.senza-libreria { grid-template-columns: 0 240px minmax(0, 1fr) 330px } body
 #insiemi .proposte { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
 #insiemi .tinta { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--linea) }
 #rigaGruppo input { min-width: 0; flex: 1 }
+
+/* SPEZZATO DEI PEZZI (Nico 24/12 14:47: «meno cose a schermo e più chiarezza grafica»): due schermate, Pezzi e
+   Strumenti; nei Pezzi a sinistra l'elenco al posto del disegno, a destra solo gruppo e rifinitura */
+.interruttore { display: flex; margin: 2px 0 8px; border: 1px solid var(--linea); border-radius: 18px; overflow: hidden }
+.interruttore button { flex: 1; border: 0; border-radius: 0; padding: 7px 10px; background: transparent }
+.interruttore button + button { border-left: 1px solid var(--linea) }
+.interruttore button.forte { background: #3a3426; color: #fff; font-weight: 600 }
+.guida { font-size: 13px; line-height: 1.4; margin: 4px 0 10px; color: #cfcbc2 }
+.riquadro { border: 1px solid var(--linea); border-radius: 8px; padding: 8px; margin-bottom: 8px }
+#titoloGruppo { font-size: 15px } #nomeGruppoP { flex: 1; min-width: 0 }
+#riquadroGruppo.attivo { border-color: var(--oro) }
+#pannelloPezzi .proposte { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px }
+#pannelloPezzi .proposte button { padding: 2px 6px; font-size: 12px } #pannelloPezzi .tinta { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--linea) }
+#fineDivisione { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--linea) } #statoDivisione { flex: 1 }
+#listaPezzi { grid-area: dis; border-right: 1px solid var(--linea); background: #181a20; display: flex; flex-direction: column; gap: 4px; overflow-x: hidden }
+#listaPezzi h2 { margin: 6px 0 2px } #cercaPezzi { width: 100%; background: #15171c; color: var(--testo); border: 1px solid var(--linea); border-radius: 6px; padding: 4px 6px; font: inherit; font-size: 12px }
+#listaPezzi li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 12.5px }
+#listaPezzi li.gruppo { grid-template-columns: 12px minmax(0, 1fr) auto auto; font-weight: 600 }
+#listaPezzi li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } #listaPezzi li small { color: var(--tenue); font-weight: 400 }
+#listaPezzi li > i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #6b717d } #listaPezzi li.gruppo > i { border-radius: 3px }
+#listaPezzi li.acceso { background: #2f2a1e } #listaPezzi li.acceso > i { background: var(--oro); border-color: var(--oro) }
+#listaPezzi li:hover, #listaPezzi li.sopra { background: #2a2f39 } #listaPezzi li:focus-visible { outline: 1px solid var(--oro) }
+#listaPezzi li .via { padding: 0 5px; font-size: 11px; opacity: .6 } #listaPezzi li .via:hover { opacity: 1 }
+#listaPezzi li.vuoto { cursor: default }
+#gruppiLista { margin-bottom: 6px } #pezziLista { border-top: 1px solid var(--linea); padding-top: 4px }

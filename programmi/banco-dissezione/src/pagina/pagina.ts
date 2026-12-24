@@ -28,7 +28,7 @@ import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
 import { catenaNelSolco, CHIAVE_TAGLIO_AUTOMATICO, taglioAutomaticoAcceso } from '../colore/solco.ts'
-import { controllaLati, scambiaLati } from '../colore/lati.ts'
+import { decidiLati, scambiaLati } from '../colore/lati.ts'
 import { misurePezzi, type CorpoRiferimento, type PezzoDaMisurare, type Xyz } from '../misure/misure.ts'
 import { salda } from '../colore/superficie.ts'
 
@@ -158,6 +158,9 @@ async function salvaMisure (codice: string, pezzi: (PezzoDaMisurare & { insieme?
   } catch (e) { avvisa(`Le misure dei pezzi non si sono salvate: ${(e as Error).message}`) }
 }
 colore.suCorpi = () => { if (fase === 'colore') { disegno.zone = colore.corpi(); disegno.aggiorna(pannello.scheletro, null) } }
+/** SPEZZATO (Nico 24/12 14:47): nella schermata dei pezzi a sinistra c'è l'elenco dei pezzi al posto del disegno. */
+function colonnaSinistra () { const pezzi = fase === 'colore' && colore.schermata === 'pezzi'; $('disegno').hidden = pezzi; $('listaPezzi').hidden = !pezzi }
+colore.suSchermata = colonnaSinistra
 disegno.suZona = (c) => {
   colore.scegliCorpo(c)
   const f = colore.facceCorpo(c), t = vista.triangoli; if (!f) return
@@ -274,6 +277,7 @@ async function apriFase (f: Fase) {
   fase = f; localStorage.setItem('banco.fase', f); segna.chiudi()
   for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.classList.toggle('forte', b.dataset.fase === f)
   $('faseColore').hidden = f !== 'colore'; $('fasePunti').hidden = f !== 'punti'; $('faseStrati').hidden = f !== 'strati'; $('faseRiepilogo').hidden = f !== 'riepilogo'
+  colonnaSinistra()
   disegno.conPunti = f === 'punti'; disegno.zone = f === 'colore' ? colore.corpi() : null; disegno.aggiorna(pannello.scheletro, null)
   stratiModello.attivo = f === 'strati'; pelle.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
@@ -319,8 +323,8 @@ async function rileggiColore (c: StatoCatena[]) {
         const sk = st('scheletro') !== 'manca' ? await chiama(() => window.banco.azione<{ dati: Scheletro }>('banco.leggi', { codice, voce: 'scheletro' }))
           : st('scheletro_foto') !== 'manca' ? await chiama(() => window.banco.azione<{ dati: Scheletro }>('banco.leggi', { codice, voce: 'scheletro_foto' })) : null
         if (codice !== aperto) return
-        const lati = controllaLati(q.dati, vista.triangoli, sk?.dati.punti ?? null)
-        if (lati.esito === 'invertiti') { q.dati = scambiaLati(q.dati); avvisa('La scansione aveva destra e sinistra scambiate (dal lato di chi guarda): le ho girate sulla sinistra del modello.') }
+        const lati = decidiLati(q.dati, vista.triangoli, sk?.dati.punti ?? null)
+        if (lati.esito === 'invertiti') { q.dati = scambiaLati(q.dati); avvisa(`La scansione aveva destra e sinistra scambiate (dal lato di chi guarda, ${lati.perche}): le ho girate sulla sinistra del modello.`) }
         else if (lati.esito === 'dubbio') avvisa('Destra e sinistra della scansione non sono chiare rispetto allo scheletro: controlla braccia e mani sx/dx.')
         // TAGLIO NEL SOLCO a catena (specifica 022): SPENTO di base dal 22/12 (interruttore), i pezzi della scansione
         // entrano come sono; acceso, si ritagliano lungo i solchi e i tagli incerti diventano «da guardare»

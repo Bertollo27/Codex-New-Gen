@@ -1,6 +1,6 @@
 {
   "name": "banco-scultura",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "description": "Banco di scultura: scolpisce i modelli 3D insieme allo scultore (masse fra attacchi, pennelli, maniglie, chat). Programma a sé per Windows.",
   "type": "module",
@@ -12,7 +12,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "costruisci": "node costruisci.mjs",
     "avvia": "node costruisci.mjs && electron .",
-    "installatore": "node costruisci.mjs && electron-builder --win nsis"
+    "installatore": "node costruisci.mjs && electron-builder --win nsis",
+    "pacchetto": "node costruisci.mjs && electron-builder --win dir"
   },
   "devDependencies": {
     "@types/node": "22.19.3",

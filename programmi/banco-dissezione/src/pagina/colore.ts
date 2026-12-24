@@ -3,6 +3,9 @@
 // nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). «🔳 Fino ai margini» e
 // «〰 Linea» lavorano sui margini (famiglie di pattern, salti di colore, pieghe), che fermano anche «💧 Cola». I conti
 // stanno in src/colore/ (funzioni pure); qui gesti e disegno.
+import { Esploso } from './esploso.ts'
+import { ElencoPezzi } from './pezzi.ts'
+import { doveAggiungere } from '../colore/gruppi.ts'
 import { byteInTesto, impacchetta, spacchetta } from '../colore/bitset.ts'
 import { CORPI, GRUPPI, MATERIALI, nomeCorpo, type Gruppo, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
 import { finoAiMargini, linea } from '../colore/margini.ts'
@@ -22,6 +25,7 @@ import { eAnnulla, eRipeti } from './tasti.ts'
 import { Cronologia } from '../../../comune/src/pagina/cronologia.ts'
 
 const INFO: Record<Strumento, string> = {
+  scegli: '',
   colore: 'Clic su un punto del modello: prende il suo colore e accende i punti simili.',
   margini: 'Clic dentro una zona: si allarga fino ai margini (e finché il colore resta entro il raggio).',
   linea: 'Clic vicino a una linea di margine: la prende tutta.',
@@ -34,13 +38,15 @@ export const COLORE_MATERIALE: Record<Materiale, number> = {
   pelle: 0xe3a98c, capelli: 0x3a2a22, pietra: 0x8d8f91, gemma: 0x2ec2b3, altro: 0x9aa39a,
 }
 /** i colori dei pezzi nella revisione di una zona del corpo: vicini e diversi, chiari sopra l'argilla */
+const CHIAVE_SCHERMATA = 'banco.schermataPezzi'
+export type Schermata = 'pezzi' | 'strumenti'
 const COLORI_PEZZI = [0xe07a5f, 0x81b29a, 0x7cc4ff, 0xc59cf0, 0xf2cc8f, 0x5fb3b3, 0xe76f9a, 0xb8d86b, 0x9a8cff, 0xffa94d]
 const esa = (c: number) => `#${c.toString(16).padStart(6, '0')}`
 type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
 type Zona = ZonaColore & { f: Uint8Array }
-type Strumento = 'colore' | 'margini' | 'linea' | 'pennello' | 'gomma' | 'vicino'
+type Strumento = 'scegli' | 'colore' | 'margini' | 'linea' | 'pennello' | 'gomma' | 'vicino'
 const NOMI_SCELTA: Record<string, string> = { pennello: 'Pennellata', gomma: 'Gomma', vicino: '✂ Vicino', svuota: 'Svuota', fetta: '✂ Fetta', proposta: 'Proposta', riprendi: 'Ripresa', nelSolco: '✂ Nel solco' }
-const A_CLIC: Strumento[] = ['colore', 'margini', 'linea']
+const A_CLIC: Strumento[] = ['scegli', 'colore', 'margini', 'linea']
 
 export class PannelloColore {
   private sup: Superficie | null = null
@@ -50,6 +56,18 @@ export class PannelloColore {
   private applicate = new Set<string>()
   /** ZONE E PEZZI: la zona del corpo che si sta rivedendo (null = tutto il modello), quelle confermate e quelle in più */
   private corpo: string | null = null
+  /** SPEZZATO (Nico 24/12 14:47): due schermate, «Pezzi» (sagoma al centro, pezzi attorno, elenco a sinistra) e
+   * «Strumenti» (tutto il resto); nei Pezzi il gruppo aperto (id) e i suoi pezzi di partenza (stanno nella sua casella) */
+  private esploso: Esploso
+  private elenco: ElencoPezzi
+  private schermataOra: Schermata = localStorage.getItem(CHIAVE_SCHERMATA) === 'strumenti' ? 'strumenti' : 'pezzi'
+  private aperto: string | null = null
+  private membri = new Set<string>()
+  private nascosto = false
+  private inquadrato: string | null = null
+  private posti: { el: HTMLElement; segno: Comment }[] = []
+  /** la schermata è cambiata: a sinistra il disegno o l'elenco dei pezzi */
+  suSchermata: () => void = () => {}
   private confermate = new Set<string>()
   private extra: string[] = []
   /** le zone del corpo sono cambiate (stato, scelta): il disegno di riferimento si ridisegna */
@@ -130,6 +148,14 @@ export class PannelloColore {
 
   constructor (vista: Vista3d, strati: StratiColore, chiama: Chiama, $: (id: string) => HTMLElement, avvisa: (t: string, info?: boolean) => void) {
     this.vista = vista; this.strati = strati; this.chiama = chiama; this.$ = $; this.avvisa = avvisa
+    this.esploso = new Esploso(vista)
+    this.elenco = new ElencoPezzi($)
+    this.elenco.suPezzo = (id) => this.accendiPezzo(id)
+    this.elenco.suGruppo = (id) => { if (this.aperto === id) this.spegniTutti(); else this.apriGruppo(id) }
+    this.elenco.suSciogli = (id) => this.sciogli(id)
+    this.elenco.suSopra = (u) => this.esploso.evidenzia(u)
+    // gli attrezzi comuni alle due schermate si spostano dove servono (un posto solo nella pagina, un segno per tornare)
+    this.posti = ['rigaScansione', 'rigaRaggio', 'sceltaColore'].map((id) => { const el = $(id), segno = document.createComment(id); el.before(segno); return { el, segno } })
     this.cron = new Cronologia($('cronologiaZone'), {
       annulla: () => this.annullaScelta(),
       ripeti: () => { if (!this.rifare.length) return false; this.ripeti(); return true },
@@ -147,13 +173,23 @@ export class PannelloColore {
       const c = vista.colpo(e); if (!c) return
       pennellando = true; vista.orbita.enabled = false; this.passo(this.scelta!.slice()); this.pennella(c.punto)
     })
+    let sopraPronto = true
     t.addEventListener('pointermove', (e) => {
+      if (this.attivo && this.strumento === 'scegli' && this.pezziAttivi && !pennellando && sopraPronto) {
+        sopraPronto = false; requestAnimationFrame(() => { sopraPronto = true; this.sopraPuntatore(e) })
+      }
       if (!this.attivo || aClic() || !this.sup) return
       const c = vista.colpo(e); this.strati.anello(c, this.raggio, this.strumento === 'gomma', this.strumento === 'vicino')
       if (pennellando && c) this.pennella(c.punto)
     })
+    t.addEventListener('pointerleave', () => { if (this.pezziAttivi) { this.esploso.evidenzia(null); this.elenco.evidenzia(null) } })
     addEventListener('pointerup', (e) => {
       if (pennellando) { pennellando = false; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
+      if (this.attivo && giu && this.strumento === 'scegli') {
+        const clic = Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4; giu = null
+        if (clic && this.pezziAttivi) { const u = this.esploso.sotto(vista.raggio(e)); if (u) this.accendiPezzo(u.pezzo) }
+        return
+      }
       if (this.attivo && giu && this.accesi && aClic() && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4) { giu = null; const c = vista.colpo(e); if (c) this.accendi(c.tri); return }
       if (!this.attivo || !giu || !aClic() || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
       giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
@@ -168,7 +204,19 @@ export class PannelloColore {
       if (e.key === 'Escape') this.spegniColore()
     })
     for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => { vista.vista(b.dataset.vista as ModoVista); this.disegnaZone(); this.pannello() })
-    for (const b of $('strumentiColore').querySelectorAll<HTMLButtonElement>('[data-strumento]')) b.addEventListener('click', () => { this.strumento = b.dataset.strumento as Strumento; this.strati.anello(null, 0, false); this.pannello() })
+    for (const b of document.querySelectorAll<HTMLButtonElement>('#strumentiColore [data-strumento], #strumentiPezzi [data-strumento]')) b.addEventListener('click', () => { this.strumento = b.dataset.strumento as Strumento; this.strati.anello(null, 0, false); this.esploso.evidenzia(null); this.pannello() })
+    for (const b of $('schermate').querySelectorAll<HTMLButtonElement>('[data-schermata]')) b.addEventListener('click', () => this.cambiaSchermata(b.dataset.schermata as Schermata))
+    $('bSalvaGruppo').addEventListener('click', () => { if (this.aperto) this.spegniTutti(); else this.salvaGruppo() })
+    $('nomeGruppoP').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !this.aperto) this.salvaGruppo() })
+    $('nomeGruppoP').addEventListener('change', () => { const g = this.insiemi.find((x) => x.id === this.aperto), t = ($('nomeGruppoP') as HTMLInputElement).value.trim(); if (g && t) { g.nome = t.slice(0, 80); this.salvaPresto(); this.pannello() } })
+    $('bSpegniTutti').addEventListener('click', () => this.spegniTutti())
+    $('bSciogliGruppo').addEventListener('click', () => { if (this.aperto) this.sciogli(this.aperto) })
+    $('bAggiungiAccesi').addEventListener('click', () => this.aggiungiAlGruppo())
+    $('bTogliAccesi').addEventListener('click', () => this.togliDalGruppo())
+    $('bSvuotaP').addEventListener('click', () => $('bSvuota').click())
+    $('bAnnullaP').addEventListener('click', () => { if (!this.annullaScelta()) this.suAnnullaSalvato() })
+    $('bRipetiP').addEventListener('click', () => this.ripeti())
+    $('bFineDivisione').addEventListener('click', () => this.confermaTutto())
     this.input('raggio', (v) => { this.raggio = v / 100 })
     this.input('confR', (v) => { strati.confronto.R = v; vista.segnaSporco() })
     this.input('lenteZoom', (v) => { strati.lente.zoom = v; vista.segnaSporco() })
@@ -200,6 +248,7 @@ export class PannelloColore {
     pal.addEventListener('click', (e) => { if (!this.seme) return; const r = pal.getBoundingClientRect(), H = this.scala(); this.seme = [this.seme[0], this.seme[1] + (((e.clientX - r.left) / r.width) * 2 - 1) * H, this.seme[2] - (((e.clientY - r.top) / r.height) * 2 - 1) * H]; this.ricalcola(0) })
     pal.addEventListener('wheel', (e) => { e.preventDefault(); this.tol = Math.max(0.5, Math.min(40, this.tol * (e.deltaY < 0 ? 1.1 : 1 / 1.1))); this.ricalcola() }, { passive: false })
     lb.addEventListener('click', (e) => { if (!this.seme) return; const r = lb.getBoundingClientRect(); this.seme = [100 - ((e.clientY - r.top) / r.height) * 100, this.seme[1], this.seme[2]]; this.ricalcola(0) })
+    if (this.schermataOra === 'pezzi') this.strumento = 'scegli'
   }
 
   private input (id: string, f: (v: number) => void) { const r = this.$(id) as HTMLInputElement; r.addEventListener('input', () => { f(Number(r.value)); this.pannello(false) }) }
@@ -217,6 +266,7 @@ export class PannelloColore {
     this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
     this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.insiemi = zone && zone.triangoli === n ? zone.insiemi ?? [] : []; this.accesi = null; this.seguiProposte(); this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
+    this.esploso.svuota(); this.aperto = null; this.membri.clear(); if (this.schermataOra === 'pezzi') this.accesi = new Set()
     this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello(); this.suCorpi()
   }
 
@@ -245,8 +295,18 @@ export class PannelloColore {
     return f
   }
 
+  /** Si conferma (o si riapre) la divisione di tutto il modello, cioè di ogni zona del corpo che ha pezzi. */
+  private confermaTutto () {
+    const tutte = this.corpi().filter((x) => x.pezzi).map((x) => x.nome); if (!tutte.length) return
+    const giaTutte = tutte.every((x) => this.confermate.has(x))
+    for (const x of tutte) { if (giaTutte) this.confermate.delete(x); else this.confermate.add(x) }
+    this.salvaPresto(); this.pannello(); this.suCorpi()
+    if (!giaTutte) { this.avvisa('Divisione di tutto il modello confermata: scrivo il modello a livelli.', true); this.suDivisa() }
+  }
+
   private conferma () {
-    const c = this.corpo; if (!c) return
+    const c = this.corpo
+    if (!c) { this.confermaTutto(); return }
     if (this.confermate.has(c)) this.confermate.delete(c); else this.confermate.add(c)
     this.salvaPresto(); this.pannello(); this.suCorpi()
     if (this.confermate.has(c)) this.avvisa(`Divisione di «${nomeCorpo(c)}» confermata.`, true)
@@ -281,7 +341,9 @@ export class PannelloColore {
     this.attivo = true; this.strati.acceso = true
     if (this.vista.modoVista === 'argilla') this.vista.vista('texture')
     this.prepara()
+    this.portaAttrezzi()
     this.disegnaZone(); this.disegnaMargini(); this.pannello()
+    this.inquadraPezzi()
   }
 
   /** La superficie, i colori, le famiglie e i margini del modello, se non ci sono ancora (anche da fuori: ✂ dalla fetta). */
@@ -305,7 +367,7 @@ export class PannelloColore {
     this.passi.push(passo); this.ridisegnaScelta(); this.pannello()
   }
 
-  esci () { this.attivo = false; this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
+  esci () { this.attivo = false; this.esploso.evidenzia(null); this.esploso.spegni(); this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
 
   private pennella (p: [number, number, number]) {
     const s = this.sup!
@@ -465,6 +527,16 @@ export class PannelloColore {
   }
 
   private disegnaZone () {
+    const pezzi = this.pezziVeri()
+    if (this.pezziAttivi && pezzi.length) {
+      if (!this.accesi) this.accesi = new Set()
+      // le maglie dello spezzato copiano l'indice del modello: prima si rimettono i triangoli nascosti negli Strumenti
+      if (this.nascosto) { this.strati.nascondi(null); this.nascosto = false }
+      this.esploso.mostra(pezzi.map((z) => ({ id: z.id, f: z.f, n: z.n })), this.unitaDi(), this.accesi)
+      // sopra lo spezzato niente colori delle zone: ogni pezzo si vede con la sua texture, la sagoma è grigia
+      this.strati.zone([], true); this.strati.conEsploso = true; this.inquadraPezzi(); return
+    }
+    this.esploso.spegni(); this.strati.conEsploso = false
     if (this.accesi) {
       // COMPONI: i pezzi accesi coi loro colori, gli altri grigi; quelli già in un gruppo spariscono (nascondi)
       const inGruppo = this.inGruppo(), qui = this.zone.filter((z) => !inGruppo.has(z.id) && (!this.corpo || z.corpo === this.corpo))
@@ -479,11 +551,12 @@ export class PannelloColore {
   }
 
   private nascondi () {
+    if (this.pezziAttivi) return   // nello spezzato non si nasconde niente: la sagoma è il modello intero
     const inGruppo = this.accesi ? this.inGruppo() : new Set<string>()
     const via = this.zone.filter((z) => z.nascosta || inGruppo.has(z.id))
-    if (!via.length) { this.strati.nascondi(null); return }
+    if (!via.length) { if (this.nascosto) this.strati.nascondi(null); this.nascosto = false; return }
     const f = new Uint8Array(this.vista.triangoli.length / 9); for (const z of via) for (let t = 0; t < f.length; t++) if (z.f[t]) f[t] = 1
-    this.strati.nascondi(f)
+    this.strati.nascondi(f); this.nascosto = true
   }
 
   private cambiaZone () { this.disegnaZone(); this.nascondi(); this.salvaPresto(); this.pannello(); this.suCorpi() }
@@ -512,7 +585,7 @@ export class PannelloColore {
   private pannello (tutto = true) {
     const $ = this.$, v = this.vista.modoVista, nS = this.scelta ? conta(this.scelta) : 0
     for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.classList.toggle('forte', b.dataset.vista === v)
-    for (const b of $('strumentiColore').querySelectorAll<HTMLButtonElement>('[data-strumento]')) b.classList.toggle('forte', b.dataset.strumento === this.strumento)
+    for (const b of document.querySelectorAll<HTMLButtonElement>('#strumentiColore [data-strumento], #strumentiPezzi [data-strumento]')) b.classList.toggle('forte', b.dataset.strumento === this.strumento)
     $('rigaRaggio').hidden = A_CLIC.includes(this.strumento); ($('raggio') as HTMLInputElement).value = String(this.raggio * 100); $('raggio').nextElementSibling!.textContent = `${(this.raggio * 100).toLocaleString('it', { maximumFractionDigits: 1 })} cm`
     $('bConfronto').classList.toggle('forte', this.strati.confronto.acceso); $('rigaConfR').hidden = !this.strati.confronto.acceso
     $('bLente').classList.toggle('forte', this.strati.lente.accesa); $('rigaZoom').hidden = !this.strati.lente.accesa
@@ -538,12 +611,207 @@ export class PannelloColore {
     $('contoCorpo').textContent = c ? `${qui.length} pezzi${this.confermate.has(c) ? ' · confermata' : ''}` : `${this.confermate.size} zone confermate su ${this.corpi().filter((x) => x.pezzi).length}`
     $('infoRevisione').textContent = !this.zone.some((z) => z.corpo) ? 'La scansione a pezzi di questo modello non c\'è ancora: puoi dividere a mano, zona per zona, scegliendola sul disegno.'
       : c ? 'Guarda i pezzi sul modello. Dove sono sbagliati prendi i triangoli e premi ⤵ sul pezzo giusto. Poi conferma.' : 'Scegli una zona sul disegno a sinistra: il modello mostra solo i suoi pezzi.'
-    const bc = $('bConferma') as HTMLButtonElement; bc.disabled = !c; bc.textContent = c && this.confermate.has(c) ? '↺ Riapri la divisione' : '✓ Conferma la divisione'
+    const conPezzi = this.corpi().filter((x) => x.pezzi), tutteOk = conPezzi.length > 0 && conPezzi.every((x) => this.confermate.has(x.nome))
+    const bc = $('bConferma') as HTMLButtonElement; bc.disabled = c ? false : !conPezzi.length
+    bc.textContent = (c ? this.confermate.has(c) : tutteOk) ? '↺ Riapri la divisione' : c ? '✓ Conferma la divisione' : '✓ Conferma tutta la divisione'
     $('bTuttoModello').hidden = !c
     $('bLivelli').hidden = !!c || !this.confermate.size
     $('bComponi').classList.toggle('forte', !!this.accesi); $('rigaGruppo').hidden = !this.accesi
     $('contaAccesi').textContent = this.accesi ? `${this.accesi.size} pezzi accesi` : ''
-    if (tutto) { this.elencoZone(); this.elencoInsiemi() }
+    this.pannelloPezzi(nS, tutteOk)
+    if (tutto) { this.elencoZone(); this.elencoInsiemi(); if (this.schermataOra === 'pezzi') this.elencoPezzi() }
+  }
+
+  // ——— LA SCHERMATA DEI PEZZI (Nico 24/12 14:47) ———
+
+  get schermata (): Schermata { return this.schermataOra }
+  /** lo spezzato è a schermo: fase aperta e schermata dei pezzi */
+  private get pezziAttivi () { return this.attivo && this.schermataOra === 'pezzi' }
+  /** i pezzi della divisione (quelli con una zona del corpo: scansione o rifinitura), dall'alto in basso */
+  private pezziVeri (): Zona[] { return this.zone.filter((z) => z.corpo) }
+
+  /** Pezzi ⇄ Strumenti: la stessa fase, due modi di guardarla; i dati sono gli stessi. */
+  cambiaSchermata (s: Schermata) {
+    if (s === this.schermataOra) return
+    this.schermataOra = s; localStorage.setItem(CHIAVE_SCHERMATA, s)
+    this.esploso.evidenzia(null); this.strati.anello(null, 0, false)
+    if (s === 'pezzi') { this.strumento = 'scegli'; if (!this.accesi) this.accesi = new Set() } else {
+      // negli Strumenti «🧩 Componi» resta acceso solo se ci sono pezzi accesi; il gruppo aperto si chiude (è già salvato)
+      if (this.strumento === 'scegli') this.strumento = 'colore'
+      if (this.aperto) { this.aperto = null; this.membri.clear(); this.accesi = null } else if (this.accesi && !this.accesi.size) this.accesi = null
+    }
+    this.portaAttrezzi(); this.disegnaZone(); this.nascondi(); this.pannello(); this.suSchermata()
+    if (s === 'pezzi') this.inquadraPezzi(true)
+  }
+
+  /** Raggio, palette del colore e scansione stanno nella schermata aperta. */
+  private portaAttrezzi () {
+    const qui = this.schermataOra === 'pezzi'
+    for (const { el, segno } of this.posti) {
+      if (qui) this.$(el.id === 'rigaScansione' ? 'postoScansione' : 'postoRifinisci').append(el); else segno.after(el)
+    }
+  }
+
+  /** Entrando nei pezzi la camera abbraccia sagoma e caselle (una volta per modello, o a richiesta). */
+  private inquadraPezzi (sempre = false) {
+    if (!this.pezziAttivi || !this.esploso.attivo || (!sempre && this.inquadrato === this.codice)) return
+    this.inquadrato = this.codice; this.vista.inquadra(this.esploso.riquadro())
+  }
+
+  /** L'unità di ogni pezzo: il gruppo salvato (chiuso, o aperto per i suoi pezzi di partenza) o il pezzo da solo. */
+  private unitaDi (): Map<string, string> {
+    const m = new Map<string, string>()
+    for (const g of this.insiemiVivi()) for (const p of g.pezzi) if (g.id !== this.aperto || this.membri.has(p)) m.set(p, g.id)
+    for (const p of this.membri) if (this.aperto && !m.has(p) && this.zone.some((z) => z.id === p)) m.set(p, this.aperto)
+    return m
+  }
+
+  /** Il pezzo sotto il puntatore in luce, nella vista e nell'elenco (acceso = solo lui, staccato = la sua unità). */
+  private sopraPuntatore (e: PointerEvent) {
+    if (!this.pezziAttivi || this.strumento !== 'scegli') return
+    const u = this.esploso.sotto(this.vista.raggio(e)), k = u ? (this.accesi?.has(u.pezzo) ? u.pezzo : u.unita) : null
+    this.esploso.evidenzia(k); this.elenco.evidenzia(k)
+    this.vista.tela.style.cursor = k ? 'pointer' : ''
+  }
+
+  /** Clic su un pezzo: si accende (torna al suo posto) o si spegne; un pezzo di un gruppo chiuso apre il gruppo. */
+  private accendiPezzo (id: string) {
+    const g = this.insiemiVivi().find((x) => x.pezzi.includes(id))
+    if (g && g.id !== this.aperto) { this.apriGruppo(g.id); return }
+    if (!this.accesi) this.accesi = new Set()
+    const on = !this.accesi.has(id); if (on) this.accesi.add(id); else this.accesi.delete(id)
+    const og = this.aperto ? this.insiemi.find((x) => x.id === this.aperto) : null
+    if (og) {
+      // il gruppo aperto cambia subito: ciò che accendi entra, ciò che spegni esce
+      og.pezzi = on ? [...new Set([...og.pezzi, id])] : og.pezzi.filter((p) => p !== id)
+      if (!og.pezzi.length) { this.insiemi = this.insiemi.filter((x) => x !== og); this.aperto = null; this.membri.clear(); this.avvisa(`Il gruppo «${og.nome}» non ha più pezzi: l'ho tolto.`, true) }
+      this.salvaPresto()
+    }
+    this.disegnaZone(); this.pannello()
+  }
+
+  /** Un gruppo salvato si apre: i suoi pezzi tornano al loro posto e si possono togliere, aggiungere, rifinire. */
+  private apriGruppo (id: string) {
+    const g = this.insiemi.find((x) => x.id === id); if (!g) return
+    const liberi = this.aperto ? 0 : this.accesi?.size ?? 0
+    this.aperto = id; this.membri = new Set(this.insiemiVivi().find((x) => x.id === id)?.pezzi ?? [])
+    this.accesi = new Set(this.membri); (this.$('nomeGruppoP') as HTMLInputElement).value = g.nome
+    if (liberi) this.avvisa(`I ${liberi} pezzi accesi non erano in un gruppo: sono tornati accanto alla sagoma.`, true)
+    this.disegnaZone(); this.pannello()
+  }
+
+  /** Tutti i pezzi tornano accanto alla sagoma; il gruppo aperto si chiude (le sue modifiche sono già salvate). */
+  private spegniTutti () {
+    this.accesi = new Set(); this.aperto = null; this.membri.clear(); (this.$('nomeGruppoP') as HTMLInputElement).value = ''
+    this.disegnaZone(); this.pannello()
+  }
+
+  /** I pezzi accesi diventano un gruppo col nome scritto, che vola nella sua casella tutto insieme. */
+  private salvaGruppo () {
+    if (!this.accesi?.size) { this.avvisa('Accendi prima i pezzi del gruppo: clic sui pezzi attorno alla sagoma o nell\'elenco.'); return }
+    const el = this.$('nomeGruppoP') as HTMLInputElement, nome = (el.value.trim() || `Gruppo ${this.insiemi.length + 1}`).slice(0, 80)
+    const g: Insieme = { id: `g-${Date.now().toString(36)}`, nome, pezzi: [...this.accesi] }
+    this.insiemi.push(g); const n = this.accesi.size
+    this.accesi = new Set(); el.value = ''
+    this.cambiaZone(); this.avvisa(`Gruppo «${nome}» salvato con ${n} pezzi. Clic sul gruppo per riaprirlo e cambiarlo.`, true)
+    void this.chiediProposta(g)
+  }
+
+  /** Il gruppo sparisce, i suoi pezzi restano liberi. */
+  private sciogli (id: string) {
+    const g = this.insiemi.find((x) => x.id === id); if (!g) return
+    this.insiemi = this.insiemi.filter((x) => x !== g)
+    if (this.aperto === id) { this.aperto = null; this.membri.clear(); this.accesi = new Set(); (this.$('nomeGruppoP') as HTMLInputElement).value = '' }
+    this.cambiaZone(); this.avvisa(`Gruppo «${g.nome}» sciolto: i pezzi restano.`, true)
+  }
+
+  /** I triangoli scelti passano in questo pezzo e lasciano tutti gli altri (un triangolo sta in un pezzo solo). */
+  private spostaInPezzo (f: Uint8Array, z: Zona, passi: Passo[]) {
+    const n = conta(f)
+    for (const a of this.zone) if (a !== z && a.corpo) { let tolti = 0; for (let t = 0; t < f.length; t++) if (f[t] && a.f[t]) { a.f[t] = 0; tolti++ } if (tolti) { a.n = conta(a.f); a.facce = impacchetta(a.f); a.passi = a.passi.concat([{ azione: 'tolti', verso: z.nome, triangoli: tolti }]); if (a.corpo) this.confermate.delete(a.corpo) } }
+    for (let t = 0; t < f.length; t++) if (f[t]) z.f[t] = 1
+    z.n = conta(z.f); z.facce = impacchetta(z.f); z.passi = z.passi.concat([{ azione: 'messi', triangoli: n }, ...passi])
+    if (z.corpo) this.confermate.delete(z.corpo)
+    this.zone = this.zone.filter((a) => a.n > 0)
+  }
+
+  /** La zona del corpo che aveva più di questi triangoli (per un pezzo nuovo), o quella di riserva. */
+  private corpoDi (f: Uint8Array, riserva = 'busto'): string {
+    let meglio = riserva, max = 0
+    for (const a of this.zone) if (a.corpo) { let k = 0; for (let t = 0; t < f.length; t++) if (f[t] && a.f[t]) k++; if (k > max) { max = k; meglio = a.corpo } }
+    return meglio
+  }
+
+  private sceltaFatta () { this.storia = []; this.rifare = []; this.scelta?.fill(0); this.vicino = null; this.corrente = null; this.passi = []; this.seme = null; this.origine = null; this.ridisegnaScelta() }
+
+  /** ＋ La scelta azzurra entra nel gruppo acceso, nel pezzo che tocca di più; senza contatti diventa un pezzo acceso. */
+  private aggiungiAlGruppo () {
+    const s = this.sup; if (!s || !this.scelta) return
+    const f = facceDa(s, this.scelta), n = conta(f)
+    if (!n) { this.avvisa('Prima prendi i triangoli: pennello, colore, riga o fino ai margini.'); return }
+    if (!this.accesi) this.accesi = new Set()
+    const accesi = this.zone.filter((z) => this.accesi!.has(z.id)), dove = doveAggiungere(s.sald, s.nv, accesi, f)
+    let z = accesi.find((x) => x.id === dove)
+    if (!z) {
+      const nome = (this.aperto ? this.insiemi.find((g) => g.id === this.aperto)?.nome : (this.$('nomeGruppoP') as HTMLInputElement).value.trim()) || 'pezzo nuovo'
+      z = { id: `z-${Date.now().toString(36)}`, nome: accesi.length ? `aggiunta · ${nome}` : nome, materiale: accesi[0]?.materiale ?? 'da taggare', nascosta: false, spenta: false, passi: [], n: 0, facce: '', f: new Uint8Array(f.length), corpo: accesi[0]?.corpo ?? this.corpoDi(f) }
+      this.zone.push(z); this.accesi.add(z.id)
+      const og = this.aperto ? this.insiemi.find((g) => g.id === this.aperto) : null; if (og) og.pezzi = [...og.pezzi, z.id]
+    }
+    this.spostaInPezzo(f, z, this.passi); this.sceltaFatta()
+    this.cambiaZone(); this.avvisa(`${n.toLocaleString('it')} triangoli in «${z.nome}».`, true)
+  }
+
+  /** − La scelta azzurra esce dai pezzi accesi e diventa un pezzo libero, accanto alla sagoma. */
+  private togliDalGruppo () {
+    const s = this.sup; if (!s || !this.scelta || !this.accesi?.size) return
+    const f = facceDa(s, this.scelta), accesi = this.zone.filter((z) => this.accesi!.has(z.id))
+    for (let t = 0; t < f.length; t++) if (f[t] && !accesi.some((z) => z.f[t])) f[t] = 0
+    const n = conta(f)
+    if (!n) { this.avvisa('La scelta azzurra non tocca i pezzi accesi.'); return }
+    const da = accesi.reduce((m, z) => { let k = 0; for (let t = 0; t < f.length; t++) if (f[t] && z.f[t]) k++; return k > m.k ? { z, k } : m }, { z: accesi[0], k: -1 }).z
+    const z: Zona = { id: `z-${Date.now().toString(36)}`, nome: `staccato da ${da.nome}`.slice(0, 80), materiale: da.materiale, nascosta: false, spenta: false, passi: [], n: 0, facce: '', f: new Uint8Array(f.length), ...(da.corpo ? { corpo: da.corpo } : {}) }
+    this.zone.push(z); this.spostaInPezzo(f, z, this.passi); this.sceltaFatta()
+    this.cambiaZone(); this.avvisa(`${n.toLocaleString('it')} triangoli staccati: ora sono il pezzo «${z.nome}», accanto alla sagoma.`, true)
+  }
+
+  /** L'elenco a sinistra: i gruppi salvati, poi i pezzi liberi (e quelli del gruppo aperto) dall'alto in basso. */
+  private elencoPezzi () {
+    const vivi = this.insiemiVivi(), chiusi = new Set(vivi.filter((g) => g.id !== this.aperto).flatMap((g) => g.pezzi))
+    const cima = new Map(this.pezziVeri().map((z) => [z.id, this.esploso.cima(z.id)]))
+    const liberi = this.pezziVeri().filter((z) => !chiusi.has(z.id)).sort((a, b) => (cima.get(b.id) ?? 0) - (cima.get(a.id) ?? 0) || a.nome.localeCompare(b.nome))
+    const unita = this.unitaDi()
+    this.elenco.disegna(vivi.map((g) => ({ id: g.id, nome: g.nome, pezzi: g.pezzi.length, aperto: g.id === this.aperto })),
+      liberi.map((z) => ({ id: z.id, nome: z.nome, n: z.n, acceso: !!this.accesi?.has(z.id) })),
+      (id) => (this.accesi?.has(id) ? id : unita.get(id) ?? id))
+  }
+
+  /** Il pannello a destra dei pezzi: il gruppo che si sta facendo, la rifinitura e la fine della divisione. */
+  private pannelloPezzi (nS: number, tutteOk: boolean) {
+    const $ = this.$, qui = this.schermataOra === 'pezzi'
+    $('pannelloPezzi').hidden = !qui; $('pannelloStrumenti').hidden = qui; $('infoColore').hidden = false
+    for (const b of $('schermate').querySelectorAll<HTMLButtonElement>('[data-schermata]')) b.classList.toggle('forte', b.dataset.schermata === this.schermataOra)
+    if (!qui) return
+    const ci = this.pezziVeri().length > 0, n = this.accesi?.size ?? 0, g = this.aperto ? this.insiemi.find((x) => x.id === this.aperto) : null
+    $('infoPezzi').textContent = !this.codice ? 'Apri un modello.' : !ci ? 'Questo modello non è ancora diviso in pezzi: aspetta la scansione, oppure prendi i triangoli col pennello e «＋ Pezzo nuovo».'
+      : g ? `Gruppo «${g.nome}» aperto: clic su un pezzo per metterlo o toglierlo. Ogni modifica si salva da sola.`
+        : n ? 'Accendi tutti i pezzi della stessa cosa, poi dai un nome e salva il gruppo.'
+          : 'Clic su un pezzo (accanto alla sagoma, sulla sagoma o nell\'elenco): torna al suo posto. Accendi i pezzi di una cosa e salvala come gruppo.'
+    $('postoScansione').hidden = ci; $('infoColore').hidden = true
+    $('riquadroGruppo').hidden = !ci; $('riquadroGruppo').classList.toggle('attivo', !!g || n > 0)
+    $('titoloGruppo').textContent = g ? `Gruppo «${g.nome}»` : n ? 'Gruppo nuovo' : 'Nessun pezzo acceso'
+    $('contaGruppo').textContent = n ? `${n} ${n === 1 ? 'pezzo acceso' : 'pezzi accesi'}` : ''
+    const bs = $('bSalvaGruppo') as HTMLButtonElement; bs.textContent = g ? '✓ Chiudi il gruppo' : '✓ Salva il gruppo'; bs.disabled = !g && !n
+    bs.title = g ? 'Le modifiche sono già salvate: il gruppo torna nella sua casella' : 'I pezzi accesi diventano un gruppo e vanno nella loro casella'
+    $('bSpegniTutti').hidden = !!g || !n; $('bSciogliGruppo').hidden = !g
+    $('propostaGruppo').replaceChildren(...(g ? [this.proposteDi(g)] : []))
+    $('contaSceltaP').textContent = nS ? `scelta azzurra: ${nS.toLocaleString('it')} punti` : this.strumento === 'scegli' ? '' : 'Prendi i triangoli: diventano azzurri.'
+    const ba = $('bAggiungiAccesi') as HTMLButtonElement; ba.disabled = !nS; ba.textContent = n ? '＋ Aggiungi al gruppo' : '＋ Pezzo nuovo'
+    ;($('bTogliAccesi') as HTMLButtonElement).disabled = !nS || !n; ($('bSvuotaP') as HTMLButtonElement).disabled = !nS
+    $('rigaRaggio').hidden = A_CLIC.includes(this.strumento)
+    $('fineDivisione').hidden = !ci
+    $('statoDivisione').textContent = tutteOk ? '✓ Divisione finita' : `${this.insiemiVivi().length} gruppi · ${this.pezziVeri().length} pezzi`
+    const bf = $('bFineDivisione') as HTMLButtonElement; bf.textContent = tutteOk ? '↺ Riapri la divisione' : '✓ Divisione finita'
   }
 
   private elencoZone () {
@@ -609,7 +877,7 @@ export class PannelloColore {
     for (const z of this.zone) if (g.pezzi.includes(z.id)) for (let t = 0; t < nt; t++) if (z.f[t]) f[t] = 1
     const r = await this.chiama(() => window.banco.gruppo(codice, g.nome, byteInTesto(f), nt))
     if (!r || codice !== this.codice) return
-    g.lavoro = r.lavoro; delete g.proposta; this.salvaPresto(); this.elencoInsiemi(); this.seguiProposte()
+    g.lavoro = r.lavoro; delete g.proposta; this.salvaPresto(); this.pannello(); this.seguiProposte()
   }
 
   private timerProposte = 0
@@ -625,7 +893,7 @@ export class PannelloColore {
         if (r === null) { delete g.lavoro; this.salvaPresto(); continue }   // errore del riconoscitore: si può richiedere
         if (r.proposta) { g.proposta = r.proposta; this.salvaPresto() }
       }
-      this.elencoInsiemi(); this.seguiProposte(giro + 1)
+      this.pannello(); this.seguiProposte(giro + 1)
     }, giro ? 10_000 : 3_000)
   }
 
@@ -644,18 +912,24 @@ export class PannelloColore {
       const b = (x: string, tit: string, f: () => void) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = x; e.title = tit; e.addEventListener('click', f); return e }
       const orig = this.insiemi.find((x) => x.id === g.id)!
       li.append(t, n, b('↺', 'Riapri: i suoi pezzi tornano accesi per cambiarli', () => this.riapri(orig)), b('✕', 'Sciogli il gruppo (i pezzi restano)', () => { this.insiemi = this.insiemi.filter((x) => x !== orig); this.cambiaZone() }))
-      // proposte: che cos'è (✓ per sceglierlo) e i colori principali; il tipo scelto non lo tocca più nessuna analisi
-      const pr = document.createElement('div'); pr.className = 'proposte'
-      if (orig.tipo) pr.append(b(`✓ ${orig.tipo.replace(/_/g, ' ')}`, 'Tipo scelto da te: clic per tornare alle proposte', () => { delete orig.tipo; this.salvaPresto(); this.elencoInsiemi() }))
-      else if (orig.proposta) {
-        if (orig.proposta.non_so) { const q = document.createElement('small'); q.className = 'tenue'; q.textContent = '🔍 il riconoscitore non sa dire cos\'è; forse:'; pr.append(q) }
-        for (const x of orig.proposta.tipi) pr.append(b(`${x.tipo.replace(/_/g, ' ')} ${Math.round(x.sicurezza * 100)}%`, 'Proposta del riconoscitore: clic per sceglierla', () => { orig.tipo = x.tipo; this.salvaPresto(); this.elencoInsiemi() }))
-      } else if (orig.lavoro) { const q = document.createElement('small'); q.className = 'tenue'; q.textContent = '🔍 il riconoscitore guarda il gruppo…'; pr.append(q) }
-      else pr.append(b('🔍 Chiedi cos\'è', 'Il riconoscitore guarda solo questo gruppo e propone che cos\'è', () => void this.chiediProposta(orig)))
-      for (const c of orig.proposta?.colori ?? []) { const q = document.createElement('i'); q.className = 'tinta'; q.style.background = c.rgb; q.title = `${c.rgb} · ${Math.round(c.quota * 100)}%`; pr.append(q) }
-      li.append(pr)
+      li.append(this.proposteDi(orig))
       return li
     }))
+  }
+
+  /** Le proposte del riconoscitore per un gruppo: che cos'è (✓ per sceglierlo) e i colori principali; il tipo scelto non lo tocca più nessuna analisi. */
+  private proposteDi (orig: Insieme): HTMLElement {
+    const b = (x: string, tit: string, f: () => void) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = x; e.title = tit; e.addEventListener('click', f); return e }
+    const dopo = () => { this.salvaPresto(); this.pannello() }
+    const pr = document.createElement('div'); pr.className = 'proposte'
+    if (orig.tipo) pr.append(b(`✓ ${orig.tipo.replace(/_/g, ' ')}`, 'Tipo scelto da te: clic per tornare alle proposte', () => { delete orig.tipo; dopo() }))
+    else if (orig.proposta) {
+      if (orig.proposta.non_so) { const q = document.createElement('small'); q.className = 'tenue'; q.textContent = '🔍 il riconoscitore non sa dire cos\'è; forse:'; pr.append(q) }
+      for (const x of orig.proposta.tipi) pr.append(b(`${x.tipo.replace(/_/g, ' ')} ${Math.round(x.sicurezza * 100)}%`, 'Proposta del riconoscitore: clic per sceglierla', () => { orig.tipo = x.tipo; dopo() }))
+    } else if (orig.lavoro) { const q = document.createElement('small'); q.className = 'tenue'; q.textContent = '🔍 il riconoscitore guarda il gruppo…'; pr.append(q) }
+    else pr.append(b('🔍 Chiedi cos\'è', 'Il riconoscitore guarda solo questo gruppo e propone che cos\'è', () => void this.chiediProposta(orig)))
+    for (const c of orig.proposta?.colori ?? []) { const q = document.createElement('i'); q.className = 'tinta'; q.style.background = c.rgb; q.title = `${c.rgb} · ${Math.round(c.quota * 100)}%`; pr.append(q) }
+    return pr
   }
 
   private unisci (z: Zona) {
