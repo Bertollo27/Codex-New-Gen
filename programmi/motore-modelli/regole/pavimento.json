@@ -1,0 +1,17 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "pavimento in assi di legno posate per il lungo, su travetti, chiodate",
+ "misure": {
+  "lato_x": {"campo": [2.4, 4.2], "moda": 3.2, "unita": "m", "fonte": "misura d'uso (tratto di prova, stanza piccola)"},
+  "lato_y": {"campo": [2.0, 3.6], "moda": 2.6, "unita": "m", "fonte": "misura d'uso"},
+  "asse_largo": {"campo": [0.12, 0.24], "moda": 0.18, "unita": "m", "fonte": "misura d'uso (studio pavimenti mancante)"},
+  "asse_lungo": {"campo": [0.9, 2.4], "moda": 1.6, "unita": "m", "fonte": "misura d'uso"},
+  "travetti_passo": {"campo": [0.45, 0.7], "moda": 0.6, "unita": "m", "fonte": "misura d'uso (chiodi a ogni travetto)"}
+ },
+ "segni": {
+  "passaggio": {"cursore": "usura", "probabilita": 1.0, "intensita": [0.4, 0.8], "dove": "dalla porta a un punto dentro", "motivo": "i piedi consumano vernice e venatura"},
+  "sporco_bordi": {"cursore": "usura", "probabilita": 1.0, "intensita": [0.35, 0.6], "dove": "lungo due lati (muri), fascia 5-12 cm", "motivo": "la scopa non arriva negli angoli"},
+  "assi_storte": {"cursore": "asimmetria", "intensita": [0.0003, 0.0009], "dove": "ogni asse", "motivo": "assi segate a mano e posate in opera: non complanari"}
+ },
+ "schede": {"ordine": ["stato", "materiale"], "materiale": "legno"}
+}

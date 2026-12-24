@@ -39,3 +39,7 @@ Attrezzi di studio che funzionano solo nella cartella del progetto (leggono gli 
 ## Prova della copia
 
 `node --test programmi/motore-modelli/test/*.test.ts` controlla che ogni file citato da regole, catena e ricette sia nel repository e che una ricetta passata come file si componga. Va lanciata dopo ogni riallineamento con la libreria (non gira da sola su GitHub: le prove automatiche stanno nel core).
+
+## Modalità banco
+
+Con `"banco": true` nella ricetta (o la variabile `MOTORE_BANCO=1`) una ricetta composta scrive solo i glb dei pezzi, già al loro posto nella scena: niente .blend e niente glb unico, e l'evento «fine» arriva subito dopo l'ultimo pezzo (con `"glb": null`). La geometria è la stessa della modalità piena. La decimazione della stanza si ricorda per geometria identica (`codice/cache_decimata.py`, cartella `MOTORE_CACHE` o la cartella temporanea): quando cambia solo il lusso i muri non si ridecimano.

@@ -181,7 +181,15 @@ if os.environ.get("SOLO_GUSCIO"):
         a = TA + math.pi + math.radians(giro); dx, dy = ruota(xl, yl, TA); x, y = TX + dx, TY + dy
         px, py = ruota(PORTA[0] - x, PORTA[1] - y, -a)
         return {"posa": [round(x, 4), round(y, 4), round(math.degrees(a), 2)], "contesto": {"passaggio": "sinistra" if px > 0 else "destra"}}
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "stanza.blend"))
+    if os.environ.get("MOTORE_BANCO") == "1":
+        # modalità banco: niente .blend, glb del guscio già leggero (6% dei triangoli, come il montaggio della catena)
+        from cache_decimata import decima
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in list(bpy.context.scene.objects):
+            if o.type == "MESH": print("decimazione", o.name, decima(o, 0.06)); o.select_set(True)
+        bpy.ops.export_scene.gltf(filepath=os.path.abspath(OUT.rstrip("/\\") + ".glb"), export_format="GLB", use_selection=True,
+                                  export_apply=True, export_vertex_color="ACTIVE")
+    else: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "stanza.blend"))
     json.dump({"seme": SEME, "cursori": R.cursori, "stanza": {"x": [X0, X1], "y": [Y0, Y1], "muro_alto": HM},
                "porta": [round(PORTA[0], 4), round(PORTA[1], 4)],
                "tavolo": {"seme": SEME * 10 + 1, "posa": [round(TX, 4), round(TY, 4), round(math.degrees(TA), 2)], "contesto": CTX_T, "dove": dove},

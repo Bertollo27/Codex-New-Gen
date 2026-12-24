@@ -46,13 +46,17 @@ def componi(r, out):
     lusso, cursori e le scelte ereditate; appena pronto si monta al suo posto e si esporta un glb già montato (evento «pezzo»)."""
     from disposizioni import DISPOSIZIONI
     from anelli.ricetta import carica
-    import bpy
+    # modalità banco (ricetta «banco»: true o MOTORE_BANCO=1): ogni figlio esporta da sé il suo glb già al suo posto,
+    # niente .blend, niente glb unico; «fine» appena c'è l'ultimo pezzo. Stessa geometria della modalità piena.
+    banco = bool(r.get("banco")) or os.environ.get("MOTORE_BANCO") == "1"
     os.makedirs(out, exist_ok=True)
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
+    if not banco:
+        import bpy
+        bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
     seme = int(r.get("seme", 1)); comuni = dict(r.get("scelte", {})); eredita = r.get("eredita", [])
     ctx = dict(r.get("contesto", {})); figli = []; k = 0
     lusso = r.get("lusso"); cursori = r.get("cursori", {})
-    env = dict(os.environ, CURSORI=json.dumps(cursori))
+    env = dict(os.environ, CURSORI=json.dumps(cursori), MOTORE_BANCO="1" if banco else "")
     if lusso is not None: env["LUSSO"] = str(lusso)
     for f in r["figli"]:
         if f.get("guscio"):                       # stanza (muri e pavimento) dallo script del villaggio, senza mobili né foto
@@ -62,7 +66,7 @@ def componi(r, out):
             if p.returncode: print(p.stdout[-1500:], p.stderr[-3000:]); raise SystemExit("stanza fallita")
             j = json.load(open(os.path.join(cart, "stanza.json"))); ctx["stanza"] = j
             figli.append({"n": k, "pezzo": "stanza", "cartella": cart, "posa": [0, 0, 0], "json": j, "blend": os.path.join(cart, "stanza.blend")})
-            _monta(figli[-1], out); continue
+            _monta(figli[-1], out, banco); continue
         pose = DISPOSIZIONI[f.get("disposizione", "al_centro")](f, figli, seme + 17 * len(figli), ctx)
         # i figli della stessa voce (es. le sedie) partono insieme, ognuno nel suo processo; si montano man mano che finiscono
         lanci = []
@@ -73,6 +77,7 @@ def componi(r, out):
             fr["scelte"] = {**comuni, **fr.get("scelte", {}), **f.get("scelte", {})}
             fr["contesto"] = {**{k: v for k, v in ctx.items() if k in ("luogo",)}, **fr.get("contesto", {}), **posa.get("contesto", {})}
             if lusso is not None: fr["lusso"] = lusso
+            fr["posa"] = posa["posa"]
             fr["cursori"] = {**cursori, **fr.get("cursori", {})}
             cart = os.path.join(out, "pezzi", f"{k:02d}-{fr['pezzo']}")
             pr = subprocess.Popen([sys.executable, os.path.abspath(__file__), json.dumps(fr), cart], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
@@ -91,23 +96,29 @@ def componi(r, out):
                   if u and g not in comuni: comuni[g] = u["id"]
               figli.append({"n": k_, "pezzo": fr["pezzo"], "cartella": cart, "posa": posa["posa"], "json": j,
                             "blend": os.path.join(cart, fr["pezzo"] + ".blend")})
-              _monta(figli[-1], out)
+              _monta(figli[-1], out, banco)
     nome = r.get("id", "composta")
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, f"{nome}.blend"))
-    for o in sc.objects:      # glb intero leggero anche lui
-        if o.type == "MESH": d = o.modifiers.new("dec", "DECIMATE"); d.ratio = 0.06 if o.parent and o.parent.name.endswith("stanza") else 0.2
-    bpy.ops.object.select_all(action="SELECT")
-    bpy.ops.export_scene.gltf(filepath=os.path.join(out, f"{nome}.glb"), export_format="GLB", export_apply=True, export_vertex_color="ACTIVE")
+    if not banco:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, f"{nome}.blend"))
+        for o in sc.objects:      # glb intero leggero anche lui
+            if o.type == "MESH": d = o.modifiers.new("dec", "DECIMATE"); d.ratio = 0.06 if o.parent and o.parent.name.endswith("stanza") else 0.2
+        bpy.ops.object.select_all(action="SELECT")
+        bpy.ops.export_scene.gltf(filepath=os.path.join(out, f"{nome}.glb"), export_format="GLB", export_apply=True, export_vertex_color="ACTIVE")
     reg = {"ricetta": r, "seme": seme, "lusso": lusso, "scelte_ereditate": comuni, "figli": [{"n": f["n"], "pezzo": f["pezzo"], "posa": f["posa"],
             "glb": f.get("glb"), "schede": {g: u["id"] for g, u in f["json"].get("regole", {}).get("schede", {}).get("usate", {}).items()} if f["pezzo"] != "stanza" else None,
             "parti": f["json"].get("regole", {}).get("schede", {}).get("parti") if f["pezzo"] != "stanza" else None,
             "passaggio": f["json"].get("passaggio"), "controllo": (f["json"].get("controllo") or {}).get("esito")} for f in figli]}
     pj = os.path.join(out, f"{nome}.json"); json.dump(reg, open(pj, "w"), indent=1, ensure_ascii=False)
-    evento(evento="fine", json=os.path.abspath(pj), glb=os.path.abspath(os.path.join(out, f"{nome}.glb")))
+    evento(evento="fine", json=os.path.abspath(pj), glb=None if banco else os.path.abspath(os.path.join(out, f"{nome}.glb")))
     return reg
 
-def _monta(fg, out):
-    """Carica il figlio, lo mette al suo posto e ne esporta subito un glb già montato (coordinate della scena)."""
+def _monta(fg, out, banco=False):
+    """Carica il figlio, lo mette al suo posto e ne esporta subito un glb già montato (coordinate della scena).
+    In modalità banco il glb l'ha già scritto il figlio (cartella + .glb): qui si annuncia e basta."""
+    if banco:
+        g = os.path.abspath(fg["cartella"].rstrip("/\\") + ".glb")
+        if not os.path.exists(g): raise SystemExit(f"modalità banco: manca {g}")
+        fg["glb"] = g; evento(evento="pezzo", n=fg["n"], nome=fg["pezzo"], glb=g); return
     import bpy
     sc = bpy.context.scene
     with bpy.data.libraries.load(fg["blend"]) as (src, dst): dst.objects = list(src.objects)
