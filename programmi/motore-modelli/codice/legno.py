@@ -224,14 +224,14 @@ def unisci(parte, *altre):
     UNIONI.append((parte, list(altre)))
 
 # modalità banco: rifusione più rada (VOXEL_SCALA, predefinita 1) al posto della decimazione dopo, che costa di più
-VOXEL_SCALA = float(os.environ.get("VOXEL_SCALA") or (os.environ.get("VOXEL_BANCO", "2.2") if os.environ.get("MOTORE_BANCO") == "1" else "1"))
+VOXEL_SCALA = float(os.environ.get("VOXEL_SCALA") or (os.environ.get("VOXEL_BANCO", "2.5") if os.environ.get("MOTORE_BANCO") == "1" else "1"))
 VOXEL_MAX = 0.0      # voxel più grande usato: il controllo dei contatti allarga la soglia di quanto la rifusione rada allontana i vertici
 def _forma(L):
     o = L["o"]
     if L["smusso"]:
         b = o.modifiers.new("smusso", "BEVEL"); b.width = L["smusso"]; b.segments = 2; b.limit_method = "ANGLE"; applica(o)
     if L.get("foglio"):      # tessuto in foglio (tovaglia): spessore invece della rifusione, che chiuderebbe il foglio
-        so = o.modifiers.new("spessore", "SOLIDIFY"); so.thickness = L["foglio"]; so.offset = 1.0; applica(o)
+        so = o.modifiers.new("spessore", "SOLIDIFY"); so.thickness = L["foglio"]; so.offset = 1.0; applica(o); o["foglio"] = 1
     else:
         global VOXEL_MAX; VOXEL_MAX = max(VOXEL_MAX, L["voxel"])
         r = o.modifiers.new("rifondi", "REMESH"); r.mode = "VOXEL"; r.voxel_size = L["voxel"] * VOXEL_SCALA; applica(o)

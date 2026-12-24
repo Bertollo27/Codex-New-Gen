@@ -21,6 +21,7 @@ def esegui(S):
         for o in pezzi:
             o.matrix_world = M @ o.matrix_world; o.select_set(True)
             r_ = 0.2 * legno.VOXEL_SCALA ** 2               # la rifusione rada ha già tolto quella parte di triangoli
+            if o.get("foglio"): r_ = 0.2                     # i fogli (tovaglia) non passano dalla rifusione: si decimano come prima
             if r_ < 0.95: d = o.modifiers.new("dec", "DECIMATE"); d.ratio = r_
         bpy.ops.export_scene.gltf(filepath=os.path.abspath(S.out.rstrip("/\\") + ".glb"), export_format="GLB", use_selection=True,
                                   export_apply=True, export_vertex_color="ACTIVE")
