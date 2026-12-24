@@ -255,6 +255,96 @@
    0.36,
    0.36,
    0.38
+  ],
+  "fieno": [
+   0.66,
+   0.58,
+   0.32
+  ],
+  "fieno_secco": [
+   0.78,
+   0.7,
+   0.45
+  ],
+  "fieno_verde": [
+   0.5,
+   0.52,
+   0.27
+  ],
+  "letame": [
+   0.22,
+   0.16,
+   0.1
+  ],
+  "letame_umido": [
+   0.12,
+   0.09,
+   0.06
+  ],
+  "erba": [
+   0.33,
+   0.42,
+   0.18
+  ],
+  "erba_secca": [
+   0.55,
+   0.5,
+   0.3
+  ],
+  "stoppia": [
+   0.72,
+   0.62,
+   0.38
+  ],
+  "fango": [
+   0.3,
+   0.24,
+   0.17
+  ],
+  "pozzanghera": [
+   0.16,
+   0.15,
+   0.13
+  ],
+  "ciottolo": [
+   0.52,
+   0.5,
+   0.46
+  ],
+  "ciottolo_scuro": [
+   0.36,
+   0.34,
+   0.31
+  ],
+  "tela_carro": [
+   0.76,
+   0.71,
+   0.6
+  ],
+  "tela_scura": [
+   0.5,
+   0.46,
+   0.38
+  ],
+  "corteccia": [
+   0.3,
+   0.24,
+   0.18
+  ],
+  "legno_tagliato": [
+   0.78,
+   0.66,
+   0.48
+  ],
+  "cavolo": [
+   0.42,
+   0.55,
+   0.3
+  ],
+  "rapa": [
+   0.78,
+   0.68,
+   0.72
   ]
  },
  "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi"

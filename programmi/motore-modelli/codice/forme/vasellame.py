@@ -916,7 +916,10 @@ def tavolo(larg, prof):
     for k, (a, b, c_, d_) in enumerate([(-larg / 2 + ri, larg / 2 - ri, -prof / 2 + ri - 0.012, -prof / 2 + ri + 0.012), (-larg / 2 + ri, larg / 2 - ri, prof / 2 - ri - 0.012, prof / 2 - ri + 0.012)]):
         legno_(f"fascia_{k + 1}", scatola(a, b, c_, d_, h - sp - 0.09, h - sp), 0)
         unisci(f"fascia_{k + 1}", "gamba_*")
-    for n_ in nomi: unisci(n_, "fascia_*")
+    for k, x in enumerate((-larg / 2 + ri + 0.06, larg / 2 - ri - 0.06)):     # traverse sotto il piano: tengono insieme le assi
+        legno_(f"traversa_piano_{k + 1}", scatola(x - 0.025, x + 0.025, -prof / 2 + ri - 0.012, prof / 2 - ri + 0.012, h - sp - 0.03, h - sp + 0.003), 1)
+        unisci(f"traversa_piano_{k + 1}", "fascia_*")
+    for n_ in nomi: unisci(n_, "traversa_piano_*")
     return h, nomi
 
 def parete_assi(larg, alta, y0, n=None):

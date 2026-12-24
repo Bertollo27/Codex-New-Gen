@@ -1,0 +1,12 @@
+[
+ {"famiglia": "carriola", "traino": "a_mano", "carico": "legna", "ruote": "piene_a_tavole", "posizione": "aia_o_cortile", "sponde": "tavole", "lusso": 0.12},
+ {"famiglia": "carretto_a_due_ruote", "traino": "asino_o_mulo", "carico": "sacchi", "ruote": "a_raggi", "posizione": "mercato", "sponde": "graticcio_di_vimini", "lusso": 0.2},
+ {"famiglia": "carretto_a_due_ruote", "traino": "a_mano", "carico": "botti", "ruote": "a_raggi", "posizione": "strada", "sponde": "nessuna_pianale", "lusso": 0.2},
+ {"famiglia": "carro_a_quattro_ruote", "traino": "buoi_a_giogo", "carico": "fieno_o_paglia", "ruote": "piene_a_tavole", "posizione": "campo", "sponde": "graticcio_di_vimini", "avantreno_sterzante": "no", "lusso": 0.12},
+ {"famiglia": "carro_a_sponde_per_fieno", "traino": "cavallo", "carico": "fieno_o_paglia", "ruote": "a_raggi", "posizione": "campo", "sponde": "rastrelliere_a_pioli", "avantreno_sterzante": "sì", "lusso": 0.25},
+ {"famiglia": "carro_a_quattro_ruote", "traino": "cavallo", "carico": "botti", "ruote": "a_raggi_cerchiate_di_ferro", "posizione": "strada", "sponde": "tavole", "avantreno_sterzante": "sì", "finitura": "dipinta", "lusso": 0.4},
+ {"famiglia": "carretto_a_due_ruote", "traino": "buoi_a_giogo", "carico": "letame", "ruote": "piene_a_tavole", "posizione": "aia_o_cortile", "sponde": "tavole", "lusso": 0.12},
+ {"famiglia": "slitta_o_treggia", "traino": "asino_o_mulo", "carico": "legna", "ruote": "piene_a_tavole", "posizione": "rimessa", "sponde": "graticcio_di_vimini", "lusso": 0.12},
+ {"famiglia": "carro_coperto_da_viaggio", "traino": "cavallo", "carico": "persone_o_masserizie", "ruote": "a_raggi_cerchiate_di_ferro", "posizione": "strada", "sponde": "tavole", "copertura": "telo_su_cerchi", "avantreno_sterzante": "sì", "lusso": 0.4},
+ {"famiglia": "carro_da_parata", "traino": "cavallo", "carico": "vuoto", "ruote": "a_raggi_cerchiate_di_ferro", "posizione": "mercato", "sponde": "tavole", "copertura": "cassa_chiusa_dipinta", "avantreno_sterzante": "sì", "finitura": "dorata_scolpita", "lusso": 0.85}
+]
