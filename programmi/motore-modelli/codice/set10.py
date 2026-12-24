@@ -186,7 +186,12 @@ mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes[
 t.data.materials.append(mg)
 glb = os.path.join(OUT, f"{PEZZO}-set10.glb")
 bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", export_apply=True, export_image_format="JPEG", export_jpeg_quality=85)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f"{PEZZO}-set10.blend"))
+# il json prima del .blend: un .blend enorme (carro, 640 MB) può fallire sulla cartella di rete
 json.dump({"pezzo": PEZZO, "semi": [S0, S0 + 9], "passo_griglia_m": [round(W, 2), round(D, 2)], "copertura": COP, "esemplari": REG},
           open(os.path.join(OUT, f"{PEZZO}-set10.json"), "w"), indent=1, ensure_ascii=False)
+if os.environ.get("SET_BLEND", "1") != "0":   # SET_BLEND=0 salta il .blend
+    try:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f"{PEZZO}-set10.blend"))
+    except Exception as e:
+        print("AVVISO .blend non salvato:", e)
 print("SET OK", glb, round(os.path.getsize(glb) / 1e6, 1), "MB")

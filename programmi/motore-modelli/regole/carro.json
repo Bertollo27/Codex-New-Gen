@@ -1,0 +1,683 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "carro",
+ "nodo": "O31 su terra (cartella O31-carri)",
+ "nota": "Struttura minima del carro: un pianale (longheroni e tavole) che porta il carico, su ruote, pattini o una sola ruota, con qualcosa per tirarlo. Famiglia, traino, carico, ruote, sponde, avantreno, copertura, posizione e finitura vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/carro.json). L'animale da tiro non si fa qui: è una creatura; si vedono stanghe, timone e giogo.",
+ "misure": {
+  "ruota_carriola": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O31, iconografia: Luttrell Psalter)"
+  },
+  "ruota_carretto_a_due_ruote": {
+   "campo": [
+    1.0,
+    1.5
+   ],
+   "moda": 1.25,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O31, iconografia: Luttrell Psalter)"
+  },
+  "ruota_carro_a_quattro_ruote": {
+   "campo": [
+    0.7,
+    1.2
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O31, iconografia: Luttrell Psalter): ruote di dietro"
+  },
+  "ruota_carro_a_sponde_per_fieno": {
+   "campo": [
+    0.8,
+    1.2
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01) (come il carro a quattro ruote, un po' più grandi)"
+  },
+  "ruota_carro_coperto_da_viaggio": {
+   "campo": [
+    0.85,
+    1.3
+   ],
+   "moda": 1.05,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "ruota_carro_da_parata": {
+   "campo": [
+    0.9,
+    1.4
+   ],
+   "moda": 1.15,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "anteriore_su_posteriore": {
+   "campo": [
+    0.68,
+    0.9
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): coerenza ruote_coppia, le anteriori sono più piccole o uguali"
+  },
+  "lungo_carriola": {
+   "campo": [
+    0.7,
+    1.0
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): cassetta della carriola"
+  },
+  "lungo_carretto_a_due_ruote": {
+   "campo": [
+    1.2,
+    2.0
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O31, iconografia: Luttrell Psalter) (cassone_lungo, parte bassa)"
+  },
+  "lungo_carro_a_quattro_ruote": {
+   "campo": [
+    2.0,
+    3.5
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O31, iconografia: Luttrell Psalter) (cassone_lungo)"
+  },
+  "lungo_carro_a_sponde_per_fieno": {
+   "campo": [
+    2.8,
+    3.8
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "lungo_slitta_o_treggia": {
+   "campo": [
+    1.5,
+    2.6
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "lungo_carro_coperto_da_viaggio": {
+   "campo": [
+    2.8,
+    3.8
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "lungo_carro_da_parata": {
+   "campo": [
+    2.5,
+    3.5
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "carreggiata": {
+   "campo": [
+    1.1,
+    1.5
+   ],
+   "moda": 1.3,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O31, iconografia: Luttrell Psalter)"
+  },
+  "largo_carriola": {
+   "campo": [
+    0.45,
+    0.65
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "sponda_alta": {
+   "campo": [
+    0.28,
+    0.55
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): sponde di tavole"
+  },
+  "graticcio_alto": {
+   "campo": [
+    0.4,
+    0.75
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "rastrelliera_alta": {
+   "campo": [
+    0.6,
+    1.0
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): scale per il fieno, aperte verso fuori"
+  },
+  "rastrelliera_apertura": {
+   "campo": [
+    8,
+    22
+   ],
+   "moda": 15,
+   "unita": "gradi",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "trave": {
+   "campo": [
+    0.08,
+    0.13
+   ],
+   "moda": 0.1,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): longheroni e assali"
+  },
+  "tavola": {
+   "campo": [
+    0.022,
+    0.04
+   ],
+   "moda": 0.03,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "stanghe_lunghe": {
+   "campo": [
+    1.8,
+    2.6
+   ],
+   "moda": 2.2,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "stanghe_a_mano": {
+   "campo": [
+    0.9,
+    1.4
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "timone_lungo": {
+   "campo": [
+    2.2,
+    3.2
+   ],
+   "moda": 2.7,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "giogo_largo": {
+   "campo": [
+    1.1,
+    1.5
+   ],
+   "moda": 1.3,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "telo_alto": {
+   "campo": [
+    0.7,
+    1.1
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): colmo del telo sopra le sponde"
+  },
+  "cassa_alta": {
+   "campo": [
+    0.9,
+    1.3
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): cassa chiusa sopra il pianale"
+  },
+  "fieno_sopra": {
+   "campo": [
+    0.5,
+    1.3
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): quanto il fieno sale oltre le sponde"
+  },
+  "letame_alto": {
+   "campo": [
+    0.15,
+    0.4
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "affondo_ruota": {
+   "campo": [
+    0.004,
+    0.03
+   ],
+   "moda": 0.012,
+   "unita": "m",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): quanto la ruota affonda nel suolo"
+  },
+  "sterzo": {
+   "campo": [
+    3,
+    10
+   ],
+   "moda": 6,
+   "unita": "gradi",
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): avantreno girato"
+  }
+ },
+ "struttura": {
+  "raggi_piccole": {
+   "opzioni": [
+    8,
+    10
+   ],
+   "pesi": [
+    0.5,
+    0.5
+   ],
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): ruote sotto 0,9 m"
+  },
+  "raggi_grandi": {
+   "opzioni": [
+    10,
+    12,
+    14
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01): ruote da 0,9 m in su (Luttrell: 10-14)"
+  },
+  "tavole_ruota": {
+   "opzioni": [
+    3,
+    3,
+    4
+   ],
+   "pesi": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "fonte": "canonico (ruote piene a tre tavole con traverse)"
+  },
+  "cerchi_telo": {
+   "opzioni": [
+    4,
+    5,
+    6
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  },
+  "sacchi": {
+   "opzioni": [
+    4,
+    6,
+    8
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "misura d'uso"
+  },
+  "botti": {
+   "opzioni": [
+    1,
+    2,
+    3
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "misura d'uso"
+  },
+  "tavole_sponda": {
+   "opzioni": [
+    2,
+    3
+   ],
+   "pesi": [
+    0.55,
+    0.45
+   ],
+   "fonte": "stima (studio sul reale dei carri a misure non ancora fatto: LIM-O31-01)"
+  }
+ },
+ "segni": {
+  "fango": {
+   "cursore": "usura",
+   "probabilita": 0.8,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "le ruote e il fondo raccolgono fango della strada"
+  },
+  "spigoli_consumati": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "sponde e stanghe si consumano dove si carica e si tira"
+  },
+  "ruggine": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "cerchioni, chiodi e anelli arrugginiscono"
+  },
+  "pittura_scrostata": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la pittura salta sugli spigoli e dove sbattono i carichi"
+  },
+  "quarto_rifatto": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "un quarto della ruota sostituito, di legno più chiaro"
+  },
+  "tavola_rotta": {
+   "cursore": "usura",
+   "probabilita": 0.3,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "una tavola della sponda spaccata o mancante"
+  },
+  "muschio": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il legno fermo all'umido fa muschio in basso"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "famiglia",
+   "traino",
+   "carico",
+   "ruote",
+   "sponde",
+   "avantreno_sterzante",
+   "copertura",
+   "posizione",
+   "finitura"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "famiglia": [
+    "famiglia.carriola",
+    "famiglia.carretto_a_due_ruote",
+    "famiglia.carro_a_quattro_ruote",
+    "famiglia.carro_a_sponde_per_fieno",
+    "famiglia.slitta_o_treggia",
+    "famiglia.carro_coperto_da_viaggio",
+    "famiglia.carro_da_parata"
+   ],
+   "traino": [
+    "traino.a_mano",
+    "traino.asino_o_mulo",
+    "traino.cavallo",
+    "traino.buoi_a_giogo"
+   ],
+   "carico": [
+    "carico.vuoto",
+    "carico.fieno_o_paglia",
+    "carico.sacchi",
+    "carico.botti",
+    "carico.legna",
+    "carico.letame",
+    "carico.persone_o_masserizie"
+   ],
+   "ruote": [
+    "ruote.piene_a_tavole",
+    "ruote.a_raggi",
+    "ruote.a_raggi_cerchiate_di_ferro"
+   ],
+   "sponde": [
+    "sponde.nessuna_pianale",
+    "sponde.graticcio_di_vimini",
+    "sponde.tavole",
+    "sponde.rastrelliere_a_pioli"
+   ],
+   "avantreno_sterzante": [
+    "avantreno_sterzante.no",
+    "avantreno_sterzante.sì"
+   ],
+   "copertura": [
+    "copertura.nessuna",
+    "copertura.telo_su_cerchi",
+    "copertura.cassa_chiusa_dipinta"
+   ],
+   "posizione": [
+    "posizione.aia_o_cortile",
+    "posizione.strada",
+    "posizione.campo",
+    "posizione.mercato",
+    "posizione.rimessa"
+   ],
+   "finitura": [
+    "finitura.grezza",
+    "finitura.dipinta",
+    "finitura.dorata_scolpita"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma (le persone no: sono creature, si mettono le masserizie)"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/carro.json",
+  "scheda": "carro",
+  "gruppi": {
+   "famiglia": "forma_base.famiglia",
+   "traino": "forma_base.traino",
+   "carico": "forma_base.carico",
+   "ruote": "struttura.ruote",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "famiglia",
+    "traino"
+   ],
+   [
+    "ruote",
+    "sponde",
+    "avantreno_sterzante"
+   ],
+   [
+    "carico",
+    "copertura",
+    "finitura"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "traino.a_mano": [
+    "famiglia=carro_a_quattro_ruote",
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata",
+    "finitura=dorata_scolpita"
+   ],
+   "traino.asino_o_mulo": [
+    "famiglia=carriola",
+    "famiglia=carro_da_parata"
+   ],
+   "traino.cavallo": [
+    "famiglia=carriola"
+   ],
+   "traino.buoi_a_giogo": [
+    "famiglia=carriola",
+    "famiglia=carro_da_parata"
+   ],
+   "carico.fieno_o_paglia": [
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata",
+    "copertura=cassa_chiusa_dipinta",
+    "copertura=telo_su_cerchi"
+   ],
+   "carico.sacchi": [
+    "famiglia=carro_da_parata"
+   ],
+   "carico.botti": [
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=carro_da_parata"
+   ],
+   "carico.legna": [
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata",
+    "copertura=cassa_chiusa_dipinta"
+   ],
+   "carico.letame": [
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata",
+    "copertura=cassa_chiusa_dipinta",
+    "copertura=telo_su_cerchi",
+    "finitura=dorata_scolpita",
+    "posizione=mercato"
+   ],
+   "carico.persone_o_masserizie": [
+    "famiglia=carriola",
+    "famiglia=carro_a_sponde_per_fieno"
+   ],
+   "ruote.piene_a_tavole": [
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata"
+   ],
+   "ruote.a_raggi_cerchiate_di_ferro": [
+    "famiglia=carriola"
+   ],
+   "sponde.nessuna_pianale": [
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata",
+    "copertura=telo_su_cerchi",
+    "copertura=cassa_chiusa_dipinta"
+   ],
+   "sponde.graticcio_di_vimini": [
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata"
+   ],
+   "sponde.tavole": [
+    "famiglia=carro_a_sponde_per_fieno"
+   ],
+   "sponde.rastrelliere_a_pioli": [
+    "famiglia=carriola",
+    "famiglia=slitta_o_treggia",
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata",
+    "copertura=telo_su_cerchi",
+    "copertura=cassa_chiusa_dipinta"
+   ],
+   "avantreno_sterzante.no": [
+    "famiglia=carro_da_parata"
+   ],
+   "avantreno_sterzante.sì": [
+    "famiglia=carriola",
+    "famiglia=carretto_a_due_ruote",
+    "famiglia=slitta_o_treggia"
+   ],
+   "copertura.nessuna": [
+    "famiglia=carro_coperto_da_viaggio"
+   ],
+   "copertura.telo_su_cerchi": [
+    "famiglia=carriola",
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=slitta_o_treggia"
+   ],
+   "copertura.cassa_chiusa_dipinta": [
+    "famiglia=carriola",
+    "famiglia=carretto_a_due_ruote",
+    "famiglia=carro_a_quattro_ruote",
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=slitta_o_treggia"
+   ],
+   "posizione.campo": [
+    "famiglia=carro_coperto_da_viaggio",
+    "famiglia=carro_da_parata"
+   ],
+   "posizione.mercato": [
+    "famiglia=carro_a_sponde_per_fieno"
+   ],
+   "finitura.grezza": [
+    "famiglia=carro_da_parata"
+   ],
+   "finitura.dipinta": [
+    "famiglia=carriola",
+    "famiglia=slitta_o_treggia"
+   ],
+   "finitura.dorata_scolpita": [
+    "famiglia=carriola",
+    "famiglia=carretto_a_due_ruote",
+    "famiglia=carro_a_quattro_ruote",
+    "famiglia=carro_a_sponde_per_fieno",
+    "famiglia=slitta_o_treggia"
+   ]
+  },
+  "nota": "le cinque principali sono quelle della scheda; «tutte» porta nella catena anche sponde, avantreno, copertura e finitura. Le coerenze (traino per famiglia, carichi e coperture, sponde e coperture) stanno in esclude_con: canonico dall'iconografia, da tarare con lo studio a misure (LIM-O31-01)"
+ }
+}

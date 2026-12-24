@@ -26,9 +26,11 @@
         "primo_rinascimento": 3
        }
       },
-      "stimati": [
-       "V-EPO:primo_rinascimento"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
      },
      {
       "id": "carretto_a_due_ruote",
@@ -82,9 +84,11 @@
         "re": 20
        }
       },
-      "stimati": [
-       "V-LUS:misero"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
+      }
      }
     ]
    },
@@ -117,9 +121,11 @@
         "primo_rinascimento": 3
        }
       },
-      "stimati": [
-       "V-EPO:primo_rinascimento"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
      },
      {
       "id": "buoi_a_giogo",
@@ -131,9 +137,11 @@
         "primo_rinascimento": 0.5
        }
       },
-      "stimati": [
-       "V-EPO:primo_rinascimento"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
      }
     ]
    },
@@ -249,11 +257,15 @@
         "re": 0.67
        }
       },
-      "stimati": [
-       "V-EPO:primo_rinascimento",
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ],
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "a_raggi",
@@ -270,9 +282,11 @@
         "primo_rinascimento": 2
        }
       },
-      "stimati": [
-       "V-EPO:alto_medioevo"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
+      }
      }
     ]
    },
@@ -351,10 +365,12 @@
         "re": 5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    }
@@ -417,10 +433,12 @@
         "re": 20
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    }
@@ -492,5 +510,5 @@
    "fonte": "canonico"
   }
  ],
- "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima; elencati in «stimati» per scala)"
 }
