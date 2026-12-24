@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, utimesSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { copiaDatata, copie, CARTELLA_COPIE } from '../src/copie.ts'
+import { copiaDatata, copiaCheProtegge, copie, CARTELLA_COPIE } from '../src/copie.ts'
 
 const cartella = () => {
   const d = mkdtempSync(join(tmpdir(), 'copie-'))
@@ -25,6 +25,9 @@ test('copie datate: prima tutto, poi solo i cambiati (gli uguali collegati), nie
   assert.deepEqual(JSON.parse(readFileSync(join(d, CARTELLA_COPIE, 'regole.json'), 'utf8')).giorniTutte, 7)
   const b = await copiaDatata(d, 'ora', { escludi: ['riconoscitore'] }, new Date(2026, 11, 22, 11, 0))
   assert.equal(b.cartella, null, 'nulla cambiato: nessuna copia nuova')
+  assert.equal(b.ultima, a.cartella, 'vale l\'ultima copia')
+  assert.equal(copiaCheProtegge(b), a.cartella)
+  assert.throws(() => copiaCheProtegge({ ...b, ultima: undefined }), /non tocco niente/)
   writeFileSync(join(d, 'fascicoli', 'bd-1', 'scheletro.json'), '{"punti":19}'); utimesSync(join(d, 'fascicoli', 'bd-1', 'scheletro.json'), new Date(), new Date(Date.now() + 5000))
   const c = await copiaDatata(d, 'chiusura', { escludi: ['riconoscitore'] }, new Date(2026, 11, 22, 12, 0))
   assert.equal(c.copiati, 1); assert.equal(c.collegati, 1); assert.equal(c.byteNuovi, 12)

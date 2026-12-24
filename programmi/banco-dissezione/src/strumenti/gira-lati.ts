@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { catena, leggi, leggiVoce } from '../../../comune/src/fascicolo.ts'
 import { fileModello } from '../../../comune/src/libreria.ts'
-import { copiaDatata } from '../../../comune/src/copie.ts'
+import { copiaCheProtegge, copiaDatata } from '../../../comune/src/copie.ts'
 import { contesto } from '../archivio/archivio.ts'
 import { esegui } from '../archivio/azioni.ts'
 import { spacchetta } from '../colore/bitset.ts'
@@ -52,7 +52,9 @@ async function principale () {
   const daGirare = esiti.filter((e) => e.esito === 'invertiti')
   if (!daGirare.length) { console.log('Niente da girare.'); return }
   if (await bancoAperto()) { console.log('Il Banco è aperto: chiudilo prima di applicare. Non ho toccato niente.'); process.exit(1) }
-  console.log('Copia datata:', JSON.stringify(await copiaDatata(dati, 'prima di girare i lati', { escludi: ['riconoscitore', 'modello', 'taglio-nel-solco'] })))
+  let copia: string
+  try { copia = copiaCheProtegge(await copiaDatata(dati, 'prima di girare i lati', { escludi: ['riconoscitore', 'modello', 'taglio-nel-solco'] })) } catch (x) { console.log(x instanceof Error ? x.message : String(x)); process.exit(1) }
+  console.log('Copia datata (nuova, o l\'ultima se niente è cambiato):', copia)
   const ctx = contesto(dati)
   for (const e of daGirare) {
     try {
