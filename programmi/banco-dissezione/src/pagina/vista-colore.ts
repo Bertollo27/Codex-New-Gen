@@ -44,6 +44,9 @@ export class StratiColore {
     new ResizeObserver(() => this.posaAsse()).observe(contenitore)
   }
 
+  /** Con l'esploso famiglie e margini si nascondono: starebbero al posto vero, sopra pezzi che non ci sono più. */
+  set conEsploso (on: boolean) { this.famG.visible = !on; this.margG.visible = !on; this.v.segnaSporco() }
+
   /** Accesi solo nella fase Colore. */
   set acceso (on: boolean) { this.gruppo.visible = on; this.asseEl.hidden = !(on && this.confronto.acceso); if (!on && this.lenteEl) this.lenteEl.cv.style.display = 'none'; this.v.segnaSporco() }
 

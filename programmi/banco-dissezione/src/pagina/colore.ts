@@ -3,6 +3,7 @@
 // nascondono, uniscono, riprendono e tolgono; si salvano da sole nel fascicolo (voce «colore»). «🔳 Fino ai margini» e
 // «〰 Linea» lavorano sui margini (famiglie di pattern, salti di colore, pieghe), che fermano anche «💧 Cola». I conti
 // stanno in src/colore/ (funzioni pure); qui gesti e disegno.
+import { Esploso } from './esploso.ts'
 import { byteInTesto, impacchetta, spacchetta } from '../colore/bitset.ts'
 import { CORPI, GRUPPI, MATERIALI, nomeCorpo, type Gruppo, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
 import { finoAiMargini, linea } from '../colore/margini.ts'
@@ -34,6 +35,7 @@ export const COLORE_MATERIALE: Record<Materiale, number> = {
   pelle: 0xe3a98c, capelli: 0x3a2a22, pietra: 0x8d8f91, gemma: 0x2ec2b3, altro: 0x9aa39a,
 }
 /** i colori dei pezzi nella revisione di una zona del corpo: vicini e diversi, chiari sopra l'argilla */
+const CHIAVE_ESPLOSO = 'banco.esploso'
 const COLORI_PEZZI = [0xe07a5f, 0x81b29a, 0x7cc4ff, 0xc59cf0, 0xf2cc8f, 0x5fb3b3, 0xe76f9a, 0xb8d86b, 0x9a8cff, 0xffa94d]
 const esa = (c: number) => `#${c.toString(16).padStart(6, '0')}`
 type Chiama = <T>(f: () => Promise<Risposta<T>>, attesa?: string) => Promise<T | null>
@@ -50,6 +52,9 @@ export class PannelloColore {
   private applicate = new Set<string>()
   /** ZONE E PEZZI: la zona del corpo che si sta rivedendo (null = tutto il modello), quelle confermate e quelle in più */
   private corpo: string | null = null
+  /** ESPLOSO (Nico 24/12): i pezzi staccati, gli accesi tornano al loro posto; acceso di base, la zona è solo un filtro */
+  private esploso: Esploso
+  private conEsploso = localStorage.getItem(CHIAVE_ESPLOSO) !== 'no'
   private confermate = new Set<string>()
   private extra: string[] = []
   /** le zone del corpo sono cambiate (stato, scelta): il disegno di riferimento si ridisegna */
@@ -130,6 +135,7 @@ export class PannelloColore {
 
   constructor (vista: Vista3d, strati: StratiColore, chiama: Chiama, $: (id: string) => HTMLElement, avvisa: (t: string, info?: boolean) => void) {
     this.vista = vista; this.strati = strati; this.chiama = chiama; this.$ = $; this.avvisa = avvisa
+    this.esploso = new Esploso(vista)
     this.cron = new Cronologia($('cronologiaZone'), {
       annulla: () => this.annullaScelta(),
       ripeti: () => { if (!this.rifare.length) return false; this.ripeti(); return true },
@@ -188,6 +194,8 @@ export class PannelloColore {
     $('bSolco').addEventListener('click', () => this.nelSolco())
     $('bComponi').addEventListener('click', () => { this.accesi = this.accesi ? null : new Set(); if (this.accesi && !A_CLIC.includes(this.strumento)) this.strumento = 'colore'; this.cambiaZone(); if (this.accesi) this.avvisa('Clic sui pezzi del modello: si accendono (un altro clic li spegne). Per i ritocchi di fino 🖌 Pennello e ⤵ nel pezzo; poi dai un nome e «Fai gruppo».', true) })
     $('bFaiGruppo').addEventListener('click', () => this.faiGruppo())
+    $('bEsploso').addEventListener('click', () => { this.conEsploso = !this.conEsploso; localStorage.setItem(CHIAVE_ESPLOSO, this.conEsploso ? 'si' : 'no'); if (this.conEsploso && !this.accesi && this.zone.some((z) => z.corpo)) this.accesi = new Set(); this.cambiaZone() })
+    this.input('distEsploso', (v) => { this.esploso.quanto = v / 100; this.disegnaZone() })
     $('bSpegni').addEventListener('click', () => this.spegniColore())
     $('bRegistra').addEventListener('click', () => this.registra())
     $('bConferma').addEventListener('click', () => this.conferma())
@@ -217,6 +225,7 @@ export class PannelloColore {
     this.applicate = new Set(zone && zone.triangoli === n ? zone.applicate ?? [] : [])
     this.confermate = new Set(zone && zone.triangoli === n ? zone.confermate ?? [] : []); this.insiemi = zone && zone.triangoli === n ? zone.insiemi ?? [] : []; this.accesi = null; this.seguiProposte(); this.extra = zone && zone.triangoli === n ? zone.corpi_extra ?? [] : []; this.corpo = null
     if (zone && zone.triangoli !== n) this.avvisa(`Le zone salvate erano per un modello di ${zone.triangoli} triangoli: questo ne ha ${n}. Non le carico.`)
+    this.esploso.svuota(); if (this.conEsploso && this.zone.some((z) => z.corpo)) this.accesi = new Set()
     this.strati.nuovoModello(); this.strati.scelta(null, null); this.disegnaZone(); this.nascondi(); this.pannello(); this.suCorpi()
   }
 
@@ -246,7 +255,16 @@ export class PannelloColore {
   }
 
   private conferma () {
-    const c = this.corpo; if (!c) return
+    const c = this.corpo
+    if (!c) {
+      // senza filtro di zona: si conferma (o si riapre) la divisione di tutto il modello, cioè di ogni zona che ha pezzi
+      const tutte = this.corpi().filter((x) => x.pezzi).map((x) => x.nome); if (!tutte.length) return
+      const giaTutte = tutte.every((x) => this.confermate.has(x))
+      for (const x of tutte) { if (giaTutte) this.confermate.delete(x); else this.confermate.add(x) }
+      this.salvaPresto(); this.pannello(); this.suCorpi()
+      if (!giaTutte) { this.avvisa('Divisione di tutto il modello confermata.', true); this.suDivisa() }
+      return
+    }
     if (this.confermate.has(c)) this.confermate.delete(c); else this.confermate.add(c)
     this.salvaPresto(); this.pannello(); this.suCorpi()
     if (this.confermate.has(c)) this.avvisa(`Divisione di «${nomeCorpo(c)}» confermata.`, true)
@@ -305,7 +323,7 @@ export class PannelloColore {
     this.passi.push(passo); this.ridisegnaScelta(); this.pannello()
   }
 
-  esci () { this.attivo = false; this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
+  esci () { this.attivo = false; this.esploso.spegni(); this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
 
   private pennella (p: [number, number, number]) {
     const s = this.sup!
@@ -465,6 +483,15 @@ export class PannelloColore {
   }
 
   private disegnaZone () {
+    const pezzi = this.zone.filter((z) => z.corpo && !z.nascosta && (!this.corpo || z.corpo === this.corpo))
+    if (this.attivo && this.conEsploso && pezzi.length) {
+      if (!this.accesi) this.accesi = new Set()   // nell'esploso i clic accendono sempre (Componi sempre acceso)
+      const gruppoDi = new Map<string, string>(); for (const g of this.insiemiVivi()) for (const p of g.pezzi) gruppoDi.set(p, g.id)
+      this.esploso.mostra(pezzi.map((z) => ({ id: z.id, f: z.f, n: z.n })), gruppoDi, this.accesi ?? new Set())
+      // sopra l'esploso niente colori delle zone (starebbero al posto vero): ogni pezzo si vede con la sua texture
+      this.strati.zone([], true); this.strati.conEsploso = true; return
+    }
+    this.esploso.spegni(); this.strati.conEsploso = false
     if (this.accesi) {
       // COMPONI: i pezzi accesi coi loro colori, gli altri grigi; quelli già in un gruppo spariscono (nascondi)
       const inGruppo = this.inGruppo(), qui = this.zone.filter((z) => !inGruppo.has(z.id) && (!this.corpo || z.corpo === this.corpo))
@@ -537,8 +564,12 @@ export class PannelloColore {
     $('nomeCorpo').textContent = c ? `Zona: ${nomeCorpo(c)}` : 'Tutto il modello'
     $('contoCorpo').textContent = c ? `${qui.length} pezzi${this.confermate.has(c) ? ' · confermata' : ''}` : `${this.confermate.size} zone confermate su ${this.corpi().filter((x) => x.pezzi).length}`
     $('infoRevisione').textContent = !this.zone.some((z) => z.corpo) ? 'La scansione a pezzi di questo modello non c\'è ancora: puoi dividere a mano, zona per zona, scegliendola sul disegno.'
-      : c ? 'Guarda i pezzi sul modello. Dove sono sbagliati prendi i triangoli e premi ⤵ sul pezzo giusto. Poi conferma.' : 'Scegli una zona sul disegno a sinistra: il modello mostra solo i suoi pezzi.'
-    const bc = $('bConferma') as HTMLButtonElement; bc.disabled = !c; bc.textContent = c && this.confermate.has(c) ? '↺ Riapri la divisione' : '✓ Conferma la divisione'
+      : this.conEsploso ? 'Esploso: clic su un pezzo e torna al suo posto (un altro clic lo stacca). Accendi i pezzi di una cosa, dai un nome e «Fai gruppo». La zona sul disegno è solo un filtro.'
+        : c ? 'Guarda i pezzi sul modello. Dove sono sbagliati prendi i triangoli e premi ⤵ sul pezzo giusto. Poi conferma.' : 'Scegli una zona sul disegno a sinistra: il modello mostra solo i suoi pezzi.'
+    const conPezzi = this.corpi().filter((x) => x.pezzi), tutteOk = conPezzi.length > 0 && conPezzi.every((x) => this.confermate.has(x.nome))
+    const bc = $('bConferma') as HTMLButtonElement; bc.disabled = c ? false : !conPezzi.length
+    bc.textContent = (c ? this.confermate.has(c) : tutteOk) ? '↺ Riapri la divisione' : c ? '✓ Conferma la divisione' : '✓ Conferma tutta la divisione'
+    $('bEsploso').classList.toggle('forte', this.conEsploso); ($('bEsploso') as HTMLButtonElement).hidden = !this.zone.some((z) => z.corpo); $('rigaEsploso').hidden = !this.conEsploso || !this.zone.some((z) => z.corpo)
     $('bTuttoModello').hidden = !c
     $('bLivelli').hidden = !!c || !this.confermate.size
     $('bComponi').classList.toggle('forte', !!this.accesi); $('rigaGruppo').hidden = !this.accesi

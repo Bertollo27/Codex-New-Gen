@@ -54,6 +54,8 @@ export class Vista3d {
   private maniglia = new THREE.Object3D()
   private sfere = new Map<THREE.Object3D, string>()
   private scelto: string | null = null
+  /** chi disegna il modello in un altro modo (l'esploso dei pezzi) risponde lui al puntamento */
+  colpoAltro: ((ray: THREE.Raycaster) => Colpo | null) | null = null
   /** i triangoli del modello in coordinate del file, per le sezioni */
   triangoli: Float32Array = new Float32Array(0)
   /** chi ascolta: un punto scelto col clic, la maniglia che si muove e che si ferma */
@@ -144,6 +146,7 @@ export class Vista3d {
     if (!this.modello) return null
     const r = this.tela.getBoundingClientRect(), ray = new THREE.Raycaster()
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera)
+    if (this.colpoAltro) return this.colpoAltro(ray)
     ;(ray as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true
     const h = ray.intersectObjects(this.maglie.map((x) => x.me), false)[0]
     if (!h || h.faceIndex == null || !h.face) return null
