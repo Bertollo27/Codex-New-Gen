@@ -16,10 +16,10 @@ meno cose a schermo e più chiarezza grafica». Quindi: scena a tutto schermo, s
   Senza pannello mostra solo il lusso.
 - Il cursore genera quando lo si lascia; «🎲 Nuovo seme» (o il tasto R) rigenera con un altro seme.
 - Mentre il motore lavora resta la scena di prima: ogni pezzo nuovo prende il posto del suo appena arriva (prima la
-  stanza, poi tavolo e sedie). Un cambio a metà ferma la generazione vecchia.
+  stanza, poi tavolo e sedie). Un cambio a metà ferma la generazione vecchia. Il motore gira sempre in modalità banco (`MOTORE_BANCO=1`: un glb per pezzo, niente .blend né montaggio finale) con la sua cache in `<dati>/cache-motore`, così un cambio di lusso non rifà i muri. In basso: pezzi già pronti e secondi passati. Se il motore si ferma, un avviso fisso dice dove e perché (registro intero in `errore.txt` nella cartella della generazione) e torna intera la scena di prima.
 - Ogni scena fatta resta su disco (`<dati>/scene/<ricetta>/seme-N/lusso-LLLL/`): tornare a un lusso già visto è
-  immediato. Con un lusso nuovo la stanza dello stesso seme si riusa (la stanza non dipende dal lusso) e il motore
-  rigenera solo i mobili.
+  immediato. Con un lusso nuovo il motore rifà tutto (la stanza costa ~5 s e le sedie si mettono secondo le misure del
+  tavolo, che cambiano col lusso); i pezzi arrivano man mano, le sedie in parallelo (l'ordine è il campo `n`).
 - Camera: trascina per girare, barra dello zoom a destra con la rotella, WASD per spostarsi (base comune).
 
 ## Punto di contatto col motore (concordato col thread della libreria di regole, 24/12)
@@ -40,7 +40,7 @@ installato) più numpy e scipy: lo prepara `strumenti/prepara-motore.ps1 -Repo <
 
 ## Tempi (container a 4 core, 24/12)
 
-Angolo intero senza foto ~25 s (stanza ~17 s, tavolo ~4 s, sedia ~5 s l'una); cambio del lusso = solo i mobili.
+Col motore in prova (PR 352): angolo intero 35-90 s secondo il lusso (il trono è il pezzo più pesante), stanza ~5 s.
 Sul PC dipende dal processore. Le foto Cycles della libreria non servono al banco: il banco disegna i glb da sé.
 
 ## Prove

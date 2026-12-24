@@ -26,21 +26,12 @@ test('genera: pezzi in ordine, fine, fatto.json; la seconda volta si rimostra se
   assert.equal(f.tipo, 'fine')
   assert.deepEqual(n.filter((x) => x.tipo === 'pezzo').map((x) => x.tipo === 'pezzo' && x.nome), ['stanza', 'tavolo', 'sedia'])
   assert.equal(JSON.parse(readFileSync(join(codice, 'chiamate.txt'), 'utf8')).lusso, 0.2)
+  // sempre in modalità banco, con la cache del motore fra i dati del banco
+  assert.deepEqual(JSON.parse(readFileSync(join(codice, 'ambiente.json'), 'utf8')), { banco: '1', cache: join(ctx.dati, 'cache-motore') })
   const n2: R.Notizia[] = []
   R.generaScena(ctx, 'angolo', (x) => n2.push(x))
   const f2 = await aspettaFine(n2)
   assert.ok(f2.tipo === 'fine' && f2.giaFatta); assert.equal(chiamate(codice), 1)
-})
-
-test('lusso nuovo: la stanza dello stesso seme si riusa, i mobili no', async () => {
-  const { motore } = motoreFinto(); const ctx = contesto(motore)
-  R.cambia(ctx, 'angolo', { seme: 5, lusso: 0.5 }); const n: R.Notizia[] = []
-  R.generaScena(ctx, 'angolo', (x) => n.push(x)); await aspettaFine(n)
-  const s = R.cambia(ctx, 'angolo', { lusso: 1 }); const n2: R.Notizia[] = []
-  R.generaScena(ctx, 'angolo', (x) => n2.push(x)); await aspettaFine(n2)
-  const stanza = n2.find((x) => x.tipo === 'pezzo' && x.nome === 'stanza')
-  assert.ok(stanza && stanza.tipo === 'pezzo'); assert.equal(readFileSync(stanza.glb, 'utf8'), 'glb stanza lusso 0.5')
-  assert.equal(s.ricetta.seme, 5)
 })
 
 test('seme «nuovo» cambia il seme; un cambio durante la generazione ferma la vecchia', async () => {
@@ -72,4 +63,11 @@ test('motore mancante: errore SC-0003 come notizia; glb fuori dalla cartella rif
   R.generaScena(ctx, 'angolo', (x) => n.push(x))
   assert.equal(n[0]?.tipo, 'errore'); assert.match(n[0]?.tipo === 'errore' ? n[0].messaggio : '', /Motore non trovato/)
   assert.throws(() => R.leggiGlb(ctx, '/etc/passwd.glb'), (e: Error & { codice?: string }) => e.codice === 'SC-0004')
+})
+
+test('messaggio quando il motore si ferma: dove, perché in una riga, file dei dettagli', () => {
+  const coda = 'Traceback (most recent call last):\n  File "stanza.py", line 40, in <module>\nFileNotFoundError: [Errno 2] No such file: dati-studi/ambienti/E2231.json\nAltro rumore'
+  const m = R.messaggioErrore({ codice: 1, coda }, [], '/x/errore.txt')
+  assert.match(m, /^Il motore si è fermato prima del primo pezzo \(codice 1\)\.\nFileNotFoundError: .*E2231\.json\nDettagli: \/x\/errore\.txt$/)
+  assert.match(R.messaggioErrore({ codice: 2, coda: 'boh' }, ['stanza', 'sedia', 'sedia'], 'f'), /dopo stanza, sedia \(codice 2\)\.\nboh/)
 })

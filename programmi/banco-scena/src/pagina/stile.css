@@ -23,4 +23,6 @@ button:hover { background: #6d4823; }
 #seme { color: #8d8a82; font-size: 12px; font-variant-numeric: tabular-nums; }
 #attesa { position: fixed; top: 12px; right: 60px; padding: 4px 10px; border-radius: 6px; background: #23262c; }
 #avviso { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); max-width: 70vw; white-space: pre-wrap; padding: 8px 14px; border-radius: 8px; background: #5c2328; border: 1px solid #b23a48; z-index: 9; }
+#avviso.fisso { cursor: pointer; }
+#avviso.fisso::after { content: '  ✕'; opacity: .7; }
 #avviso.buono { background: #23452f; border-color: #3f9d6a; }

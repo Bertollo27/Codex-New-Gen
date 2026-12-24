@@ -16,6 +16,7 @@ import { mkdirSync, writeFileSync, existsSync, appendFileSync } from 'node:fs'
 import { join } from 'node:path'
 const [r, out] = process.argv.slice(2); const R = JSON.parse(r)
 appendFileSync(join(${JSON.stringify(codice)}, 'chiamate.txt'), r + '\\n')
+writeFileSync(join(${JSON.stringify(codice)}, 'ambiente.json'), JSON.stringify({ banco: process.env.MOTORE_BANCO, cache: process.env.MOTORE_CACHE }))
 console.log('Blender 5.3 (registro qualunque)')
 if (${JSON.stringify(comportamento)} === 'rotto') { console.error('Traceback: niente bpy'); process.exit(3) }
 if (${JSON.stringify(comportamento)} === 'muto') process.exit(0)

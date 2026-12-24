@@ -1,7 +1,7 @@
 // LA REGIA DELLE SCENE: ogni scheda ha la sua scena (ricetta, seme, cursori) salvata su disco, e al più una
 // generazione in corso. Un cambio mentre si genera ferma la generazione vecchia e parte la nuova; una scena già fatta
 // (fatto.json nella sua cartella) si rimostra subito senza chiamare il motore.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { leggiJson, scriviJson } from '../../../comune/src/disco.ts'
 import { ErroreComune } from './errori.ts'
@@ -83,7 +83,7 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
         if (i >= 0) pezzi[i] = p; else pezzi.push(p)
         avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p })
       } else json = e.json
-    })
+    }, join(ctx.dati, 'cache-motore'))
   } catch (x) {
     avvisa({ tipo: 'errore', chiave, ricetta: r, messaggio: (x as Error).message }); return
   }
@@ -95,13 +95,22 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
     if (l.fermato) return
     const secondi = Math.round((Date.now() - t0) / 100) / 10
     if (!esito.ok || !pezzi.length) {
-      const coda = esito.coda.split('\n').slice(-6).join('\n')
-      avvisa({ tipo: 'errore', chiave, ricetta: r, messaggio: `Il motore si è fermato (codice ${esito.codice ?? '—'}). ${coda}`.trim() }); return
+      try { writeFileSync(join(cartella, 'errore.txt'), esito.coda + '\n') } catch { /* la cartella può mancare se il motore non è partito */ }
+      avvisa({ tipo: 'errore', chiave, ricetta: r, messaggio: messaggioErrore(esito, pezzi.map((p) => p.nome), join(cartella, 'errore.txt')) }); return
     }
     const f: Fatto = { formato: 'scena-banco/1', ricetta: r, pezzi, ...(json ? { json } : {}), secondi, quando: ctx.adesso?.() ?? new Date().toISOString() }
     scriviJson(join(cartella, 'fatto.json'), f)
     avvisa({ tipo: 'fine', chiave, ricetta: r, pezzi: pezzi.length, secondi, giaFatta: false })
   })
+}
+
+/** L'avviso per il master quando il motore si ferma: dove (dopo quali pezzi), il perché in una riga, il file col resto. */
+export function messaggioErrore (esito: { codice: number | null; coda: string }, fatti: string[], file: string): string {
+  const righe = esito.coda.split('\n').map((x) => x.trim()).filter(Boolean)
+  // la riga del perché: l'ultima che sembra un errore Python (XxxError: …), altrimenti l'ultima
+  const perche = [...righe].reverse().find((x) => /^[A-Za-z_.]*(Error|Exception)\b|^Non parte:/.test(x)) ?? righe.at(-1) ?? ''
+  const dove = fatti.length ? `dopo ${[...new Set(fatti)].join(', ')}` : 'prima del primo pezzo'
+  return [`Il motore si è fermato ${dove}${esito.codice != null ? ` (codice ${esito.codice})` : ''}.`, perche, `Dettagli: ${file}`].filter(Boolean).join('\n')
 }
 
 export function fermaTutto () { for (const l of inCorso.values()) ferma(l); inCorso.clear() }
