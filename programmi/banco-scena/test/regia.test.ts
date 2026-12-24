@@ -105,3 +105,15 @@ test('anteprima all\'apertura: la scena allegata la prima volta, poi la più rec
   assert.equal(R.anteprima(ctx, 'angolo', (x) => n2.push(x)), true)
   assert.ok(n2.some((x) => x.tipo === 'pezzo' && x.glb.includes('seme-11')))
 })
+
+test('cambi a raffica durante la generazione: mai due motori insieme, le richieste di mezzo rinunciano', async () => {
+  const { motore, codice } = motoreFinto('lento'); const ctx = contesto(motore)
+  R.cambia(ctx, 'angolo', { seme: 20, lusso: 0.1 })
+  const n: R.Notizia[] = []
+  R.generaScena(ctx, 'angolo', (x) => n.push(x))
+  await new Promise((ok) => setTimeout(ok, 400))
+  for (const lusso of [0.2, 0.3, 0.4]) { R.cambia(ctx, 'angolo', { lusso }); R.generaScena(ctx, 'angolo', (x) => n.push(x)) }
+  const f = await aspettaFine(n)
+  assert.equal(f.tipo, 'fine'); assert.equal(f.ricetta.lusso, 0.4)
+  assert.equal(chiamate(codice), 2, 'il primo motore e l\'ultimo: i due di mezzo non sono mai partiti')
+})

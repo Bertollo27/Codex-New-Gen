@@ -112,6 +112,8 @@ export function dentro (dati: string, file: string): boolean {
 
 export interface Lavoro {
   ricetta: Ricetta
+  /** ms dall'avvio alla prima riga del motore e al primo evento (quanto pesano Python e l'import di bpy) */
+  tempi: { primaRiga?: number; primoEvento?: number }
   cartella: string
   processo: ChildProcess
   fermato: boolean
@@ -124,15 +126,17 @@ export interface Lavoro {
 export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: Evento) => void, cache?: string): Lavoro {
   if (!existsSync(join(m.codice, m.script))) throw new ErroreComune(`Motore non trovato: manca ${join(m.codice, m.script)}`, 'SC-0003')
   mkdirSync(cartella, { recursive: true }); if (cache) mkdirSync(cache, { recursive: true })
-  const p = spawn(m.python, [m.script, JSON.stringify(perMotore(r)), cartella], { cwd: m.codice, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', MOTORE_BANCO: '1', ...(cache ? { MOTORE_CACHE: cache } : {}) } })
-  const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false }
+  const p = spawn(m.python, [m.script, JSON.stringify(perMotore(r)), cartella], { cwd: m.codice, windowsHide: true, detached: process.platform !== 'win32', env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', MOTORE_BANCO: '1', ...(cache ? { MOTORE_CACHE: cache } : {}) } })
+  const t0 = Date.now(), tempi: Lavoro['tempi'] = {}
+  const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false, tempi }
   let resto = '', coda: string[] = []
   const ricorda = (s: string) => { for (const x of s.split(/\r?\n/)) if (x.trim()) coda.push(x.slice(0, 400)); if (coda.length > 30) coda = coda.slice(-30) }
   p.stdout.setEncoding('utf8'); p.stderr.setEncoding('utf8')
   p.stdout.on('data', (s: string) => {
+    tempi.primaRiga ??= Date.now() - t0
     resto += s
     const righe = resto.split(/\r?\n/); resto = righe.pop() ?? ''
-    for (const riga of righe) { const e = leggiRiga(riga); if (e) suEvento(e); else ricorda(riga) }
+    for (const riga of righe) { const e = leggiRiga(riga); if (e) { tempi.primoEvento ??= Date.now() - t0; suEvento(e) } else ricorda(riga) }
   })
   p.stderr.on('data', (s: string) => ricorda(s))
   l.finito = new Promise((ok) => {
@@ -149,6 +153,10 @@ export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: E
 export function ferma (l: Lavoro) {
   if (l.fermato || l.processo.exitCode !== null) return
   l.fermato = true
-  if (process.platform === 'win32' && l.processo.pid) spawn('taskkill', ['/pid', String(l.processo.pid), '/t', '/f'], { windowsHide: true })
+  // con un gestore d'errore: senza, un taskkill che non parte farebbe chiudere tutto il programma
+  if (process.platform === 'win32' && l.processo.pid) spawn('taskkill', ['/pid', String(l.processo.pid), '/t', '/f'], { windowsHide: true }).on('error', () => { try { l.processo.kill() } catch { /* già chiuso */ } })
+  // altrove il motore ha un gruppo suo (detached): si ferma il gruppo intero, perché catena.py lancia stanza.py e i
+  // pezzi come processi figli, che col solo kill del padre resterebbero a girare (provato il 24/12)
+  else if (l.processo.pid) { try { process.kill(-l.processo.pid, 'SIGTERM') } catch { l.processo.kill() } }
   else l.processo.kill()
 }
