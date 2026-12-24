@@ -1,0 +1,80 @@
+{
+ "formato": "pannello/1",
+ "titolo": "Comandi del banco della scena",
+ "descrizione": "Cursori che il banco mostra (formato del banco della scena, programmi/banco-scena). L'id è il campo della ricetta: lusso, oppure usura/eta/asimmetria dentro «cursori».",
+ "cursori": [
+  {
+   "id": "lusso",
+   "titolo": "Lusso",
+   "min": 0,
+   "max": 1,
+   "passo": 0.01,
+   "predefinito": 0.5,
+   "descrizione": "dal misero al re: cambia tipo di seduta, legno, tessuti e parti (braccioli, cuscini, imbottiture, tovaglia, dorature). A parità di seme la stessa stanza si arricchisce.",
+   "etichette": [
+    {
+     "fino": 0.06,
+     "testo": "misero"
+    },
+    {
+     "fino": 0.18,
+     "testo": "contadino"
+    },
+    {
+     "fino": 0.32,
+     "testo": "artigiano"
+    },
+    {
+     "fino": 0.47,
+     "testo": "borghese"
+    },
+    {
+     "fino": 0.62,
+     "testo": "patrizio"
+    },
+    {
+     "fino": 0.77,
+     "testo": "nobile"
+    },
+    {
+     "fino": 0.92,
+     "testo": "principe"
+    },
+    {
+     "fino": 1.0,
+     "testo": "re"
+    }
+   ]
+  },
+  {
+   "id": "usura",
+   "gruppo": "altro",
+   "titolo": "Usura",
+   "min": 0,
+   "max": 2,
+   "passo": 0.05,
+   "predefinito": 1,
+   "descrizione": "quanto i segni d'uso sono marcati"
+  },
+  {
+   "id": "eta",
+   "gruppo": "altro",
+   "titolo": "Età",
+   "min": 0,
+   "max": 2,
+   "passo": 0.05,
+   "predefinito": 1,
+   "descrizione": "il legno si scurisce e si spegne"
+  },
+  {
+   "id": "asimmetria",
+   "gruppo": "altro",
+   "titolo": "Asimmetria",
+   "min": 0,
+   "max": 2,
+   "passo": 0.05,
+   "predefinito": 1,
+   "descrizione": "scostamenti di fattura"
+  }
+ ]
+}

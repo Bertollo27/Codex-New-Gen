@@ -1,0 +1,44 @@
+{
+ "formato": "materiale/1",
+ "id": "pietra.calcare-chiaro",
+ "gruppo": "materiale",
+ "famiglia": "pietra",
+ "titolo": "Calcare chiaro",
+ "peso": 0.15,
+ "descrizione": "chiaro, quasi bianco-crema",
+ "tinte": [
+  [
+   0.66,
+   0.63,
+   0.56
+  ],
+  [
+   0.62,
+   0.59,
+   0.53
+  ],
+  [
+   0.69,
+   0.65,
+   0.57
+  ],
+  [
+   0.6,
+   0.58,
+   0.52
+  ],
+  [
+   0.64,
+   0.6,
+   0.52
+  ]
+ ],
+ "malta": [
+  0.68,
+  0.65,
+  0.58
+ ],
+ "grana": 0.05,
+ "chiazze": 0.08,
+ "fonte": "colori indicativi a occhio, non misurati; da misurare sulle tavole dello studio usura (usura/tavola-pietra-1.jpg)"
+}

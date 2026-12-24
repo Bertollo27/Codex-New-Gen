@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "traverse.nessuna",
+ "gruppo": "traverse",
+ "titolo": "Nessuna",
+ "peso": 0.2,
+ "descrizione": "solo il telaio sotto il sedile",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.8,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

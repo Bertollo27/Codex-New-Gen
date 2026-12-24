@@ -1,0 +1,31 @@
+{
+ "formato": "materiale/1",
+ "id": "tessuto.velluto-verde",
+ "gruppo": "tessuto",
+ "famiglia": "tessuto",
+ "titolo": "Velluto verde",
+ "lusso": 0.8,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "descrizione": "velluto tinto, lucido sui rilievi",
+ "colori": {
+  "base": [
+   0.16,
+   0.3,
+   0.2
+  ],
+  "scuro": [
+   0.07,
+   0.14,
+   0.09
+  ],
+  "chiaro": [
+   0.3,
+   0.48,
+   0.34
+  ]
+ },
+ "disegno": "liscio",
+ "passo": 0.04,
+ "lucido": 0.7,
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+}

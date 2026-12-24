@@ -1,0 +1,44 @@
+{
+ "formato": "materiale/1",
+ "id": "pietra.granito",
+ "gruppo": "materiale",
+ "famiglia": "pietra",
+ "titolo": "Granito grigio",
+ "peso": 0.25,
+ "descrizione": "grigio freddo, grana più marcata",
+ "tinte": [
+  [
+   0.48,
+   0.48,
+   0.47
+  ],
+  [
+   0.44,
+   0.44,
+   0.44
+  ],
+  [
+   0.52,
+   0.51,
+   0.49
+  ],
+  [
+   0.4,
+   0.41,
+   0.41
+  ],
+  [
+   0.46,
+   0.45,
+   0.43
+  ]
+ ],
+ "malta": [
+  0.6,
+  0.58,
+  0.54
+ ],
+ "grana": 0.1,
+ "chiazze": 0.1,
+ "fonte": "colori indicativi a occhio, non misurati; da misurare sulle tavole dello studio usura (usura/tavola-pietra-1.jpg)"
+}

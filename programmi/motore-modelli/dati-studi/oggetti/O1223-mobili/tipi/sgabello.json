@@ -1,0 +1,54 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sgabello",
+ "gruppo": "tipo",
+ "titolo": "Sgabello a gambe piantate",
+ "lusso": 0.12,
+ "gradino": "contadino",
+ "descrizione": "piano d'asse spesso con tre (o quattro) gambe piantate in fori e bloccate a cuneo; tre gambe stanno ferme sul pavimento irregolare",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.42,
+   "unita": "m",
+   "fonte": "canonico (V&A, «Where to put your lowly medieval bottom»); misura d'uso"
+  },
+  "gambe": {
+   "scelta": [
+    3,
+    4
+   ],
+   "pesi": [
+    0.7,
+    0.3
+   ],
+   "fonte": "V&A: tre gambe più stabili su pavimento irregolare"
+  }
+ },
+ "parti": {
+  "aggiungi": [],
+  "togli": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "fianchi",
+   "intarsi"
+  ]
+ },
+ "epoca": "medievale",
+ "sotto_fonte": "canonico",
+ "lettura": "stecche aperte e divaricate, piano spesso e irregolare",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "V&A blog «Where to put your lowly medieval bottom»; miniature di febbraio (accanto al fuoco)",
+ "peso": 1.0
+}

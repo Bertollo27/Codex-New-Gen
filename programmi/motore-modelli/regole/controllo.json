@@ -1,0 +1,3 @@
+{"formato": "controllo/1", "titolo": "Soglie del controllo dei modelli (anello «controllo»)",
+ "tocco_m": {"valore": 0.0035, "fonte": "di poco sopra la griglia di rifusione più grossa (2,8-3 mm): sotto questa distanza due superfici si toccano o si incastrano"},
+ "staccate": {"valore": "avvisa", "fonte": "il master non è mai bloccato: il controllo scrive l'esito nel registro e lo stampa"}}

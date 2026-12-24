@@ -1,0 +1,37 @@
+{
+ "formato": "materiale/1",
+ "id": "legno.castagno",
+ "gruppo": "materiale",
+ "famiglia": "legno",
+ "titolo": "Castagno",
+ "peso": 0.25,
+ "descrizione": "bruno medio, vene evidenti (come l'angolo approvato)",
+ "colori": {
+  "base": [
+   0.52,
+   0.36,
+   0.22
+  ],
+  "vena": [
+   0.35,
+   0.22,
+   0.12
+  ],
+  "chiaro": [
+   0.62,
+   0.46,
+   0.3
+  ]
+ },
+ "passo_anelli": 0.005,
+ "contrasto_vena": 0.6,
+ "nodi_per": 1.0,
+ "intarsio": [
+  0.86,
+  0.74,
+  0.55
+ ],
+ "fonte": "colori indicativi (sRGB) da campioni di legno noti, da misurare sulle tavole dello studio usura (usura/tavola-legno-1.jpg)",
+ "lusso": 0.25,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)"
+}

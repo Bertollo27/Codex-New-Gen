@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "livello.comune",
+ "gruppo": "livello",
+ "titolo": "Comune (artigiano)",
+ "peso": 0.45,
+ "descrizione": "mobile di casa o di bottega: la misura dei pezzi veri degli studi",
+ "fonte": "O1223 (5 sedie vere): nessuna correzione",
+ "si_applica": [
+  "sedia",
+  "tavolo"
+ ],
+ "per_pezzo": {},
+ "lusso": 0.25,
+ "fonte_lusso": "scala del lusso a 8 gradini (thread oggetti reali, ricerca-reale/oggetti/O1223-mobili/tipi/scala-lusso.md), sulle tappe di Nico"
+}

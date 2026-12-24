@@ -1,0 +1,57 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.poltrona",
+ "gruppo": "tipo",
+ "titolo": "Poltrona",
+ "lusso": 0.65,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "sedia larga con braccioli e cuscino sul sedile",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.02,
+    1.2
+   ],
+   "moda": 1.1,
+   "fonte": "Met armchair (11 poltrone, H 111 cm ± 14%): campo centrale"
+  },
+  "W_su_H": {
+   "campo": [
+    0.52,
+    0.64
+   ],
+   "moda": 0.56,
+   "fonte": "Met armchair: W/H 0,559"
+  },
+  "D_su_H": {
+   "campo": [
+    0.44,
+    0.56
+   ],
+   "moda": 0.47,
+   "fonte": "Met armchair"
+  }
+ },
+ "scelte": {},
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "cuscino"
+  ],
+  "togli": [
+   "imbottitura",
+   "fianchi"
+  ]
+ },
+ "preferenze": {
+  "gambe": {
+   "gambe.tornite": 1.0
+  }
+ },
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+}

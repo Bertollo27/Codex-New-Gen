@@ -1,0 +1,44 @@
+{
+ "formato": "materiale/1",
+ "id": "pietra.calcare-arenaria",
+ "gruppo": "materiale",
+ "famiglia": "pietra",
+ "titolo": "Calcare e arenaria grigio-bruni",
+ "peso": 0.5,
+ "descrizione": "la pietra dell'angolo approvato: conci grigio-bruni, malta chiara",
+ "tinte": [
+  [
+   0.57,
+   0.52,
+   0.45
+  ],
+  [
+   0.53,
+   0.49,
+   0.43
+  ],
+  [
+   0.6,
+   0.54,
+   0.46
+  ],
+  [
+   0.51,
+   0.48,
+   0.44
+  ],
+  [
+   0.56,
+   0.5,
+   0.42
+  ]
+ ],
+ "malta": [
+  0.62,
+  0.58,
+  0.51
+ ],
+ "grana": 0.07,
+ "chiazze": 0.08,
+ "fonte": "tinte dell'angolo approvato (sedia-regole/angolo-v1); da misurare sulle tavole dello studio usura (usura/tavola-pietra-1.jpg)"
+}

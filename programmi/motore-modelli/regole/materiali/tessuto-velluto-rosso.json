@@ -1,0 +1,31 @@
+{
+ "formato": "materiale/1",
+ "id": "tessuto.velluto-rosso",
+ "gruppo": "tessuto",
+ "famiglia": "tessuto",
+ "titolo": "Velluto rosso",
+ "lusso": 1.0,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "descrizione": "velluto cremisi, il più caro",
+ "colori": {
+  "base": [
+   0.45,
+   0.08,
+   0.09
+  ],
+  "scuro": [
+   0.22,
+   0.03,
+   0.04
+  ],
+  "chiaro": [
+   0.66,
+   0.2,
+   0.2
+  ]
+ },
+ "disegno": "liscio",
+ "passo": 0.04,
+ "lucido": 0.8,
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+}

@@ -1,0 +1,51 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.panca",
+ "gruppo": "tipo",
+ "titolo": "Panca («form»)",
+ "lusso": 0.12,
+ "gradino": "contadino",
+ "descrizione": "asse lunga su due gambe a tavola o a cavalletto, senza schienale né braccioli; libera o fissata al muro; si usa con il tavolo a cavalletti",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.4,
+    0.5
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "misura d'uso (altezza di seduta)"
+  },
+  "lunga": {
+   "campo": [
+    1.5,
+    2.6
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "misura d'uso; le panche del Met con schienale sono lunghe 1,8-2,9 m"
+  }
+ },
+ "parti": {
+  "aggiungi": [],
+  "togli": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "intarsi"
+  ]
+ },
+ "epoca": "medievale",
+ "sotto_fonte": "canonico",
+ "lettura": "lunga e bassa, nessuna parte che sale",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "V&A blog (panca 263-1908, Inghilterra 1500-1550); Ultima Cena nei Libri d'Ore tedeschi 1475-1499",
+ "peso": 1.0
+}

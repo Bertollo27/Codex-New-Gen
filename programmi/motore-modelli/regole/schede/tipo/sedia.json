@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia",
+ "gruppo": "tipo",
+ "titolo": "Sedia",
+ "lusso": 0.3,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "sedia con schienale, la struttura minima della macrocategoria",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {},
+ "scelte": {},
+ "parti": {},
+ "preferenze": {},
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+}

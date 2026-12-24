@@ -1,0 +1,23 @@
+# Anello «modello»: salva il modello (.blend, .glb leggero) e il registro .json con tutto ciò che la catena ha deciso.
+import json, os
+import numpy as np
+
+def esegui(S):
+    import bpy, legno
+    os.makedirs(S.out, exist_ok=True)
+    pezzi = legno.pezzi; nome = S.pezzo
+    tri = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in pezzi)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(S.out, f"{nome}.blend"))
+    for o in pezzi:                                    # glb leggero per il banco: decimazione al 22%
+        d = o.modifiers.new("dec", "DECIMATE"); d.ratio = 0.22
+    bpy.ops.export_scene.gltf(filepath=os.path.join(S.out, f"{nome}.glb"), export_format="GLB", export_apply=True,
+                              export_vertex_color="ACTIVE", export_all_vertex_colors=False)
+    for o in pezzi: o.modifiers.clear()
+    xs = np.concatenate([legno.leggi(o)[0] for o in pezzi]); ing = (xs.max(0) - xs.min(0)).round(3).tolist()
+    S.registro_catena["anelli"] = S.tempi
+    j = {"pezzo": nome, "seme": S.seme, "ricetta": S.ricetta, "ingombro_m": ing,
+         "W/H": round(ing[0] / ing[2], 3), "D/H": round(ing[1] / ing[2], 3), "triangoli_pieni": tri, "pezzi": len(pezzi),
+         "spigoli_vivi_frazione": legno.REG_SPIGOLI, "difetti": legno.DIFETTI, "misure": S.ns.get("M"), "regole": S.R.registro,
+         "passaggio": S.ns.get("LATO_P"), "controllo": getattr(S, "controllo", None), "catena": S.registro_catena}
+    json.dump(j, open(os.path.join(S.out, f"{nome}.json"), "w"), indent=1, ensure_ascii=False, default=str)
+    print("FATTO", nome, ing, tri, len(pezzi), "controllo:", (getattr(S, "controllo", None) or {}).get("esito"))

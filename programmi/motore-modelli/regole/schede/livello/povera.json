@@ -1,0 +1,100 @@
+{
+ "formato": "scheda/1",
+ "id": "livello.povera",
+ "gruppo": "livello",
+ "titolo": "Povera (contadino)",
+ "peso": 0.35,
+ "descrizione": "mobile da contadino o da osteria: legno locale, pezzi grossi e squadrati, niente intagli",
+ "preferenze": {
+  "materiale": {
+   "legno.abete": 1.5,
+   "legno.castagno": 1.2,
+   "legno.noce": -0.3,
+   "legno.ciliegio": -0.3
+  },
+  "gambe": {
+   "gambe.squadrate": 2.0,
+   "gambe.a-sciabola": -0.3
+  },
+  "schienale": {
+   "schienale.a-scala": 1.0,
+   "schienale.tavola-intagliata": 0.5,
+   "schienale.stecca-centrale": -0.3
+  },
+  "cresta": {
+   "cresta.dritta": 1.5,
+   "cresta.a-orecchie": -0.25
+  }
+ },
+ "cursori_per": {
+  "asimmetria": 1.4
+ },
+ "fonte": "contesto sociale (Nico 24/12: ogni livello si porta dietro le sue regole)",
+ "si_applica": [
+  "sedia",
+  "tavolo"
+ ],
+ "per_pezzo": {
+  "sedia": {
+   "campi": {
+    "alta": {
+     "campo": [
+      0.84,
+      0.95
+     ],
+     "moda": 0.89,
+     "fonte": "misura d'uso"
+    },
+    "sedile_z": {
+     "campo": [
+      0.42,
+      0.46
+     ],
+     "moda": 0.44,
+     "fonte": "misura d'uso"
+    },
+    "gamba_lato": {
+     "per": 1.08,
+     "fonte": "pezzi più grossi: misura d'uso"
+    }
+   },
+   "scelte": {
+    "intaglio": {
+     "solo": [
+      "nessuno"
+     ]
+    },
+    "assi_sedile": {
+     "conteggi": {
+      "2": 1.0
+     }
+    }
+   }
+  },
+  "tavolo": {
+   "campi": {
+    "lungo": {
+     "campo": [
+      0.9,
+      1.4
+     ],
+     "moda": 1.1,
+     "fonte": "misura d'uso"
+    },
+    "gamba": {
+     "per": 1.1,
+     "fonte": "misura d'uso"
+    }
+   },
+   "scelte": {
+    "assi_piano": {
+     "conteggi": {
+      "2": 0.5
+     }
+    }
+   }
+  }
+ },
+ "lusso": 0.12,
+ "fonte_lusso": "scala del lusso a 8 gradini (thread oggetti reali, ricerca-reale/oggetti/O1223-mobili/tipi/scala-lusso.md), sulle tappe di Nico"
+}

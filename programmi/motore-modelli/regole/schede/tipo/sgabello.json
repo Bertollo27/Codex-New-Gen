@@ -1,0 +1,62 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sgabello",
+ "gruppo": "tipo",
+ "titolo": "Sgabello",
+ "lusso": 0.0,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "seduta da lavoro e da osteria: sedile piccolo su quattro gambe, senza schienale",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "sedile_z": {
+   "campo": [
+    0.42,
+    0.62
+   ],
+   "moda": 0.46,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "largo_sedile": {
+   "campo": [
+    0.3,
+    0.4
+   ],
+   "moda": 0.34,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "profondo_sedile": {
+   "campo": [
+    0.28,
+    0.36
+   ],
+   "moda": 0.31,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  }
+ },
+ "scelte": {
+  "assi_sedile": {
+   "solo": [
+    2
+   ]
+  }
+ },
+ "parti": {
+  "togli": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "fianchi"
+  ]
+ },
+ "preferenze": {
+  "traverse": {
+   "traverse.a-scatola": 1.0,
+   "traverse.nessuna": -1.0
+  }
+ },
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+}

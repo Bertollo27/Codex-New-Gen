@@ -1,0 +1,31 @@
+{
+ "formato": "materiale/1",
+ "id": "tessuto.lino-a-quadri",
+ "gruppo": "tessuto",
+ "famiglia": "tessuto",
+ "titolo": "Lino a quadri",
+ "lusso": 0.4,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "descrizione": "lino chiaro a quadri tinti",
+ "colori": {
+  "base": [
+   0.82,
+   0.79,
+   0.72
+  ],
+  "scuro": [
+   0.36,
+   0.4,
+   0.55
+  ],
+  "chiaro": [
+   0.92,
+   0.9,
+   0.85
+  ]
+ },
+ "disegno": "quadri",
+ "passo": 0.05,
+ "lucido": 0.0,
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+}

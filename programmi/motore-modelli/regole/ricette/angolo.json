@@ -1,0 +1,9 @@
+{"formato": "ricetta/1", "id": "angolo", "titolo": "Angolo di stanza",
+ "descrizione": "stanza in pietra con pavimento in assi, un tavolo e le sue sedute. Il lusso (0-1) vale per tutta la scena: a parità di seme la stessa stanza si arricchisce. Le sedute ereditano dal tavolo livello, legno, tessuto e stato, ma ognuna sceglie il suo tipo (sgabello, panca, sedia, poltrona…).",
+ "seme": 3, "lusso": 0.5,
+ "eredita": ["stato", "livello", "materiale", "tessuto"],
+ "figli": [
+  {"guscio": true, "script": "stanza.py"},
+  {"pezzo": "tavolo", "disposizione": "dalla_stanza"},
+  {"pezzo": "sedia", "disposizione": "dalla_stanza"}
+ ]}

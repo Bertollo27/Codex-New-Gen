@@ -1,0 +1,64 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sgabello-a-tavole",
+ "gruppo": "tipo",
+ "titolo": "Sgabello a tavole",
+ "lusso": 0.25,
+ "gradino": "artigiano",
+ "descrizione": "tavole dritte incastrate e spinate: due fianchi pieni con piedi ad arco, grembiule sotto il piano; fianchi talvolta dipinti o intagliati",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.478,
+    0.574
+   ],
+   "moda": 0.535,
+   "fonte": "misurato: Met, sgabelli 1450-1640 (n=7; id 191506, 201891, 203700, 205554, 205555, 471301, 471302), n misura=7",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.84,
+    1.12
+   ],
+   "moda": 0.96,
+   "fonte": "misurato: Met, sgabelli 1450-1640 (n=7; id 191506, 201891, 203700, 205554, 205555, 471301, 471302), n misura=7"
+  },
+  "D_su_H": {
+   "campo": [
+    0.46,
+    0.62
+   ],
+   "moda": 0.5,
+   "fonte": "misurato: Met, sgabelli 1450-1640 (n=7; id 191506, 201891, 203700, 205554, 205555, 471301, 471302), n misura=7"
+  },
+  "fianchi_pieni": {
+   "scelta": [
+    true
+   ],
+   "fonte": "V&A W.95-1921"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "fianchi"
+  ],
+  "togli": [
+   "schienale",
+   "braccioli",
+   "imbottitura"
+  ]
+ },
+ "epoca": "medievale (1450-1640)",
+ "sotto_fonte": "misurato",
+ "lettura": "volume chiuso a cassetta, piedi ad arco",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met (sgabelli francesi e fiamminghi XV sec., inglesi 1600-1640); V&A W.95-1921 (1480-1520)",
+ "peso": 1.0
+}

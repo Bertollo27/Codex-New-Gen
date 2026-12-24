@@ -1,0 +1,60 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sgabello-con-schienale",
+ "gruppo": "tipo",
+ "titolo": "Sgabello con schienale (sgabello italiano)",
+ "lusso": 0.4,
+ "gradino": "borghese",
+ "descrizione": "sedia stretta da sala: sedile su due tavole sagomate (davanti e dietro) e schienale a tavola intagliata alto e stretto",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.05,
+    1.426
+   ],
+   "moda": 1.238,
+   "fonte": "misurato: Met, sgabelli italiani 1489-1600 (n=2; id 196580, 197161), n misura=2",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.29,
+    0.31
+   ],
+   "moda": 0.3,
+   "fonte": "misurato: Met, sgabelli italiani 1489-1600 (n=2; id 196580, 197161), n misura=2"
+  },
+  "D_su_H": {
+   "campo": [
+    0.3,
+    0.39
+   ],
+   "moda": 0.34,
+   "fonte": "misurato: Met, sgabelli italiani 1489-1600 (n=2; id 196580, 197161), n misura=2"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "fianchi",
+   "intarsi"
+  ],
+  "togli": [
+   "braccioli",
+   "imbottitura"
+  ]
+ },
+ "epoca": "tardo XV-XVI sec. (Italia)",
+ "sotto_fonte": "misurato",
+ "lettura": "sagoma stretta e verticale, schienale a tavola piena",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "intarsi": "tessere che si sollevano o mancano, fughe che si aprono, osso e avorio che ingialliscono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met (Chair, Sgabello, ca. 1489-91 e XVI sec.)",
+ "peso": 1.0
+}

@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "cresta.dritta",
+ "gruppo": "cresta",
+ "titolo": "Dritta",
+ "peso": 0.4,
+ "descrizione": "traverso alto dritto",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.2,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

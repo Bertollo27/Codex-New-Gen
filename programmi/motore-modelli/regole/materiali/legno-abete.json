@@ -1,0 +1,37 @@
+{
+ "formato": "materiale/1",
+ "id": "legno.abete",
+ "gruppo": "materiale",
+ "famiglia": "legno",
+ "titolo": "Abete",
+ "peso": 0.25,
+ "descrizione": "chiaro e giallastro, vene larghe e marcate, nodi frequenti",
+ "colori": {
+  "base": [
+   0.62,
+   0.47,
+   0.3
+  ],
+  "vena": [
+   0.45,
+   0.31,
+   0.17
+  ],
+  "chiaro": [
+   0.72,
+   0.58,
+   0.4
+  ]
+ },
+ "passo_anelli": 0.006,
+ "contrasto_vena": 0.65,
+ "nodi_per": 1.8,
+ "intarsio": [
+  0.86,
+  0.74,
+  0.55
+ ],
+ "fonte": "colori indicativi (sRGB) da campioni di legno noti, da misurare sulle tavole dello studio usura (usura/tavola-legno-1.jpg)",
+ "lusso": 0.05,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)"
+}

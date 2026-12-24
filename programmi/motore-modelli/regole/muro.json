@@ -1,0 +1,88 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "tratto di muro in pietra non a corsi, a sé (per la prova da 10 del villaggio)",
+ "nodi": [
+  "E2231 muro (studio ambienti)"
+ ],
+ "misure": {
+  "lungo": {
+   "campo": [
+    2.6,
+    4.0
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "misura d'uso: lunghezza del tratto mostrato, non una regola del muro"
+  },
+  "alto": {
+   "campo": [
+    2.2,
+    2.9
+   ],
+   "moda": 2.4,
+   "unita": "m",
+   "fonte": "misura d'uso: altezza assoluta dei muri non trovata nelle fonti lette (come stanza.json)"
+  },
+  "spessore": {
+   "campo": [
+    0.45,
+    0.65
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "misura d'uso: spessore non misurabile dalle scansioni (LIM-E2231-01)"
+  },
+  "concio_h": {
+   "campo": [
+    0.15,
+    0.32
+   ],
+   "moda": 0.23,
+   "unita": "m",
+   "fonte": "misura d'uso (scansioni E2231 senza scala assoluta)"
+  },
+  "concio_w_su_h": {
+   "campo": [
+    1.2,
+    2.4
+   ],
+   "moda": 1.7,
+   "fonte": "misura d'uso: conci più larghi che alti"
+  },
+  "giunto_su_h": {
+   "regola": "E2231-R02",
+   "quando": {
+    "corsi": "non a corsi"
+   },
+   "fonte": "ricerca-reale/ambienti/E2231-muro/dati/regole-E2231.json (stato dubbio)"
+  },
+  "rilievo_su_h": {
+   "regola": "E2231-R03",
+   "quando": {
+    "corsi": "non a corsi"
+   },
+   "fonte": "ricerca-reale/ambienti/E2231-muro/dati/regole-E2231.json (stato dubbio)"
+  }
+ },
+ "segni": {
+  "umido_piede": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.12,
+    0.4
+   ],
+   "unita": "m",
+   "dove": "piede del muro, fascia irregolare",
+   "motivo": "umido che risale dal suolo"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale"
+  ],
+  "materiale": "pietra",
+  "nota": "struttura minima nel codice; tipo di pietra in regole/materiali/pietra-*.json, stato in regole/schede/stato/"
+ }
+}

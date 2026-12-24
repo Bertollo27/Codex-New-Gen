@@ -1,0 +1,37 @@
+{
+ "formato": "materiale/1",
+ "id": "legno.noce",
+ "gruppo": "materiale",
+ "famiglia": "legno",
+ "titolo": "Noce",
+ "peso": 0.15,
+ "descrizione": "bruno scuro caldo, vene fini",
+ "colori": {
+  "base": [
+   0.36,
+   0.23,
+   0.14
+  ],
+  "vena": [
+   0.22,
+   0.13,
+   0.07
+  ],
+  "chiaro": [
+   0.46,
+   0.32,
+   0.2
+  ]
+ },
+ "passo_anelli": 0.0035,
+ "contrasto_vena": 0.45,
+ "nodi_per": 0.5,
+ "intarsio": [
+  0.86,
+  0.74,
+  0.55
+ ],
+ "fonte": "colori indicativi (sRGB) da campioni di legno noti, da misurare sulle tavole dello studio usura (usura/tavola-legno-1.jpg)",
+ "lusso": 0.85,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)"
+}

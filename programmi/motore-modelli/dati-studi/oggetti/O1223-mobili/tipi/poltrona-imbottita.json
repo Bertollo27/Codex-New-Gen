@@ -1,0 +1,62 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.poltrona-imbottita",
+ "gruppo": "tipo",
+ "titolo": "Poltrona imbottita",
+ "lusso": 0.7,
+ "gradino": "nobile",
+ "descrizione": "poltrona con sedile e schienale imbottiti e rivestiti (cuoio, arazzo, velluto) fissati con chiodi d'ottone, frange; braccioli intagliati, a volte dorata",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.107,
+    1.43
+   ],
+   "moda": 1.365,
+   "fonte": "misurato: Met, poltrone rivestite 1550-1650 (n=5; id 192755, 196742, 197332, 204773, 204774), n misura=5",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.46,
+    0.6
+   ],
+   "moda": 0.55,
+   "fonte": "misurato: Met, poltrone rivestite 1550-1650 (n=5; id 192755, 196742, 197332, 204773, 204774), n misura=3"
+  },
+  "D_su_H": {
+   "campo": [
+    0.37,
+    0.47
+   ],
+   "moda": 0.38,
+   "fonte": "misurato: Met, poltrone rivestite 1550-1650 (n=5; id 192755, 196742, 197332, 204773, 204774), n misura=3"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "imbottitura"
+  ],
+  "togli": [
+   "fianchi"
+  ]
+ },
+ "epoca": "1550-1650 (dopo il Medioevo)",
+ "sotto_fonte": "misurato",
+ "lettura": "volume morbido sul sedile e sullo schienale, file di chiodi lucidi, contrasto legno-stoffa",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "cuoio": "si scurisce e si screpola, si strappa lungo la fila dei chiodi, si affloscia al centro della seduta",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi",
+  "doratura": "si consuma prima su rilievi e spigoli e lascia vedere il bolo rosso, poi il legno; nelle cavità resta"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met armchair con cuoio o arazzo 1550-1650",
+ "peso": 1.0,
+ "altra_epoca": true
+}

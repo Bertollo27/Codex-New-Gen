@@ -1,0 +1,321 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "sedia con schienale e quattro gambe, legno, al chiuso",
+ "nodo": "O1223-mobili",
+ "nota": "Misure: campo = [min, max] con moda; si estrae da una triangolare. Segni: probabilità e intensità moltiplicate dal cursore indicato. «fonte» dice da dove viene il numero; «misura d'uso» = nessuno studio sul reale ancora, numero di mestiere da verificare.",
+ "misure": {
+  "alta": {
+   "campo": [
+    0.88,
+    1.02
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "zero O1223 (5 sedie vere, alta 95 cm); campo assoluto non misurato (LIM-O1223-03)"
+  },
+  "W_su_H": {
+   "campo": [
+    0.51,
+    0.76
+   ],
+   "moda": 0.6,
+   "fonte": "O1223 prova-cieca-sedia-1: W/H delle 5 sedie vere"
+  },
+  "D_su_H": {
+   "campo": [
+    0.5,
+    0.63
+   ],
+   "moda": 0.58,
+   "fonte": "O1223 prova-cieca-sedia-1: D/H delle 5 sedie vere"
+  },
+  "sedile_z": {
+   "campo": [
+    0.43,
+    0.48
+   ],
+   "moda": 0.455,
+   "unita": "m",
+   "fonte": "misura d'uso (studio mancante)"
+  },
+  "rastremazione_sedile": {
+   "campo": [
+    0.8,
+    0.92
+   ],
+   "moda": 0.86,
+   "fonte": "misura d'uso: dietro più stretto del davanti (sedia v1 0,86)"
+  },
+  "gamba_lato": {
+   "campo": [
+    0.034,
+    0.046
+   ],
+   "moda": 0.04,
+   "unita": "m",
+   "fonte": "misura d'uso (sedia v1)"
+  },
+  "inclina_su": {
+   "campo": [
+    0.05,
+    0.1
+   ],
+   "moda": 0.075,
+   "unita": "m",
+   "fonte": "misura d'uso: montante piegato indietro sopra il sedile"
+  },
+  "curva_schienale": {
+   "campo": [
+    0.012,
+    0.032
+   ],
+   "moda": 0.022,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "traverso_alto_h": {
+   "campo": [
+    0.06,
+    0.11
+   ],
+   "moda": 0.09,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "cresta_arco": {
+   "campo": [
+    0.015,
+    0.055
+   ],
+   "moda": 0.03,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "sciabola_ginocchio": {
+   "campo": [
+    0.015,
+    0.035
+   ],
+   "moda": 0.025,
+   "unita": "m",
+   "fonte": "misura d'uso: sporgenza in avanti del ginocchio della gamba a cabriole"
+  },
+  "inclina_giu": {
+   "campo": [
+    0.015,
+    0.07
+   ],
+   "moda": 0.025,
+   "unita": "m",
+   "fonte": "misura d'uso: piede del montante spostato indietro (sedie a sciabola fino a 7 cm)"
+  }
+ },
+ "struttura": {
+  "assi_sedile": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "fonte": "misura d'uso"
+  },
+  "stecche": {
+   "opzioni": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pesi": [
+    0.2,
+    0.4,
+    0.3,
+    0.1
+   ],
+   "fonte": "misura d'uso (con schienale a scala = numero di pioli orizzontali, al massimo 3)"
+  },
+  "intaglio": {
+   "opzioni": [
+    "losanga",
+    "tratti",
+    "nessuno"
+   ],
+   "pesi": [
+    0.45,
+    0.3,
+    0.25
+   ],
+   "fonte": "regola delle incisioni (Nico 22/12), motivo a scelta"
+  }
+ },
+ "segni": {
+  "gamba_corta": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.0015,
+    0.005
+   ],
+   "dove": "gamba davanti verso il passaggio",
+   "motivo": "trascinata sul pavimento sempre dallo stesso lato: dondola appena"
+  },
+  "scheggia_piede": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.002,
+    0.005
+   ],
+   "dove": "davanti del piede, gamba verso il passaggio",
+   "motivo": "urti di scarpe e scope"
+  },
+  "montante_lucido": {
+   "cursore": "usura",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    0.55
+   ],
+   "dove": "cima del montante che si afferra (destra per l'85%: chi è destrorso)",
+   "motivo": "la mano lucida e consuma la cima"
+  },
+  "traversa_poggiapiedi": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.0015,
+    0.004
+   ],
+   "dove": "traversa davanti, 40-65% della lunghezza",
+   "motivo": "i talloni di chi siede la usano come poggiapiedi"
+  },
+  "sedile_spigolo": {
+   "cursore": "usura",
+   "probabilita": 1.0,
+   "intensita": [
+    0.0015,
+    0.004
+   ],
+   "dove": "spigolo davanti del sedile, al centro",
+   "motivo": "le cosce strusciano a ogni seduta"
+  },
+  "spacco_testa": {
+   "cursore": "eta",
+   "probabilita": 0.55,
+   "intensita": [
+    0.04,
+    0.12
+   ],
+   "dove": "testa di un'asse del sedile, lato a caso",
+   "motivo": "il legno ritira e si apre sulla testa"
+  },
+  "nodi": {
+   "cursore": "eta",
+   "conteggio": [
+    0,
+    2
+   ],
+   "intensita": [
+    0.0004,
+    0.0008
+   ],
+   "dove": "assi del sedile, posizione a caso",
+   "motivo": "nodo più duro: il legno attorno si consuma di più"
+  },
+  "traverso_torto": {
+   "cursore": "asimmetria",
+   "probabilita": 0.8,
+   "intensita": [
+    0.004,
+    0.016
+   ],
+   "dove": "traverso alto",
+   "motivo": "tavola che ha lavorato"
+  },
+  "intaglio_leggero": {
+   "cursore": "asimmetria",
+   "probabilita": 0.6,
+   "intensita": [
+    0.6,
+    0.85
+   ],
+   "dove": "un tratto dell'intaglio, lato a caso",
+   "motivo": "intaglio a sgorbia: la mano non è una macchina"
+  },
+  "stecca_storta": {
+   "cursore": "eta",
+   "probabilita": 0.45,
+   "intensita": [
+    0.5,
+    2.0
+   ],
+   "unita": "gradi",
+   "dove": "una stecca a caso",
+   "motivo": "incastro allentato col tempo"
+  },
+  "stecca_larga": {
+   "cursore": "asimmetria",
+   "probabilita": 0.7,
+   "intensita": [
+    0.03,
+    0.1
+   ],
+   "dove": "una stecca a caso",
+   "motivo": "tagliata da un'altra tavola"
+  },
+  "cavicchio_mancante": {
+   "cursore": "eta",
+   "conteggio": [
+    0,
+    2
+   ],
+   "dove": "perni dei grembiali",
+   "motivo": "perno caduto, incastro un po' lento"
+  },
+  "cavicchi_sporgenza": {
+   "cursore": "asimmetria",
+   "intensita": [
+    0.0005,
+    0.003
+   ],
+   "dove": "ogni perno diverso",
+   "motivo": "rifilati a mano dopo il montaggio"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "livello",
+   "tipo",
+   "materiale",
+   "tessuto",
+   "gambe",
+   "traverse",
+   "schienale",
+   "cresta"
+  ],
+  "materiale": "legno",
+  "nota": "Struttura minima della sedia qui; tutto il resto arriva dalle schede in regole/schede/sedia/ e regole/materiali/. Precedenza: vedi regole/schede/LEGGIMI.md",
+  "pronti": {
+   "tipo": [
+    "tipo.sgabello",
+    "tipo.panca",
+    "tipo.sedia",
+    "tipo.sedia-tornita",
+    "tipo.sedia-a-braccioli",
+    "tipo.poltrona",
+    "tipo.poltrona-imbottita",
+    "tipo.trono"
+   ]
+  },
+  "nota_pronti": "tipi che codice/forme/sedia.py sa costruire; gli altri tipi degli studi (ceppo, cassapanca, sedia a X, faldistorio, sedia d'onore…) aspettano la loro forma"
+ },
+ "parti": [
+  "schienale"
+ ]
+}

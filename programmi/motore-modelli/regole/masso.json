@@ -1,0 +1,75 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "masso intero appoggiato (E2111)",
+ "nodi": [
+  "E2111 masso (studio ambienti, prova cieca rev 30: 2 passano, 1 provvisorio, 1 fallisce)"
+ ],
+ "misure": {
+  "b_su_a": {
+   "campo": [
+    0.596,
+    0.99
+   ],
+   "moda": 0.825,
+   "fonte": "E211-R01 (ricerca-reale/ambienti/E211/dati/regole-E211.json), provvisorio validabile"
+  },
+  "c_su_a": {
+   "campo": [
+    0.397,
+    0.706
+   ],
+   "moda": 0.526,
+   "fonte": "E211-R02, provvisorio validabile"
+  },
+  "contatto": {
+   "campo": [
+    0.278,
+    0.701
+   ],
+   "moda": 0.435,
+   "fonte": "E211-R04 quota dell'impronta a terra; tradotta nel taglio della base con dati/calibrazione_appoggio.json"
+  },
+  "faccette": {
+   "campo": [
+    0.025,
+    0.577
+   ],
+   "moda": 0.281,
+   "fonte": "E211-R06 quota d'area in faccette piane; tradotta nel numero di fratture K con dati/calibrazione.json (raccordo 0)"
+  },
+  "lungo": {
+   "campo": [
+    0.6,
+    1.8
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "misura d'uso: le scansioni non hanno scala (LIM-X02); Wentworth dice solo masso oltre 0,256 m"
+  }
+ },
+ "superficie": {
+  "rugosita": {
+   "ampiezza_su_L": 0.038,
+   "esponente": 1.15,
+   "frequenze": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "fonte": "E211-R11: bersaglio σ/r 0,046 a 0,04 L, pendenza 0,64 (dati/rugosita_vere.json). Col rumore a valori (al posto dei seni, LIM-E211-04) ritarata con lo stesso strumento dello studio (script/rugosita.py): 0,042-0,045 a 0,04 L, pendenza 0,43-0,63 su 2 semi"
+  }
+ },
+ "segni": {},
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale"
+  ],
+  "materiale": "pietra",
+  "nota": "struttura minima nel codice; tipo di pietra in regole/materiali/pietra-*.json, stato in regole/schede/stato/"
+ }
+}
