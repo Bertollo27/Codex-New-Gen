@@ -173,7 +173,7 @@ function tavola (uscita: string, r: Riassunto[]) {
 ${righe}</html>`)
 }
 
-async function bancoAperto (): Promise<boolean> {
+export async function bancoAperto (): Promise<boolean> {
   if (process.platform !== 'win32') return false
   const o = execFileSync('tasklist', ['/FI', 'IMAGENAME eq Banco di Dissezione.exe', '/NH'], { encoding: 'utf8' })
   return /Banco di Dissezione\.exe/i.test(o)
