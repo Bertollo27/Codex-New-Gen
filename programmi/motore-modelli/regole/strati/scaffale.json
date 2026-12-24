@@ -1,0 +1,12 @@
+[
+ {"tipo": "mensola_su_mensoloni", "ripiani": "uno", "appoggio": "al_muro", "fianchi": "nessuno", "contenuto": "vasellame", "posizione": "cucina", "decoro": "bordo_sagomato", "lusso": 0.12},
+ {"tipo": "assi_su_pioli_nel_muro", "ripiani": "due_tre", "appoggio": "al_muro", "fianchi": "nessuno", "contenuto": "vasi_e_orci", "posizione": "dispensa", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "scaffale_a_ripiani", "ripiani": "quattro_e_più", "appoggio": "libero", "fianchi": "nessuno", "contenuto": "formaggi_o_pani", "posizione": "dispensa", "decoro": "nessuno", "lusso": 0.25},
+ {"tipo": "rastrelliera_per_attrezzi", "ripiani": "due_tre", "appoggio": "al_muro", "fianchi": "nessuno", "contenuto": "attrezzi", "posizione": "stalla", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "portapiatti_a_giorno", "ripiani": "due_tre", "appoggio": "al_muro", "fianchi": "sagomati", "contenuto": "vasellame", "posizione": "cucina", "decoro": "intaglio", "lusso": 0.45},
+ {"tipo": "pioli_per_appendere", "ripiani": "uno", "appoggio": "al_muro", "fianchi": "nessuno", "contenuto": "merce", "posizione": "bottega", "decoro": "bordo_sagomato", "lusso": 0.25},
+ {"tipo": "scaffale_a_ripiani", "ripiani": "due_tre", "appoggio": "al_muro", "fianchi": "pieni", "contenuto": "attrezzi", "posizione": "bottega", "decoro": "nessuno", "lusso": 0.25},
+ {"tipo": "rastrelliera_per_armi", "ripiani": "due_tre", "appoggio": "libero", "fianchi": "pieni", "contenuto": "attrezzi", "posizione": "bottega", "decoro": "nessuno", "lusso": 0.4},
+ {"tipo": "mensola_su_mensoloni", "ripiani": "quattro_e_più", "appoggio": "al_muro", "fianchi": "sagomati", "contenuto": "vasi_e_orci", "posizione": "bottega", "decoro": "nessuno", "lusso": 0.25},
+ {"tipo": "assi_su_pioli_nel_muro", "ripiani": "uno", "appoggio": "al_muro", "fianchi": "nessuno", "contenuto": "vuoto", "posizione": "stalla", "decoro": "nessuno", "lusso": 0.0}
+]

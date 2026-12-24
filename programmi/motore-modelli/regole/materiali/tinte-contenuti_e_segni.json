@@ -415,6 +415,61 @@
    0.6,
    0.12,
    0.08
+  ],
+  "intonaco": [
+   0.78,
+   0.74,
+   0.66
+  ],
+  "intonaco_scuro": [
+   0.6,
+   0.56,
+   0.5
+  ],
+  "fuliggine": [
+   0.1,
+   0.09,
+   0.08
+  ],
+  "formaggio": [
+   0.88,
+   0.76,
+   0.46
+  ],
+  "crosta_formaggio": [
+   0.7,
+   0.52,
+   0.26
+  ],
+  "aglio": [
+   0.86,
+   0.82,
+   0.72
+  ],
+  "erbe_secche": [
+   0.42,
+   0.45,
+   0.26
+  ],
+  "lana_grezza": [
+   0.8,
+   0.76,
+   0.66
+  ],
+  "tela_blu": [
+   0.24,
+   0.3,
+   0.45
+  ],
+  "tela_rossa": [
+   0.55,
+   0.18,
+   0.12
+  ],
+  "salume": [
+   0.5,
+   0.22,
+   0.16
   ]
  },
  "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi"

@@ -1,0 +1,395 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "scaffale",
+ "nodo": "O12221 mobile",
+ "nota": "Struttura minima dello scaffale: assi o traverse su appoggi (mensoloni, pioli, fianchi, montanti) contro un muro o liberi sul pavimento, con file su cui posare o appendere. Tipo, ripiani (= file), appoggio, fianchi, contenuto, posizione e decoro vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/scaffale_rastrelliera.json); il legno è il materiale.",
+ "misure": {
+  "lungo_mensola_su_mensoloni": {
+   "campo": [
+    0.6,
+    2.0
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "lungo_assi_su_pioli_nel_muro": {
+   "campo": [
+    0.8,
+    2.5
+   ],
+   "moda": 1.4,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "lungo_scaffale_a_ripiani": {
+   "campo": [
+    0.6,
+    1.8
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "lungo_rastrelliera_per_attrezzi": {
+   "campo": [
+    1.0,
+    2.5
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "lungo_rastrelliera_per_armi": {
+   "campo": [
+    0.8,
+    2.0
+   ],
+   "moda": 1.2,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "lungo_portapiatti_a_giorno": {
+   "campo": [
+    0.6,
+    1.4
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "lungo_pioli_per_appendere": {
+   "campo": [
+    0.6,
+    1.8
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "profondo_mensola_su_mensoloni": {
+   "campo": [
+    0.15,
+    0.35
+   ],
+   "moda": 0.24,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "profondo_assi_su_pioli_nel_muro": {
+   "campo": [
+    0.18,
+    0.35
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "profondo_scaffale_a_ripiani": {
+   "campo": [
+    0.28,
+    0.45
+   ],
+   "moda": 0.35,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "profondo_portapiatti_a_giorno": {
+   "campo": [
+    0.15,
+    0.28
+   ],
+   "moda": 0.2,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08)"
+  },
+  "passo_ripiani": {
+   "campo": [
+    0.25,
+    0.45
+   ],
+   "moda": 0.35,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "spessore": {
+   "campo": [
+    0.022,
+    0.04
+   ],
+   "moda": 0.028,
+   "unita": "m",
+   "fonte": "stima (scaffali e rastrelliere non misurati: LIM-O1222-08): spessore delle assi"
+  },
+  "quota_mensola": {
+   "campo": [
+    1.3,
+    1.9
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "misura d'uso: quota dell'asse più alta appesa al muro"
+  },
+  "quota_portapiatti": {
+   "campo": [
+    0.95,
+    1.3
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "misura d'uso: quota del fondo del portapiatti appeso"
+  },
+  "quota_pioli": {
+   "campo": [
+    1.4,
+    1.8
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "misura d'uso: quota della fila alta dei pioli"
+  },
+  "quota_rastrelliera": {
+   "campo": [
+    1.1,
+    1.5
+   ],
+   "moda": 1.3,
+   "unita": "m",
+   "fonte": "misura d'uso: quota della traversa alta della rastrelliera"
+  },
+  "freccia_imbarcato": {
+   "campo": [
+    0.004,
+    0.018
+   ],
+   "moda": 0.009,
+   "unita": "m",
+   "fonte": "misura d'uso: quanto cala nel mezzo un'asse carica da anni"
+  }
+ },
+ "struttura": {
+  "file_due_tre": {
+   "opzioni": [
+    2,
+    3
+   ],
+   "pesi": [
+    0.55,
+    0.45
+   ],
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "file_quattro_e_piu": {
+   "opzioni": [
+    4,
+    5
+   ],
+   "pesi": [
+    0.7,
+    0.3
+   ],
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "pioli_per_asse": {
+   "opzioni": [
+    2,
+    3
+   ],
+   "pesi": [
+    0.6,
+    0.4
+   ],
+   "fonte": "misura d'uso"
+  }
+ },
+ "segni": {
+  "polvere": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la polvere si posa sulle assi e sugli oggetti che non si toccano"
+  },
+  "imbarcato": {
+   "cursore": "eta",
+   "probabilita": 0.45,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "un'asse caricata per anni cala nel mezzo fra gli appoggi"
+  },
+  "tarlo": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "forellini di tarlo nel legno vecchio, più fitti verso il basso"
+  },
+  "unto": {
+   "cursore": "usura",
+   "probabilita": 0.55,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "dove si prende e si posa, il legno si scurisce di mani e di grasso"
+  },
+  "spigoli_consumati": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "gli spigoli davanti delle assi si consumano a forza di posare e togliere"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "tipo",
+   "ripiani",
+   "appoggio",
+   "fianchi",
+   "contenuto",
+   "posizione",
+   "decoro"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.mensola_su_mensoloni",
+    "tipo.assi_su_pioli_nel_muro",
+    "tipo.scaffale_a_ripiani",
+    "tipo.rastrelliera_per_attrezzi",
+    "tipo.rastrelliera_per_armi",
+    "tipo.portapiatti_a_giorno",
+    "tipo.pioli_per_appendere"
+   ],
+   "ripiani": [
+    "ripiani.uno",
+    "ripiani.due_tre",
+    "ripiani.quattro_e_più"
+   ],
+   "appoggio": [
+    "appoggio.al_muro",
+    "appoggio.libero"
+   ],
+   "fianchi": [
+    "fianchi.nessuno",
+    "fianchi.pieni",
+    "fianchi.sagomati"
+   ],
+   "contenuto": [
+    "contenuto.vasellame",
+    "contenuto.attrezzi",
+    "contenuto.vasi_e_orci",
+    "contenuto.merce",
+    "contenuto.formaggi_o_pani",
+    "contenuto.vuoto"
+   ],
+   "posizione": [
+    "posizione.cucina",
+    "posizione.bottega",
+    "posizione.dispensa",
+    "posizione.stalla"
+   ],
+   "decoro": [
+    "decoro.nessuno",
+    "decoro.bordo_sagomato",
+    "decoro.intaglio"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/scaffale_rastrelliera.json",
+  "scheda": "scaffale_rastrelliera",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "ripiani": "forma_base.ripiani",
+   "contenuto": "sopra_addosso.contenuto",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [
+   "legno"
+  ],
+  "etichetta": [
+   [
+    "tipo",
+    "ripiani"
+   ],
+   [
+    "appoggio",
+    "fianchi",
+    "decoro"
+   ],
+   [
+    "contenuto"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "ripiani.quattro_e_più": [
+    "tipo=rastrelliera_per_attrezzi",
+    "tipo=rastrelliera_per_armi",
+    "tipo=pioli_per_appendere",
+    "tipo=portapiatti_a_giorno"
+   ],
+   "appoggio.libero": [
+    "tipo=mensola_su_mensoloni",
+    "tipo=assi_su_pioli_nel_muro",
+    "tipo=portapiatti_a_giorno",
+    "tipo=pioli_per_appendere"
+   ],
+   "fianchi.pieni": [
+    "tipo=assi_su_pioli_nel_muro",
+    "tipo=pioli_per_appendere"
+   ],
+   "fianchi.sagomati": [
+    "tipo=assi_su_pioli_nel_muro",
+    "tipo=pioli_per_appendere"
+   ],
+   "contenuto.vasellame": [
+    "tipo=rastrelliera_per_attrezzi",
+    "tipo=rastrelliera_per_armi"
+   ],
+   "contenuto.vasi_e_orci": [
+    "tipo=rastrelliera_per_attrezzi",
+    "tipo=rastrelliera_per_armi"
+   ],
+   "contenuto.merce": [
+    "tipo=rastrelliera_per_attrezzi",
+    "tipo=rastrelliera_per_armi"
+   ],
+   "contenuto.formaggi_o_pani": [
+    "tipo=rastrelliera_per_attrezzi",
+    "tipo=rastrelliera_per_armi"
+   ],
+   "decoro.intaglio": [
+    "tipo=assi_su_pioli_nel_muro",
+    "posizione=stalla"
+   ],
+   "posizione.cucina": [
+    "tipo=rastrelliera_per_armi"
+   ],
+   "posizione.dispensa": [
+    "tipo=rastrelliera_per_armi"
+   ],
+   "posizione.stalla": [
+    "tipo=rastrelliera_per_armi"
+   ]
+  },
+  "nota": "le quattro principali sono quelle della scheda; «tutte» porta nella catena anche appoggio, fianchi e decoro; il legno passa dal materiale. Nelle rastrelliere e nei pioli «ripiani» conta le file di traverse o di pioli. Coerenze in esclude_con: d'uso, da tarare con lo studio a misure"
+ }
+}
