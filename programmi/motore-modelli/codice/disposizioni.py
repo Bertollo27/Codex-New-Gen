@@ -37,6 +37,8 @@ def dalla_stanza(f, fatti, seme, ctx):
 DISPOSIZIONI = {"dalla_stanza": dalla_stanza, "al_centro": al_centro, "attorno_al_tavolo": attorno_al_tavolo}
 
 # ---------------------------------------------------------------- gruppo di sedute attorno a un tavolo
+AVVISI = []          # ciò che la disposizione non ha potuto fare come chiesto (va nel registro e al banco come «avviso»)
+
 def ingombro_seduta(R):
     """Ingombro massimo (largo, profondo, ha_braccioli) di una seduta dalle sue schede risolte: il campo più largo delle misure,
     così la disposizione non mette due sedute dove non ci stanno (sedie lussuose più larghe, braccioli, fianchi)."""
@@ -46,7 +48,7 @@ def ingombro_seduta(R):
     alto = R.parte("braccioli") or R.parte("fianchi")
     return W, D, bool(alto)
 
-def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=None, variabile=None):
+def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=None, variabile=None, uso_tavolo=None):
     """Posti attorno a un tavolo nelle coordinate del tavolo (davanti = -Y). Regole in regole/sedute.json.
     composizione: singole | panche | sgabelli | misto | nessuna | None/automatica (= dalla variabile «sedute» del tavolo).
     posti: numero o None (= quanti ne stanno, dall'ingombro vero delle sedute scelte). Restituisce i posti con scelte e misure."""
@@ -59,9 +61,14 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
     if composizione in ("automatica", "auto"): composizione = None
     comp = composizione or Rg["da_variabile"].get(variabile or "", None) or "singole"
     if not composizione and comp in ("panche", "sgabelli", "misto") and lusso >= Rg["lusso_sedute_singole"]["da"]: comp = "singole"
+    if not composizione and comp == "nessuna" and uso_tavolo not in Rg["senza_sedute_solo_per"]["usi"]:
+        comp = "singole" if lusso >= Rg["lusso_sedute_singole"]["da"] else "panche"     # a un tavolo da pasto ci si siede
     if comp == "nessuna": return [], comp
     tondo = forma in ("rotondo", "ovale", "poligonale")
-    if tondo and comp in ("panche", "misto"): comp = "singole"        # niente panche diritte attorno a un tavolo tondo
+    AVVISI.clear()
+    if tondo and comp in ("panche", "misto"):                       # niente panche diritte attorno a un tavolo tondo
+        if composizione: AVVISI.append(f"composizione «{composizione}» chiesta, ma attorno a un tavolo {forma} le panche dritte non si mettono: messe sedute singole")
+        comp = "singole"
     uso = Rg["uso"]; sv = Rg["servizio"]; spaiate = lusso < sv["spaiate_sotto_lusso"]
     fam_s = "sgabelli" if comp == "sgabelli" else "singole"
     def tipo_per(seme_t):
@@ -80,6 +87,7 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
         ing = [ingombro_seduta(RegoleSchede("sedia", 5, scelte={"tipo": t}, lusso=lusso, uso=uso)) for t in sorted(set(tipi_spaiati))]
         W = max(i[0] for i in ing); D = max(i[1] for i in ing); alto = any(i[2] for i in ing)
     passo_min = W + Rg["gioco_fra_sedute_m"]["valore"]
+    if comp == "panche": passo_min = posto                       # sulle panche il posto è quello di una persona, non di una sedia
     posto = max(posto, passo_min)
     # 2. distanza dal bordo: il davanti della seduta entra sotto il piano, ma braccioli e fianchi restano fuori
     fronte = D * 0.45; sotto = Rg["sotto_il_piano_m"]["con_braccioli" if alto else "senza"]
@@ -90,8 +98,18 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
     else:
         per_lato = max(1, int((TL - 0.1) // posto)); cap = per_lato * len(lati)
         if al_muro: cap = min(cap, Rg["posti_al_muro_max"]["valore"])
-    n = cap if posti in (None, "auto") else max(0, min(int(posti), cap))
-    if n == 0: return [], comp
+    teste = []
+    if posti not in (None, "auto") and int(posti) > cap and not tondo:
+        # il master ne chiede di più: prima più strette, poi le due teste del tavolo
+        passo_min = W + Rg["piu_strette"]["gioco_minimo_m"]
+        per_lato = max(1, int((TL - 0.1 + Rg["gioco_fra_sedute_m"]["valore"]) // passo_min)); cap = per_lato * len(lati)
+        if al_muro: cap = min(max(cap, Rg["posti_al_muro_max"]["valore"]), per_lato)
+        if int(posti) > cap and comp != "panche" and Rg["piu_strette"]["teste"]:
+            teste = ["sx", "dx"][: min(2, int(posti) - cap)]
+    n = cap if posti in (None, "auto") else max(0, min(int(posti) - len(teste), cap))
+    if posti not in (None, "auto") and n + len(teste) < int(posti):
+        AVVISI.append(f"{posti} posti chiesti, ne stanno {n + len(teste)}: le sedute scelte sono larghe {W:.2f} m")
+    if n == 0 and not teste: return [], comp
     seats = []
     def fuori(): return float(r.triangular(0.03, 0.1, 0.25))
     def giro(): return float(r.triangular(-12, 0, 12))
@@ -118,6 +136,10 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
                 for i in range(k):
                     f_ = fuori(); x = (i - (k - 1) / 2) * passo + float(r.normal(0, 0.02))
                     seats.append({"xl": x, "yl": segno * (TP / 2 + fronte - sotto + f_), "ang": ang, "fuori": f_, "giro": giro(), "lato": l})
+    for lato_t in teste:            # capotavola: girati verso il tavolo dalle teste
+        f_ = fuori(); sg = -1 if lato_t == "sx" else 1
+        seats.append({"xl": sg * (TL / 2 + fronte - sotto + f_), "yl": float(r.normal(0, 0.02)), "ang": -90.0 * sg,
+                      "fuori": f_, "giro": giro() * 0.5, "lato": "testa_" + lato_t})
     for k, s_ in enumerate(seats):
         if s_.get("panca"):
             s_["scelte"] = {"tipo": "tipo.panca"}; s_["misure"] = {"lunga": s_["lunga"]}

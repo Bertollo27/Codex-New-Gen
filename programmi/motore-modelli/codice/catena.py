@@ -65,6 +65,7 @@ def componi(r, out):
             p = subprocess.run([sys.executable, os.path.join(QUI, f.get("script", "stanza.py")), str(seme), cart], capture_output=True, text=True, env=e2)
             if p.returncode: print(p.stdout[-1500:], p.stderr[-3000:]); raise SystemExit("stanza fallita")
             j = json.load(open(os.path.join(cart, "stanza.json"))); ctx["stanza"] = j
+            for a in (j.get("sedute") or {}).get("avvisi", []): evento(evento="avviso", testo=a)
             figli.append({"n": k, "pezzo": "stanza", "cartella": cart, "posa": [0, 0, 0], "json": j, "blend": os.path.join(cart, "stanza.blend")})
             _monta(figli[-1], out, banco); continue
         pose = DISPOSIZIONI[f.get("disposizione", "al_centro")](f, figli, seme + 17 * len(figli), ctx)
@@ -121,11 +122,15 @@ def _rettangolo(box, posa, margine):
     x, y, g = posa; c, s_ = math.cos(math.radians(g)), math.sin(math.radians(g))
     return [(x + px * c - py * s_, y + px * s_ + py * c) for px, py in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
 
+def _poligono(pts, posa):
+    x, y, g = posa; c, s_ = math.cos(math.radians(g)), math.sin(math.radians(g))
+    return [(x + px * c - py * s_, y + px * s_ + py * c) for px, py in pts]
+
 def _si_toccano(a, b):
-    """Due rettangoli orientati si sovrappongono (assi separatori)."""
+    """Due poligoni convessi (rettangoli orientati, piano del tavolo) si sovrappongono (assi separatori)."""
     for poly in (a, b):
-        for i in range(4):
-            (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % 4]; nx, ny = y2 - y1, x1 - x2
+        for i in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % len(poly)]; nx, ny = y2 - y1, x1 - x2
             pa = [nx * px + ny * py for px, py in a]; pb = [nx * px + ny * py for px, py in b]
             if max(pa) < min(pb) or max(pb) < min(pa): return False
     return True
@@ -143,7 +148,9 @@ def compenetrazioni(figli, margine=0.01):
                 t, s_ = (a, b) if a["pezzo"] == "tavolo" else (b, a)
                 bs = s_["json"]["ingombro_locale"].get("sopra_062")
                 if not bs: continue
-                ra, rb = _rettangolo(t["json"]["ingombro_locale"]["tutto"], t["posa"], margine), _rettangolo(bs, s_["posa"], margine)
+                cp = t["json"].get("contorno_piano")         # il piano vero (tondo, ovale…), non il suo riquadro
+                ra = _poligono(cp, t["posa"]) if cp else _rettangolo(t["json"]["ingombro_locale"]["tutto"], t["posa"], margine)
+                rb = _rettangolo(bs, s_["posa"], margine)
             else:
                 ra, rb = (_rettangolo(f["json"]["ingombro_locale"]["tutto"], f["posa"], margine) for f in (a, b))
             if _si_toccano(ra, rb): coppie.append(f"{a['n']:02d}-{a['pezzo']} con {b['n']:02d}-{b['pezzo']}")
