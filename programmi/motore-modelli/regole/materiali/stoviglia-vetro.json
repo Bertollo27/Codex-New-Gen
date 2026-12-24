@@ -1,0 +1,44 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.vetro",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Vetro di bosco (verdognolo)",
+ "descrizione": "vetro di bosco (verdognolo): colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.62,
+   0.74,
+   0.5
+  ],
+  "chiaro": [
+   0.8,
+   0.88,
+   0.7
+  ],
+  "scuro": [
+   0.36,
+   0.46,
+   0.26
+  ],
+  "smalto_rosso": [
+   0.6,
+   0.1,
+   0.08
+  ],
+  "smalto_blu": [
+   0.12,
+   0.2,
+   0.55
+  ],
+  "smalto_bianco": [
+   0.92,
+   0.9,
+   0.85
+  ]
+ },
+ "metallico": 0.0,
+ "ruvido": 0.06,
+ "trasparente": 1.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}

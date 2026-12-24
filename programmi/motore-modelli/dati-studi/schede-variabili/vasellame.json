@@ -47,10 +47,12 @@
         "re": 2
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "bicchiere_o_coppa",
@@ -116,10 +118,12 @@
         "re": 0.1
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "terracotta_grezza",
@@ -132,10 +136,12 @@
         "re": 0.67
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "ceramica_invetriata",
@@ -166,10 +172,12 @@
         "re": 2
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "ottone_bronzo",
@@ -197,9 +205,11 @@
         "primo_rinascimento": 2
        }
       },
-      "stimati": [
-       "V-EPO:alto_medioevo"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
+      }
      },
      {
       "id": "vetro",
@@ -213,10 +223,12 @@
         "re": 3
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "argento",
@@ -232,9 +244,11 @@
         "re": 15
        }
       },
-      "stimati": [
-       "V-LUS:misero"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
+      }
      },
      {
       "id": "argento_dorato",
@@ -250,9 +264,11 @@
         "re": 40
        }
       },
-      "stimati": [
-       "V-LUS:misero"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
+      }
      }
     ]
    }
@@ -412,10 +428,12 @@
         "re": 3
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    },
@@ -536,10 +554,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "in_cesta",
@@ -563,10 +583,12 @@
         "re": 0.2
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "servizio_coordinato",
@@ -580,10 +602,12 @@
         "re": 5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    }
@@ -628,10 +652,12 @@
         "re": 4
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "stemma",
@@ -644,10 +670,12 @@
         "re": 5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      }
     ]
    },
@@ -785,5 +813,5 @@
    "fonte": "canonico"
   }
  ],
- "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima; elencati in «stimati» per scala)"
 }

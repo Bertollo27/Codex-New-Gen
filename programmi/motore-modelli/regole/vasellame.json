@@ -1,0 +1,934 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "vasellame",
+ "nodo": "O1221 cavi (O12212 aperti) e O1215 con manico: brocche, ciotole, piatti, bicchieri, pentole",
+ "nota": "Struttura minima del vasellame: un corpo cavo tornito (o a doghe, o battuto) con bordo e fondo. Forma, materiale, manici, bocca, piede, coperchio, contenuto, residui, posizione, servizio, decoro e colore della vetrina vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/vasellame.json).",
+ "misure": {
+  "alta_ciotola": {
+   "campo": [
+    0.045,
+    0.11
+   ],
+   "moda": 0.075,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico)"
+  },
+  "diam_ciotola": {
+   "campo": [
+    0.13,
+    0.28
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico)"
+  },
+  "diam_scodella_con_tesa": {
+   "campo": [
+    0.16,
+    0.27
+   ],
+   "moda": 0.21,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto) (scodelle e piatti fondi con tesa)"
+  },
+  "alta_scodella_con_tesa": {
+   "campo": [
+    0.04,
+    0.075
+   ],
+   "moda": 0.055,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "diam_piatto_o_tagliere": {
+   "campo": [
+    0.16,
+    0.47
+   ],
+   "moda": 0.28,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico)"
+  },
+  "alta_piatto_o_tagliere": {
+   "campo": [
+    0.015,
+    0.05
+   ],
+   "moda": 0.03,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "alta_brocca": {
+   "campo": [
+    0.14,
+    0.41
+   ],
+   "moda": 0.23,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico)"
+  },
+  "pancia_brocca": {
+   "campo": [
+    0.5,
+    0.72
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): diametro della pancia sull'altezza"
+  },
+  "alta_boccale_con_coperchio": {
+   "campo": [
+    0.12,
+    0.24
+   ],
+   "moda": 0.17,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "largo_boccale_con_coperchio": {
+   "campo": [
+    0.5,
+    0.75
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): diametro sull'altezza"
+  },
+  "alta_bicchiere_o_coppa": {
+   "campo": [
+    0.07,
+    0.26
+   ],
+   "moda": 0.12,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico)"
+  },
+  "largo_bicchiere_o_coppa": {
+   "campo": [
+    0.45,
+    0.85
+   ],
+   "moda": 0.65,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): bocca sull'altezza della coppa"
+  },
+  "alta_bottiglia_o_fiasca": {
+   "campo": [
+    0.12,
+    0.32
+   ],
+   "moda": 0.2,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico) (moda alzata: le bottiglie sotto 0,1 m sono fiaschette da tasca)"
+  },
+  "pancia_bottiglia_o_fiasca": {
+   "campo": [
+    0.42,
+    0.62
+   ],
+   "moda": 0.52,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "alta_pentola_tripode": {
+   "campo": [
+    0.12,
+    0.3
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto) (pentole a tre piedi in bronzo e terracotta)"
+  },
+  "pancia_pentola_tripode": {
+   "campo": [
+    0.85,
+    1.15
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "diam_paiolo_appeso": {
+   "campo": [
+    0.24,
+    0.5
+   ],
+   "moda": 0.34,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "alta_paiolo_appeso": {
+   "campo": [
+    0.6,
+    0.85
+   ],
+   "moda": 0.72,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): altezza sul diametro"
+  },
+  "diam_padella_con_manico": {
+   "campo": [
+    0.18,
+    0.32
+   ],
+   "moda": 0.24,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "alta_padella_con_manico": {
+   "campo": [
+    0.035,
+    0.07
+   ],
+   "moda": 0.05,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "manico_padella": {
+   "campo": [
+    0.22,
+    0.45
+   ],
+   "moda": 0.32,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "diam_catino_o_bacile": {
+   "campo": [
+    0.28,
+    0.48
+   ],
+   "moda": 0.36,
+   "unita": "m",
+   "fonte": "scheda delle variabili (Met, O1221-cavi e O1215-cavi-con-manico) (bacili)"
+  },
+  "alta_catino_o_bacile": {
+   "campo": [
+    0.06,
+    0.14
+   ],
+   "moda": 0.09,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "alta_orcio_da_dispensa": {
+   "campo": [
+    0.3,
+    0.7
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "pancia_orcio_da_dispensa": {
+   "campo": [
+    0.55,
+    0.78
+   ],
+   "moda": 0.65,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_legno_tornito": {
+   "campo": [
+    0.006,
+    0.011
+   ],
+   "moda": 0.008,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): pareti spesse, segni del tornio"
+  },
+  "parete_terracotta_grezza": {
+   "campo": [
+    0.005,
+    0.009
+   ],
+   "moda": 0.0065,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_ceramica_invetriata": {
+   "campo": [
+    0.0045,
+    0.007
+   ],
+   "moda": 0.0055,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_gres": {
+   "campo": [
+    0.0035,
+    0.006
+   ],
+   "moda": 0.0045,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_maiolica": {
+   "campo": [
+    0.0045,
+    0.007
+   ],
+   "moda": 0.0055,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_peltro": {
+   "campo": [
+    0.0018,
+    0.003
+   ],
+   "moda": 0.0024,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_ottone_bronzo": {
+   "campo": [
+    0.0015,
+    0.003
+   ],
+   "moda": 0.002,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_argento": {
+   "campo": [
+    0.0012,
+    0.002
+   ],
+   "moda": 0.0016,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_argento_dorato": {
+   "campo": [
+    0.0012,
+    0.002
+   ],
+   "moda": 0.0016,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "parete_vetro": {
+   "campo": [
+    0.0015,
+    0.0028
+   ],
+   "moda": 0.002,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto)"
+  },
+  "tavolo_alto": {
+   "campo": [
+    0.7,
+    0.78
+   ],
+   "moda": 0.74,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "mensola_alta": {
+   "campo": [
+    1.1,
+    1.5
+   ],
+   "moda": 1.3,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "piolo_alto": {
+   "campo": [
+    1.3,
+    1.7
+   ],
+   "moda": 1.5,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "riempito": {
+   "campo": [
+    0.45,
+    0.85
+   ],
+   "moda": 0.65,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): livello del contenuto sull'altezza interna"
+  }
+ },
+ "struttura": {
+  "doghe": {
+   "opzioni": [
+    10,
+    12,
+    14
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "canonico (boccali e brocche a doghe, Mary Rose)"
+  },
+  "giri_tornio": {
+   "opzioni": [
+    3,
+    5,
+    8
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "stima (studio sul reale del vasellame a misure non ancora fatto): righe del tornio sul fuori"
+  },
+  "frutti": {
+   "opzioni": [
+    3,
+    5,
+    7
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "misura d'uso"
+  }
+ },
+ "segni": {
+  "scheggiatura": {
+   "cursore": "usura",
+   "probabilita": 0.45,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il bordo della ceramica si scheggia urtando altre stoviglie"
+  },
+  "ammaccatura": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il metallo sottile si ammacca cadendo"
+  },
+  "crepa": {
+   "cursore": "eta",
+   "probabilita": 0.2,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "una crepa dal bordo, a volte ricucita con graffe di piombo (riparazione V-RIP)"
+  },
+  "patina": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il metallo si scurisce (argento, peltro) o fa verderame (ottone) dove non lo si strofina"
+  },
+  "graffi_di_coltello": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "taglieri e piatti tengono i segni del coltello"
+  },
+  "macchie": {
+   "cursore": "usura",
+   "probabilita": 0.45,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "colature di vino e unto dal bordo"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "forma",
+   "materiale_principale",
+   "manici",
+   "bocca",
+   "piede",
+   "coperchio",
+   "contenuto",
+   "fuliggine_o_residui",
+   "posizione",
+   "servizio",
+   "decoro",
+   "colore_vetrina"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "forma": [
+    "forma.ciotola",
+    "forma.scodella_con_tesa",
+    "forma.piatto_o_tagliere",
+    "forma.brocca",
+    "forma.boccale_con_coperchio",
+    "forma.bicchiere_o_coppa",
+    "forma.bottiglia_o_fiasca",
+    "forma.pentola_tripode",
+    "forma.paiolo_appeso",
+    "forma.padella_con_manico",
+    "forma.catino_o_bacile",
+    "forma.orcio_da_dispensa"
+   ],
+   "materiale_principale": [
+    "materiale_principale.legno_tornito",
+    "materiale_principale.terracotta_grezza",
+    "materiale_principale.ceramica_invetriata",
+    "materiale_principale.gres",
+    "materiale_principale.peltro",
+    "materiale_principale.ottone_bronzo",
+    "materiale_principale.maiolica",
+    "materiale_principale.vetro",
+    "materiale_principale.argento",
+    "materiale_principale.argento_dorato"
+   ],
+   "manici": [
+    "manici.nessuno",
+    "manici.uno",
+    "manici.due_anse",
+    "manici.manico_ad_arco"
+   ],
+   "bocca": [
+    "bocca.tonda",
+    "bocca.beccuccio_pizzicato",
+    "bocca.beccuccio_a_cannello",
+    "bocca.trilobata"
+   ],
+   "piede": [
+    "piede.fondo_piatto",
+    "piede.piede_ad_anello",
+    "piede.tre_piedi",
+    "piede.piede_alto"
+   ],
+   "coperchio": [
+    "coperchio.nessuno",
+    "coperchio.a_cerniera",
+    "coperchio.appoggiato"
+   ],
+   "contenuto": [
+    "contenuto.vuoto",
+    "contenuto.acqua",
+    "contenuto.vino_o_birra",
+    "contenuto.zuppa_o_porridge",
+    "contenuto.pane_frutta",
+    "contenuto.fiori_o_altro"
+   ],
+   "fuliggine_o_residui": [
+    "fuliggine_o_residui.nessuno",
+    "fuliggine_o_residui.fuliggine_sul_fondo"
+   ],
+   "posizione": [
+    "posizione.sul_tavolo",
+    "posizione.sulla_mensola_o_credenza",
+    "posizione.sul_fuoco_o_focolare",
+    "posizione.appeso_al_muro",
+    "posizione.a_terra",
+    "posizione.in_cesta"
+   ],
+   "servizio": [
+    "servizio.pezzi_spaiati",
+    "servizio.servizio_coordinato"
+   ],
+   "decoro": [
+    "decoro.nessuno",
+    "decoro.inciso_o_graffito",
+    "decoro.stampato_o_a_rotella",
+    "decoro.dipinto",
+    "decoro.sbalzato",
+    "decoro.stemma"
+   ],
+   "colore_vetrina": [
+    "colore_vetrina.verde",
+    "colore_vetrina.giallo_bruno",
+    "colore_vetrina.bianco_smaltato",
+    "colore_vetrina.blu"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/vasellame.json",
+  "scheda": "vasellame",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "materiale_principale": "forma_base.materiale_principale",
+   "contenuto": "sopra_addosso.contenuto",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "forma",
+    "materiale_principale"
+   ],
+   [
+    "manici",
+    "bocca",
+    "piede",
+    "coperchio"
+   ],
+   [
+    "contenuto",
+    "decoro",
+    "colore_vetrina"
+   ],
+   [
+    "posizione",
+    "servizio"
+   ]
+  ],
+  "esclude_con": {
+   "materiale_principale.legno_tornito": [
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=orcio_da_dispensa"
+   ],
+   "materiale_principale.terracotta_grezza": [
+    "forma=paiolo_appeso"
+   ],
+   "materiale_principale.ceramica_invetriata": [
+    "forma=paiolo_appeso"
+   ],
+   "materiale_principale.gres": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile"
+   ],
+   "materiale_principale.peltro": [
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "materiale_principale.ottone_bronzo": [
+    "forma=scodella_con_tesa",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=orcio_da_dispensa"
+   ],
+   "materiale_principale.maiolica": [
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico"
+   ],
+   "materiale_principale.vetro": [
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=boccale_con_coperchio",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "materiale_principale.argento": [
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=orcio_da_dispensa"
+   ],
+   "materiale_principale.argento_dorato": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "manici.nessuno": [
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico"
+   ],
+   "manici.uno": [
+    "forma=piatto_o_tagliere",
+    "forma=bottiglia_o_fiasca",
+    "forma=paiolo_appeso",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "manici.due_anse": [
+    "forma=piatto_o_tagliere",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico"
+   ],
+   "manici.manico_ad_arco": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "bocca.beccuccio_pizzicato": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa",
+    "materiale_principale=legno_tornito",
+    "materiale_principale=peltro",
+    "materiale_principale=ottone_bronzo",
+    "materiale_principale=vetro",
+    "materiale_principale=argento",
+    "materiale_principale=argento_dorato"
+   ],
+   "bocca.beccuccio_a_cannello": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa",
+    "materiale_principale=legno_tornito",
+    "materiale_principale=vetro"
+   ],
+   "bocca.trilobata": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=boccale_con_coperchio",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa",
+    "materiale_principale=legno_tornito"
+   ],
+   "piede.fondo_piatto": [
+    "forma=pentola_tripode"
+   ],
+   "piede.piede_ad_anello": [
+    "forma=bicchiere_o_coppa",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=orcio_da_dispensa"
+   ],
+   "piede.tre_piedi": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa",
+    "materiale_principale=legno_tornito",
+    "materiale_principale=gres",
+    "materiale_principale=peltro",
+    "materiale_principale=maiolica",
+    "materiale_principale=vetro",
+    "materiale_principale=argento",
+    "materiale_principale=argento_dorato"
+   ],
+   "piede.piede_alto": [
+    "forma=scodella_con_tesa",
+    "forma=boccale_con_coperchio",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "coperchio.nessuno": [
+    "forma=boccale_con_coperchio"
+   ],
+   "coperchio.a_cerniera": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa",
+    "materiale_principale=legno_tornito",
+    "materiale_principale=terracotta_grezza",
+    "materiale_principale=ceramica_invetriata",
+    "materiale_principale=maiolica",
+    "materiale_principale=vetro"
+   ],
+   "coperchio.appoggiato": [
+    "forma=piatto_o_tagliere",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile"
+   ],
+   "contenuto.acqua": [
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=boccale_con_coperchio",
+    "forma=bottiglia_o_fiasca",
+    "forma=padella_con_manico"
+   ],
+   "contenuto.vino_o_birra": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile"
+   ],
+   "contenuto.zuppa_o_porridge": [
+    "forma=piatto_o_tagliere",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "contenuto.pane_frutta": [
+    "forma=scodella_con_tesa",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=orcio_da_dispensa"
+   ],
+   "contenuto.fiori_o_altro": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile"
+   ],
+   "fuliggine_o_residui.fuliggine_sul_fondo": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "posizione.sul_tavolo": [
+    "forma=paiolo_appeso",
+    "forma=orcio_da_dispensa"
+   ],
+   "posizione.sulla_mensola_o_credenza": [
+    "forma=paiolo_appeso"
+   ],
+   "posizione.sul_fuoco_o_focolare": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=brocca",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=bottiglia_o_fiasca",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "posizione.appeso_al_muro": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=bicchiere_o_coppa",
+    "forma=pentola_tripode",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "posizione.a_terra": [
+    "forma=ciotola",
+    "forma=scodella_con_tesa",
+    "forma=piatto_o_tagliere",
+    "forma=boccale_con_coperchio",
+    "forma=bicchiere_o_coppa",
+    "forma=padella_con_manico"
+   ],
+   "posizione.in_cesta": [
+    "forma=pentola_tripode",
+    "forma=paiolo_appeso",
+    "forma=padella_con_manico",
+    "forma=catino_o_bacile",
+    "forma=orcio_da_dispensa"
+   ],
+   "decoro.stampato_o_a_rotella": [
+    "materiale_principale=legno_tornito",
+    "materiale_principale=peltro",
+    "materiale_principale=ottone_bronzo",
+    "materiale_principale=maiolica",
+    "materiale_principale=vetro",
+    "materiale_principale=argento",
+    "materiale_principale=argento_dorato"
+   ],
+   "decoro.dipinto": [
+    "materiale_principale=gres",
+    "materiale_principale=peltro",
+    "materiale_principale=ottone_bronzo",
+    "materiale_principale=argento",
+    "materiale_principale=argento_dorato"
+   ],
+   "decoro.sbalzato": [
+    "materiale_principale=legno_tornito",
+    "materiale_principale=terracotta_grezza",
+    "materiale_principale=ceramica_invetriata",
+    "materiale_principale=gres",
+    "materiale_principale=maiolica",
+    "materiale_principale=vetro"
+   ]
+  },
+  "nota": "le quattro principali sono quelle della scheda; «tutte» porta nella catena anche struttura, residui, servizio, decoro e vetrina. Le coerenze (forme per materiale, manici, bocca, piede e coperchio per forma, vetrina solo su ceramica smaltata) stanno in esclude_con: canonico, inventari e Mary Rose; da tarare con lo studio a misure"
+ }
+}

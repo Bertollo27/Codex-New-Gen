@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.ottone_bronzo",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Ottone e bronzo",
+ "descrizione": "ottone e bronzo: colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.7,
+   0.52,
+   0.24
+  ],
+  "chiaro": [
+   0.86,
+   0.68,
+   0.36
+  ],
+  "scuro": [
+   0.4,
+   0.27,
+   0.12
+  ],
+  "patina": [
+   0.24,
+   0.42,
+   0.34
+  ]
+ },
+ "metallico": 1.0,
+ "ruvido": 0.36,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}

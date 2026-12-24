@@ -1,0 +1,29 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.legno_tornito",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Legno tornito (acero, faggio)",
+ "descrizione": "legno tornito (acero, faggio): colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.62,
+   0.45,
+   0.28
+  ],
+  "chiaro": [
+   0.74,
+   0.58,
+   0.38
+  ],
+  "scuro": [
+   0.36,
+   0.24,
+   0.14
+  ]
+ },
+ "metallico": 0.0,
+ "ruvido": 0.55,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}
