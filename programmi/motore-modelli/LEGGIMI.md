@@ -35,3 +35,7 @@ fine (`{"evento":"fine","json","glb"}`); i comandi da mostrare sono in `regole/p
 
 Attrezzi di studio che funzionano solo nella cartella del progetto (leggono gli studi completi): `varieta_sedie.py`,
 `set10.py`, `masso.py`.
+
+## Prova della copia
+
+`node --test programmi/motore-modelli/test/*.test.ts` controlla che ogni file citato da regole, catena e ricette sia nel repository e che una ricetta passata come file si componga. Va lanciata dopo ogni riallineamento con la libreria (non gira da sola su GitHub: le prove automatiche stanno nel core).
