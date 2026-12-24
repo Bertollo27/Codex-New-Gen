@@ -1,0 +1,4 @@
+{"formato": "lusso/1", "titolo": "Cursore del lusso (0 povero, 1 lussuoso)",
+ "descrizione": "Nei gruppi le cui schede hanno il campo «lusso» (0-1) si sceglie la scheda più vicina al cursore più uno scarto fissato dal seme: a parità di seme, muovendo il cursore la stessa stanza si arricchisce a gradini (ogni gruppo ha il suo scarto, quindi i gradini non cadono tutti insieme). Le misure estratte usano gli stessi numeri casuali: cambiano solo se cambiano i loro campi.",
+ "scarto": {"valore": 0.10, "fonte": "scelta di taratura: abbastanza perché due semi non cambino tutto nello stesso punto del cursore"},
+ "predefinito": 0.5}

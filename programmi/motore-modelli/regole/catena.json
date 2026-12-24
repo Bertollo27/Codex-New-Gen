@@ -1,0 +1,20 @@
+{
+ "formato": "catena/1",
+ "titolo": "Catena degli anelli del motore procedurale",
+ "stato": "in prova (ordine proposto, da confermare con Nico)",
+ "descrizione": "Ogni anello è uno script comune a tutti gli oggetti (codice/anelli/<id>.py). L'ordine è un dato: si cambia qui, non nel codice. «dopo» elenca gli anelli che devono venire prima: catena.py rifiuta un ordine che li viola e dice perché.",
+ "anelli": [
+  {"id": "ricetta",   "titolo": "Ricetta",                 "cosa_fa": "legge la ricetta (pezzo o combinazione con nome, scelte, cursori, stile, contesto, seme)", "dopo": []},
+  {"id": "contesto",  "titolo": "Contesto",                "cosa_fa": "unisce il contesto passato da chi chiama (stanza, tavolata) a quello della ricetta: lato del passaggio, ambiente", "dopo": ["ricetta"]},
+  {"id": "stile",     "titolo": "Stile (pesi)",            "cosa_fa": "calibra i pesi di tutte le regole che seguono (regole/stili/*.json): uno stile è una diversa calibrazione delle stesse regole", "dopo": ["ricetta"]},
+  {"id": "materiale", "titolo": "Scelta del materiale",    "cosa_fa": "risolve le schede fino al materiale (stato, livello, materiale): il materiale vincola spessori, intagli e rotture, quindi viene prima della struttura", "dopo": ["stile"]},
+  {"id": "struttura", "titolo": "Struttura",               "cosa_fa": "risolve le altre schede (famiglie di gambe, schienali, traverse…): quali parti ci sono e quante", "dopo": ["materiale"]},
+  {"id": "forma",     "titolo": "Forma",                   "cosa_fa": "costruisce le parti della macrocategoria (codice/forme/<pezzo>.py) nel loro sistema locale, con le misure delle regole; l'asimmetria di forma, se il tipo la ha, nasce qui", "dopo": ["struttura", "contesto"]},
+  {"id": "usura",     "titolo": "Usura e difetti",         "cosa_fa": "spigoli vivi e smussati a tratti, incisioni e segni d'uso; ogni asimmetria di fattura e d'uso ha un motivo (registro DIFETTI)", "dopo": ["forma"]},
+  {"id": "superficie","titolo": "Superficie",              "cosa_fa": "colore, venatura e sporco dalla scheda del materiale; dopo l'usura perché lo sporco si posa nei segni", "dopo": ["forma"]},
+  {"id": "montaggio", "titolo": "Montaggio",               "cosa_fa": "mette ogni parte al suo posto (le parti si lavorano nel loro sistema locale)", "dopo": ["forma"]},
+  {"id": "controllo", "titolo": "Controllo",               "cosa_fa": "ogni parte tocca ciò a cui si unisce e nessuna resta staccata; misure del modello finito; esito nel registro (avvisa, non blocca)", "dopo": ["montaggio"]},
+  {"id": "modello",   "titolo": "Modello",                 "cosa_fa": "salva .blend, .glb e il registro .json (regole usate, schede, difetti, controllo, tempi degli anelli)", "dopo": ["controllo"]}
+ ],
+ "simmetria": "Due asimmetrie distinte (Nico 22/12): quella di FORMA, propria di certi oggetti (es. il cappello del lampione), nasce nell'anello forma; quella di FATTURA e d'USO arriva in usura e difetti, sempre con un motivo. Sedia e tavolo sono simmetrici di forma."
+}

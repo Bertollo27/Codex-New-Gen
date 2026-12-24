@@ -1,0 +1,61 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.faldistorio",
+ "gruppo": "tipo",
+ "titolo": "Faldistorio (seggio a X imbottito)",
+ "lusso": 0.85,
+ "gradino": "principe",
+ "descrizione": "seggio a X in metallo o legno dorato, con sedile di stoffa teso o cuscino, pomoli alti sulle quattro punte; sotto il drappo d'onore",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.738,
+    0.85
+   ],
+   "moda": 0.794,
+   "fonte": "misurato: Met, faldistori XIV-XVII sec. (n=2; id 193332, 468241), n misura=2",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.86,
+    1.06
+   ],
+   "moda": 0.96,
+   "fonte": "misurato: Met, faldistori XIV-XVII sec. (n=2; id 193332, 468241), n misura=2"
+  },
+  "D_su_H": {
+   "campo": [
+    0.66,
+    1.07
+   ],
+   "moda": 0.86,
+   "fonte": "misurato: Met, faldistori XIV-XVII sec. (n=2; id 193332, 468241), n misura=2"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "cuscino",
+   "baldacchino",
+   "pedana",
+   "poggiapiedi"
+  ],
+  "togli": [
+   "fianchi"
+  ]
+ },
+ "epoca": "XIV-XVII sec.",
+ "sotto_fonte": "misurato + canonico",
+ "lettura": "metallo e stoffa preziosa, pomoli, sempre sotto un drappo o un baldacchino",
+ "invecchia": {
+  "ferro": "ruggine nei punti di contatto e nelle giunzioni, chiodi che sporgono",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi",
+  "doratura": "si consuma prima su rilievi e spigoli e lascia vedere il bolo rosso, poi il legno; nelle cavità resta"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met Chair (ferro e seta, Francia fine XIV-inizio XV sec.); Faldstool (ottone e ferro, inizio XVII sec.); canonico: troni a X nei Libri d'Ore (V&A, The real game of thrones)",
+ "peso": 1.0
+}

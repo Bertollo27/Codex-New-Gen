@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "schienale.stecche-verticali",
+ "gruppo": "schienale",
+ "titolo": "Stecche verticali",
+ "peso": 0.3,
+ "descrizione": "2-5 stecche fra i due traversi",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.4,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

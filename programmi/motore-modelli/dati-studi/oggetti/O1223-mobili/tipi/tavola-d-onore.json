@@ -1,0 +1,62 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavola-d-onore",
+ "gruppo": "tipo",
+ "titolo": "Tavola d'onore",
+ "lusso": 0.85,
+ "gradino": "principe",
+ "descrizione": "tavola alta su pedana lungo un lato della sala, sotto un drappo d'onore; più tovaglie sovrapposte che cadono fino a terra, accanto la credenza a gradini con gli argenti",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.75,
+    0.85
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "lungo": {
+   "campo": [
+    3.0,
+    6.0
+   ],
+   "moda": 4.0,
+   "unita": "m",
+   "fonte": "misurato: tovaglia 1590 del Met lunga 5,18 m; tavolo V&A 3,54 m"
+  },
+  "pedana_gradini": {
+   "scelta": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.6,
+    0.4
+   ],
+   "fonte": "canonico"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "tovaglia",
+   "pedana",
+   "baldacchino"
+  ],
+  "togli": []
+ },
+ "epoca": "medievale (canonico)",
+ "sotto_fonte": "canonico + misurato",
+ "lettura": "tutto bianco di lino fino a terra, sopra una pedana, sotto un drappo",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "lino": "ingiallisce, si macchia, si rammenda; frange che si sfilacciano",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "canonico: Très Riches Heures del duca di Berry, gennaio; Met Tablecloth 1590 (lino, 518 × 198 cm)",
+ "peso": 1.0
+}

@@ -1,0 +1,63 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.panca",
+ "gruppo": "tipo",
+ "titolo": "Panca",
+ "lusso": 0.1,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "seduta lunga per più persone, senza schienale: il mobile più comune delle case povere",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "sedile_z": {
+   "campo": [
+    0.42,
+    0.48
+   ],
+   "moda": 0.45,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "largo_sedile": {
+   "campo": [
+    0.9,
+    1.6
+   ],
+   "moda": 1.2,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "profondo_sedile": {
+   "campo": [
+    0.26,
+    0.36
+   ],
+   "moda": 0.3,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  }
+ },
+ "scelte": {
+  "assi_sedile": {
+   "solo": [
+    2,
+    3
+   ]
+  }
+ },
+ "parti": {
+  "togli": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "fianchi"
+  ]
+ },
+ "preferenze": {
+  "traverse": {
+   "traverse.ad-H": 1.0,
+   "traverse.nessuna": -1.0
+  }
+ },
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+}

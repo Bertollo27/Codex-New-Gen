@@ -1,0 +1,59 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavolo-a-cavalletti",
+ "gruppo": "tipo",
+ "titolo": "Tavolo a cavalletti fisso",
+ "lusso": 0.25,
+ "gradino": "artigiano",
+ "descrizione": "piano spesso su due fianchi a cavalletto uniti da una traversa lunga incastrata a cuneo",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.76,
+    0.76
+   ],
+   "moda": 0.76,
+   "unita": "m",
+   "fonte": "misurato: Met, tavolo a cavalletti XVI sec. (n=1; id 208966)"
+  },
+  "lungo": {
+   "campo": [
+    2.38,
+    2.38
+   ],
+   "moda": 2.38,
+   "unita": "m",
+   "fonte": "misurato: Met, tavolo a cavalletti XVI sec. (n=1; id 208966)"
+  },
+  "profondo": {
+   "campo": [
+    0.93,
+    0.93
+   ],
+   "moda": 0.93,
+   "unita": "m",
+   "fonte": "misurato: Met, tavolo a cavalletti XVI sec. (n=1; id 208966)"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "tovaglia"
+  ],
+  "togli": [
+   "intarsi"
+  ]
+ },
+ "epoca": "medievale-XVI sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "due fianchi pieni sagomati, una traversa bassa",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "lino": "ingiallisce, si macchia, si rammenda; frange che si sfilacciano"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met Trestle table (quercia, XVI sec.)",
+ "peso": 1.0
+}

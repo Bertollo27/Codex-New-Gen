@@ -1,0 +1,60 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.cassapanca",
+ "gruppo": "tipo",
+ "titolo": "Cassapanca",
+ "lusso": 0.4,
+ "gradino": "borghese",
+ "descrizione": "cassa con coperchio che fa da sedile, con o senza spalliera e braccioli; contiene la biancheria",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.85,
+    1.15
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "misurato: Met cassapanca e banco-cassa (n=2): 88 e 112 cm"
+  },
+  "lunga": {
+   "campo": [
+    1.8,
+    2.9
+   ],
+   "moda": 1.85,
+   "unita": "m",
+   "fonte": "misurato: Met 183 e 291 cm"
+  },
+  "profonda": {
+   "campo": [
+    0.49,
+    0.95
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "misurato: Met 49 e 95 cm"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "fianchi",
+   "cuscino"
+  ],
+  "togli": [
+   "imbottitura"
+  ]
+ },
+ "epoca": "XV-XVI sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "volume a cassa pieno fino a terra, cuscini sciolti sopra",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met (Bench or Chest, Francia XV sec.; Bench (cassapanca), metà XVI sec.)",
+ "peso": 1.0
+}

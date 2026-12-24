@@ -1,0 +1,58 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia-tornita",
+ "gruppo": "tipo",
+ "titolo": "Sedia tornita",
+ "lusso": 0.25,
+ "gradino": "artigiano",
+ "descrizione": "sedia fatta di fusi torniti incastrati (anche a tre gambe), sedile triangolare d'asse; schienale e braccioli a fusi",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.842,
+    0.975
+   ],
+   "moda": 0.908,
+   "fonte": "misurato: Met, sedie tornite 1550-1625 (n=2; id 191251, 191508), n misura=2",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.72,
+    0.72
+   ],
+   "moda": 0.72,
+   "fonte": "misurato: Met, sedie tornite 1550-1625 (n=2; id 191251, 191508), n misura=1"
+  },
+  "D_su_H": {
+   "campo": [
+    0.53,
+    0.53
+   ],
+   "moda": 0.53,
+   "fonte": "misurato: Met, sedie tornite 1550-1625 (n=2; id 191251, 191508), n misura=1"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli"
+  ],
+  "togli": [
+   "fianchi",
+   "imbottitura"
+  ]
+ },
+ "epoca": "medievale-1625",
+ "sotto_fonte": "misurato + canonico",
+ "lettura": "gabbia di fusi torniti, molte stecche sottili",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met (sedia tornita ca. 1600, frassino e velluto; sedia a tre gambe fine XVI); canonico: sedia del vescovo di Hereford (XII-XIII sec.)",
+ "peso": 1.0
+}

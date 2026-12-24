@@ -1,0 +1,22 @@
+{
+ "formato": "scheda/1",
+ "id": "schienale.a-scala",
+ "gruppo": "schienale",
+ "titolo": "A scala",
+ "peso": 0.2,
+ "descrizione": "pioli orizzontali",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "scelte": {
+  "stecche": {
+   "solo": [
+    2,
+    3
+   ]
+  }
+ },
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.15,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

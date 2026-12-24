@@ -1,0 +1,59 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavolo-intagliato",
+ "gruppo": "tipo",
+ "titolo": "Tavolo intagliato da sala",
+ "lusso": 0.7,
+ "gradino": "nobile",
+ "descrizione": "tavolo in noce con fianchi a lira o a mensola pieni e intagliati (volute, maschere, zampe ferine) e traversa intagliata",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.64,
+    0.75
+   ],
+   "moda": 0.69,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli intagliati XV-XVI sec. (n=2; id 191124, 468074)"
+  },
+  "lungo": {
+   "campo": [
+    1.57,
+    1.99
+   ],
+   "moda": 1.78,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli intagliati XV-XVI sec. (n=2; id 191124, 468074)"
+  },
+  "profondo": {
+   "campo": [
+    0.98,
+    1.1
+   ],
+   "moda": 1.04,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli intagliati XV-XVI sec. (n=2; id 191124, 468074)"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "tovaglia",
+   "intarsi",
+   "fianchi"
+  ],
+  "togli": []
+ },
+ "epoca": "XV-XVI sec. (Italia)",
+ "sotto_fonte": "misurato",
+ "lettura": "fianchi pieni e scolpiti come sculture, legno scuro",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "intarsi": "tessere che si sollevano o mancano, fughe che si aprono, osso e avorio che ingialliscono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met Table (noce intagliato XVI; Italia inizio XVI)",
+ "peso": 1.0
+}

@@ -1,0 +1,37 @@
+{
+ "formato": "materiale/1",
+ "id": "legno.quercia",
+ "gruppo": "materiale",
+ "famiglia": "legno",
+ "titolo": "Quercia",
+ "peso": 0.2,
+ "descrizione": "bruno grigiastro, fibra dritta e fitta",
+ "colori": {
+  "base": [
+   0.5,
+   0.38,
+   0.25
+  ],
+  "vena": [
+   0.36,
+   0.26,
+   0.16
+  ],
+  "chiaro": [
+   0.6,
+   0.48,
+   0.34
+  ]
+ },
+ "passo_anelli": 0.0042,
+ "contrasto_vena": 0.5,
+ "nodi_per": 0.8,
+ "intarsio": [
+  0.86,
+  0.74,
+  0.55
+ ],
+ "fonte": "colori indicativi (sRGB) da campioni di legno noti, da misurare sulle tavole dello studio usura (usura/tavola-legno-1.jpg)",
+ "lusso": 0.45,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)"
+}

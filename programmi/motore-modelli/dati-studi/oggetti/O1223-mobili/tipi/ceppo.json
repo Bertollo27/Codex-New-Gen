@@ -1,0 +1,43 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.ceppo",
+ "gruppo": "tipo",
+ "titolo": "Ceppo",
+ "lusso": 0.0,
+ "gradino": "misero",
+ "descrizione": "tronco segato o spaccato usato come sedile, o cassa rovesciata",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.35,
+    0.48
+   ],
+   "moda": 0.42,
+   "unita": "m",
+   "fonte": "canonico: altezza di seduta; misura d'uso"
+  }
+ },
+ "parti": {
+  "aggiungi": [],
+  "togli": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "fianchi",
+   "intarsi"
+  ]
+ },
+ "epoca": "ogni epoca",
+ "sotto_fonte": "canonico",
+ "lettura": "un solo volume grezzo, corteccia o segni d'ascia",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "miniature di cucine e stalle (Libri d'Ore, Tacuinum Sanitatis)",
+ "peso": 1.0
+}

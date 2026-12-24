@@ -1,0 +1,59 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia-d-onore",
+ "gruppo": "tipo",
+ "titolo": "Sedia d'onore (a cassa, schienale alto)",
+ "lusso": 0.7,
+ "gradino": "nobile",
+ "descrizione": "seggio a cassa chiusa fino a terra, braccioli a pannello, schienale pannellato molto più alto della testa, spesso con cresta o baldacchino di legno; intagli a pergamena o a traforo gotico",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.68,
+    2.06
+   ],
+   "moda": 1.822,
+   "fonte": "misurato: Met, seggi a schienale alto 1450-1530 (n=7; id 197165, 462999, 466240, 471298, 471315, 471833, 471838), n misura=7",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.37,
+    0.52
+   ],
+   "moda": 0.4,
+   "fonte": "misurato: Met, seggi a schienale alto 1450-1530 (n=7; id 197165, 462999, 466240, 471298, 471315, 471833, 471838), n misura=7"
+  },
+  "D_su_H": {
+   "campo": [
+    0.26,
+    0.3
+   ],
+   "moda": 0.28,
+   "fonte": "misurato: Met, seggi a schienale alto 1450-1530 (n=7; id 197165, 462999, 466240, 471298, 471315, 471833, 471838), n misura=7"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "fianchi",
+   "cuscino",
+   "poggiapiedi"
+  ],
+  "togli": []
+ },
+ "epoca": "XV-inizio XVI sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "lo schienale supera di molto la testa (alta 1,7-2,1 m contro 0,8-1 m di una sedia): è il segno più forte del rango",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met High-Backed Chair (Francia, Paesi Bassi, XV sec.), High-Back Seat (Francia XV sec.)",
+ "peso": 1.0
+}

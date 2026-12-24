@@ -1,0 +1,127 @@
+{
+ "formato": "scheda/1",
+ "id": "livello.piccolo-nobile",
+ "gruppo": "livello",
+ "titolo": "Patrizio",
+ "peso": 0.1,
+ "descrizione": "mobile da casa di un cavaliere o di un piccolo signore: legni buoni, intagli, qualche intarsio",
+ "preferenze": {
+  "materiale": {
+   "legno.ciliegio": 1.5,
+   "legno.noce": 1.0,
+   "legno.abete": -1.5
+  },
+  "gambe": {
+   "gambe.tornite": 1.0,
+   "gambe.a-sciabola": 1.5,
+   "gambe.squadrate": -0.3
+  },
+  "schienale": {
+   "schienale.stecca-centrale": 1.5,
+   "schienale.a-scala": -0.2
+  },
+  "cresta": {
+   "cresta.a-orecchie": 1.0,
+   "cresta.ad-arco": 0.6
+  }
+ },
+ "cursori_per": {
+  "asimmetria": 0.6
+ },
+ "fonte": "contesto sociale; misure dalle poltrone del Met",
+ "si_applica": [
+  "sedia",
+  "tavolo"
+ ],
+ "per_pezzo": {
+  "sedia": {
+   "campi": {
+    "alta": {
+     "campo": [
+      0.98,
+      1.16
+     ],
+     "moda": 1.06,
+     "fonte": "Met armchair (11 poltrone, H 111 cm ± 14%, statistiche-tipi.json): parte bassa del campo"
+    },
+    "W_su_H": {
+     "campo": [
+      0.52,
+      0.64
+     ],
+     "moda": 0.56,
+     "fonte": "Met armchair: W/H 0,559"
+    },
+    "D_su_H": {
+     "campo": [
+      0.44,
+      0.56
+     ],
+     "moda": 0.47,
+     "fonte": "Met armchair: D/H 0,445"
+    },
+    "traverso_alto_h": {
+     "campo": [
+      0.08,
+      0.13
+     ],
+     "moda": 0.1,
+     "fonte": "misura d'uso"
+    }
+   },
+   "scelte": {
+    "intaglio": {
+     "esclude": [
+      "nessuno"
+     ]
+    }
+   },
+   "parti": {
+    "aggiungi": [
+     "braccioli",
+     "intarsi"
+    ]
+   }
+  },
+  "tavolo": {
+   "campi": {
+    "lungo": {
+     "campo": [
+      1.3,
+      1.9
+     ],
+     "moda": 1.6,
+     "fonte": "misura d'uso (tavolo da sala)"
+    },
+    "profondo": {
+     "campo": [
+      0.75,
+      0.95
+     ],
+     "moda": 0.85,
+     "fonte": "misura d'uso"
+    }
+   },
+   "parti": {
+    "aggiungi": [
+     "intarsi",
+     "tovaglia"
+    ]
+   },
+   "scelte": {
+    "traversa_mezzo": {
+     "solo": [
+      false
+     ]
+    }
+   }
+  }
+ },
+ "lusso": 0.55,
+ "fonte_lusso": "scala del lusso a 8 gradini (thread oggetti reali, ricerca-reale/oggetti/O1223-mobili/tipi/scala-lusso.md), sulle tappe di Nico",
+ "parti": {
+  "aggiungi": [
+   "intarsi"
+  ]
+ }
+}

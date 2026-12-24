@@ -1,0 +1,54 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavola-regale",
+ "gruppo": "tipo",
+ "titolo": "Tavola regale",
+ "lusso": 1.0,
+ "gradino": "re",
+ "descrizione": "come la tavola d'onore ma su pedana più alta, con stoffe d'oro, nef e vasellame d'oro; nel Rinascimento piano di marmi e pietre dure",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.8,
+    0.95
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "misurato: Tavolo Farnese (Met, 1565-73) 95 cm; misura d'uso"
+  },
+  "lungo": {
+   "campo": [
+    3.5,
+    6.0
+   ],
+   "moda": 4.0,
+   "unita": "m",
+   "fonte": "misurato: Tavolo Farnese 379 × 168 cm"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "tovaglia",
+   "pedana",
+   "baldacchino",
+   "intarsi"
+  ],
+  "togli": []
+ },
+ "epoca": "canonico (Tavolo Farnese: Rinascimento)",
+ "sotto_fonte": "canonico + misurato",
+ "lettura": "pietra e oro, alzato, tutto sotto un baldacchino",
+ "invecchia": {
+  "lino": "ingiallisce, si macchia, si rammenda; frange che si sfilacciano",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi",
+  "doratura": "si consuma prima su rilievi e spigoli e lascia vedere il bolo rosso, poi il legno; nelle cavità resta",
+  "intarsi": "tessere che si sollevano o mancano, fughe che si aprono, osso e avorio che ingialliscono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met The Farnese Table (marmi e pietre dure, 1565-73); canonico: banchetti regali nelle miniature",
+ "peso": 1.0,
+ "altra_epoca": "piano in pietre dure = Rinascimento"
+}

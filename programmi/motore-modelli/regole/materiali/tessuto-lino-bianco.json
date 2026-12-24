@@ -1,0 +1,31 @@
+{
+ "formato": "materiale/1",
+ "id": "tessuto.lino-bianco",
+ "gruppo": "tessuto",
+ "famiglia": "tessuto",
+ "titolo": "Lino bianco",
+ "lusso": 0.6,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "descrizione": "lino sbiancato, da tovaglia buona",
+ "colori": {
+  "base": [
+   0.88,
+   0.86,
+   0.8
+  ],
+  "scuro": [
+   0.62,
+   0.6,
+   0.55
+  ],
+  "chiaro": [
+   0.96,
+   0.95,
+   0.92
+  ]
+ },
+ "disegno": "liscio",
+ "passo": 0.04,
+ "lucido": 0.0,
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+}
