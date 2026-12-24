@@ -109,11 +109,19 @@
       "sposta": {
        "V-INS": {
         "villaggio": 1.5,
-        "casale": 2
+        "casale": 2,
+        "isolato": 2,
+        "città_murata": 1.5
        },
        "V-MES": {
         "campo": 2
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       },
       "nota": "alberi da frutto vicino alle case"
      },
@@ -182,8 +190,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-ABB": {
-        "abbandonato_da_decenni": 3
+        "abbandonato_da_decenni": 3,
+        "abitato": 1.0,
+        "rovina_antica": 3
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {
@@ -346,8 +362,14 @@
       "sposta": {
        "V-ETA": {
         "generazioni": 3,
-        "secoli": 3
+        "secoli": 3,
+        "recente": 0.33
        }
+      },
+      "stimati": {
+       "V-ETA": [
+        "recente"
+       ]
       }
      },
      {
@@ -397,8 +419,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-ABB": {
-        "abbandonato_da_anni": 3
+        "abbandonato_da_anni": 3,
+        "abitato": 1.0,
+        "rovina_antica": 3
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {

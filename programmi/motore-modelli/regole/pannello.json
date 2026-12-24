@@ -76,5 +76,301 @@
    "predefinito": 1,
    "descrizione": "scostamenti di fattura"
   }
- ]
+ ],
+ "scelte": [
+  {
+   "id": "composizione",
+   "campo": "sedute.composizione",
+   "titolo": "Sedute",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatiche"
+    },
+    {
+     "id": "singole",
+     "testo": "sedie"
+    },
+    {
+     "id": "panche",
+     "testo": "panche"
+    },
+    {
+     "id": "sgabelli",
+     "testo": "sgabelli"
+    },
+    {
+     "id": "misto",
+     "testo": "panca e sedie"
+    },
+    {
+     "id": "nessuna",
+     "testo": "nessuna"
+    }
+   ]
+  },
+  {
+   "id": "posti",
+   "campo": "sedute.posti",
+   "titolo": "Posti",
+   "predefinito": "auto",
+   "valori": [
+    {
+     "id": "auto",
+     "testo": "quanti ne stanno"
+    },
+    {
+     "id": 1,
+     "testo": "1"
+    },
+    {
+     "id": 2,
+     "testo": "2"
+    },
+    {
+     "id": 3,
+     "testo": "3"
+    },
+    {
+     "id": 4,
+     "testo": "4"
+    },
+    {
+     "id": 6,
+     "testo": "6"
+    },
+    {
+     "id": 8,
+     "testo": "8"
+    }
+   ]
+  },
+  {
+   "id": "piano",
+   "campo": "scelte.piano",
+   "titolo": "Forma del tavolo",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatica"
+    },
+    {
+     "id": "rettangolare",
+     "testo": "rettangolare"
+    },
+    {
+     "id": "quadrato",
+     "testo": "quadrato"
+    },
+    {
+     "id": "rotondo",
+     "testo": "rotondo"
+    },
+    {
+     "id": "ovale",
+     "testo": "ovale"
+    },
+    {
+     "id": "poligonale",
+     "testo": "ottagono"
+    },
+    {
+     "id": "a_mezzaluna_da_muro",
+     "testo": "mezzaluna"
+    }
+   ]
+  },
+  {
+   "id": "sostegno",
+   "campo": "scelte.sostegno",
+   "titolo": "Sostegno",
+   "gruppo": "altro",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatica"
+    },
+    {
+     "id": "gambe_fisse",
+     "testo": "gambe fisse"
+    },
+    {
+     "id": "cavalletti",
+     "testo": "cavalletti"
+    },
+    {
+     "id": "piede_centrale",
+     "testo": "piede centrale"
+    },
+    {
+     "id": "a_X",
+     "testo": "a X"
+    }
+   ]
+  },
+  {
+   "id": "copertura",
+   "campo": "scelte.copertura",
+   "titolo": "Copertura",
+   "gruppo": "altro",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatica"
+    },
+    {
+     "id": "nessuna",
+     "testo": "nessuna"
+    },
+    {
+     "id": "tela_grezza",
+     "testo": "tela grezza"
+    },
+    {
+     "id": "tovaglia_intera_bianca",
+     "testo": "tovaglia intera bianca"
+    },
+    {
+     "id": "tovaglia_doppia_con_sovratovaglia",
+     "testo": "tovaglia doppia con sovratovaglia"
+    },
+    {
+     "id": "mezza_tovaglia_runner",
+     "testo": "mezza tovaglia runner"
+    },
+    {
+     "id": "striscia_sul_bordo",
+     "testo": "striscia sul bordo"
+    },
+    {
+     "id": "tovaglia_rigata_o_a_quadri",
+     "testo": "tovaglia rigata o a quadri"
+    },
+    {
+     "id": "panno_o_tappeto_da_tavolo",
+     "testo": "panno o tappeto da tavolo"
+    },
+    {
+     "id": "tovaglia_sporca_o_strappata",
+     "testo": "tovaglia sporca o strappata"
+    }
+   ]
+  },
+  {
+   "id": "apparecchiatura",
+   "campo": "scelte.apparecchiatura",
+   "titolo": "Sul tavolo",
+   "gruppo": "altro",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatica"
+    },
+    {
+     "id": "vuota",
+     "testo": "vuota"
+    },
+    {
+     "id": "lavoro_in_corso",
+     "testo": "lavoro in corso"
+    },
+    {
+     "id": "pasto_quotidiano",
+     "testo": "pasto quotidiano"
+    },
+    {
+     "id": "convito_imbandito",
+     "testo": "convito imbandito"
+    },
+    {
+     "id": "avanzi_e_disordine",
+     "testo": "avanzi e disordine"
+    },
+    {
+     "id": "abbandonata",
+     "testo": "abbandonata"
+    }
+   ]
+  },
+  {
+   "id": "finitura",
+   "campo": "scelte.finitura",
+   "titolo": "Finitura del tavolo",
+   "gruppo": "altro",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatica"
+    },
+    {
+     "id": "grezza",
+     "testo": "grezza"
+    },
+    {
+     "id": "piallata",
+     "testo": "piallata"
+    },
+    {
+     "id": "oliata_o_cerata",
+     "testo": "oliata o cerata"
+    },
+    {
+     "id": "dipinta",
+     "testo": "dipinta"
+    },
+    {
+     "id": "lucidata",
+     "testo": "lucidata"
+    }
+   ]
+  },
+  {
+   "id": "decoro",
+   "campo": "scelte.decoro",
+   "titolo": "Decoro del tavolo",
+   "gruppo": "altro",
+   "predefinito": "automatica",
+   "valori": [
+    {
+     "id": "automatica",
+     "testo": "automatica"
+    },
+    {
+     "id": "nessuno",
+     "testo": "nessuno"
+    },
+    {
+     "id": "smussi_e_scanalature",
+     "testo": "smussi e scanalature"
+    },
+    {
+     "id": "intaglio_gotico",
+     "testo": "intaglio gotico"
+    },
+    {
+     "id": "intarsio",
+     "testo": "intarsio"
+    },
+    {
+     "id": "ferramenta_decorativa",
+     "testo": "ferramenta decorativa"
+    },
+    {
+     "id": "stemma",
+     "testo": "stemma"
+    },
+    {
+     "id": "doratura",
+     "testo": "doratura"
+    }
+   ]
+  }
+ ],
+ "nota_scelte": "«campo» è il percorso nella ricetta; il predefinito (automatico) non si scrive. Le scelte.* valgono per il tavolo; le sedute le prende dal tavolo e dalla composizione."
 }

@@ -69,6 +69,7 @@ from tavolo_forma import dimensioni
 FORMA_T, TL, TP = dimensioni(RT)                     # stessa forma e misure che costruirà forme/tavolo.py (tondo, ovale, mezzaluna…)
 SCELTE_T = {g: RT.usate[g]["id"] for g in ("piano", "sostegno", "copertura", "apparecchiatura", "sedute") if g in RT.usate}
 dove = R.scelta("tavolo_al_muro", "disposizione"); sc_ = R.campo("tavolo_scosta_muro"); gi = math.radians(R.campo("tavolo_giro"))
+SCELTE_T["posizione"] = "centro_stanza" if dove == "libero" else "contro_il_muro"     # variabile dello studio dalla disposizione
 rt = R.caso("tavolo")
 if dove == "muro dietro":   TX, TY, TA = X0 + 0.15 + rt.uniform(0, 0.8) + TL / 2, Y1 - TP / 2 - sc_, gi
 elif dove == "muro sinistro": TX, TY, TA = X0 + TP / 2 + sc_, Y1 - 0.25 - rt.uniform(0, 0.7) - TL / 2, math.pi / 2 + gi

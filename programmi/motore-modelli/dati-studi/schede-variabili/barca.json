@@ -21,19 +21,19 @@
       "fonte": "misurato",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 2
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
      },
      {
       "id": "barchino_a_fondo_piatto",
       "frequenza": 0.3,
       "fonte": "canonico",
-      "sposta": {
-       "V-AMB": {
-        "fiume": 3
-       }
-      }
+      "nota": "più frequente sui fiumi e negli stagni"
      },
      {
       "id": "barca_a_fasciame_sovrapposto",
@@ -161,9 +161,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    }
@@ -233,9 +239,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.5,
         "primo_rinascimento": 2
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:alto_medioevo"
+      ]
      },
      {
       "id": "tonda",
@@ -352,9 +362,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    }
@@ -418,5 +434,6 @@
    "regola": "se A allora B: vela latina con scafo a paro mediterraneo; quadra con fasciame sovrapposto nordico",
    "fonte": "canonico"
   }
- ]
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
 }

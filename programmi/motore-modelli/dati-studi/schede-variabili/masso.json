@@ -231,8 +231,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 2
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.5
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       }
      },
      {
@@ -285,8 +291,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-ABB": {
-        "rovina_antica": 2
+        "rovina_antica": 2,
+        "abitato": 1.0
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato"
+       ]
       }
      },
      {

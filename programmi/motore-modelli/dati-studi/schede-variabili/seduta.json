@@ -24,9 +24,13 @@
        "V-LUS": {
         "misero": 4,
         "contadino": 1.5,
-        "borghese": 0
+        "borghese": 0,
+        "re": 0
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:re"
+      ]
      },
      {
       "id": "sgabello_piantato",
@@ -34,10 +38,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 1.8,
         "contadino": 1.8,
-        "nobile": 0.2
+        "nobile": 0.2,
+        "re": 0.2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "sgabello_a_tavole",
@@ -62,10 +72,16 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0.5,
         "patrizio": 3,
-        "nobile": 2
+        "nobile": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "cassapanca",
@@ -73,10 +89,16 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0.5,
         "borghese": 2,
-        "patrizio": 2
+        "patrizio": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "sedia",
@@ -100,10 +122,16 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0.33,
         "borghese": 3,
-        "patrizio": 3
+        "patrizio": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "sedia_a_X",
@@ -121,10 +149,16 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "nobile": 10,
-        "principe": 8
+        "principe": 8,
+        "re": 8
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "faldistorio",
@@ -142,9 +176,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "re": 100
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    },
@@ -198,10 +236,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 1.5,
         "contadino": 1.5,
-        "nobile": 0.2
+        "nobile": 0.2,
+        "re": 0.2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "basso_alle_scapole",
@@ -214,9 +258,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "misero": 0.5,
+        "borghese": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "sopra_la_testa",
@@ -224,11 +274,17 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0.17,
         "nobile": 6,
-        "principe": 6
+        "principe": 6,
+        "re": 6
        }
       },
-      "nota": "seggi d'onore Met 1,7-2,1 m"
+      "nota": "seggi d'onore Met 1,7-2,1 m",
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "a_timpano_con_guglie",
@@ -236,9 +292,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "re": 40
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      },
      {
       "id": "girevole_banc_tournis",
@@ -246,10 +306,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "basso_medioevo": 2
+        "alto_medioevo": 0.5,
+        "basso_medioevo": 2,
+        "primo_rinascimento": 2.0
        }
       },
-      "nota": "si ribalta verso il fuoco"
+      "nota": "si ribalta verso il fuoco",
+      "stimati": [
+       "V-EPO:alto_medioevo",
+       "V-EPO:primo_rinascimento"
+      ]
      }
     ]
    }
@@ -367,9 +433,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "nobile": 2
+        "misero": 0.5,
+        "nobile": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "a_X",
@@ -382,9 +454,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    },
@@ -433,9 +511,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "curvi_a_X",
@@ -476,9 +560,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "patrizio": 3
+        "misero": 0.33,
+        "patrizio": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "coperchio_di_cassa",
@@ -499,9 +589,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "cuscino_sciolto",
@@ -509,9 +605,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "misero": 0.5,
+        "borghese": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "drappo_steso_bancale",
@@ -519,9 +621,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "patrizio": 3
+        "misero": 0.33,
+        "patrizio": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "imbottitura_fissa_con_chiodi",
@@ -529,9 +637,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.33,
+        "nobile": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "velluto_con_frange",
@@ -539,10 +653,14 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "principe": 8,
         "re": 8
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    },
@@ -614,10 +732,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "nobile": 5,
         "re": 10
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    },
@@ -636,10 +758,14 @@
       "sposta": {
        "V-LUS": {
         "misero": 0.2,
-        "contadino": 0.4
+        "contadino": 0.4,
+        "re": 3
        }
       },
-      "nota": "Nico 24/12: le sedie dello stesso tavolo sono coordinate, salvo i più poveri"
+      "nota": "Nico 24/12: le sedie dello stesso tavolo sono coordinate, salvo i più poveri",
+      "stimati": [
+       "V-LUS:re"
+      ]
      },
      {
       "id": "spaiate",
@@ -647,12 +773,16 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
-        "contadino": 3,
         "misero": 4,
+        "contadino": 3,
         "borghese": 0.3,
-        "nobile": 0.1
+        "nobile": 0.1,
+        "re": 0.1
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:re"
+      ]
      }
     ]
    },
@@ -670,10 +800,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "nobile": 5,
-        "principe": 10
+        "principe": 10,
+        "re": 10
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "baldacchino",
@@ -681,10 +817,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "principe": 20,
         "re": 40
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    }
@@ -720,9 +860,15 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "metallo",
@@ -743,9 +889,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "contadino": 2.5
+        "misero": 2.5,
+        "contadino": 2.5,
+        "re": 0.4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "piallata",
@@ -763,9 +915,15 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
-        "patrizio": 2
+        "misero": 0.5,
+        "patrizio": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "dorata",
@@ -773,10 +931,14 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "principe": 6,
         "re": 10
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    },
@@ -825,9 +987,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    }
@@ -968,5 +1136,6 @@
    "regola": "stesso valore di famiglia, legno e decoro salvo i gradini più poveri",
    "fonte": "Nico 24/12"
   }
- ]
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
 }

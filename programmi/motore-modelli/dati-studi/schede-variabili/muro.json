@@ -25,11 +25,17 @@
       "sposta": {
        "V-DIS": {
         "pietra:scarsa": 2,
-        "pietra:assente": 4
+        "pietra:assente": 4,
+        "pietra:abbondante": 0.25
        },
        "V-CLI": {
         "caldo_secco": 3
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "pietra:abbondante"
+       ]
       }
      },
      {
@@ -45,8 +51,14 @@
         "montano": 3
        },
        "V-DIS": {
-        "legno:abbondante": 2
+        "legno:abbondante": 2,
+        "legno:assente": 0.5
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "legno:assente"
+       ]
       }
      },
      {
@@ -59,8 +71,14 @@
         "pietra:assente": 0
        },
        "V-LUS": {
-        "misero": 1.2
+        "misero": 1.2,
+        "re": 0.83
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
       }
      },
      {
@@ -74,11 +92,23 @@
         "mediterranea": 0.2
        },
        "V-INS": {
-        "città": 1.8
+        "città": 1.8,
+        "isolato": 0.56,
+        "città_murata": 1.8
        },
        "V-DIS": {
-        "legno:abbondante": 1.5
+        "legno:abbondante": 1.5,
+        "legno:assente": 0.67
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ],
+       "V-DIS": [
+        "legno:assente"
+       ]
       }
      },
      {
@@ -88,8 +118,16 @@
       "sposta": {
        "V-LUS": {
         "borghese": 1.5,
-        "patrizio": 2
+        "patrizio": 2,
+        "misero": 0.5,
+        "re": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -99,11 +137,19 @@
       "sposta": {
        "V-DIS": {
         "argilla:abbondante": 3,
-        "pietra:abbondante": 0.5
+        "argilla:assente": 0.33,
+        "pietra:abbondante": 0.5,
+        "pietra:assente": 2.0
        },
        "V-REG": {
         "nordica": 2
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "argilla:assente",
+        "pietra:assente"
+       ]
       }
      },
      {
@@ -114,12 +160,20 @@
        "V-LUS": {
         "patrizio": 3,
         "nobile": 6,
-        "principe": 8
+        "principe": 8,
+        "misero": 0.12,
+        "re": 8
        },
        "V-MES": {
         "chiesa": 6,
         "castello": 6
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ]
@@ -139,8 +193,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "misero": 2
+        "misero": 2,
+        "re": 0.5
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
       }
      },
      {
@@ -154,8 +214,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -165,11 +233,19 @@
       "sposta": {
        "V-LUS": {
         "patrizio": 3,
-        "nobile": 4
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
        },
        "V-MES": {
         "chiesa": 4
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ]
@@ -196,8 +272,16 @@
        "V-STA": {
         "vecchio": 2,
         "rotto": 4,
-        "in_rovina": 6
+        "in_rovina": 6,
+        "nuovo": 0.17,
+        "rudere": 6
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      }
     ]
@@ -275,8 +359,14 @@
        "V-EPO": {
         "alto_medioevo": 4,
         "pieno_medioevo": 1.5,
-        "basso_medioevo": 0.3
+        "basso_medioevo": 0.3,
+        "primo_rinascimento": 0.15
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       }
      },
      {
@@ -312,8 +402,14 @@
        "V-EPO": {
         "basso_medioevo": 1,
         "primo_rinascimento": 3,
-        "pieno_medioevo": 0.1
+        "pieno_medioevo": 0.1,
+        "alto_medioevo": 0.05
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
       }
      }
     ],
@@ -359,8 +455,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-STA": {
-        "vecchio": 2
+        "vecchio": 2,
+        "nuovo": 0.5,
+        "rudere": 2
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      },
      {
@@ -414,11 +518,23 @@
       "fonte": "canonico",
       "sposta": {
        "V-CUR": {
-        "trascurato": 3
+        "trascurato": 3,
+        "restaurato": 0.33
        },
        "V-ABB": {
-        "abbandonato_da_anni": 4
+        "abbandonato_da_anni": 4,
+        "abitato": 1.0,
+        "rovina_antica": 4
        }
+      },
+      "stimati": {
+       "V-CUR": [
+        "restaurato"
+       ],
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {
@@ -428,8 +544,16 @@
       "sposta": {
        "V-ABB": {
         "abbandonato_da_anni": 5,
-        "abbandonato_da_decenni": 8
+        "abbandonato_da_decenni": 8,
+        "abitato": 1.0,
+        "rovina_antica": 8
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {
@@ -439,8 +563,16 @@
       "sposta": {
        "V-STA": {
         "rotto": 5,
-        "in_rovina": 6
+        "in_rovina": 6,
+        "nuovo": 0.17,
+        "rudere": 6
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      },
      {
@@ -455,8 +587,14 @@
       "sposta": {
        "V-RIP": {
         "riuso": 6,
-        "materiale_di_spoglio": 6
+        "materiale_di_spoglio": 6,
+        "nessuna": 1.0
        }
+      },
+      "stimati": {
+       "V-RIP": [
+        "nessuna"
+       ]
       }
      },
      {
@@ -574,8 +712,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 5
+        "nobile": 5,
+        "misero": 0.2,
+        "re": 5
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ]

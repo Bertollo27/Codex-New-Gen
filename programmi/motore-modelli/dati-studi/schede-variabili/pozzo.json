@@ -41,8 +41,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 1.5
+        "borghese": 1.5,
+        "misero": 0.67,
+        "re": 1.5
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -52,8 +60,16 @@
       "sposta": {
        "V-INS": {
         "città": 4,
-        "villaggio": 0.3
+        "villaggio": 0.3,
+        "isolato": 0.15,
+        "città_murata": 4
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -65,8 +81,16 @@
         "montano": 3
        },
        "V-INS": {
-        "borgo": 2
+        "borgo": 2,
+        "isolato": 0.5,
+        "città_murata": 2
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -82,11 +106,23 @@
        "V-INS": {
         "città": 6,
         "città_murata": 8,
-        "villaggio": 0.1
+        "villaggio": 0.1,
+        "isolato": 0.05
        },
        "V-LUS": {
-        "nobile": 4
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato"
+       ],
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "poche scansioni leggibili (LIM-E2232-08)"
      }
@@ -113,8 +149,16 @@
       "sposta": {
        "V-LUS": {
         "borghese": 2,
-        "patrizio": 3
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -208,8 +252,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "patrizio": 3
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -306,8 +358,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-ABB": {
-        "abbandonato_da_anni": 6
+        "abbandonato_da_anni": 6,
+        "abitato": 1.0,
+        "rovina_antica": 6
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {
@@ -316,8 +376,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-STA": {
-        "logoro": 3
+        "logoro": 3,
+        "nuovo": 0.33,
+        "rudere": 3
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      }
     ],
@@ -355,8 +423,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "borgo": 2
+        "borgo": 2,
+        "isolato": 0.5,
+        "città_murata": 2
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -388,8 +464,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -424,8 +508,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 5
+        "nobile": 5,
+        "misero": 0.2,
+        "re": 5
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {

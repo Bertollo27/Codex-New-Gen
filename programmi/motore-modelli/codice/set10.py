@@ -19,7 +19,12 @@ def etichetta(j):
     m = j["regole"].get("misure", {})
     if PEZZO not in A_SE:                           # dalla catena: le schede scelte dicono cosa lo distingue
         u = j["regole"]["schede"]["usate"]; t = lambda g: u[g]["titolo"] if g in u else None
-        ing = j["ingombro_m"]
+        ing = j["ingombro_m"]; vr = j["regole"].get("variabili")
+        if vr:                                           # variabili della scheda (catena con «tutte»)
+            q = lambda k: (", ".join(vr[k]["valore"]) if isinstance(vr[k]["valore"], list) else str(vr[k]["valore"])).replace("_", " ") if k in vr and vr[k].get("valore") not in (None, [], "nessuna", "nessuno") else None
+            return [f"{ing[0]:.2f} × {ing[1]:.2f} m", " · ".join(x for x in (q("piano"), q("sostegno"), t("materiale"), t("livello")) if x),
+                    " · ".join(x for x in (q("copertura"), q("apparecchiatura")) if x) or "senza tovaglia",
+                    " · ".join(x for x in (("sedute: " + q("sedute")) if q("sedute") else None,) if x)]
         r1 = " · ".join(x for x in (t("tipo"), t("livello")) if x) or PEZZO
         r2 = " · ".join(x for x in (t("materiale"), t("tessuto") if any(p in j["regole"]["schede"].get("parti", []) for p in ("cuscino", "imbottitura", "tovaglia")) else None, t("stato")) if x)
         r3 = " · ".join(x for x in (t("gambe"), t("schienale")) if x)
@@ -54,7 +59,7 @@ def copertura(REG):
     sys.path.insert(0, QUI); from regole import RICERCA, CARTELLA_REGOLE
     conf = json.load(open(os.path.join(CARTELLA_REGOLE, PEZZO + ".json"), encoding="utf-8")).get("variabili")
     if not conf: return None
-    sv = json.load(open(os.path.join(RICERCA, "schede-variabili", conf["scheda"] + ".json"), encoding="utf-8"))
+    sv = json.load(open(os.path.join(RICERCA, "schede-variabili", conf["scheda"] + ".json"), encoding="utf-8")) if "scheda" in conf else None
     norma = lambda v: str(v).replace(" ", "_")
     def valore(j, campo):
         """Valore di una variabile per un esemplare: campo del registro, valore fisso del motore, segno presente o no,
@@ -65,6 +70,27 @@ def copertura(REG):
         v = max(j["ingombro_m"]) if campo.get("ingombro_max") else j.get(campo.get("numero"))
         return [c for soglia, c in campo["classi"] if v >= soglia][-1]
     out = []
+    if conf.get("tutte"):     # pezzi della catena: ogni modello scrive regole.variabili, nessuna mappa a mano
+        sv = json.load(open(os.path.join(RICERCA, conf["file"]), encoding="utf-8"))
+        for nome, chiave in conf["gruppi"].items():
+            sez, vid = chiave.split(".", 1); var = next(v for v in sv["sezioni"][sez] if v["id"] == vid)
+            nonc = set(x for j in REG for x in j["regole"].get("variabili", {}).get(nome, {}).get("valori_non_costruibili", []))
+            valori = []
+            for x in var["valori"]:
+                dove, stati = [], set()
+                for j in REG:
+                    vv = j["regole"].get("variabili", {}).get(nome, {}); val = vv.get("valore")
+                    if (x["id"] in val) if isinstance(val, list) else (norma(val) == x["id"]): dove.append(j["n"]); stati.add(vv.get("stato", ""))
+                f = x.get("frequenza", 0.0)
+                if dove: stato = "troppi" if len(dove) > 10 * f + 2 else ("coperto" if any(st == "costruito" for st in stati) else "scelto, non costruito")
+                elif x["id"] in nonc: stato = "non ancora nel motore"
+                elif f < 0.10: stato = "raro, non richiesto"
+                else: stato = "manca nel set"
+                valori.append({"id": x["id"], "frequenza": f, "esemplari": dove, "stato": stato})
+            diversi = sum(1 for v in valori if v["esemplari"])
+            ok = diversi >= 3 and all(v["stato"] not in ("troppi", "manca nel set") for v in valori)
+            out.append({"variabile": chiave, "titolo": nome.replace("_", " "), "valori": valori, "diversi": diversi, "passa": ok})
+        return out
     for chiave, campo in conf["campi"].items():
         sez, vid = chiave.split(".", 1); var = next(v for v in sv["sezioni"][sez] if v["id"] == vid)
         fatti = set(conf.get("fatti", {}).get(chiave, [])); valori = []

@@ -22,9 +22,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 0.3
+        "alto_medioevo": 0.3,
+        "primo_rinascimento": 3
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
      },
      {
       "id": "carretto_a_due_ruote",
@@ -73,10 +77,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "principe": 20,
         "re": 20
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    },
@@ -105,9 +113,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 0.3
+        "alto_medioevo": 0.3,
+        "primo_rinascimento": 3
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
      },
      {
       "id": "buoi_a_giogo",
@@ -115,9 +127,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 2
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
      }
     ]
    },
@@ -224,12 +240,20 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 2
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.5
        },
        "V-LUS": {
-        "contadino": 1.5
+        "misero": 1.5,
+        "contadino": 1.5,
+        "re": 0.67
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento",
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "a_raggi",
@@ -242,9 +266,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.5,
         "primo_rinascimento": 2
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:alto_medioevo"
+      ]
      }
     ]
    },
@@ -318,9 +346,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 5
+        "misero": 0.2,
+        "nobile": 5,
+        "re": 5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    }
@@ -378,9 +412,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "principe": 20
+        "misero": 0,
+        "principe": 20,
+        "re": 20
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    }
@@ -451,5 +491,6 @@
    "regola": "stesso tipo sui due lati",
    "fonte": "canonico"
   }
- ]
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
 }

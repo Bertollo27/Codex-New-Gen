@@ -48,9 +48,13 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.5,
         "primo_rinascimento": 2
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:alto_medioevo"
+      ]
      }
     ]
    },
@@ -114,13 +118,17 @@
       "sposta": {
        "V-EPO": {
         "alto_medioevo": 0,
-        "pieno_medioevo": 0
+        "pieno_medioevo": 0,
+        "primo_rinascimento": 3
        },
        "V-MES": {
         "castello": 5,
         "caserma": 5
        }
-      }
+      },
+      "stimati": [
+       "V-EPO:primo_rinascimento"
+      ]
      },
      {
       "id": "chiodi_o_merci",
@@ -238,9 +246,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "contadino": 1.5
+        "misero": 1.5,
+        "contadino": 1.5,
+        "re": 0.67
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "ferro",
@@ -474,5 +488,6 @@
    "regola": "se A allora B: rubinetto per vino e birra in mescita; testa aperta per grano, chiodi, aringhe",
    "fonte": "canonico"
   }
- ]
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
 }

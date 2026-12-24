@@ -24,8 +24,14 @@
       "sposta": {
        "V-INS": {
         "isolato": 2,
-        "città": 0.2
+        "città": 0.2,
+        "città_murata": 0.1
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
       }
      },
      {
@@ -56,8 +62,16 @@
       "sposta": {
        "V-INS": {
         "borgo": 2,
-        "città": 2
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -98,8 +112,14 @@
       "sposta": {
        "V-EPO": {
         "basso_medioevo": 2,
-        "alto_medioevo": 0
+        "alto_medioevo": 0,
+        "primo_rinascimento": 2
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       }
      },
      {
@@ -157,8 +177,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 3
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      }
     ]
@@ -251,8 +279,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città_murata": 8
+        "città_murata": 8,
+        "isolato": 0.12
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato"
+       ]
       }
      },
      {
@@ -295,8 +329,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-STA": {
-        "rotto": 5
+        "rotto": 5,
+        "nuovo": 0.2,
+        "rudere": 5
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      },
      {

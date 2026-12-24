@@ -24,9 +24,13 @@
        "V-LUS": {
         "misero": 5,
         "contadino": 2,
-        "borghese": 0
+        "borghese": 0,
+        "re": 0
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:re"
+      ]
      },
      {
       "id": "pagliericcio_arrotolabile",
@@ -34,9 +38,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "cassa_letto_a_tavole",
@@ -49,9 +59,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "misero": 0.5,
+        "borghese": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "letto_estraibile_carriola",
@@ -59,11 +75,17 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
+        "misero": 0.5,
         "borghese": 2,
-        "nobile": 2
+        "nobile": 2,
+        "re": 2
        }
       },
-      "nota": "sotto il letto grande, per servi o bambini"
+      "nota": "sotto il letto grande, per servi o bambini",
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "letto_chiuso_ad_armadio",
@@ -86,11 +108,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "nobile": 6,
         "principe": 8,
         "re": 8
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      },
      {
       "id": "lettuccio_da_giorno",
@@ -124,10 +150,16 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
       },
-      "nota": "nelle case povere si dormiva in più nello stesso letto"
+      "nota": "nelle case povere si dormiva in più nello stesso letto",
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    }
@@ -205,9 +237,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.33,
+        "nobile": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "intarsiata_con_stemma",
@@ -215,9 +253,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "patrizio": 4
+        "misero": 0.25,
+        "patrizio": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    },
@@ -253,9 +297,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "materasso_di_lana_lenzuola",
@@ -268,10 +318,16 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
+        "misero": 0.5,
         "borghese": 2,
-        "nobile": 2
+        "nobile": 2,
+        "re": 2
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "coltre_ricamata",
@@ -279,10 +335,16 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
         "nobile": 4,
-        "principe": 5
+        "principe": 5,
+        "re": 5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      }
     ]
    },
@@ -296,9 +358,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "una_tenda",
@@ -311,9 +379,15 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "misero": 0.25,
+        "nobile": 4,
+        "re": 4
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "cielo_e_cortine_complete",
@@ -321,10 +395,14 @@
       "fonte": "misurato",
       "sposta": {
        "V-LUS": {
+        "misero": 0,
         "principe": 8,
         "re": 8
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero"
+      ]
      }
     ]
    }
@@ -340,9 +418,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "contadino": 2
+        "misero": 2,
+        "contadino": 2,
+        "re": 0.5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "camera_propria",
@@ -350,10 +434,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.33,
         "borghese": 2,
-        "nobile": 3
+        "nobile": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "soppalco",
@@ -381,9 +471,15 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.33,
+        "nobile": 3,
+        "re": 3
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "vaso_da_notte",
@@ -448,9 +544,15 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "nobile": 5
+        "misero": 0.2,
+        "nobile": 5,
+        "re": 5
        }
-      }
+      },
+      "stimati": [
+       "V-LUS:misero",
+       "V-LUS:re"
+      ]
      },
      {
       "id": "pelli",
@@ -555,5 +657,6 @@
    "regola": "se A allora B: materasso di piuma solo su fondo a corde o assi",
    "fonte": "canonico"
   }
- ]
+ ],
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
 }

@@ -124,5 +124,6 @@ def sedute_tavola(TL, TP, forma, al_muro, lusso, seme, composizione=None, posti=
             if servizio and "tessuto" in servizio: s_["scelte"]["tessuto"] = servizio["tessuto"]
         elif servizio: s_["scelte"] = dict(servizio)
         else: s_["scelte"] = {"tipo": tipi_spaiati[k % len(tipi_spaiati)]}
+        s_["scelte"]["posizione"] = "al_tavolo"; s_["scelte"]["compagnia"] = "serie_uguale" if not spaiate else "spaiate"   # variabili dello studio dal contesto
         s_["servizio"] = not spaiate; s_["ingombro"] = [round(W, 3), round(D, 3)]
     return seats, comp

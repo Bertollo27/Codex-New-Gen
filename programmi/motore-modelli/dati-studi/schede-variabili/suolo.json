@@ -24,8 +24,14 @@
       "sposta": {
        "V-INS": {
         "isolato": 1.5,
-        "città": 0.3
+        "città": 0.3,
+        "città_murata": 0.15
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
       }
      },
      {
@@ -45,8 +51,16 @@
       "sposta": {
        "V-INS": {
         "borgo": 2,
-        "città": 2
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -55,11 +69,25 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 4
+        "città": 4,
+        "isolato": 0.25,
+        "città_murata": 4
        },
        "V-LUS": {
-        "patrizio": 3
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ],
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -68,8 +96,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-DIS": {
-        "argilla:abbondante": 4
+        "argilla:abbondante": 4,
+        "argilla:assente": 0.25
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "argilla:assente"
+       ]
       }
      },
      {
@@ -129,11 +163,23 @@
       "sposta": {
        "V-LUS": {
         "borghese": 2,
-        "patrizio": 2.5
+        "patrizio": 2.5,
+        "misero": 0.4,
+        "re": 2.5
        },
        "V-EPO": {
-        "alto_medioevo": 1.5
+        "alto_medioevo": 1.5,
+        "primo_rinascimento": 0.67
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       },
       "nota": "Nico 24/12; ciottoli a coltello, mattoni"
      },
@@ -143,8 +189,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 3
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -159,8 +213,16 @@
       "sposta": {
        "V-LUS": {
         "patrizio": 3,
-        "nobile": 4
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "riquadri con cordoli di pietra"
      },
@@ -171,11 +233,19 @@
       "sposta": {
        "V-LUS": {
         "nobile": 5,
-        "principe": 8
+        "principe": 8,
+        "misero": 0.12,
+        "re": 8
        },
        "V-MES": {
         "chiesa": 4
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "rosoni o motivi con ciottoli di due colori"
      }
@@ -202,8 +272,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 2
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -307,8 +385,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 3
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      }
     ],
@@ -368,8 +454,16 @@
       "sposta": {
        "V-ABB": {
         "abbandonato_da_mesi": 3,
-        "abbandonato_da_anni": 6
+        "abbandonato_da_anni": 6,
+        "abitato": 1.0,
+        "rovina_antica": 6
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {
@@ -451,8 +545,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 3
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      }
     ]
@@ -505,8 +607,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "patrizio": 3
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ]

@@ -61,8 +61,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "patrizio": 2
+        "patrizio": 2,
+        "misero": 0.5,
+        "re": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -71,8 +79,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 4
+        "alto_medioevo": 4,
+        "primo_rinascimento": 0.25
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       },
       "nota": "falde che scendono quasi al suolo"
      }
@@ -172,8 +186,16 @@
        "V-STA": {
         "vecchio": 2,
         "logoro": 3,
-        "in_rovina": 4
+        "in_rovina": 4,
+        "nuovo": 0.25,
+        "rudere": 4
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      },
      {
@@ -276,8 +298,16 @@
       "sposta": {
        "V-LUS": {
         "borghese": 2,
-        "patrizio": 3
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "intreccio a disegni sulla paglia, creste di cotto"
      }
@@ -325,8 +355,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 3
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       },
       "nota": "tagliafuoco in città, a gradoni al nord"
      }
@@ -352,8 +390,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "primo_rinascimento": 3
+        "primo_rinascimento": 3,
+        "alto_medioevo": 0.33
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
       }
      },
      {
@@ -362,8 +406,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 3
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.33
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       }
      },
      {
@@ -407,8 +457,14 @@
        },
        "V-ETA": {
         "generazioni": 3,
-        "secoli": 3
+        "secoli": 3,
+        "recente": 0.33
        }
+      },
+      "stimati": {
+       "V-ETA": [
+        "recente"
+       ]
       }
      },
      {
@@ -430,8 +486,16 @@
        "V-STA": {
         "logoro": 3,
         "rotto": 5,
-        "in_rovina": 8
+        "in_rovina": 8,
+        "nuovo": 0.12,
+        "rudere": 8
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      },
      {
@@ -443,8 +507,14 @@
         "rattoppo": 3,
         "parte_sostituita": 3,
         "riuso": 5,
-        "materiale_di_spoglio": 5
+        "materiale_di_spoglio": 5,
+        "nessuna": 1.0
        }
+      },
+      "stimati": {
+       "V-RIP": [
+        "nessuna"
+       ]
       }
      },
      {
@@ -488,8 +558,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-INS": {
-        "città": 4
+        "città": 4,
+        "isolato": 0.25,
+        "città_murata": 4
        }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -498,8 +576,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-STA": {
-        "logoro": 2
+        "logoro": 2,
+        "nuovo": 0.5,
+        "rudere": 2
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ]
       }
      }
     ]
@@ -528,8 +614,14 @@
       "sposta": {
        "V-ETA": {
         "generazioni": 3,
-        "secoli": 3
+        "secoli": 3,
+        "recente": 0.33
        }
+      },
+      "stimati": {
+       "V-ETA": [
+        "recente"
+       ]
       }
      }
     ]

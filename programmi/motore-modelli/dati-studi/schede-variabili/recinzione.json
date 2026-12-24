@@ -23,8 +23,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-DIS": {
-        "legno:abbondante": 1.5
+        "legno:abbondante": 1.5,
+        "legno:assente": 0.67
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "legno:assente"
+       ]
       },
       "nota": "graticcio di nocciolo o salice fra paletti"
      },
@@ -39,8 +45,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -49,11 +63,17 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "alto_medioevo": 3
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.33
        },
        "V-MES": {
         "castello": 3
        }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
       }
      },
      {
@@ -89,11 +109,25 @@
       "sposta": {
        "V-LUS": {
         "patrizio": 4,
-        "nobile": 6
+        "nobile": 6,
+        "misero": 0.17,
+        "re": 6
        },
        "V-INS": {
-        "città": 2
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
       }
      },
      {
@@ -286,8 +320,16 @@
       "sposta": {
        "V-LUS": {
         "borghese": 2,
-        "patrizio": 4
+        "patrizio": 4,
+        "misero": 0.25,
+        "re": 4
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "portale con tettoia"
      },
@@ -327,8 +369,14 @@
         "rattoppo": 3,
         "parte_sostituita": 3,
         "riuso": 5,
-        "materiale_di_spoglio": 5
+        "materiale_di_spoglio": 5,
+        "nessuna": 1.0
        }
+      },
+      "stimati": {
+       "V-RIP": [
+        "nessuna"
+       ]
       }
      },
      {
@@ -338,11 +386,25 @@
       "sposta": {
        "V-STA": {
         "rotto": 4,
-        "in_rovina": 6
+        "in_rovina": 6,
+        "nuovo": 0.17,
+        "rudere": 6
        },
        "V-ABB": {
-        "abbandonato_da_anni": 4
+        "abbandonato_da_anni": 4,
+        "abitato": 1.0,
+        "rovina_antica": 4
        }
+      },
+      "stimati": {
+       "V-STA": [
+        "nuovo",
+        "rudere"
+       ],
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      }
     ],
@@ -366,8 +428,16 @@
       "sposta": {
        "V-ABB": {
         "abbandonato_da_mesi": 2,
-        "abbandonato_da_anni": 4
+        "abbandonato_da_anni": 4,
+        "abitato": 1.0,
+        "rovina_antica": 4
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      },
      {
@@ -517,8 +587,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ]

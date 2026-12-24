@@ -27,8 +27,8 @@
       "fonte": "canonico",
       "sposta": {
        "V-MES": {
-        "bottega_scrivano": 1.5,
-        "casa": 1.1
+        "casa": 1.1,
+        "scriptorium": 1.5
        }
       }
      },
@@ -38,11 +38,17 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.2,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 1.6
        },
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "borghese": 1.3,
-        "patrizio": 1.4
+        "patrizio": 1.4,
+        "re": 1.4
        }
       },
       "esclude_con": [
@@ -58,6 +64,7 @@
        "V-EPO": {
         "alto_medioevo": 0,
         "pieno_medioevo": 0.2,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 3.0
        }
       },
@@ -71,8 +78,12 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 2,
-        "principe": 2.5
+        "principe": 2.5,
+        "re": 2.5
        }
       },
       "nota": "ottagonale, su piede centrale"
@@ -110,6 +121,7 @@
        },
        "V-EPO": {
         "alto_medioevo": 1.5,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 0.6
        }
       },
@@ -160,7 +172,10 @@
       "fonte": "stima",
       "sposta": {
        "V-INS": {
-        "città": 1.5
+        "isolato": 0.2,
+        "villaggio": 1.0,
+        "città": 1.5,
+        "città_murata": 1.5
        }
       }
      }
@@ -192,6 +207,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 3,
         "principe": 4,
         "re": 5
@@ -232,8 +250,12 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "patrizio": 2,
-        "nobile": 3
+        "nobile": 3,
+        "re": 3
        }
       }
      },
@@ -243,8 +265,12 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "borghese": 1.5,
-        "nobile": 2
+        "nobile": 2,
+        "re": 2
        }
       }
      }
@@ -348,8 +374,12 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 2,
-        "principe": 3
+        "principe": 3,
+        "re": 3
        }
       }
      },
@@ -389,8 +419,12 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "borghese": 1.5,
-        "nobile": 2
+        "nobile": 2,
+        "re": 2
        }
       }
      },
@@ -400,8 +434,12 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "patrizio": 2,
-        "nobile": 2.5
+        "nobile": 2.5,
+        "re": 2.5
        }
       }
      }
@@ -459,6 +497,8 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.2,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 2
        }
       }
@@ -482,7 +522,11 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
        }
       }
      },
@@ -492,6 +536,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "principe": 4,
         "re": 5
        }
@@ -521,6 +568,7 @@
        "V-EPO": {
         "alto_medioevo": 0,
         "pieno_medioevo": 0.2,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 2
        }
       }
@@ -533,6 +581,7 @@
        "V-EPO": {
         "alto_medioevo": 0,
         "pieno_medioevo": 0,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 2
        }
       }
@@ -551,12 +600,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 1.5,
+        "artigiano": 1.0,
         "nobile": 0.3,
         "principe": 0.1,
         "re": 0.05
        },
        "V-ABB": {
-        "abbandonato_da_anni": 2
+        "abitato": 1.0,
+        "abbandonato_da_anni": 2,
+        "rovina_antica": 2
        }
       }
      },
@@ -567,7 +620,9 @@
       "sposta": {
        "V-LUS": {
         "misero": 0.5,
-        "contadino": 1.5
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "re": 0.1
        }
       }
      },
@@ -577,6 +632,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "borghese": 2,
         "nobile": 4,
         "principe": 5,
@@ -590,6 +648,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 4,
         "principe": 6,
         "re": 8
@@ -607,7 +668,11 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
        }
       },
       "nota": "striscia per pulirsi lungo il lato dei commensali"
@@ -628,11 +693,17 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.2,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 4
        },
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "patrizio": 2,
-        "nobile": 3
+        "nobile": 3,
+        "re": 3
        }
       },
       "nota": "tappeto orientale sul tavolo, fuori dai pasti"
@@ -643,8 +714,11 @@
       "fonte": "stima",
       "sposta": {
        "V-STA": {
+        "nuovo": 0.2,
+        "usato": 1.0,
         "logoro": 3,
-        "in_rovina": 5
+        "in_rovina": 5,
+        "rudere": 5
        }
       }
      }
@@ -682,6 +756,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 4,
         "principe": 6,
         "re": 8
@@ -699,8 +776,10 @@
       "fonte": "stima",
       "sposta": {
        "V-ABB": {
+        "abitato": 1.0,
         "abbandonato_da_mesi": 6,
-        "abbandonato_da_anni": 10
+        "abbandonato_da_anni": 10,
+        "rovina_antica": 10
        }
       },
       "nota": "polvere, cocci, ragnatele, foglie"
@@ -732,8 +811,11 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
+        "misero": 1.5,
         "contadino": 1.5,
-        "nobile": 0.3
+        "artigiano": 1.0,
+        "nobile": 0.3,
+        "re": 0.3
        }
       }
      },
@@ -743,8 +825,12 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "borghese": 2,
-        "nobile": 3
+        "nobile": 3,
+        "re": 3
        }
       }
      },
@@ -785,6 +871,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "principe": 20,
         "re": 40
        }
@@ -812,7 +901,11 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 5
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 5,
+        "re": 5
        }
       }
      },
@@ -860,8 +953,12 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
         "borghese": 2,
-        "nobile": 3
+        "nobile": 3,
+        "re": 3
        }
       },
       "nota": "anche imbottite (per intero, sedile e schienale)"
@@ -872,6 +969,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 5,
         "principe": 6,
         "re": 6
@@ -949,7 +1049,11 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 6
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 6,
+        "re": 6
        }
       }
      },
@@ -959,8 +1063,12 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "nobile": 6,
-        "principe": 10
+        "principe": 10,
+        "re": 10
        }
       }
      }
@@ -980,7 +1088,11 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
        }
       }
      },
@@ -1018,7 +1130,9 @@
        },
        "V-LUS": {
         "misero": 1.5,
-        "contadino": 1.5
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "re": 0.1
        }
       }
      },
@@ -1038,7 +1152,11 @@
       "fonte": "scritto",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.2,
+        "contadino": 0.5,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
        }
       }
      },
@@ -1073,8 +1191,10 @@
       "fonte": "stima",
       "sposta": {
        "V-RIP": {
+        "nessuna": 1.0,
         "parte_sostituita": 5,
-        "riuso": 5
+        "riuso": 5,
+        "materiale_di_spoglio": 5
        }
       }
      }
@@ -1091,7 +1211,9 @@
       "sposta": {
        "V-LUS": {
         "misero": 2,
-        "contadino": 1.5
+        "contadino": 1.5,
+        "artigiano": 1.0,
+        "re": 0.1
        }
       }
      },
@@ -1117,7 +1239,11 @@
       "fonte": "stima",
       "sposta": {
        "V-LUS": {
-        "nobile": 3
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 3,
+        "re": 3
        }
       }
      }
@@ -1143,7 +1269,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
-        "basso_medioevo": 1.5
+        "alto_medioevo": 1.0,
+        "basso_medioevo": 1.5,
+        "primo_rinascimento": 1.0
        }
       }
      },
@@ -1153,6 +1281,8 @@
       "fonte": "canonico",
       "sposta": {
        "V-EPO": {
+        "alto_medioevo": 0.0,
+        "basso_medioevo": 1.0,
         "primo_rinascimento": 3
        },
        "V-REG": {
@@ -1171,7 +1301,11 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 5
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
+        "nobile": 5,
+        "re": 5
        }
       }
      },
@@ -1181,6 +1315,9 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
+        "misero": 0.0,
+        "contadino": 0.0,
+        "artigiano": 1.0,
         "principe": 5,
         "re": 8
        }

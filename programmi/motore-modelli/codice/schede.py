@@ -57,6 +57,20 @@ def scale_gradini():
                     _SCALE[v["codice"]] = list(zip(v["valori_ammessi"], v["valori"]))
     return _SCALE
 
+def fattore_sposta(codice, fatt, nome, caso_medio=""):
+    """Fattore di «sposta» per il gradino «nome» della scala: i gradini scritti dallo studio, più il gradino del caso medio
+    a 1, interpolati in linea sui valori 0-1 della scala (regola del thread della ricerca, 24/12); fuori dagli estremi resta l'estremo."""
+    if nome in fatt: return float(fatt[nome])
+    gr = scale_gradini().get(codice)
+    if not gr: return 1.0
+    val = dict(gr)
+    if nome not in val: return 1.0
+    pts = {val[k]: float(v) for k, v in fatt.items() if k in val}
+    medio = next((k for k, _ in gr if k in str(caso_medio).replace(",", " ").split()), None)
+    if medio is not None and val[medio] not in pts: pts[val[medio]] = 1.0
+    if not pts: return 1.0
+    xs = sorted(pts); return float(np.interp(val[nome], xs, [pts[x] for x in xs]))
+
 def gradino(codice, valore):
     """Nome del gradino più vicino al valore 0-1 su una scala ordinale (es. lusso 0,42 → «borghese»)."""
     g = scale_gradini().get(codice)
@@ -101,6 +115,7 @@ def schede_da_variabili(pezzo, gruppo):
         out.append({"formato": "scheda/1", "id": f"{gruppo}.{x['id']}", "gruppo": gruppo, "titolo": x["id"].replace("_", " "),
                     "peso": float(x.get("frequenza", 0)), "sposta": x.get("sposta", {}), "esclude_con": x.get("esclude_con", []),
                     "fonte": x.get("fonte"), "nota": x.get("nota"), "si_applica": [pezzo], "da_variabili": conf["file"],
+                    "caso_medio": _json(pf).get("caso_medio", ""),
                     "insieme": str(voce.get("tipo") or "").startswith("insieme") or gruppo in conf.get("insieme", [])})
     return out
 
@@ -228,13 +243,16 @@ class RegoleSchede(Regole):
             if not cand: continue
             ids = [c["id"] for c in cand]
             scelta = scelte.get(g)
+            dv_ = ((self.dati.get("variabili") or {}).get("deriva") or {}).get(g)
+            if scelta is None and dv_:          # variabile che segue un'altra già scelta (es. posti dal tipo)
+                u_ = self.usate.get(dv_["da"]); scelta = dv_["mappa"].get((u_ or {}).get("id"), dv_.get("altrimenti"))
             if scelta and "." not in scelta: scelta = f"{g}.{scelta}" if g != "materiale" else f"{conf.get('materiale')}.{scelta}"
             col_lusso = [c for c in cand if "lusso" in c]
             def _peso(c):     # frequenza dello studio × «sposta» delle scale del contesto (lusso, epoca, mestiere…)
                 p = max(0.0, c.get("peso", 1.0) + pref.get(g, {}).get(c["id"], 0.0))
                 for cod, fatt in (c.get("sposta") or {}).items():
                     gr = self.scale.get(cod)
-                    if gr is not None and gr in fatt: p *= float(fatt[gr])
+                    if gr is not None: p *= fattore_sposta(cod, fatt, gr, c.get("caso_medio", ""))
                 return p
             if cand and cand[0].get("insieme"):
                 # variabile «insieme» (oggetti sopra il tavolo): ogni valore c'è o no, con probabilità = peso spostato
@@ -315,6 +333,10 @@ class RegoleSchede(Regole):
             var[g] = {"variabile": k, "valore": val, "stato": stato}
             if g in self.non_costruibili: var[g]["valori_non_costruibili"] = self.non_costruibili[g]
             if g in self.chieste_non_costruibili: var[g]["chiesto_non_costruibile"] = self.chieste_non_costruibili[g]
+        vconf = (self.dati.get("variabili") or {})
+        for gv, gs in vconf.get("equivalenze", {}).items():          # variabili dello studio rese dalle schede d'uso
+            u = self.usate.get(gs)
+            var.setdefault(gv, {"variabile": gv, "valore": (u or {}).get("id"), "stato": f"dalle schede d'uso («{gs}»)" if u else "nessuna scheda"})
         if var: self.registro["variabili"] = var
 
     def scheda(self, gruppo):

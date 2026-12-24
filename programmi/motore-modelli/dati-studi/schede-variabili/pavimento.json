@@ -25,8 +25,14 @@
         "misero": 3,
         "contadino": 2,
         "borghese": 0.3,
-        "patrizio": 0.05
+        "patrizio": 0.05,
+        "re": 0.03
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
       }
      },
      {
@@ -40,8 +46,14 @@
         "mediterranea": 0.5
        },
        "V-DIS": {
-        "legno:abbondante": 1.5
+        "legno:abbondante": 1.5,
+        "legno:assente": 0.67
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "legno:assente"
+       ]
       }
      },
      {
@@ -54,8 +66,14 @@
         "francese": 1.5
        },
        "V-DIS": {
-        "argilla:abbondante": 2
+        "argilla:abbondante": 2,
+        "argilla:assente": 0.5
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "argilla:assente"
+       ]
       }
      },
      {
@@ -64,12 +82,18 @@
       "fonte": "canonico",
       "sposta": {
        "V-DIS": {
-        "pietra:abbondante": 2
+        "pietra:abbondante": 2,
+        "pietra:assente": 0.5
        },
        "V-MES": {
         "cantina": 2,
         "chiesa": 3
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "pietra:assente"
+       ]
       }
      },
      {
@@ -78,8 +102,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-DIS": {
-        "argilla:abbondante": 3
+        "argilla:abbondante": 3,
+        "argilla:assente": 0.33
        }
+      },
+      "stimati": {
+       "V-DIS": [
+        "argilla:assente"
+       ]
       }
      },
      {
@@ -100,11 +130,19 @@
        "V-LUS": {
         "patrizio": 4,
         "nobile": 8,
-        "principe": 10
+        "principe": 10,
+        "misero": 0.1,
+        "re": 10
        },
        "V-MES": {
         "chiesa": 4
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "piastrelle invetriate a due colori, tipo «encaustic»"
      },
@@ -116,13 +154,19 @@
        "V-LUS": {
         "nobile": 6,
         "principe": 10,
-        "re": 10
+        "re": 10,
+        "misero": 0.1
        },
        "V-EPO": {
         "primo_rinascimento": 4,
         "pieno_medioevo": 0.2,
         "alto_medioevo": 0
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
       }
      }
     ]
@@ -157,8 +201,16 @@
        "V-LUS": {
         "borghese": 2,
         "patrizio": 3,
-        "nobile": 3
+        "nobile": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "Nico 24/12; assi, mattoni, cotto"
      },
@@ -168,11 +220,23 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
        },
        "V-EPO": {
-        "primo_rinascimento": 4
+        "primo_rinascimento": 4,
+        "alto_medioevo": 0.25
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-EPO": [
+        "alto_medioevo"
+       ]
       },
       "nota": "spina a punta tagliata a 45°"
      },
@@ -182,8 +246,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 1.5
+        "borghese": 1.5,
+        "misero": 0.67,
+        "re": 1.5
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "piastrelle o lastre ruotate di 45°"
      },
@@ -194,11 +266,19 @@
       "sposta": {
        "V-LUS": {
         "patrizio": 3,
-        "nobile": 4
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
        },
        "V-MES": {
         "chiesa": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -208,8 +288,16 @@
       "sposta": {
        "V-LUS": {
         "nobile": 5,
-        "principe": 8
+        "principe": 8,
+        "misero": 0.12,
+        "re": 8
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       },
       "nota": "riquadri con fasce di bordo"
      },
@@ -223,12 +311,18 @@
         "patrizio": 2.5,
         "nobile": 2,
         "misero": 0,
-        "contadino": 0.3
+        "contadino": 0.3,
+        "re": 2
        },
        "V-EPO": {
         "alto_medioevo": 0.2,
         "primo_rinascimento": 2
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
       },
       "nota": "intreccio a cesta (basket weave): quadrati di 4-6 assi o 2-3 mattoni col verso alternato a scacchiera"
      },
@@ -245,8 +339,14 @@
       "sposta": {
        "V-LUS": {
         "principe": 1,
-        "re": 1
+        "re": 1,
+        "misero": 1.0
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
       },
       "nota": "frequenza minima: rosoni, labirinti (chiese)"
      }
@@ -273,8 +373,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 1.5
+        "borghese": 1.5,
+        "misero": 0.67,
+        "re": 1.5
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ]
@@ -376,8 +484,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "patrizio": 3
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      }
     ],
@@ -401,11 +517,23 @@
       "sposta": {
        "V-LUS": {
         "contadino": 1.5,
-        "nobile": 1
+        "nobile": 1,
+        "misero": 1.5,
+        "re": 1
        },
        "V-EPO": {
-        "primo_rinascimento": 0.4
+        "primo_rinascimento": 0.4,
+        "alto_medioevo": 2.0
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-EPO": [
+        "alto_medioevo"
+       ]
       },
       "nota": "giunchi profumati sparsi sul pavimento"
      },
@@ -421,8 +549,16 @@
       "sposta": {
        "V-LUS": {
         "patrizio": 4,
-        "nobile": 8
+        "nobile": 8,
+        "misero": 0.12,
+        "re": 8
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
@@ -436,8 +572,14 @@
       "fonte": "canonico",
       "sposta": {
        "V-CUR": {
-        "trascurato": 3
+        "trascurato": 3,
+        "restaurato": 0.33
        }
+      },
+      "stimati": {
+       "V-CUR": [
+        "restaurato"
+       ]
       }
      },
      {
@@ -466,8 +608,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-ABB": {
-        "abbandonato_da_anni": 8
+        "abbandonato_da_anni": 8,
+        "abitato": 1.0,
+        "rovina_antica": 8
        }
+      },
+      "stimati": {
+       "V-ABB": [
+        "abitato",
+        "rovina_antica"
+       ]
       }
      }
     ],
@@ -515,8 +665,14 @@
       "sposta": {
        "V-USO": {
         "pesante": 2,
-        "brutale": 2.5
+        "brutale": 2.5,
+        "mai": 0.4
        }
+      },
+      "stimati": {
+       "V-USO": [
+        "mai"
+       ]
       }
      },
      {
@@ -525,11 +681,25 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "borghese": 2
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
        },
        "V-CUR": {
-        "curato": 3
+        "curato": 3,
+        "trascurato": 0.33,
+        "restaurato": 3
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ],
+       "V-CUR": [
+        "trascurato",
+        "restaurato"
+       ]
       }
      },
      {
@@ -565,8 +735,16 @@
       "fonte": "canonico",
       "sposta": {
        "V-LUS": {
-        "nobile": 4
+        "nobile": 4,
+        "misero": 0.25,
+        "re": 4
        }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
       }
      },
      {
