@@ -28,7 +28,7 @@ import { Vista3d } from './vista3d.ts'
 import { DisegnoRiferimento, type Schermata } from './disegno.ts'
 import { pezziDaProposta, type PezziProposta } from '../colore/proposta.ts'
 import { catenaNelSolco, CHIAVE_TAGLIO_AUTOMATICO, taglioAutomaticoAcceso } from '../colore/solco.ts'
-import { controllaLati, scambiaLati } from '../colore/lati.ts'
+import { decidiLati, scambiaLati } from '../colore/lati.ts'
 import { misurePezzi, type CorpoRiferimento, type PezzoDaMisurare, type Xyz } from '../misure/misure.ts'
 import { salda } from '../colore/superficie.ts'
 
@@ -319,8 +319,8 @@ async function rileggiColore (c: StatoCatena[]) {
         const sk = st('scheletro') !== 'manca' ? await chiama(() => window.banco.azione<{ dati: Scheletro }>('banco.leggi', { codice, voce: 'scheletro' }))
           : st('scheletro_foto') !== 'manca' ? await chiama(() => window.banco.azione<{ dati: Scheletro }>('banco.leggi', { codice, voce: 'scheletro_foto' })) : null
         if (codice !== aperto) return
-        const lati = controllaLati(q.dati, vista.triangoli, sk?.dati.punti ?? null)
-        if (lati.esito === 'invertiti') { q.dati = scambiaLati(q.dati); avvisa('La scansione aveva destra e sinistra scambiate (dal lato di chi guarda): le ho girate sulla sinistra del modello.') }
+        const lati = decidiLati(q.dati, vista.triangoli, sk?.dati.punti ?? null)
+        if (lati.esito === 'invertiti') { q.dati = scambiaLati(q.dati); avvisa(`La scansione aveva destra e sinistra scambiate (dal lato di chi guarda, ${lati.perche}): le ho girate sulla sinistra del modello.`) }
         else if (lati.esito === 'dubbio') avvisa('Destra e sinistra della scansione non sono chiare rispetto allo scheletro: controlla braccia e mani sx/dx.')
         // TAGLIO NEL SOLCO a catena (specifica 022): SPENTO di base dal 22/12 (interruttore), i pezzi della scansione
         // entrano come sono; acceso, si ritagliano lungo i solchi e i tagli incerti diventano «da guardare»
