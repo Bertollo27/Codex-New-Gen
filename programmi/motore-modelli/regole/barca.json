@@ -1,0 +1,649 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "barca",
+ "nodo": "O32 sull'acqua (cartella O32-barche)",
+ "nota": "Struttura minima della barca: uno scafo a stazioni (chiglia, fasciame, ordinate, capodibanda) che galleggia o sta sulla riva. Famiglia, propulsione, uso, carico, posizione, poppa, timone e finitura vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/barca.json). Persone e animali sono creature: non si fanno qui.",
+ "misure": {
+  "lunga_piroga_monossile": {
+   "campo": [
+    3.0,
+    7.0
+   ],
+   "moda": 4.5,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "lunga_barchino_a_fondo_piatto": {
+   "campo": [
+    3.0,
+    6.0
+   ],
+   "moda": 4.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O32-barche, 7 scafi misurati)"
+  },
+  "lunga_barca_a_fasciame_sovrapposto": {
+   "campo": [
+    4.0,
+    12.0
+   ],
+   "moda": 6.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O32-barche, 7 scafi misurati)"
+  },
+  "lunga_barca_a_fasciame_a_paro": {
+   "campo": [
+    4.0,
+    10.0
+   ],
+   "moda": 6.0,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "lunga_chiatta_o_traghetto": {
+   "campo": [
+    5.0,
+    12.0
+   ],
+   "moda": 8.0,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "lunga_nave_da_carico_cogga": {
+   "campo": [
+    15.0,
+    30.0
+   ],
+   "moda": 22.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (O32-barche, 7 scafi misurati)"
+  },
+  "lunga_galea": {
+   "campo": [
+    30.0,
+    42.0
+   ],
+   "moda": 36.0,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche) (galee sottili)"
+  },
+  "lunga_su_alta": {
+   "campo": [
+    4.6,
+    9.3
+   ],
+   "moda": 5.2,
+   "unita": "m",
+   "fonte": "misurato (O32-barche, 7 scafi)"
+  },
+  "larga_su_alta": {
+   "campo": [
+    1.2,
+    3.2
+   ],
+   "moda": 2.1,
+   "unita": "m",
+   "fonte": "misurato (O32-barche)"
+  },
+  "fasciame": {
+   "campo": [
+    0.016,
+    0.03
+   ],
+   "moda": 0.022,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche): spessore del fasciame"
+  },
+  "sovrapposto": {
+   "campo": [
+    0.01,
+    0.018
+   ],
+   "moda": 0.013,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche): quanto un corso copre quello sotto"
+  },
+  "ordinate_passo": {
+   "campo": [
+    0.45,
+    0.8
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "immersione": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche): pescaggio sull'altezza dello scafo"
+  },
+  "albero_su_lunga": {
+   "campo": [
+    0.6,
+    0.95
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "vela_quadra_su_lunga": {
+   "campo": [
+    0.35,
+    0.6
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche): larghezza del pennone"
+  },
+  "lunga_su_alta_piroga_monossile": {
+   "campo": [
+    8.0,
+    11.0
+   ],
+   "moda": 9.3,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_piroga_monossile": {
+   "campo": [
+    1.6,
+    2.4
+   ],
+   "moda": 2.0,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "lunga_su_alta_barchino_a_fondo_piatto": {
+   "campo": [
+    7.0,
+    9.3
+   ],
+   "moda": 8.0,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_barchino_a_fondo_piatto": {
+   "campo": [
+    2.4,
+    3.2
+   ],
+   "moda": 2.8,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "lunga_su_alta_barca_a_fasciame_sovrapposto": {
+   "campo": [
+    5.5,
+    8.0
+   ],
+   "moda": 6.5,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_barca_a_fasciame_sovrapposto": {
+   "campo": [
+    2.0,
+    2.8
+   ],
+   "moda": 2.4,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "lunga_su_alta_barca_a_fasciame_a_paro": {
+   "campo": [
+    5.0,
+    7.5
+   ],
+   "moda": 6.0,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_barca_a_fasciame_a_paro": {
+   "campo": [
+    1.8,
+    2.6
+   ],
+   "moda": 2.2,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "lunga_su_alta_chiatta_o_traghetto": {
+   "campo": [
+    7.0,
+    9.3
+   ],
+   "moda": 8.5,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_chiatta_o_traghetto": {
+   "campo": [
+    2.6,
+    3.6
+   ],
+   "moda": 3.0,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "lunga_su_alta_nave_da_carico_cogga": {
+   "campo": [
+    4.6,
+    6.0
+   ],
+   "moda": 5.2,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_nave_da_carico_cogga": {
+   "campo": [
+    2.2,
+    3.0
+   ],
+   "moda": 2.6,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "lunga_su_alta_galea": {
+   "campo": [
+    10.0,
+    14.0
+   ],
+   "moda": 12.0,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 4,6-9,3); galea e piroga fuori, più basse"
+  },
+  "larga_su_alta_galea": {
+   "campo": [
+    2.2,
+    3.0
+   ],
+   "moda": 2.5,
+   "unita": "rapporto",
+   "fonte": "stima per famiglia dentro il campo misurato (O32-barche: 1,2-3,2)"
+  },
+  "albero_su_lunga_latina": {
+   "campo": [
+    0.45,
+    0.7
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "antenna_su_lunga": {
+   "campo": [
+    0.7,
+    1.0
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche): antenna della vela latina"
+  },
+  "banco_alto": {
+   "campo": [
+    0.55,
+    0.7
+   ],
+   "moda": 0.62,
+   "unita": "m",
+   "fonte": "misura d'uso: altezza dei banchi sulla profondità dello scafo"
+  },
+  "sbandata": {
+   "campo": [
+    5.0,
+    13.0
+   ],
+   "moda": 9.0,
+   "unita": "gradi",
+   "fonte": "misura d'uso: barca tirata in secco, coricata sul fianco"
+  },
+  "remo_su_lunga": {
+   "campo": [
+    0.45,
+    0.6
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  }
+ },
+ "struttura": {
+  "corsi_sovrapposto": {
+   "opzioni": [
+    6,
+    8,
+    10
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "canonico (barche nordiche a 6-10 corsi per lato)"
+  },
+  "corsi_paro": {
+   "opzioni": [
+    7,
+    9,
+    11
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "stima (propulsione e attrezzatura non studiate: O32-barche)"
+  },
+  "banchi": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "misura d'uso"
+  },
+  "ceste": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "misura d'uso"
+  },
+  "botti": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "misura d'uso"
+  }
+ },
+ "segni": {
+  "alghe": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "sotto la linea d'acqua lo scafo si copre di alghe e incrostazioni"
+  },
+  "catrame_colato": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il catrame cola e si ispessisce nei comenti"
+  },
+  "pittura_scrostata": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il sole e il sale fanno saltare la pittura"
+  },
+  "tavola_rifatta": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "un tratto di fasciame sostituito, legno più chiaro"
+  },
+  "spigoli_consumati": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "capodibanda e banchi si consumano dove si sale e si rema"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "famiglia",
+   "propulsione",
+   "uso",
+   "carico",
+   "posizione",
+   "poppa",
+   "timone",
+   "finitura"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "famiglia": [
+    "famiglia.piroga_monossile",
+    "famiglia.barchino_a_fondo_piatto",
+    "famiglia.barca_a_fasciame_sovrapposto",
+    "famiglia.barca_a_fasciame_a_paro",
+    "famiglia.chiatta_o_traghetto",
+    "famiglia.nave_da_carico_cogga",
+    "famiglia.galea"
+   ],
+   "propulsione": [
+    "propulsione.remi",
+    "propulsione.pertica",
+    "propulsione.vela_quadra",
+    "propulsione.vela_latina",
+    "propulsione.alaggio_o_corda"
+   ],
+   "uso": [
+    "uso.pesca",
+    "uso.traghetto",
+    "uso.trasporto_merci",
+    "uso.guerra",
+    "uso.diporto"
+   ],
+   "poppa": [
+    "poppa.a_punta",
+    "poppa.a_specchio",
+    "poppa.tonda"
+   ],
+   "timone": [
+    "timone.remo_laterale",
+    "timone.timone_assiale",
+    "timone.nessuno"
+   ],
+   "carico": [
+    "carico.vuota",
+    "carico.reti_e_ceste",
+    "carico.sacchi_o_botti"
+   ],
+   "posizione": [
+    "posizione.in_acqua_ormeggiata",
+    "posizione.tirata_in_secco",
+    "posizione.capovolta_sulla_riva",
+    "posizione.in_cantiere"
+   ],
+   "finitura": [
+    "finitura.legno_catramato",
+    "finitura.dipinta_a_bande",
+    "finitura.polena_scolpita"
+   ]
+  },
+  "nota_pronti": "tutti i valori sono costruiti tranne carico persone e animali (creature, altra libreria)"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/barca.json",
+  "scheda": "barca",
+  "gruppi": {
+   "famiglia": "forma_base.famiglia",
+   "propulsione": "forma_base.propulsione",
+   "uso": "forma_base.uso",
+   "carico": "sopra_addosso.carico",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "famiglia",
+    "poppa"
+   ],
+   [
+    "propulsione",
+    "timone"
+   ],
+   [
+    "uso",
+    "carico",
+    "finitura"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "propulsione.remi": [
+    "famiglia=nave_da_carico_cogga"
+   ],
+   "propulsione.pertica": [
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=barca_a_fasciame_a_paro",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea"
+   ],
+   "propulsione.vela_quadra": [
+    "famiglia=piroga_monossile",
+    "famiglia=barca_a_fasciame_a_paro",
+    "famiglia=galea"
+   ],
+   "propulsione.vela_latina": [
+    "famiglia=piroga_monossile",
+    "famiglia=barchino_a_fondo_piatto",
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga"
+   ],
+   "propulsione.alaggio_o_corda": [
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=barca_a_fasciame_a_paro",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea"
+   ],
+   "uso.pesca": [
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea",
+    "carico=animali",
+    "carico=sacchi_o_botti"
+   ],
+   "uso.traghetto": [
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea"
+   ],
+   "uso.trasporto_merci": [
+    "famiglia=piroga_monossile"
+   ],
+   "uso.guerra": [
+    "famiglia=piroga_monossile",
+    "famiglia=barchino_a_fondo_piatto",
+    "famiglia=barca_a_fasciame_a_paro",
+    "famiglia=chiatta_o_traghetto",
+    "carico=reti_e_ceste"
+   ],
+   "uso.diporto": [
+    "famiglia=piroga_monossile",
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga"
+   ],
+   "carico.reti_e_ceste": [
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea"
+   ],
+   "carico.sacchi_o_botti": [
+    "famiglia=piroga_monossile"
+   ],
+   "carico.animali": [
+    "famiglia=piroga_monossile",
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=barca_a_fasciame_a_paro",
+    "famiglia=galea"
+   ],
+   "posizione.tirata_in_secco": [
+    "famiglia=nave_da_carico_cogga"
+   ],
+   "posizione.capovolta_sulla_riva": [
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea",
+    "carico=reti_e_ceste",
+    "carico=sacchi_o_botti",
+    "carico=persone",
+    "carico=animali",
+    "propulsione=vela_quadra",
+    "propulsione=vela_latina"
+   ],
+   "poppa.a_punta": [
+    "famiglia=chiatta_o_traghetto"
+   ],
+   "poppa.a_specchio": [
+    "famiglia=piroga_monossile",
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea"
+   ],
+   "poppa.tonda": [
+    "famiglia=barchino_a_fondo_piatto",
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga"
+   ],
+   "timone.remo_laterale": [
+    "famiglia=piroga_monossile",
+    "famiglia=nave_da_carico_cogga"
+   ],
+   "timone.timone_assiale": [
+    "famiglia=piroga_monossile",
+    "famiglia=barca_a_fasciame_sovrapposto",
+    "famiglia=galea",
+    "poppa=tonda"
+   ],
+   "timone.nessuno": [
+    "famiglia=chiatta_o_traghetto",
+    "famiglia=nave_da_carico_cogga",
+    "famiglia=galea"
+   ],
+   "finitura.dipinta_a_bande": [
+    "famiglia=piroga_monossile"
+   ],
+   "finitura.polena_scolpita": [
+    "famiglia=piroga_monossile",
+    "famiglia=barchino_a_fondo_piatto",
+    "famiglia=chiatta_o_traghetto"
+   ]
+  },
+  "nota": "le cinque principali sono quelle della scheda; «tutte» porta nella catena anche poppa, timone e finitura. Coerenze (vela_e_regione, remi in coppia, propulsione e uso per famiglia, capovolta solo per le barche piccole e vuote) in esclude_con: canonico, da tarare con lo studio a misure"
+ }
+}
