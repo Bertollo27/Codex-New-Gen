@@ -1,0 +1,59 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.maiolica",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Maiolica (smalto stannifero)",
+ "descrizione": "maiolica (smalto stannifero): colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.9,
+   0.87,
+   0.78
+  ],
+  "chiaro": [
+   0.95,
+   0.93,
+   0.86
+  ],
+  "scuro": [
+   0.66,
+   0.6,
+   0.5
+  ],
+  "verde": [
+   0.22,
+   0.42,
+   0.22
+  ],
+  "giallo_bruno": [
+   0.78,
+   0.52,
+   0.14
+  ],
+  "bianco_smaltato": [
+   0.9,
+   0.87,
+   0.78
+  ],
+  "blu": [
+   0.12,
+   0.22,
+   0.52
+  ],
+  "bruno": [
+   0.32,
+   0.18,
+   0.1
+  ],
+  "impasto": [
+   0.74,
+   0.56,
+   0.4
+  ]
+ },
+ "metallico": 0.0,
+ "ruvido": 0.18,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}

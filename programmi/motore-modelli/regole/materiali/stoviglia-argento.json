@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.argento",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Argento",
+ "descrizione": "argento: colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.82,
+   0.82,
+   0.8
+  ],
+  "chiaro": [
+   0.94,
+   0.94,
+   0.92
+  ],
+  "scuro": [
+   0.45,
+   0.44,
+   0.42
+  ],
+  "patina": [
+   0.28,
+   0.25,
+   0.22
+  ]
+ },
+ "metallico": 1.0,
+ "ruvido": 0.22,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}

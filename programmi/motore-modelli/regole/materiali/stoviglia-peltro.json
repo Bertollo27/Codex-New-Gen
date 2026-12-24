@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.peltro",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Peltro",
+ "descrizione": "peltro: colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.56,
+   0.56,
+   0.54
+  ],
+  "chiaro": [
+   0.74,
+   0.74,
+   0.72
+  ],
+  "scuro": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "patina": [
+   0.24,
+   0.24,
+   0.23
+  ]
+ },
+ "metallico": 1.0,
+ "ruvido": 0.38,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}

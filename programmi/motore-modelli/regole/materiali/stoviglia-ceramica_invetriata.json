@@ -1,0 +1,59 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.ceramica_invetriata",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Ceramica invetriata (impasto chiaro, vetrina piombifera)",
+ "descrizione": "ceramica invetriata (impasto chiaro, vetrina piombifera): colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.72,
+   0.52,
+   0.3
+  ],
+  "chiaro": [
+   0.84,
+   0.7,
+   0.48
+  ],
+  "scuro": [
+   0.45,
+   0.3,
+   0.17
+  ],
+  "ingobbio": [
+   0.88,
+   0.8,
+   0.6
+  ],
+  "verde": [
+   0.3,
+   0.44,
+   0.16
+  ],
+  "giallo_bruno": [
+   0.66,
+   0.46,
+   0.16
+  ],
+  "bianco_smaltato": [
+   0.88,
+   0.85,
+   0.76
+  ],
+  "blu": [
+   0.16,
+   0.24,
+   0.46
+  ],
+  "bruno": [
+   0.3,
+   0.16,
+   0.08
+  ]
+ },
+ "metallico": 0.0,
+ "ruvido": 0.22,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}

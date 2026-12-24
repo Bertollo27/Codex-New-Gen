@@ -1,0 +1,39 @@
+{
+ "formato": "materiale/1",
+ "id": "stoviglia.terracotta_grezza",
+ "gruppo": "materiale",
+ "famiglia": "stoviglia",
+ "titolo": "Terracotta grezza",
+ "descrizione": "terracotta grezza: colore del corpo e, dove serve, delle vetrine, delle pitture e della patina",
+ "colori": {
+  "base": [
+   0.66,
+   0.38,
+   0.24
+  ],
+  "chiaro": [
+   0.76,
+   0.5,
+   0.34
+  ],
+  "scuro": [
+   0.42,
+   0.24,
+   0.15
+  ],
+  "ingobbio": [
+   0.86,
+   0.78,
+   0.62
+  ],
+  "rosso": [
+   0.55,
+   0.16,
+   0.1
+  ]
+ },
+ "metallico": 0.0,
+ "ruvido": 0.82,
+ "trasparente": 0.0,
+ "fonte": "colori indicativi a occhio (canonico, foto di musei e scavi), da misurare: ricerca-reale/usura/colori/colori-materiali.json non ha ancora ceramiche e metalli da tavola"
+}
