@@ -20,7 +20,8 @@ def esegui(S):
         bpy.ops.object.select_all(action="DESELECT")
         for o in pezzi:
             o.matrix_world = M @ o.matrix_world; o.select_set(True)
-            d = o.modifiers.new("dec", "DECIMATE"); d.ratio = 0.2
+            r_ = 0.2 * legno.VOXEL_SCALA ** 2               # la rifusione rada ha già tolto quella parte di triangoli
+            if r_ < 0.95: d = o.modifiers.new("dec", "DECIMATE"); d.ratio = r_
         bpy.ops.export_scene.gltf(filepath=os.path.abspath(S.out.rstrip("/\\") + ".glb"), export_format="GLB", use_selection=True,
                                   export_apply=True, export_vertex_color="ACTIVE")
     else:

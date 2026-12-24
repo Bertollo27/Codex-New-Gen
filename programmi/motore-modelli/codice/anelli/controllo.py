@@ -12,7 +12,7 @@ def _soglia():
 def esegui(S):
     import legno
     from scipy.spatial import cKDTree
-    toll = _soglia()
+    toll = _soglia() + (legno.VOXEL_SCALA - 1) * legno.VOXEL_MAX     # vertici più radi = distanze vertice-vertice più grandi
     V = {o.name: legno.leggi(o)[0] for o in legno.pezzi}
     box = {n: (P.min(0) - toll, P.max(0) + toll) for n, P in V.items()}
     alberi = {}
