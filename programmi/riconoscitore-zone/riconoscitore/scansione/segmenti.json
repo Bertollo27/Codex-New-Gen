@@ -1,5 +1,5 @@
 {
- "spiegazione": "Taglio del modello in zone prima del riconoscitore (idea di Nico 21/12 04:34: meno pezzi possibili per zona, meno errori). Nomi e ordine come le zone del Banco (thread «Rifare il Banco come programma a sé», 21/12): testa, busto, braccio_sx, braccio_dx, mano_sx, mano_dx, gambe. Altezze in frazioni dell'altezza della figura, larghezze in frazioni dell'altezza dal centro (sx = x negativa). Zone larghe e sovrapposte, così un pezzo sul confine resta intero in almeno una; nella proposta ogni triangolo prende la prima zona che lo contiene, nell'ordine «ordine_proposta». Una zona può avere riquadri «altri» uniti al primo (gambe: piedi larghi fino a ±0,36 sotto 0,26, perché sui corpi grossi come Vulkaros gli stivali escono da ±0,14). 21/12: tipi nuovi ammessi per zona (corona, cappello, gioiello in testa; collana, gioiello, borsa nel busto; borsa nelle gambe; gioiello nelle mani).",
+ "spiegazione": "Taglio del modello in zone prima del riconoscitore (idea di Nico 21/12 04:34: meno pezzi possibili per zona, meno errori). Nomi e ordine come le zone del Banco (thread «Rifare il Banco come programma a sé», 21/12): testa, busto, braccio_sx, braccio_dx, mano_sx, mano_dx, gambe. Altezze in frazioni dell'altezza della figura, larghezze in frazioni dell'altezza dal centro (sx = x positiva: la sinistra del MODELLO, che guarda verso la foto a 0°, cioè +Z del glTF; 24/12 corretto, prima sx e dx erano scambiate). Zone larghe e sovrapposte, così un pezzo sul confine resta intero in almeno una; nella proposta ogni triangolo prende la prima zona che lo contiene, nell'ordine «ordine_proposta». Una zona può avere riquadri «altri» uniti al primo (gambe: piedi larghi fino a ±0,36 sotto 0,26, perché sui corpi grossi come Vulkaros gli stivali escono da ±0,14). 21/12: tipi nuovi ammessi per zona (corona, cappello, gioiello in testa; collana, gioiello, borsa nel busto; borsa nelle gambe; gioiello nelle mani).",
  "zone": [
   {
    "nome": "testa",
@@ -48,8 +48,8 @@
     0.9
    ],
    "x": [
-    -1,
-    -0.08
+    0.08,
+    1
    ],
    "pezzi": [
     "spallaccio",
@@ -66,8 +66,8 @@
     0.9
    ],
    "x": [
-    0.08,
-    1
+    -1,
+    -0.08
    ],
    "pezzi": [
     "spallaccio",
@@ -84,8 +84,8 @@
     0.62
    ],
    "x": [
-    -1,
-    -0.11
+    0.11,
+    1
    ],
    "pezzi": [
     "guanto",
@@ -103,8 +103,8 @@
     0.62
    ],
    "x": [
-    0.11,
-    1
+    -1,
+    -0.11
    ],
    "pezzi": [
     "guanto",

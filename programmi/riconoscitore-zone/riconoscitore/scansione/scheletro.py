@@ -68,8 +68,9 @@ def basta(pt):
 
 
 def parti(C, pt):
-    """Per ogni centro C (n×3): parte (indice in PARTI), lato (−1 x negativa, +1 x positiva, 0 centro), t, distanza,
-    e la distanza minima da ognuna delle 7 zone (per le foto larghe)."""
+    """Per ogni centro C (n×3): parte (indice in PARTI), lato, t, distanza e la distanza minima da ognuna delle 7 zone.
+    lato: +1 sinistra del modello (punti _S), −1 destra (punti _D), 0 centro. Il «sinistro» è sempre quello del
+    modello, mai di chi guarda (Nico 24/12): si prende dal nome del punto, non dal segno di x."""
     P = C[:, [0, 2]].astype(np.float64)
     n = len(P)
     sp_S, sp_D, an_S, an_D = pt['spalla_S'], pt['spalla_D'], pt['anca_S'], pt['anca_D']
@@ -92,7 +93,7 @@ def parti(C, pt):
         if go is None:
             go = (sp + po) / 2
         fine = po + (po - go) * 0.45
-        lato = np.sign(sp[0] - collo[0]) or (1 if L == 'S' else -1)
+        lato = 1 if L == 'S' else -1      # dal nome del punto, non dal segno di x
         best_d, best_t = None, None
         for k, (a, b) in enumerate(((sp, go), (go, po), (po, fine))):
             dd, tt = _seg(P, a, b)
@@ -121,7 +122,7 @@ def parti(C, pt):
             else:
                 w = dd < best_d
                 best_d, best_t = np.where(w, dd, best_d), np.where(w, tt + k, best_t)
-        lato_g = np.sign(an[0] - collo[0]) or (1 if L == 'S' else -1)
+        lato_g = 1 if L == 'S' else -1
         cand.append((best_d, 3, np.full(n, lato_g), best_t))
     D = np.stack([c[0] for c in cand])
     i = D.argmin(0)
@@ -147,7 +148,7 @@ def zone_da_parti(parte, lato, T, nomi):
     z[parte == 1] = idx['busto']
     z[parte == 3] = idx['gambe']
     br = parte == 2
-    sx = lato < 0
+    sx = lato > 0          # +1 = sinistra del modello (punti _S)
     z[br & sx & (T < 2)] = idx['braccio_sx']
     z[br & ~sx & (T < 2)] = idx['braccio_dx']
     z[br & sx & (T >= 2)] = idx['mano_sx']
