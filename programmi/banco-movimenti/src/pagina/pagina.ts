@@ -7,7 +7,8 @@ import type { Effetto, Elemento, Tavolo } from './forme.ts'
 import type { Particelle } from '../laboratorio/particelle.ts'
 import * as LIB from './libreria.ts'
 import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
-import { aOgniFotogramma, ctr, inquadra as inquadraVista, rend, scena, cam } from './vista.ts'
+import { barraZoom } from '../../../comune/src/pagina/zoom.ts'
+import { aOgniFotogramma, ctr, inquadra as inquadraVista, rend, scena, cam, main, scatola, tavolo } from './vista.ts'
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const lista = $('#elementi'), barra = $<HTMLInputElement>('#barra'), tempoOut = $('#tempo'), bSuona = $('#bSuona')
@@ -199,3 +200,6 @@ void rileggi()
 
 // spostarsi con WASD (base comune, Nico 22/12): W/S avanti e indietro, A/D di lato, Q/E giù e su, Maiusc più veloce
 muoviConWasd({ chiave: 'movimenti', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update() })
+// zoom a barra sul lato destro della vista, insieme alla rotella (base comune, Nico 24/12)
+barraZoom({ contenitore: main, chiave: 'movimenti', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update(),
+  grandezza: () => { const b = scatola(tavolo, true); if (b.isEmpty()) return 1.8; const s = b.getSize(new THREE.Vector3()); return Math.max(s.x, s.y, s.z) }, ascolta: aOgniFotogramma })

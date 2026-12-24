@@ -83,6 +83,15 @@ function inFila () {
 
 /** Inquadra tutto ciò che si vede sul tavolo (tasto F). */
 const DIREZIONI: Record<string, [number, number, number]> = { fronte: [0, 0.08, 1], retro: [0, 0.08, -1], lato: [1, 0.08, 0], 'lato-destro': [-1, 0.08, 0], 'tre-quarti': [0.62, 0.12, 0.78], alto: [0, 1, 0.35] }
+/** Il lato più lungo di ciò che si vede sul tavolo (per la barra dello zoom); 1 m se il tavolo è vuoto. */
+export function grandezzaTavolo (): number {
+  const b = new THREE.Box3()
+  if (busto.visible && busto.geometry.attributes.position) b.expandByObject(busto)
+  for (const m of tavolo.modelli) { const c = caricati.get(m.codice); if (c && m.visibile) b.expandByObject(c.gruppo) }
+  if (b.isEmpty()) return 1
+  const s = b.getSize(new THREE.Vector3()); return Math.max(s.x, s.y, s.z)
+}
+
 export function inquadraTutto (vista = 'fronte') {
   inFila()
   const b = new THREE.Box3()

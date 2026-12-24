@@ -74,7 +74,9 @@ export function barraZoom (o: { contenitore: HTMLElement; chiave: string; camera
   const binario = document.createElement('div'); binario.className = 'binario'
   const pomello = document.createElement('div'); pomello.className = 'pomello'
   binario.append(pomello); barra.append(piu, binario, meno); o.contenitore.append(barra)
-  const g = () => Math.max(1e-6, o.grandezza() || 1)
+  // la grandezza si rilegge al più ogni mezzo secondo: per alcuni banchi misurare la scena costa
+  let gValore = 1, gQuando = -Infinity
+  const g = () => { const ora = performance.now(); if (ora - gQuando > 500) { gValore = Math.max(1e-6, o.grandezza() || 1); gQuando = ora } return gValore }
   const dist = () => Math.hypot(o.camera.x - o.guardato.x, o.camera.y - o.guardato.y, o.camera.z - o.guardato.z)
   let muovo = false
   const segui = () => { if (!muovo) pomello.style.top = `${(1 - barraDaDistanza(dist(), g(), regoleZoom(o.chiave))) * 100}%` }
