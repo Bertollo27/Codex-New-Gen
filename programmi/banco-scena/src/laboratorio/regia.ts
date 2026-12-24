@@ -8,7 +8,7 @@ import { ErroreComune } from './errori.ts'
 import { cartellaGenerazione, dentro, ferma, genera, ricetta, semeNuovo, type Evento, type Lavoro, type Motore, type Ricetta } from './motore.ts'
 
 /** partenza: la cartella della scena già pronta allegata al programma (mostrata alla primissima apertura). */
-export interface Contesto { dati: string; motore: () => Motore; adesso?: () => string; partenza?: string }
+export interface Contesto { dati: string; motore: () => Motore; adesso?: () => string; partenza?: string; registra?: (testo: string) => void }
 export interface Scena { chiave: string; nome: string; ricetta: Ricetta }
 export interface Fatto { formato: 'scena-banco/1'; ricetta: Ricetta; pezzi: { nome: string; n: number; glb: string }[]; avvisi?: string[]; json?: string; secondi: number; quando: string }
 export type Notizia =
@@ -58,12 +58,22 @@ export function rinomina (ctx: Contesto, chiave: string, nome: string) {
 }
 
 const inCorso = new Map<string, Lavoro>()
+const giri = new Map<string, number>()                 // ultima richiesta per scheda: le più vecchie rinunciano
+const chiusure = new Map<string, Promise<unknown>>()   // motore fermato di una scheda, finché non è davvero chiuso
+const attesa = (ms: number) => new Promise((ok) => { const t = setTimeout(ok, ms); t.unref?.() })
+/** Quanto si aspetta al massimo che un motore fermato si chiuda prima di lanciarne un altro. */
+export const ATTESA_CHIUSURA_MS = 8000
 
 /** Genera (o rimostra) la scena della scheda. Le notizie arrivano a chi chiama; una generazione più vecchia della
  *  stessa scheda viene fermata e le sue notizie non arrivano più. */
 export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia) => void): void {
   const s = scena(ctx, chiave), r = s.ricetta, cartella = cartellaGenerazione(ctx.dati, r)
-  const vecchio = inCorso.get(chiave); if (vecchio) { ferma(vecchio); inCorso.delete(chiave) }
+  const mio = (giri.get(chiave) ?? 0) + 1; giri.set(chiave, mio)
+  const vecchio = inCorso.get(chiave)
+  if (vecchio) {
+    ferma(vecchio); inCorso.delete(chiave); ctx.registra?.(`motore fermato (${chiave}, seme ${vecchio.ricetta.seme}, lusso ${vecchio.ricetta.lusso})`)
+    chiusure.set(chiave, Promise.race([vecchio.finito, attesa(ATTESA_CHIUSURA_MS)]))
+  }
   const fatto = join(cartella, 'fatto.json')
   if (existsSync(fatto)) {
     try {
@@ -77,6 +87,22 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
       }
     } catch { /* rotto: si rigenera */ }
   }
+  // Mai due motori insieme per la stessa scheda: ognuno apre Blender, e su un PC con poca memoria libera (il portatile
+  // di Nico ha ~4 GB) due Blender più la scena 3D possono far chiudere il programma. Si lancia il nuovo quando il
+  // vecchio è chiuso davvero; se intanto arriva un'altra richiesta, questa rinuncia.
+  const chiudendo = chiusure.get(chiave)
+  if (chiudendo) {
+    avvisa({ tipo: 'inizio', chiave, ricetta: r, giaFatta: false })
+    void chiudendo.then(() => {
+      if (giri.get(chiave) !== mio) return
+      chiusure.delete(chiave); avviaMotore(ctx, chiave, r, cartella, avvisa, false)
+    })
+    return
+  }
+  avviaMotore(ctx, chiave, r, cartella, avvisa, true)
+}
+
+function avviaMotore (ctx: Contesto, chiave: string, r: Ricetta, cartella: string, avvisa: (n: Notizia) => void, conInizio: boolean): void {
   const t0 = Date.now(), pezzi: Fatto['pezzi'] = [], avvisi: string[] = []
   let json: string | undefined
   let l: Lavoro
@@ -98,9 +124,10 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
   } catch (x) {
     avvisa({ tipo: 'errore', chiave, ricetta: r, messaggio: (x as Error).message }); return
   }
-  inCorso.set(chiave, l)
-  avvisa({ tipo: 'inizio', chiave, ricetta: r, giaFatta: false })
+  inCorso.set(chiave, l); ctx.registra?.(`motore lanciato (${chiave}, seme ${r.seme}, lusso ${r.lusso}, pid ${l.processo.pid ?? '—'})`)
+  if (conInizio) avvisa({ tipo: 'inizio', chiave, ricetta: r, giaFatta: false })
   void l.finito.then((esito) => {
+    ctx.registra?.(`motore chiuso (${chiave}, seme ${r.seme}, codice ${esito.codice ?? '—'}${l.fermato ? ', fermato' : ''}, ${Math.round((Date.now() - t0) / 1000)} s)`)
     if (!vivo()) return
     inCorso.delete(chiave)
     if (l.fermato) return

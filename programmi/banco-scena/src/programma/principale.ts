@@ -1,7 +1,7 @@
 // IL PROGRAMMA (processo principale di Electron): un'unica finestra con le scene in schede come un browser (base
 // comune). La pagina chiede tutto per nome; il motore dei modelli lo chiama solo il programma.
 import { app, BrowserWindow, webContents, WebContentsView, dialog, ipcMain, type WebContents } from 'electron'
-import { existsSync, readFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, renameSync } from 'node:fs'
 import { join } from 'node:path'
 import { avvioConAggiornamento } from '../../../comune/src/aggiorna.ts'
 import { scriviJson } from '../../../comune/src/disco.ts'
@@ -19,6 +19,29 @@ const utente = app.getPath('userData')
 const dati = cartellaDati(process.env.SCENA_DATI, utente, app.getPath('documents'))
 const leggiMotore = () => motore({ python: process.env.SCENA_PYTHON, motore: process.env.SCENA_MOTORE }, utente)
 const ctx: R.Contesto = { dati, motore: leggiMotore, partenza: join(import.meta.dirname, 'scena-di-partenza') }
+
+// IL REGISTRO DEL PROGRAMMA (<dati>/registro.log): avvio, chiusura e ogni caduta (pagina, GPU, processo principale),
+// così quando il banco si chiude da solo si sa perché (24/12: sul portatile si è chiuso due volte senza un perché).
+const REGISTRO = join(dati, 'registro.log')
+export function registra (testo: string) {
+  try {
+    mkdirSync(dati, { recursive: true })
+    if (existsSync(REGISTRO) && statSync(REGISTRO).size > 1_000_000) renameSync(REGISTRO, REGISTRO + '.1')   // ne tiene due
+    appendFileSync(REGISTRO, `${new Date().toISOString()} ${testo}\n`)
+  } catch { /* il registro non ferma niente */ }
+}
+ctx.registra = registra
+registra(`avvio ${NOME} ${app.getVersion()} (pid ${process.pid})`)
+process.on('uncaughtException', (e) => { registra(`ERRORE nel programma: ${e.stack ?? e.message}`) })
+process.on('unhandledRejection', (e) => { registra(`ERRORE non gestito: ${e instanceof Error ? e.stack ?? e.message : String(e)}`) })
+app.on('render-process-gone', (_e, w, d) => {
+  registra(`pagina caduta: ${d.reason} (codice ${d.exitCode}) ${w.getURL().slice(-80)}`)
+  // la scena si riapre da sola: il programma e le altre schede restano su
+  if (d.reason !== 'clean-exit' && !w.isDestroyed()) setTimeout(() => { if (!w.isDestroyed()) w.reload() }, 1000)
+})
+app.on('child-process-gone', (_e, d) => { registra(`processo d'aiuto caduto: ${d.type} ${d.reason} (codice ${d.exitCode})`) })
+app.on('before-quit', () => registra('chiusura chiesta (finestra chiusa o uscita)'))
+app.on('will-quit', () => registra('chiuso'))
 
 let schede: Schede<WebContents> | undefined
 const amb: Ambiente = {
@@ -52,7 +75,7 @@ function apri (chiave: string, primo = true) {
     nuova: () => R.nuovaChiave(ctx),
     rinomina: (c, n) => { R.rinomina(ctx, c, n) },
     chiusa: (c) => R.fermaScheda(c),
-    allaChiusura: () => { R.fermaTutto(); app.exit(0) },
+    allaChiusura: () => { registra('finestra chiusa dalla X'); R.fermaTutto(); app.exit(0) },
   })
   return schede.apri(chiave, primo)
 }
@@ -70,4 +93,4 @@ app.whenReady().then(async () => {
   if (!a.aperte.length) await apri(R.RICETTA_DI_PARTENZA)
   else { for (const c of a.aperte) await apri(c, false).catch(() => undefined); schede?.attiva(a.davanti ?? a.aperte[0]!) }
 })
-app.on('window-all-closed', () => { R.fermaTutto(); app.exit(0) })
+app.on('window-all-closed', () => { registra('nessuna finestra aperta: esco'); R.fermaTutto(); app.exit(0) })
