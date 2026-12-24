@@ -80,7 +80,7 @@ def in_tavolo(x, y): return ruota(x - TX, y - TY, -TA)                # coordina
 from disposizioni import sedute_tavola
 _sed = json.loads(os.environ.get("SEDUTE", "{}") or "{}")
 SEDUTE, COMPOSIZIONE = sedute_tavola(TL, TP, FORMA_T, dove != "libero", RT.lusso if RT.lusso is not None else 0.5, SEME * 10 + 2,
-                                     _sed.get("composizione"), _sed.get("posti"), RT.scheda("sedute"))
+                                     _sed.get("composizione"), _sed.get("posti"), RT.scheda("sedute"), RT.scheda("uso_del_tavolo"))
 SEDIE = [(q["xl"], q["yl"], q["fuori"], q["giro"]) for q in SEDUTE]
 if not SEDIE: SEDIE = [(0.0, -TP / 2 - 0.5, 0.4, 0.0)]       # nessuna seduta: il passaggio va comunque verso il davanti del tavolo
 # posto a tavola = prima sedia: il passaggio va dalla porta lì

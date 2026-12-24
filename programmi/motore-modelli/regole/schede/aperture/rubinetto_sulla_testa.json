@@ -1,0 +1,22 @@
+{
+ "formato": "scheda/1",
+ "id": "aperture.rubinetto_sulla_testa",
+ "gruppo": "aperture",
+ "titolo": "Rubinetto sulla testa",
+ "descrizione": "spina di legno per la mescita: solo vino e birra (coerenza funzione_e_apertura), mai impilata né su recipienti aperti",
+ "esclude_con": [
+  "posa=impilata",
+  "forma=tino_aperto",
+  "forma=mastello_basso"
+ ],
+ "quando": {
+  "funzione": [
+   "funzione.vino",
+   "funzione.birra"
+  ]
+ },
+ "fonte": "scheda delle variabili (esclude_con, coerenza funzione_e_apertura)",
+ "si_applica": [
+  "botte"
+ ]
+}

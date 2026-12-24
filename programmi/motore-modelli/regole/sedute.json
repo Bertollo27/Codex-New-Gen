@@ -76,5 +76,17 @@
   "da": 0.55,
   "regola": "in automatico, dal gradino patrizio in su panche e sgabelli della variabile del tavolo diventano sedute singole (servizio); se il master fissa la composizione vince la sua",
   "fonte": "stima canonica: alla tavola dei ricchi sedie e scranni, panche e sgabelli nelle case comuni; da verificare con lo studio"
+ },
+ "senza_sedute_solo_per": {
+  "usi": [],
+  "regola": "in automatico «nessuna seduta» vale solo per i tavoli da lavoro o da servizio; a un tavolo da pasto si mettono panche o sedie",
+  "fonte": "stima: difetto visto nel banco della scena (24/12, seme 933045, nessuna seduta attorno al tavolo dell'angolo)",
+  "nota": "lista vuota finché la forma del tavolo non costruisce il banco da bottega e la credenza: oggi un tavolo senza sedute sembrerebbe solo un difetto. «nessuna» resta sceglibile a mano"
+ },
+ "piu_strette": {
+  "gioco_minimo_m": 0.02,
+  "teste": true,
+  "regola": "se il master chiede più posti di quanti ne stanno, prima si stringono (gioco 2 cm), poi si usano le due teste del tavolo; se non bastano se ne mettono meno e il registro lo dice",
+  "fonte": "richiesta del coordinatore 24/12: se non ci stanno se ne mettono meno o più strette"
  }
 }
