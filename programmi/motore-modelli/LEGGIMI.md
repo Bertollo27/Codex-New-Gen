@@ -1,0 +1,37 @@
+# Motore dei modelli · catena di regole (IN PROVA)
+
+Motore procedurale che genera modelli 3D da codice (Nico 24/12/2026): **la catena di regole studiata diventa una catena di
+script**, comandata da **ricette**, e dallo stesso script escono molte situazioni e varianti. Stato: **in prova**, finché Nico
+non l'ha provato nel Banco della scena (`programmi/banco-scena`). La copia di lavoro sta nella cartella condivisa del
+progetto (`libreria-regole/`); qui c'è la copia che il banco usa sul PC, riallineata dal thread della libreria di regole.
+
+## Come è fatto
+
+- `regole/catena.json`: gli **anelli** in ordine, come dato (si riordinano lì, non nel codice):
+  ricetta → contesto → stile (pesi) → scelta del materiale → struttura → forma → usura e difetti → superficie →
+  montaggio → controllo → modello. Ogni anello è uno script comune a tutti gli oggetti: `codice/anelli/<id>.py`.
+- `codice/forme/<pezzo>.py`: la sola **struttura minima** della macrocategoria (sedia: gambe, sedile, schienale…);
+  tutto il resto arriva dalle **schede** (`regole/schede/<gruppo>/`, `regole/materiali/`), che aggiungono o tolgono parti,
+  cambiano misure e vincolano altre scelte.
+- **Lusso** (0-1, `regole/lusso.json`): in ogni gruppo con schede a lusso si sceglie la più vicina al cursore più uno
+  scarto fisso del seme: a parità di seme la stessa stanza si arricchisce. Scala a 8 gradini (misero … re).
+- **Stato e usura** sono un asse a parte (schede `stato`, cursori usura/età/asimmetria); il **luogo** del contesto
+  (`regole/luoghi/`) può spostarli per tutta la scena (es. tenuta abbandonata → «in rovina») senza toccare il lusso.
+- **Controllo** (`regole/controllo.json`): ogni parte tocca ciò a cui si unisce, nessuna resta staccata; avvisa, non blocca.
+- **Ricette** (`regole/ricette/`): un pezzo con scelte, cursori, lusso, contesto e seme; oppure una ricetta composta
+  (`angolo`: stanza + tavolo + sedute, che ereditano dal tavolo livello, legno, tessuto e stato).
+- `dati-studi/`: copia dei dati degli studi sul reale che il motore legge (muro E2231, tipi di mobili O1223).
+
+## Uso
+
+```
+python codice/catena.py RICETTA CARTELLA
+python codice/catena.py "{\"id\":\"angolo\",\"seme\":3,\"lusso\":0.7}" C:\tmp\angolo
+python codice/catena.py "{\"pezzo\":\"sedia\",\"seme\":5,\"lusso\":1}" C:\tmp\trono
+```
+
+Per il banco: una riga json per pezzo pronto (`{"evento":"pezzo","n","nome","glb"}`, glb già montato e leggero) e una alla
+fine (`{"evento":"fine","json","glb"}`); i comandi da mostrare sono in `regole/pannello.json`.
+
+Attrezzi di studio che funzionano solo nella cartella del progetto (leggono gli studi completi): `varieta_sedie.py`,
+`set10.py`, `masso.py`.

@@ -1,0 +1,164 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "tavolo da cucina in legno, piano ad assi",
+ "nodo": "O1223-mobili (tavoli NON ancora studiati sul reale)",
+ "nota": "Le schede del Met danno per i tavoli solo H 62 cm ± 48% (11 tavoli di ogni tipo, anche da lavoro e da muro): troppo largo per un tavolo da cucina. Qui misure d'uso, da sostituire quando c'è lo studio.",
+ "misure": {
+  "alto": {
+   "campo": [
+    0.72,
+    0.79
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "misura d'uso (studio tavoli mancante)"
+  },
+  "lungo": {
+   "campo": [
+    0.95,
+    1.6
+   ],
+   "moda": 1.2,
+   "unita": "m",
+   "fonte": "misura d'uso (studio tavoli mancante)"
+  },
+  "profondo": {
+   "campo": [
+    0.62,
+    0.85
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "misura d'uso (studio tavoli mancante)"
+  },
+  "spessore": {
+   "campo": [
+    0.03,
+    0.045
+   ],
+   "moda": 0.038,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "gamba": {
+   "campo": [
+    0.05,
+    0.068
+   ],
+   "moda": 0.058,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "rientro": {
+   "campo": [
+    0.05,
+    0.1
+   ],
+   "moda": 0.07,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  }
+ },
+ "struttura": {
+  "assi_piano": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "fonte": "misura d'uso"
+  },
+  "traversa_mezzo": {
+   "opzioni": [
+    true,
+    false
+   ],
+   "pesi": [
+    0.7,
+    0.3
+   ],
+   "fonte": "misura d'uso"
+  }
+ },
+ "segni": {
+  "spigolo_avambracci": {
+   "cursore": "usura",
+   "probabilita": 1.0,
+   "intensita": [
+    0.0015,
+    0.0035
+   ],
+   "dove": "spigolo del lato dove si siede",
+   "motivo": "ci si appoggiano gli avambracci"
+  },
+  "angolo_ammaccato": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.003,
+    0.007
+   ],
+   "dove": "angolo verso il passaggio",
+   "motivo": "urti ripetuti di chi passa"
+  },
+  "tagli_coltello": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    6
+   ],
+   "intensita": [
+    0.0006,
+    0.0013
+   ],
+   "dove": "vicino a chi siede, quasi paralleli (±10°), lunghi 3-8 cm",
+   "motivo": "si taglia il pane direttamente sul piano"
+  },
+  "aloni": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    2
+   ],
+   "dove": "piano, lontano dal bordo",
+   "motivo": "brocca o boccale bagnati lasciati nello stesso posto"
+  },
+  "asse_alzata": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.0003,
+    0.0012
+   ],
+   "dove": "un'asse del piano a caso",
+   "motivo": "l'asse ha lavorato con l'umidità"
+  },
+  "traversa_piedi": {
+   "cursore": "usura",
+   "probabilita": 0.85,
+   "intensita": [
+    0.4,
+    0.6
+   ],
+   "dove": "traversa di mezzo, verso chi siede",
+   "motivo": "ci si appoggiano i piedi da seduti"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "livello",
+   "materiale",
+   "tessuto",
+   "gambe"
+  ],
+  "materiale": "legno",
+  "nota": "Struttura minima del tavolo; il resto dalle schede comuni (stesse di sedia: livello, stato, materiale, gambe)."
+ },
+ "parti": []
+}

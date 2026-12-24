@@ -1,0 +1,15 @@
+{
+ "formato": "scheda/1",
+ "id": "gambe.tornite",
+ "gruppo": "gambe",
+ "titolo": "Tornite",
+ "peso": 0.3,
+ "descrizione": "gambe al tornio con anelli e vaso, blocco quadro sotto il sedile",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia",
+  "tavolo"
+ ],
+ "lusso": 0.6,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "cresta.a-orecchie",
+ "gruppo": "cresta",
+ "titolo": "A orecchie",
+ "peso": 0.25,
+ "descrizione": "estremità che salgono e sporgono oltre i montanti",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.85,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

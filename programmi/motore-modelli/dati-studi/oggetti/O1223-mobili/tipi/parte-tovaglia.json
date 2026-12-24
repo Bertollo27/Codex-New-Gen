@@ -1,0 +1,51 @@
+{
+ "formato": "scheda/1",
+ "id": "parte.tovaglia",
+ "gruppo": "parte",
+ "titolo": "Tovaglie e coperte da tavola",
+ "si_applica": [
+  "tavolo"
+ ],
+ "per_gradino": {
+  "contadino": "nessuna",
+  "artigiano": "lino grezzo nei giorni di festa",
+  "borghese": "lino bianco a bande o a occhio di pernice, cade 20-30 cm",
+  "patrizio": "tovaglia a bande colorate (tipo Perugia, lino con bande blu), cade fino a metà gamba",
+  "nobile": "due tovaglie sovrapposte, la sotto fino a terra; coperta da tavola ricamata fuori dai pasti",
+  "principe": "come il nobile, più un telo d'onore sul davanti; stoffe di seta",
+  "re": "come il principe, con fili d'oro"
+ },
+ "campi": {
+  "lunga": {
+   "campo": [
+    1.4,
+    5.2
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "misurato: Met tovaglie e coperte da tavola 1500-1650 (n=13): 140-518 cm"
+  },
+  "larga": {
+   "campo": [
+    0.76,
+    2.24
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "misurato: Met, stesse"
+  },
+  "caduta": {
+   "campo": [
+    0.1,
+    0.8
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "misura d'uso; fino a terra nella tavola d'onore (canonico, Très Riches Heures)"
+  }
+ },
+ "trama": "approssimata: bande, occhio di pernice, ricami ai bordi (Nico 24/12: le trame si approssimano)",
+ "invecchia": "ingiallisce, si macchia, si rammenda; frange che si sfilacciano",
+ "fonte": "Met tablecloth/table cover 1500-1650; canonico: tovaglie di Perugia, Très Riches Heures",
+ "sotto_fonte": "misurato + canonico"
+}

@@ -1,0 +1,68 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.trono",
+ "gruppo": "tipo",
+ "titolo": "Trono",
+ "lusso": 1.0,
+ "gradino": "re",
+ "descrizione": "seggio del re su pedana a gradini: cassa chiusa, schienale a timpano con pinnacoli, braccioli a pannello, leoni ai piedi, oro e vetri colorati; cuscino, poggiapiedi e baldacchino di stoffa",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.9,
+    2.3
+   ],
+   "moda": 2.05,
+   "unita": "m",
+   "fonte": "canonico: Coronation Chair (1297-1300) ~2,05 m (letteratura, da verificare); misurato: seggi d'onore Met 1,7-2,1 m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.38,
+    0.6
+   ],
+   "moda": 0.45,
+   "fonte": "misurato: seggi a schienale alto Met (0,36-0,59)"
+  },
+  "pedana_gradini": {
+   "scelta": [
+    1,
+    2,
+    3
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "canonico: miniature di troni"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "fianchi",
+   "cuscino",
+   "pedana",
+   "poggiapiedi",
+   "baldacchino",
+   "intarsi"
+  ],
+  "togli": []
+ },
+ "epoca": "medievale (canonico)",
+ "sotto_fonte": "canonico + misurato",
+ "lettura": "verticale e chiuso: timpano e guglie come un'architettura, oro, alzato su gradini",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "doratura": "si consuma prima su rilievi e spigoli e lascia vedere il bolo rosso, poi il legno; nelle cavità resta",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Westminster Abbey, Coronation Chair (quercia, dorata, vetri colorati, schienale a timpano); V&A blog (troni a baldacchino e a guglie, Libri d'Ore 1425-1470)",
+ "peso": 1.0
+}

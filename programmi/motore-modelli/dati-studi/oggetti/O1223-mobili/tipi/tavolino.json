@@ -1,0 +1,56 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavolino",
+ "gruppo": "tipo",
+ "titolo": "Tavolino da lavoro o da banco",
+ "lusso": 0.25,
+ "gradino": "artigiano",
+ "descrizione": "tavolo piccolo di bottega o da cambiavalute, a volte pieghevole",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.69,
+    0.84
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "misurato: Met, tavolini XV-XVII sec. (n=3; id 203802, 466614, 471329)"
+  },
+  "lungo": {
+   "campo": [
+    0.86,
+    1.38
+   ],
+   "moda": 1.22,
+   "unita": "m",
+   "fonte": "misurato: Met, tavolini XV-XVII sec. (n=3; id 203802, 466614, 471329)"
+  },
+  "profondo": {
+   "campo": [
+    0.45,
+    0.7
+   ],
+   "moda": 0.58,
+   "unita": "m",
+   "fonte": "misurato: Met, tavolini XV-XVII sec. (n=3; id 203802, 466614, 471329)"
+  }
+ },
+ "parti": {
+  "aggiungi": [],
+  "togli": [
+   "intarsi"
+  ]
+ },
+ "epoca": "XV-XVII sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "piccolo e basso, piano con bordo",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met Small Table (Francia XV), Money-Changer's Table (Germania sud XV-XVI), Folding table (ca. 1600)",
+ "peso": 1.0
+}

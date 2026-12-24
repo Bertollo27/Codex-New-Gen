@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "cresta.ad-arco",
+ "gruppo": "cresta",
+ "titolo": "Ad arco",
+ "peso": 0.35,
+ "descrizione": "traverso alto che sale al centro",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.55,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

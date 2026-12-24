@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "traverse.a-scatola",
+ "gruppo": "traverse",
+ "titolo": "A scatola",
+ "peso": 0.5,
+ "descrizione": "quattro traverse basse, quella davanti più alta",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.25,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

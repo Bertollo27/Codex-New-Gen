@@ -1,0 +1,9 @@
+{
+ "formato": "cursori/1",
+ "nota": "Cursori comuni a tutti i pezzi (Nico 24/12: ogni limite e caratterizzazione ha un cursore). 0 = spento, 1 = come misurato/predefinito, 2 = accentuato. Le misure non dipendono dai cursori: restano sempre nel campo del reale.",
+ "cursori": {
+  "usura": {"predefinito": 1.0, "campo": [0.0, 2.0], "cosa": "segni d'uso: consumo dove si tocca, sporco, ammaccature, tagli, spigoli rovinati"},
+  "eta": {"predefinito": 1.0, "campo": [0.0, 2.0], "cosa": "tempo: spacchi, perni caduti, incastri allentati, umido al piede, legno più scuro"},
+  "asimmetria": {"predefinito": 1.0, "campo": [0.0, 2.0], "cosa": "fattura a mano: pezzi non gemelli, flessi, torsioni, assi non complanari"}
+ }
+}

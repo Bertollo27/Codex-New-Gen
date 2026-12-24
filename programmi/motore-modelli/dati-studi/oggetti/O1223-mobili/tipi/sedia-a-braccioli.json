@@ -1,0 +1,59 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia-a-braccioli",
+ "gruppo": "tipo",
+ "titolo": "Sedia a braccioli",
+ "lusso": 0.4,
+ "gradino": "borghese",
+ "descrizione": "sedia a telaio con braccioli e schienale fino alla nuca, sedile d'asse o di cuoio; la «sedia del padrone» della casa borghese",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.108,
+    1.252
+   ],
+   "moda": 1.213,
+   "fonte": "misurato: Met, poltrone in legno 1550-1650 (n=6; id 191509, 191511, 193234, 193354, 203702, 205592), n misura=6",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.45,
+    0.62
+   ],
+   "moda": 0.51,
+   "fonte": "misurato: Met, poltrone in legno 1550-1650 (n=6; id 191509, 191511, 193234, 193354, 203702, 205592), n misura=6"
+  },
+  "D_su_H": {
+   "campo": [
+    0.36,
+    0.47
+   ],
+   "moda": 0.39,
+   "fonte": "misurato: Met, poltrone in legno 1550-1650 (n=6; id 191509, 191511, 193234, 193354, 203702, 205592), n misura=6"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "cuscino"
+  ],
+  "togli": [
+   "imbottitura"
+  ]
+ },
+ "epoca": "tardo XV-XVII sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "braccioli che sporgono, schienale alla nuca, telaio ancora aperto (Nico 24/12: è il gradino borghese)",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "cuoio": "si scurisce e si screpola, si strappa lungo la fila dei chiodi, si affloscia al centro della seduta"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met armchair 1550-1650; V&A 740-1895 (Francia ca. 1515): l'unica poltrona della casa, per il padrone",
+ "peso": 1.0
+}

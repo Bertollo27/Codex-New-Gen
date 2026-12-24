@@ -1,0 +1,39 @@
+{
+ "formato": "scheda/1",
+ "id": "parte.cuscino",
+ "gruppo": "parte",
+ "titolo": "Cuscini",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "lato": {
+   "campo": [
+    0.4,
+    0.62
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "misurato: Met fodere di cuscino ca. 1600 (n≈15): 40-62 cm; cuscini lunghi da banco 88-111 cm"
+  },
+  "spessore": {
+   "campo": [
+    0.06,
+    0.14
+   ],
+   "moda": 0.09,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  }
+ },
+ "per_gradino": {
+  "borghese": "cuscino sciolto di lana o cuoio",
+  "patrizio": "cuscino di velluto, nappe agli angoli",
+  "nobile": "cuscino ricamato con fili metallici, nappe",
+  "principe": "velluto e fili d'oro, frange",
+  "re": "come il principe, sopra un sedile già imbottito"
+ },
+ "invecchia": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi",
+ "fonte": "Met cushion covers ca. 1600",
+ "sotto_fonte": "misurato"
+}

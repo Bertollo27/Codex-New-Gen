@@ -1,0 +1,66 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.trono",
+ "gruppo": "tipo",
+ "titolo": "Trono",
+ "lusso": 1.0,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "seggio del re: schienale molto alto con cresta intagliata, braccioli larghi, cuscino e schienale in velluto",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.4,
+    1.75
+   ],
+   "moda": 1.55,
+   "fonte": "canonico (troni dipinti e scolpiti): schienale ben sopra la testa di chi siede; da confermare con le schede degli oggetti reali"
+  },
+  "W_su_H": {
+   "campo": [
+    0.42,
+    0.55
+   ],
+   "moda": 0.48,
+   "fonte": "canonico, da confermare"
+  },
+  "D_su_H": {
+   "campo": [
+    0.36,
+    0.46
+   ],
+   "moda": 0.4,
+   "fonte": "canonico, da confermare"
+  }
+ },
+ "scelte": {
+  "intaglio": {
+   "esclude": [
+    "nessuno"
+   ]
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura"
+  ],
+  "togli": [
+   "fianchi"
+  ]
+ },
+ "preferenze": {
+  "cresta": {
+   "cresta.a-orecchie": 2.0
+  },
+  "gambe": {
+   "gambe.tornite": 1.5
+  }
+ },
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+}

@@ -1,0 +1,56 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavolo-poligonale",
+ "gruppo": "tipo",
+ "titolo": "Tavolo poligonale",
+ "lusso": 0.55,
+ "gradino": "patrizio",
+ "descrizione": "piano a otto lati su base centrale o a gambe, per la camera del signore o lo studio",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.72,
+    0.81
+   ],
+   "moda": 0.79,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli poligonali XV-XVI sec. (n=3; id 205141, 467695, 467769)"
+  },
+  "lungo": {
+   "campo": [
+    1.01,
+    1.05
+   ],
+   "moda": 1.02,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli poligonali XV-XVI sec. (n=3; id 205141, 467695, 467769)"
+  },
+  "profondo": {
+   "campo": [
+    0.64,
+    0.99
+   ],
+   "moda": 0.82,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli poligonali XV-XVI sec. (n=3; id 205141, 467695, 467769)"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "tovaglia"
+  ],
+  "togli": []
+ },
+ "epoca": "XV-XVI sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "pianta a otto lati, base raccolta al centro",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met Octagonal table, Table Polygonal (Franco-Paesi Bassi XV)",
+ "peso": 1.0
+}

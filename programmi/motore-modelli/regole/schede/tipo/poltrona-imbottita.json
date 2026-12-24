@@ -1,0 +1,55 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.poltrona-imbottita",
+ "gruppo": "tipo",
+ "titolo": "Poltrona imbottita",
+ "lusso": 0.85,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "peso": 1.0,
+ "descrizione": "poltrona con schienale imbottito e fianchi (orecchioni), braccioli e cuscino",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    1.08,
+    1.25
+   ],
+   "moda": 1.15,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "W_su_H": {
+   "campo": [
+    0.55,
+    0.66
+   ],
+   "moda": 0.6,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  },
+  "D_su_H": {
+   "campo": [
+    0.46,
+    0.58
+   ],
+   "moda": 0.5,
+   "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+  }
+ },
+ "scelte": {},
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "braccioli",
+   "cuscino",
+   "imbottitura",
+   "fianchi"
+  ]
+ },
+ "preferenze": {
+  "gambe": {
+   "gambe.a-sciabola": 1.0
+  }
+ },
+ "fonte": "misura d'uso (in attesa delle schede del thread «Studiare gli oggetti reali»)"
+}

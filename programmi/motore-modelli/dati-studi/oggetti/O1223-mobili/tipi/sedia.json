@@ -1,0 +1,59 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia",
+ "gruppo": "tipo",
+ "titolo": "Sedia con schienale",
+ "lusso": 0.25,
+ "gradino": "artigiano",
+ "descrizione": "sedia a telaio con schienale basso o a scala, senza braccioli; sedile d'asse o di paglia",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.724,
+    0.95
+   ],
+   "moda": 0.845,
+   "fonte": "misurato: Met, sedie senza braccioli XVII sec. (n=6; id 186676, 190813, 195163, 198970, 209203, 211312), n misura=6",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.46,
+    0.6
+   ],
+   "moda": 0.54,
+   "fonte": "misurato: Met, sedie senza braccioli XVII sec. (n=6; id 186676, 190813, 195163, 198970, 209203, 211312), n misura=6"
+  },
+  "D_su_H": {
+   "campo": [
+    0.42,
+    0.56
+   ],
+   "moda": 0.51,
+   "fonte": "misurato: Met, sedie senza braccioli XVII sec. (n=6; id 186676, 190813, 195163, 198970, 209203, 211312), n misura=5"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale"
+  ],
+  "togli": [
+   "braccioli",
+   "imbottitura",
+   "fianchi"
+  ]
+ },
+ "epoca": "1600-1650 (rara prima)",
+ "sotto_fonte": "misurato",
+ "lettura": "schienale fino alle scapole, stecche aperte",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "paglia": "si sfibra al centro e sul bordo davanti, poi si buca"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met side chair XVII sec.; nel Medioevo la sedia è rara: nelle case comuni si siede su panche e sgabelli (V&A)",
+ "peso": 1.0
+}

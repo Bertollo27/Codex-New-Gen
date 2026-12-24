@@ -1,0 +1,30 @@
+{
+ "formato": "scheda/1",
+ "id": "gambe.a-sciabola",
+ "gruppo": "gambe",
+ "titolo": "A sciabola (cabriole)",
+ "peso": 0.3,
+ "descrizione": "gambe davanti a S col ginocchio in avanti, montanti col piede spinto indietro; spesso senza traverse",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia",
+  "tavolo"
+ ],
+ "per_pezzo": {
+  "sedia": {
+   "campi": {
+    "inclina_giu": {
+     "per": 1.8,
+     "fonte": "misura d'uso"
+    }
+   },
+   "preferenze": {
+    "traverse": {
+     "traverse.nessuna": 0.8
+    }
+   }
+  }
+ },
+ "lusso": 0.85,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

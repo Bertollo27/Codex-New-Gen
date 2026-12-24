@@ -1,0 +1,62 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.sedia-a-x",
+ "gruppo": "tipo",
+ "titolo": "Sedia pieghevole a X (dantesca, savonarola)",
+ "lusso": 0.55,
+ "gradino": "patrizio",
+ "descrizione": "sedia a gambe incrociate a X, pieghevole; fasce curve davanti e dietro, braccioli, schienale a tavola o di cuoio; spesso intarsiata (osso, avorio) e con cuscino di velluto",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.76,
+    1.078
+   ],
+   "moda": 0.939,
+   "fonte": "misurato: Met, sedie pieghevoli a X XV-XVII sec. (n=14; id 191842, 192764, 196346, 197163, 197164, 198807, 199648, 200611…), n misura=14",
+   "unita": "m"
+  },
+  "W_su_H": {
+   "campo": [
+    0.65,
+    1.09
+   ],
+   "moda": 0.71,
+   "fonte": "misurato: Met, sedie pieghevoli a X XV-XVII sec. (n=14; id 191842, 192764, 196346, 197163, 197164, 198807, 199648, 200611…), n misura=14"
+  },
+  "D_su_H": {
+   "campo": [
+    0.45,
+    0.86
+   ],
+   "moda": 0.51,
+   "fonte": "misurato: Met, sedie pieghevoli a X XV-XVII sec. (n=14; id 191842, 192764, 196346, 197163, 197164, 198807, 199648, 200611…), n misura=9"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "braccioli",
+   "schienale",
+   "cuscino",
+   "intarsi"
+  ],
+  "togli": [
+   "fianchi"
+  ]
+ },
+ "epoca": "XV-XVI sec. (canonica dall'antichità)",
+ "sotto_fonte": "misurato",
+ "lettura": "curve a X ripetute, sagoma larga e bassa; status antico (sella curule, faldistorio)",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "intarsi": "tessere che si sollevano o mancano, fughe che si aprono, osso e avorio che ingialliscono",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi",
+  "cuoio": "si scurisce e si screpola, si strappa lungo la fila dei chiodi, si affloscia al centro della seduta"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met folding chairs e savonarola XV-XVI sec.; V&A 7193-1860; canonico: sella curule, trono di Dagoberto",
+ "peso": 1.0
+}

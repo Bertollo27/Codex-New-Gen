@@ -1,0 +1,31 @@
+{
+ "formato": "materiale/1",
+ "id": "tessuto.lana-grezza",
+ "gruppo": "tessuto",
+ "famiglia": "tessuto",
+ "titolo": "Lana grezza",
+ "lusso": 0.2,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)",
+ "descrizione": "lana non tinta, ruvida",
+ "colori": {
+  "base": [
+   0.52,
+   0.47,
+   0.4
+  ],
+  "scuro": [
+   0.33,
+   0.29,
+   0.24
+  ],
+  "chiaro": [
+   0.66,
+   0.61,
+   0.53
+  ]
+ },
+ "disegno": "liscio",
+ "passo": 0.04,
+ "lucido": 0.0,
+ "fonte": "colori indicativi (nessuna misura): da sostituire con lo studio dei tessuti"
+}

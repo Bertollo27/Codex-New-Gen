@@ -1,0 +1,14 @@
+{
+ "formato": "scheda/1",
+ "id": "schienale.stecca-centrale",
+ "gruppo": "schienale",
+ "titolo": "Stecca centrale",
+ "peso": 0.3,
+ "descrizione": "una tavola a vaso traforata",
+ "fonte": "famiglia nota delle sedie in legno; frequenza non misurata",
+ "si_applica": [
+  "sedia"
+ ],
+ "lusso": 0.75,
+ "fonte_lusso": "ordine stimato sulla scala del lusso (nessuno studio ancora): da sostituire con le schede del thread «Studiare gli oggetti reali»"
+}

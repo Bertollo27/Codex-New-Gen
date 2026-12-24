@@ -1,0 +1,68 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.panca-con-spalliera",
+ "gruppo": "tipo",
+ "titolo": "Banco con spalliera",
+ "lusso": 0.55,
+ "gradino": "patrizio",
+ "descrizione": "panca lunga con schienale pannellato e fianchi pieni che fanno da braccioli; sopra si stendono cuscini e un drappo (bancale) e dietro un dossale di stoffa",
+ "si_applica": [
+  "sedia"
+ ],
+ "campi": {
+  "alta": {
+   "campo": [
+    0.914,
+    1.29
+   ],
+   "moda": 0.914,
+   "fonte": "misurato: Met, banchi XV-XVI sec. (n=3; id 471224, 471225, 471240), n misura=3",
+   "unita": "m"
+  },
+  "lunga_su_H": {
+   "campo": [
+    1.59,
+    2.67
+   ],
+   "moda": 2.67,
+   "fonte": "misurato: Met, banchi XV-XVI sec. (n=3; id 471224, 471225, 471240), n misura=3"
+  },
+  "D_su_H": {
+   "campo": [
+    0.43,
+    0.47
+   ],
+   "moda": 0.47,
+   "fonte": "misurato: Met, banchi XV-XVI sec. (n=3; id 471224, 471225, 471240), n misura=3"
+  },
+  "lunga": {
+   "campo": [
+    1.8,
+    2.5
+   ],
+   "moda": 2.4,
+   "unita": "m",
+   "fonte": "misurato: Met 183-244 cm"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "schienale",
+   "fianchi",
+   "cuscino"
+  ],
+  "togli": [
+   "imbottitura"
+  ]
+ },
+ "epoca": "XV-XVI sec.",
+ "sotto_fonte": "misurato + canonico",
+ "lettura": "lunga parete di legno pieno, stoffe stese",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "velluto": "pelo schiacciato e lucido dove si siede e si appoggiano le braccia, poi chiazze calve e trama visibile, colore sbiadito dalla luce, strappi lungo cuciture e chiodi"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met bench (Paesi Bassi meridionali XV sec.; Italia XVI sec.); canonico: bancali e dossali negli inventari",
+ "peso": 1.0
+}

@@ -1,0 +1,58 @@
+# Anello «controllo»: controlli generici, uguali per ogni oggetto (soglie in regole/controllo.json).
+#  1. ogni parte tocca ciò a cui la forma dice che si unisce (legno.unisci);
+#  2. nessuna parte resta staccata dal resto (tutte le parti in un solo blocco).
+# Non blocca: scrive l'esito nel registro e lo stampa («il master non è mai bloccato»).
+import json, os
+import numpy as np
+from regole import CARTELLA_REGOLE
+
+def _soglia():
+    return json.load(open(os.path.join(CARTELLA_REGOLE, "controllo.json"), encoding="utf-8"))["tocco_m"]["valore"]
+
+def esegui(S):
+    import legno
+    from scipy.spatial import cKDTree
+    toll = _soglia()
+    V = {o.name: legno.leggi(o)[0] for o in legno.pezzi}
+    box = {n: (P.min(0) - toll, P.max(0) + toll) for n, P in V.items()}
+    alberi = {}
+    def albero(n):
+        if n not in alberi: alberi[n] = cKDTree(V[n])
+        return alberi[n]
+    memo = {}
+    def tocca(a, b):
+        k = tuple(sorted((a, b)))
+        if k in memo: return memo[k]
+        (a0, a1), (b0, b1) = box[a], box[b]
+        if np.any(a1 < b0) or np.any(b1 < a0): memo[k] = False; return False
+        p, q = (a, b) if len(V[a]) <= len(V[b]) else (b, a)
+        d, _ = albero(q).query(V[p][::2], distance_upper_bound=toll)
+        memo[k] = bool(np.isfinite(d).any()); return memo[k]
+    def espandi(nome):
+        return [n for n in V if (n.startswith(nome[:-1]) if nome.endswith("*") else n == nome)]
+    unioni = []
+    for parte, altre in legno.UNIONI:
+        if parte not in V: continue
+        for a in altre:
+            cand = espandi(a)
+            if not cand: continue
+            ok = any(tocca(parte, c) for c in cand)
+            if not ok:
+                P = V[parte]; dmin = min(float(albero(c).query(P[::4])[0].min()) for c in cand)
+                unioni.append({"parte": parte, "con": a, "distanza_mm": round(dmin * 1000, 1)})
+    # blocchi: parti collegate fra loro per contatto
+    nomi = list(V); padre = {n: n for n in nomi}
+    def radice(n):
+        while padre[n] != n: padre[n] = padre[padre[n]]; n = padre[n]
+        return n
+    for i, a in enumerate(nomi):
+        for b in nomi[i + 1:]:
+            if radice(a) != radice(b) and tocca(a, b): padre[radice(a)] = radice(b)
+    gruppi = {}
+    for n in nomi: gruppi.setdefault(radice(n), []).append(n)
+    blocchi = sorted(gruppi.values(), key=len, reverse=True)
+    staccate = [n for g in blocchi[1:] for n in g]
+    esito = "ok" if not unioni and not staccate else "da rivedere"
+    S.controllo = {"esito": esito, "soglia_tocco_mm": toll * 1000, "unioni_controllate": sum(len(a) for _, a in legno.UNIONI),
+                   "unioni_mancanti": unioni, "parti_staccate": staccate}
+    if esito != "ok": print("CONTROLLO da rivedere:", json.dumps(S.controllo, ensure_ascii=False))

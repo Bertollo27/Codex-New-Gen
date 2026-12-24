@@ -1,0 +1,57 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.tavolo-a-telaio",
+ "gruppo": "tipo",
+ "titolo": "Tavolo a telaio (da refettorio)",
+ "lusso": 0.4,
+ "gradino": "borghese",
+ "descrizione": "piano lungo fissato a un telaio con gambe a balaustro o a colonna e traverse basse; non si smonta",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.71,
+    0.88
+   ],
+   "moda": 0.84,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli lunghi a telaio XV-XVII sec. (n=9; id 195522, 205557, 208990, 471299, 189295, 192360, 192759, 192769, 197166)"
+  },
+  "lungo": {
+   "campo": [
+    1.17,
+    2.9
+   ],
+   "moda": 2.26,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli lunghi a telaio XV-XVII sec. (n=9; id 195522, 205557, 208990, 471299, 189295, 192360, 192759, 192769, 197166)"
+  },
+  "profondo": {
+   "campo": [
+    0.76,
+    0.98
+   ],
+   "moda": 0.86,
+   "unita": "m",
+   "fonte": "misurato: Met, tavoli lunghi a telaio XV-XVII sec. (n=9; id 195522, 205557, 208990, 471299, 189295, 192360, 192759, 192769, 197166)"
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "tovaglia"
+  ],
+  "togli": []
+ },
+ "epoca": "XV-XVII sec.",
+ "sotto_fonte": "misurato",
+ "lettura": "gambe tornite grosse, traverse basse, piano spesso",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono",
+  "lino": "ingiallisce, si macchia, si rammenda; frange che si sfilacciano"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "Met tavoli lunghi e draw-top; V&A tavolo a telaio ca. 1540 (H 89, L 354, P 81 cm)",
+ "peso": 1.0
+}

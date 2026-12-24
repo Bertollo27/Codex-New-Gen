@@ -1,0 +1,48 @@
+{
+ "formato": "scheda/1",
+ "id": "tipo.asse-su-cavalletti",
+ "gruppo": "tipo",
+ "titolo": "Asse su cavalletti",
+ "lusso": 0.12,
+ "gradino": "contadino",
+ "descrizione": "tavole accostate appoggiate su due cavalletti; si smonta dopo il pasto e si appoggia al muro",
+ "si_applica": [
+  "tavolo"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    0.7,
+    0.8
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "lungo": {
+   "campo": [
+    1.2,
+    2.4
+   ],
+   "moda": 1.8,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  }
+ },
+ "parti": {
+  "aggiungi": [],
+  "togli": [
+   "tovaglia",
+   "intarsi"
+  ]
+ },
+ "epoca": "medievale",
+ "sotto_fonte": "canonico",
+ "lettura": "piano sottile su gambe a cavalletto aperte",
+ "invecchia": {
+  "legno": "spigoli e punte dei braccioli arrotondati e più chiari, piedi e traverse basse consumati dai piedi, tarlo nei legni teneri, giunti che si aprono"
+ },
+ "nota_usura": "il lusso non dice nulla sullo stato: l'usura è una scala a parte (Nico 24/12); un tipo nobile può uscire malconcio",
+ "fonte": "V&A (il tavolo a cavalletti si smonta, il tavolo a telaio no); miniature di banchetti",
+ "peso": 1.0
+}
