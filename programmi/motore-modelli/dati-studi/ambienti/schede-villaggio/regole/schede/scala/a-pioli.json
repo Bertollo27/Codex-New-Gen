@@ -1,0 +1,33 @@
+{
+ "formato": "scheda/1",
+ "id": "scala.a-pioli",
+ "gruppo": "scala",
+ "titolo": "Scala a pioli",
+ "peso": 0.2,
+ "descrizione": "due staggi e pioli, appoggiata: fienili, soppalchi",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "scala"
+ ],
+ "lusso": 0.02,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    65,
+    80
+   ],
+   "moda": 72
+  }
+ },
+ "parti": {
+  "togli": [
+   "appoggio (muro, cosciali o terrapieno)"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: fienile → a pioli",
+  "V-STA": "indipendente"
+ }
+}

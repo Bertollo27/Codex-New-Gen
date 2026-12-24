@@ -1,0 +1,65 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "appezzamento coltivato (campo, orto, prato)",
+ "nodi": [
+  "E12 terreni coltivati"
+ ],
+ "struttura_minima": [
+  "area che segue il terreno",
+  "trama di file o solchi"
+ ],
+ "parti_facoltative": [
+  "bordo (siepe, fosso, recinzione)",
+  "covoni",
+  "spaventapasseri",
+  "pozzo o vasca"
+ ],
+ "misure": {
+  "striscia_larga": {
+   "campo": [
+    5,
+    20
+   ],
+   "moda": 10,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): campi aperti a strisce lunghe e strette (sistema dei campi aperti)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "striscia_lunga": {
+   "campo": [
+    100,
+    220
+   ],
+   "moda": 200,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): la lunghezza di un solco del tiro dei buoi (furlong ~200 m)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "solco_passo": {
+   "campo": [
+    0.25,
+    0.6
+   ],
+   "moda": 0.35,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "porca_passo": {
+   "campo": [
+    5,
+    15
+   ],
+   "moda": 9,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): baulature (ridge and furrow) alte 0,3-1 m",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "campo"
+  ]
+ }
+}

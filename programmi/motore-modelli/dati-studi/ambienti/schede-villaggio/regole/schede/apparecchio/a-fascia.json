@@ -1,0 +1,23 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.a-fascia",
+ "gruppo": "apparecchio",
+ "titolo": "A fascia (solo lunghe)",
+ "peso": 0.3,
+ "descrizione": "mattoni tutti per lungo, giunti sfalsati di mezzo mattone",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.mattoni"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}

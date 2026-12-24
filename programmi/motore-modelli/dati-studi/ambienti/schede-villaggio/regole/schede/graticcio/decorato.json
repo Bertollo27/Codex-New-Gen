@@ -1,0 +1,59 @@
+{
+ "formato": "scheda/1",
+ "id": "graticcio.decorato",
+ "gruppo": "graticcio",
+ "titolo": "Decorato (croci, curve)",
+ "peso": 0.2,
+ "descrizione": "campi con croci di Sant'Andrea, curve e «uomini»; case ricche di città, tardo medioevo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.75,
+ "quando": {
+  "muro": [
+   "muro.graticcio"
+  ]
+ },
+ "campi": {
+  "montanti_passo": {
+   "campo": [
+    0.8,
+    1.3
+   ],
+   "moda": 1.0
+  },
+  "trave_sezione": {
+   "campo": [
+    0.15,
+    0.25
+   ],
+   "moda": 0.2
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "controventi",
+   "croci decorative"
+  ]
+ },
+ "per_pezzo": {
+  "parete": {
+   "sporto_piano_alto": {
+    "campo": [
+     0.3,
+     0.6
+    ],
+    "moda": 0.45,
+    "nota": "il piano di sopra sporge (jetty) solo nelle case di città a più piani"
+   }
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-EPO": "vincola: decorato solo tardo medioevo",
+  "V-REG": "accoppiata: stecche fitte in Inghilterra e Normandia, croci in Germania"
+ }
+}

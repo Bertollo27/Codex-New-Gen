@@ -1,0 +1,69 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "camino (focolare a muro + canna + comignolo)",
+ "nodi": [
+  "E221 edificio"
+ ],
+ "struttura_minima": [
+  "focolare",
+  "canna fumaria",
+  "comignolo sopra il tetto"
+ ],
+ "parti_facoltative": [
+  "cappa",
+  "mensole",
+  "mensola della cappa",
+  "alari",
+  "catena e paiolo",
+  "fumo"
+ ],
+ "misure": {
+  "comignolo_sopra_colmo": {
+   "campo": [
+    0.3,
+    1.2
+   ],
+   "moda": 0.6,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): il comignolo esce sopra il colmo o vicino per tirare",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "canna_lato": {
+   "campo": [
+    0.5,
+    1.2
+   ],
+   "moda": 0.7,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "focolare_largo": {
+   "campo": [
+    1.0,
+    2.5
+   ],
+   "moda": 1.5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "cappa_alta": {
+   "campo": [
+    1.6,
+    2.2
+   ],
+   "moda": 1.8,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "camino",
+   "materiale"
+  ]
+ }
+}

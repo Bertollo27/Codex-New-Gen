@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "forma-tetto.mezzo-padiglione",
+ "gruppo": "forma-tetto",
+ "titolo": "A mezzo padiglione",
+ "peso": 0.1,
+ "descrizione": "timpano tagliato in alto da una piccola falda",
+ "fonte": "ricerca-reale/ambienti/E221-edificio (23 case scansionate, misurato) (a capanna il più comune); canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "tetto"
+ ],
+ "parti": {},
+ "scale": {
+  "V-REG": "accoppiata",
+  "V-CLI": "accoppiata: vento forte → padiglione"
+ }
+}

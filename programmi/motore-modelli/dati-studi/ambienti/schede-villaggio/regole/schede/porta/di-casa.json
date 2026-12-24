@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "porta.di-casa",
+ "gruppo": "porta",
+ "titolo": "Porta di casa",
+ "peso": 0.2,
+ "descrizione": "un battente di assi",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta"
+ ],
+ "lusso": 0.2,
+ "campi": {},
+ "parti": {},
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

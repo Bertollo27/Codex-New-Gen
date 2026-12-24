@@ -1,0 +1,20 @@
+{
+ "formato": "scheda/1",
+ "id": "testata.architrave-pietra",
+ "gruppo": "testata",
+ "titolo": "Architrave di pietra",
+ "peso": 0.2,
+ "descrizione": "lastra lunga sopra il vano, spesso con arco di scarico sopra",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta",
+  "finestra"
+ ],
+ "lusso": 0.3,
+ "scale": {
+  "V-EPO": "accoppiata: tutto sesto prima, sesto acuto dopo (gotico)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: architrave di legno dove manca la pietra lunga"
+ }
+}

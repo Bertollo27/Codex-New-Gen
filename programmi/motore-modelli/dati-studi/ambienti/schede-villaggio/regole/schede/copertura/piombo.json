@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "copertura.piombo",
+ "gruppo": "copertura",
+ "titolo": "Piombo o rame",
+ "peso": 0.2,
+ "descrizione": "lastre di metallo saldate: chiese, torri, palazzi",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "tetto"
+ ],
+ "lusso": 0.95,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    5,
+    60
+   ],
+   "moda": 27.5
+  },
+  "spessore_manto": {
+   "campo": [
+    0.005,
+    0.01
+   ],
+   "moda": 0.0075
+  },
+  "sporto_gronda": {
+   "campo": [
+    0.1,
+    0.3
+   ],
+   "moda": 0.2
+  }
+ },
+ "vincoli": {
+  "pendenza_minima": 5,
+  "regola": "E221-R04 (11 case su 11)"
+ },
+ "preferenze": {},
+ "materiale_famiglia": "metallo",
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-DIS": "accoppiata: paglia dove c'è grano, canna vicino all'acqua, ardesia e lastre vicino alle cave, scandole nel bosco",
+  "V-REG": "accoppiata: coppi al sud, lastre in montagna, paglia al nord",
+  "V-CLI": "accoppiata: neve e pioggia → pendenza verso l'alto; il minimo resta un vincolo duro",
+  "V-EPO": "accoppiata: tegole piane e ardesia più tarde",
+  "V-STA": "indipendente (segni)",
+  "V-INS": "accoppiata: città → niente paglia (rischio incendi)"
+ }
+}

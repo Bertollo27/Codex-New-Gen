@@ -1,0 +1,28 @@
+{
+ "formato": "scheda/1",
+ "id": "edificio-speciale.mulino-ad-acqua",
+ "gruppo": "edificio-speciale",
+ "titolo": "Mulino ad acqua",
+ "peso": 0.2,
+ "descrizione": "casa sul fiume o sul canale, ruota a pale, gora e chiusa",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.45,
+ "parti": {
+  "aggiungi": [
+   "ruota a pale",
+   "gora",
+   "chiusa"
+  ]
+ },
+ "preferenze": {},
+ "scale": {
+  "V-INS": "vincola: chiesa, mulino e fucina uno per villaggio; torre solo con un signore",
+  "V-FUN": "vincola (è la funzione)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: mulino ad acqua solo vicino a un corso d'acqua"
+ }
+}

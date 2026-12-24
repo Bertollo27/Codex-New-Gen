@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "formato-mattone.inglese",
+ "gruppo": "formato-mattone",
+ "titolo": "Great brick inglese",
+ "peso": 0.2,
+ "descrizione": "misure del mattone; giunto di malta 1-2,5 cm (fatti a mano, giunti grossi)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.mattoni"
+  ]
+ },
+ "campi": {
+  "mattone_lungo": {
+   "campo": [
+    0.23,
+    0.26
+   ],
+   "moda": 0.245
+  },
+  "mattone_largo": {
+   "campo": [
+    0.1,
+    0.12
+   ],
+   "moda": 0.11
+  },
+  "mattone_alto": {
+   "campo": [
+    0.045,
+    0.06
+   ],
+   "moda": 0.052
+  },
+  "giunto": {
+   "campo": [
+    0.01,
+    0.025
+   ],
+   "moda": 0.015
+  }
+ },
+ "scale": {
+  "V-REG": "vincola: klosterformat al nord, sottile in Italia, great brick in Inghilterra (scavalcabile)"
+ }
+}

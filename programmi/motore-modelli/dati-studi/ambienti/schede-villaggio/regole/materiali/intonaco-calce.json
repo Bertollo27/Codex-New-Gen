@@ -1,0 +1,28 @@
+{
+ "formato": "materiale/1",
+ "id": "intonaco.calce",
+ "gruppo": "materiale",
+ "famiglia": "intonaco",
+ "titolo": "Calce bianca",
+ "peso": 0.5,
+ "descrizione": "scialbo di calce, ingrigisce e si macchia dal piede",
+ "tinte": [
+  [
+   0.9,
+   0.88,
+   0.82
+  ],
+  [
+   0.86,
+   0.84,
+   0.78
+  ],
+  [
+   0.93,
+   0.92,
+   0.88
+  ]
+ ],
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico"
+}

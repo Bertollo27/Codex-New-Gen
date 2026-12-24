@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "copertura.scandole",
+ "gruppo": "copertura",
+ "titolo": "Scandole di legno",
+ "peso": 0.2,
+ "descrizione": "tavolette spaccate a file sovrapposte, ingrigiscono",
+ "fonte": "FAO, Rural structures in the tropics, tab. 5.10 e 5.15 (fao.org/4/s1250e/S1250E0l.htm) (min 35°)",
+ "origine": "misurato",
+ "si_applica": [
+  "tetto"
+ ],
+ "lusso": 0.3,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    35,
+    55
+   ],
+   "moda": 46.5
+  },
+  "spessore_manto": {
+   "campo": [
+    0.03,
+    0.05
+   ],
+   "moda": 0.04
+  },
+  "sporto_gronda": {
+   "campo": [
+    0.25,
+    0.5
+   ],
+   "moda": 0.375
+  }
+ },
+ "vincoli": {
+  "pendenza_minima": 35,
+  "regola": "E221-R04 (11 case su 11)"
+ },
+ "preferenze": {},
+ "materiale_famiglia": "legno",
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-DIS": "accoppiata: paglia dove c'è grano, canna vicino all'acqua, ardesia e lastre vicino alle cave, scandole nel bosco",
+  "V-REG": "accoppiata: coppi al sud, lastre in montagna, paglia al nord",
+  "V-CLI": "accoppiata: neve e pioggia → pendenza verso l'alto; il minimo resta un vincolo duro",
+  "V-EPO": "accoppiata: tegole piane e ardesia più tarde",
+  "V-STA": "indipendente (segni)",
+  "V-INS": "accoppiata: città → niente paglia (rischio incendi)"
+ }
+}

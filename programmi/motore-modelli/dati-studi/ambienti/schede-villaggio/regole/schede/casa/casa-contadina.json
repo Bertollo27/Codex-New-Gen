@@ -1,0 +1,27 @@
+{
+ "formato": "scheda/1",
+ "id": "casa.casa-contadina",
+ "gruppo": "casa",
+ "titolo": "Casa contadina",
+ "peso": 0.2,
+ "descrizione": "una o due stanze, camino o focolare, piccole finestre con scuri",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi); proporzioni della pianta: ricerca-reale/ambienti/E221-edificio (23 case scansionate, misurato)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.25,
+ "campi": {},
+ "parti": {
+  "aggiungi": [
+   "finestre",
+   "camino"
+  ]
+ },
+ "preferenze": {},
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-INS": "vincola: casa a schiera solo in borgo o città",
+  "V-MES": "accoppiata: contadino → casa lunga con stalla, artigiano → bottega sotto"
+ }
+}

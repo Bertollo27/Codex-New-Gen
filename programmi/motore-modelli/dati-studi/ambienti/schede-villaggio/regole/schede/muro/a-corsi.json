@@ -1,0 +1,46 @@
+{
+ "formato": "scheda/1",
+ "id": "muro.a-corsi",
+ "gruppo": "muro",
+ "titolo": "Pietra sbozzata a corsi",
+ "peso": 0.15,
+ "descrizione": "pietre spianate in file orizzontali (regolarità ≥ 0,122), cantonali più grossi",
+ "fonte": "ricerca-reale/ambienti/E2231-muro (13 muri scansionati, misurato); spessore: canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "misurato",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.45,
+ "campi": {
+  "spessore": {
+   "campo": [
+    0.45,
+    0.8
+   ],
+   "moda": 0.55
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "cantonali"
+  ]
+ },
+ "per_pezzo": {
+  "muro-recinto": {
+   "campi": {
+    "spessore": {
+     "per": 0.75
+    }
+   }
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata: il lusso sceglie la scheda più vicina (campo lusso)",
+  "V-DIS": "accoppiata: pietra dove c'è cava, mattoni dove c'è argilla, tronchi e graticcio dove c'è bosco",
+  "V-REG": "accoppiata: mattoni al nord e in pianura, tronchi in montagna e al nord-est, pietra al sud e nelle colline",
+  "V-INS": "accoppiata: città → graticcio, mattoni, conci; casale isolato → terra, pietrame, tronchi",
+  "V-STA": "indipendente (segni e usura)",
+  "V-RIP": "accoppiata: pezzi di spoglio e rappezzi di altro materiale"
+ }
+}

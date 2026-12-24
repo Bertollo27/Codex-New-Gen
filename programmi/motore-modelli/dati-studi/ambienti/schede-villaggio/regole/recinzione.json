@@ -1,0 +1,58 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "recinzione (tratto + cancello)",
+ "nodi": [
+  "E2231 muro (recinto)"
+ ],
+ "struttura_minima": [
+  "tratto lineare che segue il terreno"
+ ],
+ "parti_facoltative": [
+  "cancello",
+  "pali d'angolo",
+  "scaletta per scavalcare"
+ ],
+ "misure": {
+  "alto": {
+   "campo": [
+    0.6,
+    2.0
+   ],
+   "moda": 1.1,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "passo_pali": {
+   "campo": [
+    1.5,
+    3.0
+   ],
+   "moda": 2.2,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "segni": {
+  "pali_storti": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    1,
+    12
+   ],
+   "unita": "°",
+   "dove": "pali",
+   "motivo": "terreno che cede, urti di animali",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "recinzione",
+   "materiale"
+  ]
+ }
+}

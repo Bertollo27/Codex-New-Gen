@@ -1,0 +1,46 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "ponte (su fosso, torrente o fiume)",
+ "nodi": [
+  "E222 ponti"
+ ],
+ "struttura_minima": [
+  "impalcato",
+  "appoggi alle sponde"
+ ],
+ "parti_facoltative": [
+  "archi",
+  "pile",
+  "parapetti",
+  "rostri",
+  "cappella o torre"
+ ],
+ "misure": {
+  "freccia_su_luce": {
+   "regola": "E222-R11",
+   "campo": [
+    0.16,
+    0.49
+   ],
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato): due gruppi, tutto sesto 0,38-0,49, ribassato 0,16-0,17 (pochi esemplari)"
+  },
+  "largo": {
+   "campo": [
+    1.0,
+    6.0
+   ],
+   "moda": 3.0,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): passerella 1-1,5 m, carrabile 3-6 m",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "ponte",
+   "materiale"
+  ]
+ }
+}

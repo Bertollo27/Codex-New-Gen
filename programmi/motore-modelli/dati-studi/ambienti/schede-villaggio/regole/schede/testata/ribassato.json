@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "testata.ribassato",
+ "gruppo": "testata",
+ "titolo": "Arco ribassato",
+ "peso": 0.2,
+ "descrizione": "arco schiacciato (freccia/luce 0,15-0,3)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta",
+  "finestra"
+ ],
+ "lusso": 0.4,
+ "scale": {
+  "V-EPO": "accoppiata: tutto sesto prima, sesto acuto dopo (gotico)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: architrave di legno dove manca la pietra lunga"
+ },
+ "nota_misura": "freccia/luce come gli archi dei ponti misurati (E222-R11: tutto sesto 0,38-0,49, ribassato 0,16-0,17)"
+}

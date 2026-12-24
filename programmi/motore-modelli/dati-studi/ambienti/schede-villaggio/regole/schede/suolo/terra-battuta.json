@@ -1,0 +1,22 @@
+{
+ "formato": "scheda/1",
+ "id": "suolo.terra-battuta",
+ "gruppo": "suolo",
+ "titolo": "Aia di terra battuta",
+ "peso": 0.2,
+ "descrizione": "spiazzo duro e liscio per battere il grano",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "suolo"
+ ],
+ "lusso": 0.1,
+ "parti": {},
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-INS": "accoppiata: città → acciottolato e lastricato",
+  "V-MET": "indipendente: pioggia → fango e pozzanghere",
+  "V-STG": "indipendente: neve, fango, polvere",
+  "V-ABB": "accoppiata: erba che invade"
+ }
+}

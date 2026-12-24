@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "finitura.scialbo",
+ "gruppo": "finitura",
+ "titolo": "Scialbo di calce bianca",
+ "peso": 0.2,
+ "descrizione": "intonaco a calce imbiancato, ridato anche ogni anno",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi); scialbo ridato ogni anno: fet.uwe.ac.uk",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.35,
+ "parti": {
+  "aggiungi": [
+   "intonaco"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-CUR": "accoppiata: poca cura → intonaco caduto",
+  "V-ABB": "accoppiata: abbandono → intonaco che cade, a vista sotto"
+ }
+}

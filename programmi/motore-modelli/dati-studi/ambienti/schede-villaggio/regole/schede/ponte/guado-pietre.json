@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "ponte.guado-pietre",
+ "gruppo": "ponte",
+ "titolo": "Pietre di guado",
+ "peso": 0.2,
+ "descrizione": "sassi piatti in fila nell'acqua bassa",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "ponte"
+ ],
+ "lusso": 0.0,
+ "parti": {
+  "togli": [
+   "impalcato"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (importanza della strada)",
+  "V-DIS": "accoppiata: legno dove c'è bosco",
+  "V-STA": "indipendente: assi mancanti, parapetti crollati"
+ }
+}

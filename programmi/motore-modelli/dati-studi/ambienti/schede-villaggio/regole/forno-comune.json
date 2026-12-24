@@ -1,0 +1,84 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "forno comune del villaggio (cupola + tettoia)",
+ "nodi": [
+  "E2232 segna (edifici speciali)"
+ ],
+ "struttura_minima": [
+  "basamento",
+  "cupola",
+  "bocca",
+  "canna o sfiato"
+ ],
+ "parti_facoltative": [
+  "tettoia",
+  "bancone",
+  "legna accatastata",
+  "pala"
+ ],
+ "misure": {
+  "cupola_diametro": {
+   "campo": [
+    1.5,
+    3.5
+   ],
+   "moda": 2.2,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): forno a legna a cupola, uno per villaggio (diritto del signore)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "cupola_alta_su_diametro": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.4,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico"
+  },
+  "basamento_alto": {
+   "campo": [
+    0.7,
+    1.1
+   ],
+   "moda": 0.9,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "bocca_larga": {
+   "campo": [
+    0.4,
+    0.7
+   ],
+   "moda": 0.5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "segni": {
+  "fuliggine": {
+   "cursore": "usura",
+   "probabilita": 0.95,
+   "intensita": [
+    0.2,
+    1.0
+   ],
+   "unita": "m",
+   "dove": "sopra la bocca",
+   "motivo": "fumo",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale"
+  ]
+ },
+ "scale": {
+  "V-INS": "vincola: uno per villaggio o quartiere",
+  "V-LUS": "indipendente"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "formato": "scheda/1",
+ "id": "casa.casa-signorile",
+ "gruppo": "casa",
+ "titolo": "Casa signorile",
+ "peso": 0.2,
+ "descrizione": "grande, in pietra o mattoni, scala esterna, camini, finestre con cornici",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.75,
+ "campi": {
+  "largo": {
+   "campo": [
+    7.0,
+    10.0
+   ],
+   "moda": 8.0
+  },
+  "piani": {
+   "campo": [
+    2,
+    3
+   ],
+   "moda": 2
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "piano alto",
+   "finestre",
+   "camino",
+   "scala esterna"
+  ]
+ },
+ "preferenze": {
+  "muro.a-corsi": 0.3,
+  "muro.conci": 0.2,
+  "copertura.tegole-piane": 0.2
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-INS": "vincola: casa a schiera solo in borgo o città",
+  "V-MES": "accoppiata: contadino → casa lunga con stalla, artigiano → bottega sotto"
+ }
+}

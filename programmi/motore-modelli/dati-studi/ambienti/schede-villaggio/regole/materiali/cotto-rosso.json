@@ -1,0 +1,29 @@
+{
+ "formato": "materiale/1",
+ "id": "cotto.rosso",
+ "gruppo": "materiale",
+ "famiglia": "cotto",
+ "titolo": "Cotto rosso",
+ "peso": 0.6,
+ "descrizione": "coppi e tegole, ogni pezzo un po' diverso",
+ "tinte": [
+  [
+   0.62,
+   0.3,
+   0.2
+  ],
+  [
+   0.55,
+   0.26,
+   0.18
+  ],
+  [
+   0.68,
+   0.38,
+   0.25
+  ]
+ ],
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "variazione_per_pezzo": 0.15
+}

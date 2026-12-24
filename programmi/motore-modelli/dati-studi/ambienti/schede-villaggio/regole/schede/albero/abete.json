@@ -1,0 +1,35 @@
+{
+ "formato": "scheda/1",
+ "id": "albero.abete",
+ "gruppo": "albero",
+ "titolo": "Abete (conifera)",
+ "peso": 0.2,
+ "descrizione": "chioma a cono stretto, palchi di rami regolari, punta dritta",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {
+  "chioma_larga_su_alto": {
+   "campo": [
+    0.2,
+    0.35
+   ],
+   "moda": 0.27
+  },
+  "base_chioma_su_alto": {
+   "campo": [
+    0.05,
+    0.3
+   ],
+   "moda": 0.15
+  }
+ },
+ "scale": {
+  "V-REG": "accoppiata: conifere in montagna e al nord",
+  "V-CLI": "accoppiata",
+  "V-STG": "indipendente: foglie, colori, rami nudi, neve (le conifere restano verdi, il larice no)",
+  "V-ETA": "indipendente: giovane → piede piccolo, vecchio → contrafforti e cavità"
+ }
+}

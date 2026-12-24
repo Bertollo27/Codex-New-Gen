@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "camino.foro-nel-tetto",
+ "gruppo": "camino",
+ "titolo": "Foro nel tetto",
+ "peso": 0.2,
+ "descrizione": "focolare al centro, il fumo esce da un foro o da una lanterna sul colmo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "camino"
+ ],
+ "lusso": 0.05,
+ "parti": {
+  "togli": [
+   "canna fumaria",
+   "comignolo sopra il tetto"
+  ],
+  "aggiungi": [
+   "lanterna sul colmo"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-EPO": "accoppiata: camini a muro diffusi dal XII-XIII sec., prima il focolare centrale",
+  "V-CLI": "accoppiata: freddo → più camini",
+  "V-MET": "indipendente: fumo e vento"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "formato": "materiale/1",
+ "id": "intonaco.terra",
+ "gruppo": "materiale",
+ "famiglia": "intonaco",
+ "titolo": "Intonaco di terra",
+ "peso": 0.4,
+ "descrizione": "terra e paglia, color argilla",
+ "tinte": [
+  [
+   0.62,
+   0.52,
+   0.38
+  ],
+  [
+   0.57,
+   0.47,
+   0.34
+  ],
+  [
+   0.68,
+   0.58,
+   0.44
+  ]
+ ],
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico"
+}

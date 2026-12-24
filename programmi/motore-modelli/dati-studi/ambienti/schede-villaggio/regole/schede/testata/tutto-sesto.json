@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "testata.tutto-sesto",
+ "gruppo": "testata",
+ "titolo": "Arco a tutto sesto",
+ "peso": 0.2,
+ "descrizione": "mezza circonferenza di conci (freccia/luce 0,5); romanico",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta",
+  "finestra"
+ ],
+ "lusso": 0.45,
+ "scale": {
+  "V-EPO": "accoppiata: tutto sesto prima, sesto acuto dopo (gotico)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: architrave di legno dove manca la pietra lunga"
+ },
+ "nota_misura": "freccia/luce come gli archi dei ponti misurati (E222-R11: tutto sesto 0,38-0,49, ribassato 0,16-0,17)"
+}

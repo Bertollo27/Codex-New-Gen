@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "tamponamento.mattoni",
+ "gruppo": "tamponamento",
+ "titolo": "Mattoni",
+ "peso": 0.2,
+ "descrizione": "campi riempiti di mattoni, a volte a spina di pesce",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.5,
+ "quando": {
+  "muro": [
+   "muro.graticcio"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata"
+ }
+}

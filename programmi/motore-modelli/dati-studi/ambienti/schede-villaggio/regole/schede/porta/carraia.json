@@ -1,0 +1,40 @@
+{
+ "formato": "scheda/1",
+ "id": "porta.carraia",
+ "gruppo": "porta",
+ "titolo": "Portone carraio",
+ "peso": 0.2,
+ "descrizione": "due battenti larghi per carri: fienili, cortili, stalle",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta"
+ ],
+ "lusso": 0.3,
+ "campi": {
+  "largo": {
+   "campo": [
+    2.2,
+    3.2
+   ],
+   "moda": 2.6
+  },
+  "alto": {
+   "campo": [
+    2.4,
+    3.4
+   ],
+   "moda": 2.8
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "portello pedonale"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

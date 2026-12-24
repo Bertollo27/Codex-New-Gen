@@ -1,0 +1,54 @@
+{
+ "formato": "scheda/1",
+ "id": "graticcio.stecche-fitte",
+ "gruppo": "graticcio",
+ "titolo": "A stecche fitte (close studding)",
+ "peso": 0.2,
+ "descrizione": "montanti verticali vicini, fino a ~60 cm; usava molto legno: edifici di rango",
+ "fonte": "Wikipedia, Close studding: montanti fino a ~60 cm, Inghilterra dal XIII sec., da edifici di rango",
+ "origine": "misurato",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.55,
+ "quando": {
+  "muro": [
+   "muro.graticcio"
+  ]
+ },
+ "campi": {
+  "montanti_passo": {
+   "campo": [
+    0.3,
+    0.6
+   ],
+   "moda": 0.45
+  },
+  "trave_sezione": {
+   "campo": [
+    0.15,
+    0.25
+   ],
+   "moda": 0.2
+  }
+ },
+ "parti": {},
+ "per_pezzo": {
+  "parete": {
+   "sporto_piano_alto": {
+    "campo": [
+     0.3,
+     0.6
+    ],
+    "moda": 0.45,
+    "nota": "il piano di sopra sporge (jetty) solo nelle case di città a più piani"
+   }
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-EPO": "vincola: decorato solo tardo medioevo",
+  "V-REG": "accoppiata: stecche fitte in Inghilterra e Normandia, croci in Germania"
+ }
+}

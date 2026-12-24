@@ -1,0 +1,61 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "casa del villaggio (corpo, tetto, aperture, camino)",
+ "nodi": [
+  "E221 edificio"
+ ],
+ "struttura_minima": [
+  "pianta rettangolare",
+  "pareti (parete.json)",
+  "tetto (tetto.json)",
+  "una porta"
+ ],
+ "parti_facoltative": [
+  "finestre",
+  "camino",
+  "piano alto",
+  "stalla sotto lo stesso tetto",
+  "tettoia",
+  "scala esterna"
+ ],
+ "misure": {
+  "lungo_su_largo": {
+   "campo": [
+    1.0,
+    2.3
+   ],
+   "moda": 1.5,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E221-edificio (23 case scansionate, misurato): campo da allargare (prova 2 su 5 dentro)"
+  },
+  "largo": {
+   "campo": [
+    4.0,
+    8.0
+   ],
+   "moda": 5.5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): la luce delle travi del tetto limita la larghezza (5-6 m con travi semplici)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "piani": {
+   "campo": [
+    1,
+    3
+   ],
+   "moda": 1,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "casa",
+   "muro",
+   "forma-tetto",
+   "copertura"
+  ],
+  "nota": "il tipo di casa sposta pianta e piani; il lusso del villaggio sceglie muro e copertura"
+ }
+}

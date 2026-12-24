@@ -1,0 +1,23 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.gotico",
+ "gruppo": "apparecchio",
+ "titolo": "Gotico (o del monaco)",
+ "peso": 0.35,
+ "descrizione": "per corso due lunghe e una testa; il più comune del gotico in mattoni del nord",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.mattoni"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}

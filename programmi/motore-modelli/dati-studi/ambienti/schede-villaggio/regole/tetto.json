@@ -1,0 +1,99 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "tetto di un edificio",
+ "nodi": [
+  "E221 edificio"
+ ],
+ "struttura_minima": [
+  "falde",
+  "linea di colmo",
+  "linea di gronda"
+ ],
+ "parti_facoltative": [
+  "sporto di gronda",
+  "colmo rialzato",
+  "comignolo (camino.json)",
+  "abbaino",
+  "bordo del timpano"
+ ],
+ "misure": {
+  "pendenza": {
+   "campo": [
+    22,
+    55
+   ],
+   "moda": 30,
+   "unita": "°",
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E221-edificio (23 case scansionate, misurato): mediana 30°, 22-52° (holdout fino a 55°); cursore dal minimo del materiale (vincolo E221-R04) a 55° (Nico 24/12: limite noto e si procede)",
+   "vincolo": "pendenza ≥ minimo della copertura"
+  },
+  "sporto_gronda": {
+   "campo": [
+    0.15,
+    0.7
+   ],
+   "moda": 0.35,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): la paglia sporge molto per tenere l'acqua lontana dal muro (Thatch: A Guide to the Repair of Thatched Roofs, Dept. of Arts Heritage Ireland 2015), coppi e lastre poco",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "sporto_timpano": {
+   "campo": [
+    0.0,
+    0.4
+   ],
+   "moda": 0.15,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "segni": {
+  "falda_avvallata": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.01,
+    0.08
+   ],
+   "unita": "frazione della luce",
+   "dove": "a metà falda fra le capriate",
+   "motivo": "travi che cedono col tempo e col peso",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  },
+  "pezzi_mancanti": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.0,
+    0.15
+   ],
+   "unita": "frazione delle tegole o lastre",
+   "dove": "bordi, colmo, sotto gli alberi",
+   "motivo": "vento e gelo; in rovina si apre il buco sulle travi",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  },
+  "muschio": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.0,
+    0.5
+   ],
+   "unita": "copertura",
+   "dove": "falda a nord, parte bassa",
+   "motivo": "umido e ombra",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "forma-tetto",
+   "copertura",
+   "materiale"
+  ],
+  "nota": "la copertura fissa il minimo della pendenza e lo spessore"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "edificio-speciale.torre-signore",
+ "gruppo": "edificio-speciale",
+ "titolo": "Torre o casa forte",
+ "peso": 0.2,
+ "descrizione": "torre quadrata in pietra, porta rialzata, poche finestre",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.85,
+ "parti": {
+  "aggiungi": [
+   "porta rialzata",
+   "merli"
+  ]
+ },
+ "preferenze": {
+  "muro.conci": 0.4
+ },
+ "scale": {
+  "V-INS": "vincola: chiesa, mulino e fucina uno per villaggio; torre solo con un signore",
+  "V-FUN": "vincola (è la funzione)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: mulino ad acqua solo vicino a un corso d'acqua"
+ }
+}

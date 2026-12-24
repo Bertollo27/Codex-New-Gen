@@ -1,0 +1,20 @@
+{
+ "formato": "scheda/1",
+ "id": "campo.campo-a-strisce",
+ "gruppo": "campo",
+ "titolo": "Campo aperto a strisce",
+ "peso": 0.2,
+ "descrizione": "strisce lunghe con baulature, senza recinti",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "campo"
+ ],
+ "lusso": 0.1,
+ "scale": {
+  "V-STG": "indipendente: arato, verde, giallo, mietuto coi covoni, neve",
+  "V-CLI": "accoppiata: vigna solo con clima mite",
+  "V-ABB": "accoppiata: abbandono → sterpi e cespugli",
+  "V-INS": "accoppiata: fuori dal paese i campi, attorno alle case orti"
+ }
+}

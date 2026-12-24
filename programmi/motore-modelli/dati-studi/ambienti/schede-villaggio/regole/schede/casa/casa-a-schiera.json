@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "casa.casa-a-schiera",
+ "gruppo": "casa",
+ "titolo": "Casa a schiera di città",
+ "peso": 0.2,
+ "descrizione": "stretta sulla strada e profonda, 2-3 piani, bottega sotto",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.45,
+ "campi": {
+  "lungo_su_largo": {
+   "campo": [
+    1.8,
+    3.0
+   ],
+   "moda": 2.2
+  },
+  "largo": {
+   "campo": [
+    4.0,
+    6.5
+   ],
+   "moda": 5.0
+  },
+  "piani": {
+   "campo": [
+    2,
+    3
+   ],
+   "moda": 2
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "piano alto",
+   "finestre",
+   "camino"
+  ]
+ },
+ "preferenze": {
+  "muro.graticcio": 0.3
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-INS": "vincola: casa a schiera solo in borgo o città",
+  "V-MES": "accoppiata: contadino → casa lunga con stalla, artigiano → bottega sotto"
+ }
+}

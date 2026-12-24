@@ -1,0 +1,26 @@
+{
+ "formato": "scheda/1",
+ "id": "finitura.dipinto",
+ "gruppo": "finitura",
+ "titolo": "Intonaco dipinto",
+ "peso": 0.2,
+ "descrizione": "calce con fasce, finti conci o figure; case ricche e chiese",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.85,
+ "parti": {
+  "aggiungi": [
+   "intonaco",
+   "decoro dipinto"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-CUR": "accoppiata: poca cura → intonaco caduto",
+  "V-ABB": "accoppiata: abbandono → intonaco che cade, a vista sotto"
+ }
+}

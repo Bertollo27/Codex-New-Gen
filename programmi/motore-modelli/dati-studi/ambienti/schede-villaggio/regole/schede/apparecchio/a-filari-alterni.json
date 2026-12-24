@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.a-filari-alterni",
+ "gruppo": "apparecchio",
+ "titolo": "A filari alterni",
+ "peso": 0.25,
+ "descrizione": "corsi alti e bassi alternati (pseudoisodomo)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.a-corsi",
+   "muro.conci"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}

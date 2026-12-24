@@ -1,0 +1,65 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "pozzo (vera + castello)",
+ "nodi": [
+  "E2232 pozzi e fontane"
+ ],
+ "struttura_minima": [
+  "vera (cilindro dritto)",
+  "foro"
+ ],
+ "parti_facoltative": [
+  "castello (due pali e traversa)",
+  "carrucola o argano",
+  "tettuccio",
+  "secchio e corda",
+  "coperchio",
+  "abbeveratoio accanto"
+ ],
+ "misure": {
+  "alto_su_diametro": {
+   "campo": [
+    0.57,
+    1.2
+   ],
+   "moda": 0.75,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E2232-segna (colonne, pietre fitte, pozzi e fontane, misurato) (4 pozzi, provvisorio)"
+  },
+  "fusto_su_piede": {
+   "campo": [
+    0.79,
+    1.01
+   ],
+   "moda": 0.97,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E2232-segna (colonne, pietre fitte, pozzi e fontane, misurato): la vera è un cilindro dritto"
+  },
+  "spessore_su_diametro": {
+   "campo": [
+    0.13,
+    0.21
+   ],
+   "moda": 0.2,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E2232-segna (colonne, pietre fitte, pozzi e fontane, misurato) (dubbio, 2-3 esemplari)"
+  },
+  "vera_alta": {
+   "campo": [
+    0.6,
+    1.0
+   ],
+   "moda": 0.8,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): all'altezza dei fianchi per tirare su il secchio",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "pozzo",
+   "materiale"
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "porta d'ingresso (vano nel muro + battente)",
+ "nodi": [
+  "E221 edificio"
+ ],
+ "struttura_minima": [
+  "vano",
+  "testata del vano (architrave o arco)",
+  "battente di assi",
+  "cardini"
+ ],
+ "parti_facoltative": [
+  "stipiti in pietra",
+  "soglia",
+  "battente diviso (sopra e sotto)",
+  "chiodatura",
+  "battiporta",
+  "serratura",
+  "tettuccio"
+ ],
+ "misure": {
+  "largo": {
+   "campo": [
+    0.75,
+    1.2
+   ],
+   "moda": 0.9,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): porte di casa basse e strette, carraie fino a 3 m (scheda tipo)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "alto": {
+   "campo": [
+    1.7,
+    2.2
+   ],
+   "moda": 1.9,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "assi_battente": {
+   "campo": [
+    3,
+    7
+   ],
+   "moda": 5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): assi verticali tenute da traverse o da un secondo strato orizzontale",
+   "origine": "canonico"
+  },
+  "spessore_battente": {
+   "campo": [
+    0.04,
+    0.08
+   ],
+   "moda": 0.05,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "segni": {
+  "soglia_consumata": {
+   "cursore": "usura",
+   "probabilita": 0.8,
+   "intensita": [
+    0.005,
+    0.04
+   ],
+   "unita": "m",
+   "dove": "al centro della soglia",
+   "motivo": "passi",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  },
+  "battente_ceduto": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.5,
+    3.0
+   ],
+   "unita": "°",
+   "dove": "lato opposto ai cardini",
+   "motivo": "i cardini cedono, la porta si abbassa",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "muro",
+   "porta",
+   "testata",
+   "battente",
+   "materiale"
+  ]
+ }
+}

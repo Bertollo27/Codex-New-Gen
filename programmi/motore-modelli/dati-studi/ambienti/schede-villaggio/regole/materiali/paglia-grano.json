@@ -1,0 +1,28 @@
+{
+ "formato": "materiale/1",
+ "id": "paglia.grano",
+ "gruppo": "materiale",
+ "famiglia": "paglia",
+ "titolo": "Paglia di grano",
+ "peso": 0.6,
+ "descrizione": "gialla da nuova, grigio-bruna da vecchia",
+ "tinte": [
+  [
+   0.78,
+   0.66,
+   0.4
+  ],
+  [
+   0.7,
+   0.58,
+   0.34
+  ],
+  [
+   0.62,
+   0.52,
+   0.32
+  ]
+ ],
+ "fonte": "Thatch: A Guide to the Repair of Thatched Roofs, Dept. of Arts Heritage Ireland 2015",
+ "origine": "canonico"
+}

@@ -1,0 +1,23 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.inglese",
+ "gruppo": "apparecchio",
+ "titolo": "Inglese",
+ "peso": 0.2,
+ "descrizione": "un corso di lunghe e uno di teste, alterni",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.mattoni"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}

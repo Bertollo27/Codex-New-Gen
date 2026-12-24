@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "pozzo.vera-scolpita",
+ "gruppo": "pozzo",
+ "titolo": "Vera scolpita",
+ "peso": 0.2,
+ "descrizione": "vera di pietra lavorata, ferri battuti sopra; piazze e chiostri",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "pozzo"
+ ],
+ "lusso": 0.8,
+ "parti": {
+  "aggiungi": [
+   "castello (due pali e traversa)",
+   "carrucola o argano"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-INS": "accoppiata: piazza → vera scolpita",
+  "V-ABB": "accoppiata: castello crollato, vera coperta"
+ }
+}

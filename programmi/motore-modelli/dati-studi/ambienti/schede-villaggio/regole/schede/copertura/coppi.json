@@ -1,0 +1,54 @@
+{
+ "formato": "scheda/1",
+ "id": "copertura.coppi",
+ "gruppo": "copertura",
+ "titolo": "Coppi",
+ "peso": 0.2,
+ "descrizione": "tegole curve, una fila in su e una in giù; tetti bassi del sud",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): coppi mediterranei poco inclinati; minimo come i coppi moderni 17,5-22,5° (Hertsmere Building Control, Tile and Slate Information 2011 (pendenze minime dei produttori))",
+ "origine": "canonico",
+ "si_applica": [
+  "tetto"
+ ],
+ "lusso": 0.45,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    17,
+    55
+   ],
+   "moda": 23.5
+  },
+  "spessore_manto": {
+   "campo": [
+    0.08,
+    0.12
+   ],
+   "moda": 0.1
+  },
+  "sporto_gronda": {
+   "campo": [
+    0.15,
+    0.4
+   ],
+   "moda": 0.275
+  }
+ },
+ "vincoli": {
+  "pendenza_minima": 17,
+  "regola": "E221-R04 (11 case su 11)"
+ },
+ "preferenze": {
+  "forma-tetto.capanna": 0.2
+ },
+ "materiale_famiglia": "cotto",
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-DIS": "accoppiata: paglia dove c'è grano, canna vicino all'acqua, ardesia e lastre vicino alle cave, scandole nel bosco",
+  "V-REG": "accoppiata: coppi al sud, lastre in montagna, paglia al nord",
+  "V-CLI": "accoppiata: neve e pioggia → pendenza verso l'alto; il minimo resta un vincolo duro",
+  "V-EPO": "accoppiata: tegole piane e ardesia più tarde",
+  "V-STA": "indipendente (segni)",
+  "V-INS": "accoppiata: città → niente paglia (rischio incendi)"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "formato": "scheda/1",
+ "id": "suolo.lastricato",
+ "gruppo": "suolo",
+ "titolo": "Lastricato",
+ "peso": 0.2,
+ "descrizione": "lastre di pietra: piazze, sagrati, strade di città",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "suolo"
+ ],
+ "lusso": 0.75,
+ "parti": {
+  "aggiungi": [
+   "cordoli",
+   "cunetta di scolo"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-INS": "accoppiata: città → acciottolato e lastricato",
+  "V-MET": "indipendente: pioggia → fango e pozzanghere",
+  "V-STG": "indipendente: neve, fango, polvere",
+  "V-ABB": "accoppiata: erba che invade"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "formato": "scheda/1",
+ "id": "finestra.feritoia",
+ "gruppo": "finestra",
+ "titolo": "Feritoia o lucernaio",
+ "peso": 0.2,
+ "descrizione": "fessura stretta e alta, strombata dentro",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "finestra"
+ ],
+ "lusso": 0.05,
+ "campi": {
+  "largo": {
+   "campo": [
+    0.1,
+    0.25
+   ],
+   "moda": 0.15
+  },
+  "alto": {
+   "campo": [
+    0.4,
+    0.9
+   ],
+   "moda": 0.6
+  }
+ },
+ "parti": {
+  "togli": [
+   "chiusura (scuri o niente)"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

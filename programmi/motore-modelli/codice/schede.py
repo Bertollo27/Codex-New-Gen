@@ -38,7 +38,13 @@ def candidate(pezzo, gruppo, famiglia_materiale=None):
     I gruppi «materiale» e «tessuto» leggono regole/materiali/<famiglia>-*.json."""
     if gruppo in ("materiale", "tessuto"):
         fam = famiglia_materiale if gruppo == "materiale" else "tessuto"
-        return [_json(f) for f in sorted(glob.glob(os.path.join(CARTELLA_REGOLE, "materiali", f"{fam}-*.json")))]
+        per_id = {}
+        for c in [os.path.join(CARTELLA_REGOLE, "materiali")] + [os.path.join(a, "**") for a in _altre()]:
+            for f in sorted(glob.glob(os.path.join(c, f"{fam}-*.json"), recursive=True)):
+                try: m = _json(f)
+                except Exception: continue
+                if isinstance(m, dict) and "id" in m: per_id[m["id"]] = m      # materiali degli studi accanto a quelli d'uso
+        return list(per_id.values())
     out = []
     for s in _schede_del_gruppo(gruppo):
         si = s.get("si_applica", ["*"])
@@ -87,6 +93,15 @@ class RegoleSchede(Regole):
                 fuori = [c["id"] for c in cand if c["id"] not in pronti]
                 if fuori: self.avvisi.append(f"{g}: {len(fuori)} schede non ancora costruibili dalla forma ({', '.join(fuori)})")
                 cand = [c for c in cand if c["id"] in pronti]
+            # «quando»: la scheda vale solo se i gruppi già scelti hanno una di quelle schede (es. graticcio solo con muro.graticcio)
+            def _vale(c):
+                for gq, ammessi in c.get("quando", {}).items():
+                    u = self.usate.get(gq)
+                    if u is None or u["id"] not in ammessi: return False
+                return True
+            esclusi = [c["id"] for c in cand if not _vale(c)]
+            if esclusi and len(esclusi) < len(cand): cand = [c for c in cand if _vale(c)]
+            elif esclusi: self.avvisi.append(f"{g}: nessuna scheda soddisfa «quando», le tengo tutte")
             if not cand: continue
             ids = [c["id"] for c in cand]
             scelta = scelte.get(g)
@@ -120,6 +135,14 @@ class RegoleSchede(Regole):
                     for i, op in enumerate(ops):
                         if str(op) == str(o): pesi[i] = max(0.0, pesi[i] + n)
                 st["opzioni"] = [ops[i] for i in tieni]; st["pesi"] = [pesi[i] for i in tieni]
+            # «vincoli»: limiti duri sulle misure, <misura>_minima / <misura>_massima (es. pendenza_minima della copertura)
+            for k, v in s.get("vincoli", {}).items():
+                for suff, lato in (("_minima", 0), ("_massima", 1)):
+                    if k.endswith(suff) and isinstance(v, (int, float)) and k[: -len(suff)] in d["misure"]:
+                        m = d["misure"][k[: -len(suff)]]; c0, c1 = m["campo"]
+                        m["campo"] = [max(c0, v), max(c1, v)] if lato == 0 else [min(c0, v), min(c1, v)]
+                        if m.get("moda") is not None: m["moda"] = min(max(m["moda"], m["campo"][0]), m["campo"][1])
+                        m.setdefault("da_schede", []).append(s["id"] + " (vincolo)")
             for gg, dd in s.get("preferenze", {}).items():
                 for i_, n in dd.items(): pref.setdefault(gg, {})[i_] = pref.setdefault(gg, {}).get(i_, 0.0) + n
             self.parti |= set(s.get("parti", {}).get("aggiungi", [])); self.parti -= set(s.get("parti", {}).get("togli", []))

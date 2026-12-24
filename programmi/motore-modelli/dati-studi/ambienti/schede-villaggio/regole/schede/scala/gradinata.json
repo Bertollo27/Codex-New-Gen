@@ -1,0 +1,36 @@
+{
+ "formato": "scheda/1",
+ "id": "scala.gradinata",
+ "gruppo": "scala",
+ "titolo": "Gradinata",
+ "peso": 0.2,
+ "descrizione": "gradini larghi e bassi davanti a chiese e piazze",
+ "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "scala"
+ ],
+ "lusso": 0.7,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    13,
+    22
+   ],
+   "moda": 17
+  },
+  "largo": {
+   "campo": [
+    2.0,
+    8.0
+   ],
+   "moda": 4.0
+  }
+ },
+ "parti": {},
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: fienile → a pioli",
+  "V-STA": "indipendente"
+ }
+}

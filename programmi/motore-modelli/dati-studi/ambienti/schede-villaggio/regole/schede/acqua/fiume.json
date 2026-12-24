@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "acqua.fiume",
+ "gruppo": "acqua",
+ "titolo": "Fiume",
+ "peso": 0.2,
+ "descrizione": "largo e lento, meandri, ghiaia all'interno delle curve, canneti",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "acqua"
+ ],
+ "scale": {
+  "V-STG": "indipendente: ghiaccio, piena",
+  "V-MET": "indipendente: pioggia → torbida e alta",
+  "V-CLI": "accoppiata"
+ }
+}

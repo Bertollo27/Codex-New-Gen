@@ -1,0 +1,20 @@
+{
+ "formato": "scheda/1",
+ "id": "albero.faggio",
+ "gruppo": "albero",
+ "titolo": "Faggio",
+ "peso": 0.2,
+ "descrizione": "fusto liscio grigio, chioma alta e densa (i laser di Wytham sono boschi di faggio, frassino e acero)",
+ "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {},
+ "scale": {
+  "V-REG": "accoppiata: conifere in montagna e al nord",
+  "V-CLI": "accoppiata",
+  "V-STG": "indipendente: foglie, colori, rami nudi, neve (le conifere restano verdi, il larice no)",
+  "V-ETA": "indipendente: giovane → piede piccolo, vecchio → contrafforti e cavità"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "formato": "scheda/1",
+ "id": "ponte.a-piu-archi",
+ "gruppo": "ponte",
+ "titolo": "Ponte a più arcate",
+ "peso": 0.2,
+ "descrizione": "pile con rostri contro la corrente, a volte cappella o torre",
+ "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "ponte"
+ ],
+ "lusso": 0.8,
+ "parti": {
+  "aggiungi": [
+   "archi",
+   "pile",
+   "parapetti",
+   "rostri"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (importanza della strada)",
+  "V-DIS": "accoppiata: legno dove c'è bosco",
+  "V-STA": "indipendente: assi mancanti, parapetti crollati"
+ }
+}

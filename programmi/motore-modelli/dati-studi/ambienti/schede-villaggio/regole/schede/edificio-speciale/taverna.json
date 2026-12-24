@@ -1,0 +1,28 @@
+{
+ "formato": "scheda/1",
+ "id": "edificio-speciale.taverna",
+ "gruppo": "edificio-speciale",
+ "titolo": "Taverna o locanda",
+ "peso": 0.2,
+ "descrizione": "casa grande sulla strada, insegna appesa, cortile con stalla per i viaggiatori",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.45,
+ "parti": {
+  "aggiungi": [
+   "insegna",
+   "cortile",
+   "stalla"
+  ]
+ },
+ "preferenze": {},
+ "scale": {
+  "V-INS": "vincola: chiesa, mulino e fucina uno per villaggio; torre solo con un signore",
+  "V-FUN": "vincola (è la funzione)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: mulino ad acqua solo vicino a un corso d'acqua"
+ }
+}

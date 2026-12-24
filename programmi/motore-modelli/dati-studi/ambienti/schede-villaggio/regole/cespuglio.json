@@ -1,0 +1,52 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "cespuglio (più fusti dal suolo)",
+ "nodi": [
+  "E112 cespuglio"
+ ],
+ "struttura_minima": [
+  "fusti dalla base",
+  "massa di rami e foglie"
+ ],
+ "parti_facoltative": [
+  "bacche",
+  "fiori",
+  "rami secchi"
+ ],
+ "misure": {
+  "alto": {
+   "campo": [
+    0.4,
+    3.0
+   ],
+   "moda": 1.3,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi) (scansioni insufficienti, LIM-E112-01)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "largo_su_alto": {
+   "campo": [
+    0.8,
+    1.8
+   ],
+   "moda": 1.2,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico"
+  },
+  "fusti": {
+   "campo": [
+    3,
+    15
+   ],
+   "moda": 7,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi); esempio di partenza dei fusti: il cespuglio spoglio 24cd15da",
+   "origine": "canonico"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "cespuglio"
+  ]
+ }
+}
