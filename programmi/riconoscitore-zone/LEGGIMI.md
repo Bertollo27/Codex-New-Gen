@@ -71,6 +71,10 @@ bordi dritti dei riquadri. Se info.json porta lo `scheletro` del Banco (`{spazio
 stare («dove» in pezzi.json: lo spallaccio non sugli addominali); dove vincono di molto i tipi non ammessi resta
 «da classificare». Soglie in `scansione/decisione.json`. Giro di prova su un elenco di modelli: `prove/giro_modelli.py`;
 disegno di una proposta: `prove/vedi_proposta.py`.
+Regioni grandi (0.7.2, 24/12): le regioni si nominano come nella 0.7.0; dentro quelle grandi rimaste senza nome
+(oltre `grande` dell'area) i pezzi di una ridivisione a soglie più strette (`livelli`) riempiono solo i triangoli incerti,
+con un voto di almeno `netto_ridivise`. La proposta porta `lati: "modello"`. Sui 34 modelli studio: 23 meglio, 11
+uguali, nessuno peggio; su un oggetto singolo (maschera) il grigio può diventare mantello.
 Lati (0.7.1, 24/12): «sx» è la sinistra del MODELLO, mai di chi guarda; il modello guarda verso la foto a 0° (+Z del
 glTF), quindi sx = x positiva; con lo scheletro il lato viene dal nome del punto (_S, _D). Fino alla 0.7.0 le zone sx e
 dx delle proposte erano scambiate (i tipi no).
