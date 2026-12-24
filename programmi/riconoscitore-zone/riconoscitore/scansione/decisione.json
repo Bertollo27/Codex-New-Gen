@@ -1,6 +1,29 @@
 {
- "spiegazione": "Soglie della decisione finale della scansione, separate dal codice per poterle tarare (22/12). ignoto_rapporto: con lo scheletro, un triangolo resta «da classificare» solo se il miglior tipo ammesso ha meno di questa frazione dei voti del miglior tipo non ammesso (1 = basta che i non ammessi siano di più; 0,5 = devono essere almeno il doppio). regioni: taglio lungo i solchi (solco_max) e i salti di colore (colore_max, ΔE), regioni sotto «minimo» dell'area unite alla vicina; una regione prende un nome solo se il vincitore ha almeno «netto» dei voti e la regione non supera «max_quota» del modello. ammesso_regione: con lo scheletro il nome vale per la regione intera se il tipo è ammesso su almeno questa parte della sua area.",
+ "spiegazione": "Soglie della decisione finale della scansione, separate dal codice per poterle tarare (22/12). ignoto_rapporto: con lo scheletro, un triangolo resta «da classificare» solo se il miglior tipo ammesso ha meno di questa frazione dei voti del miglior tipo non ammesso (1 = basta che i non ammessi siano di più; 0,5 = devono essere almeno il doppio). regioni: taglio lungo i solchi (solco_max) e i salti di colore (colore_max, ΔE), regioni sotto «minimo» dell'area unite alla vicina; una regione prende un nome solo se il vincitore ha almeno «netto» dei voti e la regione non supera «max_quota» del modello. ammesso_regione: con lo scheletro il nome vale per la regione intera se il tipo è ammesso su almeno questa parte della sua area. netto_ridivise e sicurezza_incerta (24/12): nei pezzi di una regione ridivisa cambiano solo i triangoli incerti («da classificare» o sicurezza sotto sicurezza_incerta) e solo se il vincitore ha almeno netto_ridivise dei voti; nel controllo sui 34 la ridivisione libera faceva diventare mantello elmi e maschere e spallaccio il torace di Osskaroth.",
  "ignoto_rapporto": 0.5,
- "regioni": {"solco_max": 0.35, "colore_max": 18, "minimo": 0.002, "netto": 0.5, "max_quota": 0.5},
+ "regioni": {
+  "solco_max": 0.35,
+  "colore_max": 18,
+  "minimo": 0.002,
+  "netto": 0.5,
+  "max_quota": 0.5,
+  "grande": 0.05,
+  "livelli": [
+   [
+    0.2,
+    10
+   ],
+   [
+    0.12,
+    6
+   ],
+   [
+    0.07,
+    4
+   ]
+  ],
+  "netto_ridivise": 0.7,
+  "sicurezza_incerta": 60
+ },
  "ammesso_regione": 0.5
 }
