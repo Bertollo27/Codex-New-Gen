@@ -223,6 +223,9 @@ def unisci(parte, *altre):
     """Dichiara a cosa si unisce una parte (nomi esatti o prefissi che finiscono con «*»)."""
     UNIONI.append((parte, list(altre)))
 
+# modalità banco: rifusione più rada (VOXEL_SCALA, predefinita 1) al posto della decimazione dopo, che costa di più
+VOXEL_SCALA = float(os.environ.get("VOXEL_SCALA") or (os.environ.get("VOXEL_BANCO", "2.2") if os.environ.get("MOTORE_BANCO") == "1" else "1"))
+VOXEL_MAX = 0.0      # voxel più grande usato: il controllo dei contatti allarga la soglia di quanto la rifusione rada allontana i vertici
 def _forma(L):
     o = L["o"]
     if L["smusso"]:
@@ -230,7 +233,8 @@ def _forma(L):
     if L.get("foglio"):      # tessuto in foglio (tovaglia): spessore invece della rifusione, che chiuderebbe il foglio
         so = o.modifiers.new("spessore", "SOLIDIFY"); so.thickness = L["foglio"]; so.offset = 1.0; applica(o)
     else:
-        r = o.modifiers.new("rifondi", "REMESH"); r.mode = "VOXEL"; r.voxel_size = L["voxel"]; applica(o)
+        global VOXEL_MAX; VOXEL_MAX = max(VOXEL_MAX, L["voxel"])
+        r = o.modifiers.new("rifondi", "REMESH"); r.mode = "VOXEL"; r.voxel_size = L["voxel"] * VOXEL_SCALA; applica(o)
     if L["locale"]:
         P, N = leggi(o); scrivi(o, L["locale"](P.copy(), N))
 
