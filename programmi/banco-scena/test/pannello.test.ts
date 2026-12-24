@@ -27,3 +27,19 @@ test('pannello mancante o rotto: resta il lusso, con avviso', () => {
   writeFileSync(join(d, 'pannello.json'), '{"cursori":[]}'); assert.match(leggiPannello(d).avviso ?? '', /non ha cursori/)
   assert.equal(cursore({ id: 'Lusso!', titolo: 'x', min: 0, max: 1 }), null)
 })
+
+test('scelte del pannello: menu validi, predefinito fra i valori, campi doppi scartati', () => {
+  const d = mkdtempSync(join(tmpdir(), 'pannello-'))
+  writeFileSync(join(d, 'pannello.json'), JSON.stringify({
+    cursori: [{ id: 'lusso', titolo: 'Lusso', min: 0, max: 1 }],
+    scelte: [
+      { id: 'composizione', campo: 'sedute.composizione', titolo: 'Sedute', predefinito: 'automatica', valori: [{ id: 'automatica', testo: 'automatica' }, { id: 'panche', testo: 'panche' }] },
+      { id: 'posti', campo: 'sedute.posti', titolo: 'Posti', predefinito: 'manca', valori: [{ id: 'auto', testo: 'auto' }, { id: 4 }, { id: 4 }] },
+      { id: 'doppio', campo: 'sedute.posti', titolo: 'Doppio', valori: [{ id: 'a' }, { id: 'b' }] },
+      { id: 'uno', campo: 'scelte.piano', titolo: 'Piano', valori: [{ id: 'tondo' }] },
+    ],
+  }))
+  const p = leggiPannello(d)
+  assert.deepEqual(p.scelte?.map((s) => [s.id, s.predefinito, s.valori.length]), [['composizione', 'automatica', 2], ['posti', 'auto', 2]])
+  assert.equal(p.scelte?.[1]?.valori[1]?.testo, '4')
+})

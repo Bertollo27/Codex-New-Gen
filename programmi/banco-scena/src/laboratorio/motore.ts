@@ -2,20 +2,25 @@
 // anelli della libreria di regole, in Python con bpy) con una ricetta, e ne legge le righe di risposta.
 // Punto di contatto concordato col thread della libreria di regole (24/12/2026):
 //   chiamata:  <python> catena.py RICETTA CARTELLA   (dalla cartella del codice del motore)
-//              RICETTA = testo json { id, seme, lusso 0..1, cursori? }
+//              RICETTA = testo json { id, seme, lusso 0..1, cursori?, …scelte }  (scelte del pannello: un campo
+//              «sedute.composizione» diventa { "sedute": { "composizione": … } }, vedi perMotore)
 //   risposta:  su stdout una riga json per evento, solo quelle che iniziano con {"evento"
 //              {"evento":"pezzo","glb":"<assoluto>","nome":"sedia","n":3}   glb già montato in coordinate della scena
-//              {"evento":"fine","json":"<assoluto>"}
+//              {"evento":"avviso","testo":"…"}   qualcosa da far vedere al master (es. mobili compenetrati)
+//              {"evento":"fine","json":"<assoluto>"}   (json manca in modalità banco)
 //   pannello:  <regole>/pannello.json = i cursori da mostrare (vedi pannello.ts)
 // Il motore resta in un posto solo: qui ci sono solo la chiamata e la lettura delle risposte.
+import { createHash } from 'node:crypto'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { isAbsolute, join, resolve, sep } from 'node:path'
 import { ErroreComune } from './errori.ts'
 
-export interface Ricetta { id: string; seme: number; lusso: number; cursori?: Record<string, number> }
+/** scelte: campo del pannello («sedute.composizione», «scelte.piano») → valore scelto; manca = automatico. */
+export interface Ricetta { id: string; seme: number; lusso: number; cursori?: Record<string, number>; scelte?: Record<string, string | number> }
 export type Evento =
   | { evento: 'pezzo'; glb: string; nome: string; n: number }
+  | { evento: 'avviso'; testo: string }
   | { evento: 'fine'; json?: string }
 export interface Motore {
   python: string                         // eseguibile Python con bpy 5.x (o un altro programma che risponde allo stesso modo)
@@ -42,7 +47,28 @@ export function ricetta (x: unknown): Ricetta {
     }
     if (Object.keys(c).length) r.cursori = c
   }
+  if (d.scelte && typeof d.scelte === 'object') {
+    const c: Record<string, string | number> = {}
+    for (const [k, v] of Object.entries(d.scelte as Record<string, unknown>).slice(0, 30)) {
+      if (!CAMPO.test(k) || PROIBITI.has(k.split('.')[0]!)) continue
+      if ((typeof v === 'string' && /^[a-z0-9_]{1,30}$/.test(v)) || (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 99)) c[k] = v
+    }
+    if (Object.keys(c).length) r.scelte = c
+  }
   return r
+}
+const CAMPO = /^[a-z_]{1,30}(\.[a-z_]{1,30})?$/
+const PROIBITI = new Set(['id', 'seme', 'lusso', 'cursori', 'banco', '__proto__', 'constructor', 'prototype'])
+
+/** La ricetta come la vuole il motore: le scelte, scritte per campo, tornano oggetti annidati. */
+export function perMotore (r: Ricetta): Record<string, unknown> {
+  const o: Record<string, unknown> = { id: r.id, seme: r.seme, lusso: r.lusso, ...(r.cursori ? { cursori: r.cursori } : {}) }
+  for (const [k, v] of Object.entries(r.scelte ?? {})) {
+    const [a, b] = k.split('.') as [string, string | undefined]
+    if (b === undefined) o[a] = v
+    else { const dentro = (o[a] && typeof o[a] === 'object' ? o[a] : (o[a] = {})) as Record<string, unknown>; dentro[b] = v }
+  }
+  return o
 }
 
 /** Un seme nuovo, diverso da quello di adesso. */
@@ -59,6 +85,7 @@ export function leggiRiga (riga: string): Evento | null {
   if (d.evento === 'pezzo' && typeof d.glb === 'string' && isAbsolute(d.glb)) {
     return { evento: 'pezzo', glb: d.glb, nome: typeof d.nome === 'string' ? d.nome.slice(0, 60) : 'pezzo', n: Number.isInteger(d.n) ? d.n as number : 0 }
   }
+  if (d.evento === 'avviso' && typeof d.testo === 'string' && d.testo.trim()) return { evento: 'avviso', testo: d.testo.trim().slice(0, 400) }
   if (d.evento === 'fine') return typeof d.json === 'string' ? { evento: 'fine', json: d.json } : { evento: 'fine' }   // in modalità banco json manca
   return null
 }
@@ -67,7 +94,11 @@ export function leggiRiga (riga: string): Evento | null {
  *  visto non rigenera niente. (La stanza si rifà sempre: le sedie si mettono secondo le misure del tavolo, che
  *  cambiano col lusso.) */
 export function cartellaGenerazione (dati: string, r: Ricetta): string {
-  return join(dati, 'scene', r.id, `seme-${r.seme}`, `lusso-${String(Math.round(r.lusso * 1000)).padStart(4, '0')}`)
+  const lusso = `lusso-${String(Math.round(r.lusso * 1000)).padStart(4, '0')}`
+  // cursori e scelte cambiano la scena: un'impronta corta per ogni combinazione (senza, il nome resta quello di sempre)
+  const altro = [...Object.entries(r.cursori ?? {}), ...Object.entries(r.scelte ?? {})].sort(([a], [b]) => a < b ? -1 : 1)
+  const impronta = altro.length ? '-' + createHash('sha1').update(JSON.stringify(altro)).digest('hex').slice(0, 8) : ''
+  return join(dati, 'scene', r.id, `seme-${r.seme}`, lusso + impronta)
 }
 
 /** Il file sta davvero dentro la cartella dei dati (la pagina può chiedere solo i glb del banco). */
@@ -90,7 +121,7 @@ export interface Lavoro {
 export function genera (m: Motore, r: Ricetta, cartella: string, suEvento: (e: Evento) => void, cache?: string): Lavoro {
   if (!existsSync(join(m.codice, m.script))) throw new ErroreComune(`Motore non trovato: manca ${join(m.codice, m.script)}`, 'SC-0003')
   mkdirSync(cartella, { recursive: true }); if (cache) mkdirSync(cache, { recursive: true })
-  const p = spawn(m.python, [m.script, JSON.stringify(r), cartella], { cwd: m.codice, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', MOTORE_BANCO: '1', ...(cache ? { MOTORE_CACHE: cache } : {}) } })
+  const p = spawn(m.python, [m.script, JSON.stringify(perMotore(r)), cartella], { cwd: m.codice, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', MOTORE_BANCO: '1', ...(cache ? { MOTORE_CACHE: cache } : {}) } })
   const l: Partial<Lavoro> = { ricetta: r, cartella, processo: p, fermato: false }
   let resto = '', coda: string[] = []
   const ricorda = (s: string) => { for (const x of s.split(/\r?\n/)) if (x.trim()) coda.push(x.slice(0, 400)); if (coda.length > 30) coda = coda.slice(-30) }
