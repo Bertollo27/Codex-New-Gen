@@ -44,3 +44,14 @@ rifinitura hanno la zona del corpo del pezzo da cui prendono i triangoli.
   gruppo in una casella; pezzo spento del gruppo aperto nella casella del gruppo; puntamento su pezzo staccato e sagoma;
   il pezzo che riceve la rifinitura.
 - Prova nella finestra (`prove/pezzi-finestra.cjs`) su Bloodrend e Ivorae, con le foto.
+
+## Correzioni 0.19.1 (Nico 24/12 15:59-16:06, sul portatile)
+
+- **Riga nei Pezzi**: il clic con 🎯 Colore, 〰 Riga e 🔳 Fino ai margini accendeva i pezzi (il «🧩 Componi» degli Strumenti
+  restava attivo); ora nei Pezzi si accende solo con 👆 Scegli. Con la riga o «fino ai margini» i margini si vedono da soli.
+- **Tratto a scatti**: ogni passata del pennello guardava tutti i punti del modello e ridisegnava tutta la scelta
+  (22 ms per passata su 1,2 milioni di triangoli). Ora i punti stanno in cubetti, il pennello guarda solo i vicini e
+  della scelta azzurra cambiano solo i triangoli toccati (0,1 ms); una passata al fotogramma, coi passi in mezzo se il
+  mouse corre (`src/colore/selezione.ts`: `indiceSpaziale`, `pennellaVeloce`, `triangoliDiPunto`; `test/pennello.test.ts`).
+- **Elenco**: un pezzo che sta in un gruppo si vede solo come gruppo; quelli del gruppo aperto stanno rientrati sotto di
+  lui (un clic ne toglie uno, che torna fra i liberi). Prova `prove/pezzi-tratto-finestra.cjs`.

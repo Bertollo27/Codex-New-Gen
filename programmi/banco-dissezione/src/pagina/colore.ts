@@ -10,7 +10,7 @@ import { byteInTesto, impacchetta, spacchetta } from '../colore/bitset.ts'
 import { CORPI, GRUPPI, MATERIALI, nomeCorpo, type Gruppo, type Materiale, type Passo, type PiegheSalvate, type ZonaColore, type ZoneColore } from '../colore/forme.ts'
 import { finoAiMargini, linea } from '../colore/margini.ts'
 import { cssLab, labInRgb, type Lab } from '../colore/lab.ts'
-import { conta, facceDa, pennella, perColore, puntiDa } from '../colore/selezione.ts'
+import { conta, facceDa, indiceSpaziale, pennellaVeloce, perColore, puntiDa, triangoliDiPunto, type IndiceSpaziale } from '../colore/selezione.ts'
 import type { Insieme } from '../colore/forme.ts'
 import { tagliaInScatola } from '../colore/solco.ts'
 import { labPerPunto, salda, type Superficie } from '../colore/superficie.ts'
@@ -166,12 +166,25 @@ export class PannelloColore {
     this.margini = new MarginiPagina(chiama)
     const t = vista.tela, aClic = () => A_CLIC.includes(this.strumento)
     let giu: { x: number; y: number } | null = null, pennellando = false
+    // una passata al fotogramma: il puntatore più recente, e fra l'ultimo punto e questo il pennello passa a piccoli passi
+    let ultimo: [number, number, number] | null = null, inAttesa: PointerEvent | null = null
+    const passata = () => {
+      const e = inAttesa; inAttesa = null; if (!e) return
+      const c = vista.colpo(e); this.strati.anello(c, this.raggio, this.strumento === 'gomma', this.strumento === 'vicino')
+      if (!pennellando || !c) return
+      const p = c.punto
+      if (ultimo) {
+        const d = Math.hypot(p[0] - ultimo[0], p[1] - ultimo[1], p[2] - ultimo[2]), n = Math.min(12, Math.floor(d / (this.raggio * 0.6)))
+        for (let k = 1; k <= n; k++) { const f = k / (n + 1); this.pennella([ultimo[0] + (p[0] - ultimo[0]) * f, ultimo[1] + (p[1] - ultimo[1]) * f, ultimo[2] + (p[2] - ultimo[2]) * f], false) }
+      }
+      this.pennella(p); ultimo = p
+    }
     t.addEventListener('pointerdown', (e) => {
       if (!this.attivo || e.button !== 0 || !this.sup) return
       giu = { x: e.clientX, y: e.clientY }
       if (aClic()) return
       const c = vista.colpo(e); if (!c) return
-      pennellando = true; vista.orbita.enabled = false; this.passo(this.scelta!.slice()); this.pennella(c.punto)
+      pennellando = true; vista.orbita.enabled = false; this.passo(this.scelta!.slice()); this.pennella(c.punto); ultimo = c.punto
     })
     let sopraPronto = true
     t.addEventListener('pointermove', (e) => {
@@ -179,18 +192,19 @@ export class PannelloColore {
         sopraPronto = false; requestAnimationFrame(() => { sopraPronto = true; this.sopraPuntatore(e) })
       }
       if (!this.attivo || aClic() || !this.sup) return
-      const c = vista.colpo(e); this.strati.anello(c, this.raggio, this.strumento === 'gomma', this.strumento === 'vicino')
-      if (pennellando && c) this.pennella(c.punto)
+      if (!inAttesa) requestAnimationFrame(passata)
+      inAttesa = e
     })
     t.addEventListener('pointerleave', () => { if (this.pezziAttivi) { this.esploso.evidenzia(null); this.elenco.evidenzia(null) } })
     addEventListener('pointerup', (e) => {
-      if (pennellando) { pennellando = false; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
+      if (pennellando) { passata(); pennellando = false; ultimo = null; vista.orbita.enabled = true; this.passi.push({ azione: this.strumento, raggio_cm: +(this.raggio * 100).toFixed(1) }); this.ridisegnaScelta(); this.pannello(); return }
       if (this.attivo && giu && this.strumento === 'scegli') {
         const clic = Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4; giu = null
         if (clic && this.pezziAttivi) { const u = this.esploso.sotto(vista.raggio(e)); if (u) this.accendiPezzo(u.pezzo) }
         return
       }
-      if (this.attivo && giu && this.accesi && aClic() && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4) { giu = null; const c = vista.colpo(e); if (c) this.accendi(c.tri); return }
+      // «🧩 Componi» degli Strumenti: il clic accende i pezzi (nei Pezzi si accende con 👆 Scegli: colore, riga e margini restano attrezzi)
+      if (this.attivo && giu && this.accesi && !this.pezziAttivi && aClic() && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4) { giu = null; const c = vista.colpo(e); if (c) this.accendi(c.tri); return }
       if (!this.attivo || !giu || !aClic() || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
       giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
       if (this.intercetta?.(c.tri)) return
@@ -204,7 +218,7 @@ export class PannelloColore {
       if (e.key === 'Escape') this.spegniColore()
     })
     for (const b of $('vistaColore').querySelectorAll<HTMLButtonElement>('[data-vista]')) b.addEventListener('click', () => { vista.vista(b.dataset.vista as ModoVista); this.disegnaZone(); this.pannello() })
-    for (const b of document.querySelectorAll<HTMLButtonElement>('#strumentiColore [data-strumento], #strumentiPezzi [data-strumento]')) b.addEventListener('click', () => { this.strumento = b.dataset.strumento as Strumento; this.strati.anello(null, 0, false); this.esploso.evidenzia(null); this.pannello() })
+    for (const b of document.querySelectorAll<HTMLButtonElement>('#strumentiColore [data-strumento], #strumentiPezzi [data-strumento]')) b.addEventListener('click', () => { this.strumento = b.dataset.strumento as Strumento; this.strati.anello(null, 0, false); this.esploso.evidenzia(null); this.disegnaMargini(); this.pannello() })
     for (const b of $('schermate').querySelectorAll<HTMLButtonElement>('[data-schermata]')) b.addEventListener('click', () => this.cambiaSchermata(b.dataset.schermata as Schermata))
     $('bSalvaGruppo').addEventListener('click', () => { if (this.aperto) this.spegniTutti(); else this.salvaGruppo() })
     $('nomeGruppoP').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !this.aperto) this.salvaGruppo() })
@@ -257,7 +271,8 @@ export class PannelloColore {
   carica (codice: string | null, zone: ZoneColore | null, pieghe: PiegheSalvate | null = null) {
     const stesso = codice === this.codice && this.sup?.nt === this.vista.triangoli.length / 9
     if (codice !== this.codice) this.daSalvare = false
-    this.codice = codice; if (!stesso) { this.sup = null; this.L = null; this.margini.carica(pieghe) }
+    this.codice = codice; if (!stesso) { this.sup = null; this.L = null; this.svelto = null; this.margini.carica(pieghe) }
+    this.svelto?.facce.fill(0)
     this.scelta = this.sup ? new Uint8Array(this.sup.nv) : null; this.vicino = null; this.corrente = null; this.seme = null; this.origine = null; this.passi = []; this.storia = []; this.rifare = []; this.cron.svuota(); this.daUnire = null
     clearTimeout(this.timerBozza); this.bozzaPronta = false
     if (this.sup) void this.ritrovaBozza()
@@ -369,19 +384,38 @@ export class PannelloColore {
 
   esci () { this.attivo = false; this.esploso.evidenzia(null); this.esploso.spegni(); this.strati.acceso = false; this.strati.anello(null, 0, false); this.vista.vista('argilla') }
 
-  private pennella (p: [number, number, number]) {
-    const s = this.sup!
+  /** I conti per il pennello svelto (una volta per modello): punti in cubetti, triangoli di ogni punto, scelta per triangolo. */
+  private svelto: { ind: IndiceSpaziale; tdp: { inizio: Uint32Array; tri: Uint32Array }; facce: Uint8Array } | null = null
+
+  /**
+   * Una pennellata: solo i punti vicini, e della scelta azzurra si aggiornano solo i triangoli dei punti cambiati
+   * (Nico 24/12: «è lento quando uso il tool»: prima ogni passata guardava tutto il modello e ridisegnava tutta la scelta).
+   * Giallo e arancio, che cambiano di rado, si ridisegnano da capo al fotogramma solo se la passata li ha toccati.
+   */
+  private pennella (p: [number, number, number], disegna = true) {
+    const s = this.sup!, sel = this.scelta!
+    if (!this.svelto || this.svelto.facce.length !== s.nt) this.svelto = { ind: indiceSpaziale(s), tdp: triangoliDiPunto(s), facce: facceDa(s, sel) }
+    const { ind, tdp, facce } = this.svelto, cambiati: number[] = []
+    let altri = 0
     if (this.strumento === 'vicino') {
       if (!this.vicino || this.vicino.length !== s.nv) this.vicino = new Uint8Array(s.nv)
-      pennella(s, this.vicino, p, this.raggio, 1); pennella(s, this.scelta!, p, this.raggio, 0)
+      altri += pennellaVeloce(s, ind, this.vicino, p, this.raggio, 1); pennellaVeloce(s, ind, sel, p, this.raggio, 0, cambiati)
     } else {
       const val = this.strumento === 'pennello' ? 1 : 0
-      pennella(s, this.scelta!, p, this.raggio, val)
-      if (!val && this.corrente) pennella(s, this.corrente, p, this.raggio, 0)
-      if (this.vicino) pennella(s, this.vicino, p, this.raggio, 0)
+      pennellaVeloce(s, ind, sel, p, this.raggio, val, cambiati)
+      if (!val && this.corrente) altri += pennellaVeloce(s, ind, this.corrente, p, this.raggio, 0)
+      if (this.vicino) altri += pennellaVeloce(s, ind, this.vicino, p, this.raggio, 0)
     }
-    cancelAnimationFrame(this.calcolo); this.calcolo = requestAnimationFrame(() => this.ridisegnaScelta())
+    for (const v of cambiati) for (let x = tdp.inizio[v]; x < tdp.inizio[v + 1]; x++) {
+      const t = tdp.tri[x], on = sel[s.sald[t * 3]] + sel[s.sald[t * 3 + 1]] + sel[s.sald[t * 3 + 2]] >= 2 ? 1 : 0
+      if (facce[t] !== on) { facce[t] = on; this.strati.cambiaScelta(t, !!on) }
+    }
+    if (altri) { this.sveltoSporco = true }
+    if (!disegna) return
+    cancelAnimationFrame(this.calcolo)
+    this.calcolo = requestAnimationFrame(() => { if (this.sveltoSporco) { this.sveltoSporco = false; this.ridisegnaScelta() } else this.strati.fineCambi() })
   }
+  private sveltoSporco = false
 
   /**
    * ✂ Nel solco (specifica 022): la scelta azzurra è «questo è il pezzo», il vicino arancio «questo è il vicino»; il
@@ -429,7 +463,9 @@ export class PannelloColore {
 
   private disegnaMargini () {
     const s = this.sup, M = this.margini.M
-    if (!this.mostraMargini || !s || !M) { this.strati.margini(null); return }
+    // nei Pezzi la riga e «fino ai margini» li mostrano da soli: servono per vedere dove cliccare
+    const vedi = this.mostraMargini || (this.pezziAttivi && (this.strumento === 'linea' || this.strumento === 'margini'))
+    if (!vedi || !s || !M) { this.strati.margini(null); return }
     // per vederli: ogni triangolo che tocca un margine (la linea è larga un punto)
     const f = new Uint8Array(s.nt); for (let t = 0; t < s.nt; t++) if (M[s.sald[t * 3]] || M[s.sald[t * 3 + 1]] || M[s.sald[t * 3 + 2]]) f[t] = 1
     this.strati.margini(f)
@@ -448,7 +484,9 @@ export class PannelloColore {
 
   private ridisegnaScelta () {
     const s = this.sup; if (!s) { this.strati.scelta(null, null); return }
-    this.strati.scelta(this.scelta && facceDa(s, this.scelta), this.corrente && facceDa(s, this.corrente), this.vicino && facceDa(s, this.vicino))
+    const f = this.scelta && facceDa(s, this.scelta)
+    if (this.svelto && f) this.svelto.facce = f.slice()
+    this.strati.scelta(f, this.corrente && facceDa(s, this.corrente), this.vicino && facceDa(s, this.vicino))
     this.bozzaPresto()
   }
 
@@ -472,7 +510,7 @@ export class PannelloColore {
     if (b && b.punti === s.nv && typeof b.scelta === 'string') {
       try {
         const sc = spacchetta(b.scelta, s.nv), n = conta(sc)
-        if (n && this.scelta && !conta(this.scelta)) { this.scelta = sc; this.passi = Array.isArray(b.passi) ? b.passi : []; this.strati.scelta(facceDa(s, sc), null); this.pannello(); this.avvisa(`Ho ritrovato la scelta azzurra che non avevi registrato (${n.toLocaleString('it')} punti): continua, «✓ Registra» o «Svuota».`, true) }
+        if (n && this.scelta && !conta(this.scelta)) { this.scelta = sc; this.passi = Array.isArray(b.passi) ? b.passi : []; this.ridisegnaScelta(); this.pannello(); this.avvisa(`Ho ritrovato la scelta azzurra che non avevi registrato (${n.toLocaleString('it')} punti): continua, «✓ Registra» o «Svuota».`, true) }
       } catch { /* bozza di un'altra forma: si lascia perdere */ }
     }
     this.bozzaPronta = true
@@ -777,12 +815,15 @@ export class PannelloColore {
 
   /** L'elenco a sinistra: i gruppi salvati, poi i pezzi liberi (e quelli del gruppo aperto) dall'alto in basso. */
   private elencoPezzi () {
-    const vivi = this.insiemiVivi(), chiusi = new Set(vivi.filter((g) => g.id !== this.aperto).flatMap((g) => g.pezzi))
+    // un pezzo che sta in un gruppo si vede solo come gruppo (Nico 24/12 16:06); quelli del gruppo aperto sotto di lui
+    const vivi = this.insiemiVivi(), inGruppo = new Set(vivi.flatMap((g) => g.pezzi))
     const cima = new Map(this.pezziVeri().map((z) => [z.id, this.esploso.cima(z.id)]))
-    const liberi = this.pezziVeri().filter((z) => !chiusi.has(z.id)).sort((a, b) => (cima.get(b.id) ?? 0) - (cima.get(a.id) ?? 0) || a.nome.localeCompare(b.nome))
+    const ordina = (l: Zona[]) => l.sort((a, b) => (cima.get(b.id) ?? 0) - (cima.get(a.id) ?? 0) || a.nome.localeCompare(b.nome))
+    const riga = (z: Zona) => ({ id: z.id, nome: z.nome, n: z.n, acceso: !!this.accesi?.has(z.id) })
+    const liberi = ordina(this.pezziVeri().filter((z) => !inGruppo.has(z.id)))
     const unita = this.unitaDi()
-    this.elenco.disegna(vivi.map((g) => ({ id: g.id, nome: g.nome, pezzi: g.pezzi.length, aperto: g.id === this.aperto })),
-      liberi.map((z) => ({ id: z.id, nome: z.nome, n: z.n, acceso: !!this.accesi?.has(z.id) })),
+    this.elenco.disegna(vivi.map((g) => ({ id: g.id, nome: g.nome, pezzi: g.pezzi.length, aperto: g.id === this.aperto, ...(g.id === this.aperto ? { figli: ordina(this.zone.filter((z) => g.pezzi.includes(z.id))).map(riga) } : {}) })),
+      liberi.map(riga),
       (id) => (this.accesi?.has(id) ? id : unita.get(id) ?? id))
   }
 
