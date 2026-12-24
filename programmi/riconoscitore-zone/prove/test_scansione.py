@@ -125,6 +125,7 @@ class Prove(unittest.TestCase):
         f = json.load(open(os.path.join(lav, 'fatto.json')))
         self.assertEqual((f['formato'], f['chiave'], f['facce']), ('scansione/1', 'bd-1', 4))
         p = json.load(open(os.path.join(lav, 'bd-1.pezzi_proposta.json')))
+        self.assertEqual(p['lati'], 'modello')   # il Banco non dipende dal numero di versione (24/12)
         self.assertEqual(p['formato'], 'pezzi-proposta/1')
         lab = np.frombuffer(base64.b64decode(p['lab']), np.uint8)
         zona = np.frombuffer(base64.b64decode(p['zona']), np.uint8)

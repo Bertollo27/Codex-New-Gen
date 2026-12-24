@@ -62,7 +62,7 @@ lo taglia nelle 7 zone di `scansione/segmenti.json` e fa 8 foto per zona sulla s
 moderngl: colore con trama e luce morbida + foto a numeri di triangolo). Per ogni foto OWLv2 cerca solo i pezzi ammessi
 nella zona (`scansione/pezzi.json`, 22 tipi), SAM li ritaglia, vince la maschera più piccola; ogni triangolo visto vota
 il tipo della maggioranza dei suoi pixel, la pelle conta anche a parte. Poi 3 giri di maggioranza sui lati (solo sotto
-il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lab, sicurezza, zona,
+il 60% di sicurezza). Risposta: `<chiave>.pezzi_proposta.json` (pezzi-proposta/1: tipi, zone, lati «modello», lab, sicurezza, zona,
 conta, firma) e per ultimo `fatto.json` (con `errore` se qualcosa va storto). Metodo dello studio dei pezzi (21/12).
 Dalla 0.7.0 (22/12): ogni faccia ha una zona (fuori dai riquadri → la più vicina); le **regioni** (`scansione/regioni.py`)
 tagliano il modello lungo i solchi e i salti di colore e danno a ogni regione intera il tipo più votato, così niente

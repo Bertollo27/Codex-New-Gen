@@ -236,7 +236,7 @@ def esegui(cartella, motore, programma, avviso=print, lato=foto.LATO, anteprime=
     b64 = lambda a: base64.b64encode(a.astype(np.uint8).tobytes()).decode()  # noqa: E731
     nome_prog = f'{programma["codice"]} {programma["versione"]}'
     doc = {'formato': 'pezzi-proposta/1', 'stato': 'da classificare', 'programma': programma, 'tipi': tutti,
-           'zone': [z['nome'] for z in zone], 'facce': nt, 'lab': b64(lab), 'sicurezza': b64(sic), 'zona': b64(zona), 'conta': conta,
+           'zone': [z['nome'] for z in zone], 'lati': 'modello', 'facce': nt, 'lab': b64(lab), 'sicurezza': b64(sic), 'zona': b64(zona), 'conta': conta,
            'firma': {'programma': nome_prog, 'parole': hashlib.sha1(json.dumps(tipi).encode()).hexdigest()[:8], 'modello': impronta, 'facce': nt}}
     uscita = os.path.join(cartella, f'{info["chiave"]}.pezzi_proposta.json')
     tmp = uscita + '.tmp'
