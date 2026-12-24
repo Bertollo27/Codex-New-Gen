@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "porta.divisa",
+ "gruppo": "porta",
+ "titolo": "Porta divisa (a stalla)",
+ "peso": 0.2,
+ "descrizione": "battente tagliato a metà: sopra aperto per luce e aria, sotto chiuso per gli animali",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta"
+ ],
+ "lusso": 0.15,
+ "campi": {},
+ "parti": {
+  "aggiungi": [
+   "battente diviso (sopra e sotto)"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

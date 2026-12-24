@@ -1,0 +1,26 @@
+{
+ "formato": "scheda/1",
+ "id": "suolo.acciottolato",
+ "gruppo": "suolo",
+ "titolo": "Acciottolato",
+ "peso": 0.2,
+ "descrizione": "ciottoli di fiume piantati di taglio, cunetta al centro",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "suolo"
+ ],
+ "lusso": 0.45,
+ "parti": {
+  "aggiungi": [
+   "cunetta di scolo"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-INS": "accoppiata: città → acciottolato e lastricato",
+  "V-MET": "indipendente: pioggia → fango e pozzanghere",
+  "V-STG": "indipendente: neve, fango, polvere",
+  "V-ABB": "accoppiata: erba che invade"
+ }
+}

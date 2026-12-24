@@ -1,0 +1,20 @@
+{
+ "formato": "scheda/1",
+ "id": "testata.architrave-legno",
+ "gruppo": "testata",
+ "titolo": "Architrave di legno",
+ "peso": 0.2,
+ "descrizione": "trave sopra il vano; muri di terra, legno, pietrame",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta",
+  "finestra"
+ ],
+ "lusso": 0.1,
+ "scale": {
+  "V-EPO": "accoppiata: tutto sesto prima, sesto acuto dopo (gotico)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: architrave di legno dove manca la pietra lunga"
+ }
+}

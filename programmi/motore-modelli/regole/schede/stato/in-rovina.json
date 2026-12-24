@@ -1,5 +1,0 @@
-{"formato": "scheda/1", "id": "stato.in-rovina", "gruppo": "stato", "titolo": "In rovina",
- "descrizione": "abbandonato da anni (tenuta dismessa, casa diroccata): consumo e spacchi al massimo, legno scuro e spento, parti storte",
- "peso": 0.0, "cursori": {"usura": 2.0, "eta": 2.0, "asimmetria": 1.6},
- "fonte": "preset dei cursori (Nico 24/12: un tavolo da nobile può uscire malconcio se la storia lo mette in una tenuta in rovina); il master li rifinisce",
- "si_applica": ["*"]}

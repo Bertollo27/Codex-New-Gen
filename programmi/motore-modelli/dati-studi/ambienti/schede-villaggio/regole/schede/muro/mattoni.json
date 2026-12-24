@@ -1,0 +1,42 @@
+{
+ "formato": "scheda/1",
+ "id": "muro.mattoni",
+ "gruppo": "muro",
+ "titolo": "Mattoni a vista",
+ "peso": 0.15,
+ "descrizione": "mattoni cotti in file regolari; regolarità 0,43-0,77",
+ "fonte": "ricerca-reale/ambienti/E2231-muro (13 muri scansionati, misurato); spessore: canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "misurato",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.55,
+ "campi": {
+  "spessore": {
+   "campo": [
+    0.28,
+    0.6
+   ],
+   "moda": 0.42
+  }
+ },
+ "parti": {},
+ "per_pezzo": {
+  "muro-recinto": {
+   "campi": {
+    "spessore": {
+     "per": 0.75
+    }
+   }
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata: il lusso sceglie la scheda più vicina (campo lusso)",
+  "V-DIS": "accoppiata: pietra dove c'è cava, mattoni dove c'è argilla, tronchi e graticcio dove c'è bosco",
+  "V-REG": "accoppiata: mattoni al nord e in pianura, tronchi in montagna e al nord-est, pietra al sud e nelle colline",
+  "V-INS": "accoppiata: città → graticcio, mattoni, conci; casale isolato → terra, pietrame, tronchi",
+  "V-STA": "indipendente (segni e usura)",
+  "V-RIP": "accoppiata: pezzi di spoglio e rappezzi di altro materiale"
+ }
+}

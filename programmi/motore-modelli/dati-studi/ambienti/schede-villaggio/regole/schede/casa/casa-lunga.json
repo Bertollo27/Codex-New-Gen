@@ -1,0 +1,36 @@
+{
+ "formato": "scheda/1",
+ "id": "casa.casa-lunga",
+ "gruppo": "casa",
+ "titolo": "Casa lunga con stalla",
+ "peso": 0.2,
+ "descrizione": "uomini e animali sotto lo stesso tetto, porta in mezzo al lato lungo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.12,
+ "campi": {
+  "lungo_su_largo": {
+   "campo": [
+    2.0,
+    3.5
+   ],
+   "moda": 2.6
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "stalla sotto lo stesso tetto"
+  ]
+ },
+ "preferenze": {
+  "copertura.paglia": 0.3
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-INS": "vincola: casa a schiera solo in borgo o città",
+  "V-MES": "accoppiata: contadino → casa lunga con stalla, artigiano → bottega sotto"
+ }
+}

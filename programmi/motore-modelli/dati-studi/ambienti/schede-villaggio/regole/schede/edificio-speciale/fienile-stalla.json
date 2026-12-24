@@ -1,0 +1,30 @@
+{
+ "formato": "scheda/1",
+ "id": "edificio-speciale.fienile-stalla",
+ "gruppo": "edificio-speciale",
+ "titolo": "Fienile e stalla",
+ "peso": 0.2,
+ "descrizione": "edificio lungo di legno, portone carraio, fienile sopra o a parte",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.15,
+ "parti": {
+  "aggiungi": [
+   "portone carraio",
+   "fienile"
+  ]
+ },
+ "preferenze": {
+  "muro.graticcio": 0.3,
+  "copertura.paglia": 0.3
+ },
+ "scale": {
+  "V-INS": "vincola: chiesa, mulino e fucina uno per villaggio; torre solo con un signore",
+  "V-FUN": "vincola (è la funzione)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: mulino ad acqua solo vicino a un corso d'acqua"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "cespuglio.ginepro",
+ "gruppo": "cespuglio",
+ "titolo": "Ginepro",
+ "peso": 0.2,
+ "descrizione": "colonnare o strisciante, verde scuro",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "cespuglio"
+ ],
+ "scale": {
+  "V-STG": "indipendente",
+  "V-ABB": "accoppiata: abbandono → rovi ovunque",
+  "V-CLI": "accoppiata"
+ }
+}

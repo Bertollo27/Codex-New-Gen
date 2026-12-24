@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.a-filari",
+ "gruppo": "apparecchio",
+ "titolo": "A filari",
+ "peso": 0.6,
+ "descrizione": "corsi di altezza costante, pietre spianate sopra e sotto",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.a-corsi",
+   "muro.conci"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}

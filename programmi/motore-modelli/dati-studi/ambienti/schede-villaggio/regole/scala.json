@@ -1,0 +1,79 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "scala (esterna di casa o rampa)",
+ "nodi": [
+  "E222 ci si sta sopra"
+ ],
+ "struttura_minima": [
+  "gradini",
+  "appoggio (muro, cosciali o terrapieno)"
+ ],
+ "parti_facoltative": [
+  "pianerottolo",
+  "parapetto",
+  "corrimano",
+  "sottoscala"
+ ],
+ "misure": {
+  "pendenza": {
+   "campo": [
+    13,
+    27
+   ],
+   "moda": 20,
+   "unita": "°",
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato) (prova cieca 3 su 3 sulle rampe dritte)"
+  },
+  "blondel": {
+   "regola": "E222-R02",
+   "campo": [
+    0.58,
+    0.68
+   ],
+   "unita": "m (2 alzate + pedata)",
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato) (vincolo duro, provvisorio)"
+  },
+  "irregolarita_alzate": {
+   "regola": "E222-R03",
+   "campo": [
+    0.03,
+    0.43
+   ],
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato)"
+  },
+  "largo": {
+   "campo": [
+    0.7,
+    1.6
+   ],
+   "moda": 1.0,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "segni": {
+  "gradino_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.8,
+   "intensita": [
+    0.005,
+    0.05
+   ],
+   "unita": "m",
+   "dove": "al centro del gradino, verso il bordo",
+   "motivo": "passi",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "scala",
+   "materiale"
+  ]
+ }
+}

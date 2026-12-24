@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "finitura.cantonali-squadrati",
+ "gruppo": "finitura",
+ "titolo": "Cantonali squadrati",
+ "peso": 0.2,
+ "descrizione": "muro grezzo con spigoli e cornici delle aperture in pietra lavorata",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.6,
+ "parti": {
+  "aggiungi": [
+   "cantonali"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-CUR": "accoppiata: poca cura → intonaco caduto",
+  "V-ABB": "accoppiata: abbandono → intonaco che cade, a vista sotto"
+ }
+}

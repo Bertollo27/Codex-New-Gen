@@ -1,0 +1,35 @@
+{
+ "formato": "scheda/1",
+ "id": "albero.da-frutto",
+ "gruppo": "albero",
+ "titolo": "Albero da frutto",
+ "peso": 0.2,
+ "descrizione": "basso, chioma tonda e aperta (melo, pero)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {
+  "alto": {
+   "campo": [
+    4,
+    9
+   ],
+   "moda": 6
+  },
+  "chioma_larga_su_alto": {
+   "campo": [
+    0.8,
+    1.3
+   ],
+   "moda": 1.0
+  }
+ },
+ "scale": {
+  "V-REG": "accoppiata: conifere in montagna e al nord",
+  "V-CLI": "accoppiata",
+  "V-STG": "indipendente: foglie, colori, rami nudi, neve (le conifere restano verdi, il larice no)",
+  "V-ETA": "indipendente: giovane → piede piccolo, vecchio → contrafforti e cavità"
+ }
+}

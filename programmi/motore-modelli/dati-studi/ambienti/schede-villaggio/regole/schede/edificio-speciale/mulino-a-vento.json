@@ -1,0 +1,28 @@
+{
+ "formato": "scheda/1",
+ "id": "edificio-speciale.mulino-a-vento",
+ "gruppo": "edificio-speciale",
+ "titolo": "Mulino a vento a cavalletto",
+ "peso": 0.2,
+ "descrizione": "cassa di legno su un palo, pale di tela, scaletta e timone per girarlo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.4,
+ "parti": {
+  "aggiungi": [
+   "pale",
+   "palo centrale",
+   "timone"
+  ]
+ },
+ "preferenze": {},
+ "scale": {
+  "V-INS": "vincola: chiesa, mulino e fucina uno per villaggio; torre solo con un signore",
+  "V-FUN": "vincola (è la funzione)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: mulino ad acqua solo vicino a un corso d'acqua"
+ }
+}

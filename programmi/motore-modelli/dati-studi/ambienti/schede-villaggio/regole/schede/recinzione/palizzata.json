@@ -1,0 +1,36 @@
+{
+ "formato": "scheda/1",
+ "id": "recinzione.palizzata",
+ "gruppo": "recinzione",
+ "titolo": "Palizzata",
+ "peso": 0.2,
+ "descrizione": "pali appuntiti accostati: difesa del villaggio",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "recinzione"
+ ],
+ "lusso": 0.3,
+ "campi": {
+  "alto": {
+   "campo": [
+    2.0,
+    4.0
+   ],
+   "moda": 3.0
+  },
+  "passo_pali": {
+   "campo": [
+    0.2,
+    0.35
+   ],
+   "moda": 0.25
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: orto → vimini, pascolo → staccionata o siepe, difesa → palizzata",
+  "V-DIS": "accoppiata: pietra dove ce n'è, siepe in pianura",
+  "V-STA": "indipendente"
+ }
+}

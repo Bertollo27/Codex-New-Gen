@@ -1,0 +1,33 @@
+{
+ "formato": "scheda/1",
+ "id": "scala.di-legno",
+ "gruppo": "scala",
+ "titolo": "Scala di legno a cosciali",
+ "peso": 0.2,
+ "descrizione": "gradini di tavola fra due cosciali, ripida",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "scala"
+ ],
+ "lusso": 0.2,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    35,
+    55
+   ],
+   "moda": 45
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "corrimano"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: fienile → a pioli",
+  "V-STA": "indipendente"
+ }
+}

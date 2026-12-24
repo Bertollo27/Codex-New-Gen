@@ -1,0 +1,36 @@
+{
+ "formato": "scheda/1",
+ "id": "recinzione.vimini",
+ "gruppo": "recinzione",
+ "titolo": "Graticcio di vimini",
+ "peso": 0.2,
+ "descrizione": "pali piantati e verghe intrecciate (orti, ovili)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "recinzione"
+ ],
+ "lusso": 0.05,
+ "campi": {
+  "alto": {
+   "campo": [
+    0.6,
+    1.2
+   ],
+   "moda": 0.9
+  },
+  "passo_pali": {
+   "campo": [
+    0.3,
+    0.6
+   ],
+   "moda": 0.45
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: orto → vimini, pascolo → staccionata o siepe, difesa → palizzata",
+  "V-DIS": "accoppiata: pietra dove ce n'è, siepe in pianura",
+  "V-STA": "indipendente"
+ }
+}

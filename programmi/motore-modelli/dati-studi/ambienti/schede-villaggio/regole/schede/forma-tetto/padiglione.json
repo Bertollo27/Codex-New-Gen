@@ -1,0 +1,22 @@
+{
+ "formato": "scheda/1",
+ "id": "forma-tetto.padiglione",
+ "gruppo": "forma-tetto",
+ "titolo": "A padiglione (quattro falde)",
+ "peso": 0.15,
+ "descrizione": "falde anche sui lati corti; tipico della paglia",
+ "fonte": "ricerca-reale/ambienti/E221-edificio (23 case scansionate, misurato) (a capanna il più comune); canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "tetto"
+ ],
+ "parti": {
+  "togli": [
+   "bordo del timpano"
+  ]
+ },
+ "scale": {
+  "V-REG": "accoppiata",
+  "V-CLI": "accoppiata: vento forte → padiglione"
+ }
+}

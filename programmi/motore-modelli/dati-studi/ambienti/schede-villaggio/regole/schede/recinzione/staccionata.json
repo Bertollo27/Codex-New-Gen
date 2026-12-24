@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "recinzione.staccionata",
+ "gruppo": "recinzione",
+ "titolo": "Staccionata",
+ "peso": 0.2,
+ "descrizione": "pali e due o tre traverse spaccate, a volte a zig-zag senza pali",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "recinzione"
+ ],
+ "lusso": 0.12,
+ "campi": {},
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: orto → vimini, pascolo → staccionata o siepe, difesa → palizzata",
+  "V-DIS": "accoppiata: pietra dove ce n'è, siepe in pianura",
+  "V-STA": "indipendente"
+ }
+}

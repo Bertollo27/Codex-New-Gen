@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "acqua.vasca-abbeveratoio",
+ "gruppo": "acqua",
+ "titolo": "Vasca o abbeveratoio",
+ "peso": 0.2,
+ "descrizione": "vasca di pietra o di legno per le bestie",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "acqua"
+ ],
+ "scale": {
+  "V-STG": "indipendente: ghiaccio, piena",
+  "V-MET": "indipendente: pioggia → torbida e alta",
+  "V-CLI": "accoppiata"
+ }
+}

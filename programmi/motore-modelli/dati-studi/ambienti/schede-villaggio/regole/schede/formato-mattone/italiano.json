@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "formato-mattone.italiano",
+ "gruppo": "formato-mattone",
+ "titolo": "Mattone sottile (Italia, romano-medievale)",
+ "peso": 0.2,
+ "descrizione": "misure del mattone; giunto di malta 1-2,5 cm (fatti a mano, giunti grossi)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): mattoni lunghi e bassi",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.mattoni"
+  ]
+ },
+ "campi": {
+  "mattone_lungo": {
+   "campo": [
+    0.26,
+    0.31
+   ],
+   "moda": 0.28500000000000003
+  },
+  "mattone_largo": {
+   "campo": [
+    0.12,
+    0.15
+   ],
+   "moda": 0.135
+  },
+  "mattone_alto": {
+   "campo": [
+    0.045,
+    0.07
+   ],
+   "moda": 0.058
+  },
+  "giunto": {
+   "campo": [
+    0.01,
+    0.025
+   ],
+   "moda": 0.015
+  }
+ },
+ "scale": {
+  "V-REG": "vincola: klosterformat al nord, sottile in Italia, great brick in Inghilterra (scavalcabile)"
+ }
+}

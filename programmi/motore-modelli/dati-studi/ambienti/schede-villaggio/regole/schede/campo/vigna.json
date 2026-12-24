@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "campo.vigna",
+ "gruppo": "campo",
+ "titolo": "Vigna",
+ "peso": 0.2,
+ "descrizione": "filari di pali e viti a 1-1,5 m, su pendio al sole",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "campo"
+ ],
+ "lusso": 0.35,
+ "scale": {
+  "V-STG": "indipendente: arato, verde, giallo, mietuto coi covoni, neve",
+  "V-CLI": "accoppiata: vigna solo con clima mite",
+  "V-ABB": "accoppiata: abbandono → sterpi e cespugli",
+  "V-INS": "accoppiata: fuori dal paese i campi, attorno alle case orti"
+ },
+ "campi": {
+  "solco_passo": {
+   "campo": [
+    1.0,
+    1.5
+   ],
+   "moda": 1.2
+  }
+ }
+}

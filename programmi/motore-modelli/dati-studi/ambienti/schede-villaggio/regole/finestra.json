@@ -1,0 +1,74 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "finestra (vano + chiusura)",
+ "nodi": [
+  "E221 edificio"
+ ],
+ "struttura_minima": [
+  "vano",
+  "testata del vano",
+  "chiusura (scuri o niente)"
+ ],
+ "parti_facoltative": [
+  "davanzale",
+  "cornice in pietra",
+  "colonnina (bifora)",
+  "inferriata",
+  "tela oliata o pergamena",
+  "vetri a piombo",
+  "scuri esterni",
+  "grata di legno"
+ ],
+ "misure": {
+  "largo": {
+   "campo": [
+    0.25,
+    1.0
+   ],
+   "moda": 0.5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): finestre piccole (caldo, sicurezza, tasse); più grandi ai piani alti e nelle case ricche",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "alto": {
+   "campo": [
+    0.35,
+    1.4
+   ],
+   "moda": 0.7,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "davanzale_alto": {
+   "campo": [
+    0.8,
+    1.5
+   ],
+   "moda": 1.0,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "strombatura_gradi": {
+   "campo": [
+    0,
+    25
+   ],
+   "moda": 10,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): il vano si allarga verso l'interno nei muri spessi",
+   "origine": "canonico",
+   "unita": "°"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "muro",
+   "finestra",
+   "testata",
+   "chiusura",
+   "materiale"
+  ]
+ }
+}

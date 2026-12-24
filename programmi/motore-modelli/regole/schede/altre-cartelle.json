@@ -1,6 +1,7 @@
 {
  "descrizione": "Cartelle di schede scritte dagli studi sul reale, lette insieme a regole/schede/<gruppo>/; percorsi relativi alla cartella degli studi (RICERCA in codice/regole.py). A parità di id vince la scheda dello studio, coi campi mancanti presi da quella d'uso.",
  "cartelle": [
-  "oggetti/O1223-mobili/tipi"
+  "oggetti/O1223-mobili/tipi",
+  "ambienti/schede-villaggio/regole"
  ]
 }

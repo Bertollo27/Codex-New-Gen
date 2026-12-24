@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "scala.in-pietra-esterna",
+ "gruppo": "scala",
+ "titolo": "Scala esterna in pietra",
+ "peso": 0.2,
+ "descrizione": "rampa addossata al muro fino al piano alto, pianerottolo davanti alla porta",
+ "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "scala"
+ ],
+ "lusso": 0.45,
+ "campi": {},
+ "parti": {
+  "aggiungi": [
+   "pianerottolo"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: fienile → a pioli",
+  "V-STA": "indipendente"
+ }
+}

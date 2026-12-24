@@ -1,0 +1,19 @@
+{
+ "formato": "scheda/1",
+ "id": "stato.vecchio",
+ "gruppo": "stato",
+ "titolo": "Vecchia",
+ "descrizione": "molti anni: spacchi, perni caduti, consumo forte",
+ "peso": 0.2,
+ "cursori": {
+  "usura": 1.7,
+  "eta": 1.8,
+  "asimmetria": 1.2
+ },
+ "fonte": "preset dei cursori; il master li rifinisce uno per uno",
+ "si_applica": [
+  "*"
+ ],
+ "stato": 0.4,
+ "scala": "V-STA (ricerca-reale/variabili.json)"
+}

@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "contesto-albero.margine",
+ "gruppo": "contesto-albero",
+ "titolo": "Al margine",
+ "peso": 0.2,
+ "descrizione": "chioma sbilanciata verso la luce",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {
+  "chioma_larga_su_alto": {
+   "per": 1.1
+  }
+ },
+ "scale": {
+  "V-INS": "accoppiata: dentro il villaggio isolati, fuori in bosco"
+ }
+}

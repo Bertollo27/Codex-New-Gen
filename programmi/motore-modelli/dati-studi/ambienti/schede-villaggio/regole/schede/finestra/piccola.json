@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "finestra.piccola",
+ "gruppo": "finestra",
+ "titolo": "Finestrella con scuri",
+ "peso": 0.2,
+ "descrizione": "vano piccolo, scuro di legno, a volte tela oliata",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "finestra"
+ ],
+ "lusso": 0.2,
+ "campi": {},
+ "parti": {
+  "aggiungi": [
+   "scuri esterni"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.irregolare",
+ "gruppo": "apparecchio",
+ "titolo": "Pietrame irregolare",
+ "peso": 0.6,
+ "descrizione": "pietre di misure diverse, zeppe piccole fra le grandi",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.non-a-corsi"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "formato": "scheda/1",
+ "id": "chiusura.niente",
+ "gruppo": "chiusura",
+ "titolo": "Nessuna",
+ "peso": 0.2,
+ "descrizione": "vano aperto, chiuso d'inverno con paglia o pelli",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "finestra"
+ ],
+ "lusso": 0.0,
+ "parti": {},
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-EPO": "vincola: vetri rari prima del tardo medioevo",
+  "V-ABB": "accoppiata: abbandono → scuri staccati o mancanti"
+ }
+}

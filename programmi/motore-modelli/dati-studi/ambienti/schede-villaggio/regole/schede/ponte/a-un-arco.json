@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "ponte.a-un-arco",
+ "gruppo": "ponte",
+ "titolo": "Ponte a un arco in pietra",
+ "peso": 0.2,
+ "descrizione": "un arco (spesso a schiena d'asino), parapetti bassi",
+ "fonte": "ricerca-reale/ambienti/E222-sopra (7 rampe e 2 ponti scansionati + 3 archi rilevati, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "ponte"
+ ],
+ "lusso": 0.5,
+ "parti": {
+  "aggiungi": [
+   "archi",
+   "parapetti"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (importanza della strada)",
+  "V-DIS": "accoppiata: legno dove c'è bosco",
+  "V-STA": "indipendente: assi mancanti, parapetti crollati"
+ }
+}

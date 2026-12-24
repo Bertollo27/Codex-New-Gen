@@ -1,0 +1,35 @@
+{
+ "formato": "scheda/1",
+ "id": "albero.pino",
+ "gruppo": "albero",
+ "titolo": "Pino (conifera)",
+ "peso": 0.2,
+ "descrizione": "fusto nudo in basso, chioma alta a ombrello o irregolare",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {
+  "chioma_larga_su_alto": {
+   "campo": [
+    0.35,
+    0.6
+   ],
+   "moda": 0.45
+  },
+  "base_chioma_su_alto": {
+   "campo": [
+    0.5,
+    0.75
+   ],
+   "moda": 0.62
+  }
+ },
+ "scale": {
+  "V-REG": "accoppiata: conifere in montagna e al nord",
+  "V-CLI": "accoppiata",
+  "V-STG": "indipendente: foglie, colori, rami nudi, neve (le conifere restano verdi, il larice no)",
+  "V-ETA": "indipendente: giovane → piede piccolo, vecchio → contrafforti e cavità"
+ }
+}

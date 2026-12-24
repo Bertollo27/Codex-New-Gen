@@ -1,0 +1,42 @@
+{
+ "formato": "scheda/1",
+ "id": "finestra.a-croce",
+ "gruppo": "finestra",
+ "titolo": "Finestra a croce",
+ "peso": 0.2,
+ "descrizione": "vano grande diviso da montante e traverso in pietra, vetri a piombo; tardo medioevo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "finestra"
+ ],
+ "lusso": 0.85,
+ "campi": {
+  "largo": {
+   "campo": [
+    0.9,
+    1.4
+   ],
+   "moda": 1.1
+  },
+  "alto": {
+   "campo": [
+    1.4,
+    2.2
+   ],
+   "moda": 1.8
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "cornice in pietra",
+   "vetri a piombo",
+   "davanzale"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

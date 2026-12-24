@@ -1,0 +1,56 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "acqua (corso o specchio, con le sponde)",
+ "nodi": [
+  "E13 acqua"
+ ],
+ "struttura_minima": [
+  "superficie d'acqua",
+  "sponde",
+  "fondo"
+ ],
+ "parti_facoltative": [
+  "canneto",
+  "sassi affioranti",
+  "lavatoio",
+  "pontile",
+  "mulino"
+ ],
+ "misure": {
+  "largo_fiume": {
+   "campo": [
+    1.0,
+    40
+   ],
+   "moda": 6,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "sponda_pendenza_gradi": {
+   "campo": [
+    10,
+    60
+   ],
+   "moda": 30,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): sponde ripide all'esterno delle curve, basse e ghiaiose all'interno",
+   "origine": "canonico",
+   "unita": "°"
+  },
+  "meandro_lunghezza_su_largo": {
+   "campo": [
+    7,
+    15
+   ],
+   "moda": 11,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): in geomorfologia la lunghezza d'onda del meandro è circa 10-14 volte la larghezza",
+   "origine": "canonico"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "acqua"
+  ]
+ }
+}

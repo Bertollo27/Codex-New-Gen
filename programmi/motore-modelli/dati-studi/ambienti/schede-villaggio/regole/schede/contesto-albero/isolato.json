@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "contesto-albero.isolato",
+ "gruppo": "contesto-albero",
+ "titolo": "Isolato",
+ "peso": 0.2,
+ "descrizione": "chioma più larga e bassa, rami bassi (stima: legame col contesto non ancora misurato, LIM-E111-03)",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {
+  "chioma_larga_su_alto": {
+   "per": 1.3
+  },
+  "base_chioma_su_alto": {
+   "per": 0.6
+  }
+ },
+ "scale": {
+  "V-INS": "accoppiata: dentro il villaggio isolati, fuori in bosco"
+ }
+}

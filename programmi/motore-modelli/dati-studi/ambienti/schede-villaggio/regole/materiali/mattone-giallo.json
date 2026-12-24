@@ -1,0 +1,29 @@
+{
+ "formato": "materiale/1",
+ "id": "mattone.giallo",
+ "gruppo": "materiale",
+ "famiglia": "mattone",
+ "titolo": "Mattone giallo-chiaro",
+ "peso": 0.2,
+ "descrizione": "argilla calcarea, cotto chiaro",
+ "tinte": [
+  [
+   0.75,
+   0.62,
+   0.42
+  ],
+  [
+   0.7,
+   0.56,
+   0.37
+  ],
+  [
+   0.8,
+   0.68,
+   0.5
+  ]
+ ],
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "variazione_per_pezzo": 0.1
+}

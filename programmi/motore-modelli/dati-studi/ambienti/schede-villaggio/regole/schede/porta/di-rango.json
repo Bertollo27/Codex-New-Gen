@@ -1,0 +1,44 @@
+{
+ "formato": "scheda/1",
+ "id": "porta.di-rango",
+ "gruppo": "porta",
+ "titolo": "Portale",
+ "peso": 0.2,
+ "descrizione": "stipiti e arco in pietra lavorata, battente chiodato, battiporta",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "porta"
+ ],
+ "lusso": 0.75,
+ "campi": {
+  "largo": {
+   "campo": [
+    1.1,
+    1.6
+   ],
+   "moda": 1.3
+  },
+  "alto": {
+   "campo": [
+    2.2,
+    3.0
+   ],
+   "moda": 2.5
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "stipiti in pietra",
+   "chiodatura",
+   "battiporta",
+   "serratura",
+   "soglia"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

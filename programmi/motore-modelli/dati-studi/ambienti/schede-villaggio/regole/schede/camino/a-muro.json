@@ -1,0 +1,21 @@
+{
+ "formato": "scheda/1",
+ "id": "camino.a-muro",
+ "gruppo": "camino",
+ "titolo": "Camino a muro",
+ "peso": 0.2,
+ "descrizione": "canna di pietra addossata al muro di testa, comignolo semplice",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "camino"
+ ],
+ "lusso": 0.3,
+ "parti": {},
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-EPO": "accoppiata: camini a muro diffusi dal XII-XIII sec., prima il focolare centrale",
+  "V-CLI": "accoppiata: freddo → più camini",
+  "V-MET": "indipendente: fumo e vento"
+ }
+}

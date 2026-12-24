@@ -1,0 +1,18 @@
+{
+ "formato": "scheda/1",
+ "id": "forma-tetto.capanna",
+ "gruppo": "forma-tetto",
+ "titolo": "A capanna (due falde)",
+ "peso": 0.6,
+ "descrizione": "il più comune nelle case misurate",
+ "fonte": "ricerca-reale/ambienti/E221-edificio (23 case scansionate, misurato) (a capanna il più comune); canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "misurato",
+ "si_applica": [
+  "tetto"
+ ],
+ "parti": {},
+ "scale": {
+  "V-REG": "accoppiata",
+  "V-CLI": "accoppiata: vento forte → padiglione"
+ }
+}

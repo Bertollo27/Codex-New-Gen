@@ -1,0 +1,20 @@
+{
+ "formato": "scheda/1",
+ "id": "campo.frutteto",
+ "gruppo": "campo",
+ "titolo": "Frutteto",
+ "peso": 0.2,
+ "descrizione": "alberi da frutto in file larghe, erba sotto",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "campo"
+ ],
+ "lusso": 0.3,
+ "scale": {
+  "V-STG": "indipendente: arato, verde, giallo, mietuto coi covoni, neve",
+  "V-CLI": "accoppiata: vigna solo con clima mite",
+  "V-ABB": "accoppiata: abbandono → sterpi e cespugli",
+  "V-INS": "accoppiata: fuori dal paese i campi, attorno alle case orti"
+ }
+}

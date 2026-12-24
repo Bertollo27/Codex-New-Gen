@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "camino.comignolo-decorato",
+ "gruppo": "camino",
+ "titolo": "Comignolo decorato",
+ "peso": 0.2,
+ "descrizione": "comignolo alto con tettuccio o fori, mattoni a disegno",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "camino"
+ ],
+ "lusso": 0.8,
+ "parti": {
+  "aggiungi": [
+   "tettuccio del comignolo"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-EPO": "accoppiata: camini a muro diffusi dal XII-XIII sec., prima il focolare centrale",
+  "V-CLI": "accoppiata: freddo → più camini",
+  "V-MET": "indipendente: fumo e vento"
+ }
+}

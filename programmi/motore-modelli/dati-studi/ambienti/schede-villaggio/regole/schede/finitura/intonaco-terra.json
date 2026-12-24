@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "finitura.intonaco-terra",
+ "gruppo": "finitura",
+ "titolo": "Intonaco di terra",
+ "peso": 0.2,
+ "descrizione": "intonaco grezzo color terra, si stacca facilmente",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "lusso": 0.1,
+ "parti": {
+  "aggiungi": [
+   "intonaco"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-CUR": "accoppiata: poca cura → intonaco caduto",
+  "V-ABB": "accoppiata: abbandono → intonaco che cade, a vista sotto"
+ }
+}

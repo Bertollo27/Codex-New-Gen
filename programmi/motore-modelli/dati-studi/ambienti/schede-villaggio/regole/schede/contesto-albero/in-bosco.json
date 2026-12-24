@@ -1,0 +1,17 @@
+{
+ "formato": "scheda/1",
+ "id": "contesto-albero.in-bosco",
+ "gruppo": "contesto-albero",
+ "titolo": "In bosco",
+ "peso": 0.2,
+ "descrizione": "chioma stretta e alta, base alta (misurato a Wytham)",
+ "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {},
+ "scale": {
+  "V-INS": "accoppiata: dentro il villaggio isolati, fuori in bosco"
+ }
+}

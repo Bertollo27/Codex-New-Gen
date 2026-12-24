@@ -1,0 +1,19 @@
+{
+ "formato": "scheda/1",
+ "id": "stato.usato",
+ "gruppo": "stato",
+ "titolo": "Usata",
+ "descrizione": "anni d'uso in casa (come l'angolo approvato)",
+ "peso": 0.6,
+ "cursori": {
+  "usura": 1.0,
+  "eta": 1.0,
+  "asimmetria": 1.0
+ },
+ "fonte": "preset dei cursori; il master li rifinisce uno per uno",
+ "si_applica": [
+  "*"
+ ],
+ "stato": 0.2,
+ "scala": "V-STA (ricerca-reale/variabili.json)"
+}

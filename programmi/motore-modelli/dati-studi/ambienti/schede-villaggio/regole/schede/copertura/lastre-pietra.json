@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "copertura.lastre-pietra",
+ "gruppo": "copertura",
+ "titolo": "Lastre di pietra (piode)",
+ "peso": 0.2,
+ "descrizione": "lastre grosse e pesanti, posate a scaglie, più piccole verso il colmo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): tetti di lastre di montagna; minimo come ardesia grande (FAO, Rural structures in the tropics, tab. 5.10 e 5.15 (fao.org/4/s1250e/S1250E0l.htm))",
+ "origine": "canonico",
+ "si_applica": [
+  "tetto"
+ ],
+ "lusso": 0.35,
+ "campi": {
+  "pendenza": {
+   "campo": [
+    25,
+    55
+   ],
+   "moda": 32.5
+  },
+  "spessore_manto": {
+   "campo": [
+    0.05,
+    0.1
+   ],
+   "moda": 0.07500000000000001
+  },
+  "sporto_gronda": {
+   "campo": [
+    0.1,
+    0.3
+   ],
+   "moda": 0.2
+  }
+ },
+ "vincoli": {
+  "pendenza_minima": 25,
+  "regola": "E221-R04 (11 case su 11)"
+ },
+ "preferenze": {},
+ "materiale_famiglia": "pietra",
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-DIS": "accoppiata: paglia dove c'è grano, canna vicino all'acqua, ardesia e lastre vicino alle cave, scandole nel bosco",
+  "V-REG": "accoppiata: coppi al sud, lastre in montagna, paglia al nord",
+  "V-CLI": "accoppiata: neve e pioggia → pendenza verso l'alto; il minimo resta un vincolo duro",
+  "V-EPO": "accoppiata: tegole piane e ardesia più tarde",
+  "V-STA": "indipendente (segni)",
+  "V-INS": "accoppiata: città → niente paglia (rischio incendi)"
+ }
+}

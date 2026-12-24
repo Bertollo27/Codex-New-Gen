@@ -1,0 +1,118 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "parete di un edificio (un lato della casa fra due cantonali)",
+ "nodi": [
+  "E2231 muro",
+  "E221 edificio"
+ ],
+ "struttura_minima": [
+  "corpo del muro",
+  "piede sul suolo",
+  "testa sotto il tetto"
+ ],
+ "parti_facoltative": [
+  "zoccolo",
+  "cantonali",
+  "cornice di gronda",
+  "travi del graticcio",
+  "tamponamento",
+  "intonaco",
+  "aperture"
+ ],
+ "misure": {
+  "lungo": {
+   "campo": [
+    4.0,
+    14.0
+   ],
+   "moda": 7.0,
+   "fonte": "dalla pianta della casa (casa.json)",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "alto_piano": {
+   "campo": [
+    2.1,
+    3.2
+   ],
+   "moda": 2.5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): piano di casa contadina 2,1-2,6, di città e signorile fino a 3,2",
+   "origine": "canonico",
+   "unita": "m"
+  },
+  "spessore": {
+   "da": "schede del tipo di muro (muro.*)"
+  },
+  "scarpa_gradi": {
+   "campo": [
+    -1.4,
+    4.0
+   ],
+   "moda": 0.5,
+   "fonte": "ricerca-reale/ambienti/E2231-muro (13 muri scansionati, misurato): mattoni -1,4..2,5°, muri a secco 3-4° (i muri di sostegno 9-14° stanno in muro-sostegno)",
+   "origine": "misurato",
+   "unita": "°"
+  },
+  "zoccolo_alto": {
+   "campo": [
+    0.3,
+    0.9
+   ],
+   "moda": 0.5,
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi): zoccolo in pietra sotto legno, terra o mattoni, contro l'umido",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "segni": {
+  "umido_piede": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.12,
+    0.6
+   ],
+   "unita": "m",
+   "dove": "fascia irregolare al piede",
+   "motivo": "umido che risale dal suolo",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  },
+  "intonaco_caduto": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.05,
+    0.4
+   ],
+   "unita": "frazione della parete",
+   "dove": "piede, spigoli, sotto la gronda",
+   "motivo": "gelo e acqua staccano l'intonaco dove batte",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  },
+  "spigolo_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.01,
+    0.06
+   ],
+   "unita": "m",
+   "dove": "cantonali fino a 1,5 m",
+   "motivo": "urti di carri, animali, persone",
+   "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "muro",
+   "apparecchio",
+   "formato-mattone",
+   "graticcio",
+   "tamponamento",
+   "finitura",
+   "materiale"
+  ],
+  "nota": "struttura minima nel codice; il tipo di muro decide quali gruppi dopo contano (graticcio solo per muro.graticcio, apparecchio solo per pietra e mattoni)"
+ }
+}

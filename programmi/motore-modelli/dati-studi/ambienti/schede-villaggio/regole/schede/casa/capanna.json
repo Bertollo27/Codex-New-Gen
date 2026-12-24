@@ -1,0 +1,52 @@
+{
+ "formato": "scheda/1",
+ "id": "casa.capanna",
+ "gruppo": "casa",
+ "titolo": "Capanna",
+ "peso": 0.2,
+ "descrizione": "una stanza col focolare al centro, fumo dal tetto, niente camino",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.05,
+ "campi": {
+  "lungo_su_largo": {
+   "campo": [
+    1.0,
+    1.6
+   ],
+   "moda": 1.3
+  },
+  "largo": {
+   "campo": [
+    3.5,
+    5.0
+   ],
+   "moda": 4.2
+  },
+  "piani": {
+   "campo": [
+    1,
+    1
+   ],
+   "moda": 1
+  }
+ },
+ "parti": {
+  "togli": [
+   "camino",
+   "finestre"
+  ]
+ },
+ "preferenze": {
+  "copertura.paglia": 0.5,
+  "muro.terra-cruda": 0.3
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-INS": "vincola: casa a schiera solo in borgo o città",
+  "V-MES": "accoppiata: contadino → casa lunga con stalla, artigiano → bottega sotto"
+ }
+}

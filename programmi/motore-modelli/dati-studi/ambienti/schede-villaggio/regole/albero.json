@@ -1,0 +1,75 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "albero (latifoglia o conifera)",
+ "nodi": [
+  "E111 albero"
+ ],
+ "struttura_minima": [
+  "piede",
+  "tronco",
+  "divisione",
+  "rami",
+  "chioma"
+ ],
+ "parti_facoltative": [
+  "contrafforti",
+  "radici affioranti",
+  "foglie",
+  "frutti",
+  "rami secchi",
+  "cavità"
+ ],
+ "misure": {
+  "piede": {
+   "regola": "E111-R01/R02",
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato): forma comune (71/44/19% a 0,25/0,5/1 D) + cursore di ampiezza +15..+170%"
+  },
+  "leonardo": {
+   "regola": "E111-R07",
+   "campo": [
+    0.67,
+    1.4
+   ],
+   "moda": 1.0,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato): Σd² dei rami = d² del fusto alla prima divisione (prova cieca 4/4)"
+  },
+  "chioma_larga_su_alto": {
+   "regola": "E111-R09",
+   "campo": [
+    0.3,
+    0.73
+   ],
+   "moda": 0.47,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato) (in bosco; isolato più largo, LIM-E111-03)"
+  },
+  "base_chioma_su_alto": {
+   "campo": [
+    0.18,
+    0.57
+   ],
+   "moda": 0.34,
+   "origine": "misurato",
+   "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato)"
+  },
+  "alto": {
+   "campo": [
+    6,
+    30
+   ],
+   "moda": 18,
+   "fonte": "ricerca-reale/ambienti/E111-albero (16 piedi + 15 alberi laser di Wytham, misurato) (17-25 m in bosco); canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi) per isolati e da frutto",
+   "origine": "canonico",
+   "unita": "m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "albero",
+   "contesto-albero"
+  ]
+ }
+}

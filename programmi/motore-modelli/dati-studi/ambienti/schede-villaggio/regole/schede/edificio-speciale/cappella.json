@@ -1,0 +1,34 @@
+{
+ "formato": "scheda/1",
+ "id": "edificio-speciale.cappella",
+ "gruppo": "edificio-speciale",
+ "titolo": "Cappella o chiesa",
+ "peso": 0.2,
+ "descrizione": "navata rettangolare orientata a est, abside, campanile o campaniletto a vela, sagrato",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "casa"
+ ],
+ "lusso": 0.7,
+ "parti": {
+  "aggiungi": [
+   "abside",
+   "campanile",
+   "sagrato",
+   "cimitero"
+  ]
+ },
+ "preferenze": {
+  "muro.a-corsi": 0.4,
+  "muro.conci": 0.3,
+  "copertura.tegole-piane": 0.2,
+  "copertura.piombo": 0.1
+ },
+ "scale": {
+  "V-INS": "vincola: chiesa, mulino e fucina uno per villaggio; torre solo con un signore",
+  "V-FUN": "vincola (è la funzione)",
+  "V-LUS": "accoppiata",
+  "V-DIS": "accoppiata: mulino ad acqua solo vicino a un corso d'acqua"
+ }
+}

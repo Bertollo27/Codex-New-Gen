@@ -1,0 +1,26 @@
+{
+ "formato": "scheda/1",
+ "id": "camino.a-cappa",
+ "gruppo": "camino",
+ "titolo": "Camino a cappa",
+ "peso": 0.2,
+ "descrizione": "cappa grande sporgente su mensole; case ricche",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "camino"
+ ],
+ "lusso": 0.65,
+ "parti": {
+  "aggiungi": [
+   "cappa",
+   "mensole"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-EPO": "accoppiata: camini a muro diffusi dal XII-XIII sec., prima il focolare centrale",
+  "V-CLI": "accoppiata: freddo → più camini",
+  "V-MET": "indipendente: fumo e vento"
+ }
+}

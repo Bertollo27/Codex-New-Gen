@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "recinzione.muro-di-cinta",
+ "gruppo": "recinzione",
+ "titolo": "Muro di cinta",
+ "peso": 0.2,
+ "descrizione": "muro con copertina, chiude cortili e orti di case ricche",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "recinzione"
+ ],
+ "lusso": 0.6,
+ "campi": {
+  "alto": {
+   "campo": [
+    1.8,
+    3.0
+   ],
+   "moda": 2.2
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: orto → vimini, pascolo → staccionata o siepe, difesa → palizzata",
+  "V-DIS": "accoppiata: pietra dove ce n'è, siepe in pianura",
+  "V-STA": "indipendente"
+ }
+}

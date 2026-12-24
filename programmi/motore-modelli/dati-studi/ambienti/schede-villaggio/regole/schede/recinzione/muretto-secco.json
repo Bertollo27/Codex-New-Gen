@@ -1,0 +1,29 @@
+{
+ "formato": "scheda/1",
+ "id": "recinzione.muretto-secco",
+ "gruppo": "recinzione",
+ "titolo": "Muretto a secco",
+ "peso": 0.2,
+ "descrizione": "pietre senza malta, testa di pietre a coltello (muro non a corsi basso)",
+ "fonte": "ricerca-reale/ambienti/E2231-muro (13 muri scansionati, misurato)",
+ "origine": "misurato",
+ "si_applica": [
+  "recinzione"
+ ],
+ "lusso": 0.2,
+ "campi": {
+  "alto": {
+   "campo": [
+    0.6,
+    1.4
+   ],
+   "moda": 1.0
+  }
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-FUN": "accoppiata: orto → vimini, pascolo → staccionata o siepe, difesa → palizzata",
+  "V-DIS": "accoppiata: pietra dove ce n'è, siepe in pianura",
+  "V-STA": "indipendente"
+ }
+}

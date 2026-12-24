@@ -1,0 +1,28 @@
+{
+ "formato": "materiale/1",
+ "id": "ardesia.grigio-blu",
+ "gruppo": "materiale",
+ "famiglia": "ardesia",
+ "titolo": "Ardesia grigio-blu",
+ "peso": 1.0,
+ "descrizione": "lastrine scure e lucide da bagnate",
+ "tinte": [
+  [
+   0.3,
+   0.32,
+   0.36
+  ],
+  [
+   0.26,
+   0.28,
+   0.31
+  ],
+  [
+   0.35,
+   0.36,
+   0.4
+  ]
+ ],
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico"
+}

@@ -1,0 +1,25 @@
+{
+ "formato": "scheda/1",
+ "id": "ponte.di-legno",
+ "gruppo": "ponte",
+ "titolo": "Ponte di legno su pali",
+ "peso": 0.2,
+ "descrizione": "impalcato di assi su travi e pali nell'acqua",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "ponte"
+ ],
+ "lusso": 0.25,
+ "parti": {
+  "aggiungi": [
+   "pile",
+   "parapetti"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (importanza della strada)",
+  "V-DIS": "accoppiata: legno dove c'è bosco",
+  "V-STA": "indipendente: assi mancanti, parapetti crollati"
+ }
+}

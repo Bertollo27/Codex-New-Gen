@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "chiusura.grata",
+ "gruppo": "chiusura",
+ "titolo": "Grata",
+ "peso": 0.2,
+ "descrizione": "grata di legno o inferriata",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "finestra"
+ ],
+ "lusso": 0.4,
+ "parti": {
+  "aggiungi": [
+   "inferriata"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata",
+  "V-EPO": "vincola: vetri rari prima del tardo medioevo",
+  "V-ABB": "accoppiata: abbandono → scuri staccati o mancanti"
+ }
+}

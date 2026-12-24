@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "mattone.rosso",
+ "gruppo": "materiale",
+ "famiglia": "mattone",
+ "titolo": "Mattone rosso",
+ "peso": 0.5,
+ "descrizione": "cotto rosso, un mattone diverso dall'altro (cottura a mano)",
+ "tinte": [
+  [
+   0.55,
+   0.25,
+   0.17
+  ],
+  [
+   0.6,
+   0.3,
+   0.2
+  ],
+  [
+   0.48,
+   0.22,
+   0.15
+  ],
+  [
+   0.66,
+   0.36,
+   0.24
+  ]
+ ],
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "variazione_per_pezzo": 0.12
+}

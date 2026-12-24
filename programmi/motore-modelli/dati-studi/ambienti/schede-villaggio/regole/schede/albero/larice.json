@@ -1,0 +1,28 @@
+{
+ "formato": "scheda/1",
+ "id": "albero.larice",
+ "gruppo": "albero",
+ "titolo": "Larice (conifera)",
+ "peso": 0.2,
+ "descrizione": "cono rado, aghi che d'autunno ingialliscono e cadono",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "albero"
+ ],
+ "campi": {
+  "chioma_larga_su_alto": {
+   "campo": [
+    0.25,
+    0.4
+   ],
+   "moda": 0.32
+  }
+ },
+ "scale": {
+  "V-REG": "accoppiata: conifere in montagna e al nord",
+  "V-CLI": "accoppiata",
+  "V-STG": "indipendente: foglie, colori, rami nudi, neve (le conifere restano verdi, il larice no)",
+  "V-ETA": "indipendente: giovane → piede piccolo, vecchio → contrafforti e cavità"
+ }
+}

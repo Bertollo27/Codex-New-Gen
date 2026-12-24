@@ -1,0 +1,42 @@
+{
+ "formato": "scheda/1",
+ "id": "finestra.bifora",
+ "gruppo": "finestra",
+ "titolo": "Bifora",
+ "peso": 0.2,
+ "descrizione": "due archetti su una colonnina; piani alti di case ricche e chiese",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "finestra"
+ ],
+ "lusso": 0.7,
+ "campi": {
+  "largo": {
+   "campo": [
+    0.8,
+    1.4
+   ],
+   "moda": 1.0
+  },
+  "alto": {
+   "campo": [
+    1.2,
+    2.0
+   ],
+   "moda": 1.5
+  }
+ },
+ "parti": {
+  "aggiungi": [
+   "colonnina (bifora)",
+   "cornice in pietra",
+   "davanzale"
+  ]
+ },
+ "scale": {
+  "V-LUS": "accoppiata (campo lusso)",
+  "V-FUN": "accoppiata: stalla → porta divisa, fienile → carraia",
+  "V-EPO": "vincola: finestra a croce e vetri solo tardo medioevo"
+ }
+}

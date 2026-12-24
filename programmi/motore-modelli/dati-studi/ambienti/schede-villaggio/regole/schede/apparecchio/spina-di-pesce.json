@@ -1,0 +1,24 @@
+{
+ "formato": "scheda/1",
+ "id": "apparecchio.spina-di-pesce",
+ "gruppo": "apparecchio",
+ "titolo": "A spina di pesce",
+ "peso": 0.1,
+ "descrizione": "file di pietre piatte o mattoni inclinati a 45°, alterni (opus spicatum); muri antichi e alto medioevo",
+ "fonte": "canonico: forma nota di mestiere, approssimata (Nico 24/12: disegni e forme canoniche ammessi)",
+ "origine": "canonico",
+ "si_applica": [
+  "parete",
+  "muro-recinto"
+ ],
+ "quando": {
+  "muro": [
+   "muro.mattoni",
+   "muro.non-a-corsi"
+  ]
+ },
+ "scale": {
+  "V-EPO": "accoppiata: spina di pesce più antica, gotico nel basso medioevo",
+  "V-FAT": "accoppiata: fattura bassa → irregolare"
+ }
+}
