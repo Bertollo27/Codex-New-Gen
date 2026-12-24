@@ -1,0 +1,17 @@
+{
+ "formato": "scheda/1",
+ "id": "sopra.panni_piegati",
+ "gruppo": "sopra",
+ "titolo": "panni piegati",
+ "descrizione": "ci sta sopra solo un coperchio piano (coerenza coperchio_e_seduta della scheda, estesa a panni e oggetti)",
+ "quando": {
+  "coperchio": [
+   "coperchio.piatto",
+   "coperchio.ribalta_davanti"
+  ]
+ },
+ "fonte": "scheda delle variabili (coerenza coperchio_e_seduta)",
+ "si_applica": [
+  "cassa"
+ ]
+}

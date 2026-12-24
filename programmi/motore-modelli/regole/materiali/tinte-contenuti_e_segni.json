@@ -185,6 +185,76 @@
    0.45,
    0.25,
    0.2
+  ],
+  "zuppa": [
+   0.6,
+   0.42,
+   0.2
+  ],
+  "porridge": [
+   0.8,
+   0.7,
+   0.5
+  ],
+  "pane": [
+   0.7,
+   0.46,
+   0.2
+  ],
+  "crosta": [
+   0.48,
+   0.28,
+   0.1
+  ],
+  "mela": [
+   0.62,
+   0.16,
+   0.08
+  ],
+  "mela_gialla": [
+   0.72,
+   0.62,
+   0.2
+  ],
+  "pera": [
+   0.56,
+   0.6,
+   0.2
+  ],
+  "fiore_giallo": [
+   0.9,
+   0.72,
+   0.12
+  ],
+  "fiore_bianco": [
+   0.9,
+   0.88,
+   0.82
+  ],
+  "fiore_viola": [
+   0.42,
+   0.22,
+   0.5
+  ],
+  "stelo": [
+   0.22,
+   0.36,
+   0.12
+  ],
+  "cenere": [
+   0.42,
+   0.4,
+   0.38
+  ],
+  "brace": [
+   0.9,
+   0.3,
+   0.05
+  ],
+  "piombo": [
+   0.36,
+   0.36,
+   0.38
   ]
  },
  "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi"

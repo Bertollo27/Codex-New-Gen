@@ -26,10 +26,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "cassa_scavata_nel_tronco",
@@ -52,9 +54,11 @@
         "primo_rinascimento": 2
        }
       },
-      "stimati": [
-       "V-EPO:alto_medioevo"
-      ]
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
+      }
      },
      {
       "id": "cassone_ferrato",
@@ -222,10 +226,12 @@
         "re": 5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "a_terra",
@@ -249,10 +255,12 @@
         "re": 0.5
        }
       },
-      "stimati": [
-       "V-LUS:misero",
-       "V-LUS:re"
-      ]
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
      },
      {
       "id": "cerniere_e_serratura",
@@ -526,5 +534,5 @@
    "fonte": "canonico"
   }
  ],
- "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima)"
+ "nota_sposta": "estremi delle scale ordinali sempre presenti; quelli senza fonte ripetono il gradino più vicino dallo stesso lato o, se manca, l'inverso del lato opposto (stima; elencati in «stimati» per scala)"
 }

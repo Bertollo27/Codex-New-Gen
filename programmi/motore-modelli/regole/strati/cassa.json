@@ -1,0 +1,72 @@
+[
+ {
+  "famiglia": "cassa_a_tavole",
+  "coperchio": "piatto",
+  "ferramenta": "nessuna_perni_di_legno",
+  "sopra": "cuscino_seduta",
+  "posizione": "ai_piedi_del_letto"
+ },
+ {
+  "famiglia": "cassa_a_tavole",
+  "coperchio": "a_schiena_d_asino",
+  "ferramenta": "cerniere_e_serratura",
+  "sopra": "coperta_di_cuoio",
+  "posizione": "contro_il_muro"
+ },
+ {
+  "famiglia": "cassone_a_telaio_pannellato",
+  "coperchio": "piatto",
+  "ferramenta": "cerniere_e_serratura",
+  "sopra": "panni_piegati",
+  "posizione": "ai_piedi_del_letto"
+ },
+ {
+  "famiglia": "cassone_ferrato",
+  "coperchio": "curvo",
+  "ferramenta": "fasce_di_ferro_fitte",
+  "sopra": "niente",
+  "posizione": "sacrestia_o_tesoro"
+ },
+ {
+  "famiglia": "baule_da_viaggio_coperchio_curvo",
+  "coperchio": "curvo",
+  "ferramenta": "cerniere_e_serratura",
+  "sopra": "niente",
+  "posizione": "carro"
+ },
+ {
+  "famiglia": "madia_per_il_pane",
+  "coperchio": "ribalta_davanti",
+  "ferramenta": "nessuna_perni_di_legno",
+  "sopra": "panni_piegati",
+  "posizione": "bottega"
+ },
+ {
+  "famiglia": "cassone_nuziale_a_sarcofago",
+  "coperchio": "a_sarcofago",
+  "ferramenta": "cerniere_e_serratura",
+  "sopra": "niente",
+  "posizione": "ai_piedi_del_letto"
+ },
+ {
+  "famiglia": "cofanetto",
+  "coperchio": "piatto",
+  "ferramenta": "tre_serrature",
+  "sopra": "candela_o_oggetti",
+  "posizione": "sacrestia_o_tesoro"
+ },
+ {
+  "famiglia": "cassa_a_tavole",
+  "coperchio": "piatto",
+  "ferramenta": "fasce_di_ferro_fitte",
+  "sopra": "candela_o_oggetti",
+  "posizione": "contro_il_muro"
+ },
+ {
+  "famiglia": "cassa_scavata_nel_tronco",
+  "coperchio": "curvo",
+  "ferramenta": "cerniere_e_serratura",
+  "sopra": "niente",
+  "posizione": "carro"
+ }
+]
