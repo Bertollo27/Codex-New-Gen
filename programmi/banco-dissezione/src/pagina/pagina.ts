@@ -286,7 +286,7 @@ async function apriFase (f: Fase) {
   stratiModello.attivo = f === 'strati'; pelle.attivo = f === 'strati'
   pannello.attivo = f === 'punti'; vista.scheletroVisibile = f === 'punti'; bambola.visibile = f === 'punti'; spezzato.visibile = f === 'punti'
   mostraPuntoInCorso()
-  if (f === 'colore') { pannello.scegli(null); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
+  if (f === 'colore') { pannello.scegli(null); await colore.pronteRegole(); await conAttesa('Leggo i colori del modello…', () => colore.entra()) } else { colore.esci(); pannello.scegli(null) }
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('#fasi [data-fase]')) b.addEventListener('click', () => void apriFase(b.dataset.fase as Fase))
 
@@ -343,7 +343,7 @@ async function rileggiColore (c: StatoCatena[]) {
       }
     }
   }
-  if (fase === 'colore') await conAttesa('Leggo i colori del modello…', () => colore.entra())
+  if (fase === 'colore') { await colore.pronteRegole(); await conAttesa('Leggo i colori del modello…', () => colore.entra()) }
 }
 
 /**
