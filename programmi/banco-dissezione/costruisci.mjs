@@ -19,6 +19,7 @@ await build({ ...browser, entryPoints: ['src/pagina/pagina.ts'], outfile: 'dist/
 await build({ ...browser, entryPoints: ['src/officina/officina.ts'], outfile: 'dist/officina/officina.js' })
 for (const f of ['index.html', 'stile.css']) cpSync(`src/pagina/${f}`, `dist/pagina/${f}`)
 cpSync('src/officina/index.html', 'dist/officina/index.html')
+cpSync('regole', 'dist/pagina/regole', { recursive: true })   // le regole regolabili (micropezzi…)
 cpSync('corpi', 'dist/pagina/corpi', { recursive: true, filter: (f) => !/\.(py|md)$/.test(f) })   // la pelle anatomica (CC0)
 for (const f of ['vision_wasm_internal.js', 'vision_wasm_internal.wasm']) cpSync(`node_modules/@mediapipe/tasks-vision/wasm/${f}`, `dist/officina/wasm/${f}`)
 for (const { nome } of JSON.parse(readFileSync('risorse.json', 'utf8')).file) {

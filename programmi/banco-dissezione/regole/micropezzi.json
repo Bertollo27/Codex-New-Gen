@@ -1,0 +1,4 @@
+{
+  "_nota": "MICROPEZZI (Nico 24/12): un'isola di un pezzo più piccola di «lato» passa da sola al pezzo vicino con cui condivide più lato. «lato» = lato equivalente dell'isola (radice dell'area) in frazione dell'altezza del modello: 0.0025 = mezzo centimetro su un modello alto 1,9 m. 0 = spento. Si può cambiare per un PC nel Banco con localStorage «banco.micropezzi» ({\"lato\": ...}). I pezzi confermati, raggruppati o ritoccati a mano non si toccano; le isole staccate da tutti restano; si annulla con ↶ Annulla.",
+  "lato": 0.0025
+}

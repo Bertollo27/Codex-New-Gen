@@ -61,3 +61,16 @@ rifinitura hanno la zona del corpo del pezzo da cui prendono i triangoli.
 Una barra sottile sul lato destro della vista, in tutte le fasi (Pezzi compresi), dalla base comune
 (`comune/src/pagina/zoom.ts`, vale per tutti i banchi). Va insieme alla rotella e a ogni spostamento della camera.
 Prove: `../comune/test/zoom.test.ts`, `prove/zoom-finestra.cjs`.
+
+## Micropezzi 0.20.0 (Nico 24/12: «una dimensione minima sotto la quale il micropezzo va in automatico nel gruppo più prevalente che lo circonda»)
+
+- Entrando in «2 · Zone e pezzi», le isole dei pezzi della scansione più piccole della soglia passano al pezzo vicino con
+  cui condividono più lato (`src/colore/micropezzi.ts`). Lo fa una volta per modello e per soglia (segno
+  `micropezzi:<lato>` fra le applicate), e si annulla con «↶ Annulla».
+- Soglia in `regole/micropezzi.json` («lato», in frazione dell'altezza del modello; 0 = spento), ritoccabile per un PC
+  con localStorage `banco.micropezzi`.
+- Si toccano solo i pezzi intatti della scansione (`pezzoIntatto`): confermati, raggruppati o ritoccati restano
+  identici. Le isole staccate da tutti restano.
+- La regola sta solo nel Banco: col thread del riconoscitore è deciso che il riconoscitore dà la proposta grezza.
+- Studio sui 34 modelli (pc2, 24/12, `src/strumenti/micropezzi.ts`): a 0,5 cm si uniscono dall'1 al 4% dei
+  triangoli, e le righe lunghe del riconoscitore restano. Prova `prove/micropezzi-finestra.cjs`.

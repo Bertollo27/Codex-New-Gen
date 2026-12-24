@@ -14,6 +14,8 @@ import { conta, facceDa, indiceSpaziale, pennellaVeloce, perColore, puntiDa, tri
 import type { Insieme } from '../colore/forme.ts'
 import { tagliaInScatola } from '../colore/solco.ts'
 import { labPerPunto, salda, type Superficie } from '../colore/superficie.ts'
+import { misure, REGOLE_MICROPEZZI, unisciMicropezzi, viciniPerLato, type RegoleMicropezzi } from '../colore/micropezzi.ts'
+import { pezzoIntatto } from '../colore/rifai.ts'
 import type { StatoCatena } from '../forme/fascicolo.ts'
 import type { Risposta } from '../forme/pagina.ts'
 import { coloriAngoli } from './colori.ts'
@@ -356,6 +358,7 @@ export class PannelloColore {
     this.attivo = true; this.strati.acceso = true
     if (this.vista.modoVista === 'argilla') this.vista.vista('texture')
     this.prepara()
+    this.pulisciMicropezzi()
     this.portaAttrezzi()
     this.disegnaZone(); this.disegnaMargini(); this.pannello()
     this.inquadraPezzi()
@@ -667,6 +670,42 @@ export class PannelloColore {
   private get pezziAttivi () { return this.attivo && this.schermataOra === 'pezzi' }
   /** i pezzi della divisione (quelli con una zona del corpo: scansione o rifinitura), dall'alto in basso */
   private pezziVeri (): Zona[] { return this.zone.filter((z) => z.corpo) }
+
+  /** le regole dei micropezzi: il file regole/micropezzi.json, ritoccabile per questo PC (localStorage banco.micropezzi) */
+  private regoleMicro: RegoleMicropezzi = REGOLE_MICROPEZZI
+  private regoleLette = (async () => {
+    try { const r = await (await fetch('regole/micropezzi.json')).json() as Partial<RegoleMicropezzi>; if (typeof r.lato === 'number') this.regoleMicro = { lato: r.lato } } catch { /* valgono quelle di base */ }
+    try { const r = JSON.parse(localStorage.getItem('banco.micropezzi') ?? 'null') as Partial<RegoleMicropezzi> | null; if (r && typeof r.lato === 'number') this.regoleMicro = { lato: r.lato } } catch { /* idem */ }
+  })()
+
+  /**
+   * MICROPEZZI (Nico 24/12): le schegge dei pezzi della scansione più piccole della soglia passano al pezzo vicino con
+   * cui condividono più lato. Una volta per modello e per soglia (segno «micropezzi:<lato>» fra le applicate: se Nico
+   * annulla, non torna). Solo i pezzi intatti della scansione si toccano: confermati, raggruppati o ritoccati restano.
+   */
+  private pulisciMicropezzi () {
+    const r = this.regoleMicro, s = this.sup, pezzi = this.pezziVeri()
+    if (!(r.lato > 0) || !s || pezzi.length < 2 || this.applicate.has(`micropezzi:${r.lato}`)) return
+    const nt = s.nt, pz = new Int32Array(nt).fill(-1)
+    pezzi.forEach((z, i) => { for (let t = 0; t < nt; t++) if (z.f[t]) pz[t] = i })
+    const z0 = { formato: 'zone-colore/1' as const, triangoli: nt, zone: [], confermate: [...this.confermate], insiemi: this.insiemiVivi() }
+    const bloccati = new Set(pezzi.flatMap((z, i) => pezzoIntatto(z, z0) ? [] : [i]))
+    const { area, altezza } = misure(this.vista.triangoli)
+    const e = unisciMicropezzi(pz, viciniPerLato(s), area, altezza, bloccati, r)
+    this.applicate.add(`micropezzi:${r.lato}`)
+    if (!e.triangoliSpostati) { this.salvaPresto(); return }
+    // si spostano solo i triangoli cambiati (fra pezzi intatti): un pezzo bloccato resta identico
+    const toccati = new Set<number>()
+    for (let t = 0; t < nt; t++) if (e.pezzo[t] !== pz[t]) { pezzi[pz[t]].f[t] = 0; pezzi[e.pezzo[t]].f[t] = 1; toccati.add(pz[t]); toccati.add(e.pezzo[t]) }
+    const vuoti = new Set<string>()
+    for (const i of toccati) { const z = pezzi[i]; z.n = conta(z.f); z.facce = impacchetta(z.f); if (!z.n) vuoti.add(z.id) }
+    if (vuoti.size) this.zone = this.zone.filter((z) => !vuoti.has(z.id))
+    this.cambiaZone()
+    this.avvisa(`Micropezzi: ${e.isoleUnite.toLocaleString('it')} schegge sotto ${(r.lato * altezza * 100).toLocaleString('it', { maximumFractionDigits: 1 })} cm unite al pezzo vicino${vuoti.size ? `, ${vuoti.size} pezzi minuscoli spariti` : ''}. «↶ Annulla» per tornare indietro.`, true)
+  }
+
+  /** Le regole dei micropezzi sono lette (prima di entrare nella fase la prima volta). */
+  pronteRegole () { return this.regoleLette }
 
   /** Pezzi ⇄ Strumenti: la stessa fase, due modi di guardarla; i dati sono gli stessi. */
   cambiaSchermata (s: Schermata) {
