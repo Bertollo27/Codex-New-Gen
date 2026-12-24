@@ -100,6 +100,30 @@ export function scheletroDaFoto (f: FotoModello, modello: string): ScheletroFoto
     punti.cima = { xyz: arrotonda([m[0] + a[0] / l * dist, m[1] + a[1] / l * dist, m[2] + a[2] / l * dist]), viste: oS.viste, scarto_cm: Math.max(oS.scarto_cm, oD.scarto_cm), stimato: 'dalle orecchie' }
   }
   delete punti.orecchio_S; delete punti.orecchio_D
-  const angoli = f.viste.map((v) => v.angolo)
-  return { modello, base: f.base, metodo: `foto da ${f.viste.length} angoli (${Math.min(...angoli)}..${Math.max(...angoli)}°, davanti a ${f.base}°) + ${f.riconoscitore} + incrocio dei raggi fra -${REGOLE.angoloMax}° e ${REGOLE.angoloMax}° con visibilità ≥ ${REGOLE.visibilitaMin}`, punti }
+  const angoli = f.viste.map((v) => v.angolo), o = orientaDaiPiedi(punti, f.base)
+  const nota = o.base !== f.base ? ` · davanti corretto dai piedi: ${o.base}° (il viso aveva scelto ${f.base}°)` : ''
+  return { modello, base: o.base, metodo: `foto da ${f.viste.length} angoli (${Math.min(...angoli)}..${Math.max(...angoli)}°, davanti a ${f.base}°) + ${f.riconoscitore} + incrocio dei raggi fra -${REGOLE.angoloMax}° e ${REGOLE.angoloMax}° con visibilità ≥ ${REGOLE.visibilitaMin}${nota}${o.scambiati ? ' · destra e sinistra girate sulla sinistra del modello (dai piedi)' : ''}`, punti: o.punti }
+}
+
+/**
+ * DA CHE PARTE GUARDA IL MODELLO, dai piedi (Nico 24/12: Vulkaros col viso coperto dall'elmo era stato preso dalla
+ * schiena). Le punte dei piedi vanno avanti rispetto alle caviglie: se puntano lontano dalla camera del «davanti», il
+ * davanti è dietro (base + 180). Con l'avanti dei piedi, la sinistra del modello è su × avanti: se i punti «_S» stanno
+ * dall'altra parte, i nomi destra/sinistra si scambiano (sinistro = del modello, mai di chi guarda). Senza piedi chiari
+ * non cambia niente.
+ */
+export function orientaDaiPiedi<P extends { xyz: V }> (punti: Record<string, P>, base: number): { punti: Record<string, P>; base: number; scambiati: boolean } {
+  const avanti: V = [0, 0, 0]
+  for (const l of ['_S', '_D']) { const p = punti['punta' + l], c = punti['caviglia' + l]; if (p && c) { avanti[0] += p.xyz[0] - c.xyz[0]; avanti[2] += p.xyz[2] - c.xyz[2] } }
+  const la = Math.hypot(avanti[0], avanti[2])
+  if (la < 0.02) return { punti, base, scambiati: false }
+  const r = base * Math.PI / 180, versoCamera = Math.sin(r) * avanti[0] / la + Math.cos(r) * avanti[2] / la
+  const nuovaBase = versoCamera < -0.5 ? (base + 180) % 360 : base
+  const sinistra: V = [avanti[2] / la, 0, -avanti[0] / la] // su × avanti, con su = (0, 1, 0)
+  let voto = 0
+  for (const k of ['spalla', 'anca', 'ginocchio', 'caviglia']) { const s = punti[k + '_S'], d = punti[k + '_D']; if (s && d) voto += Math.sign((s.xyz[0] - d.xyz[0]) * sinistra[0] + (s.xyz[2] - d.xyz[2]) * sinistra[2]) }
+  if (voto >= 0) return { punti, base: nuovaBase, scambiati: false }
+  const girati: Record<string, P> = {}
+  for (const [k, v] of Object.entries(punti)) girati[k.endsWith('_S') ? k.slice(0, -2) + '_D' : k.endsWith('_D') ? k.slice(0, -2) + '_S' : k] = v
+  return { punti: girati, base: nuovaBase, scambiati: true }
 }
