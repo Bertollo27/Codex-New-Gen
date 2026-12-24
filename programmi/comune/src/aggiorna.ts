@@ -264,6 +264,21 @@ export const nomeFileImpostazioni = FILE
 export interface PezziElectron {
   app: { getVersion (): string; getPath (n: 'userData'): string; isPackaged: boolean; requestSingleInstanceLock (): boolean; quit (): void }
   BrowserWindow: new (o: Record<string, unknown>) => { loadURL (u: string): Promise<void>; webContents: { executeJavaScript (c: string): Promise<unknown> }; destroy (): void; isDestroyed (): boolean }
+  /** facoltativo: per l'avviso «versione pronta» nelle pagine aperte */
+  webContents?: { getAllWebContents (): { getURL (): string; executeJavaScript (c: string): Promise<unknown>; isDestroyed (): boolean }[] }
+}
+
+/**
+ * L'AVVISO DELLA VERSIONE PRONTA (Nico 24/12 aveva provato una correzione che non aveva ancora): un cartellino discreto in
+ * basso a destra di ogni pagina del programma, che si chiude con un clic. Solo stili scritti da codice (la regola
+ * style-src 'self' delle pagine non li blocca).
+ */
+export function codiceAvvisoPronta (versione: string, nome: string): string {
+  const testo = JSON.stringify(`⬆ ${nome} ${versione} è pronto: si mette quando chiudi il programma`)
+  return `(() => { if (document.getElementById('versionePronta')) return
+  const d = document.createElement('div'); d.id = 'versionePronta'; d.textContent = ${testo}; d.title = 'Clic per nascondere'
+  Object.assign(d.style, { position: 'fixed', right: '12px', bottom: '12px', zIndex: '9999', background: 'rgba(29,32,39,.94)', color: '#e9ecf2', border: '1px solid #d6a64a', borderRadius: '8px', padding: '6px 10px', font: '13px system-ui, sans-serif', cursor: 'pointer', opacity: '.9' })
+  d.addEventListener('click', () => d.remove()); document.body.append(d) })()`
 }
 
 /** Quanto aspetta dopo l'apertura prima di guardare (il programma intanto finisce di caricare i modelli). */
@@ -279,7 +294,11 @@ export async function avvioConAggiornamento (e: PezziElectron, nome: string, _co
   if (process.argv.includes('--senza-aggiornare') || !e.app.requestSingleInstanceLock()) return false
   const t = setTimeout(() => {
     void preparaInSottofondo({ versione: e.app.getVersion(), impostazioni: e.app.getPath('userData'), eseguibile: process.execPath, installato: e.app.isPackaged, avvisa: (x) => console.log(`[aggiornamento] ${nome}: ${x}`) })
-      .then((esito) => console.log(`[aggiornamento] ${esito.stato === 'pronto' ? `${esito.da} → ${esito.a} alla chiusura (${esito.modo})` : esito.nota}`), () => {})
+      .then((esito) => {
+        console.log(`[aggiornamento] ${esito.stato === 'pronto' ? `${esito.da} → ${esito.a} alla chiusura (${esito.modo})` : esito.nota}`)
+        if (esito.stato !== 'pronto' || !e.webContents) return
+        for (const w of e.webContents.getAllWebContents()) if (!w.isDestroyed() && /\/pagina\//.test(w.getURL())) void w.executeJavaScript(codiceAvvisoPronta(esito.a, nome)).catch(() => {})
+      }, () => {})
   }, ATTESA_SOTTOFONDO_MS)
   t.unref?.()
   return false

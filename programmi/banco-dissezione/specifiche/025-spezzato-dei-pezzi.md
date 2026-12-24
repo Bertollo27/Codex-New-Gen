@@ -74,3 +74,14 @@ Prove: `../comune/test/zoom.test.ts`, `prove/zoom-finestra.cjs`.
 - La regola sta solo nel Banco: col thread del riconoscitore è deciso che il riconoscitore dà la proposta grezza.
 - Studio sui 34 modelli (pc2, 24/12, `src/strumenti/micropezzi.ts`): a 0,5 cm si uniscono dall'1 al 4% dei
   triangoli, e le righe lunghe del riconoscitore restano. Prova `prove/micropezzi-finestra.cjs`.
+
+## 0.20.1 (Nico 24/12 17:19)
+
+- La riga «non si attiva»: sul portatile girava ancora la 0.19.0 (la correzione è nella 0.19.1). Riprovata sulla 0.20.0
+  nei Pezzi, in un gruppo aperto, dopo il pennello e negli Strumenti (`prove/pezzi-tratto-finestra.cjs`). Un clic con
+  un attrezzo su un pezzo staccato ora dice di accenderlo (prima non succedeva niente).
+- La rotella va a passo fisso, sempre quello più veloce: prima sulla vista andava lo zoom dell'orbita (5% a scatto,
+  più piano), sulla barra il passo della barra (circa 19%). Ora tutte e due usano il passo della barra
+  (`passoRotella` in comune), che non accelera se giri in fretta.
+- Quando la versione nuova è pronta, ogni pagina mostra in basso a destra «⬆ … pronto: si mette quando chiudi il
+  programma» (comune `codiceAvvisoPronta`), così non si prova una correzione che non c'è ancora.

@@ -202,4 +202,5 @@ void rileggi()
 muoviConWasd({ chiave: 'movimenti', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update() })
 // zoom a barra sul lato destro della vista, insieme alla rotella (base comune, Nico 24/12)
 barraZoom({ contenitore: main, chiave: 'movimenti', camera: cam.position, guardato: ctr.target, aggiorna: () => ctr.update(),
-  grandezza: () => { const b = scatola(tavolo, true); if (b.isEmpty()) return 1.8; const s = b.getSize(new THREE.Vector3()); return Math.max(s.x, s.y, s.z) }, ascolta: aOgniFotogramma })
+  grandezza: () => { const b = scatola(tavolo, true); if (b.isEmpty()) return 1.8; const s = b.getSize(new THREE.Vector3()); return Math.max(s.x, s.y, s.z) }, ascolta: aOgniFotogramma, rotella: rend.domElement })
+ctr.enableZoom = false   // la rotella la fa la barra, a passo fisso

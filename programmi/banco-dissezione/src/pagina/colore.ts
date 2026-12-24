@@ -208,7 +208,10 @@ export class PannelloColore {
       // «🧩 Componi» degli Strumenti: il clic accende i pezzi (nei Pezzi si accende con 👆 Scegli: colore, riga e margini restano attrezzi)
       if (this.attivo && giu && this.accesi && !this.pezziAttivi && aClic() && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) <= 4) { giu = null; const c = vista.colpo(e); if (c) this.accendi(c.tri); return }
       if (!this.attivo || !giu || !aClic() || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 4) { giu = null; return }
-      giu = null; const c = vista.colpo(e); if (!c || !this.sup || !this.L) return
+      giu = null; const c = vista.colpo(e)
+      // nei Pezzi gli attrezzi lavorano sul modello al centro: un clic su un pezzo staccato lo dice (prima non succedeva niente)
+      if (!c && this.pezziAttivi && this.esploso.sotto(vista.raggio(e))) { this.avvisa('Gli attrezzi lavorano sul modello al centro: accendi il pezzo con 👆 Scegli, torna al suo posto e lì lo rifinisci.', true); return }
+      if (!c || !this.sup || !this.L) return
       if (this.intercetta?.(c.tri)) return
       const v = this.sup.sald[c.tri * 3]; this.seme = [this.L[v * 3], this.L[v * 3 + 1], this.L[v * 3 + 2]]; this.origine = { modo: this.strumento, v }; this.ricalcola(0)
     })

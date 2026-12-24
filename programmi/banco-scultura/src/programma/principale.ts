@@ -1,6 +1,6 @@
 // IL PROGRAMMA (processo principale di Electron): apre la finestra, tiene l'archivio delle sculture e risponde alla
 // pagina solo con le azioni per nome. I file (ricette, esempio) li legge lui: la pagina non tocca mai il disco.
-import { app, BrowserWindow, WebContentsView, dialog, ipcMain } from 'electron'
+import { app, BrowserWindow, webContents, WebContentsView, dialog, ipcMain } from 'electron'
 import { Schede } from '../../../comune/src/schede.ts'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -99,7 +99,7 @@ function finestra (tavolo: string, nome?: string): Promise<Electron.WebContents>
 /** All'avvio si riapre l'ultimo tavolo (o il primo, nuovo); la porta di Claude si apre insieme. */
 // all'apertura dall'icona: prima l'aggiornamento all'ultima versione (Nico 21/12, base comune), poi le finestre
 app.whenReady().then(async () => {
-  if (await avvioConAggiornamento({ app, BrowserWindow }, 'Banco di scultura', COLORI_BANCHI['banco-scultura'], ICONA)) return
+  if (await avvioConAggiornamento({ app, BrowserWindow, webContents }, 'Banco di scultura', COLORI_BANCHI['banco-scultura'], ICONA)) return
   // avvisi a Claude (base comune): le note del tavolo partono verso la casella con una foto piccola della scheda (entro i 19.000 caratteri della voce); spenti di base,
   // si accendono con «avvisi» e «casella» in impostazioni.json (la chiave sta solo lì)
   const impAvvisi = () => { try { return impostazioniAvvisi(JSON.parse(readFileSync(join(app.getPath('userData'), 'impostazioni.json'), 'utf8'))) } catch { return impostazioniAvvisi(null) } }

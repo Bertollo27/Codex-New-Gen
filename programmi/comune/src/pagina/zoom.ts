@@ -41,6 +41,15 @@ export function portaADistanza (camera: Punto3, guardato: Punto3, d: number) {
   camera.x = guardato.x + dx * k; camera.y = guardato.y + dy * k; camera.z = guardato.z + dz * k
 }
 
+/** IL PASSO DELLA ROTELLA (frazione della barra): uno scatto della rotella = sempre lo stesso passo, che il mouse giri
+ *  piano o in fretta; un touchpad (tanti movimenti piccoli) va in proporzione, mai oltre lo scatto pieno. */
+export const PASSO_ROTELLA = 0.04
+export function passoRotella (deltaY: number, deltaMode = 0): number {
+  if (!deltaY) return 0
+  const scatto = deltaMode === 0 ? 100 : deltaMode === 1 ? 3 : 1   // pixel, righe, pagine
+  return -Math.sign(deltaY) * PASSO_ROTELLA * Math.min(1, Math.abs(deltaY) / scatto)
+}
+
 let stileMesso = false
 function mettiStile () {
   if (stileMesso || typeof document === 'undefined') return
@@ -65,7 +74,7 @@ function mettiStile () {
  * barra segue anche gli spostamenti fatti dal programma, come l'inquadratura; basta l'evento 'change' dell'orbita).
  * Restituisce `segui()`, da chiamare quando cambia il modello.
  */
-export function barraZoom (o: { contenitore: HTMLElement; chiave: string; camera: Punto3; guardato: Punto3; aggiorna: () => void; grandezza: () => number; ascolta: (f: () => void) => void }) {
+export function barraZoom (o: { contenitore: HTMLElement; chiave: string; camera: Punto3; guardato: Punto3; aggiorna: () => void; grandezza: () => number; ascolta: (f: () => void) => void; rotella?: HTMLElement }) {
   mettiStile()
   const barra = document.createElement('div'); barra.className = 'barra-zoom'
   barra.title = 'Zoom: in alto vicino, in basso lontano (va insieme alla rotella)'
@@ -93,7 +102,10 @@ export function barraZoom (o: { contenitore: HTMLElement; chiave: string; camera
   const passo = (s: number) => vai(barraDaDistanza(dist(), g(), regoleZoom(o.chiave)) + s)
   piu.addEventListener('click', () => passo(0.08)); meno.addEventListener('click', () => passo(-0.08))
   // la rotella sopra la barra fa lo zoom come sul modello
-  barra.addEventListener('wheel', (e) => { e.preventDefault(); passo(e.deltaY < 0 ? 0.04 : -0.04) }, { passive: false })
+  barra.addEventListener('wheel', (e) => { e.preventDefault(); passo(passoRotella(e.deltaY, e.deltaMode)) }, { passive: false })
+  // LA ROTELLA SULLA VISTA (Nico 24/12: «lo zoom con la rotella diventa più o meno veloce, lo vorrei sempre alla velocità
+  // massima»): con `rotella` la vista usa lo stesso passo fisso della barra; chi chiama spegne lo zoom dell'orbita
+  o.rotella?.addEventListener('wheel', (e) => { if (e.ctrlKey || e.altKey || e.metaKey) return; e.preventDefault(); passo(passoRotella(e.deltaY, e.deltaMode)) }, { passive: false })
   o.ascolta(segui); segui()
   return { segui }
 }
