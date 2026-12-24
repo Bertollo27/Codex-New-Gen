@@ -1,0 +1,393 @@
+{
+ "formato": "regole-analisi/1",
+ "estensione": "rete-regole/1",
+ "oggetto": "E2231 muro (separa)",
+ "data": "2026-12-24",
+ "versione_criteri": "E2231-paramento-v1 + E2231-profilo-v1",
+ "regole": [
+  {
+   "id": "E2231-R01",
+   "nodo": "E2231.struttura",
+   "titolo": "Corsi regolari o no",
+   "tipo": "scelta_struttura",
+   "testo": "Regolarità dei corsi (autocorrelazione dei giunti per riga): a corsi 0,18-0,77 (media 0,41), non a corsi 0,07-0,13 (media 0,10). Soglia 0,122. Prova cieca su be2a434b: classe giusta.",
+   "opzioni": [
+    {
+     "valore": "a corsi (mattoni, conci squadrati)",
+     "conteggio": 6,
+     "esempi": [
+      "51f57849",
+      "98ad22ad",
+      "ef71cbfe",
+      "83a87756",
+      "820e9985",
+      "e18f8c28"
+     ]
+    },
+    {
+     "valore": "non a corsi (pietra a secco, poligonale)",
+     "conteggio": 7,
+     "esempi": [
+      "594513b1",
+      "5bf7624e",
+      "20bb5342",
+      "498d632b",
+      "ed3af535",
+      "901141a5",
+      "744098ec"
+     ]
+    }
+   ],
+   "stato": "provvisorio validabile",
+   "parametro": "corsi",
+   "origine": "reale",
+   "sotto_fonte": "scansione",
+   "stato_validazione": "holdout_cieco",
+   "versione_criteri": "E2231-paramento-v1 + E2231-profilo-v1",
+   "dipende_da": [],
+   "contraddice": [],
+   "maglia": "E2231",
+   "soglia": 0.122,
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": false,
+    "nota": "0 spento, 1 come misurato, fino a 2 accentuato; sui limiti dice quanto il cursore resta trattenuto nel campo reale"
+   }
+  },
+  {
+   "id": "E2231-R02",
+   "nodo": "E2231.superficie",
+   "titolo": "Profondità del giunto",
+   "tipo": "parametro_continuo",
+   "testo": "Profondità del giunto in unità dell'altezza del concio: a corsi 0.046, non a corsi 0.113. Prova cieca su be2a434b fallita (vero 0.167): i mattoni con giunto profondo escono dal campo, forse serve un legame col tipo di malta (stilata o arretrata).",
+   "unita": "h concio",
+   "varianti": [
+    {
+     "quando": {
+      "corsi": "a corsi"
+     },
+     "media": 0.046,
+     "dispersione": 0.037,
+     "min": 0.018,
+     "max": 0.119,
+     "esempi": [
+      "51f57849",
+      "98ad22ad",
+      "ef71cbfe",
+      "83a87756",
+      "820e9985",
+      "e18f8c28"
+     ]
+    },
+    {
+     "quando": {
+      "corsi": "non a corsi"
+     },
+     "media": 0.113,
+     "dispersione": 0.064,
+     "min": 0.044,
+     "max": 0.221,
+     "esempi": [
+      "594513b1",
+      "5bf7624e",
+      "20bb5342",
+      "498d632b",
+      "ed3af535",
+      "901141a5",
+      "744098ec"
+     ]
+    }
+   ],
+   "media": null,
+   "dispersione": null,
+   "min": null,
+   "max": null,
+   "distribuzione": "da misurare",
+   "limiti_stato": "osservati",
+   "stato": "dubbio",
+   "parametro": "profondita_giunto_su_h",
+   "strato": "superficie",
+   "prova_geometrica": true,
+   "origine": "reale",
+   "sotto_fonte": "scansione",
+   "stato_validazione": "copertura",
+   "versione_criteri": "E2231-paramento-v1 + E2231-profilo-v1",
+   "dipende_da": [],
+   "contraddice": [],
+   "maglia": "E2231",
+   "prova_cieca": {
+    "be2a434b": {
+     "vera": 0.167,
+     "zero_comune": 0.082,
+     "zero_struttura": 0.046,
+     "spiegato": -0.42
+    }
+   },
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": false,
+    "nota": "0 spento, 1 come misurato, fino a 2 accentuato; sui limiti dice quanto il cursore resta trattenuto nel campo reale"
+   },
+   "limite_strumento": "LIM-E2231-03"
+  },
+  {
+   "id": "E2231-R03",
+   "nodo": "E2231.superficie",
+   "titolo": "Rilievo dei conci",
+   "tipo": "parametro_continuo",
+   "testo": "Rilievo dei conci in unità dell'altezza del concio: a corsi 0.033, non a corsi 0.056. Prova cieca su be2a434b fallita (vero 0.133): i mattoni con giunto profondo escono dal campo, forse serve un legame col tipo di malta (stilata o arretrata).",
+   "unita": "h concio",
+   "varianti": [
+    {
+     "quando": {
+      "corsi": "a corsi"
+     },
+     "media": 0.033,
+     "dispersione": 0.025,
+     "min": 0.01,
+     "max": 0.077,
+     "esempi": [
+      "51f57849",
+      "98ad22ad",
+      "ef71cbfe",
+      "83a87756",
+      "820e9985",
+      "e18f8c28"
+     ]
+    },
+    {
+     "quando": {
+      "corsi": "non a corsi"
+     },
+     "media": 0.056,
+     "dispersione": 0.034,
+     "min": 0.018,
+     "max": 0.1,
+     "esempi": [
+      "594513b1",
+      "5bf7624e",
+      "20bb5342",
+      "498d632b",
+      "ed3af535",
+      "901141a5",
+      "744098ec"
+     ]
+    }
+   ],
+   "media": null,
+   "dispersione": null,
+   "min": null,
+   "max": null,
+   "distribuzione": "da misurare",
+   "limiti_stato": "osservati",
+   "stato": "dubbio",
+   "parametro": "rilievo_conci_su_h",
+   "strato": "superficie",
+   "prova_geometrica": true,
+   "origine": "reale",
+   "sotto_fonte": "scansione",
+   "stato_validazione": "copertura",
+   "versione_criteri": "E2231-paramento-v1 + E2231-profilo-v1",
+   "dipende_da": [],
+   "contraddice": [],
+   "maglia": "E2231",
+   "prova_cieca": {
+    "be2a434b": {
+     "vera": 0.133,
+     "zero_comune": 0.046,
+     "zero_struttura": 0.033,
+     "spiegato": -0.14
+    }
+   },
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": false,
+    "nota": "0 spento, 1 come misurato, fino a 2 accentuato; sui limiti dice quanto il cursore resta trattenuto nel campo reale"
+   },
+   "limite_strumento": "LIM-E2231-03"
+  },
+  {
+   "id": "E2231-R04",
+   "nodo": "E2231.forma",
+   "titolo": "Sezione del muro a secco",
+   "tipo": "parametro_continuo",
+   "testo": "Base = metà dell altezza, cima = metà della base: ogni faccia rientra di 1/8 dell altezza (scarpa circa 7°).",
+   "parametro": "scarpa_gradi",
+   "unita": "gradi",
+   "media": 7.1,
+   "dispersione": null,
+   "min": null,
+   "max": null,
+   "distribuzione": "regola di mestiere",
+   "limiti_stato": "osservati",
+   "stato": "provvisorio n/5",
+   "se": [
+    [
+     "corsi",
+     "=",
+     "non a corsi"
+    ]
+   ],
+   "fonti": [
+    "https://www.conservationhandbooks.com/dry-stone-walling/variations-in-walling/dimensions/"
+   ],
+   "origine": "reale",
+   "sotto_fonte": "misurato",
+   "stato_validazione": "copertura",
+   "versione_criteri": "fonti scritte 24/12/2026",
+   "confronto_scansioni": {
+    "c364442f": 4.2,
+    "42777f70": 3.0
+   },
+   "dipende_da": [],
+   "contraddice": [],
+   "maglia": "E2231",
+   "prova_cieca": {
+    "d5aabbcd": {
+     "vera": 10.2,
+     "regola": 7.1,
+     "esito": "fuori di 3,1°, entro il campo dei muri di sostegno"
+    },
+    "nota": "46f7d09c 14,4° e 51dd5065 8,7° sono muri di sostegno: proposta di variante V-USO sostegno (9-14°)"
+   },
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": false,
+    "nota": "0 spento, 1 come misurato, fino a 2 accentuato; sui limiti dice quanto il cursore resta trattenuto nel campo reale"
+   },
+   "limite_strumento": "LIM-E2231-05"
+  },
+  {
+   "id": "E2231-R05",
+   "nodo": "E2231.forma",
+   "titolo": "Muro con malta o mattoni quasi a piombo",
+   "tipo": "parametro_continuo",
+   "testo": "Scarpa misurata sui muri di mattoni: da -1,4° a 2,5°.",
+   "parametro": "scarpa_gradi",
+   "unita": "gradi",
+   "media": 0.68,
+   "dispersione": null,
+   "min": -1.38,
+   "max": 2.47,
+   "distribuzione": "normale (n=3)",
+   "limiti_stato": "osservati",
+   "stato": "provvisorio n/5",
+   "se": [
+    [
+     "corsi",
+     "=",
+     "a corsi"
+    ]
+   ],
+   "esempi": [
+    "08c40615",
+    "2fd11d32",
+    "40718ddb"
+   ],
+   "origine": "reale",
+   "sotto_fonte": "scansione",
+   "stato_validazione": "copertura",
+   "versione_criteri": "E2231-paramento-v1 + E2231-profilo-v1",
+   "dipende_da": [],
+   "contraddice": [],
+   "maglia": "E2231",
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": false,
+    "nota": "0 spento, 1 come misurato, fino a 2 accentuato; sui limiti dice quanto il cursore resta trattenuto nel campo reale"
+   }
+  },
+  {
+   "id": "E2231-R06",
+   "nodo": "E2231.suolo",
+   "titolo": "Fondazione e piede",
+   "tipo": "vincolo_duro",
+   "testo": "Fondazione 7,5-30 cm sotto terra; le pietre del piede sporgono 5-10 cm da ogni faccia; pietre passanti a 0,5 e 1 m da terra ogni 90 cm.",
+   "valore": "piede più largo del corpo",
+   "stato": "provvisorio validabile",
+   "fonti": [
+    "https://www.peakdistrict.gov.uk/__data/assets/pdf_file/0017/2159/drystonewalling.pdf",
+    "https://www.northyorkmoors.org.uk/__data/assets/pdf_file/0035/509696/SPECIFICATIONS-Drystone-walling.pdf"
+   ],
+   "origine": "reale",
+   "sotto_fonte": "misurato",
+   "stato_validazione": "copertura",
+   "versione_criteri": "fonti scritte 24/12/2026",
+   "dipende_da": [],
+   "contraddice": [],
+   "maglia": "E2231",
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": true,
+    "nota": "parte bloccato a 1; se il master lo abbassa il modello porta l'avviso «fuori dal reale»"
+   }
+  },
+  {
+   "id": "E2231-R07",
+   "nodo": "E2231.contesto",
+   "titolo": "Cresta e rovina",
+   "tipo": "parametro_continuo",
+   "testo": "Irregolarità della cresta (CV dell altezza lungo il muro): muri integri 0,02-0,05, ruderi e muri a secco crollati 0,15-0,48. Legame con V-ETA (rovinato).",
+   "parametro": "cresta_cv",
+   "unita": "rapporto",
+   "media": null,
+   "dispersione": null,
+   "min": 0.02,
+   "max": 0.48,
+   "distribuzione": "bimodale: integro / rovinato",
+   "limiti_stato": "osservati",
+   "stato": "provvisorio n/5",
+   "dipende_da": [
+    "contesto.eta"
+   ],
+   "origine": "reale",
+   "sotto_fonte": "scansione",
+   "stato_validazione": "copertura",
+   "versione_criteri": "E2231-paramento-v1 + E2231-profilo-v1",
+   "contraddice": [],
+   "maglia": "E2231",
+   "prova_cieca": {
+    "46f7d09c": 0.48,
+    "51dd5065": 0.55,
+    "d5aabbcd": 0.3,
+    "nota": "tutti e tre sopra 0,15: il rovinato si legge, ma sono muri di campagna, non ruderi dichiarati"
+   },
+   "influenza": {
+    "predefinito": 1.0,
+    "campo": [
+     0.0,
+     2.0
+    ],
+    "bloccato": false,
+    "nota": "0 spento, 1 come misurato, fino a 2 accentuato; sui limiti dice quanto il cursore resta trattenuto nel campo reale"
+   }
+  }
+ ],
+ "note_formato": [
+  "campo influenza (regola di Nico 24/12, riferita dal thread del metodo): non è una misura, copertura e prova cieca sempre a 1"
+ ]
+}

@@ -1,6 +1,7 @@
 # Anello «ricetta»: legge cosa fare. Una ricetta è un pezzo con scelte, cursori, stile, contesto e seme (ricetta/1).
 import json, os
-from regole import CARTELLA_REGOLE
+# cartella delle regole calcolata qui (senza importare regole.py, che vuole numpy): così la prova del repository la usa da sola
+CARTELLA_REGOLE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "regole")
 
 def carica(r):
     """Ricetta da dict, da testo json, da percorso o da nome (regole/ricette/<nome>.json)."""
@@ -12,8 +13,8 @@ def carica(r):
         return r
     r = str(r)
     if r.strip().startswith("{"): return carica(json.loads(r))
-    if os.path.exists(r): return json.load(open(r, encoding="utf-8"))
-    return json.load(open(os.path.join(CARTELLA_REGOLE, "ricette", r + ".json"), encoding="utf-8"))
+    if os.path.exists(r): return carica(json.load(open(r, encoding="utf-8")))       # anche un file {"id":…} si compone
+    return carica(json.load(open(os.path.join(CARTELLA_REGOLE, "ricette", r + ".json"), encoding="utf-8")))
 
 def esegui(S):
     r = S.ricetta
