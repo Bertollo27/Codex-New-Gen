@@ -156,6 +156,13 @@ class Prove(unittest.TestCase):
         self.assertFalse(A[1, tipi.index('spallaccio')])
         self.assertTrue(A[2, tipi.index('stivale')])
         self.assertTrue(A[1, tipi.index('mantello')])
+        # lato del MODELLO dal nome del punto (24/12: sx e dx erano scambiate): il braccio dal lato di spalla_S è «sx»
+        pt2 = dict(pt, gomito_S=pt['spalla_S'] + [0.1, 0, -0.3], gomito_D=pt['spalla_D'] + [-0.1, 0, -0.3])
+        C2 = np.array([pt['spalla_S'] + [0.08, 0, -0.15], pt['spalla_D'] + [-0.08, 0, -0.15]])
+        parte2, lato2, T2, _D, _c, _l = scheletro.parti(C2, pt2)
+        nomi = ['testa', 'busto', 'braccio_sx', 'braccio_dx', 'mano_sx', 'mano_dx', 'gambe']
+        z = scheletro.zone_da_parti(parte2, lato2, T2, nomi)
+        self.assertEqual([nomi[i] for i in z], ['braccio_sx', 'braccio_dx'])
 
     @unittest.skipUnless(GPU, 'moderngl senza contesto OpenGL')
     def test_scansione_con_scheletro(self):
@@ -278,6 +285,6 @@ class ZoneFuoriDaiRiquadri(unittest.TestCase):
         z = S.zona_di(F, seg['zone'], seg.get('ordine_proposta', [x['nome'] for x in seg['zone']]))
         nomi = [x['nome'] for x in seg['zone']]
         self.assertTrue((z < len(nomi)).all())
-        self.assertEqual(nomi[z[1]], 'braccio_dx')
-        self.assertEqual(nomi[z[2]], 'braccio_sx')
+        self.assertEqual(nomi[z[1]], 'braccio_sx')
+        self.assertEqual(nomi[z[2]], 'braccio_dx')
         self.assertEqual(nomi[z[3]], 'testa')
