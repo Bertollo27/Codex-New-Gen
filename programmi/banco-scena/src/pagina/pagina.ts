@@ -8,7 +8,7 @@ import { chiama as chiamaComune } from '../../../comune/src/pagina/chiama.ts'
 import { muoviConWasd } from '../../../comune/src/pagina/wasd.ts'
 import { barraZoom } from '../../../comune/src/pagina/zoom.ts'
 import type { Risposta } from '../../../comune/src/risposta.ts'
-import { etichetta, type Cursore, type Pannello } from '../laboratorio/pannello-forma.ts'
+import { etichetta, type Cursore, type Pannello, type Scelta } from '../laboratorio/pannello-forma.ts'
 import type { Notizia, Scena } from '../laboratorio/regia.ts'
 
 interface PortaScena { azione<T> (nome: string, dati?: unknown): Promise<Risposta<T>>; suNotizia (f: (x: Notizia) => void): void }
@@ -20,7 +20,7 @@ const avv = $('#avviso'), statoEl = $('#stato')
 let timerAvviso = 0
 /** fisso = resta finché non si clicca o parte una generazione nuova (il motore che si ferma non deve sparire da solo). */
 function avvisa (testo: string, errore = true, fisso = false) {
-  avv.textContent = testo; avv.classList.toggle('buono', !errore); avv.classList.toggle('fisso', fisso); avv.hidden = false
+  avv.textContent = testo; avv.classList.toggle('buono', !errore); avv.classList.toggle('fisso', fisso); avv.classList.remove('giallo'); avv.hidden = false
   clearTimeout(timerAvviso); if (!fisso) timerAvviso = window.setTimeout(() => { avv.hidden = true }, errore ? 9000 : 2500)
 }
 avv.addEventListener('click', () => { avv.hidden = true })
@@ -118,11 +118,30 @@ function disegnaCursori () {
     r.addEventListener('change', () => void cambia(c.id === 'lusso' ? { lusso: Number(r.value) } : { cursori: { [c.id]: Number(r.value) } }))
     el.append(t, r, o); return el
   }
+  // menu a scelta (composizione delle sedute, forma del piano…): «automatico» non si scrive nella ricetta
+  const menu = (c: Scelta) => {
+    const el = document.createElement('label'); el.className = 'cursore scelta'; el.title = c.descrizione ?? ''
+    const t = document.createElement('span'); t.className = 'titolo'; t.textContent = c.titolo
+    const m = document.createElement('select'); m.dataset.campo = c.campo
+    for (const v of c.valori) { const o = document.createElement('option'); o.value = String(v.id); o.textContent = v.testo; m.append(o) }
+    m.value = String(sc!.ricetta.scelte?.[c.campo] ?? c.predefinito)
+    m.addEventListener('change', () => {
+      const v = c.valori.find((x) => String(x.id) === m.value)!.id
+      void cambia({ scelte: { [c.campo]: v === c.predefinito ? null : v } })
+    })
+    el.append(t, m); return el
+  }
+  const scelte = pannello!.scelte ?? []
   for (const c of principali) box.append(uno(c))
-  if (altri.length) {
+  for (const c of scelte.filter((c) => !c.gruppo)) box.append(menu(c))
+  const altreScelte = scelte.filter((c) => c.gruppo)
+  if (altri.length || altreScelte.length) {
     const d = document.createElement('details'); d.className = 'altro'
-    const s = document.createElement('summary'); s.textContent = 'Altro'; d.append(s)
-    for (const c of altri) d.append(uno(c))
+    const s = document.createElement('summary'); s.textContent = 'Altro'
+    const dentro = document.createElement('div'); dentro.className = 'altro-dentro'   // si apre sopra la barra, in colonna
+    for (const c of altri) dentro.append(uno(c))
+    for (const c of altreScelte) dentro.append(menu(c))
+    d.append(s, dentro)
     box.append(d)
   }
 }
@@ -159,6 +178,9 @@ window.scena.suNotizia((x) => {
     statoEl.classList.remove('lavora'); fatti = []
     statoEl.textContent = x.giaFatta ? '' : `Scena pronta in ${x.secondi.toLocaleString('it-IT')} s`
     if (!x.giaFatta) setTimeout(() => { if (mio === giro && !statoEl.classList.contains('lavora')) statoEl.textContent = '' }, 4000)
+  } else if (x.tipo === 'avviso') {
+    // il motore segnala qualcosa nella scena (es. mobili che si compenetrano): resta finché non si clicca o si rigenera
+    avvisa(`⚠ ${x.testo}`, true, true); avv.classList.add('giallo')
   } else if (x.tipo === 'errore') {
     statoEl.classList.remove('lavora'); statoEl.textContent = ''; fatti = []
     giro++; rimettiVecchi()

@@ -71,3 +71,18 @@ test('messaggio quando il motore si ferma: dove, perché in una riga, file dei d
   assert.match(m, /^Il motore si è fermato prima del primo pezzo \(codice 1\)\.\nFileNotFoundError: .*E2231\.json\nDettagli: \/x\/errore\.txt$/)
   assert.match(R.messaggioErrore({ codice: 2, coda: 'boh' }, ['stanza', 'sedia', 'sedia'], 'f'), /dopo stanza, sedia \(codice 2\)\.\nboh/)
 })
+
+test('scelte: si salvano, null le toglie; avvisi del motore come notizia e di nuovo quando la scena si rimostra', async () => {
+  const { motore, codice } = motoreFinto(); const ctx = contesto(motore)
+  let s = R.cambia(ctx, 'angolo', { seme: 7, lusso: 1, scelte: { 'sedute.composizione': 'panche' } })
+  assert.deepEqual(s.ricetta.scelte, { 'sedute.composizione': 'panche' })
+  const n: R.Notizia[] = []
+  R.generaScena(ctx, 'angolo', (x) => n.push(x)); await aspettaFine(n)
+  assert.deepEqual(n.filter((x) => x.tipo === 'avviso').map((x) => x.tipo === 'avviso' && x.testo), ['Mobili compenetrati: sedia 3 e tavolo'])
+  assert.deepEqual(JSON.parse(readFileSync(join(codice, 'chiamate.txt'), 'utf8')).sedute, { composizione: 'panche' })
+  const n2: R.Notizia[] = []
+  R.generaScena(ctx, 'angolo', (x) => n2.push(x)); const f2 = await aspettaFine(n2)
+  assert.ok(f2.tipo === 'fine' && f2.giaFatta); assert.equal(n2.filter((x) => x.tipo === 'avviso').length, 1)
+  s = R.cambia(ctx, 'angolo', { scelte: { 'sedute.composizione': null } })
+  assert.equal(s.ricetta.scelte, undefined)
+})

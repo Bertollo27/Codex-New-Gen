@@ -9,12 +9,13 @@ import { cartellaGenerazione, dentro, ferma, genera, ricetta, semeNuovo, type Ev
 
 export interface Contesto { dati: string; motore: () => Motore; adesso?: () => string }
 export interface Scena { chiave: string; nome: string; ricetta: Ricetta }
-export interface Fatto { formato: 'scena-banco/1'; ricetta: Ricetta; pezzi: { nome: string; n: number; glb: string }[]; json?: string; secondi: number; quando: string }
+export interface Fatto { formato: 'scena-banco/1'; ricetta: Ricetta; pezzi: { nome: string; n: number; glb: string }[]; avvisi?: string[]; json?: string; secondi: number; quando: string }
 export type Notizia =
   | { tipo: 'inizio'; chiave: string; ricetta: Ricetta; giaFatta: boolean }
   | { tipo: 'pezzo'; chiave: string; ricetta: Ricetta; nome: string; n: number; glb: string }
   | { tipo: 'fine'; chiave: string; ricetta: Ricetta; pezzi: number; secondi: number; giaFatta: boolean }
   | { tipo: 'errore'; chiave: string; ricetta: Ricetta; messaggio: string }
+  | { tipo: 'avviso'; chiave: string; ricetta: Ricetta; testo: string }
 
 export const RICETTA_DI_PARTENZA = 'angolo'
 const NOMI: Record<string, string> = { angolo: 'Angolo di stanza' }
@@ -39,7 +40,10 @@ export function cambia (ctx: Contesto, chiave: unknown, d: unknown): Scena {
   const cursori = { ...(s.ricetta.cursori ?? {}), ...((x.cursori && typeof x.cursori === 'object') ? x.cursori as Record<string, number> : {}) }
   const lusso = x.lusso ?? s.ricetta.lusso
   const seme = x.seme === 'nuovo' ? semeNuovo(s.ricetta.seme) : x.seme ?? s.ricetta.seme
-  s.ricetta = ricetta({ id: s.ricetta.id, seme, lusso, cursori })
+  // scelte del pannello: null (o il valore automatico, che la pagina manda come null) toglie la scelta
+  const scelte: Record<string, unknown> = { ...(s.ricetta.scelte ?? {}) }
+  if (x.scelte && typeof x.scelte === 'object') for (const [k, v] of Object.entries(x.scelte as Record<string, unknown>)) { if (v === null) delete scelte[k]; else scelte[k] = v }
+  s.ricetta = ricetta({ id: s.ricetta.id, seme, lusso, cursori, scelte })
   scriviJson(fileScena(ctx, s.chiave), s); return s
 }
 
@@ -65,12 +69,13 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
       if (f.pezzi.every((p) => existsSync(p.glb))) {
         avvisa({ tipo: 'inizio', chiave, ricetta: r, giaFatta: true })
         for (const p of f.pezzi) avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p })
+        for (const testo of f.avvisi ?? []) avvisa({ tipo: 'avviso', chiave, ricetta: r, testo })
         avvisa({ tipo: 'fine', chiave, ricetta: r, pezzi: f.pezzi.length, secondi: f.secondi, giaFatta: true })
         return
       }
     } catch { /* rotto: si rigenera */ }
   }
-  const t0 = Date.now(), pezzi: Fatto['pezzi'] = []
+  const t0 = Date.now(), pezzi: Fatto['pezzi'] = [], avvisi: string[] = []
   let json: string | undefined
   let l: Lavoro
   const vivo = () => inCorso.get(chiave) === l
@@ -82,6 +87,8 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
         const i = pezzi.findIndex((p) => p.nome === e.nome && p.n === e.n); const p = { nome: e.nome, n: e.n, glb: e.glb }
         if (i >= 0) pezzi[i] = p; else pezzi.push(p)
         avvisa({ tipo: 'pezzo', chiave, ricetta: r, ...p })
+      } else if (e.evento === 'avviso') {
+        avvisi.push(e.testo); avvisa({ tipo: 'avviso', chiave, ricetta: r, testo: e.testo })
       } else json = e.json
     }, join(ctx.dati, 'cache-motore'))
   } catch (x) {
@@ -98,7 +105,7 @@ export function generaScena (ctx: Contesto, chiave: string, avvisa: (n: Notizia)
       try { writeFileSync(join(cartella, 'errore.txt'), esito.coda + '\n') } catch { /* la cartella può mancare se il motore non è partito */ }
       avvisa({ tipo: 'errore', chiave, ricetta: r, messaggio: messaggioErrore(esito, pezzi.map((p) => p.nome), join(cartella, 'errore.txt')) }); return
     }
-    const f: Fatto = { formato: 'scena-banco/1', ricetta: r, pezzi, ...(json ? { json } : {}), secondi, quando: ctx.adesso?.() ?? new Date().toISOString() }
+    const f: Fatto = { formato: 'scena-banco/1', ricetta: r, pezzi, ...(avvisi.length ? { avvisi } : {}), ...(json ? { json } : {}), secondi, quando: ctx.adesso?.() ?? new Date().toISOString() }
     scriviJson(join(cartella, 'fatto.json'), f)
     avvisa({ tipo: 'fine', chiave, ricetta: r, pezzi: pezzi.length, secondi, giaFatta: false })
   })

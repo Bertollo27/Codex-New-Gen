@@ -28,6 +28,7 @@ for (const [nome, n] of pezzi) {
   if (!riusata) writeFileSync(f, 'glb ' + nome + ' lusso ' + R.lusso)
   console.log(JSON.stringify({ evento: 'pezzo', glb: f, nome, n, riusata }))
 }
+if (R.lusso === 1) console.log(JSON.stringify({ evento: 'avviso', testo: 'Mobili compenetrati: sedia 3 e tavolo' }))
 if (${JSON.stringify(comportamento)} === 'lento') await new Promise((ok) => setTimeout(ok, 3000))
 writeFileSync(join(out, 'scena.json'), r)
 process.stdout.write(JSON.stringify({ evento: 'fine', json: join(out, 'scena.json') }))
