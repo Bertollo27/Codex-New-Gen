@@ -44,6 +44,8 @@ export class Vista3d {
   /** dopo ogni disegno (il confronto con l'originale e la lente disegnano sopra) */
   dopoDisegno: () => void = () => {}
   private griglia = new THREE.GridHelper(4, 40, 0x3a3f4a, 0x262a33)
+  /** il pavimento a quadretti (nello spezzato dei pezzi si toglie: taglierebbe le colonne dei pezzi) */
+  set conGriglia (on: boolean) { this.griglia.visible = on; this.sporco = true }
   private modello: THREE.Object3D | null = null
   /** l'ingombro del modello aperto (per mettere la bambola accanto) */
   box = new THREE.Box3()
@@ -144,14 +146,20 @@ export class Vista3d {
   /** Il modello sotto il puntatore (o null). */
   colpo (e: { clientX: number; clientY: number }): Colpo | null {
     if (!this.modello) return null
-    const r = this.tela.getBoundingClientRect(), ray = new THREE.Raycaster()
-    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera)
+    const ray = this.raggio(e)
     if (this.colpoAltro) return this.colpoAltro(ray)
     ;(ray as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true
     const h = ray.intersectObjects(this.maglie.map((x) => x.me), false)[0]
     if (!h || h.faceIndex == null || !h.face) return null
     const da = this.maglie.find((x) => x.me === h.object)!.da, n = h.face.normal.clone().transformDirection(h.object.matrixWorld)
     return { punto: h.point.toArray() as Xyz, normale: n.toArray() as Xyz, tri: da + h.faceIndex }
+  }
+
+  /** Il raggio dalla camera attraverso il puntatore. */
+  raggio (e: { clientX: number; clientY: number }): THREE.Raycaster {
+    const r = this.tela.getBoundingClientRect(), ray = new THREE.Raycaster()
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera)
+    return ray
   }
 
   private misura () {
