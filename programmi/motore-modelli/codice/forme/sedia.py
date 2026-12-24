@@ -29,8 +29,21 @@ nA_ = R.scelta("assi_sedile"); SCHIENALE = nome_("schienale"); nS_ = R.scelta("s
 # Imbottitura tutta o niente (Nico 24/12: «o una cosa è imbottita o non lo è, non lo è a pezzi»): schienale imbottito
 # (dalla parte o dalla scheda dello schienale) vuol dire anche sedile imbottito, e viceversa. Il cuscino appoggiato è un accessorio.
 IMBOTTITA = R.parte("imbottitura") or SCHIENALE == "imbottito"
+# ---- variabili della scheda dello studio (ricerca-reale/schede-variabili/seduta.json): sedile, stoffe, finitura, decoro
+import finiture
+SEDILE = R.scheda("sedile") or "assi_accostate"; STOFFE = R.scheda("stoffe") or "nessuna"
+FINITURA = R.scheda("finitura") or "piallata"; DECORO = R.scheda("decoro") or "nessuno"
+NOTE_VAR = {}                                   # stati delle variabili che questa forma non applica (scritti nel registro a fine forma)
+if STOFFE == "imbottitura_fissa_con_chiodi": IMBOTTITA = True      # tutta o niente (Nico 24/12): sedile e schienale insieme
+if STOFFE == "drappo_steso_bancale": NOTE_VAR["stoffe"] = "non si applica a una seduta singola: il bancale si stende su panche e cassapanche"
+FRANGE = STOFFE == "velluto_con_frange"
+if SEDILE == "coperchio_di_cassa": NOTE_VAR["sedile"] = "non si applica: il coperchio fa da sedile solo nelle sedute a cassa"
+if SEDILE == "asse_unica": nA_ = 1
+PAD = SEDILE in ("paglia_o_giunco", "cuoio_teso") and not IMBOTTITA     # sedile intrecciato o teso al posto delle assi
+if SEDILE in ("paglia_o_giunco", "cuoio_teso") and IMBOTTITA: NOTE_VAR["sedile"] = "coperto dall'imbottitura"
+_FIN = finiture.applica_finitura(FINITURA, legno, R.caso("tinta"))
 if IMBOTTITA and SCHIENALE_SI: SCHIENALE = "imbottito"                      # lo schienale imbottito sostituisce stecche e tavole
-CUSCINO = R.parte("cuscino") or IMBOTTITA
+CUSCINO = R.parte("cuscino") or IMBOTTITA or STOFFE in ("cuscino_sciolto", "velluto_con_frange")
 TC = (0.05 + 0.04 * (R.lusso if R.lusso is not None else 0.7)) if CUSCINO else 0.0   # spessore del cuscino o del sedile imbottito (misura d'uso)
 INTAGLIO = R.scelta("intaglio")
 GAMBE = nome_("gambe"); CRESTA = nome_("cresta"); TRAVERSE = nome_("traverse").replace("ad H", "ad H")
@@ -51,7 +64,10 @@ M = {
 SX_P = 1 if LATO_P == "sinistra" else -1      # la sinistra della sedia è +X
 S = M["sedile"]; ZS = S["z_sopra"]; ZSB = ZS - S["spessore"]
 
-INTARSI = R.parte("intarsi")
+INTARSI = R.parte("intarsi") or DECORO == "intarsio"
+if DECORO == "tornitura" and GAMBE != "tornite": GAMBE = "tornite"; difetto("gambe", "gambe tornite", "decoro «tornitura» della scheda: vince sulla scheda delle gambe")
+if DECORO in ("intaglio_a_pergamena", "traforo_gotico"):
+    NOTE_VAR["decoro"] = "non si applica alla sedia a stecche: pergamena e traforo vanno sui pannelli (sedute a cassa, sedia d'onore)"
 def intarsio(c, fr, u, v, L, H):
     """Filetto di legno chiaro a riquadro dentro la faccia (u lungo, v alto) + losanga al centro: intarsio a filo, solo colore."""
     ins = min(0.012, H * 0.2); d = np.minimum(L / 2 - np.abs(u), H / 2 - np.abs(v))
@@ -217,7 +233,37 @@ SPACCO = R.segno("spacco_testa"); _rs = R.caso("spacco"); SP_ASSE = int(_rs.inte
 _rn = R.caso("nodi"); NODI = [(int(_rn.integers(0, nA)), float(_rn.uniform(-0.15, 0.15)), float(_rn.uniform(-0.3, 0.3)),
                                 R.intensita("nodi", _rn)) for _ in range(R.conta("nodi"))]
 lato_txt = lambda sgn: "sinistro" if sgn > 0 else "destro"
-for i in range(nA):
+if PAD:
+    SSP = None; SPACCO = None; NODI = []
+    poly = [(-largh(y0s) / 2, y0s), (largh(y0s) / 2, y0s), (largh(y0s + dep) / 2, y0s + dep), (-largh(y0s + dep) / 2, y0s + dep)]
+    bm = prisma(poly, ZSB + 0.002, ZS + 0.004)
+    _wm, _dm = (S["largo_davanti"] + S["largo_dietro"]) / 4, dep / 2; _ym = y0s + dep / 2
+    if SEDILE == "paglia_o_giunco":
+        def loc_p(P, N):        # intreccio a quattro triangoli: cordoni paralleli ai bordi, un poco bombato
+            e = np.minimum(_wm - np.abs(P[:, 0]), _dm - np.abs(P[:, 1] - _ym))
+            sopra = P[:, 2] > ZS - 0.004
+            P[:, 2] += sopra * (0.006 * np.clip(e / 0.08, 0, 1) + 0.0012 * np.sin(2 * math.pi * e / 0.0075))
+            return P
+        def ext_p(P, N, c):
+            e1 = _wm - np.abs(P[:, 0]); e2 = _dm - np.abs(P[:, 1] - _ym); e = np.minimum(e1, e2)
+            righe = 0.5 + 0.5 * np.sin(2 * math.pi * e / 0.0075); cucitura = smooth(0.004, 0.0, np.abs(e1 - e2))
+            c = c * (0.75 + 0.25 * righe[:, None]); c = mescola(c, cucitura, lin((0.25, 0.18, 0.08)), 0.7)
+            return mescola(c, np.exp(-(P[:, 0] / 0.14) ** 2 - ((P[:, 1] - _ym) / 0.14) ** 2) * legno.K["usura"], lin((0.42, 0.33, 0.16)), 0.45)
+        pezzo("sedile_asse_paglia", bm, 0.0022, 0, locale=loc_p, extra=ext_p, spigoli=0.0, smusso=0.004, materia="oggetto", colore=lin((0.70, 0.58, 0.34)))
+        difetto("sedile_asse_paglia", "sedile di paglia intrecciata a quattro triangoli, più scuro dove ci si siede", "variabile «sedile» della scheda: paglia o giunco")
+    else:
+        def loc_p(P, N):        # cuoio teso fra i telai: cede al centro
+            u = np.clip(np.abs(P[:, 0]) / _wm, 0, 1); v = np.clip(np.abs(P[:, 1] - _ym) / _dm, 0, 1)
+            P[:, 2] -= 0.012 * (1 - u ** 2) * (1 - v ** 2) * (P[:, 2] > ZS - 0.002) * legno.K["usura"] ** 0.5; return P
+        def ext_p(P, N, c):
+            e = np.minimum(_wm - np.abs(P[:, 0]), _dm - np.abs(P[:, 1] - _ym))
+            passo = 0.04; t = np.where(_wm - np.abs(P[:, 0]) < _dm - np.abs(P[:, 1] - _ym), P[:, 1], P[:, 0])
+            chiodi = smooth(0.006, 0.003, np.hypot(e - 0.012, (np.mod(t, passo) - passo / 2)))      # chiodi a testa tonda lungo il bordo
+            c = mescola(c, chiodi, lin((0.22, 0.2, 0.17)), 0.95)
+            return mescola(c, np.exp(-(P[:, 0] / 0.15) ** 2 - ((P[:, 1] - _ym) / 0.15) ** 2), lin((0.42, 0.26, 0.14)), 0.4 * legno.K["usura"])
+        pezzo("sedile_asse_cuoio", bm, 0.0022, 0, locale=loc_p, extra=ext_p, spigoli=0.0, smusso=0.003, materia="oggetto", colore=lin((0.30, 0.17, 0.08)))
+        difetto("sedile_asse_cuoio", "sedile di cuoio teso fissato coi chiodi, cede al centro", "variabile «sedile» della scheda: cuoio teso")
+for i in range(0 if PAD else nA):
     ya = y0s + fasce[i] + (S["fessura"] / 2 if i else 0); yb = y0s + fasce[i + 1] - (S["fessura"] / 2 if i < nA - 1 else 0)
     poly = [(-largh(ya) / 2, ya), (largh(ya) / 2, ya), (largh(yb) / 2, yb), (-largh(yb) / 2, yb)]
     nome = f"sedile_asse_{i + 1}"
@@ -504,8 +550,13 @@ if CUSCINO:
         P[:, 2] -= CONCA * conca * sopra
         return P
     def ext_c(P, N, c, wc=wc, dc=dc):
-        bordo = smooth(0.006, 0.0, np.abs(P[:, 2] - TC * 0.55)) * (np.maximum(np.abs(P[:, 0]) / (wc / 2), np.abs(P[:, 1]) / (dc / 2)) > 0.9)
-        return mescola(c, bordo, legno.TES["scuro"], 0.8)
+        lato_ = np.maximum(np.abs(P[:, 0]) / (wc / 2), np.abs(P[:, 1]) / (dc / 2)) > 0.9
+        bordo = smooth(0.006, 0.0, np.abs(P[:, 2] - TC * 0.55)) * lato_
+        c = mescola(c, bordo, legno.TES["scuro"], 0.8)
+        if FRANGE:   # velluto con le frange: fili dorati che pendono dal bordo
+            fili = (0.5 + 0.5 * np.sin((P[:, 0] + P[:, 1]) * 2 * math.pi / 0.006)) * (P[:, 2] < TC * 0.45) * lato_
+            c = mescola(c, fili, lin((0.78, 0.6, 0.25)), 0.85)
+        return c
     def posa_c(P, yc=yc):
         P[:, 1] += yc; P[:, 2] += ZS - 0.002; return P
     NOME_C = "sedile_imbottito" if IMBOTTITA else "cuscino"
@@ -525,3 +576,19 @@ if R.parte("fianchi") and SCHIENALE_SI:
         pezzo(f"fianco_{lato}", bmf, 0.004, 2, posa=posa_f, spigoli=0.0, smusso=0.018, materia="tessuto")
         unisci(f"fianco_{lato}", f"montante_{'sinistra' if sx > 0 else 'destra'}")
     difetto("fianchi", "orecchioni imbottiti ai lati dello schienale", "parte della scheda del tipo: riparano dagli spifferi")
+
+# ---- decoro «stemma»: scudo dipinto al centro del grembiale davanti
+if DECORO == "stemma":
+    yf = YD - GD["lato_alto"] / 2 + 0.0015; zg = ZSB - G_ALTO / 2
+    pts = [(-0.022, 0.022), (0.022, 0.022), (0.022, -0.004), (0.0, -0.026), (-0.022, -0.004)]
+    bm = bmesh.new(); vs = [bm.verts.new((x, yf, zg + z)) for x, z in pts]; vs2 = [bm.verts.new((x, yf - 0.004, zg + z)) for x, z in pts]
+    bm.faces.new(vs[::-1]); bm.faces.new(vs2)
+    for i in range(5): bm.faces.new((vs[i], vs[(i + 1) % 5], vs2[(i + 1) % 5], vs2[i]))
+    st_col = [lin((0.45, 0.05, 0.04)), lin((0.05, 0.10, 0.40))][int(R.caso("stemma").integers(0, 2))]
+    pezzo("stemma", bm, 0.0012, 0, spigoli=0.0, smusso=0.0, materia="oggetto", colore=st_col,
+          extra=lambda P, N, c: mescola(c, (np.abs(P[:, 0]) < 0.005).astype(float), lin((0.8, 0.62, 0.2)), 0.9))
+    unisci("stemma", "grembiale_davanti"); difetto("decoro", "stemma dipinto al centro del grembiale davanti", "stemma (scheda delle variabili)")
+if _FIN: difetto("finitura", _FIN, "finitura (scheda delle variabili)")
+if STOFFE == "nessuna" and (IMBOTTITA or CUSCINO): NOTE_VAR["stoffe"] = "il tipo porta già cuscino o imbottitura: vince la scheda del tipo"
+for _g, _st in NOTE_VAR.items():
+    if _g in R.registro.get("variabili", {}): R.registro["variabili"][_g]["stato"] = _st

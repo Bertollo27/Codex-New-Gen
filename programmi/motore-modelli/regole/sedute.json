@@ -32,10 +32,20 @@
    "tipo.sedia-imbottita"
   ],
   "sgabelli": [
-   "tipo.sgabello"
+   "tipo.sgabello",
+   "tipo.sgabello-a-tavole",
+   "tipo.ceppo"
   ],
   "panche": [
-   "tipo.panca"
+   "tipo.panca",
+   "tipo.cassapanca",
+   "tipo.panca-con-spalliera"
+  ],
+  "capotavola": [
+   "tipo.sedia-d-onore",
+   "tipo.faldistorio",
+   "tipo.sedia-a-x",
+   "tipo.trono"
   ]
  },
  "servizio": {
@@ -88,5 +98,10 @@
   "teste": true,
   "regola": "se il master chiede più posti di quanti ne stanno, prima si stringono (gioco 2 cm), poi si usano le due teste del tavolo; se non bastano se ne mettono meno e il registro lo dice",
   "fonte": "richiesta del coordinatore 24/12: se non ci stanno se ne mettono meno o più strette"
+ },
+ "capotavola": {
+  "da_lusso": 0.7,
+  "nota": "a lusso alto il posto a una testa del tavolo prende un seggio di rango (sedia d'onore, faldistorio, sedia a X, trono), filtrato da dove_puo_stare «capotavola»",
+  "fonte": "deduzione del coordinatore (24/12), da confermare con Nico: «un trono o seggio d'onore ha senso al massimo a capotavola, non per tutti i posti»"
  }
 }

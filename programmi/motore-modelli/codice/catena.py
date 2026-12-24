@@ -61,6 +61,7 @@ def componi(r, out):
     for f in r["figli"]:
         if f.get("guscio"):                       # stanza (muri e pavimento) dallo script del villaggio, senza mobili né foto
             k += 1; cart = os.path.join(out, "pezzi", f"{k:02d}-stanza")
+            evento(evento="passo", n=k, nome="stanza")       # il banco mostra «costruisco: stanza» mentre aspetta
             e2 = dict(env, SOLO_GUSCIO="1", SCHEDE=json.dumps(comuni), SEDUTE=json.dumps(r.get("sedute", {})))
             p = subprocess.run([sys.executable, os.path.join(QUI, f.get("script", "stanza.py")), str(seme), cart], capture_output=True, text=True, env=e2)
             if p.returncode: print(p.stdout[-1500:], p.stderr[-3000:]); raise SystemExit("stanza fallita")
@@ -83,6 +84,7 @@ def componi(r, out):
             fr["posa"] = posa["posa"]
             fr["cursori"] = {**cursori, **fr.get("cursori", {})}
             cart = os.path.join(out, "pezzi", f"{k:02d}-{fr['pezzo']}")
+            evento(evento="passo", n=k, nome=fr["pezzo"])
             pr = subprocess.Popen([sys.executable, os.path.abspath(__file__), json.dumps(fr), cart], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
             lanci.append((k, fr, cart, posa, pr))
         attesi = list(lanci)
