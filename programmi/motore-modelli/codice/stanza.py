@@ -3,6 +3,8 @@
 #   passaggio consumato dalla porta al posto a tavola, lato dei mobili verso il passaggio, sporco lungo i muri.
 # Regole: regole/stanza.json (+ E2231 dagli studi sul reale), regole/tavolo.json, regole/sedia.json, cursori in regole/cursori.json.
 # Uso: python3 stanza.py SEME CARTELLA_USCITA      (CURSORI='{"usura":1,"eta":1,"asimmetria":1}')
+import time; _T0 = time.time(); TEMPI = {}
+def _segna(fase): TEMPI[fase] = round(time.time() - _T0, 2)     # secondi dall'avvio a fine fase (registro «tempi» di stanza.json)
 import bpy, math, sys, os, json
 import numpy as np
 from scipy.spatial import cKDTree
@@ -29,8 +31,35 @@ def vrum(shape, cella, seme):
     r = np.random.default_rng(seme); g = r.normal(size=(shape[0] // cella + 3, shape[1] // cella + 3))
     z = zoom(g, cella, order=3)[:shape[0], :shape[1]]; return z / (z.std() + 1e-9)
 
+BANCO_RADO = bool(os.environ.get("SOLO_GUSCIO")) and os.environ.get("MOTORE_BANCO") == "1"
+def griglia_rada(nome, U, V, pos, col, rough, passo=int(os.environ.get("PASSO_RADO", "3"))):
+    """Modalità banco: colori in un'immagine alla risoluzione piena, maglia presa un punto ogni `passo` (~1,4 cm):
+    aspetto come la griglia decimata al 6%, senza la decimazione (34 s a cache vuota nel container)."""
+    from muro import immagine
+    nu, nv = U.shape; iu = np.r_[0:nu:passo, nu - 1] if (nu - 1) % passo else np.r_[0:nu:passo]
+    iv = np.r_[0:nv:passo, nv - 1] if (nv - 1) % passo else np.r_[0:nv:passo]
+    P = pos[np.ix_(iu, iv)]; mu, mv = len(iu), len(iv)
+    me = bpy.data.meshes.new(nome); idx = np.arange(mu * mv).reshape(mu, mv)
+    q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+    me.vertices.add(mu * mv); me.vertices.foreach_set("co", P.reshape(-1, 3).ravel())
+    me.loops.add(q.size); me.loops.foreach_set("vertex_index", q.ravel())
+    me.polygons.add(len(q)); me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4)); me.polygons.foreach_set("loop_total", np.full(len(q), 4))
+    me.update(); me.validate()
+    uu = np.repeat((iu / (nu - 1))[:, None], mv, 1).ravel(); vv = np.repeat((iv / (nv - 1))[None, :], mu, 0).ravel()
+    me.uv_layers.new(name="UV").data.foreach_set("uv", np.stack([uu[q.ravel()], vv[q.ravel()]], -1).ravel())
+    c = np.clip(col, 0, 1); srgb = np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+    img = immagine(nome, srgb, True)
+    # niente mappa delle normali: provata (24/12), dava una grana a bolle che la griglia piena non ha; la maglia a ~1,4 cm tiene giunti e rilievi
+    m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    p.inputs["Roughness"].default_value = rough
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img; nt.links.new(tx.outputs["Color"], p.inputs["Base Color"])
+    me.materials.append(m)
+    o = bpy.data.objects.new(nome, me); sc.collection.objects.link(o); me.shade_smooth(); o["rada"] = 1
+    return o
+
 def griglia(nome, U, V, pos, col, rough):
     """Superficie a griglia: pos (nu, nv, 3) posizioni, col (nu, nv, 3) colori lineari."""
+    if BANCO_RADO: return griglia_rada(nome, U, V, pos, col, rough)
     nu, nv = U.shape
     me = bpy.data.meshes.new(nome)
     P = pos.reshape(-1, 3)
@@ -58,6 +87,7 @@ CH = R.misura("concio_h"); CWH = R.misura("concio_w_su_h"); GIU = R.misura("giun
 U_PIEDE = R.segno("umido_piede") or 0.0; SPORCO = R.segno("sporco_muri") or 0.0; PAS = R.segno("passaggio") or 0.0
 ASTORTE = R.segno("assi_storte") or 0.0
 
+_segna("avvio_e_regole")
 # ---------------------------------------------------------------- disposizione: porta, tavolo, sedie (prima dei muri: serve il contesto)
 def ruota(x, y, a): c, s_ = math.cos(a), math.sin(a); return x * c - y * s_, x * s_ + y * c
 rp = R.caso("porta")
@@ -91,6 +121,7 @@ CTX_T = {"passaggio": "destra" if pxl > 0 else "sinistra"}
 DISPOSIZIONE = {"porta": PORTA, "tavolo": {"dove": dove, "centro": (round(TX, 3), round(TY, 3)), "giro_gradi": round(math.degrees(TA), 1)},
                 "sedie": [], "posto": POSTO}
 
+_segna("disposizione")
 # ---------------------------------------------------------------- muro in pietra «non a corsi»
 def muro(nome, L, seme, posa):
     """Muro in pietra «non a corsi»: la faccia la fa codice/muro.py (giunti senza cucitura, 24/12), pietra dalle schede."""
@@ -106,6 +137,7 @@ muro("muro_dietro", X1 - X0, SEME * 100 + 3, posa_dietro)
 muro("muro_sinistro", Y1 - Y0, SEME * 100 + 8, posa_sx)
 if U_PIEDE: DIFETTI.append({"pezzo": "muri", "cosa": f"fascia più scura al piede, fino a ~{U_PIEDE * 100:.0f} cm, irregolare", "motivo": "umido che risale e scopa che sporca"})
 
+_segna("muri")
 # ---------------------------------------------------------------- pavimento in assi (misure e segni da regole/stanza.json)
 du = 0.005
 U, V = np.meshgrid(np.arange(X0, X1 + du, du), np.arange(Y0, Y1 + du, du), indexing="ij")
@@ -169,6 +201,7 @@ for xt in np.arange(r.uniform(0.15, passo_t), LA, passo_t):
             dep[sel] = dep[sel] - 0.0006 * ch
 pos = np.stack([U, V, dep], -1)
 griglia("pavimento", U, V, pos, col, 0.72)
+_segna("pavimento")
 DIFETTI += [{"pezzo": "pavimento", "cosa": "fascia più chiara e liscia dalla porta al posto a tavola", "motivo": "passaggio: i piedi consumano la vernice e la venatura"},
             {"pezzo": "pavimento", "cosa": "sporco scuro lungo i muri", "motivo": "la scopa non arriva negli angoli"},
             {"pezzo": "pavimento", "cosa": f"assi per il lungo ({'X' if PER_X else 'Y'}), larghe ~{AL_m * 100:.0f} cm, non complanari, teste sfalsate", "motivo": "assi segate a mano e posate in opera"}]
@@ -186,10 +219,13 @@ if os.environ.get("SOLO_GUSCIO"):
         from cache_decimata import decima
         bpy.ops.object.select_all(action="DESELECT")
         for o in list(bpy.context.scene.objects):
-            if o.type == "MESH": print("decimazione", o.name, decima(o, 0.06)); o.select_set(True)
+            if o.type == "MESH" and o.get("rada"): o.select_set(True); continue      # già rada: niente decimazione
+            if o.type == "MESH": TEMPI["cache_" + o.name] = decima(o, 0.06); print("decimazione", o.name, TEMPI["cache_" + o.name]); o.select_set(True)
+        _segna("decimazione")
         bpy.ops.export_scene.gltf(filepath=os.path.abspath(OUT.rstrip("/\\") + ".glb"), export_format="GLB", use_selection=True,
-                                  export_apply=True, export_vertex_color="ACTIVE")
+                                  export_apply=True, export_vertex_color="ACTIVE", export_image_format="JPEG", export_jpeg_quality=88)
     else: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "stanza.blend"))
+    _segna("scrittura")
     json.dump({"seme": SEME, "cursori": R.cursori, "stanza": {"x": [X0, X1], "y": [Y0, Y1], "muro_alto": HM},
                "porta": [round(PORTA[0], 4), round(PORTA[1], 4)],
                "tavolo": {"seme": SEME * 10 + 1, "posa": [round(TX, 4), round(TY, 4), round(math.degrees(TA), 2)], "contesto": CTX_T, "dove": dove,
@@ -199,7 +235,7 @@ if os.environ.get("SOLO_GUSCIO"):
                          for k, q in enumerate(SEDUTE)],
                "sedute": {"avvisi": list(AVVISI_SEDUTE), "composizione": COMPOSIZIONE, "posti": sum(q.get("posti", 1) for q in SEDUTE), "forma_tavolo": FORMA_T,
                           "tavolo": {"lungo": round(TL, 3), "profondo": round(TP, 3)}},
-               "posto": POSTO, "difetti_stanza": DIFETTI, "regole": R.registro},
+               "posto": POSTO, "difetti_stanza": DIFETTI, "regole": R.registro, "tempi": TEMPI},
               open(os.path.join(OUT, "stanza.json"), "w"), indent=1, ensure_ascii=False, default=float)
     print("GUSCIO OK"); sys.exit(0)
 
