@@ -640,6 +640,40 @@ def registro_variabili(s, D):
     G = D["variabili"]["gruppi"]; NC = D["variabili"]["non_costruibili"]
     return {k: {"variabile": G[k], "valore": s[k], "stato": "costruito", "valori_non_costruibili": NC.get(k, [])} for k in G}
 
+STAGIONE_DA_SCENA = {"primavera": "primavera_foglie_nuove_o_fiori", "estate": "estate_piena_chioma", "autunno": "autunno_foglie_colorate", "inverno": "inverno_spoglio"}
+
+def costruisci(specie=None, posizione=(0.0, 0.0), seme=1, scelte=None, stagione=None, racc=None, scala_dettaglio=1.0, rot_z=0.0, terreno=True, contesto=None):
+    """Per le scene (campo, villaggio): una latifoglia nella raccolta racc. scelte = valori della scheda (portamento, età, dettagli…);
+    stagione: primavera/estate/autunno/inverno (o il valore della scheda); scelte {"stato": "spoglio"} toglie le foglie,
+    {"stato": "innevato"} la fa d'inverno con la neve sui rami, {"stato": "morto"} la fa secca in piedi, {"stato": "in_fiore"} primavera fiorita.
+    Ritorna (racc, scelte usate, misure)."""
+    R = Regole(PEZZO, seme); sv = json.load(open(os.path.join(RICERCA, "schede-variabili", "albero.json"), encoding="utf-8"))
+    sc = dict(scelte or {}); stato = sc.pop("stato", None)
+    if specie: sc["specie"] = specie
+    if stagione: sc["stagione"] = STAGIONE_DA_SCENA.get(stagione, stagione)
+    if stato in ("innevato", "spoglio"): sc["stagione"] = "inverno_spoglio"
+    if stato == "in_fiore": sc["stagione"] = "primavera_foglie_nuove_o_fiori"
+    if stato == "morto": sc["portamento"] = "morto_in_piedi"
+    sc = {k: v for k, v in sc.items() if k in R.dati["variabili"]["gruppi"]}
+    s = scegli(R, sv, sc, contesto or {})
+    if stato == "spoglio": s["_spoglio"] = True
+    racc = racc if racc is not None else vg.Raccolta()
+    prima = {m: len(v) for m, v in racc.g.items()}
+    nuovi = lambda: {m: racc.g[m][prima.get(m, 0):] for m in racc.g}
+    if s["portamento"] == "caduto_o_ceppo":       # albero_a_terra costruisce all'origine: si gira e si sposta dopo
+        import albero_a_terra as at
+        mis = at.crea(R, s, racc); c, sn = np.cos(rot_z), np.sin(rot_z)
+        for m, pezzi in nuovi().items():
+            for i, (v, f, col) in enumerate(pezzi):
+                v = v @ np.array([[c, -sn, 0], [sn, c, 0], [0, 0, 1]]).T + [posizione[0], posizione[1], 0]; pezzi[i] = (v, f, col)
+            racc.g[m][prima.get(m, 0):] = pezzi
+    else:
+        mis = crea(R, s, racc, float(posizione[0]), float(posizione[1]), scala_dettaglio=scala_dettaglio, ground=terreno, rot_z=rot_z)
+    if stato == "innevato":
+        sub = vg.Raccolta(); sub.g = {m: v for m, v in nuovi().items() if m.startswith("corteccia")}
+        vg.neve_sopra(sub, rng=np.random.default_rng(seme)); racc.g.setdefault("neve", []).extend(sub.g.get("neve", [])); mis["neve"] = "sui rami"
+    return racc, s, mis
+
 if __name__ == "__main__":
     SEME, OUT = int(sys.argv[-2]), sys.argv[-1]; os.makedirs(OUT, exist_ok=True)
     R = Regole(PEZZO, SEME)

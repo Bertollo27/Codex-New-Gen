@@ -157,9 +157,12 @@ TETTO = int(os.environ.get("TRIANGOLI", "80000"))
 mt = bpy.data.materials.new("scritta"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]
 b.inputs["Base Color"].default_value = (0.04, 0.04, 0.05, 1); b.inputs["Roughness"].default_value = 0.9
 def scritta(testo, x, y, z, h, nome, dentro=None):
-    bpy.ops.object.text_add(location=(x, y, z), rotation=(1.5708, 0, 0)); o = bpy.context.object
-    o.data.body = testo; o.data.align_x = "CENTER"; o.data.size = h; o.data.extrude = 0.003; o.data.resolution_u = 2; o.name = nome
-    bpy.ops.object.convert(target="MESH"); o.data.materials.append(mt)
+    # senza operatori (text_add/convert rivalutano tutta la scena già caricata: con gli edifici ore)
+    cu = bpy.data.curves.new(nome, "FONT"); cu.body = testo; cu.align_x = "CENTER"; cu.size = h; cu.extrude = 0.003; cu.resolution_u = 2
+    tmp = bpy.data.objects.new(nome + "_tmp", cu); me = bpy.data.meshes.new_from_object(tmp)
+    bpy.data.objects.remove(tmp); bpy.data.curves.remove(cu)
+    o = bpy.data.objects.new(nome, me); sc.collection.objects.link(o); o.location = (x, y, z); o.rotation_euler = (1.5708, 0, 0)
+    o.data.materials.append(mt)
     if dentro: o.parent = dentro; o.location = (x - dentro.location.x, y - dentro.location.y, z)
     return o
 DA_SFOLTIRE = []
@@ -175,7 +178,7 @@ for j in REG:
     with bpy.data.libraries.load(loc) as (src, dst): dst.objects = list(src.objects)
     e = bpy.data.objects.new(f"{j['n']:02d} · seme {j['seme']}", None); sc.collection.objects.link(e); e.location = (x, y, 0)
     mesh = [o for o in dst.objects if o is not None and o.type == "MESH"]
-    tot = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in mesh if not o.name.startswith(("carte", "piante")))
+    tot = sum(len(o.data.loops) - 2 * len(o.data.polygons) for o in mesh if not o.name.startswith(("carte", "piante")))   # triangoli senza scorrere i poligoni
     for o in mesh:
         sc.collection.objects.link(o); o.parent = e if o.parent is None or o.parent.name not in sc.objects else o.parent
         if o.name.startswith(("carte", "piante")): continue                    # le carte (steli, foglie, paglia) sono già leggere: sfoltirle le rovina

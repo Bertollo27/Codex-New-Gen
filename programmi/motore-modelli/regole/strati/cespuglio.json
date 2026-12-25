@@ -1,0 +1,10 @@
+[{"specie": "rovo", "forma": "macchia_arruffata", "stagione": "con_bacche", "dettagli": ["spine", "rami_morti_dentro"], "addosso": ["niente"], "dove": "lungo_siepe_o_recinto"},
+ {"specie": "biancospino", "forma": "cupola_folta", "stagione": "in_fiore", "dettagli": ["spine", "molti_fusti_dalla_base"], "addosso": ["nidi"], "dove": "isolato_nel_prato"},
+ {"specie": "nocciolo", "forma": "a_fontana_con_rami_arcuati", "stagione": "verde", "dettagli": ["polloni_attorno"], "addosso": ["rampicante_sopra"], "dove": "margine_del_bosco"},
+ {"specie": "sambuco", "forma": "cupola_folta", "stagione": "con_bacche", "dettagli": ["molti_fusti_dalla_base"], "addosso": ["panni_o_pelli_ad_asciugare"], "dove": "ai_piedi_di_un_muro"},
+ {"specie": "bosso", "forma": "potato_a_forma", "stagione": "verde", "dettagli": [], "addosso": ["ragnatele_con_rugiada"], "dove": "ai_piedi_di_un_muro"},
+ {"specie": "prugnolo", "forma": "macchia_arruffata", "stagione": "in_fiore", "dettagli": ["spine", "polloni_attorno"], "addosso": ["niente"], "dove": "margine_del_bosco"},
+ {"specie": "rosa_canina", "forma": "a_fontana_con_rami_arcuati", "stagione": "spoglio", "dettagli": ["spine"], "addosso": ["neve"], "dove": "lungo_il_fosso"},
+ {"specie": "ginestra", "forma": "cupola_folta", "stagione": "in_fiore", "dettagli": [], "addosso": ["niente"], "dove": "fra_le_rovine"},
+ {"specie": "felce", "forma": "cupola_folta", "stagione": "foglie_rosse_o_gialle", "dettagli": [], "addosso": ["niente"], "dove": "margine_del_bosco"},
+ {"specie": "nocciolo", "forma": "potato_a_siepe", "stagione": "foglie_rosse_o_gialle", "dettagli": [], "addosso": ["fiori_o_bacche"], "dove": "lungo_siepe_o_recinto"}]

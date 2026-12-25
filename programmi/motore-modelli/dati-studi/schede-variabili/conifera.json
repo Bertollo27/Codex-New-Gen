@@ -1,0 +1,452 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "conifera",
+ "nodo": "E111 albero · conifere",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "campagna attorno al villaggio, basso medioevo, centro_europea, clima temperato, tutte le stagioni (sempreverde salvo larice)",
+ "fonti_generali": [
+  "studio E111 (misurato: piede e Leonardo valgono per tutti gli alberi)",
+  "forme delle conifere europee (canonico)",
+  "Nico 24/12: un bosco di conifere tutte conifere ma diverse fra loro"
+ ],
+ "pezzo_motore": "libreria-regole: conifera (da fare)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "specie",
+    "principale": true,
+    "valori": [
+     {
+      "id": "abete_rosso",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3,
+        "freddo_umido": 2,
+        "mediterraneo": 0.1
+       }
+      },
+      "nota": "conico stretto, rami pendenti"
+     },
+     {
+      "id": "abete_bianco",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 2
+       }
+      },
+      "nota": "conico, cima piatta da vecchio"
+     },
+     {
+      "id": "pino_silvestre",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "chioma alta e irregolare, tronco rossiccio"
+     },
+     {
+      "id": "larice",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 4
+       }
+      },
+      "nota": "perde gli aghi in inverno, gialli in autunno"
+     },
+     {
+      "id": "pino_domestico",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 6,
+        "freddo_umido": 0,
+        "montano": 0
+       }
+      },
+      "nota": "chioma a ombrello"
+     },
+     {
+      "id": "cipresso",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 8,
+        "freddo_umido": 0,
+        "montano": 0
+       },
+       "V-MES": {
+        "chiesa": 3
+       }
+      },
+      "nota": "colonna stretta, cimiteri"
+     },
+     {
+      "id": "tasso",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 4
+       }
+      },
+      "nota": "scuro, basso, nei sagrati"
+     },
+     {
+      "id": "ginepro",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "arbusto o alberello"
+     }
+    ]
+   },
+   {
+    "id": "portamento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "di_bosco_fitto",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "rami bassi secchi, chioma solo in alto"
+     },
+     {
+      "id": "isolato_con_rami_fino_a_terra",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "di_margine_sbilanciato",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "al_limite_degli_alberi_contorto",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 5,
+        "temperato": 0.3
+       }
+      },
+      "nota": "a bandiera, piegato dal vento"
+     },
+     {
+      "id": "morto_in_piedi",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "giovane",
+      "frequenza": 0.13,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "età",
+    "principale": true,
+    "valori": [
+     {
+      "id": "giovane",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "adulto",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vecchio",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "monumentale",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza",
+    "campo": [
+     3,
+     45
+    ],
+    "moda": 22,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "chioma_larga_su_H",
+    "campo": [
+     0.15,
+     0.5
+    ],
+    "moda": 0.25,
+    "fonte": "misurato (abete rosso in bosco: chioma 3,6 m su 16,1 m = 0,22; Silva Fennica)",
+    "nota": "isolati più larghi; pino domestico fino a 1 (canonico)"
+   },
+   {
+    "id": "base_chioma_su_H",
+    "campo": [
+     0,
+     0.7
+    ],
+    "moda": 0.35,
+    "fonte": "misurato (abete rosso in bosco: 5,6 su 16,1 m = 0,35; Silva Fennica)"
+   },
+   {
+    "id": "allargamento_del_piede",
+    "campo": [
+     0.15,
+     1.7
+    ],
+    "moda": 0.4,
+    "fonte": "misurato (E111, tutti gli alberi)"
+   },
+   {
+    "id": "leonardo_prima_divisione",
+    "campo": [
+     0.67,
+     1.4
+    ],
+    "moda": 1.01,
+    "unita": "Σd²/d²",
+    "fonte": "misurato (E111)",
+    "nota": "nelle conifere il fusto resta unico: vale per i rami laterali"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "palchi_regolari_di_rami",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "rami a verticilli, un palco per anno"
+     },
+     {
+      "id": "cima_spezzata_o_doppia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rami_secchi_in_basso",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "resina_che_cola",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "radici_affioranti",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronco_inclinato",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve_sui_rami",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 6,
+        "estate": 0
+       },
+       "V-CLI": {
+        "mediterraneo": 0.1
+       }
+      }
+     },
+     {
+      "id": "pigne",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "licheni_barbuti",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3,
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "muschio_al_piede",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aghi_gialli",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 5
+       }
+      },
+      "nota": "solo larice"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "al_piede",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tappeto_di_aghi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mirtilli_e_felci",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "massi",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "altre_conifere",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "corteccia",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_scaglie_bruna",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rossiccia_a_placche",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "pino silvestre in alto"
+     },
+     {
+      "id": "grigia_liscia",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "abete bianco giovane"
+     },
+     {
+      "id": "fibrosa_a_strisce",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "cipresso, ginepro, tasso"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.specie",
+  "forma_base.portamento",
+  "forma_base.età",
+  "sopra_addosso.addosso",
+  "attorno.al_piede"
+ ],
+ "coerenza": [
+  {
+   "id": "bosco_coerente",
+   "parti": [
+    "conifere del bosco"
+   ],
+   "regola": "stessa famiglia di specie, sagome diverse",
+   "fonte": "Nico 24/12"
+  },
+  {
+   "id": "specie_e_clima",
+   "parti": [
+    "specie"
+   ],
+   "regola": "pino domestico e cipresso solo mediterraneo (scavalcabile); larice e abete rosso preferiscono montano e freddo",
+   "fonte": "canonico"
+  },
+  {
+   "id": "larice_stagione",
+   "parti": [
+    "larice",
+    "stagione"
+   ],
+   "regola": "aghi verdi primavera-estate, gialli in autunno, spoglio in inverno",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bosco",
+   "montagna",
+   "margine",
+   "sagrato (tasso, cipresso)",
+   "cimitero"
+  ],
+  "esclusi": [
+   "orto",
+   "in mezzo alla strada"
+  ],
+  "per_tipo": {
+   "pino_domestico": {
+    "esclusi_clima": [
+     "freddo_umido",
+     "polare",
+     "montano"
+    ]
+   }
+  }
+ }
+}
