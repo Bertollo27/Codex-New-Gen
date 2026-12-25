@@ -1,0 +1,588 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "porcile",
+ "nodo": "E221 (edificio, annesso) · tipo porcile di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da ricostruzioni, scavi e iconografia; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "Très Riches Heures, novembre (1412-1416): porci al pascolo delle ghiande nel bosco, porcaro col bastone (canonico)",
+  "Salterio Luttrell (1325-1340) e calendari dei mesi: macellazione del maiale a dicembre, porci nel cortile (canonico)",
+  "porcili in pietra a secco con cella coperta a falsa volta e cortiletto murato (cwt mochyn del Galles, porcili a tholos), conservati in musei all'aperto come St Fagans (canonico, tradizione rurale di lunga durata)",
+  "musei all'aperto (Weald & Downland, Campus Galli): capanno basso di graticcio o tronchi con corte chiusa e trogolo di legno (canonico)",
+  "uso comune: pozza di fango per il caldo, palo di sfregamento lucidato dal grasso, trogolo di tronco o di pietra (stima)"
+ ],
+ "pezzo_motore": "porcile (codice/annesso.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "capanno_con_corte",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_aperta_con_recinto",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "cella_di_pietra_a_volta",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2.5,
+        "pietra:assente": 0
+       }
+      },
+      "nota": "cella tonda a falsa volta di pietra, con cortiletto murato"
+     },
+     {
+      "id": "addossato_al_muro",
+      "frequenza": 0.24,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "cella_larga",
+    "campo": [
+     1.4,
+     3.0
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "cella_profonda",
+    "campo": [
+     1.2,
+     2.4
+    ],
+    "moda": 1.6,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza_gronda",
+    "campo": [
+     0.9,
+     1.5
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "bassa: il maiale non sale, l'uomo entra chino"
+   },
+   {
+    "id": "corte_profonda",
+    "campo": [
+     1.6,
+     3.2
+    ],
+    "moda": 2.2,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "recinto_alto",
+    "campo": [
+     0.8,
+     1.2
+    ],
+    "moda": 0.95,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "il maiale scavalca e sfonda: recinto robusto, piede interrato"
+   },
+   {
+    "id": "cella_tonda_diametro",
+    "campo": [
+     1.8,
+     2.8
+    ],
+    "moda": 2.2,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "trogolo_lungo",
+    "campo": [
+     0.6,
+     1.4
+    ],
+    "moda": 0.9,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "pareti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "graticcio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "tronchi_sovrapposti",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.2,
+        "mediterranea": 0.3
+       }
+      }
+     },
+     {
+      "id": "pietra_a_secco",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2,
+        "pietra:assente": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.34,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "zolle",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2,
+        "pietra:assente": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "recinto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "muretto_a_secco",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2,
+        "pietra:assente": 0
+       }
+      }
+     },
+     {
+      "id": "graticcio_robusto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_e_traverse",
+      "frequenza": 0.24,
+      "fonte": "canonico"
+     },
+     {
+      "id": "steccato_di_tavole",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "porta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tavola_scorrevole",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "porticina_su_cardini",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "apertura_bassa",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cancello_della_corte",
+    "principale": false,
+    "valori": [
+     {
+      "id": "cancelletto_di_tavole",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_infilati",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "due o tre pali che scorrono negli anelli: si sfilano per far uscire le bestie"
+     },
+     {
+      "id": "graticcio_legato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fango_schizzato",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "sulle pareti fino a 40-50 cm"
+     },
+     {
+      "id": "palo_lucidato_dallo_sfregamento",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavola_rosicchiata",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.11,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo_della_corte",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fango_con_pozza",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_grufolata",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "buche e zolle rivoltate dal grifo"
+     },
+     {
+      "id": "paglia_sporca",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "trogolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tronco_scavato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_scavata",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi_a_cassetta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "letamaio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio_del_pastone",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.pareti",
+  "struttura.tetto",
+  "struttura.recinto",
+  "attorno.suolo_della_corte"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "retro della casa",
+   "margine del villaggio",
+   "accanto al letamaio"
+  ],
+  "esclusi": [
+   "piazza",
+   "strada principale",
+   "accanto al pozzo",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "cella_di_pietra_a_volta": {
+    "ammessi_preferiti": [
+     "regioni con pietra abbondante, colline"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "volta_tutta_di_pietra",
+   "parti": [
+    "tipo",
+    "pareti",
+    "tetto"
+   ],
+   "regola": "cella_di_pietra_a_volta: pareti pietra_a_secco e copertura a falsa volta di lastre (con zolle sopra al più)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "recinto_robusto",
+   "parti": [
+    "recinto"
+   ],
+   "regola": "pali più grossi e fitti che per le galline, piede interrato o sassi alla base: il maiale grufola e spinge",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "pali",
+    "assi",
+    "tronchi"
+   ],
+   "regola": "stesso legno per tutto, salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pietra_con_pietra",
+   "parti": [
+    "pareti",
+    "recinto"
+   ],
+   "regola": "se la cella è di pietra a secco il recinto è di solito muretto a secco (stessa pietra)",
+   "fonte": "canonico"
+  }
+ ]
+}

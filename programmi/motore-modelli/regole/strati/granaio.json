@@ -1,0 +1,174 @@
+[
+ {
+  "tipo": "su_quattro_pali",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio_intonacato",
+  "tetto": "paglia",
+  "porta": "porta_di_tavole_con_chiavistello",
+  "scala": "tronco_con_tacche",
+  "contenuto": "mucchio_di_grano",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "suolo": "erba",
+  "vicino": "niente",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_quattro_pali",
+  "forma_del_tetto": "due_falde",
+  "pareti": "tronchi_a_incastro",
+  "tetto": "scandole",
+  "porta": "porta_con_serratura_di_legno",
+  "scala": "scaletta_a_pioli_appoggiata",
+  "contenuto": "sacchi",
+  "segni": [
+   "chicchi_caduti"
+  ],
+  "suolo": "terra_battuta",
+  "vicino": "pala_di_legno_e_staio",
+  "legno": "abete",
+  "stato": "nuovo",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "su_quattro_pali",
+  "forma_del_tetto": "a_padiglione",
+  "pareti": "listelli_radi_per_aerare",
+  "tetto": "paglia",
+  "porta": "sportello_alto",
+  "scala": "scaletta_a_pioli_appoggiata",
+  "contenuto": "covoni_di_spighe",
+  "segni": [
+   "rattoppo"
+  ],
+  "suolo": "paglia_sparsa",
+  "vicino": "sacchi_a_terra",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_funghi_di_pietra",
+  "forma_del_tetto": "a_padiglione",
+  "pareti": "assi_verticali",
+  "tetto": "paglia",
+  "porta": "porta_di_tavole_con_chiavistello",
+  "scala": "nessuna_tolta",
+  "contenuto": "sacchi",
+  "segni": [
+   "licheni_sui_funghi"
+  ],
+  "suolo": "erba",
+  "vicino": "niente",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_funghi_di_pietra",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio_intonacato",
+  "tetto": "assi",
+  "porta": "porta_con_serratura_di_legno",
+  "scala": "gradini_di_pietra_staccati",
+  "contenuto": "chiuso",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "terra_battuta",
+  "vicino": "pala_di_legno_e_staio",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "su_funghi_di_pietra",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "scandole",
+  "porta": "porta_di_tavole_con_chiavistello",
+  "scala": "scaletta_a_pioli_appoggiata",
+  "contenuto": "mucchio_di_grano",
+  "segni": [
+   "assi_sconnesse",
+   "muschio_sul_tetto"
+  ],
+  "suolo": "erba",
+  "vicino": "sacchi_a_terra",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_pilastri_con_piattelli",
+  "forma_del_tetto": "due_falde",
+  "pareti": "listelli_radi_per_aerare",
+  "tetto": "lastre_di_pietra",
+  "porta": "porta_di_tavole_con_chiavistello",
+  "scala": "gradini_di_pietra_staccati",
+  "contenuto": "covoni_di_spighe",
+  "segni": [
+   "licheni_sui_funghi"
+  ],
+  "suolo": "erba",
+  "vicino": "niente",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_pilastri_con_piattelli",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "assi",
+  "porta": "sportello_alto",
+  "scala": "nessuna_tolta",
+  "contenuto": "chiuso",
+  "segni": [
+   "rattoppo"
+  ],
+  "suolo": "terra_battuta",
+  "vicino": "niente",
+  "legno": "quercia",
+  "stato": "nuovo",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "grande_su_nove_funghi",
+  "forma_del_tetto": "a_padiglione",
+  "pareti": "graticcio_intonacato",
+  "tetto": "paglia",
+  "porta": "porta_con_serratura_di_legno",
+  "scala": "scaletta_a_pioli_appoggiata",
+  "contenuto": "sacchi",
+  "segni": [
+   "chicchi_caduti",
+   "licheni_sui_funghi"
+  ],
+  "suolo": "paglia_sparsa",
+  "vicino": "pala_di_legno_e_staio",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "grande_su_nove_funghi",
+  "forma_del_tetto": "due_falde",
+  "pareti": "tronchi_a_incastro",
+  "tetto": "lastre_di_pietra",
+  "porta": "porta_di_tavole_con_chiavistello",
+  "scala": "gradini_di_pietra_staccati",
+  "contenuto": "mucchio_di_grano",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "suolo": "erba",
+  "vicino": "sacchi_a_terra",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ }
+]

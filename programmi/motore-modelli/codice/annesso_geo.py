@@ -72,7 +72,7 @@ def t_corteccia_palo(seme, base, stato=1.0):
     alt = 0.006 * solco ** 0.7 + 0.0006 * g
     return dict(col=c, alt=alt, tile=tile, ruvido=0.92, forza=1.2)
 
-def t_legno(seme, mat, stato=1.0, tile=(0.3, 2.0), nu=256, nv=1536, segato=True):
+def t_legno(seme, mat, stato=1.0, tile=(0.3, 2.0), nu=256, nv=1536, segato=True, calce=False):
     """Legno lungo la fibra (v = lungo l'asse): venature, nodi, fessure da ritiro, ingrigimento all'aperto (stato 0-2)."""
     co = mat["colori"]; base, vena, chiaro = lin(co["base"]), lin(co["vena"]), lin(co["chiaro"])
     pu, pv = tile[0] / nu, tile[1] / nv
@@ -93,6 +93,22 @@ def t_legno(seme, mat, stato=1.0, tile=(0.3, 2.0), nu=256, nv=1536, segato=True)
         c = c * (1 - 0.55 * m[..., None]); alt = alt - 0.0012 * smooth(0.8, 0.0, d)
     fess = smooth(2.2, 3.0, np.abs(rumore(nu, nv, 1.5, 120, seme + 4)) * (1.0 + 0.5 * stato))   # fessure da ritiro, sottili e lunghe
     c = c * (1 - 0.6 * fess[..., None]); alt = alt - 0.0015 * fess
+    if calce:
+        # scialbo di calce consumato (riferimento: foto di legno imbiancato che si scrosta, Poliigon «Wood Painted Peeling»
+        # stadi 0-2, https://www.poliigon.com/texture/wood-painted-peeling-stage-2/5217): la calce resta nei solchi della vena e
+        # nelle fessure, si stacca a SCAGLIE lunghe e strette lungo la fibra, con l'orlo netto un po' sollevato; più consumata
+        # dove il legno è in rilievo. Niente chiazze tonde.
+        d1, d2, kk = celle(nu, nv, 420, seme + 21, stira=(1.0, 9.0))
+        scaglia = np.random.default_rng(seme + 22).random(420)[kk] < (0.25 + 0.25 * stato)            # scaglie cadute
+        orlo = smooth(0.0, 2.5, d2 - d1)
+        solco = smooth(0.3, -0.6, an + 0.4 * g)                                                         # dentro la vena: la calce resta
+        resta = np.clip(np.where(scaglia, 0.0, 1.0) * orlo ** 0.3 + solco * 0.85, 0, 1)
+        resta = resta * (1 - smooth(1.2, 2.4, rumore(nu, nv, 6, 80, seme + 23)) * 0.6)              # consumata sulle fibre in rilievo
+        bianco = lin([0.84, 0.83, 0.78]) * (0.94 + 0.08 * rumore(nu, nv, 20, 60, seme + 24))[..., None]
+        c = c * (1 - resta[..., None]) + bianco * resta[..., None]
+        bordo_scaglia = np.where(scaglia, 0.0, 1.0) * (1 - orlo) * 0.6
+        c = c * (1 - 0.35 * bordo_scaglia[..., None]); alt = alt + 0.0004 * resta + 0.0003 * bordo_scaglia
+        stato = stato * 0.3
     ag = min(0.7, 0.22 * stato)                                             # all'aperto il legno ingrigisce
     gr = lin([0.40, 0.39, 0.37]) * (0.85 + 0.3 * smooth(-1.5, 1.5, rumore(nu, nv, 20, 200, seme + 5)))[..., None]
     c = c * (1 - ag) + gr * ag
@@ -382,13 +398,13 @@ def tornio(L, nome, prof_rz, centro, k=24, seme=0, irr=0.0):
     UV = np.stack(np.broadcast_arrays(a[None] * pr[:, 0:1].mean(), s[:, None]), -1)
     foglio(L, nome, len(pr), k + 1, np.stack([X, Y, Z], -1), UV)
 
-def sasso(L, nome, centro, dim, seme, piatto=0.0):
+def sasso(L, nome, centro, dim, seme, piatto=0.0, sud=3, squadra=0.0):
     """Sasso: icosfera deformata da rumore a bassa frequenza, schiacciata sotto (si appoggia)."""
     t = (1 + 5 ** 0.5) / 2
     V = np.array([[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]], float)
     F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]]
     V = list(V / np.linalg.norm(V, axis=1, keepdims=True))
-    for _ in range(3):
+    for _ in range(sud):
         cache = {}; NF = []
         def mid(i, j):
             k_ = (min(i, j), max(i, j))
@@ -398,10 +414,49 @@ def sasso(L, nome, centro, dim, seme, piatto=0.0):
             ab, bc, ca = mid(a, b), mid(b, c), mid(c, a); NF += [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]]
         F = NF
     V = np.array(V); rg = np.random.default_rng(seme)
+    if squadra:                                                              # pietra spaccata: facce piane, spigoli smussati (sfera → cubo arrotondato)
+        Q = np.sign(V) * np.abs(V) ** (1 - 0.75 * squadra); V = Q / np.abs(Q).max(1, keepdims=True) * (1 - 0.1 * squadra) + V * 0.1 * squadra
     k = rg.normal(0, 1, (6, 3)); fase = rg.uniform(0, 6, 6)
-    d = 1 + sum(0.12 / (1 + i * 0.6) * np.sin(V @ k[i] * (1.2 + i * 0.7) + fase[i]) for i in range(6))
+    d = 1 + (1 - 0.6 * squadra) * sum(0.12 / (1 + i * 0.6) * np.sin(V @ k[i] * (1.2 + i * 0.7) + fase[i]) for i in range(6))
     d = d * (1 - 0.25 * np.clip(np.abs(V @ rg.normal(0, 1, 3)) - 0.75, 0, 1) * 4)      # qualche faccia piana
     W = V * d[:, None] * np.asarray(dim) / 2
+    if squadra: W = W / np.maximum(np.abs(W).max(0) * 2 / np.asarray(dim), 1e-6)    # riporta le misure a quelle chieste
     if piatto: W[:, 2] = np.where(W[:, 2] < -dim[2] * 0.25, -dim[2] * 0.25 + (W[:, 2] + dim[2] * 0.25) * 0.2, W[:, 2])
     W = W + np.asarray(centro); UV = np.c_[np.arctan2(V[:, 1], V[:, 0]) * dim[0] / 2, V[:, 2] * dim[2] / 2]
     L.aggiungi(nome, W, np.array(F), UV)
+
+def t_testa(seme, mat, stato=1.0):
+    """Testa di un tronco tagliato (UV normalizzate 0-1 sul disco): anelli attorno al midollo un po' fuori centro, raggi,
+    spacchi radiali da ritiro, corteccia scura sull'orlo; col tempo ingrigisce e annerisce (stato 0-2)."""
+    nu = nv = 256; co = mat["colori"]; base, vena, chiaro = lin(co["base"]), lin(co["vena"]), lin(co["chiaro"])
+    r = np.random.default_rng(seme); U, V = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij")
+    cx, cy = 0.5 + r.normal(0, 0.04), 0.5 + r.normal(0, 0.04)
+    a = np.arctan2(V - cy, U - cx); R = np.hypot(U - cx, V - cy) * 2 * (1 + 0.04 * np.sin(a * 3 + r.uniform(0, 6)))
+    an = 0.5 + 0.5 * np.sin(R * r.uniform(55, 80) * 2 * math.pi + 0.6 * rumore(nu, nv, 18, 18, seme + 1))
+    c = chiaro * (1 - an[..., None] * 0.55) + vena * (an[..., None] * 0.55)
+    c = c * (1 + 0.06 * rumore(nu, nv, 2, 2, seme + 2))[..., None]
+    sp = np.zeros((nu, nv))
+    for _ in range(int(2 + 3 * stato)):
+        a0 = r.uniform(-math.pi, math.pi); w = r.uniform(0.02, 0.04); L0 = r.uniform(0.35, 0.9)
+        da = np.abs(np.angle(np.exp(1j * (a - a0)))); sp = np.maximum(sp, smooth(w * (1 - R / 1.0) + 0.005, 0.0, da * R) * (R > 1 - L0) * (R < 0.96))
+    c = c * (1 - 0.8 * sp[..., None])
+    orlo = smooth(0.86, 0.95, R); c = c * (1 - orlo[..., None]) + lin([0.25, 0.2, 0.15]) * orlo[..., None]
+    gr = np.clip(0.25 * stato, 0, 0.55); c = c * (1 - gr) + lin([0.42, 0.41, 0.39]) * gr * (1 + 0.1 * rumore(nu, nv, 6, 6, seme + 3))[..., None]
+    return dict(col=c, alt=-0.002 * sp + 0.0005 * an, tile=(1.0, 1.0), ruvido=0.85, forza=1.0)
+
+def t_fango(seme, acqua=0.5):
+    """Fango del porcile: terra scura impastata, impronte di zoccoli, pozze lucide (il lucido sta nel colore più scuro e nell'acqua a parte)."""
+    nu, nv = 512, 512; tile = (1.5, 1.5); r = np.random.default_rng(seme)
+    g = rumore(nu, nv, 30, 30, seme) * 0.6 + rumore(nu, nv, 6, 6, seme + 1) * 0.4
+    c = lin([0.25, 0.19, 0.13]) * (1 + 0.18 * g)[..., None]; alt = 0.006 * g
+    UU, VV = np.meshgrid(np.arange(nu), np.arange(nv), indexing="ij"); h = np.zeros((nu, nv))
+    for _ in range(160):                                                       # impronte di zoccolo: due unghioni affiancati
+        cu, cv, a = r.uniform(0, nu), r.uniform(0, nv), r.uniform(0, 2 * math.pi)
+        for s in (-1, 1):
+            pu, pv = cu + math.cos(a + math.pi / 2) * 5 * s, cv + math.sin(a + math.pi / 2) * 5 * s
+            du_ = (UU - pu + nu / 2) % nu - nu / 2; dv_ = (VV - pv + nv / 2) % nv - nv / 2
+            x = du_ * math.cos(a) + dv_ * math.sin(a); y = -du_ * math.sin(a) + dv_ * math.cos(a)
+            h -= smooth(1.0, 0.6, np.hypot(x / 9, y / 4.5))
+    h = np.clip(h, -1, 0); alt = alt + 0.008 * h; c = c * (1 + 0.35 * h)[..., None]
+    w = smooth(0.3, 0.8, rumore(nu, nv, 70, 70, seme + 2) + acqua - 0.5); c = c * (1 - 0.35 * w[..., None]); alt = alt * (1 - 0.8 * w)
+    return dict(col=c, alt=alt, tile=tile, ruvido=0.55, forza=1.2)

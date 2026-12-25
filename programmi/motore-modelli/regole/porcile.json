@@ -1,0 +1,35 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "porcile (annesso del cortile): capanno con corte, tettoia aperta con recinto, cella di pietra a volta (cwt mochyn) o addossato al muro",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=porcile), costruttore in codice/annesso_porcile.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/porcile.json. Numeri del motore senza studio (porta della cella 0,48-0,62 × 0,62-0,8 m, muretti spessi 0,38-0,55 m con scarpa 1/8, tronchi r 8,5-11 cm, morsi dei maiali 2-6 cm, fascia del grattatoio 0,2-0,75 m) = misura d'uso da St Fagans, Coflein e foto di porcili.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "porcile",
+  "tutte": true,
+  "file": "schede-variabili/porcile.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "pareti": "struttura.pareti",
+   "tetto": "struttura.tetto",
+   "recinto": "struttura.recinto",
+   "porta": "struttura.porta",
+   "cancello": "struttura.cancello_della_corte",
+   "segni": "sopra_addosso.segni",
+   "suolo": "attorno.suolo_della_corte",
+   "trogolo": "attorno.trogolo",
+   "vicino": "attorno.vicino",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}

@@ -1,0 +1,562 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "granaio_rialzato",
+ "nodo": "E221 (edificio, annesso) · tipo granaio_rialzato di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da ricostruzioni, edifici conservati e iconografia; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "granai su quattro pali dell'età del ferro ricostruiti a Butser Ancient Farm (canonico: tipo di lunga durata nelle campagne)",
+  "granai su «staddle stones» (funghi di pietra: fusto e cappello che fermano i topi), Weald & Downland Living Museum, granaio di Littlehampton (canonico, tipo nato nel medioevo inglese)",
+  "hórreos di Galizia e Asturie: cassa di legno o pietra su pilastri con piattelli («tornarratos»), scale di pietra che non toccano la cassa (canonico, documentati dal XIII sec.)",
+  "stabbur norvegesi su piedi di legno e granai alpini su funghi di pietra (Walliser Speicher) (canonico)",
+  "uso comune: cassa ventilata, porta con serratura, scala staccata o mobile, licheni e muschio sui funghi (stima)"
+ ],
+ "pezzo_motore": "granaio (codice/annesso.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "su_quattro_pali",
+      "frequenza": 0.32,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "su_funghi_di_pietra",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 1.5,
+        "pietra:assente": 0.2
+       }
+      }
+     },
+     {
+      "id": "su_pilastri_con_piattelli",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "iberica": 3,
+        "centro_europea": 0.6,
+        "mediterranea": 0.8
+       }
+      },
+      "nota": "hórreo: pilastri di pietra con lastra tonda in cima, cassa a listelli"
+     },
+     {
+      "id": "grande_su_nove_funghi",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "granaio del signore o della comunità, 3×3 funghi"
+     }
+    ]
+   },
+   {
+    "id": "forma_del_tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "due_falde",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_padiglione",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "quattro falde: solo col manto di paglia (vedi coerenza)"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza",
+    "campo": [
+     1.6,
+     4.2
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     1.4,
+     3.4
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "sollevamento",
+    "campo": [
+     0.5,
+     1.0
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "un topo non salta oltre ~0,6 m; il cappello del fungo sporge 10-20 cm"
+   },
+   {
+    "id": "altezza_cassa",
+    "campo": [
+     1.3,
+     2.2
+    ],
+    "moda": 1.7,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "pendenza_paglia",
+    "campo": [
+     42,
+     55
+    ],
+    "moda": 48,
+    "unita": "gradi",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "pareti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "graticcio_intonacato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi_verticali",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronchi_a_incastro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.3,
+        "mediterranea": 0.2
+       }
+      }
+     },
+     {
+      "id": "listelli_radi_per_aerare",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "iberica": 2.5
+       }
+      },
+      "nota": "per spighe e pannocchie: l'aria passa"
+     }
+    ]
+   },
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2,
+        "pietra:assente": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "porta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "porta_di_tavole_con_chiavistello",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "porta_con_serratura_di_legno",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "serratura a chiavistello di legno con chiave a denti"
+     },
+     {
+      "id": "sportello_alto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "scala",
+    "principale": false,
+    "valori": [
+     {
+      "id": "scaletta_a_pioli_appoggiata",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gradini_di_pietra_staccati",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "si fermano a un palmo dalla soglia: il topo non passa"
+     },
+     {
+      "id": "tronco_con_tacche",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna_tolta",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "pavimento",
+    "principale": false,
+    "valori": [
+     {
+      "id": "assi_su_travi",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "travicelli_e_graticcio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuto_visibile",
+    "principale": false,
+    "valori": [
+     {
+      "id": "sacchi",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mucchio_di_grano",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "covoni_di_spighe",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "chiuso",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "valori": [
+     {
+      "id": "licheni_sui_funghi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "assi_sconnesse",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "chicchi_caduti",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_sparsa",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacchi_a_terra",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pala_di_legno_e_staio",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "pala da grano e misura (staio) appoggiate"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "scortecciato",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "imbiancato_a_calce",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.forma_del_tetto",
+  "struttura.pareti",
+  "struttura.tetto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "aia",
+   "margine del villaggio",
+   "accanto al fienile"
+  ],
+  "esclusi": [
+   "accanto al letamaio",
+   "in fondo valle umido",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "grande_su_nove_funghi": {
+    "ammessi_preferiti": [
+     "corte del signore",
+     "aia comune"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "padiglione_di_paglia",
+   "parti": [
+    "forma_del_tetto",
+    "tetto"
+   ],
+   "regola": "a_padiglione solo col manto di paglia",
+   "fonte": "canonico (granai su funghi inglesi e alpini col tetto di paglia a quattro falde)"
+  },
+  {
+   "id": "topo_non_sale",
+   "parti": [
+    "tipo",
+    "scala"
+   ],
+   "regola": "su funghi o pilastri la scala non tocca la cassa (gradini staccati, o scaletta mobile tolta)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "pali",
+    "assi",
+    "tronchi"
+   ],
+   "regola": "stesso legno salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pietra_sotto",
+   "parti": [
+    "tipo"
+   ],
+   "regola": "funghi e pilastri della stessa pietra",
+   "fonte": "canonico"
+  }
+ ]
+}
