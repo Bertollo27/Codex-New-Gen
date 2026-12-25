@@ -1,0 +1,194 @@
+{
+ "formato": "regole/1",
+ "pezzo": "cimitero",
+ "nota": "Tratto di sagrato col cimitero (G4, luoghi sacri). Struttura minima in codice/cimitero.py. Variabili e coerenze dalla scheda ricerca-reale/schede-variabili/cimitero.json; qui misure, segni e tinte.",
+ "misure": {
+  "tombe": {
+   "campo": [
+    5,
+    14
+   ],
+   "moda": 8,
+   "unita": "",
+   "fonte": "scheda delle variabili cimitero.json: tombe visibili nel tratto di sagrato del pezzo"
+  },
+  "tumulo_lungo": {
+   "campo": [
+    1.7,
+    2.2
+   ],
+   "moda": 1.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: stima"
+  },
+  "tumulo_largo": {
+   "campo": [
+    0.55,
+    0.9
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: stima"
+  },
+  "tumulo_alto": {
+   "campo": [
+    0.05,
+    0.3
+   ],
+   "moda": 0.15,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: alto da fresco, poi si abbassa e sprofonda"
+  },
+  "lastra_lunga": {
+   "campo": [
+    1.6,
+    2.0
+   ],
+   "moda": 1.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: stima"
+  },
+  "lastra_larga_testa": {
+   "campo": [
+    0.45,
+    0.62
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: Ryton, Holy Cross: lastra larga 0,57 m (sitelines.newcastle.gov.uk SMR 12207)"
+  },
+  "lastra_spessa": {
+   "campo": [
+    0.1,
+    0.18
+   ],
+   "moda": 0.14,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: Ryton: 0,14 e 0,10 m"
+  },
+  "croce_legno_alta": {
+   "campo": [
+    0.7,
+    1.3
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: stima"
+  },
+  "disco_diametro": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: stima"
+  },
+  "croce_sagrato_alta": {
+   "campo": [
+    3.0,
+    5.0
+   ],
+   "moda": 4.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili cimitero.json: Historic England 1016337: tre gradini alti 1,2 m, base 2,45 × 2,35 m, zoccolo 0,83 m di lato e 0,7 m alto, fusto 0,28 m di lato alla base e ~3 m, in tutto ~4,9 m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "segni": {
+  "tumulo_sprofondato": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la cassa marcisce e il tumulo vecchio si affossa"
+  },
+  "lastra_rotta": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "motivo": "caso reale Ryton (SMR 12207): lastra «broken into two pieces but repaired», bordi spezzati"
+  },
+  "croce_storta": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "motivo": "croci di legno e stele inclinate dal terreno che cede"
+  },
+  "licheni": {
+   "cursore": "eta",
+   "probabilita": 1.0,
+   "motivo": "licheni gialli e grigi sulle pietre all'aperto, muschio al piede"
+  }
+ },
+ "tinte": {
+  "lichene": [
+   0.78,
+   0.72,
+   0.42
+  ],
+  "muschio": [
+   0.28,
+   0.36,
+   0.14
+  ],
+  "erba_1": [
+   0.36,
+   0.52,
+   0.2
+  ],
+  "erba_2": [
+   0.3,
+   0.45,
+   0.18
+  ],
+  "erba_secca": [
+   0.62,
+   0.58,
+   0.36
+  ],
+  "prato": [
+   0.3,
+   0.4,
+   0.17
+  ],
+  "terra": [
+   0.36,
+   0.27,
+   0.18
+  ],
+  "siepe": [
+   0.2,
+   0.32,
+   0.13
+  ],
+  "fonte": "colori indicativi a occhio (sRGB)"
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "cimitero",
+  "tutte": true,
+  "file": "schede-variabili/cimitero.json",
+  "gruppi": {
+   "disposizione": "forma_base.disposizione",
+   "segnacoli": "forma_base.segnacoli",
+   "croce_del_sagrato": "struttura.croce_del_sagrato",
+   "croce_incisa": "struttura.croce_incisa",
+   "simbolo": "struttura.simbolo",
+   "fossa": "sopra_addosso.fossa",
+   "offerte": "sopra_addosso.offerte",
+   "recinto": "attorno.recinto",
+   "erba": "attorno.erba",
+   "albero": "attorno.albero",
+   "pietra": "materiali_finitura_decoro.pietra",
+   "legno": "materiali_finitura_decoro.legno"
+  }
+ }
+}

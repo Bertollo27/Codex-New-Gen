@@ -1,0 +1,165 @@
+[
+ {
+  "tipo": "torre_quadrata_di_pietra",
+  "coronamento": "merli_sul_muro",
+  "tetto": "a_piramide",
+  "manto": "lastre_di_pietra",
+  "ingresso": "primo_piano_con_scala_di_legno",
+  "aperture": "feritoie",
+  "muratura": "pietrame",
+  "contrafforti": "agli_angoli",
+  "piani": "tre",
+  "addosso": [
+   "buche_pontaie",
+   "camino",
+   "latrina_sporgente"
+  ],
+  "stato": "usato",
+  "attorno": "prato",
+  "legno": "quercia",
+  "dove": "accanto_alla_casa_del_signore"
+ },
+ {
+  "tipo": "torre_quadrata_di_pietra",
+  "coronamento": "parapetto_su_mensole_con_bertesche",
+  "tetto": "a_capanna_dentro_il_parapetto",
+  "manto": "lastre_di_pietra",
+  "ingresso": "piano_terra_con_stanga",
+  "aperture": "bifore_al_piano_nobile",
+  "muratura": "conci_squadrati",
+  "contrafforti": "nessuno",
+  "piani": "tre",
+  "addosso": [
+   "stemma"
+  ],
+  "stato": "vecchio",
+  "attorno": "terra_battuta",
+  "legno": "castagno",
+  "dove": "isolata"
+ },
+ {
+  "tipo": "torre_quadrata_di_pietra",
+  "coronamento": "tetto_sul_muro",
+  "tetto": "a_piramide",
+  "manto": "scandole",
+  "ingresso": "primo_piano_con_scala_di_pietra",
+  "aperture": "monofore_a_spalle",
+  "muratura": "pietra_a_corsi",
+  "contrafforti": "nessuno",
+  "piani": "quattro",
+  "addosso": [
+   "buche_pontaie",
+   "stendardo"
+  ],
+  "stato": "nuovo",
+  "attorno": "prato",
+  "legno": "pino_o_abete",
+  "dove": "sulla_cinta"
+ },
+ {
+  "tipo": "torre_quadrata_di_pietra",
+  "coronamento": "merli_sul_muro",
+  "tetto": "terrazza_piatta",
+  "ingresso": "piano_terra_con_stanga",
+  "aperture": "monofore_a_spalle",
+  "muratura": "pietrame",
+  "contrafforti": "agli_angoli",
+  "piani": "tre",
+  "addosso": [
+   "camino",
+   "stemma"
+  ],
+  "stato": "in_rovina",
+  "attorno": "rovi_e_sassi",
+  "legno": "quercia",
+  "dove": "isolata"
+ },
+ {
+  "tipo": "torre_tonda_di_pietra",
+  "coronamento": "merli_sul_muro",
+  "tetto": "a_cono",
+  "manto": "scandole",
+  "ingresso": "primo_piano_con_scala_di_legno",
+  "aperture": "monofore_a_spalle",
+  "muratura": "pietrame",
+  "piani": "tre",
+  "addosso": [
+   "buche_pontaie"
+  ],
+  "stato": "usato",
+  "attorno": "prato",
+  "legno": "quercia",
+  "dove": "sulla_cinta"
+ },
+ {
+  "tipo": "torre_tonda_di_pietra",
+  "coronamento": "tetto_sul_muro",
+  "tetto": "a_cono",
+  "manto": "coppi",
+  "ingresso": "piano_terra_con_stanga",
+  "aperture": "feritoie",
+  "muratura": "conci_squadrati",
+  "piani": "due",
+  "addosso": [],
+  "stato": "vecchio",
+  "attorno": "terra_battuta",
+  "legno": "castagno",
+  "dove": "isolata"
+ },
+ {
+  "tipo": "torre_quadrata_di_pietra",
+  "coronamento": "ballatoio_di_legno",
+  "tetto": "a_piramide",
+  "manto": "coppi",
+  "ingresso": "primo_piano_con_scala_di_legno",
+  "aperture": "feritoie",
+  "muratura": "conci_squadrati",
+  "contrafforti": "nessuno",
+  "piani": "quattro",
+  "addosso": [
+   "buche_pontaie",
+   "latrina_sporgente"
+  ],
+  "stato": "usato",
+  "attorno": "prato",
+  "legno": "quercia",
+  "dove": "accanto_alla_casa_del_signore"
+ },
+ {
+  "tipo": "torre_di_legno_su_pali",
+  "coronamento": "tetto_sul_muro",
+  "tetto": "a_piramide",
+  "manto": "scandole",
+  "piani": "tre",
+  "addosso": [
+   "stendardo"
+  ],
+  "stato": "usato",
+  "attorno": "prato",
+  "legno": "quercia",
+  "dove": "sulla_cinta"
+ },
+ {
+  "tipo": "torre_di_legno_su_pali",
+  "coronamento": "tetto_sul_muro",
+  "tetto": "terrazza_piatta",
+  "piani": "due",
+  "addosso": [],
+  "stato": "vecchio",
+  "attorno": "rovi_e_sassi",
+  "legno": "castagno",
+  "dove": "isolata"
+ },
+ {
+  "tipo": "torre_di_tronchi_a_incastro",
+  "coronamento": "tetto_sul_muro",
+  "tetto": "a_piramide",
+  "manto": "scandole",
+  "piani": "due",
+  "addosso": [],
+  "stato": "usato",
+  "attorno": "terra_battuta",
+  "legno": "pino_o_abete",
+  "dove": "sulla_cinta"
+ }
+]

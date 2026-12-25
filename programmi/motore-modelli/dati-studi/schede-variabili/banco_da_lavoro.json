@@ -1,0 +1,345 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "banco_da_lavoro",
+ "nodo": "O12221 mobile",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Mendelsche Hausbuch 1425-1600: falegnami, bottai, calzolai al banco (canonico)",
+  "Mary Rose: attrezzi senza banco (canonico)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tavola_su_cavalletti",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "banco_pesante_a_quattro_gambe",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "banco_basso_da_sedere",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "conceria": 4
+       }
+      },
+      "nota": "calzolai e bottai lavorano seduti"
+     },
+     {
+      "id": "banco_con_morsa_di_legno",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 4
+       }
+      },
+      "esclude_con": {
+       "V-EPO": {
+        "alto_medioevo": 0.3
+       }
+      }
+     },
+     {
+      "id": "banco_di_vendita_ribaltabile",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 4
+       }
+      },
+      "nota": "lo sportello della bottega che si apre sulla strada"
+     }
+    ]
+   },
+   {
+    "id": "mestiere",
+    "principale": true,
+    "valori": [
+     {
+      "id": "falegname",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calzolaio_o_conciatore",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fabbro",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tessitore_o_sarto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "macellaio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "casa",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto",
+    "campo": [
+     0.4,
+     0.9
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "stima; banco basso 0,4-0,5"
+   },
+   {
+    "id": "lungo",
+    "campo": [
+     1.2,
+     3.0
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondo",
+    "campo": [
+     0.4,
+     0.8
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "spessore_piano",
+    "campo": [
+     0.06,
+     0.15
+    ],
+    "moda": 0.1,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "gambe",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quattro_divaricate_a_tenone",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavalletti",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "blocchi_di_tronco",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "accessori",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "arresto_di_piallatura",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fori_per_valletto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ripiano_sotto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "attrezzi_sparsi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pezzo_in_lavorazione",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trucioli",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vuoto",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sotto_la_finestra",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "al_centro_della_bottega",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sotto_la_tettoia_esterna",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "piano",
+    "principale": false,
+    "valori": [
+     {
+      "id": "asse_unica_spessa",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_assi",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.mestiere",
+  "sopra_addosso.sopra",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bottega",
+   "cucina",
+   "all_aperto",
+   "stalla",
+   "mercato"
+  ],
+  "esclusi": [
+   "camera",
+   "sala_di_rappresentanza",
+   "chiesa",
+   "attorno_tavola_pasto"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "gambe_gemelle",
+   "parti": [
+    "gambe"
+   ],
+   "regola": "stesso tipo per tutte",
+   "fonte": "canonico"
+  },
+  {
+   "id": "banco_e_mestiere",
+   "parti": [
+    "tipo",
+    "accessori"
+   ],
+   "regola": "se A allora B: morsa e arresti solo da falegname; banco basso da calzolaio senza morsa",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

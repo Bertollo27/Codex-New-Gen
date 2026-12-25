@@ -249,7 +249,7 @@ def _forma(L):
         b = o.modifiers.new("smusso", "BEVEL"); b.width = L["smusso"]; b.segments = 2; b.limit_method = "ANGLE"; applica(o)
     if L.get("foglio"):      # tessuto in foglio (tovaglia): spessore invece della rifusione, che chiuderebbe il foglio
         so = o.modifiers.new("spessore", "SOLIDIFY"); so.thickness = L["foglio"]; so.offset = 1.0; applica(o); o["foglio"] = 1
-    else:
+    elif L["voxel"]:         # voxel=None o 0: senza rifusione, il solido resta com'è (lamine sottili, ferri delle armi)
         global VOXEL_MAX; VOXEL_MAX = max(VOXEL_MAX, L["voxel"])
         r = o.modifiers.new("rifondi", "REMESH"); r.mode = "VOXEL"; r.voxel_size = L["voxel"] * VOXEL_SCALA; applica(o)
     if L["locale"]:

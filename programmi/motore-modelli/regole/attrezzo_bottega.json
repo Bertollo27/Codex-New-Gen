@@ -1,0 +1,55 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "attrezzo_bottega",
+ "nodo": "O1222 attrezzo",
+ "nota": "Struttura minima dell'attrezzo di bottega: un ferro forgiato (testa, lama, ganasce, incudine) e il suo legno (manico, cassa, ceppo, telaio), messo dove la bottega lo tiene (rastrelliera al muro, sul banco, nella cassetta, accanto alla forgia, a terra) con i fratelli della stessa bottega (stesso legno dei manici e stessa fattura). Attrezzo, mestiere, posizione, addosso (trucioli, scaglie e fuliggine, pezzo in lavorazione), metallo (filo d'acciaio saldato) e decoro (marchio del fabbro, inciso) vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/attrezzo_bottega.json). Forme dal vero: attrezzi del carpentiere della Mary Rose (1545), ferri di Coppergate a York (Ottaway 1989), Mendelsche Hausbuch (Norimberga 1425-1600).",
+ "misure": {
+  "testa_martello_lunga": {"campo": [0.065, 0.114], "moda": 0.09, "unita": "m", "fonte": "scheda: 3 teste di martello di Coppergate 65-114 mm (Ottaway 1989, cat. 2201-2203)"},
+  "testa_ascia_lunga": {"campo": [0.057, 0.152], "moda": 0.12, "unita": "m", "fonte": "scheda: 4 teste d'ascia di Coppergate 57-152 mm (Ottaway 1989, cat. 2253-2256)"},
+  "incudine_alta": {"campo": [0.3, 0.45], "moda": 0.36, "unita": "m", "fonte": "scheda (stima): incudine su ceppo, piano all'altezza del polso (~0,75 m da terra)"},
+  "mola_diametro": {"campo": [0.4, 1.0], "moda": 0.6, "unita": "m", "fonte": "scheda (canonico)"},
+  "scalpello_lungo": {"campo": [0.077, 0.155], "moda": 0.11, "unita": "m", "fonte": "scheda: Coppergate cat. 2245 (77 mm), 2258 a cannone (155 mm)"},
+  "trivella_lunga": {"campo": [0.074, 0.327], "moda": 0.2, "unita": "m", "fonte": "scheda: 8 trivelle di Coppergate 74-327 mm"},
+  "forbici_a_molla_lunghe": {"campo": [0.13, 0.205], "moda": 0.17, "unita": "m", "fonte": "scheda: forbici a molla di Coppergate 129-204 mm"},
+  "alto_banco": {"campo": [0.76, 0.88], "moda": 0.82, "unita": "m", "fonte": "come il banco da lavoro (scheda banco_da_lavoro)"},
+  "alto_rastrelliera": {"campo": [1.15, 1.45], "moda": 1.3, "unita": "m", "fonte": "stima: a portata di mano sopra il banco"},
+  "forgia_alta": {"campo": [0.65, 0.8], "moda": 0.72, "unita": "m", "fonte": "canonico: focolare della forgia all'altezza dei fianchi (Hausbuch)"}
+ },
+ "struttura": {
+  "fratelli": {"opzioni": [0, 1, 2, 3], "pesi": [0.15, 0.35, 0.35, 0.15], "fonte": "stima: altri attrezzi della stessa bottega accanto"},
+  "comprato": {"opzioni": [true, false], "pesi": [0.2, 0.8], "fonte": "scheda, coerenza «serie della bottega»: salvo pezzi comprati o ereditati"}
+ },
+ "segni": {
+  "ruggine": {"cursore": "eta", "probabilita": 0.45, "intensita": [0.2, 0.9], "motivo": "il ferro lasciato all'umido arrugginisce dove la scaglia si stacca"},
+  "manico_consumato": {"cursore": "usura", "probabilita": 0.8, "intensita": [0.3, 1.0], "motivo": "il manico si scurisce e si liscia dove la mano lo stringe"},
+  "manico_rotto_legato": {"cursore": "usura", "probabilita": 0.12, "intensita": [0.5, 1.0], "motivo": "manico spaccato e legato con lo spago invece di rifarlo"}
+ },
+ "schede": {
+  "ordine": ["stato", "attrezzo", "mestiere", "posizione", "addosso", "metallo", "decoro", "incudine_forma", "ceppo", "mola_supporto"],
+  "materiale": "legno",
+  "pronti": {
+   "attrezzo": ["attrezzo.ascia", "attrezzo.ascia_da_squadro", "attrezzo.martello", "attrezzo.mazza", "attrezzo.tenaglie", "attrezzo.incudine", "attrezzo.mola_a_pedale_o_manovella", "attrezzo.pialla", "attrezzo.sega_a_telaio", "attrezzo.scalpello", "attrezzo.trivella_a_succhiello", "attrezzo.coltello_da_lavoro", "attrezzo.lesina_e_ago", "attrezzo.forbici_a_molla"],
+   "mestiere": ["mestiere.fabbro", "mestiere.falegname", "mestiere.casa", "mestiere.conciatore_o_calzolaio", "mestiere.muratore"],
+   "posizione": ["posizione.rastrelliera_al_muro", "posizione.sul_banco", "posizione.in_cassetta", "posizione.accanto_alla_forgia", "posizione.a_terra"],
+   "addosso": ["addosso.niente", "addosso.trucioli_o_segatura", "addosso.scaglie_di_ferro_e_fuliggine", "addosso.pezzo_in_lavorazione"],
+   "metallo": ["metallo.ferro", "metallo.ferro_con_filo_d_acciaio"],
+   "decoro": ["decoro.nessuno", "decoro.marchio_del_fabbro", "decoro.inciso_o_traforato"],
+   "incudine_forma": ["incudine_forma.a_blocco", "incudine_forma.con_un_corno", "incudine_forma.a_due_corni"],
+   "ceppo": ["ceppo.tronco", "ceppo.telaio_di_legno"],
+   "mola_supporto": ["mola_supporto.telaio_con_manovella", "mola_supporto.a_pedale", "mola_supporto.vasca_d_acqua"]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti; dove un valore non ha senso per l'attrezzo (incudine sulla rastrelliera, mola nella cassetta) la forma lo segna «non si applica» con il motivo"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/attrezzo_bottega.json", "scheda": "attrezzo_bottega",
+  "gruppi": {"attrezzo": "forma_base.attrezzo", "mestiere": "forma_base.mestiere", "posizione": "attorno.posizione"},
+  "tutte": true, "salta": [],
+  "etichetta": [["attrezzo", "mestiere"], ["metallo", "decoro"], ["addosso"], ["posizione"]],
+  "esclude_con": {
+   "posizione.rastrelliera_al_muro": ["attrezzo=incudine", "attrezzo=mola_a_pedale_o_manovella"],
+   "posizione.sul_banco": ["attrezzo=incudine", "attrezzo=mola_a_pedale_o_manovella"],
+   "posizione.in_cassetta": ["attrezzo=incudine", "attrezzo=mola_a_pedale_o_manovella"]
+  }
+ }
+}

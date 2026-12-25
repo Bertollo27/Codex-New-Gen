@@ -1,0 +1,528 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "torre",
+ "nodo": "E2231 (difese, potere)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione sul reale (thread delle difese, 25/12): Longthorpe, Corbridge, torre sperimentale EXARC; il resto canonico",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano-nobile, abitato, estate",
+ "fonti_generali": [
+  "https://www.english-heritage.org.uk/visit/places/longthorpe-tower/history/description/",
+  "https://www.historicengland.org.uk/listing/the-list/list-entry/1044750",
+  "https://exarc.net/ark:/88735/10336"
+ ],
+ "pezzo_motore": "torre",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "torre_di_legno_su_pali",
+      "frequenza": 0.3,
+      "fonte": "Bayeux, Hen Domen, villaggi ricostruiti",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      },
+      "nota": "quattro pali d'angolo con croci di sant'Andrea, piano di guardia in cima con parapetto di tavole: si guarda lontano"
+     },
+     {
+      "id": "torre_di_tronchi_a_incastro",
+      "frequenza": 0.12,
+      "fonte": "torre di guardia sperimentale carolingia (EXARC Journal)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      },
+      "nota": "tronchi orizzontali incastrati agli angoli, 2,75 m di lato, 7,5 m, due piani, scala da un tronco intagliato"
+     },
+     {
+      "id": "torre_quadrata_di_pietra",
+      "frequenza": 0.43,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione); Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "nota": "torre d'abitazione: tre piani, una stanza per piano, porta murata o a piano terra con la stanga"
+     },
+     {
+      "id": "torre_tonda_di_pietra",
+      "frequenza": 0.15,
+      "fonte": "canonico (torri cilindriche di villaggio e di cinta)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "dove",
+    "valori": [
+     {
+      "id": "isolata",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accanto_alla_casa_del_signore",
+      "frequenza": 0.35,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "Longthorpe: torre aggiunta alla casa, porta del primo piano verso la sala"
+     },
+     {
+      "id": "sulla_cinta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lato_pietra",
+    "campo": [
+     5.5,
+     9.0
+    ],
+    "moda": 7.75,
+    "unita": "m",
+    "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+    "nota": "base di Longthorpe 7,75 m"
+   },
+   {
+    "id": "alta_pietra",
+    "campo": [
+     10.0,
+     18.0
+    ],
+    "moda": 13.0,
+    "unita": "m",
+    "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+    "nota": "13 m fino in cima al parapetto"
+   },
+   {
+    "id": "muro_spesso",
+    "campo": [
+     1.2,
+     2.2
+    ],
+    "moda": 1.6,
+    "unita": "m",
+    "fonte": "stima (torri d'abitazione inglesi, scale nello spessore del muro)"
+   },
+   {
+    "id": "lato_legno",
+    "campo": [
+     2.6,
+     4.2
+    ],
+    "moda": 3.2,
+    "unita": "m",
+    "fonte": "torre di guardia sperimentale carolingia (EXARC Journal)",
+    "nota": "la torre sperimentale ha 2,75 m"
+   },
+   {
+    "id": "alta_legno",
+    "campo": [
+     6.0,
+     11.0
+    ],
+    "moda": 8.0,
+    "unita": "m",
+    "fonte": "torre di guardia sperimentale carolingia (EXARC Journal)",
+    "nota": "7,5 m, due piani"
+   },
+   {
+    "id": "tronco_diametro",
+    "campo": [
+     0.2,
+     0.3
+    ],
+    "moda": 0.25,
+    "unita": "m",
+    "fonte": "torre di guardia sperimentale carolingia (EXARC Journal)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "piani",
+    "valori": [
+     {
+      "id": "due",
+      "frequenza": 0.3,
+      "fonte": "torre di guardia sperimentale carolingia (EXARC Journal)"
+     },
+     {
+      "id": "tre",
+      "frequenza": 0.55,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione); Vicar's Pele, Corbridge (Historic England, scheda 1044750)"
+     },
+     {
+      "id": "quattro",
+      "frequenza": 0.15,
+      "fonte": "torri di San Gimignano (buche pontaie e ballatoi)"
+     }
+    ]
+   },
+   {
+    "id": "ingresso",
+    "valori": [
+     {
+      "id": "piano_terra_con_stanga",
+      "frequenza": 0.45,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "nota": "porta ad arco acuto con il tunnel della stanga negli stipiti"
+     },
+     {
+      "id": "primo_piano_con_scala_di_legno",
+      "frequenza": 0.35,
+      "fonte": "canonico (torri d'abitazione e torri di San Gimignano)",
+      "nota": "porta alta, la scala si può tirare via"
+     },
+     {
+      "id": "primo_piano_con_scala_di_pietra",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "muratura",
+    "valori": [
+     {
+      "id": "pietrame",
+      "frequenza": 0.5,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "pietrame locale con i cantonali e le cornici di pietra tagliata"
+     },
+     {
+      "id": "conci_squadrati",
+      "frequenza": 0.35,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "nota": "conci grandi squadrati (a Corbridge presi dal forte romano)"
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "contrafforti",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "agli_angoli",
+      "frequenza": 0.4,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "due contrafforti d'angolo sul fronte nord"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "coronamento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "merli_sul_muro",
+      "frequenza": 0.35,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "parapetto col camminamento, merli d'angolo con feritoie"
+     },
+     {
+      "id": "parapetto_su_mensole_con_bertesche",
+      "frequenza": 0.2,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "nota": "cornice a guscio sotto il parapetto merlato, bertesche quadrate sugli angoli su mensole"
+     },
+     {
+      "id": "tetto_sul_muro",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "niente parapetto: il tetto poggia sul muro"
+     },
+     {
+      "id": "ballatoio_di_legno",
+      "frequenza": 0.15,
+      "fonte": "torri di San Gimignano (buche pontaie e ballatoi)",
+      "nota": "ballatoio o bertesca di legno sporgente su travi infilate nel muro"
+     }
+    ]
+   },
+   {
+    "id": "tetto",
+    "valori": [
+     {
+      "id": "a_piramide",
+      "frequenza": 0.5,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "Longthorpe: tetto a piramide (rifatto)"
+     },
+     {
+      "id": "a_capanna_dentro_il_parapetto",
+      "frequenza": 0.25,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "nota": "Corbridge: tetto a capanna di lastre"
+     },
+     {
+      "id": "a_cono",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "solo torre tonda"
+     },
+     {
+      "id": "terrazza_piatta",
+      "frequenza": 0.1,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "il tetto di Longthorpe forse era piatto"
+     }
+    ]
+   },
+   {
+    "id": "manto",
+    "valori": [
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.35,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "solo torri di legno"
+     }
+    ]
+   },
+   {
+    "id": "aperture",
+    "valori": [
+     {
+      "id": "feritoie",
+      "frequenza": 0.45,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "nota": "piccole feritoie smussate"
+     },
+     {
+      "id": "monofore_a_spalle",
+      "frequenza": 0.3,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "finestre a una luce con la testa a spalle, scuri dentro con la stanga"
+     },
+     {
+      "id": "bifore_al_piano_nobile",
+      "frequenza": 0.25,
+      "fonte": "Vicar's Pele, Corbridge (Historic England, scheda 1044750)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "nota": "luci trilobate o bifore al primo piano"
+     }
+    ]
+   },
+   {
+    "id": "addosso",
+    "tipo": "insieme",
+    "nota": "più valori insieme: ognuno esce da solo con la sua frequenza",
+    "valori": [
+     {
+      "id": "buche_pontaie",
+      "frequenza": 0.45,
+      "fonte": "torri di San Gimignano (buche pontaie e ballatoi)",
+      "nota": "file di buche quadrate dove stavano le travi dei ponteggi"
+     },
+     {
+      "id": "latrina_sporgente",
+      "frequenza": 0.3,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "latrina che sporgeva dal muro, su mensole"
+     },
+     {
+      "id": "camino",
+      "frequenza": 0.25,
+      "fonte": "Longthorpe Tower (English Heritage, descrizione)",
+      "nota": "comignolo ottagonale"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      }
+     },
+     {
+      "id": "stendardo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "valori": [
+     {
+      "id": "prato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rovi_e_sassi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino_o_abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "sopra_addosso.coronamento",
+  "struttura.ingresso"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "accanto alla casa del signore",
+   "sulla porta o sulla cinta",
+   "altura sopra il villaggio"
+  ],
+  "esclusi": [
+   "in fila con le case"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "cono_tondo",
+   "parti": [
+    "tetto",
+    "tipo"
+   ],
+   "regola": "il cono solo sulla torre tonda, la capanna e la terrazza solo sulla quadrata",
+   "fonte": "canonico"
+  },
+  {
+   "id": "paglia_legno",
+   "parti": [
+    "manto",
+    "tipo"
+   ],
+   "regola": "paglia solo sulle torri di legno",
+   "fonte": "canonico"
+  },
+  {
+   "id": "legno_pietra",
+   "parti": [
+    "tipo",
+    "muratura"
+   ],
+   "regola": "le torri di legno non hanno muratura, contrafforti, buche pontaie, latrina né camino",
+   "fonte": "canonico"
+  },
+  {
+   "id": "terrazza_parapetto",
+   "parti": [
+    "tetto",
+    "coronamento"
+   ],
+   "regola": "la terrazza piatta vuole il parapetto merlato",
+   "fonte": "Longthorpe Tower (English Heritage, descrizione)"
+  }
+ ],
+ "segni_dal_reale": [
+  {
+   "id": "parapetto_caduto",
+   "caso": "Vicar's Pele, Corbridge (Historic England, scheda 1044750): il parapetto merlato è caduto quasi tutto tranne sul lato sud; i pezzi stanno al piede"
+  },
+  {
+   "id": "contrafforte_staccato",
+   "caso": "Longthorpe Tower (English Heritage, descrizione): un cedimento ha staccato il contrafforte nord-est dalla torre (fessura che si apre verso l'alto)"
+  },
+  {
+   "id": "porta_allargata",
+   "caso": "Longthorpe Tower (English Heritage, descrizione): una feritoia allargata a porta più tardi (stipiti di pietra diversa)"
+  },
+  {
+   "id": "piano_senza_travi",
+   "caso": "Vicar's Pele, Corbridge (Historic England, scheda 1044750): il secondo piano ha perso le travi, si vedono le buche vuote nel muro"
+  },
+  {
+   "id": "piede_marcio",
+   "caso": "torri di legno: pali marci al piede (come la palizzata)"
+  }
+ ]
+}

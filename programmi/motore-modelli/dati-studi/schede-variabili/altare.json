@@ -1,0 +1,861 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "altare",
+ "nodo": "E221 interno chiesa · O arredo fisso",
+ "data": "2026-12-25",
+ "stato": "compilazione del thread luoghi sacri (25/12): misure da mense medievali conservate, il resto canonico; da allargare con lo studio",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "mensa di Castor (Cambridgeshire): 6½ × 3 ft, smussata su tre lati, rotta in tre pezzi, consumata (waymarking.com wmVN41)",
+  "mense di Larling (8 ft × 6 in, croci 2¼ in) e Asthall (2 ft 10 in × 1 ft 11 in) (ndarchive.forwardinfaith.com 2022 'altars 3')",
+  "mensa di St Teilo (Museum Wales): usata come selciato, superficie erosa dal calpestio, segni di scalpello sotto e ai lati",
+  "altezza: Cram e O'Connell in newliturgicalmovement.org 2010 'on size of altars'",
+  "parte arredo_chiesa.json (scena) per altare, separazione, sedute"
+ ],
+ "pezzo_motore": "libreria-regole/codice/altare.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "blocco_in_muratura",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.7
+       }
+      },
+      "nota": "massiccio di muratura (conci o pietrame intonacato) con la mensa monolitica sopra; il tipo più diffuso nelle parrocchie (Larling, Lydbury North: «massive altar substructure»)"
+     },
+     {
+      "id": "mensa_su_pilastrini",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      },
+      "nota": "mensa su quattro o sei colonnine (Castor, rimessa su sei colonnine); più nelle cappelle e nelle chiese ricche"
+     },
+     {
+      "id": "mensa_su_fusto",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2.5,
+        "primo_rinascimento": 0.3
+       },
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.0
+       }
+      },
+      "nota": "mensa su un solo stipite centrale, forma antica"
+     },
+     {
+      "id": "cassa_con_arcatelle",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.2
+       },
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "primo_rinascimento": 1.3
+       }
+      },
+      "nota": "cassa di lastre con la fronte ad arcatelle cieche (gotico)"
+     },
+     {
+      "id": "mensa_su_due_spalle",
+      "frequenza": 0.11,
+      "fonte": "canonico",
+      "nota": "mensa appoggiata su due blocchi ai lati, fronte aperta sotto (altari minori e cappelle)"
+     },
+     {
+      "id": "tavola_di_legno",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.5,
+        "re": 0.1
+       }
+      },
+      "nota": "tavola di legno con la pietra sacra incassata al centro (altari poveri, cappelle di legno)"
+     }
+    ]
+   },
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "addossato_al_muro",
+      "frequenza": 0.62,
+      "fonte": "canonico",
+      "nota": "contro il muro di fondo o la corda dell'abside, a 0-0,3 m"
+     },
+     {
+      "id": "staccato",
+      "frequenza": 0.23,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "nota": "staccato dal muro di fondo 0,6-1,0 m, si gira attorno"
+     },
+     {
+      "id": "altare_laterale",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "altare minore contro il tramezzo o in una cappella laterale: più corto (Asthall: mensa 0,86 × 0,58 m)"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     1.5,
+     2.5
+    ],
+    "moda": 1.95,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Castor 6½ ft (1,98 m), Larling 8 ft (2,44 m); minimo rubricale 6 ft (1,83 m)"
+   },
+   {
+    "id": "lungo_laterale",
+    "campo": [
+     0.8,
+     1.4
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Asthall, cappella Cornwell: 2 ft 10 in (0,86 m)"
+   },
+   {
+    "id": "profondo",
+    "campo": [
+     0.55,
+     1.0
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Castor 3 ft (0,91 m), Asthall 1 ft 11 in (0,58 m), O'Connell 1 ft 9 in-1 ft 11 in senza tabernacolo"
+   },
+   {
+    "id": "alto",
+    "campo": [
+     0.95,
+     1.05
+    ],
+    "moda": 1.0,
+    "unita": "m",
+    "fonte": "scritto",
+    "nota": "Cram 3 ft 4 in (1,02 m), O'Connell 3 ft 5 in (1,04 m); altare con predella più basso di ~0,05"
+   },
+   {
+    "id": "mensa_spessa",
+    "campo": [
+     0.1,
+     0.2
+    ],
+    "moda": 0.15,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Larling «no less than six inches thick» (0,15 m)"
+   },
+   {
+    "id": "sporto_mensa",
+    "campo": [
+     0.04,
+     0.12
+    ],
+    "moda": 0.07,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "sporgenza della mensa oltre il basamento sui lati smussati"
+   },
+   {
+    "id": "croce_lato",
+    "campo": [
+     0.04,
+     0.07
+    ],
+    "moda": 0.057,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Larling: croci di consacrazione di 2¼ in (5,7 cm)"
+   },
+   {
+    "id": "gradino_alzata",
+    "campo": [
+     0.14,
+     0.2
+    ],
+    "moda": 0.17,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "predella_oltre_fronte",
+    "campo": [
+     0.7,
+     1.0
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "il celebrante sta in piedi sulla predella davanti alla mensa"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "bordo_mensa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "smusso_sotto_tre_lati",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "Castor: «bevelled on three sides and square cut on one long side» (il lato verso il muro resta dritto)"
+     },
+     {
+      "id": "smusso_tutto_attorno",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "nota": "altari staccati"
+     },
+     {
+      "id": "cavetto_modanato",
+      "frequenza": 0.17,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.5
+       }
+      },
+      "nota": "smusso concavo con listello"
+     },
+     {
+      "id": "spigolo_vivo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "croci",
+    "valori": [
+     {
+      "id": "cinque_incise",
+      "frequenza": 0.8,
+      "fonte": "misurato",
+      "nota": "una per angolo e una al centro, incise sulla mensa (Larling)"
+     },
+     {
+      "id": "pietra_sacra_incassata",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "pietra d'altare portatile con le sue croci incassata nella tavola"
+     },
+     {
+      "id": "consumate_quasi_invisibili",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "nota": "St Teilo: superficie erosa dal calpestio, la mensa era finita nel selciato"
+     }
+    ]
+   },
+   {
+    "id": "sepolcro",
+    "valori": [
+     {
+      "id": "nessuno_visibile",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "incavo_coperto_sulla_mensa",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "incavo quadro delle reliquie chiuso da una lastrina sigillata"
+     },
+     {
+      "id": "finestrella_nella_fronte",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.5
+       }
+      },
+      "nota": "fenestella confessionis"
+     }
+    ]
+   },
+   {
+    "id": "gradini",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.1
+       }
+      }
+     },
+     {
+      "id": "predella_di_legno",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "pedana di assi davanti all'altare"
+     },
+     {
+      "id": "un_gradino_di_pietra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_gradini",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "tovaglie",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna_spoglio",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "altare spogliato (Venerdì santo) o abbandonato"
+     },
+     {
+      "id": "una_tovaglia_corta",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "tre_tovaglie_lunghe_ai_lati",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.4
+       }
+      },
+      "nota": "tre tovaglie di lino, la superiore lunga fin quasi a terra sui fianchi"
+     }
+    ]
+   },
+   {
+    "id": "frontale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "paliotto_di_stoffa",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "antependium del colore del tempo liturgico, appeso sotto la tovaglia"
+     },
+     {
+      "id": "tavola_dipinta",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "paliotto_ricamato_con_frangia",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 3.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "colore_liturgico",
+    "valori": [
+     {
+      "id": "verde",
+      "frequenza": 0.32,
+      "fonte": "scritto"
+     },
+     {
+      "id": "bianco",
+      "frequenza": 0.25,
+      "fonte": "scritto"
+     },
+     {
+      "id": "rosso",
+      "frequenza": 0.23,
+      "fonte": "scritto"
+     },
+     {
+      "id": "viola",
+      "frequenza": 0.15,
+      "fonte": "scritto"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.05,
+      "fonte": "scritto"
+     }
+    ]
+   },
+   {
+    "id": "croce",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "croce_di_legno",
+      "frequenza": 0.33,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "croce_di_metallo_su_piede",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "croce_gigliata_dorata",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 3.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "candelieri",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_di_ferro_a_punta",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "due_di_ottone",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_di_legno_tornito",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "candele",
+    "valori": [
+     {
+      "id": "nuove",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "consumate_con_colature",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mozziconi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "dietro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "dossale_dipinto",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "tavola dipinta bassa appoggiata sul retro della mensa o su un gradino"
+     },
+     {
+      "id": "tende_su_aste",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "nota": "due tende laterali su quattro aste (altare «all'inglese»)"
+     },
+     {
+      "id": "trittico_ad_ante",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 2.5
+       }
+      }
+     },
+     {
+      "id": "croce_dipinta_appesa",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.5,
+        "britannica": 0.4
+       }
+      },
+      "nota": "croce dipinta su tavola sagomata appesa sopra l altare (Italia centrale)"
+     }
+    ]
+   },
+   {
+    "id": "oggetti",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "messale_su_cuscino",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "messale_su_leggio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calice_coperto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vicini",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lampada_pensile",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "candeliere_a_terra",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "inginocchiatoio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassetta_delle_offerte",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "pietra",
+    "valori": [
+     {
+      "id": "calcare_chiaro",
+      "frequenza": 0.42,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arenaria",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calcare_arenaria",
+      "frequenza": 0.13,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "basalto",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura_basamento",
+    "valori": [
+     {
+      "id": "intonaco_imbiancato",
+      "frequenza": 0.42,
+      "fonte": "canonico"
+     },
+     {
+      "id": "conci_a_vista",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intonaco_dipinto_a_finto_drappo",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.posizione",
+  "struttura.bordo_mensa",
+  "struttura.gradini",
+  "sopra_addosso.tovaglie",
+  "sopra_addosso.frontale",
+  "sopra_addosso.croce",
+  "sopra_addosso.dietro"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "chiesa",
+   "cappella"
+  ],
+  "esclusi": [
+   "ovunque altrove"
+  ],
+  "per_tipo": {
+   "tavola_di_legno": {
+    "ammessi": [
+     "cappella",
+     "chiesa"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "candelieri_gemelli",
+   "parti": [
+    "candelieri"
+   ],
+   "regola": "stesso tipo e stessa altezza, simmetrici rispetto alla croce",
+   "fonte": "canonico"
+  },
+  {
+   "id": "croce_al_centro",
+   "parti": [
+    "croce",
+    "mensa"
+   ],
+   "regola": "croce sull'asse della mensa, verso il retro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "frontale_sotto_tovaglia",
+   "parti": [
+    "frontale",
+    "tovaglie"
+   ],
+   "regola": "il paliotto pende sotto la tovaglia, la tovaglia lunga copre i fianchi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pietra_unica",
+   "parti": [
+    "mensa",
+    "basamento",
+    "gradini"
+   ],
+   "regola": "stessa pietra salvo V-RIP; il basamento intonacato nasconde la pietra",
+   "fonte": "canonico"
+  },
+  {
+   "id": "legno_senza_croci_incise",
+   "parti": [
+    "tipo",
+    "croci"
+   ],
+   "regola": "se tavola_di_legno allora pietra_sacra_incassata",
+   "fonte": "canonico"
+  },
+  {
+   "id": "arcatelle_a_vista",
+   "parti": [
+    "tipo",
+    "frontale"
+   ],
+   "regola": "se cassa_con_arcatelle il frontale si mette raramente (copre le arcatelle)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "staccato_senza_tende",
+   "parti": [
+    "posizione",
+    "dietro"
+   ],
+   "regola": "se staccato niente dossale appoggiato al muro né croce dipinta appesa: solo niente o dossale sulla mensa",
+   "fonte": "canonico"
+  },
+  {
+   "id": "retro_dritto_al_muro",
+   "parti": [
+    "bordo_mensa",
+    "posizione"
+   ],
+   "regola": "smusso su tre lati solo se addossato; staccato smussa tutto attorno",
+   "fonte": "misurato (Castor)"
+  }
+ ],
+ "segni": {
+  "nota": "danni da casi reali: mensa rotta e ricomposta (Castor, tre pezzi), superficie erosa (St Teilo), smussi consumati e scheggiati"
+ }
+}

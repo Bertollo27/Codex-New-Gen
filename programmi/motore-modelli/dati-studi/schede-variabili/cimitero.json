@@ -1,0 +1,467 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "cimitero",
+ "nodo": "E2 ambiente costruito · sagrato della chiesa",
+ "data": "2026-12-25",
+ "stato": "prima compilazione del thread luoghi sacri (25/12): misure vere di croce del sagrato e lastre, il resto canonico",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Historic England 1016337: croce del sagrato a tre gradini (2,45 × 2,35 m, alti 1,2 m), zoccolo 0,83 m × 0,7 m, fusto 0,28 m e ~3 m, alta ~4,9 m",
+  "Historic England 1014399: resta solo lo zoccolo con parte del fusto",
+  "sitelines.newcastle.gov.uk SMR 12207 (Ryton, Holy Cross): lastre del XII-XIII sec. larghe 0,57 m, spesse 0,10-0,14 m, croce su gradini con la spada, croce a cerchio con terminali a trifoglio; lastre rotte in due e riparate, bordi spezzati"
+ ],
+ "pezzo_motore": "libreria-regole/codice/cimitero.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "disposizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "file_est_ovest",
+      "frequenza": 0.7,
+      "fonte": "scritto",
+      "nota": "tombe in file con l'asse est-ovest, testa a ovest e piedi a est (si risorge guardando a oriente)"
+     },
+     {
+      "id": "sparse",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "tombe aggiunte dove c'è posto, sempre est-ovest ma non allineate"
+     }
+    ]
+   },
+   {
+    "id": "segnacoli",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tumuli_nudi",
+      "frequenza": 0.35,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.5,
+        "re": 0.2
+       }
+      },
+      "nota": "la gran parte dei poveri senza segno: solo il tumulo di terra che si abbassa negli anni"
+     },
+     {
+      "id": "croci_di_legno",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      },
+      "nota": "croce di legno piantata alla testa, a volte con un tettuccio a due falde"
+     },
+     {
+      "id": "lastre_con_croce",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 3.0
+       }
+      },
+      "nota": "lastra di pietra rastremata con la croce incisa o a rilievo e il simbolo del morto (Ryton, Holy Cross: lastre del XII-XIII sec.)"
+     },
+     {
+      "id": "stele_a_disco",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.0,
+        "iberica": 3.0
+       }
+      },
+      "nota": "stele con la testa a disco e la croce dentro, piantata alla testa (Europa del sud e Paesi Baschi)"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "tombe",
+    "campo": [
+     5,
+     14
+    ],
+    "moda": 8,
+    "unita": "",
+    "fonte": "stima",
+    "nota": "tombe visibili nel tratto di sagrato del pezzo"
+   },
+   {
+    "id": "tumulo_lungo",
+    "campo": [
+     1.7,
+     2.2
+    ],
+    "moda": 1.95,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "tumulo_largo",
+    "campo": [
+     0.55,
+     0.9
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "tumulo_alto",
+    "campo": [
+     0.05,
+     0.3
+    ],
+    "moda": 0.15,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "alto da fresco, poi si abbassa e sprofonda"
+   },
+   {
+    "id": "lastra_lunga",
+    "campo": [
+     1.6,
+     2.0
+    ],
+    "moda": 1.8,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "lastra_larga_testa",
+    "campo": [
+     0.45,
+     0.62
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Ryton, Holy Cross: lastra larga 0,57 m (sitelines.newcastle.gov.uk SMR 12207)"
+   },
+   {
+    "id": "lastra_spessa",
+    "campo": [
+     0.1,
+     0.18
+    ],
+    "moda": 0.14,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Ryton: 0,14 e 0,10 m"
+   },
+   {
+    "id": "croce_legno_alta",
+    "campo": [
+     0.7,
+     1.3
+    ],
+    "moda": 0.95,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "disco_diametro",
+    "campo": [
+     0.3,
+     0.5
+    ],
+    "moda": 0.4,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "croce_sagrato_alta",
+    "campo": [
+     3.0,
+     5.0
+    ],
+    "moda": 4.0,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Historic England 1016337: tre gradini alti 1,2 m, base 2,45 × 2,35 m, zoccolo 0,83 m di lato e 0,7 m alto, fusto 0,28 m di lato alla base e ~3 m, in tutto ~4,9 m"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "croce_del_sagrato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "croce_di_pietra_su_gradini",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "gradini, zoccolo con gli spigoli smussati che passa all'ottagono, fusto rastremato, testa a croce (Historic England 1016337)"
+     },
+     {
+      "id": "solo_zoccolo_e_moncone",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "nota": "caso reale comune: resta lo zoccolo con un pezzo di fusto, la testa abbattuta (Historic England 1014399: «the socket stone and part of the shaft»)"
+     }
+    ]
+   },
+   {
+    "id": "croce_incisa",
+    "valori": [
+     {
+      "id": "croce_fiorita",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "bracci che finiscono a giglio o a trifoglio (Ryton: «trefoil terminals»)"
+     },
+     {
+      "id": "croce_a_cerchio",
+      "frequenza": 0.35,
+      "fonte": "misurato",
+      "nota": "croce dentro un cerchio, «bracelet cross» (Ryton)"
+     },
+     {
+      "id": "croce_su_gradini",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "nota": "fusto che sale da una base a gradini (Ryton: «cross shaft rising from a stepped base»)"
+     }
+    ]
+   },
+   {
+    "id": "simbolo",
+    "valori": [
+     {
+      "id": "solo_croce",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spada",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "nota": "spada accanto al fusto: uomo d'arme (Ryton, lastra 1)"
+     },
+     {
+      "id": "forbici",
+      "frequenza": 0.15,
+      "fonte": "scritto",
+      "nota": "forbici: donna"
+     },
+     {
+      "id": "calice",
+      "frequenza": 0.15,
+      "fonte": "scritto",
+      "nota": "calice e libro: prete"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "fossa",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fossa_aperta_con_terra",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "fossa scavata col mucchio di terra accanto e la vanga piantata"
+     }
+    ]
+   },
+   {
+    "id": "offerte",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fiori_di_campo",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lume",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "recinto",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muretto_a_secco",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "muretto basso di pietre a secco su un lato del pezzo"
+     },
+     {
+      "id": "siepe",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "siepe di biancospino"
+     }
+    ]
+   },
+   {
+    "id": "erba",
+    "valori": [
+     {
+      "id": "tagliata_dalle_pecore",
+      "frequenza": 0.55,
+      "fonte": "scritto",
+      "nota": "il sagrato si dava a pascolo: erba bassa"
+     },
+     {
+      "id": "alta_incolta",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "albero",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tasso",
+      "frequenza": 0.45,
+      "fonte": "scritto",
+      "nota": "il tasso del sagrato, sempreverde, piantato accanto alla chiesa (lo fa conifera.py con specie tasso)"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "pietra",
+    "valori": [
+     {
+      "id": "arenaria",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "Ryton: arenaria bruna grossa e fine"
+     },
+     {
+      "id": "calcare_chiaro",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.disposizione",
+  "forma_base.segnacoli",
+  "struttura.croce_del_sagrato"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "sagrato della chiesa"
+  ],
+  "esclusi": [
+   "ovunque altrove"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "est_ovest",
+   "parti": [
+    "disposizione"
+   ],
+   "regola": "tutte le tombe con l'asse est-ovest, testa a ovest",
+   "fonte": "scritto"
+  },
+  {
+   "id": "misti",
+   "parti": [
+    "segnacoli"
+   ],
+   "regola": "il segnacolo prevalente copre metà-due terzi delle tombe; il resto sono tumuli nudi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "lastre_ricche",
+   "parti": [
+    "segnacoli",
+    "simbolo"
+   ],
+   "regola": "simbolo solo sulle lastre",
+   "fonte": "misurato"
+  },
+  {
+   "id": "una_croce",
+   "parti": [
+    "croce_del_sagrato"
+   ],
+   "regola": "una sola croce del sagrato, a sud della chiesa",
+   "fonte": "canonico"
+  }
+ ],
+ "segni": {
+  "nota": "danni da casi reali: lastre rotte e ricomposte, bordi spezzati (Ryton), croce del sagrato ridotta allo zoccolo (HE 1014399), tumuli sprofondati, croci di legno storte e marcite al piede, licheni"
+ }
+}

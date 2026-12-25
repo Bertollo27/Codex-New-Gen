@@ -1,0 +1,118 @@
+{
+ "formato": "regole/1",
+ "pezzo": "casa_signore",
+ "nota": "Casa del signore (G4). Struttura minima in codice/casa_signore.py: la sala con edifici_speciali.py; torre, casa lunga, stalla, granaio, piccionaia, cappella, tetti, porte, luci e scale dai loro generatori.",
+ "misure": {
+  "sala_lunga": {
+   "campo": [
+    11.0,
+    17.0
+   ],
+   "moda": 13.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili casa_signore.json: stima (sale padronali del XII-XIII secolo)"
+  },
+  "sala_larga": {
+   "campo": [
+    6.5,
+    9.5
+   ],
+   "moda": 7.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili casa_signore.json: stima"
+  },
+  "sottovolta_alta": {
+   "campo": [
+    2.6,
+    3.4
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili casa_signore.json: Boothby Pagnell, casa padronale normanna (scheda 1360056)"
+  },
+  "sala_alta": {
+   "campo": [
+    4.0,
+    6.5
+   ],
+   "moda": 5.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili casa_signore.json: Stokesay Castle (English Heritage, descrizione); Boothby Pagnell, casa padronale normanna (scheda 1360056)"
+  },
+  "altezza_torre": {
+   "campo": [
+    11.0,
+    17.0
+   ],
+   "moda": 13.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili casa_signore.json: Longthorpe Tower (English Heritage)"
+  }
+ },
+ "muro_per_scheda": {
+  "pietrame": "pietrame",
+  "pietra_a_corsi": "pietra_a_corsi",
+  "conci_squadrati": "conci_squadrati"
+ },
+ "stemma": [
+  [
+   0.62,
+   0.12,
+   0.1
+  ],
+  [
+   0.15,
+   0.25,
+   0.45
+  ],
+  [
+   0.12,
+   0.35,
+   0.18
+  ],
+  [
+   0.08,
+   0.08,
+   0.08
+  ],
+  [
+   0.7,
+   0.55,
+   0.15
+  ]
+ ],
+ "segni": {
+  "aperture_murate": {
+   "cursore": "usura",
+   "motivo": "Boothby Pagnell: porte e luci murate, archi di scarico visibili",
+   "fonte": "https://britishlistedbuildings.co.uk/101360056-boothby-manor-house-boothby-pagnell"
+  },
+  "finestra_cambiata": {
+   "cursore": "usura",
+   "motivo": "Boothby Pagnell: finestra a quattro luci del XVI secolo"
+  },
+  "cinta_abbattuta": {
+   "cursore": "usura",
+   "motivo": "Stokesay: muro di cinta abbattuto nel 1640",
+   "fonte": "https://www.english-heritage.org.uk/visit/places/stokesay-castle/history-and-stories/description/"
+  }
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "casa_signore",
+  "tutte": true,
+  "file": "schede-variabili/casa_signore.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "muri": "struttura.muri",
+   "difesa": "struttura.difesa",
+   "tetto": "sopra_addosso.tetto",
+   "camino": "sopra_addosso.camino",
+   "annessi": "attorno.annessi",
+   "finestre": "materiali_finitura_decoro.finestre",
+   "stemma": "materiali_finitura_decoro.stemma"
+  }
+ }
+}

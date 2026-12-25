@@ -1,0 +1,12 @@
+[
+ {"attrezzo": "zappa", "uso": "campo", "posizione": "appoggiato_al_muro", "addosso": "terra_o_fango", "innesto": "a_occhio", "legno_del_manico": "frassino", "lusso": 0.12},
+ {"attrezzo": "vanga_di_legno_ferrata", "uso": "orto", "posizione": "nel_campo", "testa": "legno_con_orlo_di_ferro", "addosso": "niente", "legno_del_manico": "frassino", "lusso": 0.12},
+ {"attrezzo": "falcetto", "uso": "campo", "posizione": "appeso_a_pioli", "addosso": "niente", "legno_del_manico": "faggio", "lusso": 0.12},
+ {"attrezzo": "forcone_di_legno", "uso": "fienile_o_aia", "posizione": "appoggiato_al_muro", "addosso": "fieno_o_paglia", "legno_del_manico": "frassino", "lusso": 0.0},
+ {"attrezzo": "rastrello_di_legno", "uso": "orto", "posizione": "nel_campo", "addosso": "niente", "legno_del_manico": "nocciolo_o_salice", "lusso": 0.12},
+ {"attrezzo": "falce_fienaia", "uso": "campo", "posizione": "in_mano", "addosso": "cote_appesa", "manico": "con_maniglie_falce", "legno_del_manico": "frassino", "lusso": 0.12},
+ {"attrezzo": "correggiato", "uso": "fienile_o_aia", "posizione": "appeso_a_pioli", "addosso": "niente", "legno_del_manico": "nocciolo_o_salice", "lusso": 0.0},
+ {"attrezzo": "roncola", "uso": "bosco", "posizione": "nel_campo", "addosso": "terra_o_fango", "legno_del_manico": "quercia", "lusso": 0.12},
+ {"attrezzo": "mazza_da_zolle", "uso": "campo", "posizione": "sul_carro", "testa": "legno_con_orlo_di_ferro", "addosso": "terra_o_fango", "legno_del_manico": "quercia", "lusso": 0.0},
+ {"attrezzo": "zappa", "uso": "orto", "posizione": "appeso_a_pioli", "innesto": "legato", "manico": "curvo_naturale", "addosso": "niente", "legno_del_manico": "nocciolo_o_salice", "lusso": 0.0}
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "tipo": "alabarda",
+  "uso": "porta_o_ponte",
+  "posizione": "appoggiata_al_muro",
+  "innesto": "a_cannone_con_bandelle",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "sì",
+  "ornamenti": "nessuno",
+  "testa": "ferro_grezzo",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "lancia_semplice",
+  "uso": "ronda",
+  "posizione": "a_terra",
+  "innesto": "a_cannone_semplice",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "no",
+  "ornamenti": "nessuno",
+  "testa": "ferro_grezzo",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "roncone_o_falcione",
+  "uso": "ronda",
+  "posizione": "appoggiata_al_muro",
+  "innesto": "a_cannone_con_bandelle",
+  "asta": "ottagonale",
+  "puntale_in_fondo": "no",
+  "ornamenti": "nessuno",
+  "testa": "acciaio_brunito",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "spiedo",
+  "uso": "porta_o_ponte",
+  "posizione": "appoggiata_al_muro",
+  "innesto": "a_cannone_con_bandelle",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "sì",
+  "ornamenti": "nappa",
+  "testa": "ferro_grezzo",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "partigiana",
+  "uso": "parata",
+  "posizione": "appoggiata_al_muro",
+  "innesto": "a_cannone_con_bandelle",
+  "asta": "rivestita_di_velluto_e_chiodi",
+  "puntale_in_fondo": "sì",
+  "ornamenti": "nappa",
+  "testa": "inciso_e_dorato",
+  "lusso": 0.85
+ },
+ {
+  "tipo": "picca",
+  "uso": "rastrelliera",
+  "posizione": "rastrelliera",
+  "innesto": "a_cannone_con_bandelle",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "no",
+  "ornamenti": "nessuno",
+  "testa": "ferro_grezzo",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "forcone_o_falce_inastata",
+  "uso": "ronda",
+  "posizione": "a_terra",
+  "innesto": "a_cannone_semplice",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "no",
+  "ornamenti": "nessuno",
+  "testa": "ferro_grezzo",
+  "lusso": 0.0
+ },
+ {
+  "tipo": "alabarda",
+  "uso": "parata",
+  "posizione": "appoggiata_al_muro",
+  "innesto": "a_cannone_con_bandelle",
+  "asta": "ottagonale",
+  "puntale_in_fondo": "sì",
+  "ornamenti": "stemma_inciso",
+  "testa": "inciso_e_dorato",
+  "lusso": 0.7
+ },
+ {
+  "tipo": "lancia_semplice",
+  "uso": "rastrelliera",
+  "posizione": "rastrelliera",
+  "innesto": "a_cannone_semplice",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "sì",
+  "ornamenti": "nessuno",
+  "testa": "acciaio_brunito",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "roncone_o_falcione",
+  "uso": "porta_o_ponte",
+  "posizione": "a_terra",
+  "innesto": "a_cannone_semplice",
+  "asta": "frassino_tondo",
+  "puntale_in_fondo": "no",
+  "ornamenti": "nessuno",
+  "testa": "ferro_grezzo",
+  "lusso": 0.12
+ }
+]

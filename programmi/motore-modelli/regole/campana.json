@@ -1,0 +1,114 @@
+{
+ "formato": "regole/1",
+ "pezzo": "campana",
+ "nota": "Campane col ceppo e il supporto (G4, luoghi sacri). Struttura minima in codice/campana.py. Variabili e coerenze dalla scheda ricerca-reale/schede-variabili/campana.json; qui misure, segni e tinte. Gli agganci per la chiesa (luce minima, asse, ingombro col ceppo) stanno nel json di ogni campana generata.",
+ "misure": {
+  "diametro_bocca": {
+   "campo": [
+    0.25,
+    1.2
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "scheda delle variabili campana.json: V&A O58550 0,635 m; Met campana di chiesa 1597 alta 0,39 m; campane di villaggio 0,4-0,9"
+  },
+  "altezza_su_diametro": {
+   "campo": [
+    0.72,
+    1.0
+   ],
+   "moda": 0.8,
+   "unita": "",
+   "fonte": "scheda delle variabili campana.json: V&A O58550: 62,7 cm alta con l'ansa, 63,5 cm di bocca (corpo ≈ 0,8 Ø)"
+  },
+  "labbro_su_diametro": {
+   "campo": [
+    0.066,
+    0.083
+   ],
+   "moda": 0.074,
+   "unita": "",
+   "fonte": "scheda delle variabili campana.json: spessore del labbro (dove batte il battaglio) ≈ 1/12-1/15 del diametro, regola dei fonditori"
+  },
+  "massa_su_diametro_cubo": {
+   "campo": [
+    530,
+    700
+   ],
+   "moda": 600,
+   "unita": "kg/m3",
+   "fonte": "scheda delle variabili campana.json: V&A O58550: 150 kg per 0,635 m (600 × 0,635³ = 154)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "segni": {
+  "crepa_dalla_bocca": {
+   "cursore": "eta",
+   "probabilita": 0.15,
+   "intensita": [
+    0.2,
+    0.8
+   ],
+   "motivo": "caso reale V&A O58550: «a long crack running vertically from the base», campana trovata crepata nel sagrato"
+  },
+  "labbro_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.001,
+    0.004
+   ],
+   "motivo": "il battaglio batte sempre negli stessi due punti del labbro: spiazzi lucidi e consumati dentro"
+  }
+ },
+ "tinte": {
+  "verderame": [
+   0.36,
+   0.55,
+   0.45
+  ],
+  "bronzo_patina": [
+   0.36,
+   0.3,
+   0.2
+  ],
+  "bronzo_bruno": [
+   0.3,
+   0.2,
+   0.12
+  ],
+  "fonte": "colori indicativi a occhio (bronzo esposto: patina verde chiara; al coperto bruno scuro)"
+ },
+ "set": {
+  "a_se": true
+ },
+ "agganci_per_la_chiesa": {
+  "luce_minima": "diametro + 0,25 m",
+  "nota": "ogni campana.json generato porta agganci.campane[] con asse_z, ceppo_lungo_m, alto_con_ceppo_m, raggio_di_oscillazione_m e massa_kg; con supporto vela anche agganci.vela"
+ },
+ "variabili": {
+  "scheda": "campana",
+  "tutte": true,
+  "file": "schede-variabili/campana.json",
+  "gruppi": {
+   "supporto": "forma_base.supporto",
+   "profilo": "forma_base.profilo",
+   "numero": "struttura.numero",
+   "appesa": "struttura.appesa",
+   "corona": "struttura.corona",
+   "cordoni": "struttura.cordoni",
+   "battaglio": "struttura.battaglio",
+   "corda": "sopra_addosso.corda",
+   "scritta": "sopra_addosso.scritta",
+   "posto": "attorno.posto",
+   "segni_attorno": "attorno.segni_attorno",
+   "bronzo": "materiali_finitura_decoro.bronzo",
+   "legno_ceppo": "materiali_finitura_decoro.legno_ceppo"
+  }
+ }
+}

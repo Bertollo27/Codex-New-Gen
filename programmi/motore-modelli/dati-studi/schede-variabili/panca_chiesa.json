@@ -1,0 +1,599 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "panca_chiesa",
+ "nodo": "E221 interno chiesa · O arredo (sedute)",
+ "data": "2026-12-25",
+ "stato": "compilazione del thread luoghi sacri (25/12): misure di testate conservate al V&A, il resto canonico",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "V&A, testate di banco inglesi XV sec.: O176134 (Suffolk ca. 1470, 117,6 × 55,5 × 13,7 cm, poppyhead, drago sul gomito, mortase per seduta, schienale e mensola dei libri), O176571 (109,5 × 49 × 8,5 cm, leone sul gomito), O100761 (65 × 34,6 cm, poppyhead perduto e figura rovinata), O100755 (65 × 46 cm, poppyhead a maschera, figura del gomito perduta), O321361 (71,1 × 35,6 cm), O321648 (Devon 1480-1520)",
+  "V&A O176134: «Until bench seating was installed in the naves of many English churches during the 1400s, the congregation stood or knelt»",
+  "arredo_chiesa.json (scena): sedute nessuna_in_piedi / panche_di_pietra_ai_muri / panche_di_legno"
+ ],
+ "pezzo_motore": "libreria-regole/codice/panca_chiesa.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "panca_di_pietra_al_muro",
+      "frequenza": 0.16,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.3
+       }
+      },
+      "nota": "sedile in muratura lungo i muri della navata, per vecchi e malati («the weakest go to the wall»): prima del 1400 la gente stava in piedi o in ginocchio"
+     },
+     {
+      "id": "panca_a_gambe",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.2,
+        "re": 0.2
+       }
+      },
+      "nota": "asse spessa su quattro gambe piantate di sbieco o su due cavalletti, spostabile"
+     },
+     {
+      "id": "banco_a_testate_squadrate",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.4
+       }
+      },
+      "nota": "testate rettangolari con riquadri intagliati (Devon, Cornovaglia, Somerset; V&A O321648, 1480-1520)"
+     },
+     {
+      "id": "banco_a_testate_con_poppyhead",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      },
+      "nota": "testate con il «poppy head» in cima, spesso un giglio, e figura sul gomito (Suffolk, Norfolk: V&A O176134, O176571, ca. 1470)"
+     },
+     {
+      "id": "banco_a_testate_sagomate",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.8,
+        "re": 0.9
+       }
+      },
+      "nota": "testata a profilo semplice, cima a spalle o arrotondata, senza intaglio"
+     }
+    ]
+   },
+   {
+    "id": "file",
+    "principale": true,
+    "valori": [
+     {
+      "id": "una_panca",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fila_di_due",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "due banchi uno dietro l'altro, stesso disegno"
+     },
+     {
+      "id": "fila_di_tre",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "tre file: si vede la serie coordinata e il passo"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     1.6,
+     3.6
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "un banco tiene 3-6 persone a ~0,5 m l'una; le file di navata coprono da muro a corridoio"
+   },
+   {
+    "id": "seduta_alta",
+    "campo": [
+     0.4,
+     0.47
+    ],
+    "moda": 0.43,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "come le sedute dei tavoli (sedia.json); i banchi medievali stanno un po' più bassi dei moderni"
+   },
+   {
+    "id": "seduta_profonda",
+    "campo": [
+     0.25,
+     0.36
+    ],
+    "moda": 0.3,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "sedili medievali stretti, 10-14 in"
+   },
+   {
+    "id": "testata_alta",
+    "campo": [
+     0.65,
+     1.18
+    ],
+    "moda": 0.95,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "V&A: Suffolk XV sec. 65 cm (senza poppyhead), 71 cm; con poppyhead 109,5 e 117,6 cm (O176571, O176134)"
+   },
+   {
+    "id": "testata_larga",
+    "campo": [
+     0.35,
+     0.56
+    ],
+    "moda": 0.48,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "V&A: 34,6-35,6 cm le semplici, 46-55,5 cm quelle col gomito"
+   },
+   {
+    "id": "testata_spessa",
+    "campo": [
+     0.065,
+     0.137
+    ],
+    "moda": 0.09,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "V&A: 6,35 cm (Devon), 8,5 cm (O176571), 13,7 cm (O176134)"
+   },
+   {
+    "id": "passo_file",
+    "campo": [
+     0.78,
+     0.95
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "distanza fra una fila e l'altra per stare in ginocchio"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "schienale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "traversa_singola",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "schienale_a_tavole",
+      "frequenza": 0.28,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "nota": "tavole con la cimasa modanata, incastrate nella testata (mortase per seduta, schienale e mensola dei libri: V&A O176134)"
+     },
+     {
+      "id": "schienale_traforato",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.5
+       }
+      },
+      "nota": "fascia alta a trafori gotici"
+     }
+    ]
+   },
+   {
+    "id": "mensola_libri",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mensola_dietro",
+      "frequenza": 0.25,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.0
+       }
+      },
+      "nota": "mensola per i libri sul retro dello schienale, per chi siede dietro (V&A O176134: mortasa per il «bookshelf»)"
+     }
+    ]
+   },
+   {
+    "id": "inginocchiatoio",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asse_bassa",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "nota": "asse bassa davanti ai piedi per inginocchiarsi"
+     }
+    ]
+   },
+   {
+    "id": "pedana",
+    "valori": [
+     {
+      "id": "sul_pavimento",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pedana_di_assi",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.4
+       }
+      },
+      "nota": "i banchi stanno su un tavolato rialzato di 5-10 cm, sopra il pavimento di terra o lastre (contro l'umido)"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "decoro_testata",
+    "principale": true,
+    "valori": [
+     {
+      "id": "liscia",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.5,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "smussi_e_modanature",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "bordi smussati e modanature incise, gomito con contrafforte"
+     },
+     {
+      "id": "tracerie_cieche",
+      "frequenza": 0.22,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      },
+      "nota": "faccia della testata intagliata a trifogli, tracerie a cuspide e pinnacoli (V&A O176134)"
+     },
+     {
+      "id": "riquadri_intagliati",
+      "frequenza": 0.23,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      },
+      "nota": "riquadri con stemmi, strumenti, fogliame (Devon, V&A O321648)"
+     }
+    ]
+   },
+   {
+    "id": "cima_testata",
+    "valori": [
+     {
+      "id": "piatta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "poppyhead_a_giglio",
+      "frequenza": 0.3,
+      "fonte": "misurato",
+      "nota": "giglio a tre foglie sopra una modanatura a ogiva"
+     },
+     {
+      "id": "poppyhead_a_maschera",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "nota": "maschera grottesca con copricapo a corna, spalle a foglie (V&A O100755)"
+     },
+     {
+      "id": "a_spalle",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "gomito",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gomito_a_contrafforte",
+      "frequenza": 0.3,
+      "fonte": "misurato",
+      "nota": "gomito sporgente col contrafforte modanato (V&A O100761)"
+     },
+     {
+      "id": "figura_sul_gomito",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.0
+       }
+      },
+      "nota": "animale seduto sul gomito: drago, leone (V&A O176134, O176571)"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "oggetti",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "libro_aperto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cuscino_da_ginocchio",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      }
+     },
+     {
+      "id": "berretto_e_bastone",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "candela_su_bugia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.65,
+      "fonte": "misurato",
+      "nota": "tutte le testate V&A sono di quercia"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "pietra",
+    "valori": [
+     {
+      "id": "calcare_chiaro",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arenaria",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "legno_nudo_scurito",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "quercia ingrigita e lucidata dall'uso dove si appoggiano mani e schiene"
+     },
+     {
+      "id": "tracce_di_colore",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.5
+       }
+      },
+      "nota": "tracce di rosso e verde negli incavi"
+     },
+     {
+      "id": "cerato_scuro",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.file",
+  "struttura.schienale",
+  "sopra_addosso.decoro_testata"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "chiesa",
+   "cappella"
+  ],
+  "esclusi": [
+   "ovunque altrove"
+  ],
+  "per_tipo": {
+   "panca_di_pietra_al_muro": {
+    "ammessi": [
+     "chiesa"
+    ],
+    "nota": "solo contro un muro"
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "file_coordinate",
+   "parti": [
+    "file"
+   ],
+   "regola": "tutti i banchi di una serie hanno lo stesso disegno; cambiano solo i segni d'uso e i danni",
+   "fonte": "canonico"
+  },
+  {
+   "id": "testate_solo_banchi",
+   "parti": [
+    "tipo",
+    "decoro_testata",
+    "cima_testata",
+    "gomito"
+   ],
+   "regola": "decoro, cima e gomito solo coi tipi banco_a_testate_*; poppyhead solo con banco_a_testate_con_poppyhead",
+   "fonte": "misurato"
+  },
+  {
+   "id": "pietra_senza_schienale",
+   "parti": [
+    "tipo",
+    "schienale"
+   ],
+   "regola": "la panca di pietra ha per schienale il muro: niente schienale, niente mensola",
+   "fonte": "canonico"
+  },
+  {
+   "id": "mensola_con_schienale",
+   "parti": [
+    "mensola_libri",
+    "schienale"
+   ],
+   "regola": "mensola solo con schienale_a_tavole o traforato",
+   "fonte": "misurato"
+  },
+  {
+   "id": "pietra_una_sola",
+   "parti": [
+    "tipo",
+    "file"
+   ],
+   "regola": "la panca al muro non fa file",
+   "fonte": "canonico"
+  }
+ ],
+ "segni": {
+  "nota": "danni da casi reali V&A: poppyhead perduto (O100761), figura del gomito perduta (O100755), volti scalpellati dagli iconoclasti (O100761: «damage to the figure's face»), sedili consumati e lucidi, graffiti incisi"
+ }
+}

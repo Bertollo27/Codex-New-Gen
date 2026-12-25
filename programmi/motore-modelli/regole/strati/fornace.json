@@ -1,0 +1,211 @@
+[
+ {
+  "tipo": "tonda_a_una_bocca",
+  "momento": "in_cottura",
+  "copertura": "copertura_provvisoria_di_cocci_e_argilla",
+  "parete": "argilla_e_pietre",
+  "prefurnio": "arco_di_pietra",
+  "fossa": "fossa_rivestita_di_pietre",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "crepe_da_calore",
+   "rattoppi_d_argilla",
+   "vetrificazione_attorno_alla_bocca"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "fascine_e_legna_minuta",
+   "attrezzi_del_fuochista",
+   "mucchio_di_cenere"
+  ],
+  "argilla": "rossa",
+  "legno": "quercia",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "ovale_a_due_bocche",
+  "momento": "carica_pronta",
+  "copertura": "cupola_fissa_con_sfiatatoi",
+  "parete": "mattoni",
+  "prefurnio": "arco_di_mattoni",
+  "fossa": "fossa_di_terra",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "crepe_da_calore"
+  ],
+  "attorno": [
+   "vasi_cotti_in_fila",
+   "ciocchi_accatastati",
+   "cesta_di_vasi_crudi",
+   "attrezzi_del_fuochista"
+  ],
+  "argilla": "gialla_chiara",
+  "legno": "faggio",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "scavata_nel_pendio",
+  "momento": "carica_pronta",
+  "copertura": "copertura_provvisoria_di_cocci_e_argilla",
+  "parete": "pietra",
+  "prefurnio": "architrave_di_pietra",
+  "fossa": "fossa_rivestita_di_pietre",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "vetrificazione_attorno_alla_bocca",
+   "rattoppi_d_argilla"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "fascine_e_legna_minuta",
+   "mucchio_di_cenere"
+  ],
+  "argilla": "grigia",
+  "legno": "castagno",
+  "lusso": 0.1
+ },
+ {
+  "tipo": "tonda_a_una_bocca",
+  "momento": "appena_sfornata",
+  "copertura": "aperta",
+  "parete": "argilla_e_pietre",
+  "prefurnio": "arco_di_pietra",
+  "fossa": "fossa_di_terra",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "rattoppi_d_argilla"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "vasi_cotti_in_fila",
+   "attrezzi_del_fuochista"
+  ],
+  "argilla": "rossa",
+  "legno": "castagno",
+  "lusso": 0.2
+ },
+ {
+  "tipo": "tonda_a_una_bocca",
+  "momento": "fredda_e_vuota",
+  "copertura": "cupola_fissa_con_sfiatatoi",
+  "parete": "mattoni",
+  "prefurnio": "arco_di_mattoni",
+  "fossa": "piano_a_terra_senza_fossa",
+  "segni": [
+   "crepe_da_calore"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "ciocchi_accatastati",
+   "mucchio_di_cenere"
+  ],
+  "argilla": "gialla_chiara",
+  "legno": "quercia",
+  "lusso": 0.45
+ },
+ {
+  "tipo": "scavata_nel_pendio",
+  "momento": "in_cottura",
+  "copertura": "cupola_fissa_con_sfiatatoi",
+  "parete": "pietra",
+  "prefurnio": "arco_di_pietra",
+  "fossa": "fossa_rivestita_di_pietre",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "crepe_da_calore",
+   "vetrificazione_attorno_alla_bocca"
+  ],
+  "attorno": [
+   "fascine_e_legna_minuta",
+   "attrezzi_del_fuochista",
+   "cesta_di_vasi_crudi"
+  ],
+  "argilla": "rossa",
+  "legno": "faggio",
+  "lusso": 0.3
+ },
+ {
+  "tipo": "tonda_a_una_bocca",
+  "momento": "in_cottura",
+  "copertura": "copertura_provvisoria_di_cocci_e_argilla",
+  "parete": "argilla_e_pietre",
+  "prefurnio": "architrave_di_pietra",
+  "fossa": "fossa_di_terra",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "crepe_da_calore",
+   "rattoppi_d_argilla"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "fascine_e_legna_minuta",
+   "ciocchi_accatastati",
+   "attrezzi_del_fuochista"
+  ],
+  "argilla": "rossa",
+  "legno": "pino",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "ovale_a_due_bocche",
+  "momento": "fredda_e_vuota",
+  "copertura": "aperta",
+  "parete": "mattoni",
+  "prefurnio": "arco_di_mattoni",
+  "fossa": "piano_a_terra_senza_fossa",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "crepe_da_calore"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "mucchio_di_cenere",
+   "fascine_e_legna_minuta"
+  ],
+  "argilla": "grigia",
+  "legno": "faggio",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "scavata_nel_pendio",
+  "momento": "appena_sfornata",
+  "copertura": "aperta",
+  "parete": "pietra",
+  "prefurnio": "arco_di_pietra",
+  "fossa": "fossa_di_terra",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "vetrificazione_attorno_alla_bocca"
+  ],
+  "attorno": [
+   "vasi_cotti_in_fila",
+   "fascine_e_legna_minuta",
+   "attrezzi_del_fuochista",
+   "cesta_di_vasi_crudi"
+  ],
+  "argilla": "rossa",
+  "legno": "quercia",
+  "lusso": 0.05
+ },
+ {
+  "tipo": "tonda_a_una_bocca",
+  "momento": "carica_pronta",
+  "copertura": "cupola_fissa_con_sfiatatoi",
+  "parete": "argilla_e_pietre",
+  "prefurnio": "architrave_di_pietra",
+  "fossa": "fossa_rivestita_di_pietre",
+  "segni": [
+   "annerimento_sopra_la_bocca",
+   "rattoppi_d_argilla",
+   "crepe_da_calore"
+  ],
+  "attorno": [
+   "cumulo_degli_scarti",
+   "fascine_e_legna_minuta",
+   "cesta_di_vasi_crudi"
+  ],
+  "argilla": "gialla_chiara",
+  "legno": "castagno",
+  "lusso": 0.25
+ }
+]

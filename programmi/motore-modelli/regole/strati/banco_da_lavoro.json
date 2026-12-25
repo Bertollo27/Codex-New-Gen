@@ -1,0 +1,12 @@
+[
+ {"tipo": "banco_pesante_a_quattro_gambe", "mestiere": "falegname", "gambe": "quattro_divaricate_a_tenone", "accessori": "fori_per_valletto", "piano": "asse_unica_spessa", "legno": "quercia", "sopra": "attrezzi_sparsi", "posizione": "contro_il_muro", "lusso": 0.25},
+ {"tipo": "banco_pesante_a_quattro_gambe", "mestiere": "macellaio", "gambe": "blocchi_di_tronco", "accessori": "nessuno", "piano": "asse_unica_spessa", "legno": "olmo", "sopra": "pezzo_in_lavorazione", "posizione": "al_centro_della_bottega", "lusso": 0.12},
+ {"tipo": "tavola_su_cavalletti", "mestiere": "tessitore_o_sarto", "gambe": "cavalletti", "accessori": "nessuno", "piano": "due_assi", "legno": "faggio", "sopra": "pezzo_in_lavorazione", "posizione": "sotto_la_finestra", "lusso": 0.25},
+ {"tipo": "tavola_su_cavalletti", "mestiere": "casa", "gambe": "cavalletti", "accessori": "nessuno", "piano": "asse_unica_spessa", "legno": "quercia", "sopra": "attrezzi_sparsi", "posizione": "sotto_la_tettoia_esterna", "lusso": 0.0},
+ {"tipo": "banco_basso_da_sedere", "mestiere": "calzolaio_o_conciatore", "gambe": "quattro_divaricate_a_tenone", "accessori": "ripiano_sotto", "piano": "asse_unica_spessa", "legno": "faggio", "sopra": "pezzo_in_lavorazione", "posizione": "contro_il_muro", "lusso": 0.12},
+ {"tipo": "banco_basso_da_sedere", "mestiere": "falegname", "gambe": "blocchi_di_tronco", "accessori": "nessuno", "piano": "asse_unica_spessa", "legno": "olmo", "sopra": "trucioli", "posizione": "sotto_la_tettoia_esterna", "lusso": 0.0},
+ {"tipo": "banco_con_morsa_di_legno", "mestiere": "falegname", "gambe": "quattro_divaricate_a_tenone", "accessori": "arresto_di_piallatura", "piano": "asse_unica_spessa", "legno": "quercia", "sopra": "pezzo_in_lavorazione", "posizione": "sotto_la_finestra", "lusso": 0.4},
+ {"tipo": "banco_con_morsa_di_legno", "mestiere": "falegname", "gambe": "quattro_divaricate_a_tenone", "accessori": "ripiano_sotto", "piano": "due_assi", "legno": "faggio", "sopra": "vuoto", "posizione": "al_centro_della_bottega", "lusso": 0.25},
+ {"tipo": "banco_di_vendita_ribaltabile", "mestiere": "macellaio", "piano": "due_assi", "legno": "quercia", "sopra": "pezzo_in_lavorazione", "posizione": "sotto_la_finestra", "lusso": 0.25},
+ {"tipo": "banco_pesante_a_quattro_gambe", "mestiere": "fabbro", "gambe": "quattro_divaricate_a_tenone", "accessori": "nessuno", "piano": "due_assi", "legno": "olmo", "sopra": "attrezzi_sparsi", "posizione": "contro_il_muro", "lusso": 0.12}
+]

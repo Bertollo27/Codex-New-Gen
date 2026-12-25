@@ -1,0 +1,266 @@
+{
+ "formato": "regole/1",
+ "pezzo": "altare",
+ "nota": "Altare di chiesa di villaggio (G4, luoghi sacri). Struttura minima in codice/altare.py: basamento del tipo, mensa con bordo e croci, gradini, ciò che sta sopra (tovaglie, paliotto, croce, candelieri, dossale, oggetti), vicini. Variabili, frequenze e coerenze dalla scheda ricerca-reale/schede-variabili/altare.json; qui misure, segni e tinte.",
+ "misure": {
+  "lungo": {
+   "campo": [
+    1.5,
+    2.5
+   ],
+   "moda": 1.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: Castor 6½ ft (1,98 m), Larling 8 ft (2,44 m); minimo rubricale 6 ft (1,83 m)"
+  },
+  "lungo_laterale": {
+   "campo": [
+    0.8,
+    1.4
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: Asthall, cappella Cornwell: 2 ft 10 in (0,86 m)"
+  },
+  "profondo": {
+   "campo": [
+    0.55,
+    1.0
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: Castor 3 ft (0,91 m), Asthall 1 ft 11 in (0,58 m), O'Connell 1 ft 9 in-1 ft 11 in senza tabernacolo"
+  },
+  "alto": {
+   "campo": [
+    0.92,
+    1.1
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: Cram 3 ft 4 in (1,02 m), O'Connell 3 ft 5 in (1,04 m); altare con predella più basso di ~0,05; campo allargato con arredo_chiesa.json (misure V&A/Met 0,87-1,16)"
+  },
+  "mensa_spessa": {
+   "campo": [
+    0.1,
+    0.2
+   ],
+   "moda": 0.15,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: Larling «no less than six inches thick» (0,15 m)"
+  },
+  "sporto_mensa": {
+   "campo": [
+    0.04,
+    0.12
+   ],
+   "moda": 0.07,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: sporgenza della mensa oltre il basamento sui lati smussati"
+  },
+  "croce_lato": {
+   "campo": [
+    0.04,
+    0.07
+   ],
+   "moda": 0.057,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: Larling: croci di consacrazione di 2¼ in (5,7 cm)"
+  },
+  "gradino_alzata": {
+   "campo": [
+    0.14,
+    0.2
+   ],
+   "moda": 0.17,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: stima"
+  },
+  "predella_oltre_fronte": {
+   "campo": [
+    0.7,
+    1.0
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili altare.json: il celebrante sta in piedi sulla predella davanti alla mensa"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "segni": {
+  "mensa_rotta_ricomposta": {
+   "cursore": "eta",
+   "probabilita": 0.14,
+   "intensita": [
+    2,
+    3
+   ],
+   "motivo": "caso reale: la mensa di Castor è rotta in tre pezzi e rimessa insieme (sepolta o usata come selciato e poi recuperata)"
+  },
+  "spigoli_scheggiati": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    3
+   ],
+   "motivo": "urti di candelieri, messale e oggetti sugli spigoli della mensa; Castor «much worn and weathered»"
+  },
+  "superficie_erosa": {
+   "cursore": "eta",
+   "probabilita": 0.1,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "caso reale: St Teilo, mensa erosa dal calpestio quando stava nel selciato"
+  },
+  "gradino_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.003,
+    0.008
+   ],
+   "motivo": "incavo al centro del gradino dove si inginocchia e sale il celebrante (calpestio)"
+  },
+  "cera_colata": {
+   "cursore": "usura",
+   "probabilita": 0.75,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "gocce di cera cadute dalle candele attorno ai candelieri"
+  },
+  "fumo_di_candela": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    0.8
+   ],
+   "motivo": "il fumo delle candele annerisce sopra i candelieri (dossale, muro)"
+  },
+  "intonaco_scrostato": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "intensita": [
+    0.15,
+    0.45
+   ],
+   "motivo": "umido di risalita al piede del basamento intonacato"
+  },
+  "frontale_sbiadito": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.2,
+    0.6
+   ],
+   "motivo": "la luce dalle finestre scolora il paliotto, di più in alto"
+  },
+  "tarlo": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "fori di tarlo nel legno vecchio (predella, tavola, dossale)"
+  }
+ },
+ "tinte": {
+  "colori_liturgici": {
+   "verde": [
+    0.16,
+    0.33,
+    0.18
+   ],
+   "bianco": [
+    0.86,
+    0.82,
+    0.7
+   ],
+   "rosso": [
+    0.55,
+    0.1,
+    0.08
+   ],
+   "viola": [
+    0.3,
+    0.14,
+    0.34
+   ],
+   "nero": [
+    0.07,
+    0.07,
+    0.08
+   ]
+  },
+  "oro": [
+   0.84,
+   0.64,
+   0.25
+  ],
+  "cera": [
+   0.9,
+   0.84,
+   0.66
+  ],
+  "intonaco": [
+   0.86,
+   0.84,
+   0.78
+  ],
+  "blu_dipinto": [
+   0.12,
+   0.2,
+   0.42
+  ],
+  "rosso_dipinto": [
+   0.55,
+   0.14,
+   0.1
+  ],
+  "incarnato": [
+   0.86,
+   0.68,
+   0.55
+  ],
+  "fonte": "colori indicativi a occhio (pigmenti medievali: azzurrite, cinabro, oro di foglia); da misurare"
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "altare",
+  "tutte": true,
+  "file": "schede-variabili/altare.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "posizione": "forma_base.posizione",
+   "bordo_mensa": "struttura.bordo_mensa",
+   "croci": "struttura.croci",
+   "sepolcro": "struttura.sepolcro",
+   "gradini": "struttura.gradini",
+   "tovaglie": "sopra_addosso.tovaglie",
+   "frontale": "sopra_addosso.frontale",
+   "colore_liturgico": "sopra_addosso.colore_liturgico",
+   "croce": "sopra_addosso.croce",
+   "candelieri": "sopra_addosso.candelieri",
+   "candele": "sopra_addosso.candele",
+   "dietro": "sopra_addosso.dietro",
+   "oggetti": "sopra_addosso.oggetti",
+   "vicini": "attorno.vicini",
+   "pietra": "materiali_finitura_decoro.pietra",
+   "finitura_basamento": "materiali_finitura_decoro.finitura_basamento",
+   "legno": "materiali_finitura_decoro.legno"
+  },
+  "non_costruibili": {},
+  "nota": "ogni altare scrive in regole.variabili valore e stato; l'etichetta viene da righe_pezzo"
+ }
+}

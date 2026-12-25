@@ -1,0 +1,489 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "fonte_battesimale",
+ "nodo": "E221 interno chiesa · O arredo fisso",
+ "data": "2026-12-25",
+ "stato": "compilazione del thread luoghi sacri (25/12): misure dai fonti di Met e V&A (arredo_chiesa.json), tipi e coperchi canonici e scritti",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "misure: arredo_chiesa.json (Met, V&A, Siena)",
+  "tipi: corpus dei fonti romanici (archaeologydataservice GINTRO: tub, supported, box, table, chalice fonts)",
+  "coperchi chiusi a chiave: costituzioni di Edmund Rich, 1236"
+ ],
+ "pezzo_motore": "libreria-regole/codice/fonte_battesimale.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tino_cilindrico",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2.0,
+        "primo_rinascimento": 0.3
+       }
+      },
+      "nota": "tub font: vasca cilindrica o appena svasata posata a terra o su un plinto (normanno, XI-XII sec.)"
+     },
+     {
+      "id": "vasca_su_piede",
+      "frequenza": 0.27,
+      "fonte": "canonico",
+      "nota": "vasca a coppa su un piede tondo (fonte a calice/a coppa)"
+     },
+     {
+      "id": "ottagonale_su_fusto",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.1,
+        "primo_rinascimento": 1.8
+       },
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.5
+       }
+      },
+      "nota": "vasca ottagonale su fusto ottagonale, facce a pannelli (gotico, XIV-XV sec.); V&A Inghilterra fine XIV alto 1,09 m"
+     },
+     {
+      "id": "vasca_su_colonnine",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      },
+      "nota": "vasca su fusto centrale e quattro colonnine agli angoli (XII-XIII sec.)"
+     },
+     {
+      "id": "vasca_quadrata_su_colonnine",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.5
+       }
+      },
+      "nota": "table font: vasca quadrata bassa su colonnine"
+     }
+    ]
+   },
+   {
+    "id": "pianta_vasca",
+    "valori": [
+     {
+      "id": "tonda",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ottagonale",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quadrata",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto",
+    "campo": [
+     0.86,
+     1.09
+    ],
+    "moda": 0.98,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Met fine XI sec. 0,86 m; V&A Inghilterra fine XIV 1,09 m; Siena 1482-1500 0,985 m (arredo_chiesa.json)"
+   },
+   {
+    "id": "vasca_diametro",
+    "campo": [
+     0.6,
+     1.1
+    ],
+    "moda": 0.72,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "Met XII sec. 0,60-0,66; V&A piombo XIII sec. 0,65; Inghilterra XIV 0,94 m; il fonte dei Paesi Bassi da 1,30 m è da città"
+   },
+   {
+    "id": "bacino_profondo",
+    "campo": [
+     0.25,
+     0.4
+    ],
+    "moda": 0.32,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "vasca da immersione del neonato"
+   },
+   {
+    "id": "bordo_spesso",
+    "campo": [
+     0.06,
+     0.12
+    ],
+    "moda": 0.08,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "coperchio_alto",
+    "campo": [
+     0.05,
+     0.6
+    ],
+    "moda": 0.08,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "coperchio piatto pochi cm; a cuspide di quercia Rouen 1520-50 alto 0,48 m"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "decoro_vasca",
+    "principale": true,
+    "valori": [
+     {
+      "id": "liscia",
+      "frequenza": 0.33,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "arcatelle_cieche",
+      "frequenza": 0.24,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 1.6,
+        "primo_rinascimento": 0.4
+       }
+      }
+     },
+     {
+      "id": "pannelli_a_quadrilobi",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.1,
+        "primo_rinascimento": 1.8
+       },
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      }
+     },
+     {
+      "id": "cordoni_e_intrecci",
+      "frequenza": 0.13,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 1.8,
+        "primo_rinascimento": 0.3
+       }
+      }
+     },
+     {
+      "id": "rosette_e_fogliame",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "basamento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_terra",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "un_gradino",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_gradini",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "interno",
+    "valori": [
+     {
+      "id": "rivestito_di_piombo",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "vasca foderata di piombo, scarico in mezzo"
+     },
+     {
+      "id": "pietra_nuda",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "coperchio",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "piatto_con_serratura",
+      "frequenza": 0.5,
+      "fonte": "scritto",
+      "nota": "dal 1236 (costituzioni di Edmund Rich) i fonti vanno coperti e chiusi a chiave: coperchio di assi con barra e lucchetto sulle graffe del bordo"
+     },
+     {
+      "id": "a_cuspide",
+      "frequenza": 0.18,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.5
+       }
+      },
+      "nota": "coperchio di quercia a guglia (Rouen, 0,48 m)"
+     },
+     {
+      "id": "a_cuspide_con_carrucola",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 3.0
+       }
+      },
+      "nota": "cuspide alta sollevata con una corda dal soffitto"
+     }
+    ]
+   },
+   {
+    "id": "segni_del_bordo",
+    "valori": [
+     {
+      "id": "graffe_al_bordo",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "graffe di ferro impiombate per la barra del coperchio"
+     },
+     {
+      "id": "cicatrici_di_graffe_tolte",
+      "frequenza": 0.35,
+      "fonte": "misurato",
+      "nota": "caso reale diffusissimo: i buchi delle graffe strappate, chiusi col piombo o lasciati rotti"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "valori": [
+     {
+      "id": "presso_la_porta",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "presso l'ingresso, di solito a ovest: si entra nella Chiesa col battesimo"
+     },
+     {
+      "id": "in_fondo_alla_navata",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicini",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio_e_brocca",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cero_a_terra",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "pietra",
+    "valori": [
+     {
+      "id": "calcare_chiaro",
+      "frequenza": 0.42,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arenaria",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calcare_arenaria",
+      "frequenza": 0.13,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "basalto",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "colore",
+    "valori": [
+     {
+      "id": "pietra_nuda",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tracce_di_colore",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "nota": "molti fonti conservano tracce di policromia nei rilievi"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.decoro_vasca",
+  "struttura.basamento",
+  "sopra_addosso.coperchio"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "chiesa"
+  ],
+  "esclusi": [
+   "ovunque altrove"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "pianta_dal_tipo",
+   "parti": [
+    "tipo",
+    "pianta_vasca"
+   ],
+   "regola": "ottagonale_su_fusto → ottagonale; vasca_quadrata_su_colonnine → quadrata; tino e coppa → tonda o ottagonale",
+   "fonte": "canonico"
+  },
+  {
+   "id": "graffe_e_coperchio",
+   "parti": [
+    "coperchio",
+    "segni_del_bordo"
+   ],
+   "regola": "coperchio piatto con serratura → graffe al bordo; senza coperchio → cicatrici o niente",
+   "fonte": "scritto"
+  },
+  {
+   "id": "stessa_pietra",
+   "parti": [
+    "vasca",
+    "fusto",
+    "gradini"
+   ],
+   "regola": "stessa pietra salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "decoro_e_pianta",
+   "parti": [
+    "decoro_vasca",
+    "pianta_vasca"
+   ],
+   "regola": "pannelli a quadrilobi su facce piane (ottagonale o quadrata)",
+   "fonte": "canonico"
+  }
+ ]
+}

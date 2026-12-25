@@ -1,0 +1,12 @@
+[
+ {"tipo":"banco_a_testate_con_poppyhead","file":"fila_di_tre","schienale":"schienale_a_tavole","mensola_libri":"mensola_dietro","inginocchiatoio":"asse_bassa","pedana":"pedana_di_assi","decoro_testata":"tracerie_cieche","cima_testata":"poppyhead_a_giglio","gomito":"figura_sul_gomito","oggetti":"libro_aperto","legno":"quercia","finitura":"legno_nudo_scurito"},
+ {"tipo":"panca_a_gambe","file":"fila_di_due","schienale":"nessuno","pedana":"sul_pavimento","oggetti":"berretto_e_bastone","legno":"abete","finitura":"legno_nudo_scurito"},
+ {"tipo":"banco_a_testate_squadrate","file":"fila_di_due","schienale":"schienale_a_tavole","mensola_libri":"nessuna","inginocchiatoio":"nessuno","pedana":"pedana_di_assi","decoro_testata":"riquadri_intagliati","gomito":"nessuno","oggetti":"niente","legno":"quercia","finitura":"tracce_di_colore"},
+ {"tipo":"panca_di_pietra_al_muro","pietra":"calcare_chiaro","oggetti":"candela_su_bugia"},
+ {"tipo":"banco_a_testate_sagomate","file":"una_panca","schienale":"traversa_singola","inginocchiatoio":"asse_bassa","pedana":"sul_pavimento","decoro_testata":"smussi_e_modanature","gomito":"gomito_a_contrafforte","oggetti":"cuscino_da_ginocchio","legno":"castagno","finitura":"cerato_scuro"},
+ {"tipo":"banco_a_testate_con_poppyhead","file":"fila_di_due","schienale":"schienale_traforato","mensola_libri":"mensola_dietro","inginocchiatoio":"nessuno","pedana":"sul_pavimento","decoro_testata":"riquadri_intagliati","cima_testata":"poppyhead_a_maschera","gomito":"gomito_a_contrafforte","oggetti":"niente","legno":"quercia","finitura":"tracce_di_colore"},
+ {"tipo":"panca_a_gambe","file":"fila_di_tre","schienale":"traversa_singola","pedana":"pedana_di_assi","oggetti":"niente","legno":"castagno","finitura":"cerato_scuro"},
+ {"tipo":"banco_a_testate_squadrate","file":"una_panca","schienale":"schienale_traforato","mensola_libri":"nessuna","inginocchiatoio":"asse_bassa","pedana":"sul_pavimento","decoro_testata":"tracerie_cieche","gomito":"gomito_a_contrafforte","oggetti":"libro_aperto","legno":"quercia","finitura":"legno_nudo_scurito"},
+ {"tipo":"panca_di_pietra_al_muro","pietra":"arenaria","oggetti":"berretto_e_bastone"},
+ {"tipo":"banco_a_testate_con_poppyhead","file":"fila_di_tre","schienale":"nessuno","inginocchiatoio":"asse_bassa","pedana":"pedana_di_assi","decoro_testata":"smussi_e_modanature","cima_testata":"poppyhead_a_giglio","gomito":"figura_sul_gomito","oggetti":"cuscino_da_ginocchio","legno":"quercia","finitura":"legno_nudo_scurito"}
+]

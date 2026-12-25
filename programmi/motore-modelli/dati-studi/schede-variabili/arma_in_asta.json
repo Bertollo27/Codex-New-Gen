@@ -1,0 +1,475 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "arma_in_asta",
+ "nodo": "O1213/O1211 con impugnatura: tutta asta con punta o lama",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): misure dal Met (armi e armature europee 1400-1650, ricerca-reale/oggetti/guardia-met-statistiche.json), resto canonico o stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, guardia del villaggio o del signore, lusso artigiano, abitato",
+ "fonti_generali": [
+  "misurato: Met, dipartimento Arms and Armor, pezzi europei: 132 alabarde, 82 partigiane, 16 falcioni, 14 spiedi da cinghiale, 7 picche"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lancia_semplice",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "borghese": 0.6,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "esclude_con": {
+       "V-EPO": {
+        "alto_medioevo": 2,
+        "primo_rinascimento": 0.6
+       }
+      }
+     },
+     {
+      "id": "alabarda",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0.1,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "roncone_o_falcione",
+      "frequenza": 0.12,
+      "fonte": "misurato"
+     },
+     {
+      "id": "spiedo",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     },
+     {
+      "id": "partigiana",
+      "frequenza": 0.06,
+      "fonte": "misurato",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "basso_medioevo": 0.3,
+        "primo_rinascimento": 3
+       }
+      },
+      "esclude_con": {
+       "V-LUS": {
+        "borghese": 2
+       }
+      }
+     },
+     {
+      "id": "picca",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-MES": {
+        "caserma": 4
+       }
+      }
+     },
+     {
+      "id": "forcone_o_falce_inastata",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "borghese": 0.2,
+        "re": 0.1
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "la guardia di villaggio arma i contadini con attrezzi"
+     }
+    ]
+   },
+   {
+    "id": "uso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ronda",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "porta_o_ponte",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "parata",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "rastrelliera",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lunga",
+    "unita": "m",
+    "fonte": "misurato: Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile",
+    "per_valore": {
+     "alabarda": {
+      "campo": [
+       1.95,
+       2.69
+      ],
+      "moda": 2.38
+     },
+     "partigiana": {
+      "campo": [
+       2.02,
+       2.66
+      ],
+      "moda": 2.42
+     },
+     "roncone_o_falcione": {
+      "campo": [
+       1.34,
+       2.79
+      ],
+      "moda": 2.58
+     },
+     "spiedo": {
+      "campo": [
+       1.26,
+       2.35
+      ],
+      "moda": 2.12
+     },
+     "picca": {
+      "campo": [
+       2.04,
+       2.53
+      ],
+      "moda": 2.17,
+      "nota": "aste spesso accorciate nei musei; in uso 4-5,5 m (scritto)"
+     }
+    }
+   },
+   {
+    "id": "testa_lunga",
+    "unita": "m",
+    "fonte": "misurato: Met, dipartimento Arms and Armor, pezzi europei (testa senza le bandelle)",
+    "per_valore": {
+     "alabarda": {
+      "campo": [
+       0.4,
+       0.81
+      ],
+      "moda": 0.58
+     },
+     "partigiana": {
+      "campo": [
+       0.35,
+       0.76
+      ],
+      "moda": 0.58
+     },
+     "roncone_o_falcione": {
+      "campo": [
+       0.7,
+       1.01
+      ],
+      "moda": 0.85
+     },
+     "spiedo": {
+      "campo": [
+       0.34,
+       0.6
+      ],
+      "moda": 0.44
+     }
+    }
+   },
+   {
+    "id": "peso",
+    "unita": "kg",
+    "fonte": "misurato: Met, dipartimento Arms and Armor, pezzi europei",
+    "per_valore": {
+     "alabarda": {
+      "campo": [
+       1.7,
+       3.3
+      ],
+      "moda": 2.5
+     },
+     "partigiana": {
+      "campo": [
+       1.2,
+       2.8
+      ],
+      "moda": 2.1
+     },
+     "spiedo": {
+      "campo": [
+       1.7,
+       4.4
+      ],
+      "moda": 2.4
+     }
+    }
+   }
+  ],
+  "struttura": [
+   {
+    "id": "innesto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_cannone_con_bandelle",
+      "frequenza": 0.7,
+      "fonte": "misurato"
+     },
+     {
+      "id": "a_cannone_semplice",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "asta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "frassino_tondo",
+      "frequenza": 0.7,
+      "fonte": "scritto"
+     },
+     {
+      "id": "ottagonale",
+      "frequenza": 0.2,
+      "fonte": "misurato"
+     },
+     {
+      "id": "rivestita_di_velluto_e_chiodi",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "misero": 0.17,
+        "re": 6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "puntale_in_fondo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "no",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     },
+     {
+      "id": "sì",
+      "frequenza": 0.4,
+      "fonte": "misurato"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "ornamenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.75,
+      "fonte": "stima"
+     },
+     {
+      "id": "nappa",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "stemma_inciso",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "misero": 0.2,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "alabarde da guardia di corte"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_mano",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "appoggiata_al_muro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rastrelliera",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_terra",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "testa",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ferro_grezzo",
+      "frequenza": 0.6,
+      "fonte": "misurato"
+     },
+     {
+      "id": "acciaio_brunito",
+      "frequenza": 0.25,
+      "fonte": "misurato"
+     },
+     {
+      "id": "inciso_e_dorato",
+      "frequenza": 0.15,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "misero": 0.17,
+        "re": 6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.uso",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto",
+   "caserma",
+   "castello",
+   "sala_di_rappresentanza",
+   "mercato"
+  ],
+  "esclusi": [
+   "camera",
+   "cucina",
+   "attorno_tavola_pasto",
+   "chiesa"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "serie_della_guardia",
+   "parti": [
+    "armi dello stesso corpo di guardia"
+   ],
+   "regola": "stesso tipo e stessa decorazione nelle guardie di città o di corte; miste in quelle di villaggio",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [
+  "testa (punta, scure, becco, uncino) + asta + bandelle"
+ ],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

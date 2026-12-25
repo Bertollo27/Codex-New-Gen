@@ -1,0 +1,293 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "arma_in_asta",
+ "nodo": "O (oggetti) — armi in asta della guardia",
+ "nota": "Struttura minima di un'arma in asta: un'asta di legno, in cima un ferro forgiato in un piano solo (lama, becco, cuspide) col suo cannone che abbraccia l'asta, sotto un puntale. La forma del ferro, l'innesto, l'asta, gli ornamenti, la finitura del ferro e la posizione vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/arma_in_asta.json). Le sagome dei ferri seguono pezzi veri del Met (alabarde svizzere, ronconi italiani, spiedi alla bolognese, partigiane) approssimate nelle inezie.",
+ "struttura": {},
+ "segni": {
+  "ruggine": {
+   "cursore": "usura",
+   "probabilita": 0.45,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il ferro della guardia di villaggio si arrugginisce dove l'unto non arriva: nei solchi e vicino al cannone"
+  },
+  "tacche_al_filo": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il filo usato si sbreccia in piccole tacche e si riaffila a mano"
+  },
+  "asta_scurita": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "dove la mano stringe l'asta il legno si scurisce e si lucida"
+  }
+ },
+ "misure": {
+  "lunga_lancia_semplice": {
+   "campo": [
+    1.9,
+    2.6
+   ],
+   "moda": 2.2,
+   "unita": "m",
+   "fonte": "canonico: lancia da fanteria, poco più dell'uomo (scheda: tipo canonico, senza misure)"
+  },
+  "lunga_alabarda": {
+   "campo": [
+    1.95,
+    2.69
+   ],
+   "moda": 2.38,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili)"
+  },
+  "lunga_partigiana": {
+   "campo": [
+    2.02,
+    2.66
+   ],
+   "moda": 2.42,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili)"
+  },
+  "lunga_roncone_o_falcione": {
+   "campo": [
+    1.9,
+    2.79
+   ],
+   "moda": 2.58,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili); tolti i pezzi spezzati sotto 1,9 m"
+  },
+  "lunga_spiedo": {
+   "campo": [
+    1.8,
+    2.35
+   ],
+   "moda": 2.12,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili); tolti i pezzi spezzati sotto 1,8 m"
+  },
+  "lunga_picca": {
+   "campo": [
+    3.8,
+    5.0
+   ],
+   "moda": 4.4,
+   "unita": "m",
+   "fonte": "scritto (scheda: in uso 4-5,5 m; nei musei aste accorciate 2,0-2,5 m)"
+  },
+  "lunga_forcone_o_falce_inastata": {
+   "campo": [
+    1.7,
+    2.2
+   ],
+   "moda": 1.9,
+   "unita": "m",
+   "fonte": "canonico: attrezzo di campagna montato su asta"
+  },
+  "testa_lancia_semplice": {
+   "campo": [
+    0.25,
+    0.4
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "canonico (cannone compreso)"
+  },
+  "testa_alabarda": {
+   "campo": [
+    0.4,
+    0.81
+   ],
+   "moda": 0.58,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili) (testa senza le bandelle)"
+  },
+  "testa_partigiana": {
+   "campo": [
+    0.35,
+    0.76
+   ],
+   "moda": 0.58,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili)"
+  },
+  "testa_roncone_o_falcione": {
+   "campo": [
+    0.7,
+    1.01
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili)"
+  },
+  "testa_spiedo": {
+   "campo": [
+    0.34,
+    0.6
+   ],
+   "moda": 0.44,
+   "unita": "m",
+   "fonte": "Met, dipartimento Arms and Armor, pezzi europei, 10°-50°-90° percentile (scheda delle variabili)"
+  },
+  "testa_picca": {
+   "campo": [
+    0.18,
+    0.3
+   ],
+   "moda": 0.22,
+   "unita": "m",
+   "fonte": "canonico: ferro piccolo a foglia o a quattro facce"
+  },
+  "testa_forcone_o_falce_inastata": {
+   "campo": [
+    0.35,
+    0.6
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "canonico: rebbi del forcone, lama della falce raddrizzata"
+  },
+  "raggio_asta": {
+   "campo": [
+    0.0135,
+    0.0175
+   ],
+   "moda": 0.015,
+   "unita": "m",
+   "fonte": "stima dalle foto del Met: asta di 27-35 mm"
+  },
+  "lunga_bandelle": {
+   "campo": [
+    0.25,
+    0.55
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "misurato: bandelle delle alabarde del Met (foto con scala)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "tipo",
+   "uso",
+   "posizione",
+   "innesto",
+   "asta",
+   "puntale_in_fondo",
+   "ornamenti",
+   "testa"
+  ],
+  "pronti": {
+   "tipo": [
+    "tipo.lancia_semplice",
+    "tipo.alabarda",
+    "tipo.roncone_o_falcione",
+    "tipo.spiedo",
+    "tipo.partigiana",
+    "tipo.picca",
+    "tipo.forcone_o_falce_inastata"
+   ],
+   "uso": [
+    "uso.ronda",
+    "uso.porta_o_ponte",
+    "uso.parata",
+    "uso.rastrelliera"
+   ],
+   "posizione": [
+    "posizione.appoggiata_al_muro",
+    "posizione.rastrelliera",
+    "posizione.a_terra"
+   ],
+   "innesto": [
+    "innesto.a_cannone_con_bandelle",
+    "innesto.a_cannone_semplice"
+   ],
+   "asta": [
+    "asta.frassino_tondo",
+    "asta.ottagonale",
+    "asta.rivestita_di_velluto_e_chiodi"
+   ],
+   "puntale_in_fondo": [
+    "puntale_in_fondo.no",
+    "puntale_in_fondo.sì"
+   ],
+   "ornamenti": [
+    "ornamenti.nessuno",
+    "ornamenti.nappa",
+    "ornamenti.stemma_inciso"
+   ],
+   "testa": [
+    "testa.ferro_grezzo",
+    "testa.acciaio_brunito",
+    "testa.inciso_e_dorato"
+   ]
+  },
+  "nota_pronti": "«in mano» vuole la figura della guardia (abitanti del villaggio): qui l'arma resta appoggiata al muro e la variabile risulta non costruibile"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/arma_in_asta.json",
+  "scheda": "arma_in_asta",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "uso": "forma_base.uso",
+   "posizione": "attorno.posizione",
+   "innesto": "struttura.innesto",
+   "asta": "struttura.asta",
+   "puntale_in_fondo": "struttura.puntale_in_fondo",
+   "ornamenti": "sopra_addosso.ornamenti",
+   "testa": "materiali_finitura_decoro.testa"
+  },
+  "tutte": true,
+  "etichetta": [
+   [
+    "tipo",
+    "uso"
+   ],
+   [
+    "posizione",
+    "innesto",
+    "asta"
+   ],
+   [
+    "puntale_in_fondo",
+    "ornamenti",
+    "testa"
+   ]
+  ],
+  "esclude_con": {
+   "uso.rastrelliera": [
+    "posizione=appoggiata_al_muro",
+    "posizione=a_terra"
+   ],
+   "posizione.rastrelliera": [
+    "uso=ronda",
+    "uso=porta_o_ponte",
+    "uso=parata"
+   ],
+   "tipo.forcone_o_falce_inastata": [
+    "ornamenti=stemma_inciso",
+    "testa=inciso_e_dorato",
+    "asta=rivestita_di_velluto_e_chiodi",
+    "innesto=a_cannone_con_bandelle"
+   ],
+   "tipo.picca": [
+    "uso=parata"
+   ]
+  },
+  "nota": "la rastrelliera è insieme un uso e una posizione; il forcone di contadino non ha stemma, oro né velluto"
+ }
+}

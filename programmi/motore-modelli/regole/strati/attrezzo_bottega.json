@@ -1,0 +1,12 @@
+[
+ {"attrezzo": "ascia", "mestiere": "falegname", "posizione": "sul_banco", "addosso": "pezzo_in_lavorazione", "metallo": "ferro", "decoro": "marchio_del_fabbro", "lusso": 0.25},
+ {"attrezzo": "martello", "mestiere": "falegname", "posizione": "rastrelliera_al_muro", "addosso": "niente", "metallo": "ferro", "decoro": "nessuno", "lusso": 0.25},
+ {"attrezzo": "incudine", "mestiere": "fabbro", "posizione": "accanto_alla_forgia", "incudine_forma": "con_un_corno", "ceppo": "tronco", "addosso": "scaglie_di_ferro_e_fuliggine", "metallo": "ferro_con_filo_d_acciaio", "decoro": "nessuno", "lusso": 0.25},
+ {"attrezzo": "tenaglie", "mestiere": "fabbro", "posizione": "accanto_alla_forgia", "addosso": "scaglie_di_ferro_e_fuliggine", "metallo": "ferro", "decoro": "nessuno", "lusso": 0.12},
+ {"attrezzo": "coltello_da_lavoro", "mestiere": "casa", "posizione": "in_cassetta", "addosso": "niente", "metallo": "ferro_con_filo_d_acciaio", "decoro": "inciso_o_traforato", "lusso": 0.4},
+ {"attrezzo": "mola_a_pedale_o_manovella", "mestiere": "casa", "posizione": "a_terra", "mola_supporto": "telaio_con_manovella", "addosso": "pezzo_in_lavorazione", "metallo": "ferro", "decoro": "nessuno", "lusso": 0.12},
+ {"attrezzo": "pialla", "mestiere": "falegname", "posizione": "sul_banco", "addosso": "trucioli_o_segatura", "metallo": "ferro", "decoro": "nessuno", "lusso": 0.25},
+ {"attrezzo": "lesina_e_ago", "mestiere": "conciatore_o_calzolaio", "posizione": "sul_banco", "addosso": "pezzo_in_lavorazione", "metallo": "ferro", "decoro": "nessuno", "lusso": 0.25},
+ {"attrezzo": "scalpello", "mestiere": "muratore", "posizione": "in_cassetta", "addosso": "niente", "metallo": "ferro", "decoro": "marchio_del_fabbro", "lusso": 0.12},
+ {"attrezzo": "sega_a_telaio", "mestiere": "falegname", "posizione": "rastrelliera_al_muro", "addosso": "trucioli_o_segatura", "metallo": "ferro", "decoro": "nessuno", "lusso": 0.25}
+]

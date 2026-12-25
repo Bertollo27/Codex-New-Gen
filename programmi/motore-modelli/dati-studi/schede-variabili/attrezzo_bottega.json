@@ -1,0 +1,589 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "attrezzo_bottega",
+ "nodo": "O1211/O1212 con impugnatura e O12222 pezzo singolo (incudine, mola)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Mary Rose 1545: attrezzi del carpentiere di bordo (canonico)",
+  "Mendelsche Hausbuch, Norimberga 1425-1600: artigiani al lavoro (canonico)",
+  "Met: 11 asce, 7 martelli, 4 teste d'ascia (misurato, pochi e di lusso)",
+  "P. Ottaway, Anglo-Scandinavian Ironwork from 16-22 Coppergate, York, tesi 1989, vol. 2 (catalogo)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "attrezzo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ascia",
+      "frequenza": 0.135,
+      "fonte": "misurato"
+     },
+     {
+      "id": "ascia_da_squadro",
+      "frequenza": 0.048,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 4
+       }
+      }
+     },
+     {
+      "id": "martello",
+      "frequenza": 0.154,
+      "fonte": "misurato"
+     },
+     {
+      "id": "mazza",
+      "frequenza": 0.058,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 4
+       }
+      }
+     },
+     {
+      "id": "tenaglie",
+      "frequenza": 0.077,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 5
+       }
+      }
+     },
+     {
+      "id": "incudine",
+      "frequenza": 0.048,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 10,
+        "casa": 0.1
+       }
+      }
+     },
+     {
+      "id": "mola_a_pedale_o_manovella",
+      "frequenza": 0.038,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pialla",
+      "frequenza": 0.067,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 5
+       }
+      },
+      "esclude_con": {
+       "V-EPO": {
+        "alto_medioevo": 0.5
+       }
+      }
+     },
+     {
+      "id": "sega_a_telaio",
+      "frequenza": 0.067,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 4
+       }
+      }
+     },
+     {
+      "id": "scalpello",
+      "frequenza": 0.077,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trivella_a_succhiello",
+      "frequenza": 0.058,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coltello_da_lavoro",
+      "frequenza": 0.096,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lesina_e_ago",
+      "frequenza": 0.038,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "conceria": 5
+       }
+      }
+     },
+     {
+      "id": "forbici_a_molla",
+      "frequenza": 0.038,
+      "fonte": "misurato",
+      "nota": "Coppergate: 14 esemplari, il ferro da lavoro più frequente dopo coltelli e aghi"
+     }
+    ]
+   },
+   {
+    "id": "mestiere",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fabbro",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "falegname",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "casa",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "conciatore_o_calzolaio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muratore",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "unita": "m",
+    "fonte": "stima; asce e martelli del Met rientrano",
+    "per_valore": {
+     "ascia": {
+      "campo": [
+       0.5,
+       0.9
+      ],
+      "moda": 0.7
+     },
+     "martello": {
+      "campo": [
+       0.25,
+       0.4
+      ],
+      "moda": 0.32
+     },
+     "mazza": {
+      "campo": [
+       0.6,
+       0.9
+      ],
+      "moda": 0.75
+     },
+     "tenaglie": {
+      "campo": [
+       0.3,
+       0.6
+      ],
+      "moda": 0.45
+     },
+     "sega_a_telaio": {
+      "campo": [
+       0.6,
+       1.2
+      ],
+      "moda": 0.8
+     },
+     "pialla": {
+      "campo": [
+       0.2,
+       0.6
+      ],
+      "moda": 0.35
+     }
+    }
+   },
+   {
+    "id": "incudine_alta",
+    "campo": [
+     0.3,
+     0.45
+    ],
+    "moda": 0.38,
+    "unita": "m",
+    "fonte": "stima: incudine su ceppo, piano all'altezza del polso (~0,75 m da terra)"
+   },
+   {
+    "id": "mola_diametro",
+    "campo": [
+     0.4,
+     1.0
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "testa_ascia_lunga",
+    "campo": [
+     0.057,
+     0.152
+    ],
+    "moda": 0.08,
+    "unita": "m",
+    "fonte": "misurato: 4 teste d'ascia di Coppergate, York, 850-1100: 57-152 mm (Ottaway 1989, cat. 2253-2256)"
+   },
+   {
+    "id": "testa_martello_lunga",
+    "campo": [
+     0.065,
+     0.114
+    ],
+    "moda": 0.085,
+    "unita": "m",
+    "fonte": "misurato: 3 teste di martello di Coppergate: 65-114 mm (Ottaway 1989, cat. 2201-2203)"
+   },
+   {
+    "id": "trivella_lunga",
+    "campo": [
+     0.074,
+     0.327
+    ],
+    "moda": 0.15,
+    "unita": "m",
+    "fonte": "misurato: 8 trivelle di Coppergate: 74-327 mm (Ottaway 1989)"
+   },
+   {
+    "id": "scalpello_lungo",
+    "campo": [
+     0.077,
+     0.155
+    ],
+    "moda": 0.11,
+    "unita": "m",
+    "fonte": "misurato: Coppergate cat. 2245 (77 mm), 2258 a cannone (155 mm)"
+   },
+   {
+    "id": "forbici_a_molla_lunghe",
+    "campo": [
+     0.13,
+     0.205
+    ],
+    "moda": 0.17,
+    "unita": "m",
+    "fonte": "misurato: forbici a molla di Coppergate, intere 129-204 mm, lama 43-85 mm (Ottaway 1989, cat. 2249, 2688-2700)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "incudine_forma",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_blocco",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "primo_rinascimento": 0.5,
+        "alto_medioevo": 2.0
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "alto_medioevo"
+       ]
+      }
+     },
+     {
+      "id": "con_un_corno",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.3,
+        "primo_rinascimento": 2
+       }
+      }
+     },
+     {
+      "id": "a_due_corni",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "ceppo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tronco",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "telaio_di_legno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "mola_supporto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "telaio_con_manovella",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_pedale",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "primo_rinascimento": 2.0
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
+     },
+     {
+      "id": "vasca_d_acqua",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "trucioli_o_segatura",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "bottega_falegname": 4
+       }
+      }
+     },
+     {
+      "id": "scaglie_di_ferro_e_fuliggine",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 4
+       }
+      }
+     },
+     {
+      "id": "pezzo_in_lavorazione",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rastrelliera_al_muro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_banco",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_cassetta",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accanto_alla_forgia",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 4
+       }
+      }
+     },
+     {
+      "id": "a_terra",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "metallo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ferro",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ferro_con_filo_d_acciaio",
+      "frequenza": 0.15,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "marchio_del_fabbro",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "inciso_o_traforato",
+      "frequenza": 0.03,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 8,
+        "misero": 0.12,
+        "re": 8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "asce e martelli da parata del Met"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.attrezzo",
+  "forma_base.mestiere",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bottega",
+   "cucina",
+   "stalla",
+   "all_aperto",
+   "cantina"
+  ],
+  "esclusi": [
+   "camera",
+   "sala_di_rappresentanza",
+   "chiesa",
+   "attorno_tavola_pasto"
+  ],
+  "per_tipo": {
+   "incudine": {
+    "ammessi": [
+     "bottega",
+     "all_aperto"
+    ]
+   },
+   "mola_a_pedale_o_manovella": {
+    "ammessi": [
+     "bottega",
+     "all_aperto"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "serie_della_bottega",
+   "parti": [
+    "attrezzi della stessa bottega"
+   ],
+   "regola": "stesso legno dei manici e stessa fattura (V-FAT) salvo pezzi comprati o ereditati",
+   "fonte": "stima"
+  },
+  {
+   "id": "incudine_e_ceppo",
+   "parti": [
+    "incudine",
+    "ceppo"
+   ],
+   "regola": "se A allora B: incudine sempre su ceppo o telaio, mai a terra",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [
+  "servono parti: testa (cuneo, martello, ganasce), asta o impugnatura, ceppo; incudine e mola come pezzi singoli"
+ ],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}
