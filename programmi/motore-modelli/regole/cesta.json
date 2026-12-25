@@ -1,0 +1,419 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "cesta",
+ "nodo": "O1221 cavo (aperto o chiuso), intreccio",
+ "nota": "Struttura minima della cesta: un guscio intrecciato (fondo, parete, bordo) aperto o chiuso, o una gabbia a giorno di verghe. Forma, intreccio, manico, fondo, contenuto, telo, posizione e colore vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/cesta.json). «In spalla o al braccio» vuole chi la porta: è una creatura, non si fa qui.",
+ "misure": {
+  "diametro_cesta_tonda_con_manico": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_cesta_tonda_con_manico": {
+   "campo": [
+    0.5,
+    0.75
+   ],
+   "moda": 0.6,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_gerla_da_spalla": {
+   "campo": [
+    0.35,
+    0.55
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_gerla_da_spalla": {
+   "campo": [
+    1.1,
+    1.5
+   ],
+   "moda": 1.25,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_cesto_basso_a_vassoio": {
+   "campo": [
+    0.4,
+    0.8
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_cesto_basso_a_vassoio": {
+   "campo": [
+    0.13,
+    0.25
+   ],
+   "moda": 0.18,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_canestro_per_il_pane": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_canestro_per_il_pane": {
+   "campo": [
+    0.25,
+    0.42
+   ],
+   "moda": 0.32,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_nassa_o_cesta_da_pesce": {
+   "campo": [
+    0.28,
+    0.45
+   ],
+   "moda": 0.34,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_nassa_o_cesta_da_pesce": {
+   "campo": [
+    1.8,
+    2.8
+   ],
+   "moda": 2.3,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_cesta_grande_da_raccolta": {
+   "campo": [
+    0.5,
+    0.8
+   ],
+   "moda": 0.62,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_cesta_grande_da_raccolta": {
+   "campo": [
+    0.6,
+    0.9
+   ],
+   "moda": 0.72,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_cesta_con_coperchio": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_cesta_con_coperchio": {
+   "campo": [
+    0.6,
+    0.9
+   ],
+   "moda": 0.72,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "diametro_gabbia_per_polli": {
+   "campo": [
+    0.5,
+    0.8
+   ],
+   "moda": 0.62,
+   "unita": "m",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08) dentro il campo della scheda (0,25-0,8 m)"
+  },
+  "alto_su_diametro_gabbia_per_polli": {
+   "campo": [
+    0.55,
+    0.8
+   ],
+   "moda": 0.65,
+   "unita": "rapporto",
+   "fonte": "stima (ceste non misurate: reperti in vimini rari, LIM-O1222-08); nella nassa è la lunghezza sul diametro della bocca"
+  },
+  "svaso": {
+   "campo": [
+    1.0,
+    1.35
+   ],
+   "moda": 1.15,
+   "unita": "rapporto",
+   "fonte": "misura d'uso: diametro in cima sul diametro del fondo"
+  },
+  "passo_montanti": {
+   "campo": [
+    0.03,
+    0.05
+   ],
+   "moda": 0.04,
+   "unita": "m",
+   "fonte": "misura d'uso: distanza fra i montanti dell'intreccio"
+  },
+  "quota_appesa": {
+   "campo": [
+    1.1,
+    1.6
+   ],
+   "moda": 1.35,
+   "unita": "m",
+   "fonte": "misura d'uso: quota del piolo da cui pende"
+  }
+ },
+ "struttura": {
+  "frutti": {
+   "opzioni": [
+    7,
+    10,
+    14
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "misura d'uso"
+  }
+ },
+ "segni": {
+  "vimini_rotti": {
+   "cursore": "usura",
+   "probabilita": 0.45,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "dove la cesta sfrega e si carica, qualche vimine si spezza e sporge"
+  },
+  "ingrigito": {
+   "cursore": "eta",
+   "probabilita": 0.55,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il vimine al sole e all'umido ingrigisce, più dove resta fuori"
+  },
+  "macchie": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il fondo si macchia di quel che ci è stato dentro"
+  },
+  "bordo_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il bordo e il manico si lisciano e si scuriscono a forza di mani"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "forma",
+   "intreccio",
+   "manico",
+   "fondo",
+   "contenuto",
+   "telo_sopra",
+   "posizione",
+   "colore"
+  ],
+  "pronti": {
+   "forma": [
+    "forma.cesta_tonda_con_manico",
+    "forma.gerla_da_spalla",
+    "forma.cesto_basso_a_vassoio",
+    "forma.canestro_per_il_pane",
+    "forma.nassa_o_cesta_da_pesce",
+    "forma.cesta_grande_da_raccolta",
+    "forma.cesta_con_coperchio",
+    "forma.gabbia_per_polli"
+   ],
+   "intreccio": [
+    "intreccio.vimini_di_salice",
+    "intreccio.nocciolo_a_listelli",
+    "intreccio.paglia_a_spirale",
+    "intreccio.giunco"
+   ],
+   "manico": [
+    "manico.ad_arco",
+    "manico.due_prese",
+    "manico.spallacci",
+    "manico.nessuno"
+   ],
+   "fondo": [
+    "fondo.intrecciato",
+    "fondo.asse_di_legno"
+   ],
+   "contenuto": [
+    "contenuto.vuota",
+    "contenuto.pane",
+    "contenuto.frutta_o_verdura",
+    "contenuto.uova",
+    "contenuto.pesce",
+    "contenuto.panni",
+    "contenuto.legna_o_lana"
+   ],
+   "telo_sopra": [
+    "telo_sopra.no",
+    "telo_sopra.panno"
+   ],
+   "posizione": [
+    "posizione.a_terra",
+    "posizione.appesa",
+    "posizione.sul_tavolo",
+    "posizione.al_mercato"
+   ],
+   "colore": [
+    "colore.naturale",
+    "colore.strisce_tinte"
+   ]
+  },
+  "nota_pronti": "tutti i valori sono costruiti tranne la posizione in spalla o al braccio (serve chi la porta: creature, altra libreria)"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/cesta.json",
+  "scheda": "cesta",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "intreccio": "forma_base.intreccio",
+   "contenuto": "sopra_addosso.contenuto",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "forma",
+    "intreccio"
+   ],
+   [
+    "manico",
+    "fondo",
+    "colore"
+   ],
+   [
+    "contenuto",
+    "telo_sopra"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "manico.spallacci": [
+    "forma=cesta_tonda_con_manico",
+    "forma=cesto_basso_a_vassoio",
+    "forma=canestro_per_il_pane",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=cesta_grande_da_raccolta",
+    "forma=cesta_con_coperchio",
+    "forma=gabbia_per_polli"
+   ],
+   "manico.ad_arco": [
+    "forma=gerla_da_spalla",
+    "forma=cesto_basso_a_vassoio",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=cesta_grande_da_raccolta",
+    "forma=cesta_con_coperchio"
+   ],
+   "manico.due_prese": [
+    "forma=gerla_da_spalla",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli"
+   ],
+   "manico.nessuno": [
+    "forma=gerla_da_spalla"
+   ],
+   "intreccio.paglia_a_spirale": [
+    "forma=gerla_da_spalla",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli",
+    "forma=cesta_grande_da_raccolta"
+   ],
+   "intreccio.giunco": [
+    "forma=gabbia_per_polli",
+    "forma=gerla_da_spalla"
+   ],
+   "fondo.asse_di_legno": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli",
+    "intreccio=paglia_a_spirale"
+   ],
+   "telo_sopra.panno": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli",
+    "forma=cesta_con_coperchio",
+    "contenuto=vuota"
+   ],
+   "contenuto.pane": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli",
+    "forma=gerla_da_spalla"
+   ],
+   "contenuto.frutta_o_verdura": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli"
+   ],
+   "contenuto.uova": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli",
+    "forma=gerla_da_spalla",
+    "forma=cesta_grande_da_raccolta"
+   ],
+   "contenuto.pesce": [
+    "forma=gabbia_per_polli",
+    "forma=canestro_per_il_pane",
+    "forma=cesta_con_coperchio"
+   ],
+   "contenuto.panni": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli"
+   ],
+   "contenuto.legna_o_lana": [
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gabbia_per_polli",
+    "forma=canestro_per_il_pane",
+    "forma=cesto_basso_a_vassoio"
+   ],
+   "posizione.sul_tavolo": [
+    "forma=gerla_da_spalla",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=cesta_grande_da_raccolta",
+    "forma=gabbia_per_polli"
+   ],
+   "posizione.appesa": [
+    "forma=cesta_grande_da_raccolta",
+    "forma=gabbia_per_polli",
+    "forma=cesto_basso_a_vassoio",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gerla_da_spalla"
+   ]
+  },
+  "nota": "le quattro principali sono quelle della scheda; «tutte» porta nella catena anche manico, fondo, telo e colore. Coerenze d'uso in esclude_con (spallacci solo sulla gerla, come nella scheda), da tarare con lo studio a misure"
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "cesta",
+ "nodo": "O1221 cavo (aperto o chiuso), intreccio",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Luttrell Psalter e Tacuinum Sanitatis (canonico)",
+  "reperti in vimini rari (scritto)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cesta_tonda_con_manico",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gerla_da_spalla",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 4
+       }
+      }
+     },
+     {
+      "id": "cesto_basso_a_vassoio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canestro_per_il_pane",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "forno": 4
+       }
+      }
+     },
+     {
+      "id": "nassa_o_cesta_da_pesce",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta_grande_da_raccolta",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta_con_coperchio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gabbia_per_polli",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "intreccio",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vimini_di_salice",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nocciolo_a_listelli",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_a_spirale",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2,
+        "britannica": 2
+       }
+      }
+     },
+     {
+      "id": "giunco",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro",
+    "campo": [
+     0.25,
+     0.8
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "alto_su_diametro",
+    "campo": [
+     0.3,
+     1.2
+    ],
+    "moda": 0.6,
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "manico",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ad_arco",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_prese",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spallacci",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "esclude_con": [
+       "forma!=gerla_da_spalla"
+      ]
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "fondo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "intrecciato",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asse_di_legno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vuota",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "pane",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frutta_o_verdura",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "uova",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pesce",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panni",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna_o_lana",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "telo_sopra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "no",
+      "frequenza": 0.8,
+      "fonte": "stima"
+     },
+     {
+      "id": "panno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_terra",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appesa",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_tavolo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "al_mercato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_spalla_o_al_braccio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "colore",
+    "principale": false,
+    "valori": [
+     {
+      "id": "naturale",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "strisce_tinte",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.forma",
+  "forma_base.intreccio",
+  "sopra_addosso.contenuto",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cucina",
+   "bottega",
+   "mercato",
+   "stalla",
+   "all_aperto",
+   "cantina",
+   "camera",
+   "attorno_tavola_pasto"
+  ],
+  "esclusi": [
+   "sala_di_rappresentanza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "intreccio_unico",
+   "parti": [
+    "corpo",
+    "manico"
+   ],
+   "regola": "stesso materiale; il manico può essere un ramo più grosso dello stesso",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

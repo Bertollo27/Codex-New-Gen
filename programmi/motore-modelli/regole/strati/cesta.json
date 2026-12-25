@@ -1,0 +1,102 @@
+[
+ {
+  "forma": "cesta_tonda_con_manico",
+  "intreccio": "vimini_di_salice",
+  "manico": "ad_arco",
+  "fondo": "intrecciato",
+  "contenuto": "uova",
+  "telo_sopra": "no",
+  "posizione": "a_terra",
+  "colore": "naturale"
+ },
+ {
+  "forma": "gerla_da_spalla",
+  "intreccio": "nocciolo_a_listelli",
+  "manico": "spallacci",
+  "fondo": "intrecciato",
+  "contenuto": "legna_o_lana",
+  "telo_sopra": "no",
+  "posizione": "a_terra",
+  "colore": "naturale"
+ },
+ {
+  "forma": "cesto_basso_a_vassoio",
+  "intreccio": "paglia_a_spirale",
+  "manico": "due_prese",
+  "fondo": "intrecciato",
+  "contenuto": "pane",
+  "telo_sopra": "no",
+  "posizione": "sul_tavolo",
+  "colore": "naturale"
+ },
+ {
+  "forma": "canestro_per_il_pane",
+  "intreccio": "giunco",
+  "manico": "ad_arco",
+  "fondo": "intrecciato",
+  "contenuto": "pane",
+  "telo_sopra": "panno",
+  "posizione": "appesa",
+  "colore": "naturale"
+ },
+ {
+  "forma": "nassa_o_cesta_da_pesce",
+  "intreccio": "vimini_di_salice",
+  "manico": "nessuno",
+  "fondo": "intrecciato",
+  "contenuto": "pesce",
+  "telo_sopra": "no",
+  "posizione": "al_mercato",
+  "colore": "naturale"
+ },
+ {
+  "forma": "cesta_grande_da_raccolta",
+  "intreccio": "vimini_di_salice",
+  "manico": "due_prese",
+  "fondo": "intrecciato",
+  "contenuto": "frutta_o_verdura",
+  "telo_sopra": "no",
+  "posizione": "al_mercato",
+  "colore": "strisce_tinte"
+ },
+ {
+  "forma": "cesta_con_coperchio",
+  "intreccio": "paglia_a_spirale",
+  "manico": "due_prese",
+  "fondo": "intrecciato",
+  "contenuto": "vuota",
+  "telo_sopra": "no",
+  "posizione": "sul_tavolo",
+  "colore": "naturale"
+ },
+ {
+  "forma": "gabbia_per_polli",
+  "intreccio": "vimini_di_salice",
+  "manico": "ad_arco",
+  "fondo": "intrecciato",
+  "contenuto": "vuota",
+  "telo_sopra": "no",
+  "posizione": "a_terra",
+  "colore": "naturale"
+ },
+ {
+  "forma": "cesta_tonda_con_manico",
+  "intreccio": "nocciolo_a_listelli",
+  "manico": "ad_arco",
+  "fondo": "asse_di_legno",
+  "contenuto": "panni",
+  "telo_sopra": "no",
+  "posizione": "appesa",
+  "colore": "naturale"
+ },
+ {
+  "forma": "cesto_basso_a_vassoio",
+  "intreccio": "vimini_di_salice",
+  "manico": "due_prese",
+  "fondo": "asse_di_legno",
+  "contenuto": "frutta_o_verdura",
+  "telo_sopra": "panno",
+  "posizione": "a_terra",
+  "colore": "strisce_tinte"
+ }
+]
