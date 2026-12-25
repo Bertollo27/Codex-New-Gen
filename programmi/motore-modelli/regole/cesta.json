@@ -409,7 +409,9 @@
    "posizione.appesa": [
     "forma=cesta_grande_da_raccolta",
     "forma=gabbia_per_polli",
-    "forma=cesto_basso_a_vassoio"
+    "forma=cesto_basso_a_vassoio",
+    "forma=nassa_o_cesta_da_pesce",
+    "forma=gerla_da_spalla"
    ]
   },
   "nota": "le quattro principali sono quelle della scheda; «tutte» porta nella catena anche manico, fondo, telo e colore. Coerenze d'uso in esclude_con (spallacci solo sulla gerla, come nella scheda), da tarare con lo studio a misure"

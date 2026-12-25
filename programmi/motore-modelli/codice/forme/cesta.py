@@ -46,7 +46,7 @@ if GABBIA and CON == "pesce": non_si_applica("contenuto", "la gabbia è per i po
 if TELO == "panno" and (GIORNO or COPERCHIO or CON == "vuota"): non_si_applica("telo_sopra", "niente da coprire o già chiusa"); TELO = "no"
 if POS == "in_spalla_o_al_braccio": non_costruibile("posizione", "serve chi la porta (creature, altra libreria): resa posata a terra"); POS = "a_terra"
 if POS == "sul_tavolo" and (GERLA or NASSA or GABBIA or FORMA == "cesta_grande_da_raccolta"): non_si_applica("posizione", "troppo grande per il tavolo"); POS = "a_terra"
-if POS == "appesa" and FORMA in ("cesta_grande_da_raccolta", "gabbia_per_polli", "cesto_basso_a_vassoio"): non_si_applica("posizione", "non si appende"); POS = "a_terra"
+if POS == "appesa" and FORMA in ("cesta_grande_da_raccolta", "gabbia_per_polli", "cesto_basso_a_vassoio", "nassa_o_cesta_da_pesce", "gerla_da_spalla"): non_si_applica("posizione", "non si appende"); POS = "a_terra"
 
 # ---------------------------------------------------------------- misure
 DM = R.misura("diametro_" + FORMA); HR = R.misura("alto_su_diametro_" + FORMA)
