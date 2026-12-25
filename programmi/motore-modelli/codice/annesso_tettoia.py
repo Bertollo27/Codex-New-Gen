@@ -221,35 +221,7 @@ def tettoia(C, R, SC, estrai, estrai_molti, misura, avvisi):
     else:
         zc = C.tetto(x0, x1, y0, yr1, zfront + 0.1, PEND, manto, forma=ftetto, sporto=sporto, muschio="muschio_sul_tetto" in segni,
                      rattoppo="rattoppo" in segni and manto == "paglia", zavorra=manto in ("assi", "zolle") and rr.random() < 0.6)
-    if "rattoppo" in segni and manto != "paglia":
-        # rattoppo sulla falda davanti: assi o scandole nuove (chiare, non ingrigite) inchiodate sopra il manto, zolle nuove più verdi
-        # e coi bordi netti, cortecce fresche; posate sul piano vero del manto
-        ca, sa = math.cos(math.radians(PEND)), math.sin(math.radians(PEND)); sg = sporto[0]; zg = zfront + 0.1
-        base = lambda u, s: np.array([u, y0 - sg + s * ca, zg - sg * math.tan(math.radians(PEND)) + s * sa]); nrm = np.array([0, -sa, ca])
-        u0 = rr.uniform(x0 + 0.4, x1 - 0.8); s0 = rr.uniform(0.25, 0.6)
-        if manto in ("assi", "scandole", "cortecce_e_frasche"):
-            nm = {"assi": "asse_nuova", "scandole": "scandola_nuova", "cortecce_e_frasche": "corteccia_nuova"}[manto]
-            if nm not in L.mat:
-                L.materiale(nm, G.t_legno(C.n(), C.LG, 0.05) if manto != "cortecce_e_frasche" else G.t_corteccia_palo(C.n(), [0.48, 0.36, 0.26], 0.1))
-            off = {"assi": 0.07, "scandole": 0.06, "cortecce_e_frasche": 0.09}[manto]
-            if manto == "scandole":
-                for r_ in range(3):
-                    for k in range(rr.integers(2, 4)):
-                        a = base(u0 + k * 0.13, s0 + r_ * 0.13) + nrm * (off + 0.012); b = base(u0 + k * 0.13, s0 + r_ * 0.13 + 0.4) + nrm * off
-                        G.asse(L, nm, a, b, 0.12, 0.011, nrm, C.n(), smusso=0.002)
-            else:
-                for k in range(2):
-                    a = base(u0 + k * 0.23, s0) + nrm * off; b = base(u0 + k * 0.23, s0 + rr.uniform(0.8, 1.2)) + nrm * off
-                    G.asse(L, nm, a, b, 0.22, 0.02, nrm, C.n())
-        elif manto == "zolle":
-            if "zolla_nuova" not in L.mat:
-                t = G.t_erba(C.n()); t["col"] = t["col"] * np.array([0.9, 1.15, 0.85]); L.materiale("zolla_nuova", t)
-            du = 0.03; U, S = np.meshgrid(np.arange(u0 - 0.35, u0 + 0.35, du), np.arange(s0 - 0.25, s0 + 0.35, du), indexing="ij")
-            d = np.maximum(np.abs(U - u0) / 0.3, np.abs(S - s0 - 0.05) / 0.25) + 0.15 * rumore(*U.shape, 5, 5, C.n()); msk = d < 1.0
-            Pp = np.array([[base(u, s) for s in S[0]] for u in U[:, 0]]) + nrm * (0.14 + 0.03 * smooth(1.0, 0.7, d))[..., None]
-            idx = np.arange(U.size).reshape(U.shape); F = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1)
-            mc = msk[:-1, :-1] & msk[1:, :-1] & msk[1:, 1:] & msk[:-1, 1:]
-            if mc.any(): L.aggiungi("zolla_nuova", Pp.reshape(-1, 3), F[mc].reshape(-1, 4), np.stack([U, S], -1).reshape(-1, 2))
+    if "rattoppo" in segni and manto != "paglia": rattoppo_falda(C, manto, x0, x1, y0, zfront, PEND, sporto)
     # ---- contenuto
     prof_c = min(P_ - 0.25, rr.uniform(0.45, 0.6))
     if contenuto == "catasta_di_ciocchi":
@@ -279,6 +251,40 @@ def tettoia(C, R, SC, estrai, estrai_molti, misura, avvisi):
              f"pali {pali.replace('_', ' ')}" + (f" · pareti {pareti}" if pareti else "") + f" · {contenuto.replace('_', ' ')}",
              ", ".join(x.replace("_", " ") for x in [s for s in segni if s != "niente"] + ([vicino] if vicino != "niente" else []) + [stato, legno])]
     return sc, m, righe, [GX1 - GX0, GY1 - GY0, max(zc + 0.3, 2.2)]
+
+
+def rattoppo_falda(C, manto, x0, x1, y0, zfront, PEND, sporto):
+    """Rattoppo sulla falda davanti (y0, gronda a zfront): assi o scandole nuove chiare inchiodate sopra il manto, zolle nuove
+    più verdi coi bordi netti, cortecce fresche; posate sul piano vero del manto (caso reale dei tetti rattoppati)."""
+    L, rr = C.L, C.rr
+    # rattoppo sulla falda davanti: assi o scandole nuove (chiare, non ingrigite) inchiodate sopra il manto, zolle nuove più verdi
+    # e coi bordi netti, cortecce fresche; posate sul piano vero del manto
+    ca, sa = math.cos(math.radians(PEND)), math.sin(math.radians(PEND)); sg = sporto[0]; zg = zfront + 0.1
+    base = lambda u, s: np.array([u, y0 - sg + s * ca, zg - sg * math.tan(math.radians(PEND)) + s * sa]); nrm = np.array([0, -sa, ca])
+    u0 = rr.uniform(x0 + 0.4, x1 - 0.8); s0 = rr.uniform(0.25, 0.6)
+    if manto in ("assi", "scandole", "cortecce_e_frasche"):
+        nm = {"assi": "asse_nuova", "scandole": "scandola_nuova", "cortecce_e_frasche": "corteccia_nuova"}[manto]
+        if nm not in L.mat:
+            L.materiale(nm, G.t_legno(C.n(), C.LG, 0.05) if manto != "cortecce_e_frasche" else G.t_corteccia_palo(C.n(), [0.48, 0.36, 0.26], 0.1))
+        off = {"assi": 0.07, "scandole": 0.06, "cortecce_e_frasche": 0.09}[manto]
+        if manto == "scandole":
+            for r_ in range(3):
+                for k in range(rr.integers(2, 4)):
+                    a = base(u0 + k * 0.13, s0 + r_ * 0.13) + nrm * (off + 0.012); b = base(u0 + k * 0.13, s0 + r_ * 0.13 + 0.4) + nrm * off
+                    G.asse(L, nm, a, b, 0.12, 0.011, nrm, C.n(), smusso=0.002)
+        else:
+            for k in range(2):
+                a = base(u0 + k * 0.23, s0) + nrm * off; b = base(u0 + k * 0.23, s0 + rr.uniform(0.8, 1.2)) + nrm * off
+                G.asse(L, nm, a, b, 0.22, 0.02, nrm, C.n())
+    elif manto == "zolle":
+        if "zolla_nuova" not in L.mat:
+            t = G.t_erba(C.n()); t["col"] = t["col"] * np.array([0.9, 1.15, 0.85]); L.materiale("zolla_nuova", t)
+        du = 0.03; U, S = np.meshgrid(np.arange(u0 - 0.35, u0 + 0.35, du), np.arange(s0 - 0.25, s0 + 0.35, du), indexing="ij")
+        d = np.maximum(np.abs(U - u0) / 0.3, np.abs(S - s0 - 0.05) / 0.25) + 0.15 * rumore(*U.shape, 5, 5, C.n()); msk = d < 1.0
+        Pp = np.array([[base(u, s) for s in S[0]] for u in U[:, 0]]) + nrm * (0.14 + 0.03 * smooth(1.0, 0.7, d))[..., None]
+        idx = np.arange(U.size).reshape(U.shape); F = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1)
+        mc = msk[:-1, :-1] & msk[1:, :-1] & msk[1:, 1:] & msk[:-1, 1:]
+        if mc.any(): L.aggiungi("zolla_nuova", Pp.reshape(-1, 3), F[mc].reshape(-1, 4), np.stack([U, S], -1).reshape(-1, 2))
 
 
 def cortecce(C, x0, x1, y0, y1, zg, pend, forma, sporto):

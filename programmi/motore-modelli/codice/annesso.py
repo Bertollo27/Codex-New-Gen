@@ -368,23 +368,45 @@ class Cortile:
                     c = base(np.array([x]), np.array([s0 + 0.05]))[0] + nrm * 0.13
                     G.sasso(L, "pietra", c, rr.uniform(0.1, 0.2, 3) * [1.2, 1, 0.8], self.n(), piatto=1)
         if rattoppo and manto in ("paglia", "canna"):
-            # rattoppo come nei tetti veri: mazzi nuovi infilati nel manto vecchio, forma irregolare allungata lungo la falda,
-            # un po' più spessi e più chiari, che sfumano nel vecchio ai bordi (non una toppa quadrata appoggiata)
+            # rattoppo come nei tetti veri (foto di tetti di paglia rattoppati): il conciatetti lavora a corsi orizzontali, quindi la parte
+            # nuova è una fascia larga lungo la falda e bassa, più dorata; in basso finisce con una riga di teste tagliate (scalino netto,
+            # spessa), in alto si infila sotto la paglia vecchia e sparisce; una pertica di nocciolo (ligger) con le forcelle la tiene giù
             nomeR = "paglia_nuova"
-            if nomeR not in L.mat: L.materiale(nomeR, G.t_paglia(self.n(), 0.35, canna=(manto == "canna")))
+            if nomeR not in L.mat:
+                L.materiale(nomeR, G.sporca(G.t_paglia(self.n(), 0.35, canna=(manto == "canna")), self.n(), [0.5, 0.42, 0.25], 0.25, macchia=12))
+                L.materiale(nomeR + "_testa", G.t_paglia_teste(self.n(), 0.3))
             th_ = 0.2 if manto == "paglia" else 0.17
-            u0 = rr.uniform(X0 + 0.35, X1 - 0.35); s0 = rr.uniform(0.3, max(0.35, Ls * 0.6)); ru, rs_ = rr.uniform(0.18, 0.32), rr.uniform(0.25, 0.45)
-            du = 0.025; U, S = np.meshgrid(np.arange(u0 - ru * 1.4, u0 + ru * 1.4, du), np.arange(max(0.02, s0 - rs_ * 1.4), min(Ls - 0.02, s0 + rs_ * 1.4), du), indexing="ij")
-            if U.shape[1] > 2:
-                q = G.rumore(*U.shape, 5, 5, self.n())
-                d = ((U - u0) / ru) ** 2 + ((S - s0) / rs_) ** 2 + 0.35 * q
-                f = smooth(1.15, 0.6, d)
-                P = base(U, S) + nrm * (th_ * 0.95 + 0.025 * f + 0.004 * q)[..., None]
-                m = d < 1.15
+            ru = rr.uniform(0.4, 0.7); rs_ = rr.uniform(0.45, 0.65)
+            u0 = rr.uniform(X0 + ru + 0.15, max(X0 + ru + 0.16, X1 - ru - 0.15)); sb = rr.uniform(0.35, max(0.4, Ls * 0.55))
+            du = 0.02; U, S = np.meshgrid(np.arange(u0 - ru - 0.1, u0 + ru + 0.1, du), np.arange(max(0.02, sb - 0.02), min(Ls - 0.02, sb + rs_ + 0.12), du), indexing="ij")
+            if U.shape[1] > 3:
+                q = G.rumore(*U.shape, 10, 10, self.n())
+                lati_ = np.abs(U - u0) < ru * (1 + 0.04 * q) - 0.06 * np.clip((S - sb) / rs_, 0, 1) * np.sign(q + 0.3)                              # fianchi un po' irregolari
+                fondo = sb + 0.015 * G.rumore(U.shape[0], 1, 6, 1, self.n())[:, 0][:, None]    # riga delle teste quasi dritta
+                t_ = np.clip((S - fondo) / rs_, 0, 1.3)
+                m = lati_ & (S >= fondo) & (t_ < 1.12 + 0.04 * q)
+                alza = 0.035 * smooth(0.0, 0.06, t_) * (1 - smooth(0.8, 1.08, t_)) - 0.03 * smooth(0.95, 1.12, t_)   # sopra: si infila sotto il vecchio
+                P = base(U, S) + nrm * (th_ * 0.97 + alza + 0.005 * q)[..., None]
                 idx = np.arange(U.size).reshape(U.shape)
                 F = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1)
                 mc = m[:-1, :-1] & m[1:, :-1] & m[1:, 1:] & m[:-1, 1:]
                 if mc.any(): L.aggiungi(nomeR, P.reshape(-1, 3), F[mc].reshape(-1, 4), np.stack([U, S], -1).reshape(-1, 2))
+                # scalino delle teste tagliate lungo il fondo
+                cols = np.where(lati_[:, 0] | lati_[:, 1])[0]
+                if len(cols) > 2:
+                    uu = U[cols, 0]; ss = fondo[cols, 0]
+                    a = base(uu, ss) + nrm * (th_ * 0.9); b = base(uu, ss) + nrm * (th_ * 0.97 + 0.04)
+                    G.foglio(L, nomeR + "_testa", len(cols), 2, np.stack([a, b], 1)[:, ::-1] if dir_ > 0 else np.stack([a, b], 1), np.stack([np.c_[uu, uu], np.c_[np.zeros(len(cols)), np.full(len(cols), 0.06)]], -1))
+                # pertica di nocciolo con le forcelle (spar) piantate
+                sl = sb + rs_ * 0.35
+                pts = np.array([base(np.array([u]), np.array([sl]))[0] + nrm * (th_ + 0.045) for u in np.linspace(u0 - ru * 0.9, u0 + ru * 0.9, 8)])
+                G.verga(L, "verga2", pts, 0.011, self.n(), rastrema=0.2, k=6)
+                for u in np.linspace(u0 - ru * 0.75, u0 + ru * 0.75, max(2, int(ru / 0.25) + 1)):
+                    c = base(np.array([u]), np.array([sl]))[0] + nrm * (th_ + 0.045)
+                    up = base(np.array([u]), np.array([sl + 0.12]))[0] + nrm * (th_ + 0.02)
+                    for dx in (-0.03, 0.03):
+                        G.verga(L, "verga", np.array([c + (base(np.array([u + dx]), np.array([sl]))[0] - base(np.array([u]), np.array([sl]))[0]) + nrm * 0.012,
+                                                      up + (base(np.array([u + dx]), np.array([sl]))[0] - base(np.array([u]), np.array([sl]))[0]) - nrm * 0.03]), 0.006, self.n(), rastrema=0.3, k=5)
 
     def _colmo_assi(self, base, nrm, X0, X1, Ls, forma):
         L, rr = self.L, self.rr
