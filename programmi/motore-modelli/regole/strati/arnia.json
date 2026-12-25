@@ -1,0 +1,146 @@
+[
+ {
+  "tipo": "bugno_di_paglia",
+  "appoggio": "panca_di_assi",
+  "quante": "due_o_tre",
+  "riparo": "cappuccio_di_paglia",
+  "portina": "ad_arco_in_basso",
+  "segni": [
+   "paglia_ingrigita",
+   "propoli_alla_portina"
+  ],
+  "suolo": "erba_alta",
+  "legno": "castagno",
+  "finitura": "con_corteccia",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "bugno_di_paglia",
+  "appoggio": "nicchie_nel_muro",
+  "quante": "due_o_tre",
+  "riparo": "niente",
+  "portina": "ad_arco_in_basso",
+  "segni": [
+   "muschio"
+  ],
+  "suolo": "erba_rada",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "bugno_di_paglia",
+  "appoggio": "su_pietre",
+  "quante": "una",
+  "riparo": "asse_con_sasso",
+  "portina": "foro_a_meta",
+  "segni": [
+   "propoli_alla_portina"
+  ],
+  "suolo": "terra_dell_orto",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "bugno_di_paglia",
+  "appoggio": "apiario_coperto",
+  "quante": "da_quattro_a_sei",
+  "riparo": "cappuccio_di_paglia",
+  "portina": "ad_arco_in_basso",
+  "segni": [
+   "paglia_ingrigita",
+   "muschio"
+  ],
+  "suolo": "erba_alta",
+  "legno": "castagno",
+  "finitura": "con_corteccia",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "bugno_di_vimini_intonacato",
+  "appoggio": "nicchie_nel_muro",
+  "quante": "due_o_tre",
+  "riparo": "niente",
+  "portina": "ad_arco_in_basso",
+  "segni": [
+   "intonaco_caduto",
+   "propoli_alla_portina"
+  ],
+  "suolo": "erba_rada",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "bugno_di_vimini_intonacato",
+  "appoggio": "panca_di_assi",
+  "quante": "due_o_tre",
+  "riparo": "coccio_o_tegola",
+  "portina": "ad_arco_in_basso",
+  "segni": [
+   "muschio"
+  ],
+  "suolo": "terra_dell_orto",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "tronco_cavo",
+  "appoggio": "su_pietre",
+  "quante": "una",
+  "riparo": "asse_con_sasso",
+  "portina": "foro_a_meta",
+  "segni": [
+   "propoli_alla_portina",
+   "muschio"
+  ],
+  "suolo": "erba_alta",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "tronco_cavo",
+  "appoggio": "apiario_coperto",
+  "quante": "da_quattro_a_sei",
+  "riparo": "coccio_o_tegola",
+  "portina": "fessura",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "erba_rada",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "cassetta_di_assi",
+  "appoggio": "panca_di_assi",
+  "quante": "due_o_tre",
+  "riparo": "niente",
+  "portina": "fessura",
+  "segni": [
+   "propoli_alla_portina"
+  ],
+  "suolo": "terra_dell_orto",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "bugno_di_paglia",
+  "appoggio": "panca_di_assi",
+  "quante": "da_quattro_a_sei",
+  "riparo": "cappuccio_di_paglia",
+  "portina": "fessura",
+  "segni": [
+   "paglia_ingrigita"
+  ],
+  "suolo": "erba_alta",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ }
+]

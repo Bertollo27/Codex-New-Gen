@@ -1,0 +1,32 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "arnie e apiario: bugno di paglia, tronco cavo, bugno di vimini intonacato, cassetta di assi; su panca, nicchie nel muro, pietre o apiario coperto",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=arnia), costruttore in codice/annesso_arnia.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/arnia.json. Numeri del motore senza studio (cordoni di paglia da 3-4 cm, legature ogni 4-5 cm, vimini ogni 2,2 cm, nicchie larghe il bugno più 10 cm) = misura d'uso da bugni conservati.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "arnia",
+  "tutte": true,
+  "file": "schede-variabili/arnia.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "appoggio": "struttura.appoggio",
+   "quante": "struttura.quante",
+   "riparo": "struttura.riparo",
+   "portina": "struttura.portina",
+   "segni": "sopra_addosso.segni",
+   "suolo": "attorno.suolo",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}
