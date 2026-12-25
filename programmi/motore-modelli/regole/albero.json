@@ -1,0 +1,1449 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "albero latifoglia (le conifere hanno il loro pezzo: conifera.py)",
+ "nodi": [
+  "E111 albero"
+ ],
+ "data": "2026-12-25",
+ "misure": {
+  "ampiezza_piede": {
+   "campo": [
+    0.15,
+    1.7
+   ],
+   "moda": 0.5,
+   "fonte": "E111-R02 (misurato: +15..+170% a 0,1 D, cursore)"
+  },
+  "leonardo": {
+   "campo": [
+    0.67,
+    1.4
+   ],
+   "moda": 1.01,
+   "fonte": "E111-R07 (misurato: Σd²/d² alla prima divisione, prova cieca 4/4)"
+  },
+  "inclinazione_gradi": {
+   "campo": [
+    0.0,
+    16.0
+   ],
+   "moda": 5.5,
+   "fonte": "E111-R05 (misurato: mediana 5,5°, fino a 16°)"
+  },
+  "asimmetria_chioma": {
+   "campo": [
+    0.08,
+    0.45
+   ],
+   "moda": 0.26,
+   "fonte": "E111 chioma (misurato: asimmetria 0,26 su 10 alberi di Wytham)"
+  },
+  "lobi_piede": {
+   "campo": [
+    2,
+    5
+   ],
+   "moda": 3,
+   "fonte": "E111 (misurato: mediana 3 lobi, circolarità 0,70)"
+  },
+  "schiacciamento_fusto": {
+   "campo": [
+    0.88,
+    1.0
+   ],
+   "moda": 0.94,
+   "fonte": "E111-R04 (misurato: assi 0,94)"
+  }
+ },
+ "specie": {
+  "quercia": {
+   "alto_adulto_m": [
+    14,
+    28
+   ],
+   "chioma": "irregolare",
+   "larga_su_H": [
+    0.55,
+    1.0
+   ],
+   "foglia": "lobata",
+   "foglia_l_m": 0.11,
+   "corteccia": "a_solchi",
+   "corteccia_colore": [
+    0.34,
+    0.31,
+    0.27
+   ],
+   "solchi": {
+    "profondo": 0.07,
+    "largo_m": 0.06,
+    "allungato": 3.5,
+    "profondo_m": 0.028
+   },
+   "colori": {
+    "estate": [
+     0.19,
+     0.29,
+     0.09
+    ],
+    "primavera": [
+     0.46,
+     0.55,
+     0.2
+    ],
+    "autunno": [
+     [
+      0.55,
+      0.38,
+      0.13
+     ],
+     [
+      0.46,
+      0.31,
+      0.12
+     ],
+     [
+      0.62,
+      0.48,
+      0.2
+     ]
+    ],
+    "marcescenti": [
+     0.5,
+     0.36,
+     0.2
+    ]
+   },
+   "storto": 0.55,
+   "fusto_dentro": 0.45,
+   "tropismo": 0.05,
+   "rami_orizzontali": 0.35,
+   "legno": [
+    0.72,
+    0.58,
+    0.38
+   ],
+   "fonte": "canonico: quercia farnia, chioma larga irregolare a rami tortuosi, foglia lobata 7-12 cm, corteccia a solchi profondi; le giovani tengono le foglie secche d'inverno (marcescenza)"
+  },
+  "faggio": {
+   "alto_adulto_m": [
+    20,
+    30
+   ],
+   "chioma": "ovoide",
+   "larga_su_H": [
+    0.45,
+    0.8
+   ],
+   "foglia": "ovale",
+   "foglia_l_m": 0.075,
+   "corteccia": "liscia",
+   "corteccia_colore": [
+    0.38,
+    0.38,
+    0.36
+   ],
+   "solchi": {
+    "profondo": 0.004,
+    "largo_m": 0.08,
+    "allungato": 0.6,
+    "profondo_m": 0.002
+   },
+   "colori": {
+    "estate": [
+     0.2,
+     0.34,
+     0.09
+    ],
+    "primavera": [
+     0.52,
+     0.66,
+     0.22
+    ],
+    "autunno": [
+     [
+      0.74,
+      0.44,
+      0.12
+     ],
+     [
+      0.63,
+      0.34,
+      0.1
+     ],
+     [
+      0.8,
+      0.58,
+      0.2
+     ]
+    ],
+    "marcescenti": [
+     0.6,
+     0.4,
+     0.2
+    ]
+   },
+   "storto": 0.25,
+   "fusto_dentro": 0.7,
+   "tropismo": 0.1,
+   "rami_orizzontali": 0.5,
+   "legno": [
+    0.8,
+    0.66,
+    0.5
+   ],
+   "fonte": "canonico: faggio, corteccia grigia liscia, chioma fitta ovoide, foglia ovale 5-10 cm"
+  },
+  "tiglio": {
+   "alto_adulto_m": [
+    18,
+    28
+   ],
+   "chioma": "ovoide",
+   "larga_su_H": [
+    0.5,
+    0.75
+   ],
+   "foglia": "cuore",
+   "foglia_l_m": 0.08,
+   "corteccia": "a_solchi",
+   "corteccia_colore": [
+    0.38,
+    0.35,
+    0.31
+   ],
+   "solchi": {
+    "profondo": 0.03,
+    "largo_m": 0.025,
+    "allungato": 4.5,
+    "profondo_m": 0.014
+   },
+   "colori": {
+    "estate": [
+     0.24,
+     0.37,
+     0.12
+    ],
+    "primavera": [
+     0.5,
+     0.62,
+     0.22
+    ],
+    "autunno": [
+     [
+      0.8,
+      0.7,
+      0.22
+     ],
+     [
+      0.7,
+      0.6,
+      0.16
+     ]
+    ]
+   },
+   "storto": 0.25,
+   "fusto_dentro": 0.75,
+   "tropismo": 0.15,
+   "rami_orizzontali": 0.3,
+   "legno": [
+    0.86,
+    0.78,
+    0.62
+   ],
+   "fonte": "canonico: tiglio, chioma ovoide fitta, foglia a cuore, corteccia a solchi fini; albero della piazza"
+  },
+  "castagno": {
+   "alto_adulto_m": [
+    15,
+    25
+   ],
+   "chioma": "sfera",
+   "larga_su_H": [
+    0.6,
+    1.0
+   ],
+   "foglia": "lanceolata",
+   "foglia_l_m": 0.17,
+   "corteccia": "a_solchi_spirale",
+   "corteccia_colore": [
+    0.36,
+    0.3,
+    0.25
+   ],
+   "solchi": {
+    "profondo": 0.06,
+    "largo_m": 0.05,
+    "allungato": 3.0,
+    "torsione": 0.35,
+    "profondo_m": 0.025
+   },
+   "colori": {
+    "estate": [
+     0.21,
+     0.33,
+     0.1
+    ],
+    "primavera": [
+     0.48,
+     0.6,
+     0.2
+    ],
+    "autunno": [
+     [
+      0.74,
+      0.6,
+      0.2
+     ],
+     [
+      0.6,
+      0.44,
+      0.14
+     ]
+    ]
+   },
+   "storto": 0.4,
+   "fusto_dentro": 0.4,
+   "tropismo": 0.05,
+   "rami_orizzontali": 0.4,
+   "legno": [
+    0.7,
+    0.55,
+    0.36
+   ],
+   "fonte": "canonico: castagno, corteccia a solchi che girano a spirale coi vecchi, foglia lunga seghettata 12-20 cm"
+  },
+  "frassino": {
+   "alto_adulto_m": [
+    18,
+    30
+   ],
+   "chioma": "ovoide",
+   "larga_su_H": [
+    0.4,
+    0.65
+   ],
+   "foglia": "fogliolina",
+   "foglia_l_m": 0.07,
+   "corteccia": "a_solchi_rombi",
+   "corteccia_colore": [
+    0.46,
+    0.46,
+    0.43
+   ],
+   "solchi": {
+    "profondo": 0.035,
+    "largo_m": 0.05,
+    "allungato": 2.5,
+    "profondo_m": 0.016
+   },
+   "colori": {
+    "estate": [
+     0.25,
+     0.37,
+     0.12
+    ],
+    "primavera": [
+     0.5,
+     0.62,
+     0.24
+    ],
+    "autunno": [
+     [
+      0.7,
+      0.7,
+      0.36
+     ],
+     [
+      0.6,
+      0.6,
+      0.3
+     ]
+    ]
+   },
+   "storto": 0.2,
+   "fusto_dentro": 0.75,
+   "tropismo": 0.2,
+   "rami_orizzontali": 0.15,
+   "foglie_opposte": true,
+   "legno": [
+    0.88,
+    0.82,
+    0.68
+   ],
+   "fonte": "canonico: frassino, foglie composte a foglioline opposte, chioma leggera, corteccia a rombi"
+  },
+  "salice": {
+   "alto_adulto_m": [
+    8,
+    18
+   ],
+   "chioma": "piangente",
+   "larga_su_H": [
+    0.7,
+    1.1
+   ],
+   "foglia": "stretta",
+   "foglia_l_m": 0.1,
+   "corteccia": "a_solchi",
+   "corteccia_colore": [
+    0.4,
+    0.36,
+    0.3
+   ],
+   "solchi": {
+    "profondo": 0.07,
+    "largo_m": 0.04,
+    "allungato": 2.5,
+    "profondo_m": 0.03
+   },
+   "colori": {
+    "estate": [
+     0.36,
+     0.45,
+     0.26
+    ],
+    "primavera": [
+     0.55,
+     0.64,
+     0.3
+    ],
+    "autunno": [
+     [
+      0.75,
+      0.7,
+      0.32
+     ]
+    ]
+   },
+   "storto": 0.35,
+   "fusto_dentro": 0.3,
+   "tropismo": -0.05,
+   "rami_orizzontali": 0.2,
+   "pendulo": 0.9,
+   "legno": [
+    0.85,
+    0.78,
+    0.64
+   ],
+   "fonte": "canonico: salice bianco e piangente vicino all'acqua, foglia stretta argentea; spesso capitozzato"
+  },
+  "pioppo": {
+   "alto_adulto_m": [
+    20,
+    30
+   ],
+   "chioma": "colonna",
+   "larga_su_H": [
+    0.22,
+    0.45
+   ],
+   "foglia": "rombo",
+   "foglia_l_m": 0.07,
+   "corteccia": "a_solchi",
+   "corteccia_colore": [
+    0.3,
+    0.28,
+    0.25
+   ],
+   "solchi": {
+    "profondo": 0.06,
+    "largo_m": 0.035,
+    "allungato": 3.5,
+    "profondo_m": 0.024
+   },
+   "colori": {
+    "estate": [
+     0.24,
+     0.37,
+     0.12
+    ],
+    "primavera": [
+     0.5,
+     0.6,
+     0.22
+    ],
+    "autunno": [
+     [
+      0.85,
+      0.7,
+      0.16
+     ],
+     [
+      0.75,
+      0.62,
+      0.14
+     ]
+    ]
+   },
+   "storto": 0.15,
+   "fusto_dentro": 0.9,
+   "tropismo": 0.55,
+   "rami_orizzontali": 0.0,
+   "legno": [
+    0.88,
+    0.84,
+    0.72
+   ],
+   "fonte": "canonico: pioppo nero e cipressino, chioma alta e stretta, foglia romboidale, corteccia scura a solchi"
+  },
+  "olmo": {
+   "alto_adulto_m": [
+    18,
+    30
+   ],
+   "chioma": "vaso",
+   "larga_su_H": [
+    0.55,
+    0.9
+   ],
+   "foglia": "seghettata",
+   "foglia_l_m": 0.08,
+   "corteccia": "ruvida_a_scaglie",
+   "corteccia_colore": [
+    0.34,
+    0.3,
+    0.26
+   ],
+   "solchi": {
+    "profondo": 0.05,
+    "largo_m": 0.03,
+    "allungato": 2.2,
+    "profondo_m": 0.02
+   },
+   "colori": {
+    "estate": [
+     0.21,
+     0.31,
+     0.1
+    ],
+    "primavera": [
+     0.48,
+     0.58,
+     0.22
+    ],
+    "autunno": [
+     [
+      0.7,
+      0.6,
+      0.2
+     ],
+     [
+      0.58,
+      0.48,
+      0.16
+     ]
+    ]
+   },
+   "storto": 0.3,
+   "fusto_dentro": 0.35,
+   "tropismo": 0.3,
+   "rami_orizzontali": 0.1,
+   "legno": [
+    0.66,
+    0.52,
+    0.36
+   ],
+   "fonte": "canonico: olmo campestre, chioma a vaso, foglia asimmetrica seghettata"
+  },
+  "betulla": {
+   "alto_adulto_m": [
+    12,
+    22
+   ],
+   "chioma": "ovoide_stretta",
+   "larga_su_H": [
+    0.3,
+    0.5
+   ],
+   "foglia": "rombo",
+   "foglia_l_m": 0.05,
+   "corteccia": "a_strisce_bianche",
+   "corteccia_colore": [
+    0.88,
+    0.87,
+    0.83
+   ],
+   "solchi": {
+    "profondo": 0.01,
+    "largo_m": 0.06,
+    "allungato": 0.25,
+    "profondo_m": 0.004
+   },
+   "colori": {
+    "estate": [
+     0.31,
+     0.45,
+     0.13
+    ],
+    "primavera": [
+     0.55,
+     0.68,
+     0.25
+    ],
+    "autunno": [
+     [
+      0.88,
+      0.75,
+      0.2
+     ],
+     [
+      0.8,
+      0.65,
+      0.15
+     ]
+    ]
+   },
+   "storto": 0.25,
+   "fusto_dentro": 0.9,
+   "tropismo": 0.1,
+   "rami_orizzontali": 0.1,
+   "pendulo": 0.45,
+   "legno": [
+    0.9,
+    0.85,
+    0.72
+   ],
+   "fonte": "canonico: betulla bianca, corteccia bianca a strisce orizzontali scure, piede nero screpolato, rametti penduli"
+  },
+  "melo_pero_o_noce": {
+   "alto_adulto_m": [
+    5,
+    10
+   ],
+   "chioma": "sfera",
+   "larga_su_H": [
+    0.85,
+    1.25
+   ],
+   "foglia": "ovale",
+   "foglia_l_m": 0.075,
+   "corteccia": "ruvida_a_scaglie",
+   "corteccia_colore": [
+    0.4,
+    0.35,
+    0.3
+   ],
+   "solchi": {
+    "profondo": 0.04,
+    "largo_m": 0.03,
+    "allungato": 1.4,
+    "profondo_m": 0.012
+   },
+   "colori": {
+    "estate": [
+     0.25,
+     0.37,
+     0.13
+    ],
+    "primavera": [
+     0.5,
+     0.6,
+     0.24
+    ],
+    "autunno": [
+     [
+      0.7,
+      0.55,
+      0.18
+     ],
+     [
+      0.62,
+      0.5,
+      0.2
+     ]
+    ]
+   },
+   "storto": 0.55,
+   "fusto_dentro": 0.2,
+   "tropismo": 0.15,
+   "rami_orizzontali": 0.35,
+   "fiori": [
+    [
+     0.97,
+     0.95,
+     0.93
+    ],
+    [
+     0.96,
+     0.84,
+     0.86
+    ]
+   ],
+   "frutti": {
+    "melo": {
+     "colori": [
+      [
+       0.72,
+       0.16,
+       0.1
+      ],
+      [
+       0.65,
+       0.62,
+       0.18
+      ],
+      [
+       0.8,
+       0.45,
+       0.12
+      ]
+     ],
+     "diametro_m": 0.075
+    },
+    "pero": {
+     "colori": [
+      [
+       0.7,
+       0.62,
+       0.22
+      ],
+      [
+       0.6,
+       0.5,
+       0.2
+      ]
+     ],
+     "diametro_m": 0.07,
+     "allungato": 1.35
+    },
+    "noce": {
+     "colori": [
+      [
+       0.3,
+       0.42,
+       0.16
+      ]
+     ],
+     "diametro_m": 0.05
+    }
+   },
+   "legno": [
+    0.72,
+    0.52,
+    0.38
+   ],
+   "fonte": "canonico: alberi da frutto vicino alle case (melo, pero, noce), bassi e allargati, potati, fiori bianchi e rosa in primavera",
+   "corteccia_vecchia": "a_placche",
+   "fonte_corteccia_vecchia": "canonico: il pero vecchio ha la corteccia divisa in placche quasi quadrate (dette «a pelle di coccodrillo»)"
+  },
+  "olivo": {
+   "alto_adulto_m": [
+    5,
+    9
+   ],
+   "chioma": "irregolare",
+   "larga_su_H": [
+    0.8,
+    1.2
+   ],
+   "foglia": "stretta",
+   "foglia_l_m": 0.06,
+   "corteccia": "ruvida_a_scaglie",
+   "corteccia_colore": [
+    0.5,
+    0.47,
+    0.4
+   ],
+   "solchi": {
+    "profondo": 0.08,
+    "largo_m": 0.06,
+    "allungato": 1.6,
+    "profondo_m": 0.03
+   },
+   "colori": {
+    "estate": [
+     0.36,
+     0.42,
+     0.3
+    ],
+    "primavera": [
+     0.38,
+     0.44,
+     0.31
+    ],
+    "autunno": [
+     [
+      0.36,
+      0.42,
+      0.3
+     ]
+    ],
+    "sempreverde": true
+   },
+   "storto": 0.6,
+   "fusto_dentro": 0.15,
+   "tropismo": 0.1,
+   "rami_orizzontali": 0.3,
+   "fusto_contorto": 0.6,
+   "legno": [
+    0.78,
+    0.68,
+    0.5
+   ],
+   "fonte": "canonico: olivo, tronco contorto e cavo, foglia stretta argentea, sempreverde"
+  }
+ },
+ "sagome_foglie": {
+  "ovale": [
+   [
+    0,
+    0
+   ],
+   [
+    0.22,
+    0.16
+   ],
+   [
+    0.3,
+    0.42
+   ],
+   [
+    0.22,
+    0.74
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.22,
+    0.74
+   ],
+   [
+    -0.3,
+    0.42
+   ],
+   [
+    -0.22,
+    0.16
+   ]
+  ],
+  "lobata": [
+   [
+    0,
+    0
+   ],
+   [
+    0.18,
+    0.16
+   ],
+   [
+    0.12,
+    0.3
+   ],
+   [
+    0.3,
+    0.48
+   ],
+   [
+    0.17,
+    0.6
+   ],
+   [
+    0.27,
+    0.78
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.27,
+    0.78
+   ],
+   [
+    -0.17,
+    0.6
+   ],
+   [
+    -0.3,
+    0.48
+   ],
+   [
+    -0.12,
+    0.3
+   ],
+   [
+    -0.18,
+    0.16
+   ]
+  ],
+  "cuore": [
+   [
+    0,
+    0
+   ],
+   [
+    0.32,
+    0.02
+   ],
+   [
+    0.44,
+    0.34
+   ],
+   [
+    0.3,
+    0.7
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.3,
+    0.7
+   ],
+   [
+    -0.44,
+    0.34
+   ],
+   [
+    -0.32,
+    0.02
+   ]
+  ],
+  "lanceolata": [
+   [
+    0,
+    0
+   ],
+   [
+    0.11,
+    0.14
+   ],
+   [
+    0.16,
+    0.45
+   ],
+   [
+    0.1,
+    0.8
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.1,
+    0.8
+   ],
+   [
+    -0.16,
+    0.45
+   ],
+   [
+    -0.11,
+    0.14
+   ]
+  ],
+  "stretta": [
+   [
+    0,
+    0
+   ],
+   [
+    0.07,
+    0.2
+   ],
+   [
+    0.085,
+    0.55
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.085,
+    0.55
+   ],
+   [
+    -0.07,
+    0.2
+   ]
+  ],
+  "rombo": [
+   [
+    0,
+    0
+   ],
+   [
+    0.36,
+    0.32
+   ],
+   [
+    0.16,
+    0.72
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.16,
+    0.72
+   ],
+   [
+    -0.36,
+    0.32
+   ]
+  ],
+  "seghettata": [
+   [
+    0,
+    0
+   ],
+   [
+    0.26,
+    0.2
+   ],
+   [
+    0.33,
+    0.48
+   ],
+   [
+    0.2,
+    0.78
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.18,
+    0.76
+   ],
+   [
+    -0.3,
+    0.46
+   ],
+   [
+    -0.2,
+    0.14
+   ]
+  ],
+  "fogliolina": [
+   [
+    0,
+    0
+   ],
+   [
+    0.14,
+    0.2
+   ],
+   [
+    0.17,
+    0.55
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.17,
+    0.55
+   ],
+   [
+    -0.14,
+    0.2
+   ]
+  ],
+  "petalo": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    0.3
+   ],
+   [
+    0.22,
+    0.75
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.22,
+    0.75
+   ],
+   [
+    -0.25,
+    0.3
+   ]
+  ],
+  "edera": [
+   [
+    0,
+    0
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.22,
+    0.35
+   ],
+   [
+    0.45,
+    0.55
+   ],
+   [
+    0.12,
+    0.62
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.12,
+    0.62
+   ],
+   [
+    -0.45,
+    0.55
+   ],
+   [
+    -0.22,
+    0.35
+   ],
+   [
+    -0.35,
+    0.15
+   ]
+  ]
+ },
+ "portamento": {
+  "di_bosco": {
+   "base_chioma_su_H": [
+    0.25,
+    0.5,
+    0.34
+   ],
+   "larga_mult": [
+    0.55,
+    0.85
+   ],
+   "H_su_D": [
+    40,
+    59,
+    48
+   ],
+   "fonte": "misurato E111 (Wytham: chioma base 0,34 H, larga 0,47 H; H/D 48, 25-59)"
+  },
+  "isolato": {
+   "base_chioma_su_H": [
+    0.12,
+    0.28,
+    0.2
+   ],
+   "larga_mult": [
+    1.0,
+    1.25
+   ],
+   "H_su_D": [
+    16,
+    28,
+    22
+   ],
+   "fonte": "canonico: chioma bassa e larga, tronco grosso (querce isolate: ~1 m di diametro a 20 m; LIM-E111-03: isolati non misurati)"
+  },
+  "di_margine": {
+   "base_chioma_su_H": [
+    0.15,
+    0.35,
+    0.25
+   ],
+   "larga_mult": [
+    0.85,
+    1.1
+   ],
+   "H_su_D": [
+    24,
+    40,
+    32
+   ],
+   "spostamento": 0.3,
+   "fonte": "canonico: chioma sbilanciata verso il sole (sud = -y, davanti nel set)"
+  },
+  "capitozzato": {
+   "testa_m": [
+    2.0,
+    3.0
+   ],
+   "polloni_m": [
+    1.2,
+    3.5
+   ],
+   "H_su_D": [
+    6,
+    12,
+    8
+   ],
+   "fonte": "foto di caso reale: scansione Objaverse 4504cabf (ricerca-reale/ambienti/E111-albero/img/controllo-1.png, CC BY), testa nodosa a moncherini con ricacci dritti; canonico (capitozzatura per pertiche)",
+   "diametro_m": [
+    0.3,
+    0.6
+   ],
+   "piede_mult": 0.45,
+   "fonte_diametro": "canonico: salici e gelsi capitozzati lungo i fossi, fusto 30-60 cm, testa 2-3 m (foto 4504cabf)"
+  },
+  "ceduo_a_più_fusti": {
+   "fusti": [
+    3,
+    7
+   ],
+   "inclinazione_gradi": [
+    4,
+    14
+   ],
+   "H_su_D": [
+    45,
+    70,
+    55
+   ],
+   "fonte": "canonico: ceppaia con più polloni divergenti"
+  },
+  "potato_da_frutto": {
+   "fusto_m": [
+    0.8,
+    1.6
+   ],
+   "branche": [
+    3,
+    4
+   ],
+   "angolo_branche_gradi": [
+    35,
+    55
+   ],
+   "H_su_D": [
+    18,
+    28,
+    22
+   ],
+   "fonte": "canonico: potatura a vaso aperto con 3-4 branche"
+  },
+  "morto_in_piedi": {
+   "fonte": "foto di caso reale: scansioni 2115d595 e 273ee07e (controllo-1.png): cima spezzata a schegge, corteccia che si stacca, legno grigio"
+  },
+  "caduto_o_ceppo": {
+   "fonte": "foto di caso reale: ceppi 0fa04be4, 58578307 (controllo-1.png): taglio o rottura a schegge, piede allargato; albero sradicato con zolla di radici (canonico)"
+  }
+ },
+ "eta": {
+  "giovane": {
+   "H_mult": [
+    0.25,
+    0.45
+   ],
+   "D_mult": 0.75,
+   "larga_mult": 0.65,
+   "base_mult": 0.45,
+   "fonte_base": "canonico: gli alberi giovani hanno i rami fin quasi a terra; la potatura naturale dei rami bassi viene con l ombra degli anni"
+  },
+  "adulto": {
+   "H_mult": [
+    0.75,
+    1.0
+   ],
+   "D_mult": 1.0,
+   "larga_mult": 1.0
+  },
+  "vecchio": {
+   "H_mult": [
+    0.85,
+    1.05
+   ],
+   "D_mult": 1.45,
+   "larga_mult": 1.15
+  },
+  "monumentale": {
+   "H_mult": [
+    0.8,
+    1.05
+   ],
+   "D_mult": 2.6,
+   "larga_mult": 1.3
+  }
+ },
+ "crescita": {
+  "passi_su_H": 70,
+  "attrattori_m3": 9.0,
+  "attrattori": [
+   900,
+   5200
+  ],
+  "influenza_passi": 6.0,
+  "uccidi_passi": 1.6,
+  "fonte": "colonizzazione dello spazio (Runions, Lane, Prusinkiewicz 2007), parametri tarati a occhio sul set",
+  "quota_grumi": 0.65,
+  "grumo_su_raggio": 0.22
+ },
+ "foglie": {
+  "rametti_per_punta": [
+   3,
+   5
+  ],
+  "foglie_per_rametto": [
+   5,
+   8
+  ],
+  "rametto_m": [
+   0.14,
+   0.32
+  ],
+  "fonte": "canonico (rametti dell'anno con foglie alterne)"
+ },
+ "corteccia": {
+  "passo_anello_m": 0.03,
+  "raggio_dettaglio_m": 0.05,
+  "fonte": "solchi profondi 1-3 cm sui vecchi (canonico); tela periodica: lo stesso campo dà il colore e sposta la geometria",
+  "lato_m": 0.028,
+  "tela_m": 0.5,
+  "tela_px": 512
+ },
+ "danni": {
+  "ramo_spezzato": {
+   "fonte": "foto di caso reale: scansione 273ee07e (controllo-1.png): rottura a schegge lunghe e disuguali, legno chiaro esposto, corteccia strappata sotto la rottura"
+  },
+  "cavita_nel_tronco": {
+   "altezza_m": [
+    0.25,
+    0.9
+   ],
+   "fonte": "foto di caso reale: scansione 2115d595 (controllo-1.png) e University of Florida, cavity/hollow: apertura allungata in verticale, interno scuro marcio, labbro di cicatrizzazione arrotondato attorno (woundwood)"
+  },
+  "cicatrici_di_potatura": {
+   "fonte": "canonico (arboricoltura): disco piatto di legno grigio con cercine di cicatrizzazione attorno, a volte cavo al centro"
+  },
+  "contrafforti_alla_base": {
+   "fonte": "canonico + E111-R03: lobi del piede marcati che salgono 1-1,5 D"
+  }
+ },
+ "colori": {
+  "terra": [
+   0.3,
+   0.24,
+   0.17
+  ],
+  "erba": [
+   [
+    0.26,
+    0.33,
+    0.1
+   ],
+   [
+    0.33,
+    0.36,
+    0.12
+   ],
+   [
+    0.4,
+    0.38,
+    0.18
+   ]
+  ],
+  "erba_autunno": [
+   [
+    0.42,
+    0.4,
+    0.2
+   ],
+   [
+    0.5,
+    0.44,
+    0.24
+   ]
+  ],
+  "muschio": [
+   0.24,
+   0.3,
+   0.12
+  ],
+  "lichene": [
+   0.62,
+   0.65,
+   0.52
+  ],
+  "legno_grigio": [
+   0.62,
+   0.6,
+   0.55
+  ],
+  "marcio": [
+   0.12,
+   0.08,
+   0.05
+  ],
+  "edera": [
+   0.12,
+   0.22,
+   0.08
+  ],
+  "vischio": [
+   0.5,
+   0.56,
+   0.22
+  ],
+  "funghi": [
+   [
+    0.55,
+    0.38,
+    0.2
+   ],
+   [
+    0.68,
+    0.55,
+    0.32
+   ]
+  ],
+  "corda": [
+   0.62,
+   0.52,
+   0.34
+  ],
+  "neve": [
+   0.92,
+   0.93,
+   0.96
+  ],
+  "fonte": "a occhio da foto (tinte canoniche)"
+ },
+ "variabili": {
+  "scheda": "albero",
+  "tutte": true,
+  "file": "schede-variabili/albero.json",
+  "gruppi": {
+   "specie": "forma_base.specie",
+   "portamento": "forma_base.portamento",
+   "età": "forma_base.età",
+   "stagione": "forma_base.stagione",
+   "dettagli": "struttura.dettagli",
+   "addosso": "sopra_addosso.addosso",
+   "al_piede": "attorno.al_piede",
+   "corteccia": "materiali_finitura_decoro.corteccia"
+  },
+  "non_costruibili": {
+   "specie": [
+    "abete_o_pino"
+   ]
+  },
+  "nota": "abete_o_pino: è il pezzo conifera.py; nord = +y, sud (sole) = -y"
+ },
+ "carte": {
+  "foglie_per_carta": 7.5,
+  "larga_su_lunga": 0.9,
+  "varianti_lato": 4,
+  "cella_px": 256,
+  "fittezza": 1.0,
+  "massimo": 16000,
+  "fonte": "carte di fogliame come in campo.py (thread del villaggio): rametti con foglie disegnate dalla sagoma della specie, trasparenza ritagliata (MASK)",
+  "dentro_minimo": 0.2
+ }
+}

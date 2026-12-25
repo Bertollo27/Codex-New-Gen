@@ -1,0 +1,10 @@
+[{"specie": "quercia", "portamento": "isolato", "età": "vecchio", "stagione": "estate_piena_chioma", "dettagli": ["contrafforti_alla_base", "radici_affioranti"], "addosso": ["nido"], "al_piede": "panca_attorno_al_tronco"},
+ {"specie": "faggio", "portamento": "di_bosco", "età": "adulto", "stagione": "autunno_foglie_colorate", "dettagli": ["ramo_spezzato"], "addosso": ["funghi_a_mensola"], "al_piede": "foglie_cadute"},
+ {"specie": "salice", "portamento": "capitozzato", "età": "vecchio", "stagione": "estate_piena_chioma", "dettagli": ["cicatrici_di_potatura"], "addosso": ["edera"], "al_piede": "erba"},
+ {"specie": "betulla", "portamento": "ceduo_a_più_fusti", "età": "adulto", "stagione": "primavera_foglie_nuove_o_fiori", "dettagli": [], "addosso": ["niente"], "al_piede": "erba"},
+ {"specie": "melo_pero_o_noce", "portamento": "potato_da_frutto", "età": "vecchio", "stagione": "estate_piena_chioma", "dettagli": ["cicatrici_di_potatura", "cavità_nel_tronco"], "addosso": ["frutti", "vischio"], "al_piede": "erba"},
+ {"specie": "tiglio", "portamento": "morto_in_piedi", "età": "vecchio", "stagione": "inverno_spoglio", "dettagli": ["ramo_spezzato", "cavità_nel_tronco"], "addosso": ["funghi_a_mensola"], "al_piede": "radici_e_terra"},
+ {"specie": "castagno", "portamento": "isolato", "età": "monumentale", "stagione": "autunno_foglie_colorate", "dettagli": ["tronco_doppio", "radici_affioranti"], "addosso": ["altalena_o_corda"], "al_piede": "foglie_cadute"},
+ {"specie": "olmo", "portamento": "di_margine", "età": "adulto", "stagione": "estate_piena_chioma", "dettagli": ["tronco_inclinato"], "addosso": ["immagine_sacra_o_croce", "muschio_al_piede"], "al_piede": "cespugli"},
+ {"specie": "frassino", "portamento": "di_bosco", "età": "giovane", "stagione": "inverno_spoglio", "dettagli": [], "addosso": ["niente"], "al_piede": "altri_alberi"},
+ {"specie": "quercia", "portamento": "caduto_o_ceppo", "età": "adulto", "stagione": "estate_piena_chioma", "dettagli": [], "addosso": ["muschio_al_piede"], "al_piede": "erba"}]
