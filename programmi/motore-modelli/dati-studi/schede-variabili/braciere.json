@@ -1,0 +1,322 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "braciere",
+ "nodo": "O12222 pezzo singolo",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "interni fiamminghi e italiani XV sec. (canonico)",
+  "Met: bracieri (misurato, pochi e di lusso)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "focolare_a_terra",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "patrizio": 0.3,
+        "re": 0.15
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "fuoco aperto al centro della stanza, non un oggetto mobile"
+     },
+     {
+      "id": "braciere_di_ferro_su_piedi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "braciere_di_terracotta",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "scaldino_portatile",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "braciere_di_bronzo",
+      "frequenza": 0.1,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "misero": 0.2,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "acceso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "spento",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "braci",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "fiamma",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro",
+    "campo": [
+     0.3,
+     0.8
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "alto",
+    "campo": [
+     0.15,
+     0.7
+    ],
+    "moda": 0.4,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "piedi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tre",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quattro",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "prese",
+    "principale": false,
+    "valori": [
+     {
+      "id": "due_anelli",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "manico_lungo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "treppiede_con_pentola",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spiedo",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grata",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "centro_stanza",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accanto_al_letto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bottega",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corpo_di_guardia",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "caserma": 6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "vicini",
+    "principale": false,
+    "valori": [
+     {
+      "id": "legna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "attizzatoio_e_paletta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "traforo",
+      "frequenza": 0.15,
+      "fonte": "misurato"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "misero": 0.17,
+        "re": 6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.acceso",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cucina",
+   "camera",
+   "bottega",
+   "sala_di_rappresentanza",
+   "all_aperto",
+   "focolare"
+  ],
+  "esclusi": [
+   "cantina",
+   "stalla"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "ferro_unico",
+   "parti": [
+    "vasca",
+    "piedi",
+    "prese"
+   ],
+   "regola": "stesso metallo",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

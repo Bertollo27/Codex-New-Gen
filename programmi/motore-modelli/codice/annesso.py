@@ -454,13 +454,17 @@ class Cortile:
         G.foglio(L, "muro_casa", 2, 2, Q, np.array([[[0, 0], [0, Sw]], [[Lw, 0], [Lw, Sw]]]))
 
     # ---------------------------------------------------------------- asse col bordo rosicchiato (porci che mordono il legno)
-    def asse_rosicchiata(self, o, ex, ez, en, larga, alta, spessa, morsi=True, mat="asse"):
+    def asse_rosicchiata(self, o, ex, ez, en, larga, alta, spessa, morsi=True, mat="asse", mat_morso="morso", marcio=False):
         """Asse ritta: o = spigolo in basso a sinistra sulla faccia davanti, ex lungo la larghezza, ez in alto, en verso fuori.
         Con morsi il bordo basso ha tacche tonde come quelle lasciate dai denti dei maiali (2-6 cm, a grappolo verso un lato,
         legno fresco chiaro nel morso: caso reale dei recinti e delle porte dei porcili)."""
         L, rr = self.L, self.rr; o, ex, ez, en = (np.asarray(v, float) for v in (o, ex, ez, en))
         if "morso" not in L.mat: L.materiale("morso", G.t_legno(self.n(), self.LG, 0.05, tile=(0.15, 0.15), nu=128, nv=128))
         xs = np.linspace(0, larga, 28); yb = np.zeros_like(xs)
+        if marcio:                                                               # piede marcito: bordo sfrangiato e irregolare su tutta la larghezza
+            yb = np.clip(0.015 + 0.03 * np.abs(G.rumore(28, 1, 3, 1, self.n())[:, 0]) + 0.012 * np.abs(np.sin(xs * 90 + rr.uniform(0, 6))), 0, 0.08)
+            morsi = False; marcio_bordo = True
+        else: marcio_bordo = False
         if morsi:
             c0 = rr.uniform(0.2, 0.8) * larga
             for _ in range(rr.integers(3, 7)):
@@ -473,7 +477,7 @@ class Cortile:
         uv = lambda y: np.c_[xs, y]
         G.foglio(L, mat, len(xs), 2, np.stack([fr_b, fr_t], 1), np.stack([uv(yb), uv(np.full_like(xs, alta))], 1))
         G.foglio(L, mat, len(xs), 2, np.stack([bk_t, bk_b], 1), np.stack([uv(np.full_like(xs, alta)), uv(yb)], 1))
-        G.foglio(L, "morso" if morsi else mat, len(xs), 2, np.stack([bk_b, fr_b], 1), np.stack([np.c_[xs, np.full_like(xs, -spessa)], np.c_[xs, np.zeros_like(xs)]], 1))
+        G.foglio(L, mat_morso if (morsi or marcio_bordo) else mat, len(xs), 2, np.stack([bk_b, fr_b], 1), np.stack([np.c_[xs, np.full_like(xs, -spessa)], np.c_[xs, np.zeros_like(xs)]], 1))
         G.foglio(L, mat, len(xs), 2, np.stack([fr_t, bk_t], 1), np.stack([np.c_[xs, np.zeros_like(xs)], np.c_[xs, np.full_like(xs, spessa)]], 1))
         for i, sg in ((0, -1), (-1, 1)):
             Q = np.array([[fr_b[i], fr_t[i]], [bk_b[i], bk_t[i]]]); Q = Q if sg > 0 else Q[::-1]

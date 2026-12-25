@@ -1,0 +1,488 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "tettoia",
+ "nodo": "E221 (edificio, annesso) · tipo tettoia_legnaia di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da ricostruzioni, iconografia e edifici rurali conservati; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, autunno",
+ "fonti_generali": [
+  "calendari dei mesi (Très Riches Heures febbraio: legnaia e catasta sotto la neve, alveari, ovile; Breviario Grimani): cataste riparate da tettoie basse addossate (canonico)",
+  "musei all'aperto (Weald & Downland, Ballenberg, Campus Galli): tettoie su pali con saette, carraie aperte, legnaie a graticcio su tre lati (canonico)",
+  "edilizia rurale alpina e appenninica: legna accatastata sotto lo sporto e contro il muro, ciocchi con la testa in fuori (canonico, lunga durata)",
+  "uso comune: ceppo da spacco con l'ascia piantata, fascine in piedi, attrezzi appesi ai pali, carro sotto la carraia (stima)"
+ ],
+ "pezzo_motore": "tettoia (codice/annesso.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "addossata_alla_casa",
+      "frequenza": 0.38,
+      "fonte": "canonico",
+      "nota": "una falda appoggiata al muro, due o tre pali davanti"
+     },
+     {
+      "id": "libera_su_pali",
+      "frequenza": 0.27,
+      "fonte": "canonico",
+      "nota": "quattro o sei pali con saette, tetto a due falde o una"
+     },
+     {
+      "id": "legnaia_chiusa_su_tre_lati",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "pareti di graticcio o assi su tre lati, aperta davanti"
+     },
+     {
+      "id": "carraia_aperta",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "larga e alta per il carro"
+     }
+    ]
+   },
+   {
+    "id": "forma_del_tetto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "una_falda",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_falde",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "solo libera su pali e carraia"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza",
+    "campo": [
+     2.0,
+     5.5
+    ],
+    "moda": 3.2,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     1.2,
+     3.2
+    ],
+    "moda": 1.8,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza_gronda",
+    "campo": [
+     1.6,
+     2.5
+    ],
+    "moda": 1.9,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "si passa sotto chini o dritti; la carraia sale a 2,4-2,8"
+   },
+   {
+    "id": "pendenza",
+    "campo": [
+     18,
+     45
+    ],
+    "moda": 28,
+    "unita": "gradi",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "pali",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tondi_con_forcella",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "pali tondi con la forcella naturale in cima che regge la trave"
+     },
+     {
+      "id": "squadrati_con_saette",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tondi_su_sassi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.34,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.24,
+      "fonte": "canonico"
+     },
+     {
+      "id": "zolle",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "cortecce_e_frasche",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.1
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "copertura povera di cortecce piatte zavorrate"
+     }
+    ]
+   },
+   {
+    "id": "pareti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "graticcio",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronchi_sovrapposti",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo legnaia chiusa"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "catasta_di_ciocchi",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fascine_in_piedi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronchi_da_spaccare",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "attrezzi_appesi",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vuota",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "valori": [
+     {
+      "id": "palo_storto_puntellato",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      },
+      "nota": "un palo ceduto, rincalzato con un puntello inclinato"
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "schegge_e_trucioli_a_terra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.23,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ceppo_con_ascia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavalletto_da_sega",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_sparsa",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.pali",
+  "struttura.tetto",
+  "sopra_addosso.contenuto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "contro il muro della casa",
+   "cortile",
+   "aia",
+   "accanto al forno",
+   "margine del bosco"
+  ],
+  "esclusi": [
+   "piazza",
+   "sagrato",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "carraia_aperta": {
+    "ammessi_preferiti": [
+     "accanto alla stalla",
+     "cortile grande"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "addossata_una_falda",
+   "parti": [
+    "tipo",
+    "forma_del_tetto"
+   ],
+   "regola": "addossata alla casa e legnaia chiusa: una falda",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pareti_solo_legnaia",
+   "parti": [
+    "tipo",
+    "pareti"
+   ],
+   "regola": "le pareti esistono solo nella legnaia chiusa su tre lati",
+   "fonte": "canonico"
+  },
+  {
+   "id": "ciocchi_testa_fuori",
+   "parti": [
+    "contenuto"
+   ],
+   "regola": "catasta con le teste dei ciocchi verso fuori, file a croce alle estremità per reggere",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "pali",
+    "travi",
+    "assi"
+   ],
+   "regola": "stesso legno salvo V-RIP",
+   "fonte": "canonico"
+  }
+ ]
+}
