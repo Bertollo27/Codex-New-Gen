@@ -129,7 +129,13 @@ def copertura(REG):
         for x in var["valori"]:
             dove = [j["n"] for j in REG if (lambda v_: x["id"] in [norma(a_) for a_ in v_] if isinstance(v_, list) else norma(v_) == x["id"])(valore(j, campo))]
             f = x.get("frequenza", 0.0)
-            if dove: stato = "troppi" if len(dove) > 10 * f + 2 else "coperto"
+            def fatto(j, xid=x["id"]):
+                # il registro può dire, valore per valore, che un valore scelto non è stato costruito («a: non costruibile …»)
+                for vv in (j["regole"].get("variabili") or {}).values():
+                    if isinstance(vv, dict) and vv.get("variabile") == chiave and isinstance(vv.get("stato"), str):
+                        return f"{xid}: non" not in vv["stato"] and f"{xid}: chiesto" not in vv["stato"]
+                return True
+            if dove: stato = "troppi" if len(dove) > 10 * f + 2 else ("coperto" if any(fatto(j) for j in REG if j["n"] in dove) else "scelto, non costruito")
             elif fatti and x["id"] not in fatti: stato = "non ancora nel motore"
             elif f < 0.10: stato = "raro, non richiesto"
             else: stato = "manca nel set"
@@ -156,6 +162,7 @@ def scritta(testo, x, y, z, h, nome, dentro=None):
     bpy.ops.object.convert(target="MESH"); o.data.materials.append(mt)
     if dentro: o.parent = dentro; o.location = (x - dentro.location.x, y - dentro.location.y, z)
     return o
+DA_SFOLTIRE = []
 for j in REG:
     i = j["n"] - 1; col, riga = i % 5, i // 5
     x, y = (col - 2) * W, riga * D
@@ -173,15 +180,16 @@ for j in REG:
         sc.collection.objects.link(o); o.parent = e if o.parent is None or o.parent.name not in sc.objects else o.parent
         if o.name.startswith(("carte", "piante")): continue                    # le carte (steli, foglie, paglia) sono già leggere: sfoltirle le rovina
         if PEZZO not in SENZA_SFOLTIRE and tot > TETTO:          # sfoltisce la maglia per il set (forma intera in pezzi/NN/)
-            d = o.modifiers.new("set", "DECIMATE"); d.ratio = max(TETTO / tot, 0.02)
+            DA_SFOLTIRE.append((o, max(TETTO / tot, 0.02)))     # il DECIMATE si mette solo prima dell'esportazione: messo qui, ogni bpy.ops dopo (scritte) lo rivaluta
     H = j["ingombro_m"][2] if PEZZO != "pavimento" else 0.0
     righe = etichetta(j); j["righe"] = righe
     ys = y - j["ingombro_m"][1] / 2 - 0.25 if PEZZO == "pavimento" else y     # pavimento: scritte in piedi sul bordo davanti
     scritta(f"{j['n']}", x, ys, H + 0.55, 0.28, f"numero {j['n']}", e).location.y = ys - y
     o = scritta(f"seme {j['seme']}\n" + "\n".join(righe), x, ys, H + 0.42, 0.07, f"scritta {j['n']}", e); o.location.z = H + 0.12 + 0.07 * 3; o.location.y = ys - y
 # scala: archetipo 0 uomo adulto normale (1,80 m circa), a sinistra della prima colonna
-A = "/mnt/project-files/base-0/"
-_ad = np.load(A + "pacchetto/archetipi0-adulti-liv2.npz")     # vertici e facce dello stesso livello (gli «ufficiali» sono a 61 735 vertici)
+_npz = [p for p in (os.environ.get("ARCHETIPI0", ""), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dati", "archetipi0-adulti-liv2.npz"),
+        "/mnt/project-files/base-0/pacchetto/archetipi0-adulti-liv2.npz") if p and os.path.exists(p)][0]
+_ad = np.load(_npz)     # vertici e facce dello stesso livello (gli «ufficiali» sono a 61 735 vertici)
 V = _ad["normale_uomo"].astype(float); F = _ad["f"]
 V = V - [V[:, 0].mean(), V[:, 1].min(), V[:, 2].mean()]
 import bmesh
@@ -198,6 +206,8 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.45, D / 2, -0.012)); t = b
 t.scale = (5 * W + 3, 2 * D + 3, 1)
 mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1)
 t.data.materials.append(mg)
+for o, r in DA_SFOLTIRE:
+    d = o.modifiers.new("set", "DECIMATE"); d.ratio = r
 glb = os.path.join(OUT, f"{PEZZO}-set10.glb")
 IMMAGINI_MAX = int(os.environ.get("IMMAGINI_MAX", "0"))   # lato massimo delle immagini nel .glb del set (0 = come sono); i pezzi in pezzi/NN/ restano interi
 if IMMAGINI_MAX > 0:

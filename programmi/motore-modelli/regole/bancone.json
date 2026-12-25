@@ -1,0 +1,39 @@
+{
+ "formato": "regole/1",
+ "pezzo": "bancone",
+ "nota": "Bancone della taverna (banco di mescita, impianti dei mestieri, 25/12). Struttura minima in codice/bancone.py (parti comuni in codice/mestieri_comune.py); variabili, misure e coerenze dalla scheda ricerca-reale/schede-variabili/bancone_taverna.json; tinte in materiali/tinte/bancone.json. Boccali, brocche, botti, scaffale, sgabelli, panche, tavola, secchi e ceste vengono dalla catena del motore come figli (registro «figli»).",
+ "misure": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "variabili": {
+  "scheda": "bancone_taverna",
+  "tutte": true,
+  "file": "schede-variabili/bancone_taverna.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "pianta": "forma_base.pianta",
+   "fronte": "struttura.fronte",
+   "piano": "struttura.piano",
+   "dietro": "struttura.dietro",
+   "spina": "struttura.spina",
+   "sopra": "sopra_addosso.sopra",
+   "appeso": "sopra_addosso.appeso",
+   "segni": "sopra_addosso.segni",
+   "vicino": "attorno.vicino",
+   "a_terra": "attorno.a_terra",
+   "essenza": "materiali_finitura_decoro.legno",
+   "muratura": "materiali_finitura_decoro.muratura",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "decoro": "materiali_finitura_decoro.decoro"
+  },
+  "nota": "il gruppo del legno si chiama «essenza» per non confondersi con le schede «legno» degli studi (stessa trappola di «materiale» e «copertura»)"
+ }
+}

@@ -1,0 +1,698 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "finestra",
+ "nodo": "E221 edificio · aperture",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "porte, finestre e ferramenta conservate in case e musei, iconografia (canonico)",
+  "regole del villaggio: ambienti/schede-villaggio/regole/",
+  "vetro piano raro e caro fino al tardo medioevo; tela oliata, carta, pergamena o corno nelle case comuni (canonico: storia generale, fonte da citare)"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/finestra.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "quadrata_piccola",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rettangolare_alta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "feritoia_strombata",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2.5,
+        "primo_rinascimento": 0.3
+       }
+      },
+      "nota": "stretta fuori, larga dentro"
+     },
+     {
+      "id": "ad_arco",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bifora",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "borghese": 2,
+        "patrizio": 4,
+        "re": 4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "a_croce",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "primo_rinascimento": 5
+       },
+       "V-LUS": {
+        "misero": 0,
+        "patrizio": 3,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "finestra crociata a quattro luci"
+     },
+     {
+      "id": "sotto_la_gronda",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "fessura sotto il tetto per la luce e il fumo"
+     },
+     {
+      "id": "a_banco_di_bottega",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0,
+        "città": 4,
+        "città_murata": 4
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "chiusura_della_luce",
+    "principale": true,
+    "valori": [
+     {
+      "id": "aperta_solo_scuri",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "borghese": 0.5,
+        "re": 0
+       }
+      }
+     },
+     {
+      "id": "tela_oliata_o_carta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corno_o_pergamena",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grata_di_legno_o_ferro",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vetro_a_tondi_legati_a_piombo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "contadino": 0,
+        "borghese": 3,
+        "nobile": 6,
+        "re": 6
+       },
+       "V-EPO": {
+        "alto_medioevo": 0.1,
+        "primo_rinascimento": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "vetro_a_losanghe_legate_a_piombo",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "contadino": 0,
+        "patrizio": 4,
+        "nobile": 6,
+        "re": 6
+       },
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "primo_rinascimento": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "vetrata_colorata",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 30
+       },
+       "V-LUS": {
+        "misero": 0,
+        "nobile": 2,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "scuri",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "un_anta_interna",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_ante_esterne",
+      "frequenza": 0.28,
+      "fonte": "canonico"
+     },
+     {
+      "id": "anta_a_ribalta_in_alto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "si alza e si appoggia su un'asta"
+     },
+     {
+      "id": "anta_a_ribalta_in_basso_da_banco",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0,
+        "città": 4,
+        "città_murata": 4
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
+      },
+      "nota": "diventa il banco di bottega"
+     },
+     {
+      "id": "a_stecche_inclinate",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "primo_rinascimento": 4
+       },
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "scorrevole",
+      "frequenza": 0.07,
+      "fonte": "misurato (Bayleaf, 1405-30: scuri che scorrono in verticale in scanalature nella camera alta)",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "largo",
+    "campo": [
+     0.25,
+     1.2
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "feritoia 0,1-0,25; luce gotica di casa 0,30 × 0,60 misurata (Woodfield 1981, Northamptonshire); montanti a mortase 7,6 × 3,8 cm (Walderton)"
+   },
+   {
+    "id": "alto",
+    "campo": [
+     0.35,
+     1.6
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "davanzale_da_terra",
+    "campo": [
+     0.7,
+     1.6
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "misurato in parte (finestra di sala con davanzale a 1,2 m, Woodfield 1981)",
+    "nota": "alto nelle case povere, per difesa e calore"
+   },
+   {
+    "id": "strombatura",
+    "campo": [
+     0,
+     45
+    ],
+    "moda": 15,
+    "unita": "°",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cornice",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stipiti_e_architrave_di_legno",
+      "frequenza": 0.28,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cornice_di_pietra",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5,
+        "misero": 0.67,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "cornice_scolpita",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "patrizio": 3,
+        "nobile": 5,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "davanzale_sporgente",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "accessori",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.556,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asta_dello_scuro",
+      "frequenza": 0.167,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vaso_o_cassetta_di_fiori",
+      "frequenza": 0.067,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 0.2,
+        "estate": 2
+       }
+      }
+     },
+     {
+      "id": "gabbia_d_uccello",
+      "frequenza": 0.033,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panni_stesi_sotto",
+      "frequenza": 0.067,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mensola_per_il_pane",
+      "frequenza": 0.056,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sedili_di_pietra_nello_sguancio",
+      "frequenza": 0.056,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "sedili di pietra ai lati della finestra"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fuliggine_sopra",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rotta_o_tappata",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rotto": 4,
+        "rudere": 6
+       },
+       "V-ABB": {
+        "abitato": 0.2,
+        "rovina_antica": 5
+       }
+      }
+     },
+     {
+      "id": "ghiaccio_o_brina",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "gelo": 8,
+        "neve": 3
+       }
+      }
+     },
+     {
+      "id": "luce_accesa_dentro",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "di sera"
+     },
+     {
+      "id": "ragnatele",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 0.3,
+        "abbandonato_da_anni": 5,
+        "rovina_antica": 5
+       }
+      }
+     },
+     {
+      "id": "scuro_che_pende",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "logoro": 3,
+        "rudere": 5
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "muro_pieno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rampicante_attorno",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "insegna_o_tenda_sopra",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0,
+        "città": 3,
+        "città_murata": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "altra_finestra_gemella",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete_o_pino",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "grezzo",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinto",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2,
+        "centro_europea": 1.5
+       }
+      }
+     },
+     {
+      "id": "annerito",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intagliato",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "patrizio": 3,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.forma",
+  "forma_base.chiusura_della_luce",
+  "forma_base.scuri",
+  "struttura.cornice",
+  "sopra_addosso.addosso"
+ ],
+ "coerenza": [
+  {
+   "id": "finestre_gemelle",
+   "parti": [
+    "finestre dello stesso piano e lato"
+   ],
+   "regola": "stessa forma, misura, chiusura e scuri",
+   "fonte": "canonico"
+  },
+  {
+   "id": "vetro_e_lusso",
+   "parti": [
+    "chiusura_della_luce"
+   ],
+   "regola": "vetro solo da borghese in su o in chiesa (vincolo scavalcabile)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "scuri_e_finestra",
+   "parti": [
+    "scuri",
+    "forma"
+   ],
+   "regola": "feritoia e sotto_la_gronda senza scuri a due ante; ribalta da banco solo con a_banco_di_bottega",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno_della_porta",
+   "parti": [
+    "scuri",
+    "porta"
+   ],
+   "regola": "stesso legno e stessa tinta della porta della stessa casa salvo V-RIP",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "casa",
+   "bottega",
+   "chiesa",
+   "taverna",
+   "mulino",
+   "fucina"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "vetrata_colorata": {
+    "ammessi_solo": [
+     "chiesa",
+     "castello"
+    ]
+   },
+   "a_banco_di_bottega": {
+    "ammessi_solo": [
+     "bottega sulla strada"
+    ]
+   }
+  }
+ }
+}

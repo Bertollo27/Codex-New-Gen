@@ -288,7 +288,7 @@ class RegoleSchede(Regole):
             if g == "materiale": self.materiale = s
             if g == "tessuto": self.tessuto = s
             for k, v in s.get("campi", {}).items():
-                m = d["misure"].setdefault(k, {"campo": [v.get("campo", [0, 0])[0]] * 2, "moda": 0})
+                m = d.setdefault("misure", {}).setdefault(k, {"campo": [v.get("campo", [0, 0])[0]] * 2, "moda": 0})
                 if "campo" in v: m["campo"] = list(v["campo"]); m["moda"] = v.get("moda", sum(v["campo"]) / 2); m["fonte"] = v.get("fonte", s["id"])
                 if "per" in v: m["campo"] = [x * v["per"] for x in m["campo"]]; m["moda"] = m.get("moda", sum(m["campo"]) / 2) * v["per"] if "moda" in m else None
                 if "somma" in v: m["campo"] = [x + v["somma"] for x in m["campo"]]; m["moda"] = m["moda"] + v["somma"]

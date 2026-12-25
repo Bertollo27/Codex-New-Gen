@@ -696,6 +696,106 @@
    0.18,
    0.12
   ],
+  "bancone_formaggio_crosta": [
+   0.72,
+   0.5,
+   0.22
+  ],
+  "bancone_formaggio_pasta": [
+   0.93,
+   0.84,
+   0.58
+  ],
+  "bancone_sego": [
+   0.9,
+   0.86,
+   0.72
+  ],
+  "bancone_fiamma": [
+   1.0,
+   0.7,
+   0.25
+  ],
+  "bancone_aglio": [
+   0.9,
+   0.86,
+   0.8
+  ],
+  "bancone_aglio_viola": [
+   0.62,
+   0.45,
+   0.55
+  ],
+  "bancone_cipolla": [
+   0.72,
+   0.45,
+   0.18
+  ],
+  "bancone_cotenna": [
+   0.78,
+   0.55,
+   0.38
+  ],
+  "bancone_carne_secca": [
+   0.55,
+   0.2,
+   0.15
+  ],
+  "bancone_salsiccia": [
+   0.5,
+   0.22,
+   0.15
+  ],
+  "bancone_foglia": [
+   0.3,
+   0.42,
+   0.16
+  ],
+  "bancone_foglia_secca": [
+   0.45,
+   0.42,
+   0.2
+  ],
+  "bancone_paglia": [
+   0.8,
+   0.68,
+   0.38
+  ],
+  "bancone_corda": [
+   0.62,
+   0.52,
+   0.36
+  ],
+  "bancone_macchia_vino": [
+   0.3,
+   0.1,
+   0.1
+  ],
+  "bancone_macchia_birra": [
+   0.32,
+   0.22,
+   0.12
+  ],
+  "bancone_bruciato": [
+   0.08,
+   0.06,
+   0.05
+  ],
+  "bancone_acciaio": [
+   0.55,
+   0.56,
+   0.58
+  ],
+  "bancone_ottone": [
+   0.78,
+   0.62,
+   0.3
+  ],
+  "bancone_terracotta_lucerna": [
+   0.66,
+   0.38,
+   0.24
+  ],
   "ferro_temprato": [
    0.33,
    0.3,
@@ -1057,5 +1157,5 @@
    0.46
   ]
  },
- "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi · bancarella: canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02) · forgia: forgia (25/12): carbone di legna nero opaco con facce lucide di frattura (canonico); colori del ferro scaldato: giallo-arancio a 900-1000 °C (tabelle dei colori di tempra e di calore, scritto); legno carbonizzato all'ugello (Ingenium 1969.1093.001); acqua della tinozza scura con velo di cenere; da misurare · lume: lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare · secchio: secchio (25/12): colori a occhio, canonici (latte, lisciva di cenere, pece); tannino_ferro = macchia nero-bluastra che il ferro bagnato lascia sulla quercia (reazione tannino-ferro, scritto); da misurare; pittura_ocra = seconda tinta dei secchi del fuoco dipinti (stemmi a due colori, canonico) · tessuti_casa: tessuti della casa: fibre (canapa, lino, lana, seta) naturali e sbiancate, tinte medievali canoniche (guado, robbia, grana, reseda, galla), giunchi della stuoia; colori indicativi, non misurati"
+ "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi · bancarella: canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02) · bancone: tinte indicative sRGB del bancone della taverna (thread degli impianti dei mestieri, 25/12): formaggio stagionato, candela di sego, aglio e cipolle, prosciutto, frasca, paglia, macchie di vino e birra · forgia: forgia (25/12): carbone di legna nero opaco con facce lucide di frattura (canonico); colori del ferro scaldato: giallo-arancio a 900-1000 °C (tabelle dei colori di tempra e di calore, scritto); legno carbonizzato all'ugello (Ingenium 1969.1093.001); acqua della tinozza scura con velo di cenere; da misurare · lume: lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare · secchio: secchio (25/12): colori a occhio, canonici (latte, lisciva di cenere, pece); tannino_ferro = macchia nero-bluastra che il ferro bagnato lascia sulla quercia (reazione tannino-ferro, scritto); da misurare; pittura_ocra = seconda tinta dei secchi del fuoco dipinti (stemmi a due colori, canonico) · tessuti_casa: tessuti della casa: fibre (canapa, lino, lana, seta) naturali e sbiancate, tinte medievali canoniche (guado, robbia, grana, reseda, galla), giunchi della stuoia; colori indicativi, non misurati"
 }

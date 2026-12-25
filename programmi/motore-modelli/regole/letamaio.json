@@ -1,0 +1,32 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "letamaio (annesso del cortile): cumulo libero, con cordolo di pietre, recinto su tre lati, contro il muro",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=letamaio), costruttore in codice/annesso_letamaio.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/letamaio.json. Numeri del motore senza studio (forcate 12-30 cm, strati pressati ogni 16 cm, cordolo 22-35 cm, recinto 0,85-1,15 m, ortiche 0,35-0,9 m) = misura d'uso da letamai reali e musei all'aperto.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "letamaio",
+  "tutte": true,
+  "file": "schede-variabili/letamaio.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "recinto": "struttura.recinto",
+   "maturazione": "struttura.maturazione",
+   "forma": "struttura.forma_del_cumulo",
+   "cose": "sopra_addosso.cose",
+   "segni": "sopra_addosso.segni",
+   "suolo": "attorno.suolo",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}
