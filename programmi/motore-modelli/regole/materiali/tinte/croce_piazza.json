@@ -1,0 +1,40 @@
+{
+ "colori": {
+  "lichene_grigio": [
+   0.72,
+   0.72,
+   0.62
+  ],
+  "lichene_giallo": [
+   0.8,
+   0.62,
+   0.26
+  ],
+  "frattura_fresca": [
+   0.74,
+   0.7,
+   0.62
+  ],
+  "carta_bando": [
+   0.86,
+   0.82,
+   0.7
+  ],
+  "inchiostro": [
+   0.12,
+   0.1,
+   0.09
+  ],
+  "legno_argentato": [
+   0.58,
+   0.56,
+   0.52
+  ],
+  "nastro_rosso": [
+   0.62,
+   0.12,
+   0.1
+  ]
+ },
+ "fonte": "licheni crostosi grigio-verdi e gialli delle pietre all'aperto, frattura fresca più chiara della pietra esposta, legno esposto ingrigito (canonico, a occhio: da misurare)"
+}

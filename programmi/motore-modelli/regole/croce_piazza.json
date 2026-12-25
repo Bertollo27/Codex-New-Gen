@@ -1,0 +1,311 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "croce_piazza",
+ "nodo": "E2232 (edifici speciali) · segno pubblico di piazza, mercato e crocevia",
+ "nota": "Struttura minima della croce di piazza: un sostegno piantato o posato (gradini, dado, cumulo o base) e un fusto con la testa. Tipo, gradini, pianta dei gradini, fusto, testa, cose addosso, posto, vicini, materiale e decoro vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/croce_piazza.json).",
+ "misure": {
+  "altezza_totale": {
+   "campo": [
+    0.9,
+    6.0
+   ],
+   "moda": 3.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "lato_fusto": {
+   "campo": [
+    0.16,
+    0.4
+   ],
+   "moda": 0.26,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "alzata_gradino": {
+   "campo": [
+    0.15,
+    0.35
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "pedata_gradino": {
+   "campo": [
+    0.25,
+    0.5
+   ],
+   "moda": 0.35,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "braccio_su_altezza_testa": {
+   "campo": [
+    0.55,
+    0.9
+   ],
+   "moda": 0.7,
+   "fonte": "canonico: apertura dei bracci rispetto all'altezza della testa nelle croci di pietra"
+  },
+  "pendenza_tettoia": {
+   "campo": [
+    30,
+    45
+   ],
+   "moda": 38,
+   "unita": "gradi",
+   "fonte": "pendenze d'uso delle coperture a scandole"
+  }
+ },
+ "struttura": {
+  "gradini_pochi": {
+   "opzioni": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.5,
+    0.5
+   ],
+   "fonte": "scheda delle variabili: uno o due gradini"
+  },
+  "gradini_molti": {
+   "opzioni": [
+    3,
+    4,
+    5
+   ],
+   "pesi": [
+    0.5,
+    0.35,
+    0.15
+   ],
+   "fonte": "scheda delle variabili: da tre a cinque gradini"
+  },
+  "pali_loggia": {
+   "opzioni": [
+    4,
+    6,
+    8
+   ],
+   "pesi": [
+    0.5,
+    0.3,
+    0.2
+   ],
+   "fonte": "canonico: tettoia della croce su quattro pali, sei o otto se a pianta poligonale"
+  }
+ },
+ "segni": {
+  "licheni": {
+   "cursore": "eta",
+   "probabilita": 0.9,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "i licheni crostosi crescono a rosette tonde di pochi centimetri sulle facce in alto e a nord della pietra esposta, che si allargano e si toccano con gli anni"
+  },
+  "gradini_consumati": {
+   "cursore": "usura",
+   "probabilita": 0.8,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "chi sale e chi siede consuma le pedate al centro e sul davanti: incavo lisciato e spigolo arrotondato"
+  },
+  "spigoli_scheggiati": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "gli angoli dei gradini e del dado perdono schegge (ruote dei carri, gelo): mancano pezzi dagli spigoli, la frattura è più chiara"
+  },
+  "colature": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "sotto i bracci e le sporgenze la pioggia lascia colature scure verticali"
+  },
+  "spacchi_legno": {
+   "cursore": "eta",
+   "probabilita": 0.8,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il legno esposto ingrigisce e si apre in spacchi lungo la vena; al piede marcisce"
+  },
+  "pendenza_croce": {
+   "cursore": "abbandono",
+   "probabilita": 0.35,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "le croci basse e quelle di legno si inclinano col terreno che cede"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "croce",
+   "gradini",
+   "pianta_gradini",
+   "fusto",
+   "testa",
+   "addosso_croce",
+   "posto_croce",
+   "vicino_croce",
+   "materia_croce",
+   "decoro_croce"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma",
+  "pronti": {
+   "croce": [
+    "croce.croce_su_gradini",
+    "croce.croce_di_legno_su_base",
+    "croce.croce_bassa_monolitica",
+    "croce.loggia_della_croce",
+    "croce.croce_a_lanterna"
+   ],
+   "gradini": [
+    "gradini.nessuno",
+    "gradini.uno_o_due",
+    "gradini.da_tre_a_cinque"
+   ],
+   "pianta_gradini": [
+    "pianta_gradini.quadrata",
+    "pianta_gradini.ottagonale",
+    "pianta_gradini.tonda"
+   ],
+   "fusto": [
+    "fusto.quadrato_smussato",
+    "fusto.ottagonale",
+    "fusto.tondo"
+   ],
+   "testa": [
+    "testa.croce_latina",
+    "testa.croce_a_cerchio",
+    "testa.croce_trilobata",
+    "testa.testa_spezzata"
+   ],
+   "addosso_croce": [
+    "addosso_croce.niente",
+    "addosso_croce.fiori_e_ghirlande",
+    "addosso_croce.bandi_affissi",
+    "addosso_croce.lume_votivo",
+    "addosso_croce.ex_voto_appesi"
+   ],
+   "posto_croce": [
+    "posto_croce.piazza_del_mercato",
+    "posto_croce.crocevia",
+    "posto_croce.sagrato"
+   ],
+   "vicino_croce": [
+    "vicino_croce.niente",
+    "vicino_croce.albero_piantato",
+    "vicino_croce.panca_di_pietra",
+    "vicino_croce.recinto_basso"
+   ],
+   "materia_croce": [
+    "materia_croce.pietra",
+    "materia_croce.legno"
+   ],
+   "decoro_croce": [
+    "decoro_croce.liscio",
+    "decoro_croce.scolpito",
+    "decoro_croce.dipinto"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/croce_piazza.json",
+  "scheda": "croce_piazza",
+  "gruppi": {
+   "croce": "forma_base.tipo",
+   "gradini": "struttura.gradini",
+   "pianta_gradini": "struttura.pianta_gradini",
+   "fusto": "struttura.fusto",
+   "testa": "struttura.testa",
+   "addosso_croce": "sopra_addosso.addosso",
+   "posto_croce": "attorno.posto",
+   "vicino_croce": "attorno.vicino",
+   "materia_croce": "materiali_finitura_decoro.materiale",
+   "decoro_croce": "materiali_finitura_decoro.decoro"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "croce",
+    "testa"
+   ],
+   [
+    "gradini",
+    "pianta_gradini",
+    "fusto",
+    "materia_croce"
+   ],
+   [
+    "addosso_croce",
+    "decoro_croce",
+    "vicino_croce",
+    "posto_croce"
+   ]
+  ],
+  "esclude_con": {
+   "materia_croce.legno": [
+    "croce=croce_su_gradini",
+    "croce=croce_bassa_monolitica",
+    "croce=croce_a_lanterna",
+    "croce=loggia_della_croce",
+    "testa=croce_a_cerchio",
+    "testa=croce_trilobata"
+   ],
+   "materia_croce.pietra": [
+    "croce=croce_di_legno_su_base"
+   ],
+   "gradini.da_tre_a_cinque": [
+    "croce=croce_bassa_monolitica"
+   ],
+   "gradini.uno_o_due": [
+    "croce=croce_bassa_monolitica"
+   ]
+  }
+ },
+ "set": {
+  "sfoltire": true
+ },
+ "albero_vicino": {
+  "specie_eta": [
+   [
+    "tiglio",
+    "giovane"
+   ],
+   [
+    "olmo",
+    "giovane"
+   ],
+   [
+    "castagno",
+    "giovane"
+   ],
+   [
+    "tiglio",
+    "adulto"
+   ]
+  ],
+  "fonte": "alberi piantati accanto alle croci di campagna e di sagrato (tiglio soprattutto, canonico)"
+ }
+}
