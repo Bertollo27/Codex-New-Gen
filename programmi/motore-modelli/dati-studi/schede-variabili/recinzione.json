@@ -267,6 +267,52 @@
     "fonte": "canonico (vimini 0,4-0,6; staccionata 2-3)"
    },
    {
+    "id": "graticcio_mobile",
+    "unita": "m",
+    "fonte": "scritto (graticcio da pecore 1,8 × 0,94 m)"
+   },
+   {
+    "id": "argine_dei_lotti_alto",
+    "campo": [
+     0.2,
+     0.5
+    ],
+    "moda": 0.4,
+    "unita": "m",
+    "fonte": "misurato (rilievi Historic England)"
+   },
+   {
+    "id": "fosso_di_confine_largo",
+    "campo": [
+     1.0,
+     4.5
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "misurato in parte (fossi di confine fino a 4-4,5 m larghi e 0,5 m profondi attorno ai blocchi di lotti, Burton Dassett Southend)",
+    "nota": "fra i lotti fossi stretti, attorno al blocco larghi"
+   },
+   {
+    "id": "buca_del_palo",
+    "campo": [
+     0.25,
+     0.6
+    ],
+    "moda": 0.35,
+    "unita": "m",
+    "fonte": "misurato (buche di staccionata 0,57 × 0,26-0,33 m, profonde 7-8 cm, con pietre di rincalzo, Burton Dassett Southend)"
+   },
+   {
+    "id": "sentiero_al_cancello",
+    "campo": [
+     1.0,
+     2.0
+    ],
+    "moda": 1.5,
+    "unita": "m",
+    "fonte": "misurato (sentiero di pietrisco largo 1,5 m dalla casa al cancello sulla strada, Burton Dassett Southend)"
+   },
+   {
     "id": "spessore_muretto",
     "campo": [
      0.4,
@@ -274,7 +320,7 @@
     ],
     "moda": 0.6,
     "unita": "m",
-    "fonte": "misurato (E2231) + regola di mestiere base = H/2"
+    "fonte": "misurato (muri di confine 0,55-0,85 m, Burton Dassett Southend; E2231) + regola di mestiere base = H/2"
    }
   ],
   "struttura": [

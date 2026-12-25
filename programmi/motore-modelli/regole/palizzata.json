@@ -1,0 +1,155 @@
+{
+ "formato": "regole/1",
+ "pezzo": "palizzata",
+ "stato": "generatore codice/palizzata.py (25/12); misure d'aggancio per la porta della palizzata in «aggancio»",
+ "nota": "Numeri canonici/stima da sostituire con lo studio; la scheda delle variabili è ricerca-reale/schede-variabili/palizzata.json (diametro 0,15-0,4 m moda 0,25; altezza 2-5 m moda 3; fossato 0-6 m moda 3).",
+ "aggancio": {
+  "palo": {
+   "diametro_m": [
+    0.2,
+    0.32
+   ],
+   "moda_diametro_m": 0.25,
+   "fuori_terra_m": [
+    2.6,
+    3.6
+   ],
+   "moda_fuori_terra_m": 3.0,
+   "interasse_m": "diametro + 0,01-0,03 (affiancati in trincea, a contatto)",
+   "infissione_m": [
+    0.9,
+    1.3
+   ],
+   "regola_infissione": "circa 1/3 della lunghezza del palo",
+   "fonte": "canonico/stima (palizzate di legno altomedievali in trincea)"
+  },
+  "camminamento": {
+   "solo_tipo": "pali_con_camminamento",
+   "piano_sotto_la_punta_m": [
+    1.3,
+    1.6
+   ],
+   "largo_m": [
+    0.9,
+    1.2
+   ],
+   "parapetto": "sono i pali stessi: 1,3-1,6 m sopra il piano; niente parapetto verso l'interno",
+   "fonte": "stima"
+  },
+  "varco": {
+   "chi_decide": "la porta: la palizzata legge regole/porta_palizzata.json (luce, stipiti, punti di aggancio sui due lati) e chiude i pali sugli stipiti",
+   "luce_prevista_m": [
+    2.6,
+    3.4
+   ],
+   "fonte": "stima: passaggio di un carro 2,2-2,5 m più gioco"
+  },
+  "fossato": {
+   "largo_m": [
+    2.5,
+    4.0
+   ],
+   "moda_largo_m": 3.0,
+   "profondo_m": [
+    1.2,
+    2.0
+   ],
+   "bordo_interno_dai_pali_m": [
+    1.0,
+    2.0
+   ],
+   "profilo": "a V aperta o a fondo piatto stretto; terra del fossato nel terrapieno dietro i pali",
+   "fonte": "canonico/stima"
+  }
+ },
+ "tratto_lungo_m": [
+  12.0,
+  14.0
+ ],
+ "raggio_cerchio_m": 30.0,
+ "fessura_m": [
+  0.003,
+  0.025
+ ],
+ "graticcio": {
+  "alto_m": [
+   1.2,
+   1.6
+  ],
+  "fonte": "canonico: graticcio di verghe sopra il terrapieno, alto quanto un uomo al petto"
+ },
+ "terrapieno": {
+  "alto_m": [
+   1.0,
+   1.6
+  ],
+  "largo_m": [
+   2.5,
+   3.5
+  ],
+  "fonte": "canonico/stima: la terra del fossato (2,5-4 × 1,2-2 m) dà un terrapieno di questa sezione"
+ },
+ "doppia": {
+  "distanza_m": [
+   1.2,
+   1.8
+  ],
+  "fonte": "stima: due file di pali con terra pressata in mezzo (cassone)"
+ },
+ "feritoie": {
+  "ogni_m": [
+   2.5,
+   4.0
+  ],
+  "quota_m": [
+   1.25,
+   1.55
+  ],
+  "alta_m": [
+   0.1,
+   0.16
+  ],
+  "fonte": "stima: fessura verticale fra due pali all'altezza delle spalle di un arciere, chiusa dietro da tavole sopra e sotto",
+  "larga_m": [
+   0.06,
+   0.1
+  ]
+ },
+ "camminamento": {
+  "passo_ritti_m": 1.6,
+  "asse_m": 0.22,
+  "fonte": "stima"
+ },
+ "torretta": {
+  "lato_m": [
+   2.4,
+   3.0
+  ],
+  "piano_sopra_pali_m": [
+   1.6,
+   2.4
+  ],
+  "fonte": "canonico: torretta su quattro pali col piano sopra le punte e il tetto a quattro falde"
+ },
+ "variabili": {
+  "scheda": "palizzata",
+  "tutte": true,
+  "file": "schede-variabili/palizzata.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "andamento": "forma_base.andamento",
+   "porta": "forma_base.porta",
+   "parti": "struttura.parti",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "legno": "materiali_finitura_decoro.legno"
+  }
+ },
+ "set": {
+  "a_se": true
+ },
+ "scortecciati": 0.75,
+ "fonti": {
+  "scortecciati": "ricostruzioni archeologiche (Groß Raden, Archeon, Sutton Hoo): pali scortecciati e grigi, fessure da ritiro lunghe, piede scurito; la corteccia resta su pochi pali"
+ }
+}

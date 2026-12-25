@@ -1,0 +1,555 @@
+{
+ "formato": "superfici/1",
+ "data": "2026-12-25",
+ "nota": "Tabelle di superficie per il motore. Chiavi: V-STA (gradini per nome), V-AMB (esposizione), V-MES (mestiere/luogo), V-ETA in anni dove la regola dà una velocità. 'verso' = colore verso cui si mescola, 'quanto' 0-1 = peso della mescola a quel gradino. Ogni voce cita la regola (regole-*.json) e il sotto_fonte; i valori canonici vanno con avviso. influenza 0-2 si applica a 'quanto' e alle profondità.",
+ "materiali": {
+  "paglia_tetto": {
+   "base": {
+    "id": "paglia.frumento",
+    "lab": [
+     62.67,
+     3.91,
+     14.83
+    ],
+    "srgb": [
+     0.662,
+     0.582,
+     0.492
+    ]
+   },
+   "V-STA": {
+    "nuovo": {
+     "quanto": 0,
+     "nota": "dorata, fili netti, gronda tagliata dritta"
+    },
+    "usato": {
+     "verso": {
+      "lab": [
+       46,
+       2,
+       4
+      ],
+      "fonte": "USU-L08: legni all'aperto convergono a L* 42-50, a* 1-3, b* 2-5 in 9-18 mesi"
+     },
+     "quanto": 0.5,
+     "nota": "ingrigisce in superficie in 1-2 anni (canonico, come il legno: USU-L08)"
+    },
+    "vecchio": {
+     "verso": {
+      "lab": [
+       46,
+       2,
+       4
+      ],
+      "fonte": "USU-L08: legni all'aperto convergono a L* 42-50, a* 1-3, b* 2-5 in 9-18 mesi"
+     },
+     "quanto": 0.85,
+     "muschio": {
+      "dove": "falda nord, gronda, vicino al colmo",
+      "copertura": 0.15
+     },
+     "nota": "grigio-bruna, colmo da rifare ogni 8-10 anni (USU-R02)"
+    },
+    "logoro": {
+     "verso": {
+      "lab": [
+       38,
+       3,
+       8
+      ]
+     },
+     "quanto": 0.9,
+     "muschio": {
+      "copertura": 0.35
+     },
+     "buchi": "conche e solchi d'acqua lungo la falda",
+     "nota": "oltre 15-20 anni senza rifacimento (USU-R02)"
+    },
+    "rotto": {
+     "quanto": 0.9,
+     "buchi": "falda sfondata a tratti, travicelli visibili (USU-R01 LR1)"
+    },
+    "in_rovina": {
+     "nota": "tetto perso (USU-R01 LR2)"
+    },
+    "rudere": {
+     "nota": "niente paglia"
+    }
+   },
+   "riparazioni": "toppe dorate su falda grigia (USU-R03); colmo nuovo più chiaro del resto",
+   "V-ETA_anni": {
+    "grigio_superficie": [
+     1,
+     2
+    ],
+    "durata_frumento": 20,
+    "durata_canna": 30,
+    "colmo": [
+     8,
+     10
+    ]
+   },
+   "regole": [
+    "USU-R02",
+    "USU-R03",
+    "USU-L08"
+   ],
+   "sotto_fonte": "misurato (colore base, durate) + canonico (ingrigimento della paglia)"
+  },
+  "legno_aperto": {
+   "base": "colore della specie nuova (colori-materiali.json, legni)",
+   "V-STA": {
+    "nuovo": {
+     "quanto": 0,
+     "nota": "colore della specie, spigoli vivi"
+    },
+    "usato": {
+     "verso": {
+      "lab": [
+       46,
+       2,
+       4
+      ],
+      "fonte": "USU-L08: legni all'aperto convergono a L* 42-50, a* 1-3, b* 2-5 in 9-18 mesi"
+     },
+     "quanto": 0.7,
+     "nota": "in 9-18 mesi grigio (USU-L08)"
+    },
+    "vecchio": {
+     "verso": {
+      "lab": [
+       46,
+       2,
+       4
+      ],
+      "fonte": "USU-L08: legni all'aperto convergono a L* 42-50, a* 1-3, b* 2-5 in 9-18 mesi"
+     },
+     "quanto": 1,
+     "venatura_rilievo_mm": [
+      0.2,
+      0.6
+     ],
+     "crepe": "lungo la fibra, al confine fra legno primaverile e tardivo",
+     "nota": "consumo 4-6 mm/secolo, primaverile più veloce (USU-L12)"
+    },
+    "logoro": {
+     "verso": {
+      "lab": [
+       38,
+       3,
+       6
+      ]
+     },
+     "quanto": 1,
+     "crepe": "aperte, spigoli arrotondati",
+     "marcio": "piede dei pali e testate a contatto col suolo (USU-L11)"
+    },
+    "rotto": {
+     "nota": "assi mancanti o spezzate, pali inclinati"
+    },
+    "in_rovina": {
+     "nota": "marcio esteso, muschio"
+    },
+    "rudere": {
+     "nota": "restano solo legni durevoli (rovere, castagno, larice: USU-L11)"
+    }
+   },
+   "V-AMB": {
+    "riparato": {
+     "moltiplica_quanto": 0.5,
+     "nota": "sotto tettoia ingrigisce meno e resta più bruno"
+    },
+    "all_aperto": {
+     "moltiplica_quanto": 1
+    },
+    "a_contatto_col_suolo": {
+     "moltiplica_quanto": 1,
+     "marcio": "piede dei pali; pino e abete marciscono in 10-12 anni, rovere e castagno molto dopo (USU-L11, L12)"
+    },
+    "interno_asciutto": {
+     "nota": "non ingrigisce: usare USU-L10 (scurisce e ingiallisce)"
+    }
+   },
+   "muschio": {
+    "dove": "piede dei pali, lato nord, assi orizzontali e scandole all'ombra",
+    "per_clima": {
+     "freddo_umido": 0.4,
+     "temperato": 0.25,
+     "costiero_salino": 0.25,
+     "montano": 0.3,
+     "mediterraneo": 0.08,
+     "caldo_secco": 0.02
+    },
+    "nota": "copertura massima per gradino vecchio-logoro, canonica (USU-L13)"
+   },
+   "V-ETA_anni": {
+    "grigio": [
+     0.75,
+     1.5
+    ],
+    "consumo_mm_per_anno": [
+     0.04,
+     0.06
+    ]
+   },
+   "regole": [
+    "USU-L08",
+    "USU-L11",
+    "USU-L12",
+    "USU-L13",
+    "USU-L03"
+   ],
+   "sotto_fonte": "misurato (grigio, consumo, durabilità) + canonico (muschio)"
+  },
+  "terra_cruda": {
+   "base": {
+    "id": "terra.cruda_bruna",
+    "lab": [
+     55,
+     8,
+     20
+    ],
+    "srgb": [
+     0.616,
+     0.493,
+     0.382
+    ]
+   },
+   "varianti_base": [
+    {
+     "id": "terra.cruda_rossa",
+     "lab": [
+      48,
+      18,
+      24
+     ],
+     "srgb": [
+      0.604,
+      0.398,
+      0.291
+     ]
+    },
+    {
+     "id": "terra.cruda_gialla",
+     "lab": [
+      62,
+      8,
+      30
+     ],
+     "srgb": [
+      0.708,
+      0.562,
+      0.38
+     ]
+    }
+   ],
+   "V-STA": {
+    "nuovo": {
+     "nota": "liscia, segni della mano o della cazzuola, paglia corta che affiora"
+    },
+    "usato": {
+     "piede_scuro": {
+      "altezza_m": [
+       0.2,
+       0.4
+      ],
+      "verso": {
+       "id": "terra.fango_bagnato",
+       "lab": [
+        32,
+        5,
+        12
+       ],
+       "srgb": [
+        0.352,
+        0.282,
+        0.222
+       ]
+      },
+      "quanto": 0.3
+     }
+    },
+    "vecchio": {
+     "piede_scuro": {
+      "altezza_m": [
+       0.3,
+       0.5
+      ],
+      "quanto": 0.5
+     },
+     "erosione": "solchi verticali sotto le gronde, spigoli arrotondati"
+    },
+    "logoro": {
+     "erosione": "base scavata dalla pioggia (5-10 cm, canonico), graticcio che si vede dove manca la terra"
+    },
+    "rotto": {
+     "nota": "brani di parete caduti, graticcio scoperto"
+    },
+    "in_rovina": {
+     "nota": "senza tetto torna terra in 15-20 anni (USU-R02)"
+    },
+    "rudere": {
+     "nota": "cumuli di terra"
+    }
+   },
+   "V-AMB": {
+    "all_aperto": {
+     "moltiplica": 1
+    },
+    "riparato": {
+     "moltiplica": 0.4
+    }
+   },
+   "regole": [
+    "USU-V03",
+    "USU-R02",
+    "USU-P10"
+   ],
+   "sotto_fonte": "canonico (LIM-USU-X08)"
+  },
+  "intonaco_calce": {
+   "base": {
+    "id": "intonaco.calce_storico",
+    "lab": [
+     80,
+     1.5,
+     8
+    ],
+    "srgb": [
+     0.814,
+     0.772,
+     0.72
+    ]
+   },
+   "imbiancatura": {
+    "id": "intonaco.calce_imbiancata",
+    "lab": [
+     94.47,
+     1.38,
+     2.37
+    ],
+    "srgb": [
+     0.957,
+     0.934,
+     0.92
+    ]
+   },
+   "V-STA": {
+    "nuovo": {
+     "nota": "imbiancatura fresca L* 94"
+    },
+    "usato": {
+     "verso": {
+      "id": "intonaco.calce_storico",
+      "lab": [
+       80,
+       1.5,
+       8
+      ],
+      "srgb": [
+       0.814,
+       0.772,
+       0.72
+      ]
+     },
+     "quanto": 0.6,
+     "piede_scuro": {
+      "altezza_m": [
+       0.2,
+       0.4
+      ],
+      "verso": {
+       "id": "terra.fango_bagnato",
+       "lab": [
+        32,
+        5,
+        12
+       ],
+       "srgb": [
+        0.352,
+        0.282,
+        0.222
+       ]
+      },
+      "quanto": 0.25
+     }
+    },
+    "vecchio": {
+     "colature": "strisce verticali sotto davanzali e gronde, verdi dove resta umido (USU-P10)",
+     "piede_scuro": {
+      "altezza_m": [
+       0.3,
+       0.6
+      ],
+      "quanto": 0.4
+     },
+     "crepe": "sottili, a ragnatela"
+    },
+    "logoro": {
+     "distacchi": "chiazze cadute che mostrano pietra, mattone o terra sotto, ai piedi e agli spigoli (canonico)"
+    },
+    "rotto": {
+     "distacchi": "ampi"
+    },
+    "in_rovina": {
+     "nota": "intonaco quasi tutto caduto"
+    },
+    "rudere": {
+     "nota": "solo tracce negli angoli riparati"
+    }
+   },
+   "riparazioni": "rappezzi più bianchi (USU-R03); si reimbianca a calce di solito ogni anno o per le feste (canonico)",
+   "regole": [
+    "USU-P10",
+    "USU-R03"
+   ],
+   "sotto_fonte": "misurato (calce, malta) + canonico (degrado)"
+  },
+  "fuliggine": {
+   "colore": {
+    "id": "sporco.fuliggine",
+    "lab": [
+     18,
+     0.5,
+     1.5
+    ],
+    "srgb": [
+     0.179,
+     0.171,
+     0.164
+    ]
+   },
+   "V-MES": {
+    "casa": {
+     "dove": "travi e soffitto sopra il focolare, cappa del camino, bordo superiore delle porte",
+     "quanto": 0.5
+    },
+    "bottega_fabbro": {
+     "dove": "tutto il soffitto e la parte alta dei muri, intorno alla forgia fino a terra",
+     "quanto": 0.9
+    },
+    "forno": {
+     "dove": "bocca del forno (alone a fiamma sopra l'apertura), volta, soffitto",
+     "quanto": 0.8
+    },
+    "cantina": {
+     "quanto": 0.05
+    },
+    "stalla": {
+     "quanto": 0.1
+    },
+    "chiesa": {
+     "dove": "sopra candele e lampade",
+     "quanto": 0.15
+    }
+   },
+   "V-STA": {
+    "nuovo": 0,
+    "usato": 0.4,
+    "vecchio": 0.8,
+    "logoro": 1,
+    "rotto": 1,
+    "in_rovina": 0.6,
+    "rudere": 0.3
+   },
+   "forma": "più spessa in alto, sfuma verso il basso; alone sopra ogni apertura da cui esce fumo; la pioggia la lava all'esterno",
+   "regole": [
+    "USU-S01"
+   ],
+   "sotto_fonte": "canonico (LIM-USU-X09)"
+  },
+  "fango": {
+   "colore": {
+    "id": "terra.fango_bagnato",
+    "lab": [
+     32,
+     5,
+     12
+    ],
+    "srgb": [
+     0.352,
+     0.282,
+     0.222
+    ]
+   },
+   "secco": {
+    "id": "terra.cruda_bruna",
+    "lab": [
+     55,
+     8,
+     20
+    ],
+    "srgb": [
+     0.616,
+     0.493,
+     0.382
+    ]
+   },
+   "V-MES": {
+    "stalla": {
+     "altezza_muri_m": [
+      0.3,
+      0.5
+     ],
+     "pavimento": 1,
+     "letame": {
+      "id": "sporco.letame",
+      "lab": [
+       30,
+       4,
+       12
+      ],
+      "srgb": [
+       0.327,
+       0.266,
+       0.205
+      ]
+     }
+    },
+    "campo": {
+     "altezza_muri_m": [
+      0.2,
+      0.4
+     ]
+    },
+    "mercato": {
+     "pavimento": 0.6
+    },
+    "viaggio": {
+     "pavimento": 0.8,
+     "solchi": "carreggiate nelle strade di terra"
+    },
+    "casa": {
+     "soglia": 0.5,
+     "altezza_muri_m": [
+      0.1,
+      0.3
+     ]
+    },
+    "bottega_fabbro": {
+     "pavimento": 0.5,
+     "nota": "mescolato a scaglie e carbone"
+    }
+   },
+   "V-AMB": {
+    "all_aperto": {
+     "bagnato_per_clima": {
+      "freddo_umido": 0.8,
+      "temperato": 0.5,
+      "mediterraneo": 0.2,
+      "caldo_secco": 0.05
+     }
+    },
+    "interno_asciutto": {
+     "bagnato": 0.1
+    }
+   },
+   "forma": "dal basso verso l'alto, più fitto vicino a porte, soglie, abbeveratoi, solchi delle ruote; pozzanghere nelle conche",
+   "regole": [
+    "USU-S01",
+    "USU-V03"
+   ],
+   "sotto_fonte": "canonico (LIM-USU-X09)"
+  }
+ }
+}

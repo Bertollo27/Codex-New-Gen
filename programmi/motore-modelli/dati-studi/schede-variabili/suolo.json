@@ -302,21 +302,21 @@
     "id": "larghezza_strada",
     "campo": [
      1,
-     8
+     11
     ],
-    "moda": 3,
+    "moda": 4,
     "unita": "m",
-    "fonte": "canonico (sentiero 1, carraia 3-4, via di borgo 4-8)"
+    "fonte": "misurato (sentieri 1-2,5 m, strade 3,5-7 m con fosso di 2 × 0,6 m a lato, La Grava, Bedfordshire, scavo; strada di Thuxton 2 m; strade incassate del villaggio 7,5-11 m, Burton Dassett)"
    },
    {
     "id": "pietra_ciottolo",
     "campo": [
      0.06,
-     0.2
+     0.25
     ],
     "moda": 0.12,
     "unita": "m",
-    "fonte": "canonico"
+    "fonte": "misurato (ciottoli fino a 0,15 m sulla strada, sassi erratici 0,25 m, La Grava, Bedfordshire, scavo)"
    },
    {
     "id": "lastra",
@@ -326,7 +326,7 @@
     ],
     "moda": 0.5,
     "unita": "m",
-    "fonte": "canonico"
+    "fonte": "misurato in parte (lastre di arenaria fino a 0,50 m nel selciato, La Grava, Bedfordshire, scavo)"
    },
    {
     "id": "profondità_dei_solchi",
@@ -336,7 +336,7 @@
     ],
     "moda": 0.08,
     "unita": "m",
-    "fonte": "stima"
+    "fonte": "stima (gli scavi dicono «solchi profondi» sul selciato senza misura, La Grava, Bedfordshire, scavo; strato di ghiaia rifatto fino a 0,25 m)"
    }
   ],
   "struttura": [
@@ -399,6 +399,43 @@
      }
     ],
     "nota": "più valori insieme"
+   },
+   {
+    "id": "dislivello",
+    "principale": false,
+    "valori": [
+     {
+      "id": "piano",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pendio_dolce",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terrazzo_con_muretto_a_secco",
+      "frequenza": 0.12,
+      "fonte": "canonico (terrazzamenti dei villaggi di collina, muri di sostegno a secco 0,5-1,5 m)",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.5
+       }
+      }
+     },
+     {
+      "id": "scarpata_erbosa",
+      "frequenza": 0.1,
+      "fonte": "canonico (ciglioni erbosi fra due piani, lynchet)"
+     },
+     {
+      "id": "strada_incassata",
+      "frequenza": 0.08,
+      "fonte": "misurato (strade incassate del villaggio 7,5-11 m, Burton Dassett)"
+     }
+    ],
+    "nota": "aggiunta dal thread delle strade (25/12) per il gruppo G6 dislivelli e terrazzi"
    }
   ],
   "sopra_addosso": [

@@ -208,6 +208,7 @@ mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes[
 t.data.materials.append(mg)
 for o, r in DA_SFOLTIRE:
     d = o.modifiers.new("set", "DECIMATE"); d.ratio = r
+    d.use_collapse_triangulate = True       # senza, BM_faces_join rifà le facce a n lati e su maglie grandi impiega ore (il glTF triangola comunque)
 glb = os.path.join(OUT, f"{PEZZO}-set10.glb")
 IMMAGINI_MAX = int(os.environ.get("IMMAGINI_MAX", "0"))   # lato massimo delle immagini nel .glb del set (0 = come sono); i pezzi in pezzi/NN/ restano interi
 if IMMAGINI_MAX > 0:

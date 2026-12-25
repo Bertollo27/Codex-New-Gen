@@ -1,0 +1,12 @@
+[
+ {"tipo": "pali_appuntiti_affiancati", "andamento": "segue_il_pendio", "parti": ["fossato_davanti"], "addosso": ["niente"], "attorno": "fossato", "legno": "quercia", "stato": "nuovo"},
+ {"tipo": "pali_con_camminamento", "andamento": "cerchio_irregolare", "parti": ["fossato_davanti", "torrette_di_legno", "feritoie"], "addosso": ["frecce_conficcate"], "attorno": "fossato", "legno": "castagno", "stato": "usato"},
+ {"tipo": "graticcio_su_terrapieno", "andamento": "poligonale", "parti": ["terrapieno", "fossato_davanti"], "addosso": ["muschio"], "attorno": "sentiero", "legno": "castagno", "stato": "vecchio"},
+ {"tipo": "doppia_con_terra_in_mezzo", "andamento": "cerchio_irregolare", "parti": ["fossato_davanti", "feritoie"], "addosso": ["bandiera_o_teschi"], "attorno": "fossato", "legno": "quercia", "stato": "usato"},
+ {"tipo": "pali_appuntiti_affiancati", "andamento": "poligonale", "parti": ["terrapieno"], "addosso": ["pali_marci_o_mancanti", "muschio"], "attorno": "campo_spoglio", "legno": "pino_o_abete", "stato": "in_rovina"},
+ {"tipo": "pali_con_camminamento", "andamento": "segue_il_pendio", "parti": ["terrapieno", "fossato_davanti"], "addosso": ["rattoppi_di_pali_chiari"], "attorno": "sentiero", "legno": "pino_o_abete", "stato": "vecchio"},
+ {"tipo": "doppia_con_terra_in_mezzo", "andamento": "poligonale", "parti": ["torrette_di_legno"], "addosso": ["niente"], "attorno": "campo_spoglio", "legno": "castagno", "stato": "nuovo"},
+ {"tipo": "graticcio_su_terrapieno", "andamento": "cerchio_irregolare", "parti": ["terrapieno"], "addosso": ["pali_marci_o_mancanti"], "attorno": "campo_spoglio", "legno": "quercia", "stato": "in_rovina"},
+ {"tipo": "pali_appuntiti_affiancati", "andamento": "cerchio_irregolare", "parti": ["torrette_di_legno", "feritoie"], "addosso": ["bandiera_o_teschi", "frecce_conficcate"], "attorno": "sentiero", "legno": "quercia", "stato": "usato"},
+ {"tipo": "pali_con_camminamento", "andamento": "poligonale", "parti": ["fossato_davanti"], "addosso": ["pali_marci_o_mancanti", "rattoppi_di_pali_chiari", "muschio"], "attorno": "fossato", "legno": "castagno", "stato": "vecchio"}
+]

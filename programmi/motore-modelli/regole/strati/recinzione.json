@@ -1,0 +1,158 @@
+[
+ {
+  "tipo": "vimini_intrecciato",
+  "andamento": "dritto",
+  "aperture": "varco_aperto",
+  "dettagli": [
+   "legacci_di_vimini_o_corda",
+   "tratto_rattoppato"
+  ],
+  "addosso": [
+   "zucche_o_rampicanti"
+  ],
+  "attorno": "orto",
+  "materia": "nocciolo_o_salice",
+  "rifinitura": "grezzo",
+  "chiude": "orto",
+  "stato": "usato"
+ },
+ {
+  "tipo": "staccionata_a_pali_e_traverse",
+  "andamento": "che_segue_il_terreno",
+  "aperture": "cancello_di_pali",
+  "dettagli": [
+   "pali_storti",
+   "legacci_di_vimini_o_corda",
+   "tratto_caduto"
+  ],
+  "addosso": [
+   "rovi_e_ortiche"
+  ],
+  "attorno": "bestie",
+  "materia": "castagno_o_quercia",
+  "rifinitura": "grezzo",
+  "chiude": "recinto_bestie",
+  "stato": "vecchio"
+ },
+ {
+  "tipo": "muretto_a_secco",
+  "andamento": "che_segue_il_terreno",
+  "aperture": "scavalco_a_scalini",
+  "dettagli": [
+   "copertina_di_pietre_a_coltello"
+  ],
+  "addosso": [
+   "muschio_e_licheni"
+  ],
+  "attorno": "erba_alta",
+  "materia": "pietra_locale",
+  "rifinitura": "grezzo",
+  "chiude": "campo_o_pascolo",
+  "stato": "vecchio"
+ },
+ {
+  "tipo": "siepe_viva",
+  "andamento": "curvo_attorno_al_campo",
+  "aperture": "varco_aperto",
+  "dettagli": [],
+  "addosso": [
+   "fiori_della_siepe"
+  ],
+  "attorno": "sentiero",
+  "rifinitura": "grezzo",
+  "chiude": "campo_o_pascolo",
+  "stato": "usato"
+ },
+ {
+  "tipo": "steccato_a_tavole",
+  "andamento": "dritto",
+  "aperture": "cancello_a_tavole",
+  "dettagli": [
+   "tratto_rattoppato"
+  ],
+  "addosso": [
+   "panni_o_pelli_stese"
+  ],
+  "attorno": "orto",
+  "materia": "abete",
+  "rifinitura": "dipinto_o_imbiancato",
+  "chiude": "orto",
+  "stato": "usato"
+ },
+ {
+  "tipo": "palizzata_a_pali_appuntiti",
+  "andamento": "dritto",
+  "aperture": "portone_coperto",
+  "dettagli": [
+   "tratto_caduto"
+  ],
+  "addosso": [
+   "teschio_o_amuleto"
+  ],
+  "attorno": "sentiero",
+  "materia": "castagno_o_quercia",
+  "rifinitura": "scortecciato",
+  "chiude": "cortile_della_casa",
+  "stato": "in_rovina"
+ },
+ {
+  "tipo": "muro_di_cinta_intonacato",
+  "andamento": "dritto",
+  "aperture": "portone_coperto",
+  "dettagli": [],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "alberi_in_filare",
+  "materia": "pietra_locale",
+  "rifinitura": "dipinto_o_imbiancato",
+  "chiude": "cortile_della_casa",
+  "stato": "vecchio"
+ },
+ {
+  "tipo": "a_zig_zag_di_tronchi",
+  "andamento": "a_zig_zag",
+  "aperture": "nessuna",
+  "dettagli": [
+   "pali_storti"
+  ],
+  "addosso": [
+   "neve"
+  ],
+  "attorno": "erba_alta",
+  "materia": "abete",
+  "rifinitura": "grezzo",
+  "chiude": "campo_o_pascolo",
+  "stato": "vecchio"
+ },
+ {
+  "tipo": "argine_con_fosso",
+  "andamento": "dritto",
+  "aperture": "scavalco_a_scalini",
+  "dettagli": [],
+  "addosso": [
+   "rovi_e_ortiche"
+  ],
+  "attorno": "sentiero",
+  "rifinitura": "grezzo",
+  "chiude": "campo_o_pascolo",
+  "stato": "usato"
+ },
+ {
+  "tipo": "muretto_a_secco",
+  "andamento": "curvo_attorno_al_campo",
+  "aperture": "passaggio_a_buca_per_le_pecore",
+  "dettagli": [
+   "tratto_rattoppato"
+  ],
+  "addosso": [
+   "rovi_e_ortiche",
+   "panni_o_pelli_stese"
+  ],
+  "attorno": "fosso",
+  "materia": "pietra_locale",
+  "rifinitura": "grezzo",
+  "chiude": "recinto_bestie",
+  "stato": "nuovo"
+ }
+]
