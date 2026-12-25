@@ -1,0 +1,304 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "sacco",
+ "nodo": "O223 sacco o imbottito",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "iconografia di mulini e mercati (canonico)",
+  "unità d'epoca: staio e moggio (scritto)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sacco_pieno_in_piedi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacco_coricato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacco_vuoto_piegato",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     },
+     {
+      "id": "bisaccia_doppia",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 5
+       }
+      }
+     },
+     {
+      "id": "sacchetto_legato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "contenuto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "grano",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 2
+       }
+      }
+     },
+     {
+      "id": "farina",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "forno": 5
+       }
+      }
+     },
+     {
+      "id": "lana",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_tessitore": 5
+       }
+      }
+     },
+     {
+      "id": "legumi",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carbone",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "bottega_fabbro": 6
+       }
+      }
+     },
+     {
+      "id": "sale",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rape_o_cipolle",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vuoto",
+      "frequenza": 0.05,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto_pieno",
+    "campo": [
+     0.6,
+     1.1
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "stima: un sacco da ~50 kg di grano"
+   },
+   {
+    "id": "largo",
+    "campo": [
+     0.4,
+     0.6
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "chiusura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "legato_in_cima",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ripiegato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cucito",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.7,
+      "fonte": "stima"
+     },
+     {
+      "id": "marchio_dipinto",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 2
+       }
+      }
+     },
+     {
+      "id": "farina_sparsa",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-MES": {
+        "forno": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "impilati",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_carro",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sulla_soma",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mulino_o_granaio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "tela",
+    "principale": false,
+    "valori": [
+     {
+      "id": "canapa",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lino_grezzo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "juta",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0.1,
+        "primo_rinascimento": 2
+       }
+      },
+      "nota": "rara in Europa prima del XVI sec."
+     },
+     {
+      "id": "cuoio",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 3
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.forma",
+  "forma_base.contenuto",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cantina",
+   "bottega",
+   "mercato",
+   "stalla",
+   "all_aperto",
+   "cucina"
+  ],
+  "esclusi": [
+   "camera",
+   "sala_di_rappresentanza",
+   "chiesa",
+   "attorno_tavola_pasto"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "pila_uniforme",
+   "parti": [
+    "sacchi della stessa pila"
+   ],
+   "regola": "stessa tela e stesso contenuto",
+   "fonte": "stima"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}
