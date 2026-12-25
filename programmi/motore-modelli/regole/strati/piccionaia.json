@@ -1,0 +1,159 @@
+[
+ {
+  "tipo": "cassetta_su_palo",
+  "pianta": "quadrata",
+  "tetto": "scandole",
+  "fori": "ad_arco",
+  "antiratti": "collare_di_assi",
+  "scala": "pioli_nel_palo",
+  "segni": [
+   "guano_colato"
+  ],
+  "cima": "pinnacolo_di_legno",
+  "suolo": "erba_rada",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "torre_tonda_in_pietra",
+  "tetto": "lastre_di_pietra",
+  "fori": "tondi",
+  "antiratti": "fascia_liscia",
+  "scala": "nessuna",
+  "segni": [
+   "intonaco_scrostato",
+   "guano_colato"
+  ],
+  "cima": "lanterna_di_volo",
+  "suolo": "ghiaia_e_guano",
+  "legno": "quercia",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "torretta_di_legno_su_quattro_piedi",
+  "pianta": "esagonale",
+  "tetto": "assi",
+  "fori": "quadri_con_posatoio",
+  "antiratti": "fascia_liscia",
+  "scala": "scala_a_pioli",
+  "segni": [
+   "posatoio_rotto",
+   "guano_colato"
+  ],
+  "cima": "niente",
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "cassette_appese_al_muro",
+  "tetto": "scandole",
+  "fori": "ad_arco",
+  "antiratti": "nessuna",
+  "scala": "scala_a_pioli",
+  "segni": [
+   "guano_colato"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "cassetta_su_palo",
+  "pianta": "a_casetta_lunga",
+  "tetto": "paglia",
+  "fori": "tondi",
+  "antiratti": "fascia_liscia",
+  "scala": "scala_a_pioli",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "cima": "pinnacolo_di_legno",
+  "suolo": "erba_rada",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "torretta_di_legno_su_quattro_piedi",
+  "pianta": "quadrata",
+  "tetto": "paglia",
+  "fori": "ad_arco",
+  "antiratti": "collare_di_assi",
+  "scala": "nessuna",
+  "segni": [
+   "guano_colato"
+  ],
+  "cima": "lanterna_di_volo",
+  "suolo": "ghiaia_e_guano",
+  "legno": "castagno",
+  "stato": "nuovo",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "torre_tonda_in_pietra",
+  "tetto": "paglia",
+  "fori": "quadri_con_posatoio",
+  "antiratti": "nessuna",
+  "scala": "scala_a_pioli",
+  "segni": [
+   "muschio_sul_tetto",
+   "guano_colato"
+  ],
+  "cima": "pinnacolo_di_legno",
+  "suolo": "erba_rada",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "cassette_appese_al_muro",
+  "tetto": "lastre_di_pietra",
+  "fori": "tondi",
+  "antiratti": "nessuna",
+  "scala": "nessuna",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "erba_rada",
+  "legno": "quercia",
+  "stato": "nuovo",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "cassetta_su_palo",
+  "pianta": "esagonale",
+  "tetto": "lastre_di_pietra",
+  "fori": "quadri_con_posatoio",
+  "antiratti": "nessuna",
+  "scala": "pioli_nel_palo",
+  "segni": [
+   "posatoio_rotto"
+  ],
+  "cima": "lanterna_di_volo",
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "torretta_di_legno_su_quattro_piedi",
+  "pianta": "a_casetta_lunga",
+  "tetto": "scandole",
+  "fori": "tondi",
+  "antiratti": "nessuna",
+  "scala": "scala_a_pioli",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "cima": "niente",
+  "suolo": "erba_rada",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ }
+]
