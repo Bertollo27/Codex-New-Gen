@@ -1,0 +1,12 @@
+[
+ {"tipo": "trottola_con_frusta", "conservazione": "usato", "posizione": "a_terra_in_strada", "quanti": "due_giocattoli", "finitura": "dipinta_a_righe", "legno": "bosso", "stoffa": "lana_grezza", "segni_a_terra": "cerchio_tracciato"},
+ {"tipo": "bambola_di_stracci", "conservazione": "consunto", "posizione": "sull_erba", "quanti": "un_solo_giocattolo", "finitura": "naturale", "legno": "faggio", "stoffa": "stracci_misti", "segni_a_terra": "niente"},
+ {"tipo": "birilli_e_palla", "conservazione": "usato", "posizione": "sul_pavimento_di_casa", "quanti": "giochi_sparsi", "finitura": "dipinta_rosso_e_verde", "legno": "pioppo", "stoffa": "lino_scolorito", "segni_a_terra": "niente"},
+ {"tipo": "cavalluccio_su_bastone", "conservazione": "nuovo", "posizione": "contro_il_muro", "quanti": "un_solo_giocattolo", "finitura": "dipinta_rosso_e_verde", "legno": "faggio", "stoffa": "lana_grezza", "segni_a_terra": "niente"},
+ {"tipo": "cerchio_e_bastone", "conservazione": "usato", "posizione": "a_terra_in_strada", "quanti": "un_solo_giocattolo", "finitura": "naturale", "legno": "noce", "stoffa": "lino_scolorito", "segni_a_terra": "impronte_di_piedi"},
+ {"tipo": "girandola", "conservazione": "nuovo", "posizione": "sull_erba", "quanti": "un_solo_giocattolo", "finitura": "dipinta_a_righe", "legno": "pioppo", "stoffa": "lino_scolorito", "segni_a_terra": "niente"},
+ {"tipo": "aliossi_e_biglie", "conservazione": "consunto", "posizione": "a_terra_in_strada", "quanti": "giochi_sparsi", "finitura": "naturale", "legno": "bosso", "stoffa": "stracci_misti", "segni_a_terra": "cerchio_tracciato"},
+ {"tipo": "trottola_con_frusta", "conservazione": "nuovo", "posizione": "sul_pavimento_di_casa", "quanti": "un_solo_giocattolo", "finitura": "dipinta_rosso_e_verde", "legno": "noce", "stoffa": "lana_grezza", "segni_a_terra": "niente"},
+ {"tipo": "bambola_di_stracci", "conservazione": "usato", "posizione": "contro_il_muro", "quanti": "due_giocattoli", "finitura": "naturale", "legno": "faggio", "stoffa": "lana_grezza", "segni_a_terra": "niente"},
+ {"tipo": "cavalluccio_su_bastone", "conservazione": "consunto", "posizione": "sull_erba", "quanti": "un_solo_giocattolo", "finitura": "naturale", "legno": "pioppo", "stoffa": "stracci_misti", "segni_a_terra": "impronte_di_piedi"}
+]

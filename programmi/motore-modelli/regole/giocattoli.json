@@ -1,0 +1,108 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "giocattoli",
+ "nodo": "O2 oggetti · giocattoli · composizione",
+ "nota": "Struttura minima: un suolo (strada, pavimento, piede del muro, erba) e uno o più giocattoli. Tipo, conservazione, posizione e il resto dalla scheda delle variabili (ricerca-reale/schede-variabili/giocattoli.json). Misure in forme/giocattoli.py (canoniche dagli scavi e da Bruegel; niente studio sul reale ancora).",
+ "misure": {},
+ "segni": {},
+ "schede": {
+  "ordine": [
+   "tipo",
+   "conservazione",
+   "posizione",
+   "quanti",
+   "finitura",
+   "legno",
+   "stoffa",
+   "segni_a_terra"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.trottola_con_frusta",
+    "tipo.bambola_di_stracci",
+    "tipo.birilli_e_palla",
+    "tipo.cavalluccio_su_bastone",
+    "tipo.cerchio_e_bastone",
+    "tipo.girandola",
+    "tipo.aliossi_e_biglie"
+   ],
+   "conservazione": [
+    "conservazione.nuovo",
+    "conservazione.usato",
+    "conservazione.consunto"
+   ],
+   "quanti": [
+    "quanti.un_solo_giocattolo",
+    "quanti.due_giocattoli",
+    "quanti.giochi_sparsi"
+   ],
+   "finitura": [
+    "finitura.naturale",
+    "finitura.dipinta_rosso_e_verde",
+    "finitura.dipinta_a_righe"
+   ],
+   "legno": [
+    "legno.faggio",
+    "legno.bosso",
+    "legno.noce",
+    "legno.pioppo"
+   ],
+   "stoffa": [
+    "stoffa.lana_grezza",
+    "stoffa.lino_scolorito",
+    "stoffa.stracci_misti"
+   ],
+   "posizione": [
+    "posizione.a_terra_in_strada",
+    "posizione.sul_pavimento_di_casa",
+    "posizione.contro_il_muro",
+    "posizione.sull_erba"
+   ],
+   "segni_a_terra": [
+    "segni_a_terra.niente",
+    "segni_a_terra.cerchio_tracciato",
+    "segni_a_terra.impronte_di_piedi"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti dalla forma"
+ },
+ "variabili": {
+  "file": "schede-variabili/giocattoli.json",
+  "scheda": "giocattoli",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "conservazione": "forma_base.conservazione",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "tipo",
+    "conservazione",
+    "posizione"
+   ],
+   [
+    "quanti",
+    "finitura"
+   ],
+   [
+    "legno",
+    "stoffa",
+    "segni_a_terra"
+   ]
+  ],
+  "esclude_con": {
+   "segni_a_terra.cerchio_tracciato": [
+    "posizione=sul_pavimento_di_casa",
+    "posizione=sull_erba"
+   ],
+   "segni_a_terra.impronte_di_piedi": [
+    "posizione=sul_pavimento_di_casa",
+    "posizione=sull_erba"
+   ]
+  },
+  "nota": "legno e stoffa valgono per i giocattoli che li hanno: la forma segna «non si applica» per gli altri."
+ }
+}

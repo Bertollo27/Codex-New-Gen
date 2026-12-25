@@ -1,0 +1,490 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "libri",
+ "nodo": "O2 oggetti · scritti (libri, rotoli, fogli)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread attrezzi e lumi), da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso artigiano-borghese, casa del prete, del notaio o del signore",
+ "fonti_generali": [
+  "legatura in assi di legno coperte di cuoio, nervi in rilievo sul dorso, fermagli a cinghia con puntale e borchie sui piatti (canonico: codici dei secoli XII-XV)",
+  "legatura floscia in pergamena per registri e quaderni, con ribalta e laccio (canonico: registri notarili e d'archivio)",
+  "rotoli di pergamena per conti, atti e genealogie; lettere piegate e sigillate in cera (canonico)",
+  "la pergamena si ondula col caldo e l'umido e le assi si aprono: i codici si tenevano chiusi coi fermagli (canonico, conservazione)",
+  "libri tenuti coricati sui banchi e sui leggii, o ritti con il taglio in fuori, prima del dorso in vista (canonico)",
+  "assi bucate dal tarlo, cuoio consumato agli spigoli che lascia vedere il legno, fermaglio perso con la cinghia tagliata (canonico, danni dei codici veri)"
+ ],
+ "pezzo_motore": "libri",
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.conservazione",
+  "attorno.posizione"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "codice_in_assi_e_cuoio",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "libro_d_ore_piccolo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 1.8
+       }
+      },
+      "nota": "piccolo, spesso con la camicia di stoffa o di cuoio morbido"
+     },
+     {
+      "id": "registro_in_pergamena_floscia",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.8,
+        "re": 0.8
+       }
+      }
+     },
+     {
+      "id": "rotolo_di_pergamena",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.8
+       }
+      }
+     },
+     {
+      "id": "fogli_e_lettere",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.8
+       }
+      },
+      "nota": "fogli sciolti, lettere piegate con il sigillo di cera"
+     }
+    ]
+   },
+   {
+    "id": "conservazione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "usato",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "consunto",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.4
+       }
+      },
+      "nota": "spigoli consumati, pergamena ondulata, tarlo, fermagli persi"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "formato",
+    "valori": [
+     {
+      "id": "folio",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "nota": "35-45 cm"
+     },
+     {
+      "id": "quarto",
+      "frequenza": 0.43,
+      "fonte": "canonico",
+      "nota": "22-30 cm"
+     },
+     {
+      "id": "ottavo",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "14-20 cm"
+     }
+    ]
+   },
+   {
+    "id": "spessore_del_blocco",
+    "valori": [
+     {
+      "id": "sottile",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "medio",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "grosso",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "struttura": [
+   {
+    "id": "chiusura",
+    "valori": [
+     {
+      "id": "fermagli_a_cinghia",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.4
+       }
+      }
+     },
+     {
+      "id": "lacci",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "nervi_sul_dorso",
+    "valori": [
+     {
+      "id": "tre",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "quattro",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "cinque",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "borchie",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.55,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "cinque_per_piatto",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "cantonali_di_ottone",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "segnalibri",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     },
+     {
+      "id": "nastri",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "striscia_di_pergamena",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "compagni",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "calamaio_e_penna",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "candela",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "occhiali_a_rivetto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.0
+       }
+      },
+      "nota": "dal tardo XIII secolo"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "chiuso_sul_tavolo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_pila",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aperto_sul_leggio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ritto_sulla_mensola",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "cuoio",
+    "valori": [
+     {
+      "id": "bruno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rosso",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bianco_allumato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "tagli",
+    "valori": [
+     {
+      "id": "naturali",
+      "frequenza": 0.7,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "dipinti_di_rosso",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dorati",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 3.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "pagine",
+    "valori": [
+     {
+      "id": "testo_a_due_colonne_con_rubriche",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testo_a_piena_pagina",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "iniziali_miniate",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 3.0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "chiesa",
+   "sala_di_rappresentanza",
+   "scrittoio",
+   "camera",
+   "bottega"
+  ],
+  "esclusi": [
+   "stalla",
+   "cucina",
+   "all_aperto"
+  ],
+  "per_tipo": {}
+ },
+ "coerenza": [
+  {
+   "id": "rotolo_senza_legatura",
+   "parti": [
+    "tipo",
+    "chiusura",
+    "borchie"
+   ],
+   "regola": "se A allora B: rotoli e fogli non hanno fermagli né borchie (il rotolo ha il suo laccio)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "floscio_senza_borchie",
+   "parti": [
+    "tipo",
+    "borchie"
+   ],
+   "regola": "se A allora B: la legatura floscia non porta borchie né fermagli di metallo, solo il laccio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "aperto_senza_fermagli_chiusi",
+   "parti": [
+    "posizione",
+    "chiusura"
+   ],
+   "regola": "aperto sul leggio: i fermagli pendono slacciati",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pila_coerente",
+   "parti": [
+    "libri della pila"
+   ],
+   "regola": "in pila i grandi sotto e i piccoli sopra, mai perfettamente allineati",
+   "fonte": "stima"
+  }
+ ],
+ "note_motore": [
+  "pagine e scrittura disegnate (righe di testo come segni, non lettere vere), rubriche rosse e iniziali come colore",
+  "danni dal caso reale: cuoio consumato agli spigoli che lascia vedere l'asse, fori del tarlo, pergamena ondulata"
+ ]
+}

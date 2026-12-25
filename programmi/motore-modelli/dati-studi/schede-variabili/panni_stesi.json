@@ -1,0 +1,534 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "panni_stesi",
+ "nodo": "O221 foglio (flessibile) · composizione all'aperto",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread attrezzi e lumi), da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso contadino-artigiano, cortile di casa, giorno di bucato",
+ "fonti_generali": [
+  "Tacuinum Sanitatis (Vienna, fine XIV secolo): scene di lavanderia e panni di lino (canonico, citato da blog.fabrics-store.com «The Tacuinum of Vienna»)",
+  "campi di sbiancatura del lino: teli stesi sull'erba, bagnati più volte e fermati a terra (canonico; ikfoundation.org «linen bleaching grounds»)",
+  "mollette per i panni: documentate solo dall'età moderna; nel medioevo i panni si mettono a cavallo di corde e pertiche, si stendono su siepi, staccionate e prati, oppure si annodano per un capo (canonico; voce Clothespin di Wikipedia)",
+  "biancheria di casa contadina di lino e canapa, lana per calze, fasce e mantelli (C. Dyer, scritto, già in tessuti_casa)"
+ ],
+ "pezzo_motore": "panni_stesi",
+ "principali": [
+  "forma_base.capo_principale",
+  "forma_base.sostegno",
+  "forma_base.umido"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "capo_principale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lenzuolo",
+      "frequenza": 0.26,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.2
+       }
+      },
+      "nota": "il capo più grande del bucato, di lino o canapa"
+     },
+     {
+      "id": "camicia",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.8
+       }
+      },
+      "nota": "camicia o tunica di lino da sotto, a T, maniche dritte"
+     },
+     {
+      "id": "braghe",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.6
+       }
+      },
+      "nota": "braghe di lino legate in vita"
+     },
+     {
+      "id": "tovaglia_o_telo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.4
+       }
+      }
+     },
+     {
+      "id": "asciugamano_o_pezza",
+      "frequenza": 0.14,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.8
+       }
+      },
+      "nota": "pezze, asciugamani, pannolini"
+     },
+     {
+      "id": "grembiule",
+      "frequenza": 0.08,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.6
+       }
+      }
+     },
+     {
+      "id": "calze_e_fasce",
+      "frequenza": 0.06,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.0,
+        "re": 0.8
+       }
+      },
+      "nota": "calze di lana o fasce lunghe"
+     }
+    ]
+   },
+   {
+    "id": "sostegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "corda_fra_due_pali",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.8,
+        "re": 1.2
+       }
+      }
+     },
+     {
+      "id": "pertica_su_forcelle",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.8
+       }
+      },
+      "nota": "pertica di legno su due forcelle piantate"
+     },
+     {
+      "id": "siepe",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.4
+       }
+      },
+      "nota": "i panni stesi aperti sopra la siepe o il cespuglio"
+     },
+     {
+      "id": "staccionata",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.2,
+        "re": 0.6
+       }
+      },
+      "nota": "a cavallo delle traverse"
+     },
+     {
+      "id": "prato_a_sbiancare",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.8,
+        "re": 1.2
+       }
+      },
+      "nota": "teli aperti sull'erba fermati con sassi o picchetti"
+     }
+    ]
+   },
+   {
+    "id": "umido",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bagnato_appena_steso",
+      "frequenza": 0.4,
+      "fonte": "stima",
+      "nota": "più scuro, gocciola dagli orli, pende dritto e pesante"
+     },
+     {
+      "id": "mezzo_asciutto",
+      "frequenza": 0.32,
+      "fonte": "stima"
+     },
+     {
+      "id": "asciutto",
+      "frequenza": 0.28,
+      "fonte": "stima",
+      "nota": "più chiaro, si gonfia al vento"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "numero_capi",
+    "valori": [
+     {
+      "id": "uno_o_due",
+      "frequenza": 0.22,
+      "fonte": "stima"
+     },
+     {
+      "id": "tre_o_quattro",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "cinque_a_sette",
+      "frequenza": 0.33,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "luce_del_sostegno",
+    "valori": [
+     {
+      "id": "corta_1_5_2_m",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "nota": "pertica o tratto di siepe"
+     },
+     {
+      "id": "media_2_3_m",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "lunga_3_4_m",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "struttura": [
+   {
+    "id": "modo_di_appendere",
+    "valori": [
+     {
+      "id": "a_cavallo",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "piegato a metà sopra la corda o la pertica"
+     },
+     {
+      "id": "annodato_per_un_capo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "un capo stretto attorno alla corda: niente mollette"
+     },
+     {
+      "id": "aperto_disteso",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "nota": "su siepe, staccionata o prato"
+     }
+    ]
+   },
+   {
+    "id": "fermi_a_terra",
+    "valori": [
+     {
+      "id": "sassi",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "picchetti",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "vento",
+    "valori": [
+     {
+      "id": "calmo",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "brezza",
+      "frequenza": 0.33,
+      "fonte": "stima"
+     },
+     {
+      "id": "vento_forte",
+      "frequenza": 0.12,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "usura_dei_capi",
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.18,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      }
+     },
+     {
+      "id": "consumato",
+      "frequenza": 0.42,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.3,
+        "re": 0.5
+       }
+      },
+      "nota": "trama rada e sfilacciata a gomiti, ginocchia, orli (usura/regole-tessuti.json USU-X08)"
+     },
+     {
+      "id": "rammendato_con_toppe",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.2
+       }
+      },
+      "nota": "toppe di tela diversa cucite a punti grossi"
+     },
+     {
+      "id": "strappato",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.1
+       }
+      },
+      "nota": "strappi a L lungo il filo, orli sfrangiati: come nella tela di lino vera"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "dove",
+    "valori": [
+     {
+      "id": "cortile",
+      "frequenza": 0.38,
+      "fonte": "stima"
+     },
+     {
+      "id": "orto",
+      "frequenza": 0.22,
+      "fonte": "stima"
+     },
+     {
+      "id": "prato_fuori_dal_villaggio",
+      "frequenza": 0.22,
+      "fonte": "stima"
+     },
+     {
+      "id": "riva_del_fiume",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cesta_del_bucato",
+    "valori": [
+     {
+      "id": "cesta_a_terra",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mastello",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "fibra",
+    "valori": [
+     {
+      "id": "lino",
+      "frequenza": 0.45,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "canapa",
+      "frequenza": 0.35,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "lana",
+      "frequenza": 0.2,
+      "fonte": "scritto"
+     }
+    ]
+   },
+   {
+    "id": "tinta",
+    "valori": [
+     {
+      "id": "naturale_grezzo",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "sbiancato",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "tinto_modesto",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.8,
+        "re": 1.2
+       }
+      },
+      "nota": "guado azzurro, robbia slavata, bruno di noce: solo per camicie, braghe, grembiuli, calze"
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto"
+  ],
+  "esclusi": [
+   "chiesa",
+   "sala_di_rappresentanza",
+   "attorno_tavola_pasto"
+  ],
+  "per_tipo": {}
+ },
+ "coerenza": [
+  {
+   "id": "lenzuola_bianche",
+   "parti": [
+    "lenzuolo",
+    "tovaglia_o_telo"
+   ],
+   "regola": "se A allora B: lenzuola e tovaglie sono naturali o sbiancate, mai tinte",
+   "fonte": "canonico"
+  },
+  {
+   "id": "prato_solo_teli",
+   "parti": [
+    "sostegno",
+    "capo"
+   ],
+   "regola": "se A allora B: sul prato a sbiancare solo teli piatti (lenzuola, tovaglie, pezze)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_bucato",
+   "parti": [
+    "capi"
+   ],
+   "regola": "stessa umidità per tutto il bucato della stessa corda (salvo i capi piccoli già asciutti)",
+   "fonte": "stima"
+  },
+  {
+   "id": "vento_e_umido",
+   "parti": [
+    "vento",
+    "umido"
+   ],
+   "regola": "il vento gonfia solo i capi mezzo asciutti o asciutti; i bagnati pendono",
+   "fonte": "stima"
+  }
+ ],
+ "note_motore": [
+  "stoffa simulata comune (codice/stoffa.py, regole/stoffa.json)",
+  "toppe, strappi e trama rada disegnati nelle coordinate di stoffa e tagliati nella griglia, dal caso reale della tela di lino consumata"
+ ]
+}
