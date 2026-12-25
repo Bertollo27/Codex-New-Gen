@@ -1,0 +1,386 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "arnia",
+ "nodo": "E221/O12 (impianti del cortile e dell'orto) · arnie e apiari: bugni di paglia, tronchi cavi, bugni di vimini intonacati, cassette",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da iconografia (Tacuinum sanitatis, bestiari, Exultet), nicchie per bugni conservate nei muri (bee boles) e musei all'aperto; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "bugno di paglia a cupola fatto a spirale di cordoni di paglia legati con strisce di rovo spaccato, portina in basso: iconografia medievale e bugni conservati (canonico)",
+  "tronco cavo in piedi coperto da un'asse con un sasso sopra, foro di volo a metà: apicoltura delle foreste dell'Europa centrale e orientale (canonico)",
+  "bugno di vimini intonacato d'argilla e sterco (cloam), nicchie nel muro a secco per riparare i bugni (bee boles), panche e tettoie d'apiario (canonico)",
+  "casi reali di bugni vecchi: paglia ingrigita e sfrangiata in cima, cappuccio di paglia contro la pioggia, intonaco caduto che lascia vedere il vimini, macchia scura di propoli e cera sulla portina (stima)"
+ ],
+ "pezzo_motore": "arnia (codice/annesso.py + annesso_arnia.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bugno_di_paglia",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronco_cavo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "bugno_di_vimini_intonacato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassetta_di_assi",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro",
+    "campo": [
+     0.28,
+     0.45
+    ],
+    "moda": 0.36,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "bugni; il tronco cavo 0,35-0,5"
+   },
+   {
+    "id": "altezza",
+    "campo": [
+     0.28,
+     0.9
+    ],
+    "moda": 0.4,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "bugni 0,28-0,45, tronchi 0,6-0,9"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "appoggio",
+    "principale": true,
+    "valori": [
+     {
+      "id": "panca_di_assi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nicchie_nel_muro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "su_pietre",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "apiario_coperto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "quante",
+    "principale": false,
+    "valori": [
+     {
+      "id": "una",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_o_tre",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "da_quattro_a_sei",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "riparo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cappuccio_di_paglia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coccio_o_tegola",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asse_con_sasso",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "sopra il bugno; sul tronco cavo l'asse col sasso è la regola"
+   },
+   {
+    "id": "portina",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ad_arco_in_basso",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "foro_a_meta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fessura",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "paglia_ingrigita",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 2.5
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "propoli_alla_portina",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "intonaco_caduto",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "muschio",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba_alta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba_rada",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_dell_orto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.appoggio",
+  "struttura.riparo"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "orto",
+   "cortile",
+   "frutteto",
+   "margine del bosco",
+   "muro a sud"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "piazza",
+   "stalla"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "tronco_coperto",
+   "parti": [
+    "tipo",
+    "riparo"
+   ],
+   "regola": "il tronco cavo ha sempre l'asse col sasso o la tegola sopra; il cappuccio di paglia solo sui bugni",
+   "fonte": "canonico"
+  },
+  {
+   "id": "intonaco_solo_vimini",
+   "parti": [
+    "tipo",
+    "segni"
+   ],
+   "regola": "l'intonaco caduto solo sul bugno di vimini intonacato; la paglia ingrigita solo sui bugni di paglia o sotto i cappucci",
+   "fonte": "canonico"
+  },
+  {
+   "id": "nicchie_bugni",
+   "parti": [
+    "tipo",
+    "appoggio"
+   ],
+   "regola": "nelle nicchie del muro stanno i bugni (paglia o vimini), non i tronchi né le cassette",
+   "fonte": "canonico"
+  }
+ ]
+}

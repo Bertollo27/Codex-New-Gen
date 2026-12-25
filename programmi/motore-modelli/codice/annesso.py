@@ -453,6 +453,7 @@ class Cortile:
                                        paglia=0.7 if tipo == "paglia_sparsa" else 0.12, sterco=sterco, erba=0.9 if tipo == "erba_rada" else 0.15))
         du = 0.05; X, Y = np.meshgrid(np.arange(x0, x1 + 1e-6, du), np.arange(y0, y1 + 1e-6, du), indexing="ij")
         Zz = z(X, Y) + 0.012 * G.rumore(*X.shape, 14, 14, self.n())
+        if os.environ.get("SOLO_PEZZO") == "1": return Zz                      # per le scene (costruisci): il suolo lo fa la scena
         G.foglio(L, "suolo", X.shape[0], X.shape[1], np.stack([X, Y, Zz], -1), np.stack([X, Y], -1))
         return Zz
 
@@ -460,6 +461,7 @@ class Cortile:
     # ---------------------------------------------------------------- tratto del muro della casa dietro un annesso addossato
     def muro_casa(self, xa, xb, y, Hw, Sw=0.5):
         """Muro di pietra non a corsi (regole E2231-R02/R03) da xa a xb sul piano y (faccia verso y<0), spesso Sw, alto Hw."""
+        if os.environ.get("SOLO_PEZZO") == "1": return                          # per le scene: il muro è quello della casa vera
         import muro as MU
         L, rr = self.L, self.rr; Lw = xb - xa
         PM = {"concio_h": rr.uniform(0.18, 0.28), "concio_w_su_h": rr.uniform(1.3, 2.1), "giunto_su_h": 0.113, "rilievo_su_h": 0.056, "pietra": self.PI}
@@ -957,6 +959,29 @@ def costruttore(pezzo):
         import importlib
         COSTRUTTORI[pezzo] = getattr(importlib.import_module("annesso_" + pezzo), pezzo)
     return COSTRUTTORI[pezzo]
+
+
+def costruisci(pezzo, posizione=(0.0, 0.0, 0.0), rotazione=0.0, seme=1, scelte=None, python=None, cache=None):
+    """Per le scene (campo.py, villaggio): aggiunge alla scena Blender aperta un annesso o un attrezzo di questo generatore
+    (aratro, erpice, covone, arnia, trogolo, mangiatoia…) senza il suo suolo né il muro di fondo (SOLO_PEZZO=1).
+    La prima volta lo costruisce in un processo a parte e lo tiene in cache per pezzo+seme+scelte (ANNESSI_CACHE).
+    Restituisce (oggetti, riga_registro); gli oggetti sono figli di un vuoto messo in posizione e ruotato attorno a z."""
+    import bpy, hashlib, subprocess
+    scelte = dict(scelte or {}); qui = os.path.dirname(os.path.abspath(__file__))
+    base = cache or os.environ.get("ANNESSI_CACHE") or os.path.join(qui, "..", "cache", "annessi")
+    chiave = hashlib.sha1(json.dumps([pezzo, int(seme), scelte], sort_keys=True).encode()).hexdigest()[:16]
+    cart = os.path.join(base, f"{pezzo}-{seme}-{chiave}")
+    if not os.path.exists(os.path.join(cart, pezzo + ".json")):
+        env = {**os.environ, "ANNESSO": pezzo, "SCHEDE": json.dumps(scelte), "SOLO_PEZZO": "1"}
+        r = subprocess.run([python or sys.executable, os.path.join(qui, "annesso.py"), str(seme), cart], env=env, capture_output=True, text=True)
+        if r.returncode: raise RuntimeError(pezzo + " non costruito: " + r.stderr[-2000:])
+    reg = json.load(open(os.path.join(cart, pezzo + ".json"), encoding="utf-8"))
+    with bpy.data.libraries.load(os.path.join(cart, pezzo + ".blend")) as (src, dst): dst.objects = list(src.objects)
+    nuovi = [o for o in dst.objects if o is not None]
+    radice = bpy.data.objects.new(f"{pezzo}_{seme}", None); bpy.context.scene.collection.objects.link(radice)
+    for o in nuovi: bpy.context.scene.collection.objects.link(o); o.parent = radice
+    radice.location = posizione; radice.rotation_euler = (0, 0, rotazione)
+    return [radice] + nuovi, {"pezzo": pezzo, "seme": reg["seme"], "righe": reg["righe_pezzo"], "scelte": reg["regole"]["scelte"], "cache": cart}
 
 
 # ============================================================================ main

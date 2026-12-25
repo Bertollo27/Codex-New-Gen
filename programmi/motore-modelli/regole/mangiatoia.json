@@ -1,0 +1,31 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "mangiatoia e rastrelliera per il fieno: rastrelliera sopra la mangiatoia al muro, cassetta di assi su piedi, tronco scavato a terra, rastrelliera libera a V",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=mangiatoia), costruttore in codice/annesso_mangiatoia.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/mangiatoia.json. Numeri del motore senza studio (pioli ogni 12 cm, stecche ogni 11, graticcio ogni 16; rastrelliera alta 0,75-1 m sopra il bordo; tronco scavato con pareti di 5,5 cm e teste piene di 10 cm) = misura d'uso da stalle conservate e musei all'aperto.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "mangiatoia",
+  "tutte": true,
+  "file": "schede-variabili/mangiatoia.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "rastrelliera": "struttura.rastrelliera",
+   "tettuccio": "struttura.tettuccio",
+   "dentro": "sopra_addosso.dentro",
+   "segni": "sopra_addosso.segni",
+   "suolo": "attorno.suolo",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}

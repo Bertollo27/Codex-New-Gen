@@ -1,0 +1,123 @@
+[
+ {
+  "tipo": "rastrelliera_sopra_mangiatoia_al_muro",
+  "dentro": "fieno",
+  "segni": [
+   "bordo_rosicchiato",
+   "fango_e_impronte"
+  ],
+  "suolo": "fango",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "stagionato",
+  "rastrelliera": "pioli_tondi"
+ },
+ {
+  "tipo": "rastrelliera_sopra_mangiatoia_al_muro",
+  "dentro": "paglia",
+  "segni": [
+   "legno_lucido_dai_musi"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato",
+  "rastrelliera": "stecche_squadrate"
+ },
+ {
+  "tipo": "rastrelliera_sopra_mangiatoia_al_muro",
+  "dentro": "vuota",
+  "segni": [
+   "asse_rattoppata",
+   "fango_e_impronte"
+  ],
+  "suolo": "fango",
+  "legno": "abete",
+  "finitura": "con_corteccia",
+  "stato": "logoro",
+  "rastrelliera": "graticcio_rado"
+ },
+ {
+  "tipo": "cassetta_di_assi_su_piedi",
+  "dentro": "fieno",
+  "segni": [
+   "bordo_rosicchiato",
+   "legno_lucido_dai_musi"
+  ],
+  "suolo": "paglia_sparsa",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "cassetta_di_assi_su_piedi",
+  "dentro": "avanzi_e_polvere",
+  "segni": [
+   "asse_rattoppata"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "cassetta_di_assi_su_piedi",
+  "dentro": "fieno",
+  "segni": [
+   "fango_e_impronte"
+  ],
+  "suolo": "fango",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "tronco_scavato_a_terra",
+  "dentro": "fieno",
+  "segni": [
+   "bordo_rosicchiato"
+  ],
+  "suolo": "paglia_sparsa",
+  "legno": "castagno",
+  "finitura": "con_corteccia",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "tronco_scavato_a_terra",
+  "dentro": "avanzi_e_polvere",
+  "segni": [
+   "legno_lucido_dai_musi",
+   "fango_e_impronte"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "rastrelliera_libera_a_v",
+  "dentro": "fieno",
+  "segni": [
+   "fango_e_impronte"
+  ],
+  "suolo": "fango",
+  "legno": "abete",
+  "finitura": "con_corteccia",
+  "stato": "logoro",
+  "rastrelliera": "pioli_tondi",
+  "tettuccio": "assi"
+ },
+ {
+  "tipo": "rastrelliera_libera_a_v",
+  "dentro": "paglia",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "paglia_sparsa",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato",
+  "rastrelliera": "stecche_squadrate",
+  "tettuccio": "paglia"
+ }
+]

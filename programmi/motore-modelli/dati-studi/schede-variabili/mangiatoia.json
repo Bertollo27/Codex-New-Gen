@@ -1,0 +1,367 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "mangiatoia",
+ "nodo": "E221/O12 (arredo della stalla e del cortile) · mangiatoie e rastrelliere per fieno",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da iconografia, stalle conservate e musei all'aperto; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, inverno",
+ "fonti_generali": [
+  "rastrelliera a pioli inclinata sopra la mangiatoia lungo il muro della stalla (iconografia della Natività, stalle conservate dell'Europa centrale) (canonico)",
+  "mangiatoie a cassetta di assi su piedi e tronchi scavati a terra per pecore e maiali (canonico)",
+  "rastrelliere libere da pascolo e da cortile, a V con le stecche, sotto un tettuccio (canonico)",
+  "bordo della mangiatoia consumato e rosicchiato dai cavalli che mordono il legno (tic d'appoggio) e lucido dove sfregano i musi: casi reali di mangiatoie vecchie (stima)"
+ ],
+ "pezzo_motore": "mangiatoia (codice/annesso.py + annesso_mangiatoia.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rastrelliera_sopra_mangiatoia_al_muro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassetta_di_assi_su_piedi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronco_scavato_a_terra",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "rastrelliera_libera_a_v",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "da pascolo o da cortile, spesso con un tettuccio"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     1.2,
+     3.2
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza_bordo",
+    "campo": [
+     0.35,
+     0.75
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "bassa per pecore e maiali, alta per cavalli e buoi"
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     0.35,
+     0.7
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "rastrelliera",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pioli_tondi",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stecche_squadrate",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "graticcio_rado",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "tettuccio",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo per la rastrelliera libera"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "dentro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fieno",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "avanzi_e_polvere",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vuota",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "bordo_rosicchiato",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.3,
+        "rudere": 2
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "legno_lucido_dai_musi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango_e_impronte",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asse_rattoppata",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.03,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fango",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_sparsa",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.rastrelliera",
+  "sopra_addosso.dentro"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "stalla",
+   "cortile",
+   "pascolo",
+   "sotto la tettoia"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "piazza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "rastrelliera_solo_dove_ce",
+   "parti": [
+    "tipo",
+    "rastrelliera"
+   ],
+   "regola": "il tronco scavato e la cassetta senza rastrelliera; la rastrelliera c'è sopra la mangiatoia al muro e nella rastrelliera libera",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tettuccio_solo_libera",
+   "parti": [
+    "tipo",
+    "tettuccio"
+   ],
+   "regola": "il tettuccio solo sulla rastrelliera libera",
+   "fonte": "canonico"
+  },
+  {
+   "id": "altezza_per_animale",
+   "parti": [
+    "altezza_bordo"
+   ],
+   "regola": "bordo a 0,35-0,45 per pecore e maiali, 0,6-0,75 per cavalli e buoi",
+   "fonte": "canonico"
+  }
+ ]
+}
