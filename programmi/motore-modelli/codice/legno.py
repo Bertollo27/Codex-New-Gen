@@ -102,6 +102,20 @@ def rumore(P, freq, n=6, seme=0):
         f = freq * (0.6 + 0.8 * r.random()); acc += np.sin(2 * np.pi * f * (P @ d) + r.random() * 6.283)
     return acc / math.sqrt(n / 2)
 
+
+_CELLE = {}
+def celle(P, cella, seme=0, ottave=3):
+    """Rumore a celle (griglia casuale interpolata, a ottave) sul piano XY, valori in -1..1. Per terreni e macchie:
+    rumore() con n basso è fatto di poche onde piane e lascia righe o «lamiera ondulata» (thread degli attrezzi, 25/12)."""
+    from scipy.ndimage import map_coordinates
+    P = np.asarray(P, float); acc = np.zeros(len(P)); amp = 1.0; tot = 0.0
+    for o in range(ottave):
+        c = cella / (2 ** o); k = (seme, o, round(c, 5))
+        if k not in _CELLE: _CELLE[k] = np.random.default_rng(seme * 7 + o).uniform(-1, 1, (int(6.0 / c) + 8, int(6.0 / c) + 8))
+        G = _CELLE[k]; u = (P[:, 0] + 3.0) / c + 2; v = (P[:, 1] + 3.0) / c + 2
+        acc += amp * map_coordinates(G, [u, v], order=3, mode="wrap"); tot += amp; amp *= 0.5
+    return np.clip(acc / tot * 1.6, -1, 1)
+
 def smooth(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
@@ -190,7 +204,8 @@ def _mat_colore(nome, **ingressi):
 mat_metallo = _mat_colore("metallo", Metallic=1.0, Roughness=0.55)            # ferro battuto, latta, ottone: il colore dice quale
 mat_fiamma = _mat_colore("fiamma", Roughness=1.0, emissione=6.0)               # fiamme, braci: emettono la loro tinta
 mat_corno = _mat_colore("corno", Roughness=0.35, **{"Transmission Weight": 0.6}) # corno, pergamena oliata, vetro grezzo: lasciano passare luce
-MATERIE = {"tessuto": mat_t, "oggetto": mat_o, "metallo": mat_metallo, "fiamma": mat_fiamma, "corno": mat_corno}
+mat_terra = _mat_colore("terra", Roughness=0.95)                                # terra, paglia, foglie, fango: opachi (oggetto ha ruvido 0,5 e luccica)
+MATERIE = {"tessuto": mat_t, "oggetto": mat_o, "metallo": mat_metallo, "fiamma": mat_fiamma, "corno": mat_corno, "terra": mat_terra}
 
 def dipingi_oggetto(o, seme, colore, extra=None):
     """Oggetti sopra il tavolo (stoviglie, candele, pane): colore pieno, cavi più scuri, rilievi più chiari."""
@@ -263,7 +278,7 @@ def _usura(L):
 
 def _superficie(L):
     if L.get("materia") == "tessuto": dipingi_tessuto(L["o"], L["seme"], L["extra"])
-    elif L.get("materia") in ("oggetto", "metallo", "fiamma", "corno"): dipingi_oggetto(L["o"], L["seme"], L["colore"], L["extra"])
+    elif L.get("materia") in ("oggetto", "metallo", "fiamma", "corno", "terra"): dipingi_oggetto(L["o"], L["seme"], L["colore"], L["extra"])
     else: dipingi(L["o"], L["asse"], L["seme"], L["extra"])
 
 def _montaggio(L):

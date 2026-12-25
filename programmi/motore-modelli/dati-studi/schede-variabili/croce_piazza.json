@@ -1,0 +1,90 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "croce_piazza",
+ "nodo": "E2232 (edifici speciali) · segno pubblico di piazza, mercato e crocevia",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Creare piazza e mercato del villaggio», 25/12): canonico, da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": ["croci di mercato e di sagrato inglesi (market cross, churchyard cross: fusto su gradini, molte senza testa dopo la Riforma)", "croci di pietra di espiazione dell'Europa centrale (Steinkreuz, Sühnekreuz: monoliti bassi)", "croci di crocevia di legno su base di pietra (iconografia, ex voto)", "logge del mercato attorno alla croce (market cross con tettoia, XV sec.)"],
+ "pezzo_motore": "croce_piazza",
+ "principali": ["forma_base.tipo", "struttura.gradini", "struttura.testa", "attorno.posto"],
+ "sezioni": {
+  "forma_base": [
+   {"id": "tipo", "principale": true, "valori": [
+    {"id": "croce_su_gradini", "frequenza": 0.35, "fonte": "canonico", "nota": "fusto di pietra su un basamento a gradini, testa a croce"},
+    {"id": "croce_di_legno_su_base", "frequenza": 0.25, "fonte": "canonico", "nota": "croce alta di legno piantata in una base di pietre o in un cumulo, crocevia e campagna", "sposta": {"V-LUS": {"misero": 1.6, "re": 0.2}}, "stimati": {"V-LUS": ["re"]}},
+    {"id": "croce_bassa_monolitica", "frequenza": 0.15, "fonte": "canonico", "nota": "croce di pietra d'un pezzo alta un metro (croce di espiazione), al bordo della strada"},
+    {"id": "loggia_della_croce", "frequenza": 0.12, "fonte": "canonico", "nota": "croce di mercato con una tettoia su pali o pilastri attorno al fusto", "sposta": {"V-LUS": {"misero": 0.1, "borghese": 2.0, "re": 2.0}}, "stimati": {"V-LUS": ["re"]}},
+    {"id": "croce_a_lanterna", "frequenza": 0.13, "fonte": "canonico", "nota": "fusto alto con la testa a tabernacolo (edicola con le figure) sotto la croce", "sposta": {"V-LUS": {"misero": 0.1, "borghese": 1.8, "re": 2.0}}, "stimati": {"V-LUS": ["re"]}}
+   ]}
+  ],
+  "misure": [
+   {"id": "altezza_totale", "campo": [0.9, 6.0], "moda": 3.5, "unita": "m", "fonte": "canonico"},
+   {"id": "lato_fusto", "campo": [0.16, 0.4], "moda": 0.26, "unita": "m", "fonte": "canonico"},
+   {"id": "alzata_gradino", "campo": [0.15, 0.35], "moda": 0.25, "unita": "m", "fonte": "canonico"},
+   {"id": "pedata_gradino", "campo": [0.25, 0.5], "moda": 0.35, "unita": "m", "fonte": "canonico"}
+  ],
+  "struttura": [
+   {"id": "gradini", "principale": true, "valori": [
+    {"id": "nessuno", "frequenza": 0.25, "fonte": "canonico"},
+    {"id": "uno_o_due", "frequenza": 0.35, "fonte": "canonico"},
+    {"id": "da_tre_a_cinque", "frequenza": 0.4, "fonte": "canonico", "sposta": {"V-LUS": {"misero": 0.3, "borghese": 1.5, "re": 1.8}}, "stimati": {"V-LUS": ["re"]}}
+   ]},
+   {"id": "pianta_gradini", "principale": false, "valori": [
+    {"id": "quadrata", "frequenza": 0.6, "fonte": "canonico"},
+    {"id": "ottagonale", "frequenza": 0.3, "fonte": "canonico"},
+    {"id": "tonda", "frequenza": 0.1, "fonte": "canonico"}
+   ]},
+   {"id": "fusto", "principale": false, "valori": [
+    {"id": "quadrato_smussato", "frequenza": 0.5, "fonte": "canonico"},
+    {"id": "ottagonale", "frequenza": 0.3, "fonte": "canonico"},
+    {"id": "tondo", "frequenza": 0.2, "fonte": "canonico"}
+   ]},
+   {"id": "testa", "principale": true, "valori": [
+    {"id": "croce_latina", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "croce_a_cerchio", "frequenza": 0.15, "fonte": "canonico", "nota": "anello attorno all'incrocio dei bracci"},
+    {"id": "croce_trilobata", "frequenza": 0.15, "fonte": "canonico", "nota": "bracci che finiscono a tre lobi", "sposta": {"V-LUS": {"misero": 0.3, "borghese": 1.5, "re": 1.5}}, "stimati": {"V-LUS": ["re"]}},
+    {"id": "testa_spezzata", "frequenza": 0.25, "fonte": "scritto", "nota": "molte croci di mercato e di sagrato sono arrivate senza testa: resta il fusto con la frattura in cima", "sposta": {"V-ABB": {"abitato": 1.0, "rovina_antica": 3.0}}}
+   ]}
+  ],
+  "sopra_addosso": [
+   {"id": "addosso", "principale": false, "valori": [
+    {"id": "niente", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "fiori_e_ghirlande", "frequenza": 0.2, "fonte": "canonico"},
+    {"id": "bandi_affissi", "frequenza": 0.15, "fonte": "canonico", "nota": "alla croce del mercato si leggevano e si affiggevano i bandi"},
+    {"id": "lume_votivo", "frequenza": 0.1, "fonte": "canonico"},
+    {"id": "ex_voto_appesi", "frequenza": 0.1, "fonte": "canonico"}
+   ]}
+  ],
+  "attorno": [
+   {"id": "posto", "principale": true, "valori": [
+    {"id": "piazza_del_mercato", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "crocevia", "frequenza": 0.35, "fonte": "canonico"},
+    {"id": "sagrato", "frequenza": 0.2, "fonte": "canonico"}
+   ]},
+   {"id": "vicino", "principale": false, "valori": [
+    {"id": "niente", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "albero_piantato", "frequenza": 0.2, "fonte": "canonico", "nota": "un tiglio o un olmo accanto alla croce"},
+    {"id": "panca_di_pietra", "frequenza": 0.15, "fonte": "canonico"},
+    {"id": "recinto_basso", "frequenza": 0.2, "fonte": "canonico"}
+   ]}
+  ],
+  "materiali_finitura_decoro": [
+   {"id": "materiale", "principale": false, "valori": [
+    {"id": "pietra", "frequenza": 0.7, "fonte": "canonico"},
+    {"id": "legno", "frequenza": 0.3, "fonte": "canonico"}
+   ]},
+   {"id": "decoro", "principale": false, "valori": [
+    {"id": "liscio", "frequenza": 0.5, "fonte": "canonico"},
+    {"id": "scolpito", "frequenza": 0.3, "fonte": "canonico", "nota": "crocifisso o figure a rilievo sulla testa, modanature sul fusto", "sposta": {"V-LUS": {"misero": 0.2, "borghese": 1.6, "re": 2.0}}, "stimati": {"V-LUS": ["re"]}},
+    {"id": "dipinto", "frequenza": 0.2, "fonte": "canonico", "nota": "tracce di colore e di calce: le croci erano dipinte"}
+   ]}
+  ]
+ },
+ "dove_puo_stare": {"ammessi": ["all_aperto", "mercato", "piazza", "crocevia", "sagrato"], "esclusi": ["dentro casa"], "per_tipo": {"loggia_della_croce": {"esclusi": ["crocevia di campagna"]}}},
+ "coerenza": [
+  {"id": "materiale_e_tipo", "parti": ["tipo", "materiale"], "regola": "se A allora B: croce di legno su base → legno; croce su gradini, monolitica, a lanterna → pietra", "fonte": "canonico"},
+  {"id": "testa_e_fusto", "parti": ["fusto", "testa"], "regola": "stesso materiale e stessa pietra", "fonte": "canonico"},
+  {"id": "frattura", "parti": ["testa"], "regola": "una testa spezzata lascia la superficie di frattura scabra e più chiara in cima al fusto; i pezzi non restano a terra", "fonte": "scritto"}
+ ]
+}
