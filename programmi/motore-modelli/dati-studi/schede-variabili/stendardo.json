@@ -1,0 +1,506 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "stendardo",
+ "nodo": "O1 oggetti d'uso — insegne di stoffa e addobbi della festa (bandiere, gonfaloni, fiamme, drappi, bandierine, festoni)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread oggetti nel motore): forme canoniche da iconografia e bandiere storiche conservate, misure stimate",
+ "caso_medio": "villaggio, basso medioevo, giorno di festa o casa del signore, lusso artigiano-borghese",
+ "fonti_generali": [
+  "Arazzo di Bayeux (XI sec.): gonfanoni a code sulle lance e drago-vessillo (canonico)",
+  "Codex Manesse e Luttrell Psalter (XIV sec.): bandiere rettangolari e fiamme a coda di rondine sulle aste, pennoncelli (canonico)",
+  "gonfaloni comunali e di confraternita italiani (XIV-XV sec.): telo verticale appeso a una traversa, orlo a code o a punte, frange e nappe (canonico, esemplari conservati)",
+  "bandiere conservate (es. vessilli svizzeri del XV sec., Museo di Glarona/Lucerna): lana o seta dipinta, consumo e strappi sul lato libero, colori sbiaditi al sole (caso reale)",
+  "drappi e tappeti appesi alle finestre nelle processioni e nelle entrate solenni (Lorenzetti, Effetti del buon governo; uso vivo nelle feste patronali) (canonico)",
+  "festoni di fronde e ghirlande sulle porte e fra le case per le feste di maggio e patronali (Très Riches Heures, maggio; uso vivo) (canonico)",
+  "regola dei colori araldici: metallo (oro, argento) accanto a smalto (rosso, azzurro, verde, nero, porpora), mai smalto su smalto (canonico)"
+ ],
+ "pezzo_motore": "stendardo",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.sostegno",
+  "sopra_addosso.disegno",
+  "sopra_addosso.stato",
+  "attorno.vento"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bandiera_su_asta",
+      "frequenza": 0.24,
+      "fonte": "canonico",
+      "nota": "telo rettangolare legato lungo l'asta, più lungo che alto"
+     },
+     {
+      "id": "gonfalone",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "nota": "telo verticale appeso a una traversa in cima all'asta, orlo in basso a code o a punte",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "fiamma_a_coda_di_rondine",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "nota": "telo lungo che si stringe verso la punta, tagliato a coda di rondine",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "drappo_alla_finestra",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "nota": "drappo o tappeto steso dal davanzale o da una stanga sul muro, per una festa o un passaggio"
+     },
+     {
+      "id": "bandierine_a_filo",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "nota": "filo teso fra due pali o due muri con bandierine a triangolo",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "festone_di_fronde",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "nota": "ghirlanda di rami e fiori appesa a festoni sul muro o fra due pali",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "orlo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "dritto",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_code",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "due o tre code lunghe sul lato libero"
+     },
+     {
+      "id": "a_punte",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "orlo a denti larghi"
+     },
+     {
+      "id": "frangiato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "telo_lungo",
+    "campo": [
+     0.6,
+     1.6
+    ],
+    "moda": 1.0,
+    "unita": "m",
+    "fonte": "stima da iconografia: bandiere portate a mano e da asta fissa"
+   },
+   {
+    "id": "telo_alto",
+    "campo": [
+     0.45,
+     1.3
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "stima: rapporto 2:3 o quadrato"
+   },
+   {
+    "id": "asta_alta",
+    "campo": [
+     2.4,
+     4.5
+    ],
+    "moda": 3.2,
+    "unita": "m",
+    "fonte": "stima: asta da festa infissa a terra o a muro"
+   },
+   {
+    "id": "filo_lungo",
+    "campo": [
+     3.0,
+     7.0
+    ],
+    "moda": 4.5,
+    "unita": "m",
+    "fonte": "misura d'uso: larghezza di una strada di villaggio"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "sostegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "asta_infissa_a_terra",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "asta piantata nel terreno, rincalzata con pietre"
+     },
+     {
+      "id": "asta_al_muro",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "asta inclinata infilata in un anello di ferro murato"
+     },
+     {
+      "id": "asta_su_piede",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "asta su piede a croce di travi, per l'interno o la piazza",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "pali_e_filo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "due pali (o due ganci a muro) con un filo teso"
+     }
+    ]
+   },
+   {
+    "id": "puntale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nudo",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "punta_di_lancia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pomo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "croce",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "disegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tinta_unita",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "partito",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "diviso in due metà di colore diverso"
+     },
+     {
+      "id": "bande",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "nota": "strisce dritte o in diagonale"
+     },
+     {
+      "id": "croce",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "nota": "figura semplice al centro: stella, giglio, chiave, scaglione",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "scaccato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "sbiadito",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lacero",
+      "frequenza": 0.25,
+      "fonte": "caso reale",
+      "nota": "caso reale: bandiere conservate e da campo, il lato libero si sfilaccia in fili lunghi e si strappa per primo; i colori al sole perdono forza",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "calma",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "il telo pende in pieghe verticali"
+     },
+     {
+      "id": "brezza",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "il telo si apre a metà e fa onde larghe"
+     },
+     {
+      "id": "vento_forte",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "il telo è teso orizzontale con onde fitte verso il lato libero"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "stoffa",
+    "principale": false,
+    "valori": [
+     {
+      "id": "lana",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "lino_dipinto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "seta",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 3.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "piazza",
+   "strada",
+   "casa_del_signore",
+   "chiesa",
+   "torre",
+   "porta_del_villaggio",
+   "festa"
+  ],
+  "esclusi": []
+ },
+ "coerenza": [
+  {
+   "se": "tipo=drappo_alla_finestra",
+   "allora": "sostegno=asta_al_muro",
+   "nota": "il drappo sta su una stanga murata"
+  },
+  {
+   "se": "tipo=bandierine_a_filo",
+   "allora": "sostegno=pali_e_filo"
+  },
+  {
+   "se": "tipo=festone_di_fronde",
+   "allora": "sostegno=pali_e_filo o al muro"
+  },
+  {
+   "se": "tipo=festone_di_fronde",
+   "allora": "disegno non si applica (fronde e fiori)"
+  }
+ ],
+ "ordine_di_scelta": [
+  "tipo",
+  "sostegno",
+  "orlo",
+  "puntale",
+  "disegno",
+  "stato",
+  "vento",
+  "stoffa"
+ ]
+}

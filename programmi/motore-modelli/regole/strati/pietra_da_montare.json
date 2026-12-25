@@ -1,0 +1,92 @@
+[
+ {
+  "tipo": "blocchi_squadrati",
+  "gradini": "tre",
+  "anello": "nessuno",
+  "stato": "consumato",
+  "posizione": "contro_il_muro",
+  "materia": "calcare",
+  "lusso": 0.3
+ },
+ {
+  "tipo": "monolito_a_gradini",
+  "gradini": "due",
+  "anello": "anello_per_legare",
+  "stato": "nuovo",
+  "posizione": "isolato",
+  "materia": "granito",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "muratura_e_lastre",
+  "gradini": "quattro_cinque",
+  "anello": "anello_per_legare",
+  "stato": "consumato",
+  "posizione": "contro_il_muro",
+  "materia": "arenaria",
+  "lusso": 0.3
+ },
+ {
+  "tipo": "ceppo_a_scalino",
+  "gradini": "due",
+  "anello": "nessuno",
+  "stato": "abbandonato",
+  "posizione": "isolato",
+  "materia": "calcare",
+  "lusso": 0.05
+ },
+ {
+  "tipo": "blocchi_squadrati",
+  "gradini": "quattro_cinque",
+  "anello": "anello_per_legare",
+  "stato": "sbrecciato",
+  "posizione": "isolato",
+  "materia": "arenaria",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "monolito_a_gradini",
+  "gradini": "tre",
+  "anello": "nessuno",
+  "stato": "abbandonato",
+  "posizione": "contro_il_muro",
+  "materia": "calcare",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "muratura_e_lastre",
+  "gradini": "tre",
+  "anello": "nessuno",
+  "stato": "sbrecciato",
+  "posizione": "isolato",
+  "materia": "granito",
+  "lusso": 0.2
+ },
+ {
+  "tipo": "ceppo_a_scalino",
+  "gradini": "due",
+  "anello": "anello_per_legare",
+  "stato": "consumato",
+  "posizione": "contro_il_muro",
+  "materia": "arenaria",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "blocchi_squadrati",
+  "gradini": "due",
+  "anello": "nessuno",
+  "stato": "nuovo",
+  "posizione": "contro_il_muro",
+  "materia": "granito",
+  "lusso": 0.7
+ },
+ {
+  "tipo": "monolito_a_gradini",
+  "gradini": "quattro_cinque",
+  "anello": "nessuno",
+  "stato": "consumato",
+  "posizione": "isolato",
+  "materia": "arenaria",
+  "lusso": 0.45
+ }
+]

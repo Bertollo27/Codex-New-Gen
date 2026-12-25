@@ -1,0 +1,112 @@
+[
+ {
+  "tipo": "bandiera_su_asta",
+  "sostegno": "asta_infissa_a_terra",
+  "orlo": "dritto",
+  "puntale": "punta_di_lancia",
+  "disegno": "croce",
+  "stato": "nuovo",
+  "vento": "brezza",
+  "stoffa": "lana",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "gonfalone",
+  "sostegno": "asta_su_piede",
+  "orlo": "a_code",
+  "puntale": "croce",
+  "disegno": "stemma",
+  "stato": "nuovo",
+  "vento": "calma",
+  "stoffa": "seta",
+  "lusso": 0.85
+ },
+ {
+  "tipo": "fiamma_a_coda_di_rondine",
+  "sostegno": "asta_al_muro",
+  "orlo": "dritto",
+  "puntale": "pomo",
+  "disegno": "bande",
+  "stato": "sbiadito",
+  "vento": "vento_forte",
+  "stoffa": "lino_dipinto",
+  "lusso": 0.45
+ },
+ {
+  "tipo": "drappo_alla_finestra",
+  "sostegno": "asta_al_muro",
+  "orlo": "frangiato",
+  "puntale": "nudo",
+  "disegno": "scaccato",
+  "stato": "nuovo",
+  "vento": "calma",
+  "stoffa": "lana",
+  "lusso": 0.6
+ },
+ {
+  "tipo": "bandierine_a_filo",
+  "sostegno": "pali_e_filo",
+  "orlo": "a_punte",
+  "puntale": "nudo",
+  "disegno": "partito",
+  "stato": "sbiadito",
+  "vento": "brezza",
+  "stoffa": "lino_dipinto",
+  "lusso": 0.2
+ },
+ {
+  "tipo": "festone_di_fronde",
+  "sostegno": "pali_e_filo",
+  "orlo": "dritto",
+  "puntale": "nudo",
+  "disegno": "tinta_unita",
+  "stato": "nuovo",
+  "vento": "calma",
+  "stoffa": "lana",
+  "lusso": 0.15
+ },
+ {
+  "tipo": "bandiera_su_asta",
+  "sostegno": "asta_al_muro",
+  "orlo": "a_code",
+  "puntale": "pomo",
+  "disegno": "partito",
+  "stato": "lacero",
+  "vento": "vento_forte",
+  "stoffa": "lana",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "gonfalone",
+  "sostegno": "asta_infissa_a_terra",
+  "orlo": "a_punte",
+  "puntale": "nudo",
+  "disegno": "bande",
+  "stato": "sbiadito",
+  "vento": "brezza",
+  "stoffa": "lino_dipinto",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "bandiera_su_asta",
+  "sostegno": "asta_su_piede",
+  "orlo": "frangiato",
+  "puntale": "croce",
+  "disegno": "stemma",
+  "stato": "nuovo",
+  "vento": "calma",
+  "stoffa": "seta",
+  "lusso": 0.9
+ },
+ {
+  "tipo": "fiamma_a_coda_di_rondine",
+  "sostegno": "asta_infissa_a_terra",
+  "orlo": "dritto",
+  "puntale": "punta_di_lancia",
+  "disegno": "tinta_unita",
+  "stato": "lacero",
+  "vento": "brezza",
+  "stoffa": "lana",
+  "lusso": 0.05
+ }
+]

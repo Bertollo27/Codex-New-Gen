@@ -1,0 +1,102 @@
+[
+ {
+  "forma": "stele_piatta",
+  "testa": "tonda",
+  "testimoni": "nessuno",
+  "segno": "croce",
+  "stato": "spezzato",
+  "luogo": "campo",
+  "materia": "calcare",
+  "lusso": 0.3
+ },
+ {
+  "forma": "pilastrino_squadrato",
+  "testa": "piana",
+  "testimoni": "sassi_alla_base",
+  "segno": "linea_sulla_testa",
+  "stato": "dritto",
+  "luogo": "campo",
+  "materia": "granito",
+  "lusso": 0.3
+ },
+ {
+  "forma": "sasso_grezzo",
+  "testa": "tonda",
+  "testimoni": "sassi_alla_base",
+  "segno": "croce",
+  "stato": "inclinato",
+  "luogo": "campo",
+  "materia": "arenaria",
+  "lusso": 0.1
+ },
+ {
+  "forma": "stele_piatta",
+  "testa": "a_capanna",
+  "testimoni": "nessuno",
+  "segno": "stemma",
+  "stato": "dritto",
+  "luogo": "bordo_strada",
+  "materia": "calcare",
+  "lusso": 0.6
+ },
+ {
+  "forma": "pilastrino_squadrato",
+  "testa": "a_punta",
+  "testimoni": "nessuno",
+  "segno": "lettere",
+  "stato": "affondato",
+  "luogo": "bordo_strada",
+  "materia": "arenaria",
+  "lusso": 0.35
+ },
+ {
+  "forma": "stele_piatta",
+  "testa": "piana",
+  "testimoni": "sassi_alla_base",
+  "segno": "lettere",
+  "stato": "inclinato",
+  "luogo": "campo",
+  "materia": "granito",
+  "lusso": 0.3
+ },
+ {
+  "forma": "sasso_grezzo",
+  "testa": "tonda",
+  "testimoni": "nessuno",
+  "segno": "nessuno",
+  "stato": "affondato",
+  "luogo": "bordo_strada",
+  "materia": "calcare",
+  "lusso": 0.05
+ },
+ {
+  "forma": "pilastrino_squadrato",
+  "testa": "tonda",
+  "testimoni": "nessuno",
+  "segno": "stemma",
+  "stato": "spezzato",
+  "luogo": "bordo_strada",
+  "materia": "calcare",
+  "lusso": 0.55
+ },
+ {
+  "forma": "stele_piatta",
+  "testa": "a_punta",
+  "testimoni": "sassi_alla_base",
+  "segno": "croce",
+  "stato": "dritto",
+  "luogo": "campo",
+  "materia": "arenaria",
+  "lusso": 0.25
+ },
+ {
+  "forma": "pilastrino_squadrato",
+  "testa": "a_capanna",
+  "testimoni": "nessuno",
+  "segno": "croce",
+  "stato": "inclinato",
+  "luogo": "bordo_strada",
+  "materia": "granito",
+  "lusso": 0.3
+ }
+]

@@ -380,5 +380,18 @@
   "carreggiata_terra": 0.55,
   "terra_scura": 0.8,
   "fonte": "foto di strade bianche e mulattiere inghiaiate: carreggiate compatte più scure della schiena, sassi di pietre diverse, terra che affiora a chiazze (stima)"
+ },
+ "cippo": {
+  "dal_generatore": true,
+  "togli": [
+   "pavimento",
+   "impronta",
+   "erba",
+   "Camera",
+   "Light",
+   "Cube"
+  ],
+  "quota_m": -0.02,
+  "nota": "interruttore: il cippo del bordo «pietra miliare o croce» viene da cippo_confine.py (catena) con luogo bordo_strada; spento resta la pietra semplice"
  }
 }

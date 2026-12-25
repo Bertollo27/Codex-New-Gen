@@ -1,0 +1,51 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "pietre_segnale",
+ "colori": {
+  "pie_corteccia": [
+   0.3,
+   0.24,
+   0.18
+  ],
+  "pie_legno_testa": [
+   0.62,
+   0.5,
+   0.36
+  ],
+  "pie_legno_grigio": [
+   0.52,
+   0.5,
+   0.46
+  ],
+  "pie_piombo": [
+   0.42,
+   0.43,
+   0.45
+  ],
+  "pie_lichene_arancio": [
+   0.78,
+   0.45,
+   0.16
+  ],
+  "pie_lichene_nero": [
+   0.16,
+   0.16,
+   0.14
+  ],
+  "pie_erba_viva": [
+   0.28,
+   0.4,
+   0.14
+  ],
+  "pie_terra": [
+   0.36,
+   0.29,
+   0.21
+  ],
+  "pie_ghiaia": [
+   0.55,
+   0.52,
+   0.47
+  ]
+ }
+}
