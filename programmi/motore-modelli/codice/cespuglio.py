@@ -197,6 +197,13 @@ def crea(R, s, racc, ox=0.0, oy=0.0, ground=True, rot_z=0.0, scala_dettaglio=1.0
                 tubi.append((np.array([P[i], (P[i] + q1) / 2 + [0, 0, Ll * 0.08], q1]), np.array([r[i] * 0.45, r[i] * 0.3, 0.0015])))
                 punte.append((q1, _norm(q1 - P[i])))
                 if struttura != "verghe": punte.append(((P[i] + q1) / 2, _norm(q1 - P[i] + lat * 0.5)))
+                if struttura != "verghe":       # rametti di 2° ordine lungo il getto: nocciolo e sambuco sono pieni di foglie fino in punta,
+                    dl = _norm(q1 - P[i])          # non solo all'attacco e in cima al getto (prima venivano spogli: ~1/10 delle carte del biancospino)
+                    for kk in range(max(2, int(Ll / 0.14))):
+                        v = (kk + 1) / (max(2, int(Ll / 0.14)) + 1); q = P[i] + (q1 - P[i]) * v
+                        sd = _norm(np.cross(dl, rng.normal(0, 1, 3))); tip = q + _norm(dl * 0.5 + sd * 0.8 + [0, 0, 0.15]) * Ll * rg.uniform(0.15, 0.35)
+                        tubi.append((np.array([q, tip]), np.array([max(r[i] * 0.2, 0.0015), 0.001])))
+                        punte.append((tip, _norm(tip - q))); punte.append(((q + tip) / 2, _norm(tip - q + dl * 0.5)))
             punte.append((P[-1], dv))
     elif struttura == "steli":       # ortica: steli dritti fitti, foglie opposte lungo lo stelo
         for k in range(int(rg.integers(*SP["steli"]) * FO["densita"])):
