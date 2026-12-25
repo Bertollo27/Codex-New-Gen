@@ -1,0 +1,345 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "tessuti_casa",
+ "nodo": "O221 foglio (flessibile, non si indossa)",
+ "nota": "Struttura minima dei tessuti della casa: un foglio di stoffa (griglia con le sue coordinate di stoffa) che cade sul suo sostegno con la simulazione di stoffa comune (codice/stoffa.py, regole/stoffa.json), oppure piegato, arrotolato o imbottito. Il sostegno (letto con pagliericcio, tavola, cassa, muro con bastone o pertica, pavimento) fa parte della scena. Telo, stato, orli, tessitura, disegno, dove, fibra e tinta vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/tessuti_casa.json). Trame, righe, orli, ricami e stemmi si disegnano sulla stoffa e seguono le pieghe.",
+ "misure": {
+  "lenzuolo": {
+   "campo": [
+    1.5,
+    2.2
+   ],
+   "moda": 1.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili (1,5-2,5, moda 2,0): larghezza del telo cucito da due teli; il modello resta sotto 2,2 sul letto"
+  },
+  "coperta": {
+   "campo": [
+    1.4,
+    2.1
+   ],
+   "moda": 1.7,
+   "unita": "m",
+   "fonte": "stima: coperta di lana più larga del letto, ricade ai lati"
+  },
+  "tovaglia": {
+   "campo": [
+    0.95,
+    1.5
+   ],
+   "moda": 1.15,
+   "unita": "m",
+   "fonte": "scheda delle variabili (0,7-1,5, moda 1,0): larghezza; la lunghezza segue il tavolo"
+  },
+  "caduta_tovaglia": {
+   "campo": [
+    0.18,
+    0.38
+   ],
+   "moda": 0.26,
+   "unita": "m",
+   "fonte": "canonico: la tovaglia copre il piano e scende ai lati (coerenza tovaglia_e_tavolo)"
+  },
+  "asciugamano": {
+   "campo": [
+    0.7,
+    1.3
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "stima: asciugamano o tovagliolo lungo (lunghezza)"
+  },
+  "largo_asciugamano": {
+   "campo": [
+    0.32,
+    0.5
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "stima"
+  },
+  "panno_largo": {
+   "campo": [
+    1.4,
+    2.4
+   ],
+   "moda": 1.8,
+   "unita": "m",
+   "fonte": "stima: panno dipinto da parete della sala"
+  },
+  "panno_alto": {
+   "campo": [
+    0.9,
+    1.5
+   ],
+   "moda": 1.2,
+   "unita": "m",
+   "fonte": "stima"
+  },
+  "arazzo_largo": {
+   "campo": [
+    1.8,
+    2.8
+   ],
+   "moda": 2.2,
+   "unita": "m",
+   "fonte": "misurato (Met): arazzi da parete; il modello resta sotto 2,8 m"
+  },
+  "arazzo_alto": {
+   "campo": [
+    1.4,
+    2.0
+   ],
+   "moda": 1.7,
+   "unita": "m",
+   "fonte": "misurato (Met), sotto 2 m per stare sotto la trave"
+  },
+  "cortina": {
+   "campo": [
+    1.1,
+    1.7
+   ],
+   "moda": 1.4,
+   "unita": "m",
+   "fonte": "stima: larghezza di un telo di cortina, arricciato sul bastone"
+  },
+  "cuscino": {
+   "campo": [
+    0.4,
+    0.6
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili (misurato: federe e cuscini del Met, lato 0,4-0,6 m)"
+  },
+  "stuoia_lunga": {
+   "campo": [
+    1.2,
+    2.0
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "stima: stuoia di giunchi intrecciati"
+  },
+  "stuoia_larga": {
+   "campo": [
+    0.7,
+    1.1
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "stima"
+  }
+ },
+ "struttura": {},
+ "segni": {
+  "consumato_agli_orli": {
+   "cursore": "usura",
+   "probabilita": 0.45,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "un tessuto si consuma dove sfrega o si piega: orli e spigoli (USU-X08)"
+  },
+  "macchie": {
+   "cursore": "usura",
+   "probabilita": 0.35,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "le macchie restano dove si mangia e si tocca (USU-X08)"
+  },
+  "rammendi": {
+   "cursore": "usura",
+   "probabilita": 0.3,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "i poveri rammendano e rattoppano con stoffa di altra tinta (USU-X08, USU-R03)"
+  },
+  "sbiadito": {
+   "cursore": "eta",
+   "probabilita": 0.4,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "sbiadisce la parte esposta alla luce, meno dentro le pieghe (USU-X08, USU-X02)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "telo",
+   "stato_d_uso",
+   "orli",
+   "tessitura",
+   "disegno",
+   "dove",
+   "fibra",
+   "tinta"
+  ],
+  "pronti": {
+   "telo": [
+    "telo.lenzuolo",
+    "telo.coperta",
+    "telo.tovaglia",
+    "telo.asciugamano_o_tovagliolo",
+    "telo.panno_dipinto_al_muro",
+    "telo.arazzo",
+    "telo.cortina",
+    "telo.cuscino",
+    "telo.stuoia_o_giunchi_a_terra"
+   ],
+   "stato_d_uso": [
+    "stato_d_uso.steso_in_uso",
+    "stato_d_uso.piegato",
+    "stato_d_uso.appeso_ad_asciugare"
+   ],
+   "orli": [
+    "orli.orlo_semplice",
+    "orli.frange",
+    "orli.balza_ricamata"
+   ],
+   "tessitura": [
+    "tessitura.tela",
+    "tessitura.saia",
+    "tessitura.occhio_di_pernice_o_damasco"
+   ],
+   "disegno": [
+    "disegno.tinta_unita",
+    "disegno.righe_colorate_ai_capi",
+    "disegno.dipinto_o_stampato",
+    "disegno.ricamato",
+    "disegno.stemma"
+   ],
+   "dove": [
+    "dove.letto",
+    "dove.tavola",
+    "dove.muro",
+    "dove.cassa",
+    "dove.pavimento"
+   ],
+   "fibra": [
+    "fibra.canapa",
+    "fibra.lino",
+    "fibra.lana",
+    "fibra.seta"
+   ],
+   "tinta": [
+    "tinta.naturale_grezzo",
+    "tinta.sbiancato",
+    "tinta.tinto"
+   ]
+  },
+  "nota_pronti": "tutti i valori sono costruiti; nella scheda «tessuto» qui si chiama «telo», «cimose_e_orli» «orli», «colore» «tinta» (i gruppi tessuto e colore sono già presi dal motore)"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/tessuti_casa.json",
+  "scheda": "tessuti_casa",
+  "gruppi": {
+   "telo": "forma_base.tessuto",
+   "stato_d_uso": "forma_base.stato_d_uso",
+   "orli": "struttura.cimose_e_orli",
+   "tessitura": "struttura.tessitura",
+   "disegno": "sopra_addosso.disegno",
+   "dove": "attorno.dove",
+   "fibra": "materiali_finitura_decoro.fibra",
+   "tinta": "materiali_finitura_decoro.colore"
+  },
+  "tutte": true,
+  "salta": [
+   "tessuto",
+   "cimose_e_orli",
+   "colore"
+  ],
+  "etichetta": [
+   [
+    "telo",
+    "stato_d_uso"
+   ],
+   [
+    "dove",
+    "fibra",
+    "tinta"
+   ],
+   [
+    "disegno",
+    "orli",
+    "tessitura"
+   ]
+  ],
+  "esclude_con": {
+   "telo.tovaglia": [
+    "dove=letto",
+    "dove=pavimento"
+   ],
+   "telo.lenzuolo": [
+    "dove=tavola",
+    "dove=pavimento",
+    "dove=muro",
+    "fibra=lana"
+   ],
+   "telo.coperta": [
+    "dove=tavola",
+    "fibra=seta"
+   ],
+   "telo.asciugamano_o_tovagliolo": [
+    "dove=letto",
+    "dove=pavimento",
+    "fibra=lana"
+   ],
+   "telo.panno_dipinto_al_muro": [
+    "dove=letto",
+    "dove=tavola",
+    "dove=pavimento",
+    "stato_d_uso=appeso_ad_asciugare",
+    "fibra=lana",
+    "fibra=seta"
+   ],
+   "telo.arazzo": [
+    "dove=letto",
+    "dove=tavola",
+    "dove=pavimento",
+    "stato_d_uso=appeso_ad_asciugare",
+    "fibra=canapa",
+    "fibra=lino"
+   ],
+   "telo.cortina": [
+    "dove=tavola",
+    "dove=pavimento",
+    "stato_d_uso=appeso_ad_asciugare"
+   ],
+   "telo.cuscino": [
+    "dove=tavola",
+    "dove=muro",
+    "stato_d_uso=piegato",
+    "stato_d_uso=appeso_ad_asciugare"
+   ],
+   "telo.stuoia_o_giunchi_a_terra": [
+    "dove=letto",
+    "dove=tavola",
+    "dove=cassa",
+    "orli=frange",
+    "orli=balza_ricamata",
+    "disegno=ricamato",
+    "disegno=stemma",
+    "disegno=dipinto_o_stampato"
+   ],
+   "stato_d_uso.piegato": [
+    "dove=muro"
+   ],
+   "stato_d_uso.appeso_ad_asciugare": [
+    "dove=tavola",
+    "dove=pavimento"
+   ],
+   "disegno.stemma": [
+    "fibra=canapa"
+   ]
+  },
+  "nota": "le quattro principali sono quelle della scheda; «tutte» porta nella catena anche orli, tessitura, fibra e tinta"
+ }
+}

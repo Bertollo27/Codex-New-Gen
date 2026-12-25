@@ -1,0 +1,102 @@
+[
+ {
+  "telo": "lenzuolo",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "orlo_semplice",
+  "tessitura": "tela",
+  "disegno": "tinta_unita",
+  "dove": "letto",
+  "fibra": "lino",
+  "tinta": "sbiancato"
+ },
+ {
+  "telo": "coperta",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "frange",
+  "tessitura": "saia",
+  "disegno": "righe_colorate_ai_capi",
+  "dove": "letto",
+  "fibra": "lana",
+  "tinta": "tinto"
+ },
+ {
+  "telo": "tovaglia",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "orlo_semplice",
+  "tessitura": "occhio_di_pernice_o_damasco",
+  "disegno": "righe_colorate_ai_capi",
+  "dove": "tavola",
+  "fibra": "lino",
+  "tinta": "sbiancato"
+ },
+ {
+  "telo": "asciugamano_o_tovagliolo",
+  "stato_d_uso": "appeso_ad_asciugare",
+  "orli": "orlo_semplice",
+  "tessitura": "tela",
+  "disegno": "tinta_unita",
+  "dove": "muro",
+  "fibra": "canapa",
+  "tinta": "naturale_grezzo"
+ },
+ {
+  "telo": "panno_dipinto_al_muro",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "orlo_semplice",
+  "tessitura": "tela",
+  "disegno": "dipinto_o_stampato",
+  "dove": "muro",
+  "fibra": "lino",
+  "tinta": "naturale_grezzo"
+ },
+ {
+  "telo": "cortina",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "balza_ricamata",
+  "tessitura": "saia",
+  "disegno": "tinta_unita",
+  "dove": "letto",
+  "fibra": "lana",
+  "tinta": "tinto"
+ },
+ {
+  "telo": "cuscino",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "balza_ricamata",
+  "tessitura": "occhio_di_pernice_o_damasco",
+  "disegno": "ricamato",
+  "dove": "cassa",
+  "fibra": "seta",
+  "tinta": "tinto"
+ },
+ {
+  "telo": "lenzuolo",
+  "stato_d_uso": "piegato",
+  "orli": "orlo_semplice",
+  "tessitura": "tela",
+  "disegno": "tinta_unita",
+  "dove": "cassa",
+  "fibra": "canapa",
+  "tinta": "naturale_grezzo"
+ },
+ {
+  "telo": "arazzo",
+  "stato_d_uso": "steso_in_uso",
+  "orli": "frange",
+  "tessitura": "saia",
+  "disegno": "stemma",
+  "dove": "muro",
+  "fibra": "lana",
+  "tinta": "tinto"
+ },
+ {
+  "telo": "stuoia_o_giunchi_a_terra",
+  "stato_d_uso": "piegato",
+  "orli": "orlo_semplice",
+  "tessitura": "tela",
+  "disegno": "tinta_unita",
+  "dove": "pavimento",
+  "fibra": "canapa",
+  "tinta": "naturale_grezzo"
+ }
+]
