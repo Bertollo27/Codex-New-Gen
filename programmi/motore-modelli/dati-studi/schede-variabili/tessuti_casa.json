@@ -1,0 +1,459 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "tessuti_casa",
+ "nodo": "O221 foglio (flessibile, non si indossa)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali); usura dei tessuti dal thread dell'usura",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso contadino-artigiano, abitato, casa",
+ "fonti_generali": [
+  "C. Dyer, arredi delle case contadine: lenzuola di lino o di canapa, coperte da 1 a 4 scellini, panni dipinti nella sala da 2 a 5 scellini (scritto)",
+  "Met: tovaglie, copritavola, cuscini, cortine e balze da letto (O1223-mobili, misurato, solo ricchi)",
+  "tovaglie «di Perugia» a righe blu (canonico)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tessuto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lenzuolo",
+      "frequenza": 0.2,
+      "fonte": "scritto"
+     },
+     {
+      "id": "coperta",
+      "frequenza": 0.18,
+      "fonte": "scritto"
+     },
+     {
+      "id": "tovaglia",
+      "frequenza": 0.14,
+      "fonte": "scritto"
+     },
+     {
+      "id": "asciugamano_o_tovagliolo",
+      "frequenza": 0.1,
+      "fonte": "scritto"
+     },
+     {
+      "id": "panno_dipinto_al_muro",
+      "frequenza": 0.08,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "contadino": 0.5,
+        "borghese": 2,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "arazzo",
+      "frequenza": 0.02,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "artigiano": 0.1,
+        "nobile": 8,
+        "re": 10
+       }
+      }
+     },
+     {
+      "id": "cortina",
+      "frequenza": 0.1,
+      "fonte": "scritto"
+     },
+     {
+      "id": "cuscino",
+      "frequenza": 0.1,
+      "fonte": "misurato"
+     },
+     {
+      "id": "stuoia_o_giunchi_a_terra",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato_d_uso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "steso_in_uso",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "piegato",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "appeso_ad_asciugare",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "tovaglia",
+    "unita": "m",
+    "fonte": "misurato: Met, copritavola di seta 1,47 × 0,89 m (1400), capo di tovaglia larga 0,71 m; resto stima",
+    "per_valore": {
+     "tovaglia": {
+      "campo": [
+       0.7,
+       1.5
+      ],
+      "moda": 1.0,
+      "nota": "larghezza; la lunghezza segue il tavolo e scende ai lati"
+     },
+     "copritavola": {
+      "campo": [
+       0.89,
+       1.47
+      ],
+      "moda": 1.2
+     }
+    }
+   },
+   {
+    "id": "lenzuolo",
+    "campo": [
+     1.5,
+     2.5
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "stima: telo cucito da due teli di telaio larghi 0,7-1 m"
+   },
+   {
+    "id": "cuscino",
+    "campo": [
+     0.4,
+     0.6
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "misurato: federe e cuscini del Met (lato 0,4-0,6 m)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cimose_e_orli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "orlo_semplice",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frange",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "balza_ricamata",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "tessitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tela",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "saia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "occhio_di_pernice_o_damasco",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 3,
+        "misero": 0,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "disegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tinta_unita",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "righe_colorate_ai_capi",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "tovaglie di Perugia"
+     },
+     {
+      "id": "dipinto_o_stampato",
+      "frequenza": 0.12,
+      "fonte": "scritto"
+     },
+     {
+      "id": "ricamato",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 6,
+        "misero": 0.17,
+        "re": 6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "dove",
+    "principale": true,
+    "valori": [
+     {
+      "id": "letto",
+      "frequenza": 0.35,
+      "fonte": "scritto"
+     },
+     {
+      "id": "tavola",
+      "frequenza": 0.25,
+      "fonte": "scritto"
+     },
+     {
+      "id": "muro",
+      "frequenza": 0.12,
+      "fonte": "scritto"
+     },
+     {
+      "id": "cassa",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pavimento",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "fibra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "canapa",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "contadino": 1.5,
+        "borghese": 0.5,
+        "misero": 1.5,
+        "re": 0.25
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "lino",
+      "frequenza": 0.35,
+      "fonte": "scritto"
+     },
+     {
+      "id": "lana",
+      "frequenza": 0.3,
+      "fonte": "scritto"
+     },
+     {
+      "id": "seta",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "artigiano": 0.1,
+        "nobile": 8,
+        "re": 8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "colore",
+    "principale": false,
+    "valori": [
+     {
+      "id": "naturale_grezzo",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sbiancato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tinto",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tessuto",
+  "forma_base.stato_d_uso",
+  "sopra_addosso.disegno",
+  "attorno.dove"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "camera",
+   "attorno_tavola_pasto",
+   "sala_di_rappresentanza",
+   "cucina",
+   "bottega",
+   "chiesa"
+  ],
+  "esclusi": [
+   "stalla"
+  ],
+  "per_tipo": {
+   "stuoia_o_giunchi_a_terra": {
+    "ammessi": [
+     "camera",
+     "sala_di_rappresentanza",
+     "chiesa",
+     "cucina"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "corredo",
+   "parti": [
+    "lenzuola",
+    "federe",
+    "coperta"
+   ],
+   "regola": "stessa fibra e stesso orlo nel corredo dello stesso letto",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tovaglia_e_tavolo",
+   "parti": [
+    "tovaglia",
+    "tavolo"
+   ],
+   "regola": "la tovaglia copre tutto il piano e scende ai lati; mezza tovaglia solo da patrizio in giù",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [
+  "pieghe e cadute dal thread dei tessuti; consumo e macchie dal thread dell'usura"
+ ]
+}

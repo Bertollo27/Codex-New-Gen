@@ -940,7 +940,122 @@
    0.72,
    0.55,
    0.22
+  ],
+  "lino_sbiancato": [
+   0.9,
+   0.88,
+   0.82
+  ],
+  "canapa_sbiancata": [
+   0.8,
+   0.77,
+   0.69
+  ],
+  "lana_chiara": [
+   0.84,
+   0.81,
+   0.72
+  ],
+  "seta_avorio": [
+   0.88,
+   0.82,
+   0.66
+  ],
+  "guado_sbiadito": [
+   0.36,
+   0.45,
+   0.56
+  ],
+  "guado": [
+   0.16,
+   0.25,
+   0.48
+  ],
+  "robbia": [
+   0.62,
+   0.24,
+   0.16
+  ],
+  "grana_scarlatta": [
+   0.58,
+   0.06,
+   0.08
+  ],
+  "bruno_noce": [
+   0.38,
+   0.27,
+   0.18
+  ],
+  "verde_erba": [
+   0.36,
+   0.45,
+   0.24
+  ],
+  "verde_scuro": [
+   0.12,
+   0.29,
+   0.17
+  ],
+  "morello": [
+   0.32,
+   0.11,
+   0.26
+  ],
+  "giallo_reseda": [
+   0.78,
+   0.66,
+   0.26
+  ],
+  "nero_galla": [
+   0.1,
+   0.09,
+   0.09
+  ],
+  "oro_filato": [
+   0.8,
+   0.62,
+   0.22
+  ],
+  "argento_filato": [
+   0.8,
+   0.8,
+   0.78
+  ],
+  "giunco_fresco": [
+   0.66,
+   0.62,
+   0.36
+  ],
+  "giunco_secco": [
+   0.7,
+   0.58,
+   0.36
+  ],
+  "giunco_scuro": [
+   0.44,
+   0.36,
+   0.22
+  ],
+  "vino_macchia": [
+   0.42,
+   0.16,
+   0.18
+  ],
+  "unto": [
+   0.62,
+   0.55,
+   0.4
+  ],
+  "ticchio_pagliericcio": [
+   0.66,
+   0.6,
+   0.48
+  ],
+  "blu_perugia": [
+   0.14,
+   0.22,
+   0.46
   ]
  },
- "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi · bancarella: canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02) · forgia: forgia (25/12): carbone di legna nero opaco con facce lucide di frattura (canonico); colori del ferro scaldato: giallo-arancio a 900-1000 °C (tabelle dei colori di tempra e di calore, scritto); legno carbonizzato all'ugello (Ingenium 1969.1093.001); acqua della tinozza scura con velo di cenere; da misurare · lume: lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare · secchio: secchio (25/12): colori a occhio, canonici (latte, lisciva di cenere, pece); tannino_ferro = macchia nero-bluastra che il ferro bagnato lascia sulla quercia (reazione tannino-ferro, scritto); da misurare; pittura_ocra = seconda tinta dei secchi del fuoco dipinti (stemmi a due colori, canonico)"
+ "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi · bancarella: canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02) · forgia: forgia (25/12): carbone di legna nero opaco con facce lucide di frattura (canonico); colori del ferro scaldato: giallo-arancio a 900-1000 °C (tabelle dei colori di tempra e di calore, scritto); legno carbonizzato all'ugello (Ingenium 1969.1093.001); acqua della tinozza scura con velo di cenere; da misurare · lume: lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare · secchio: secchio (25/12): colori a occhio, canonici (latte, lisciva di cenere, pece); tannino_ferro = macchia nero-bluastra che il ferro bagnato lascia sulla quercia (reazione tannino-ferro, scritto); da misurare; pittura_ocra = seconda tinta dei secchi del fuoco dipinti (stemmi a due colori, canonico) · tessuti_casa: tessuti della casa: fibre (canapa, lino, lana, seta) naturali e sbiancate, tinte medievali canoniche (guado, robbia, grana, reseda, galla), giunchi della stuoia; colori indicativi, non misurati"
 }

@@ -1,0 +1,13 @@
+{
+ "formato": "regole-stoffa/1",
+ "nota": "Parametri della caduta della stoffa (codice/stoffa.py, fisica della stoffa di Blender). Fonte: studio dei tessuti del 22/12 (/mnt/project-files/metodi/tessuti.md): più rigida la stoffa, più largo il passo delle pieghe; la stoffa vera si assesta in 0,1-0,4 s, quindi smorzamento alto; la tovaglia simulata su tavolo tondo è piaciuta a Nico («tovaglia ottima»), le gonne erano «un pizzico rigide» (flessione più bassa per le stoffe leggere). Massa per punto della griglia a passo 1,5-2 cm; numeri tarati a occhio sulle foto delle prove, non misurati.",
+ "materiali": {
+  "seta":        {"massa": 0.06, "tensione": 10, "taglio": 3,  "flessione": 0.01, "aria": 2.0, "smorza": 10, "attrito": 4,  "spessore": 0.0008, "fonte": "stoffa leggera: pieghe fitte e sottili"},
+  "lino":        {"massa": 0.12, "tensione": 18, "taglio": 6,  "flessione": 0.05, "aria": 1.5, "smorza": 10, "attrito": 8,  "spessore": 0.0012, "fonte": "tovaglia della prova del 22/12, un po' meno rigida"},
+  "canapa":      {"massa": 0.16, "tensione": 25, "taglio": 8,  "flessione": 0.12, "aria": 1.2, "smorza": 10, "attrito": 10, "spessore": 0.0016, "fonte": "tela grossa: pieghe più larghe e spigolose del lino"},
+  "lana":        {"massa": 0.22, "tensione": 20, "taglio": 6,  "flessione": 0.35, "aria": 1.0, "smorza": 12, "attrito": 14, "spessore": 0.004,  "fonte": "coperta di lana grossa: pesante, pieghe larghe e tonde"},
+  "lana_fine":   {"massa": 0.14, "tensione": 18, "taglio": 6,  "flessione": 0.12, "aria": 1.2, "smorza": 10, "attrito": 10, "spessore": 0.002,  "fonte": "panno e saia di lana per cortine e arazzi"},
+  "tela_sacco":  {"massa": 0.18, "tensione": 30, "taglio": 10, "flessione": 0.18, "aria": 1.0, "smorza": 12, "attrito": 12, "spessore": 0.0025, "fonte": "tela da sacco di canapa o juta"},
+  "stuoia":      {"massa": 0.3,  "tensione": 40, "taglio": 20, "flessione": 2.5,  "aria": 1.0, "smorza": 15, "attrito": 20, "spessore": 0.008,  "fonte": "stuoia di giunchi intrecciati: quasi rigida, fa solo onde larghe"}
+ }
+}
