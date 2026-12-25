@@ -1,0 +1,133 @@
+[
+ {
+  "tipo": "covone_in_piedi_da_solo",
+  "coltura": "grano_o_segale",
+  "cappello": "niente",
+  "colore": "dorato_appena_legato",
+  "segni": [
+   "spighe_beccate"
+  ],
+  "suolo": "stoppie",
+  "legno": "castagno",
+  "finitura": "con_corteccia",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "bica_di_covoni",
+  "coltura": "grano_o_segale",
+  "cappello": "covoni_rovesciati_sopra",
+  "colore": "dorato_appena_legato",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "stoppie",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "bica_di_covoni",
+  "coltura": "orzo",
+  "cappello": "niente",
+  "colore": "sbiadito",
+  "segni": [
+   "covone_caduto"
+  ],
+  "suolo": "stoppie",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "covoni_coricati_in_fila",
+  "coltura": "avena",
+  "cappello": "niente",
+  "colore": "dorato_appena_legato",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "stoppie",
+  "legno": "abete",
+  "finitura": "con_corteccia",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "pagliaio_conico",
+  "coltura": "grano_o_segale",
+  "cappello": "ciuffo_legato_al_palo",
+  "colore": "sbiadito",
+  "segni": [
+   "fetta_tagliata"
+  ],
+  "suolo": "aia_di_terra",
+  "legno": "abete",
+  "finitura": "con_corteccia",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "covone_in_piedi_da_solo",
+  "coltura": "orzo",
+  "cappello": "niente",
+  "colore": "grigio_bagnato",
+  "segni": [
+   "germogli_al_piede"
+  ],
+  "suolo": "prato",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "bica_di_covoni",
+  "coltura": "avena",
+  "cappello": "covoni_rovesciati_sopra",
+  "colore": "grigio_bagnato",
+  "segni": [
+   "germogli_al_piede",
+   "spighe_beccate"
+  ],
+  "suolo": "stoppie",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "pagliaio_conico",
+  "coltura": "orzo",
+  "cappello": "niente",
+  "colore": "grigio_bagnato",
+  "segni": [
+   "germogli_al_piede"
+  ],
+  "suolo": "prato",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "covoni_coricati_in_fila",
+  "coltura": "grano_o_segale",
+  "cappello": "niente",
+  "colore": "sbiadito",
+  "segni": [
+   "spighe_beccate"
+  ],
+  "suolo": "stoppie",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "pagliaio_conico",
+  "coltura": "avena",
+  "cappello": "ciuffo_legato_al_palo",
+  "colore": "dorato_appena_legato",
+  "segni": [
+   "niente"
+  ],
+  "suolo": "aia_di_terra",
+  "legno": "castagno",
+  "finitura": "con_corteccia",
+  "stato": "nuovo"
+ }
+]

@@ -46,7 +46,7 @@ def fango_impronte(C, xa, xb, ya, yb):
     che sfuma nel suolo con macchie staccate (non una chiazza scura a bordo netto)."""
     L, rr = C.L, C.rr
     if "fango_zoccoli" not in L.mat:
-        t = G.t_fango(C.n(), 0.6); t["col"] = t["col"] * np.array([1.12, 1.05, 0.95]); t["ruvido"] = 0.5; L.materiale("fango_zoccoli", t)
+        t = G.t_fango(C.n(), 0.6); t["col"] = t["col"] * np.array([1.38, 1.22, 1.0]); t["ruvido"] = 0.64; L.materiale("fango_zoccoli", t)   # bruno: lucido basso, se no riflette il cielo grigio e si legge come buco
         t = G.t_fango(C.n(), 0.8); t["col"] = t["col"] * np.array([1.25, 1.18, 1.08]); t["ruvido"] = 0.68; L.materiale("terra_umida", t)
         g = rumore(128, 128, 10, 10, C.n())
         L.materiale("pozzetta", dict(col=lin(np.array([0.3, 0.22, 0.12])) * (1 + 0.1 * g)[..., None], alt=np.zeros((128, 128)), tile=(0.5, 0.5), ruvido=0.04, forza=0.1))

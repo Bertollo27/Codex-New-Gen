@@ -1,0 +1,31 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "attrezzi da tiro dei campi: aratro a chiodo, aratro a ruote col versoio, erpice a telaio, erpice di rami, giogo",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=aratro), costruttore in codice/annesso_aratro.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/aratro.json. Numeri del motore senza studio (denti dell'erpice ogni 20 cm, stegole alte 0,95-1 m, ruote del carrello 0,26-0,34 m di raggio) = misura d'uso da aratri ed erpici conservati. Per le scene: annesso.costruisci('aratro', …).",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "aratro",
+  "tutte": true,
+  "file": "schede-variabili/aratro.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "vomere": "struttura.vomere",
+   "giogo": "struttura.giogo",
+   "segni": "sopra_addosso.segni",
+   "posa": "attorno.posa",
+   "suolo": "attorno.suolo",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}

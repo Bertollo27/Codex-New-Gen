@@ -1,0 +1,133 @@
+[
+ {
+  "tipo": "aratro_a_chiodo",
+  "giogo": "giogo_da_collo",
+  "segni": [
+   "terra_attaccata",
+   "stegola_rotta_legata"
+  ],
+  "posa": "nel_solco",
+  "suolo": "arato",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "stagionato",
+  "vomere": "ferro_arrugginito"
+ },
+ {
+  "tipo": "aratro_a_chiodo",
+  "giogo": "giogo_da_testa",
+  "segni": [
+   "erba_cresciuta_attorno"
+  ],
+  "posa": "lasciato_a_terra",
+  "suolo": "erba",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "logoro",
+  "vomere": "punta_di_legno_indurita"
+ },
+ {
+  "tipo": "aratro_a_chiodo",
+  "giogo": "niente",
+  "segni": [
+   "terra_attaccata"
+  ],
+  "posa": "appoggiato_al_muro",
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "finitura": "con_corteccia",
+  "stato": "stagionato",
+  "vomere": "ferro_arrugginito"
+ },
+ {
+  "tipo": "aratro_a_ruote_con_versoio",
+  "giogo": "giogo_da_collo",
+  "segni": [
+   "terra_attaccata"
+  ],
+  "posa": "nel_solco",
+  "suolo": "stoppie",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "nuovo",
+  "vomere": "ferro_nuovo"
+ },
+ {
+  "tipo": "aratro_a_ruote_con_versoio",
+  "giogo": "giogo_da_testa",
+  "segni": [
+   "stegola_rotta_legata",
+   "erba_cresciuta_attorno"
+  ],
+  "posa": "lasciato_a_terra",
+  "suolo": "stoppie",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "logoro",
+  "vomere": "ferro_arrugginito"
+ },
+ {
+  "tipo": "erpice_a_telaio",
+  "giogo": "niente",
+  "segni": [
+   "denti_mancanti"
+  ],
+  "posa": "nel_solco",
+  "suolo": "arato",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato",
+  "vomere": "ferro_nuovo"
+ },
+ {
+  "tipo": "erpice_a_telaio",
+  "giogo": "giogo_da_collo",
+  "segni": [
+   "terra_attaccata",
+   "denti_mancanti"
+  ],
+  "posa": "lasciato_a_terra",
+  "suolo": "terra_battuta",
+  "legno": "castagno",
+  "finitura": "con_corteccia",
+  "stato": "stagionato",
+  "vomere": "ferro_arrugginito"
+ },
+ {
+  "tipo": "erpice_a_telaio",
+  "giogo": "niente",
+  "segni": [
+   "erba_cresciuta_attorno"
+  ],
+  "posa": "appoggiato_al_muro",
+  "suolo": "erba",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "logoro",
+  "vomere": "punta_di_legno_indurita"
+ },
+ {
+  "tipo": "erpice_di_rami",
+  "giogo": "niente",
+  "segni": [
+   "terra_attaccata"
+  ],
+  "posa": "nel_solco",
+  "suolo": "arato",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "erpice_di_rami",
+  "giogo": "niente",
+  "segni": [
+   "niente"
+  ],
+  "posa": "lasciato_a_terra",
+  "suolo": "erba",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ }
+]

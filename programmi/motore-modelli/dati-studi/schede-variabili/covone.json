@@ -1,0 +1,320 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "covone",
+ "nodo": "E21 (raccolto nel campo e nell'aia) · covoni, biche di covoni, pagliai",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da iconografia (calendari dei mesi di agosto, Très Riches Heures, Bruegel per le biche) e da campi mietuti a mano nei musei all'aperto; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, campagna, estate",
+ "fonti_generali": [
+  "covone di paglia lunga legato a un terzo dall'alto con un legaccio di steli ritorti, le spighe in cima e il piede tagliato (canonico)",
+  "bica: 6-12 covoni in piedi appoggiati a coppie con le spighe in alto, a volte coperti da due covoni rovesciati contro la pioggia (canonico)",
+  "pagliaio conico attorno a un palo, col ciuffo legato in cima; il fieno o la paglia si tagliano a fette verticali dal lato (canonico)",
+  "casi reali: covoni lasciati sotto la pioggia che ingrigiscono e germogliano al piede, biche con un covone caduto, spighe beccate dagli uccelli coi chicchi a terra (stima)"
+ ],
+ "pezzo_motore": "covone (codice/annesso.py + annesso_covone.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "covone_in_piedi_da_solo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bica_di_covoni",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "covoni_coricati_in_fila",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pagliaio_conico",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "covone_alto",
+    "campo": [
+     0.8,
+     1.3
+    ],
+    "moda": 1.05,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "paglia lunga delle varietà antiche"
+   },
+   {
+    "id": "pagliaio_alto",
+    "campo": [
+     2.6,
+     4.6
+    ],
+    "moda": 3.4,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "coltura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "grano_o_segale",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "orzo",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "avena",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cappello",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "covoni_rovesciati_sopra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ciuffo_legato_al_palo",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "i covoni rovesciati sulla bica, il ciuffo sul palo del pagliaio"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "colore",
+    "principale": false,
+    "valori": [
+     {
+      "id": "dorato_appena_legato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sbiadito",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigio_bagnato",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.2,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "spighe_beccate",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     },
+     {
+      "id": "covone_caduto",
+      "frequenza": 0.17,
+      "fonte": "stima"
+     },
+     {
+      "id": "germogli_al_piede",
+      "frequenza": 0.13,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "fetta_tagliata",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "stoppie",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aia_di_terra",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "prato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "il palo del pagliaio"
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.coltura",
+  "sopra_addosso.colore"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "campo mietuto",
+   "aia",
+   "prato vicino alla stalla"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "piazza",
+   "strada"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "cappello_per_tipo",
+   "parti": [
+    "tipo",
+    "cappello"
+   ],
+   "regola": "i covoni rovesciati solo sulla bica; il ciuffo legato solo sul pagliaio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fetta_pagliaio",
+   "parti": [
+    "tipo",
+    "segni"
+   ],
+   "regola": "la fetta tagliata solo sul pagliaio; il covone caduto solo sulla bica",
+   "fonte": "canonico"
+  },
+  {
+   "id": "aia_pagliaio",
+   "parti": [
+    "tipo",
+    "suolo"
+   ],
+   "regola": "i covoni coricati e le biche stanno sulle stoppie; il pagliaio nell'aia o sul prato",
+   "fonte": "canonico"
+  }
+ ]
+}
