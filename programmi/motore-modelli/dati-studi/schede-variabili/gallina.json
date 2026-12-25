@@ -1,0 +1,344 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "gallina",
+ "nodo": "C114 uccello · pollo domestico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): taglia stimata (polli medievali piccoli come il bankiva e le razze nane), piumaggi e creste canonici (Tacuinum sanitatis, miniature), proporzioni stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "studio britannico e sudafricano sulla crescita dei polli dall'età romana (Archaeology, 2019)",
+  "Tacuinum sanitatis (XIV sec.): galline, galli, capponi",
+  "William Fitzstephen (XII sec.): combattimenti di galli"
+ ],
+ "pezzo_motore": "animale.py (specie gallina)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rustica_comune",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     },
+     {
+      "id": "piccola_nana",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "alta_da_combattimento",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "gallina",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "gallo",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "cappone",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "adulto"
+      },
+      "nota": "capponi per le feste e i censi"
+     },
+     {
+      "id": "pollastra",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      }
+     },
+     {
+      "id": "pulcino",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "pulcino"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 3.0,
+        "inverno": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     0.24,
+     0.32
+    ],
+    "moda": 0.28,
+    "unita": "m",
+    "fonte": "stima: stima: i polli medievali erano piccoli, vicini al gallo bankiva (Gallus gallus: gallo 1-1,5 kg, gallina 0,5-1 kg) e alle razze nane di oggi; la taglia dei polli è cresciuta piano dall'età romana fino a metà Novecento (studio britannico e sudafricano, Archaeology, marzo-aprile 2019). Altezza al dorso stimata da galline rustiche nane e bankiva"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "piumaggio",
+    "principale": true,
+    "valori": [
+     {
+      "id": "selvatico",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "nota": "il disegno del bankiva"
+     },
+     {
+      "id": "rosso",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bianco",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fulvo",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cuculo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "barrato grigio"
+     },
+     {
+      "id": "screziato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cresta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "semplice",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_rosa",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     },
+     {
+      "id": "a_pisello",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "zampe",
+    "principale": false,
+    "valori": [
+     {
+      "id": "gialle",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bianche",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.26,
+      "fonte": "canonico"
+     },
+     {
+      "id": "becca",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "razzola e becca a terra"
+     },
+     {
+      "id": "allerta",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accovacciata",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canta",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "solo_se": {
+       "sesso_ruolo": [
+        "gallo"
+       ]
+      }
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "pollaio",
+   "strada",
+   "aia",
+   "orto",
+   "mercato",
+   "stalla"
+  ],
+  "esclusi": [
+   "chiesa",
+   "camera"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "cresta_e_bargigli",
+   "parti": [
+    "cresta",
+    "bargigli"
+   ],
+   "regola": "grandi nel gallo, medi nella gallina, piccoli nel cappone e nella pollastra",
+   "fonte": "canonico"
+  }
+ ],
+ "legami_di_ricetta": [
+  "8-15 galline e un gallo per cortile",
+  "pulcini sempre vicino a una gallina"
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "pecora",
+ "nodo": "C1121 quadrupede · pecora domestica",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezze misurate da ossa medievali, il resto canonico (calendari: tosatura a giugno, mungitura delle pecore, greggi col pastore) e stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "EAA 143 Animal Husbandry",
+  "calendari dei mesi (tosatura in giugno)",
+  "pecore rustiche sopravvissute: Soay, Manx Loaghtan, Hebridean, Jacob"
+ ],
+ "pezzo_motore": "animale.py (specie pecora)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rustica_a_coda_lunga",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "di_montagna_cornuta",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3.0,
+        "freddo_umido": 1.5
+       }
+      }
+     },
+     {
+      "id": "da_lana_di_pianura",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 2.0,
+        "centro_europea": 1.3
+       },
+       "V-EPO": {
+        "alto_medioevo": 0.4,
+        "primo_rinascimento": 1.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pecora",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "montone",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "castrato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "agnello",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.5,
+        "inverno": 0.4
+       }
+      }
+     },
+     {
+      "id": "pecora_vecchia",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "vecchio"
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     0.52,
+     0.68
+    ],
+    "moda": 0.6,
+    "unita": "m",
+    "fonte": "misurato: EAA 143"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "vello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lungo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.5,
+        "inverno": 2.0,
+        "estate": 0.3,
+        "autunno": 0.8
+       }
+      }
+     },
+     {
+      "id": "medio",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tosato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 2.8,
+        "inverno": 0.0,
+        "primavera": 0.5,
+        "autunno": 0.4
+       }
+      }
+     },
+     {
+      "id": "ricresciuto",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 2.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "corna",
+    "principale": true,
+    "valori": [
+     {
+      "id": "assenti",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 0.8
+       }
+      }
+     },
+     {
+      "id": "corte",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spirale",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "soprattutto i montoni"
+     }
+    ]
+   },
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bianco",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bianco_faccia_nera",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bruno",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigio",
+      "frequenza": 0.09,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": false,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.5
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "finimenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.86,
+      "fonte": "canonico"
+     },
+     {
+      "id": "collare_e_campanaccio",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "nota": "la pecora guida del gregge"
+     }
+    ]
+   },
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.3,
+        "restaurato": 2.0
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 2.5,
+        "restaurato": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pascolo",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_piedi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "ovile",
+   "stalla",
+   "all_aperto",
+   "pascolo",
+   "mercato",
+   "strada"
+  ],
+  "esclusi": [
+   "camera",
+   "sala",
+   "chiesa",
+   "cucina",
+   "bottega"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "vello_e_stagione",
+   "parti": [
+    "vello",
+    "V-STG"
+   ],
+   "regola": "tosato solo da giugno; in inverno vello lungo o medio",
+   "fonte": "calendari dei mesi"
+  },
+  {
+   "id": "corna_gemelle",
+   "parti": [
+    "corno_s",
+    "corno_d"
+   ],
+   "regola": "stessa forma e lunghezza",
+   "fonte": "stima"
+  }
+ ],
+ "legami_di_ricetta": [
+  "gregge di 10-40 con agnelli in primavera",
+  "un montone ogni 30-40 pecore",
+  "pecora guida col campanaccio"
+ ]
+}

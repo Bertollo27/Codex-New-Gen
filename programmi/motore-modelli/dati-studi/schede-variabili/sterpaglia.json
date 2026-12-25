@@ -1,0 +1,230 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "sterpaglia",
+ "nodo": "E1 (vegetale spontaneo, macchia)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread alberi e cespugli, 25/12): canonico; le singole piante vengono dalle schede cespuglio e manto_erboso",
+ "caso_medio": "bordo del villaggio, basso medioevo, regione centro_europea, clima temperato, abitato, estate",
+ "fonti_generali": [
+  "roveti di margine: canne arcuate che radicano in punta e fanno la macchia; d'inverno canne rosso-viola con foglie secche rimaste (Rubus fruticosus, flore e foto di campo)",
+  "incolti e macerie: ortiche, sambuco, bardana e cardi sui terreni ricchi di azoto vicino alle case e ai ruderi (flora nitrofila, canonico)",
+  "steli secchi di cardi e molène in piedi d'inverno (canonico)",
+  "vitalba (Clematis vitalba) sopra le siepi, coi ciuffi piumosi dei semi d'autunno e d'inverno"
+ ],
+ "pezzo_motore": "libreria-regole/codice/sterpaglia.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "roveto_fitto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "margine_incolto",
+      "frequenza": 0.25,
+      "fonte": "canonico: rovi, ortiche, sambuco, cardi"
+     },
+     {
+      "id": "felceto",
+      "frequenza": 0.15,
+      "fonte": "canonico: felce aquilina al bordo del bosco"
+     },
+     {
+      "id": "sterpaglia_secca",
+      "frequenza": 0.15,
+      "fonte": "canonico: erbe secche e canne morte"
+     },
+     {
+      "id": "rovi_sulle_macerie",
+      "frequenza": 0.15,
+      "fonte": "canonico: rudere o mucchio di sassi invaso"
+     }
+    ]
+   },
+   {
+    "id": "stagione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "primavera",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "estate",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "autunno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "inverno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto",
+    "campo": [
+     0.6,
+     2.2
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "canonico: roveti 1-2 m, felci 0,8-1,5 m"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "estensione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "chiazza",
+      "frequenza": 0.3,
+      "fonte": "misura d'uso: 2-3 m"
+     },
+     {
+      "id": "macchia",
+      "frequenza": 0.4,
+      "fonte": "misura d'uso: 3-5 m"
+     },
+     {
+      "id": "fascia_lunga",
+      "frequenza": 0.3,
+      "fonte": "misura d'uso: 7-9 m lungo un bordo"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "nota": "insieme: ogni valore esce da solo col suo peso",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canne_secche",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vitalba",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cardi_secchi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sassi_e_macerie",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bordo_campo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "piede_dei_muri",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lungo_il_fosso",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rudere",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.stagione",
+  "struttura.estensione",
+  "attorno.posto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "al bordo dei campi",
+   "ai piedi dei muri e delle palizzate",
+   "lungo i fossi",
+   "sui ruderi e i mucchi di sassi"
+  ],
+  "esclusi": [
+   "in piazza",
+   "nell'aia battuta",
+   "in mezzo alla strada"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "macerie",
+   "parti": [
+    "rovi_sulle_macerie",
+    "segni"
+   ],
+   "regola": "i rovi sulle macerie hanno sempre sassi e macerie",
+   "fonte": "canonico"
+  },
+  {
+   "id": "rudere",
+   "parti": [
+    "rudere",
+    "segni"
+   ],
+   "regola": "al rudere ci sono sassi e conci caduti",
+   "fonte": "canonico"
+  },
+  {
+   "id": "vitalba_sui_rovi",
+   "parti": [
+    "vitalba",
+    "felceto"
+   ],
+   "regola": "la vitalba ha bisogno di arbusti su cui salire: non nel felceto",
+   "fonte": "canonico"
+  },
+  {
+   "id": "secco",
+   "parti": [
+    "sterpaglia_secca",
+    "stagione"
+   ],
+   "regola": "la sterpaglia secca d'estate inoltrata, d'autunno o d'inverno",
+   "fonte": "canonico"
+  }
+ ]
+}

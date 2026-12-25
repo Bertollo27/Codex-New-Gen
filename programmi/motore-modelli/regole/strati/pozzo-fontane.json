@@ -1,0 +1,12 @@
+[
+ {"tipo": "fontanella_a_calice", "accessori": ["mestolo"], "addosso": ["muschio_e_bagnato"], "attorno": "piazzetta", "materia": "conci_squadrati", "decoro": "nessuno", "lusso": 0.55},
+ {"tipo": "fontanella_a_calice", "accessori": ["gradino_attorno"], "addosso": ["niente"], "attorno": "selciato", "materia": "conci_squadrati", "decoro": "stemma", "lusso": 0.7},
+ {"tipo": "fontana_a_vasca_con_cannella", "accessori": ["abbeveratoio_di_pietra"], "addosso": ["muschio_e_bagnato"], "attorno": "fango", "materia": "pietra_locale", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "fontana_a_vasca_con_cannella", "accessori": ["lavatoio", "mestolo"], "addosso": ["neve_o_ghiaccio"], "attorno": "selciato", "materia": "conci_squadrati", "decoro": "segno_o_data", "lusso": 0.4},
+ {"tipo": "fontana_a_vasca_con_cannella", "accessori": ["abbeveratoio_di_pietra", "gradino_attorno"], "addosso": ["felci_e_capelvenere"], "attorno": "erba", "materia": "pietra_locale", "decoro": "maschera_sulla_cannella", "lusso": 0.25},
+ {"tipo": "sorgente_con_lavatoio", "accessori": ["abbeveratoio_di_pietra"], "addosso": ["muschio_e_bagnato"], "attorno": "fango", "materia": "mattoni", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "sorgente_con_lavatoio", "accessori": ["mestolo"], "addosso": ["pietre_sbreccate"], "attorno": "erba", "materia": "pietra_locale", "decoro": "nessuno", "lusso": 0.0},
+ {"tipo": "fontana_monumentale_con_statua", "accessori": ["mestolo"], "addosso": ["muschio_e_bagnato"], "attorno": "piazzetta", "materia": "conci_squadrati", "decoro": "stemma", "lusso": 0.85},
+ {"tipo": "pozzo_a_bilanciere", "vera": "quadrata", "accessori": ["secchio_e_corda", "abbeveratoio_di_pietra"], "addosso": ["niente"], "attorno": "fango", "materia": "pietra_locale", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "pozzo_a_vera", "vera": "tonda", "sopra": "carrucola_su_due_pali", "accessori": ["secchio_e_corda", "abbeveratoio_di_pietra", "lavatoio"], "addosso": ["secchio_rotto_o_corda_marcia"], "attorno": "erba", "materia": "pietra_locale", "decoro": "nessuno", "lusso": 0.0}
+]

@@ -15,6 +15,7 @@ from regole import Regole, RICERCA
 import vegetali as vg
 
 PEZZO = "cespuglio"
+DETTAGLIO = 1.0       # le scene con molti cespugli (siepi del frutteto, sterpaglie) riducono fiori e carte della pelle
 
 def _rz(a):
     c, s = np.cos(a), np.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
@@ -300,7 +301,7 @@ def crea(R, s, racc, ox=0.0, oy=0.0, ground=True, rot_z=0.0, scala_dettaglio=1.0
             ok = dentro(basi + _norm(Dd) * Lc[:, None]); basi = np.where(ok[:, None], basi, basi - _norm(Dd) * Lc[:, None] * 0.6)
         nrm = _norm(np.c_[basi[:, :2], np.full(len(basi), H * 0.5)] + rng.normal(0, 0.5, (len(basi), 3)))
         if inv in ("siepe", "forma") and not senza_foglie:    # pelle tosata: carte fitte stese sulle facce, girate verso fuori
-            m = int(np.clip(2 * (Lx * Ly + 2 * H * (Lx + Ly)) * 90, 400, 6000)); Ps = _superficie(rng, m, Lx * 0.98, Ly * 0.98, H * 0.98, dentro) if inv != "siepe" else _pelle_scatola(rng, m, Lx * 0.96, Ly * 0.93, H)
+            m = int(np.clip(2 * (Lx * Ly + 2 * H * (Lx + Ly)) * 90, 400, 6000)); Ps = _superficie(rng, m, Lx * 0.98, Ly * 0.98, H * 0.98, dentro) if inv not in ("siepe", "forma") else (_pelle_scatola(rng, m, Lx * 0.96, Ly * 0.93, H) if inv == "siepe" else _pelle_forma(rng, m, Lx * 0.96, Ly * 0.96, H, forma_geo))
             fu = _norm(np.c_[Ps[:, 0] / (Lx / 2) ** 2, Ps[:, 1] / (Ly / 2) ** 2, (Ps[:, 2] - H / 2) / (H / 2) ** 2 * (2.5 if inv == "siepe" else 1)])
             if inv == "siepe": fu = _norm(np.where(np.abs(fu) == np.abs(fu).max(1, keepdims=True), np.sign(fu), 0) + rng.normal(0, 0.25, fu.shape))
             tg = _norm(np.cross(fu, rng.normal(0, 1, fu.shape))); ls = L_c * rng.uniform(0.5, 0.8, len(Ps))
@@ -320,13 +321,13 @@ def crea(R, s, racc, ox=0.0, oy=0.0, ground=True, rot_z=0.0, scala_dettaglio=1.0
         attach = basi + _norm(Dd) * Lc[:, None] * rng.uniform(0.3, 0.9, (len(basi), 1))
         if fiorito:
             if SP.get("fiori"):
-                m = int(min(len(attach) * (1.2 if SP.get("fiori_prima_delle_foglie") else 0.5), 2500)); sel = attach[rng.choice(len(attach), m)] + rng.normal(0, 0.05, (m, 3))
+                m = int(min(len(attach) * (1.2 if SP.get("fiori_prima_delle_foglie") else 0.5), 2500) * DETTAGLIO); sel = attach[rng.choice(len(attach), m)] + rng.normal(0, 0.05, (m, 3))
                 if SP.get("fiori_prima_delle_foglie"):     # sui rami nudi: lungo il terzo esterno di ogni legno
-                    pts = np.vstack([np.asarray(t[0])[int(len(t[0]) * 0.5):] for t in tubi if len(t) == 2]); pts = pts[pts[:, 2] > H * 0.3]; k = min(len(pts) * 10, 6000)
+                    pts = np.vstack([np.asarray(t[0])[int(len(t[0]) * 0.5):] for t in tubi if len(t) == 2]); pts = pts[pts[:, 2] > H * 0.3]; k = int(min(len(pts) * 10, 6000) * DETTAGLIO)
                     sel = np.vstack([sel, pts[rng.integers(len(pts), size=k)] + rng.normal(0, 0.025, (k, 3))]); m += k
                 V, F, C = _fiori_3d(sel, SP["fiori"], rng, grande=SP.get("fiore_grande", False)); racc.aggiungi("fiori", T(V), F, C); mis["fiori"] = m
             if SP.get("ombrelle"):     # sambuco: ombrelle piatte di fiorellini
-                m = int(min(len(attach) * 0.25, 160)); cen = attach[rng.choice(len(attach), m)] + [0, 0, 0.04]
+                m = max(1, int(min(len(attach) * 0.25, 160) * DETTAGLIO)); cen = attach[rng.choice(len(attach), m)] + [0, 0, 0.04]
                 V, F, C = [], [], []; n0 = 0
                 for c in cen:
                     k = 70; rr = np.sqrt(rng.uniform(0, 1, k)) * rng.uniform(0.05, 0.09); a = rng.uniform(0, 6.28, k)
@@ -334,11 +335,11 @@ def crea(R, s, racc, ox=0.0, oy=0.0, ground=True, rot_z=0.0, scala_dettaglio=1.0
                     v, f, nv, _ = _sfera(pts, np.full(k, 0.004), 0); V.append(v); F.append(f + n0); C.append(np.tile(SP["ombrelle"], (len(v), 1)) * rng.uniform(0.9, 1.05)); n0 += len(v)
                 racc.aggiungi("fiori", T(np.vstack(V)), np.vstack(F), np.vstack(C)); mis["ombrelle"] = m
             if SP.get("fiori_amenti"):    # nocciolo: amenti gialli pendenti sui rami spogli
-                m = int(min(len(attach) * 1.5, 1500)); cen = attach[rng.choice(len(attach), m)]
+                m = max(1, int(min(len(attach) * 1.5, 1500) * DETTAGLIO)); cen = attach[rng.choice(len(attach), m)]
                 V, F, nv, v0 = _sfera(cen - [0, 0, 0.03], np.c_[np.full(m, 0.004), np.full(m, 0.004), np.full(m, 0.03)], 1)
                 racc.aggiungi("fiori", T(V), F, np.tile(SP["fiori_amenti"], (len(V), 1)) * (0.85 + 0.3 * rng.random((len(V), 1)))); mis["amenti"] = m
             if SP.get("fiori_lungo"):     # ginestra: fiori gialli fitti lungo le verghe
-                pts = np.vstack([t[0][int(len(t[0]) * 0.4):] for t in tubi]); m = min(len(pts) * 6, 3000)
+                pts = np.vstack([t[0][int(len(t[0]) * 0.4):] for t in tubi]); m = max(1, int(min(len(pts) * 6, 3000) * DETTAGLIO))
                 sel = pts[rng.integers(len(pts), size=m)] + rng.normal(0, 0.03, (m, 3))
                 V, F, C = _fiori_3d(sel, [SP["fiori_lungo"]], rng); racc.aggiungi("fiori", T(V), F, C); mis["fiori"] = int(m)
         bacche_si = SP.get("bacche") and (stg == "con_bacche" or ("fiori_o_bacche" in add and stg != "verde" and stg != "in_fiore") or (stg == "spoglio" and SP.get("bacche_d_inverno")))
@@ -424,6 +425,14 @@ def crea(R, s, racc, ox=0.0, oy=0.0, ground=True, rot_z=0.0, scala_dettaglio=1.0
     if ground: _dove(R, s, Lx, Ly, H, D, rng, rg, racc, T, stg)
     return mis
 
+def _pelle_forma(rng, n, Lx, Ly, H, geo):
+    """Punti uniformi sulla pelle di un bosso tosato: palla (ellissoide) o cono. Coi raggi dal centro restavano spicchi vuoti."""
+    if geo == "palla":
+        d = _norm(rng.normal(0, 1, (n, 3))); d = d[d[:, 2] > -0.75]
+        return np.c_[d[:, 0] * Lx / 2 * 0.95, d[:, 1] * Ly / 2 * 0.95, H / 2 + d[:, 2] * H / 2 * 0.95]
+    z = H * (1 - np.sqrt(rng.random(n))) * 0.97; a = rng.uniform(0, 2 * np.pi, n); r = (1 - z / H) * 0.95
+    return np.c_[np.cos(a) * r * Lx / 2, np.sin(a) * r * Ly / 2, z + 0.03 * H]
+
 def _pelle_scatola(rng, n, Lx, Ly, H):
     """Punti uniformi (per area) sulle facce di una siepe tosata: due fianchi, due teste, il cielo. I raggi dal centro lasciano
     vuoto il mezzo dei fianchi lunghi, qui no."""
@@ -492,7 +501,7 @@ def _dove(R, s, Lx, Ly, H, D, rng, rg, racc, T, stg):
             Fm = np.r_[q[:, [0, 1, 2]], q[:, [0, 2, 3]]]
             Cm = colm.reshape(-1, 3)
             top = Vv[0, :] >= Hw * 0.82                                                # corso di coronamento con muschio
-            mus = np.zeros((nu, nv)); mus[:, -max(2, int(0.06 / du)):] = 1; mus *= (0.5 + 0.5 * MU.vrum(U.shape, 20, 7))
+            mus = np.zeros((nu, nv)); mus[:, -max(2, int(0.06 / du)):] = 1; mus *= np.clip(0.5 + 0.18 * MU.vrum(U.shape, 20, 7), 0, 1)
             Cm = Cm * (1 - 0.6 * mus.reshape(-1, 1)) + np.array(col["muschio"]) * 0.6 * mus.reshape(-1, 1)
             VV.append(Pm); FF.append(Fm + n); CC.append(Cm); n += len(Pm)
             # testa, dorso e retro del muro, pietre di coronamento ritte

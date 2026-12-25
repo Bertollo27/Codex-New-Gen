@@ -1,0 +1,55 @@
+{
+ "colori": {
+  "fondo_insegna_verde": [
+   0.2,
+   0.36,
+   0.26
+  ],
+  "fondo_insegna_rosso": [
+   0.55,
+   0.16,
+   0.12
+  ],
+  "fondo_insegna_bianco": [
+   0.82,
+   0.78,
+   0.66
+  ],
+  "fondo_insegna_blu": [
+   0.18,
+   0.26,
+   0.42
+  ],
+  "figura_nera": [
+   0.1,
+   0.09,
+   0.08
+  ],
+  "legno_bruciato_inciso": [
+   0.16,
+   0.11,
+   0.08
+  ],
+  "colatura_ruggine": [
+   0.42,
+   0.22,
+   0.1
+  ],
+  "sporco_al_piede": [
+   0.47,
+   0.42,
+   0.34
+  ],
+  "frasca_foglia": [
+   0.24,
+   0.36,
+   0.14
+  ],
+  "frasca_foglia_secca": [
+   0.48,
+   0.42,
+   0.22
+  ]
+ },
+ "fonte": "fondi delle insegne dipinte (verde, rosso, bianco di calce, blu) dall'iconografia dei mestieri; colatura di ruggine su pietra e intonaco (NPS Preservation Brief 44, a occhio)"
+}

@@ -112,6 +112,7 @@ def copertura(REG):
                 dove, stati = [], set()
                 for j in REG:
                     vv = j["regole"].get("variabili", {}).get(nome, {}); val = vv.get("valore")
+                    if str(vv.get("stato", "")).startswith("non si applica"): continue      # esemplare dove la variabile non c'è: non conta
                     ids_ = {y["id"] for y in var["valori"]}                        # l'alias vale solo se il valore non è già un id della scheda
                     if (x["id"] in val) if isinstance(val, list) else ((str(val) if str(val) in ids_ else nv(val)) == x["id"]): dove.append(j["n"]); stati.add(vv.get("stato", ""))
                 f = x.get("frequenza", 0.0)

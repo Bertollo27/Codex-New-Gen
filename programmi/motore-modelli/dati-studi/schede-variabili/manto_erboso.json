@@ -1,0 +1,335 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "manto_erboso",
+ "nodo": "E1 (vegetale, erbaceo)",
+ "data": "2026-12-24",
+ "stato": "seconda compilazione (thread alberi e cespugli, 25/12): piante e fiori per specie della flora ruderale e dei pascoli dell'Europa centrale; canonico",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "studi di vegetazione ruderale",
+  "miniature (prati fioriti, millefleurs)",
+  "flora dei pascoli e dei calpestii (Lolio-Plantaginetum, Arrhenatheretum): Plantago major/lanceolata, Lolium perenne, Poa annua, Polygonum aviculare, Trifolium repens, Bellis perennis, Taraxacum, Ranunculus acris",
+  "flora nitrofila al piede dei muri e vicino al letame: Urtica dioica, Rumex obtusifolius, Arctium, Chenopodium, Cirsium; papaveri e fiordalisi sui terreni smossi"
+ ],
+ "pezzo_motore": "libreria-regole/codice/prato.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "prato_rasato_dal_pascolo",
+      "frequenza": 0.25,
+      "fonte": "canonico: cotica bassa 2-6 cm brucata, ciuffi rifiutati più alti attorno allo sterco"
+     },
+     {
+      "id": "erba_alta",
+      "frequenza": 0.2,
+      "fonte": "canonico: prato da sfalcio 40-80 cm prima del fieno, spighe e pannocchie"
+     },
+     {
+      "id": "erbacce_ai_muri",
+      "frequenza": 0.2,
+      "fonte": "canonico: fascia di 0,3-1 m al piede dei muri, ortiche e romici più alti"
+     },
+     {
+      "id": "erba_calpestata_a_chiazze",
+      "frequenza": 0.25,
+      "fonte": "canonico: sentieri e aie, terra nuda dove si passa, piantaggine maggiore e poa ai bordi"
+     },
+     {
+      "id": "prato_falciato",
+      "frequenza": 0.1,
+      "fonte": "canonico: dopo lo sfalcio, stoppia di 5-8 cm e andane di fieno"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_ciuffi",
+    "campo": [
+     0.03,
+     0.8
+    ],
+    "moda": 0.15,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "copertura",
+    "campo": [
+     0.1,
+     1.0
+    ],
+    "moda": 0.7,
+    "unita": "frazione",
+    "fonte": "canonico"
+   },
+   {
+    "id": "larghezza_del_calpestio",
+    "campo": [
+     0.3,
+     1.2
+    ],
+    "moda": 0.6,
+    "unita": "m",
+    "fonte": "canonico: sentiero a piedi 0,4-0,7 m, a due tracce col carro"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "piante",
+    "principale": true,
+    "valori": [
+     {
+      "id": "graminacee",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graminacee_e_fiori",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trifoglio_e_piantaggine",
+      "frequenza": 0.15,
+      "fonte": "canonico: cotica dei pascoli e dei calpestii"
+     },
+     {
+      "id": "ortiche_e_romice",
+      "frequenza": 0.1,
+      "fonte": "canonico: nitrofile, dove c'è letame o al piede dei muri"
+     },
+     {
+      "id": "cardi_e_bardana",
+      "frequenza": 0.1,
+      "fonte": "canonico: incolto e bordo dei campi"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "fiori",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "margherite_e_trifoglio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tarassaco",
+      "frequenza": 0.15,
+      "fonte": "canonico: soffioni gialli e pappi in primavera"
+     },
+     {
+      "id": "ranuncoli",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "papaveri",
+      "frequenza": 0.1,
+      "fonte": "canonico: su terra smossa"
+     },
+     {
+      "id": "fiordalisi_e_camomilla",
+      "frequenza": 0.1,
+      "fonte": "canonico: bordo dei campi di cereali"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "nota": "insieme: ogni valore esce da solo col suo peso",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cumuli_di_talpa",
+      "frequenza": 0.15,
+      "fonte": "canonico: monticelli di terra fine 20-40 cm"
+     },
+     {
+      "id": "sassi_affioranti",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sterco",
+      "frequenza": 0.1,
+      "fonte": "canonico: pascolo, con ciuffi rifiutati attorno"
+     },
+     {
+      "id": "solchi_di_ruote",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pozzanghera",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "foglie_cadute",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bordo_strada",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "piede_dei_muri",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aia_e_cortile",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "prato_aperto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "colore",
+    "principale": false,
+    "valori": [
+     {
+      "id": "verde_pieno",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "giallo_secco",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "estate secca, V-STG"
+     },
+     {
+      "id": "verde_scuro_umido",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stagione",
+    "principale": false,
+    "valori": [
+     {
+      "id": "estate",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "primavera",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "autunno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "inverno",
+      "frequenza": 0.15,
+      "fonte": "canonico: erba gialla e schiacciata, brina o neve a chiazze"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.piante",
+  "attorno.posto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "ovunque all aperto, meno dove si cammina molto"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "su lastricato pulito"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "calpestio",
+   "parti": [
+    "copertura",
+    "strada"
+   ],
+   "regola": "copertura cala dove si passa: zero al centro della strada, piena ai bordi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stagione",
+   "parti": [
+    "colore",
+    "V-STG"
+   ],
+   "regola": "inverno e estate secca ingialliscono",
+   "fonte": "canonico"
+  },
+  {
+   "id": "nitrofile",
+   "parti": [
+    "ortiche_e_romice",
+    "sterco",
+    "piede_dei_muri"
+   ],
+   "regola": "ortiche e romici vicino al letame e ai muri, mai in mezzo al pascolo rasato",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fiori_di_stagione",
+   "parti": [
+    "fiori",
+    "stagione"
+   ],
+   "regola": "tarassaco e margherite in primavera, papaveri e fiordalisi a inizio estate, d'inverno nessun fiore",
+   "fonte": "canonico"
+  },
+  {
+   "id": "falciato",
+   "parti": [
+    "prato_falciato",
+    "fiori"
+   ],
+   "regola": "nel prato appena falciato i fiori sono tagliati: restano solo i bassi (trifoglio, margherite)",
+   "fonte": "canonico"
+  }
+ ]
+}

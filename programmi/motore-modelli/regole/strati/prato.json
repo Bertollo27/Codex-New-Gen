@@ -1,0 +1,10 @@
+[{"tipo": "prato_rasato_dal_pascolo", "piante": "trifoglio_e_piantaggine", "fiori": "margherite_e_trifoglio", "segni": ["sterco", "cumuli_di_talpa"], "posto": "prato_aperto", "colore": "verde_pieno", "stagione": "primavera"},
+ {"tipo": "erba_alta", "piante": "graminacee_e_fiori", "fiori": "papaveri", "segni": ["niente"], "posto": "prato_aperto", "colore": "verde_pieno", "stagione": "estate"},
+ {"tipo": "erbacce_ai_muri", "piante": "ortiche_e_romice", "fiori": "nessuno", "segni": ["foglie_cadute"], "posto": "piede_dei_muri", "colore": "verde_scuro_umido", "stagione": "autunno"},
+ {"tipo": "erba_calpestata_a_chiazze", "piante": "graminacee", "fiori": "nessuno", "segni": ["solchi_di_ruote", "pozzanghera"], "posto": "bordo_strada", "colore": "verde_scuro_umido", "stagione": "autunno"},
+ {"tipo": "prato_falciato", "piante": "graminacee", "fiori": "margherite_e_trifoglio", "segni": ["sassi_affioranti"], "posto": "prato_aperto", "colore": "giallo_secco", "stagione": "estate"},
+ {"tipo": "erba_calpestata_a_chiazze", "piante": "trifoglio_e_piantaggine", "fiori": "tarassaco", "segni": ["niente"], "posto": "aia_e_cortile", "colore": "verde_pieno", "stagione": "primavera"},
+ {"tipo": "erba_alta", "piante": "cardi_e_bardana", "fiori": "fiordalisi_e_camomilla", "segni": ["sassi_affioranti"], "posto": "bordo_strada", "colore": "giallo_secco", "stagione": "estate"},
+ {"tipo": "prato_rasato_dal_pascolo", "piante": "graminacee", "fiori": "nessuno", "segni": ["cumuli_di_talpa", "foglie_cadute"], "posto": "prato_aperto", "colore": "giallo_secco", "stagione": "inverno"},
+ {"tipo": "erbacce_ai_muri", "piante": "graminacee_e_fiori", "fiori": "ranuncoli", "segni": ["niente"], "posto": "piede_dei_muri", "colore": "verde_pieno", "stagione": "primavera"},
+ {"tipo": "erba_calpestata_a_chiazze", "piante": "ortiche_e_romice", "fiori": "nessuno", "segni": ["sterco", "pozzanghera"], "posto": "aia_e_cortile", "colore": "verde_scuro_umido", "stagione": "inverno"}]

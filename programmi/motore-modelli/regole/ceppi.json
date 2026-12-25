@@ -1,0 +1,219 @@
+{
+ "pezzo": "ceppi",
+ "fonte": "scheda ricerca-reale/schede-variabili/ceppi_e_tronchi.json; legni e cortecce da regole/albero.json",
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "variabili": {
+  "scheda": "ceppi_e_tronchi",
+  "tutte": true,
+  "file": "schede-variabili/ceppi_e_tronchi.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "legno": "forma_base.legno",
+   "stagione": "forma_base.stagione",
+   "stato": "struttura.stato",
+   "segni": "sopra_addosso.segni",
+   "posto": "attorno.posto"
+  },
+  "non_costruibili": {},
+  "nota": "nord = +y; il pezzo sta su un ritaglio di prato di prato.py"
+ },
+ "lato_m": [
+  3.6,
+  4.6
+ ],
+ "ceppo": {
+  "diam_m": [
+   0.35,
+   0.9
+  ],
+  "alto_m": [
+   0.35,
+   0.9
+  ],
+  "cuneo": [
+   0.35,
+   0.75
+  ],
+  "_fonte": "scansioni E111; bocca d'ascia a cuneo, cresta di fibre in mezzo (canonico)"
+ },
+ "tronco": {
+  "diam_m": [
+   0.25,
+   0.6
+  ],
+  "lungo_m": [
+   2.5,
+   6.5
+  ],
+  "monconi": [
+   3,
+   9
+  ],
+  "storto": 0.04,
+  "zeppe": 0.5,
+  "_fonte": "misura d'uso; monconi dei rami tagliati raso o a 5-15 cm"
+ },
+ "spacco": {
+  "diam_m": [
+   0.45,
+   0.75
+  ],
+  "alto_m": [
+   0.35,
+   0.6
+  ],
+  "pezzi": [
+   5,
+   14
+  ],
+  "lungo_pezzi_m": [
+   0.3,
+   0.45
+  ],
+  "manico_m": [
+   0.75,
+   0.9
+  ],
+  "_fonte": "canonico: ceppo da spacco all'altezza del ginocchio, ascia a manico lungo",
+  "raggio_pezzi_m": [
+   0.11,
+   0.19
+  ]
+ },
+ "ceppaia": {
+  "diam_m": [
+   0.6,
+   1.5
+  ],
+  "alto_m": [
+   0.1,
+   0.3
+  ],
+  "monconi": [
+   3,
+   8
+  ],
+  "polloni": [
+   10,
+   28
+  ],
+  "alto_polloni_m": [
+   1.5,
+   4.0
+  ],
+  "_fonte": "ceduo a turno di 7-15 anni (Wytham, canonico)"
+ },
+ "ramaglie": {
+  "largo_m": [
+   1.8,
+   3.2
+  ],
+  "alto_m": [
+   0.6,
+   1.2
+  ],
+  "rami": [
+   70,
+   140
+  ],
+  "_fonte": "canonico"
+ },
+ "foglie": {
+  "largo_m": [
+   1.2,
+   2.4
+  ],
+  "alto_m": [
+   0.5,
+   0.9
+  ],
+  "foglie_per_m3": 5500,
+  "_fonte": "canonico: mucchio rastrellato"
+ },
+ "prato": {
+  "cortile": "erba_calpestata_a_chiazze",
+  "bordo_del_bosco": "prato_rasato_dal_pascolo",
+  "radura_tagliata": "prato_falciato",
+  "prato": "prato_rasato_dal_pascolo",
+  "_nota": "erba bassa: il pezzo deve leggersi (l'erba alta di prato.py copre un ceppo da 40 cm)"
+ },
+ "stagione_prato": {
+  "primavera": "primavera",
+  "estate": "estate",
+  "autunno": "autunno",
+  "inverno": "inverno"
+ },
+ "colori": {
+  "legno_fresco": [
+   0.78,
+   0.62,
+   0.42
+  ],
+  "legno_grigio": [
+   0.55,
+   0.53,
+   0.5
+  ],
+  "marcio": [
+   0.36,
+   0.27,
+   0.18
+  ],
+  "muschio": [
+   0.22,
+   0.32,
+   0.1
+  ],
+  "trucioli": [
+   0.82,
+   0.68,
+   0.48
+  ],
+  "ferro": [
+   0.25,
+   0.25,
+   0.26
+  ],
+  "manico": [
+   0.55,
+   0.42,
+   0.28
+  ],
+  "foglie_secche": [
+   [
+    0.55,
+    0.33,
+    0.12
+   ],
+   [
+    0.48,
+    0.28,
+    0.1
+   ],
+   [
+    0.62,
+    0.42,
+    0.16
+   ],
+   [
+    0.4,
+    0.26,
+    0.12
+   ],
+   [
+    0.66,
+    0.5,
+    0.22
+   ]
+  ],
+  "neve": [
+   0.93,
+   0.95,
+   0.98
+  ],
+  "_fonte": "misura d'uso, sRGB"
+ }
+}

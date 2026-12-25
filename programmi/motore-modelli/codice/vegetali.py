@@ -318,6 +318,7 @@ MATERIALI = {   # ruvidezza, liscio (auto smooth), due facce
     "fiori": (0.6, False), "terra": (0.97, True), "erba": (0.9, False), "funghi": (0.7, True), "edera": (0.55, False),
     "legno_lavorato": (0.8, True), "corda": (0.95, True), "neve": (0.6, True), "aghi": (0.7, False), "muschio": (0.95, True),
     "resina": (0.2, True), "pigne": (0.85, True), "licheni": (0.9, False), "sassi": (0.9, True), "bacche": (0.35, True),
+    "acqua": (0.04, True), "steli": (0.8, False), "foglie_secche": (0.85, False),
 }
 
 def tela_fogliame(rng, sagoma, palette, foglia_px, ramo_col, n=4, cella=256, opposte=False, fiori=None, frutti=None,

@@ -1,0 +1,652 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "bovino",
+ "nodo": "C1121 quadrupede · bovino domestico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezze misurate da ossa medievali, il resto canonico (iconografia: salteri, libri d'ore, calendari dei mesi) e stima; da sostituire con lo studio C1121",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "EAA 143 Animal Husbandry (altezze al garrese)",
+  "calendari dei mesi e salteri (aratura coi buoi, mungitura, pascolo)",
+  "zootecnia delle razze rustiche piccole"
+ ],
+ "pezzo_motore": "animale.py (specie bovino)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rossa_di_pianura",
+      "frequenza": 0.32,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "francese": 1.5,
+        "britannica": 1.4,
+        "mediterranea": 0.6
+       }
+      }
+     },
+     {
+      "id": "bruna_di_montagna",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.6,
+        "mediterranea": 1.2,
+        "britannica": 0.5
+       }
+      }
+     },
+     {
+      "id": "nera_piccola",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 2.5,
+        "nordica": 2.0,
+        "iberica": 1.5,
+        "mediterranea": 0.5
+       }
+      }
+     },
+     {
+      "id": "grigia_delle_steppe",
+      "frequenza": 0.13,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3.0,
+        "slava": 3.0,
+        "orientale": 3.0,
+        "britannica": 0.1,
+        "nordica": 0.1
+       }
+      }
+     },
+     {
+      "id": "pezzata_del_nord",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2.5,
+        "centro_europea": 1.3,
+        "mediterranea": 0.3,
+        "iberica": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vacca",
+      "frequenza": 0.48,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "bue",
+      "frequenza": 0.24,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "adulto"
+      },
+      "sposta": {
+       "V-MES": {
+        "campo": 3.0,
+        "viaggio": 2.5,
+        "stalla": 1.2
+       }
+      }
+     },
+     {
+      "id": "toro",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "vitello",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.0,
+        "inverno": 0.6
+       }
+      }
+     },
+     {
+      "id": "vacca_vecchia",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "vecchio"
+      },
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     1.0,
+     1.25
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "misurato: EAA 143 (medie da 1,07 a 1,14 m tra età del ferro e primo periodo sassone; grigie del sud fino a 1,35 m stima)"
+   },
+   {
+    "id": "lunghezza_su_garrese",
+    "campo": [
+     1.12,
+     1.28
+    ],
+    "moda": 1.2,
+    "fonte": "stima: razze rustiche piccole"
+   },
+   {
+    "id": "torace_su_garrese",
+    "campo": [
+     0.47,
+     0.56
+    ],
+    "moda": 0.52,
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "corna",
+    "principale": true,
+    "valori": [
+     {
+      "id": "corte",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 1.4,
+        "nordica": 1.3
+       }
+      }
+     },
+     {
+      "id": "lira",
+      "frequenza": 0.38,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mezzaluna",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "grigia_delle_steppe",
+        "rossa_di_pianura",
+        "bruna_di_montagna"
+       ]
+      },
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3.0,
+        "orientale": 3.0
+       }
+      }
+     },
+     {
+      "id": "assenti",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "razze mocho del nord e bestie con le corna segate",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3.0,
+        "britannica": 1.8,
+        "mediterranea": 0.2
+       }
+      },
+      "solo_se": {
+       "tipo": [
+        "rossa_di_pianura",
+        "nera_piccola",
+        "pezzata_del_nord",
+        "bruna_di_montagna"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rosso",
+      "frequenza": 0.26,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "rossa_di_pianura",
+        "pezzata_del_nord",
+        "nera_piccola"
+       ]
+      }
+     },
+     {
+      "id": "fromentino",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "rossa_di_pianura",
+        "bruna_di_montagna",
+        "grigia_delle_steppe"
+       ]
+      }
+     },
+     {
+      "id": "bruno",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "bruna_di_montagna",
+        "rossa_di_pianura",
+        "nera_piccola"
+       ]
+      }
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "nera_piccola",
+        "bruna_di_montagna",
+        "pezzata_del_nord"
+       ]
+      }
+     },
+     {
+      "id": "grigio",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "grigia_delle_steppe",
+        "bruna_di_montagna"
+       ]
+      }
+     },
+     {
+      "id": "pezzato_rosso",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "pezzata_del_nord",
+        "rossa_di_pianura"
+       ]
+      }
+     },
+     {
+      "id": "pezzato_nero",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "pezzata_del_nord",
+        "nera_piccola"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "unito",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stella",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lista",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calzini",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cinghiato",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "nota": "fascia bianca alla vita, razze del nord e delle Alpi"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "pezzato_rosso",
+        "pezzato_nero"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso (inventari e calendari)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "finimenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavezza",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 3.0,
+        "viaggio": 2.0
+       }
+      }
+     },
+     {
+      "id": "collare_e_campanaccio",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 1.5
+       }
+      }
+     },
+     {
+      "id": "cavezza_e_campanaccio",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "giogo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "solo_se": {
+       "sesso_ruolo": [
+        "bue",
+        "vacca"
+       ]
+      },
+      "sposta": {
+       "V-MES": {
+        "campo": 4.0,
+        "viaggio": 2.0,
+        "stalla": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.35,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.3,
+        "restaurato": 2.0
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.4,
+      "fonte": "stima",
+      "sposta": {
+       "V-STG": {
+        "autunno": 1.6,
+        "inverno": 1.5,
+        "estate": 0.6
+       }
+      }
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 2.5,
+        "restaurato": 0.2
+       },
+       "V-MES": {
+        "stalla": 2.0
+       }
+      }
+     },
+     {
+      "id": "infangato",
+      "frequenza": 0.05,
+      "fonte": "stima",
+      "sposta": {
+       "V-STG": {
+        "inverno": 2.0,
+        "estate": 0.3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.24,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pascolo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 1.5,
+        "stalla": 0.2
+       }
+      }
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 3.0,
+        "campo": 1.5
+       }
+      }
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "nota": "ruminano sdraiati molte ore al giorno",
+      "sposta": {
+       "V-MES": {
+        "stalla": 2.5,
+        "viaggio": 0.1
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "stalla",
+   "all_aperto",
+   "mercato",
+   "campo",
+   "pascolo",
+   "strada"
+  ],
+  "esclusi": [
+   "camera",
+   "sala",
+   "chiesa",
+   "cucina",
+   "bottega"
+  ],
+  "per_tipo": {
+   "toro": {
+    "esclusi": [
+     "mercato_affollato"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "corna_gemelle",
+   "parti": [
+    "corno_s",
+    "corno_d"
+   ],
+   "regola": "stesso tipo e stessa lunghezza; differenze solo da rotture (V-STA)",
+   "fonte": "stima"
+  },
+  {
+   "id": "giogo_ai_buoi",
+   "parti": [
+    "finimenti",
+    "sesso_ruolo"
+   ],
+   "regola": "se giogo allora bue o vacca da lavoro, mai vitello o toro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "mammella_solo_vacche",
+   "parti": [
+    "mammella",
+    "sesso"
+   ],
+   "regola": "mammella solo se femmina adulta",
+   "fonte": "anatomia"
+  }
+ ],
+ "legami_di_ricetta": [
+  "buoi al giogo in coppia (il secondo posto del giogo resta per il compagno)",
+  "vacche e vitelli insieme al pascolo",
+  "toro da solo o col gregge del signore"
+ ]
+}

@@ -418,7 +418,7 @@ def crea(R, s, racc, ox=0.0, oy=0.0, scala_dettaglio=1.0, ground=True, rot_z=0.0
         base = base * ombra[:, None]
         sag = D["sagome_foglie"][SP["foglia"]]; fl = SP["foglia_l_m"] * (0.7 if stg == "primavera" else 1.0) * (1.2 if eta == "giovane" else 1.0)
         # carte di fogliame: rametti disegnati sulla tela della specie e della stagione (tela × ombra del vertice)
-        CT = D["carte"]; L_c = float(np.clip(H / 14.0, 0.45, 1.0)) * fl * CT["foglie_per_carta"] * rr_.uniform(0.85, 1.15, len(Bi)) * (1 + 1.2 * pend)
+        CT = D["carte"]; L_c = float(np.clip(H / 14.0, 0.45, 1.5)) * fl * CT["foglie_per_carta"] * rr_.uniform(0.85, 1.15, len(Bi)) * (1 + 1.2 * pend)
         nvar = CT["varianti_lato"]
         if stg == "autunno" and not sempre: palt = cs["autunno"] + [cs["estate"]] * 0
         elif stg == "inverno": palt = [cs.get("marcescenti", cs["estate"])] if not sempre else [cs["estate"]]

@@ -1,0 +1,380 @@
+{
+ "pezzo": "frutteto",
+ "nota": "Frutteto e vigna a regole (25/12, thread alberi e cespugli). Tinte sRGB. Alberi da albero.py, erba da prato.py, siepe da cespuglio.py, muretto da muro.py; viti, pali, pergola, scala, ceste e arnie qui.",
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "lato_m": {
+  "frutteto": [
+   11,
+   14
+  ],
+  "vigna": [
+   8,
+   10
+  ]
+ },
+ "sesto_alberi_m": [
+  5.0,
+  7.0
+ ],
+ "sesto_vite_m": [
+  1.0,
+  1.4
+ ],
+ "filari_vite_m": [
+  1.6,
+  2.0
+ ],
+ "dettaglio_alberi": 0.45,
+ "erba": {
+  "curato_e_potato": "prato_falciato",
+  "trascurato": "erba_alta",
+  "inselvatichito": "erba_alta",
+  "vigna": "erba_calpestata_a_chiazze"
+ },
+ "stagione_scena": {
+  "fioritura": "primavera",
+  "frutti_verdi": "estate",
+  "raccolta": "autunno",
+  "spoglio_e_potatura": "inverno"
+ },
+ "vite": {
+  "fusto_m": [
+   0.4,
+   0.7
+  ],
+  "fusto_r_m": [
+   0.022,
+   0.035
+  ],
+  "tralci": [
+   5,
+   8
+  ],
+  "tralcio_m": [
+   0.7,
+   1.2
+  ],
+  "foglia_m": [
+   0.09,
+   0.15
+  ],
+  "passo_foglie_m": 0.075,
+  "grappoli": [
+   3,
+   6
+  ],
+  "acini": [
+   35,
+   60
+  ],
+  "acino_m": [
+   0.008,
+   0.011
+  ],
+  "colori": {
+   "legno": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "tralcio": [
+    0.5,
+    0.36,
+    0.2
+   ],
+   "foglie": {
+    "fioritura": [
+     0.5,
+     0.65,
+     0.25
+    ],
+    "frutti_verdi": [
+     0.24,
+     0.4,
+     0.13
+    ],
+    "raccolta": [
+     [
+      0.26,
+      0.4,
+      0.13
+     ],
+     [
+      0.3,
+      0.42,
+      0.14
+     ],
+     [
+      0.24,
+      0.36,
+      0.12
+     ],
+     [
+      0.6,
+      0.55,
+      0.15
+     ],
+     [
+      0.55,
+      0.25,
+      0.1
+     ]
+    ]
+   },
+   "uva": {
+    "frutti_verdi": [
+     [
+      0.45,
+      0.6,
+      0.25
+     ]
+    ],
+    "raccolta": [
+     [
+      0.2,
+      0.1,
+      0.22
+     ],
+     [
+      0.25,
+      0.12,
+      0.25
+     ],
+     [
+      0.6,
+      0.62,
+      0.3
+     ]
+    ]
+   }
+  },
+  "palo_m": [
+   1.5,
+   1.9
+  ],
+  "fonte": "canonico: Ruralia commoda (vite bassa a palo), Très Riches Heures settembre",
+  "palo_r_m": [
+   0.018,
+   0.028
+  ],
+  "femminelle": 0.6
+ },
+ "pergola": {
+  "alto_m": [
+   2.0,
+   2.3
+  ],
+  "passo_pali_m": [
+   2.2,
+   3.0
+  ],
+  "fonte": "canonico: Tacuinum sanitatis (pergole di vite su pali e pertiche)"
+ },
+ "sagoma_vite": [
+  [
+   0,
+   0
+  ],
+  [
+   0.1,
+   0.05
+  ],
+  [
+   0.3,
+   0.02
+  ],
+  [
+   0.42,
+   0.18
+  ],
+  [
+   0.3,
+   0.3
+  ],
+  [
+   0.46,
+   0.45
+  ],
+  [
+   0.32,
+   0.55
+  ],
+  [
+   0.36,
+   0.78
+  ],
+  [
+   0.18,
+   0.72
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   -0.18,
+   0.72
+  ],
+  [
+   -0.36,
+   0.78
+  ],
+  [
+   -0.32,
+   0.55
+  ],
+  [
+   -0.46,
+   0.45
+  ],
+  [
+   -0.3,
+   0.3
+  ],
+  [
+   -0.42,
+   0.18
+  ],
+  [
+   -0.3,
+   0.02
+  ],
+  [
+   -0.1,
+   0.05
+  ]
+ ],
+ "scala": {
+  "alta_m": [
+   2.8,
+   3.6
+  ],
+  "larga_m": [
+   0.4,
+   0.5
+  ],
+  "pioli_m": 0.3,
+  "fonte": "canonico: scala a pioli appoggiata al ramo (raccolta delle mele, Tacuinum)"
+ },
+ "cesta": {
+  "diam_m": [
+   0.35,
+   0.5
+  ],
+  "alta_m": [
+   0.25,
+   0.35
+  ],
+  "fonte": "canonico: ceste di vimini"
+ },
+ "arnia": {
+  "diam_m": [
+   0.35,
+   0.45
+  ],
+  "alta_m": [
+   0.4,
+   0.5
+  ],
+  "anelli": 9,
+  "panca_m": [
+   0.45,
+   0.6
+  ],
+  "fonte": "canonico: arnia a cupola di paglia a cordoni cuciti (skep), su panca con tettuccio"
+ },
+ "frutti": {
+  "melo": [
+   [
+    0.62,
+    0.15,
+    0.1
+   ],
+   [
+    0.75,
+    0.6,
+    0.2
+   ],
+   [
+    0.55,
+    0.62,
+    0.2
+   ]
+  ],
+  "pero": [
+   [
+    0.65,
+    0.6,
+    0.25
+   ],
+   [
+    0.55,
+    0.5,
+    0.2
+   ]
+  ],
+  "noce": [
+   [
+    0.32,
+    0.4,
+    0.15
+   ]
+  ],
+  "d_m": [
+   0.05,
+   0.075
+  ]
+ },
+ "colori": {
+  "palo": [
+   0.42,
+   0.37,
+   0.3
+  ],
+  "staccionata": [
+   0.45,
+   0.38,
+   0.3
+  ],
+  "paglia": [
+   0.72,
+   0.6,
+   0.33
+  ],
+  "vimini": [
+   0.55,
+   0.42,
+   0.25
+  ],
+  "potatura": [
+   0.4,
+   0.3,
+   0.2
+  ],
+  "muro_pietra": "pietra-calcare-arenaria.json",
+  "castagno": [
+   0.33,
+   0.27,
+   0.21
+  ],
+  "_fonte_castagno": "pali di castagno scortecciati e no, grigio-bruni (pergole del Tacuinum sanitatis, misura d'uso)"
+ },
+ "variabili": {
+  "scheda": "frutteto",
+  "tutte": true,
+  "file": "schede-variabili/frutteto.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "stagione": "forma_base.stagione",
+   "sesto": "struttura.sesto",
+   "cura": "struttura.cura",
+   "segni": "sopra_addosso.segni",
+   "recinto": "attorno.recinto"
+  },
+  "non_costruibili": {},
+  "nota": "nord = +y; muretto e siepe sui lati nord e ovest"
+ }
+}

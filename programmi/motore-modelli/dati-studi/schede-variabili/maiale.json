@@ -1,0 +1,381 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "maiale",
+ "nodo": "C1121 quadrupede · maiale domestico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezze misurate da ossa medievali polacche, mantelli canonici (affreschi e miniature), proporzioni stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "Makowiecki, size of domestic mammals in medieval Poland",
+  "Lorenzetti, Effetti del Buon Governo (1338-39): maiale cinto",
+  "calendari dei mesi (ghiande a novembre, uccisione a dicembre)"
+ ],
+ "pezzo_motore": "animale.py (specie maiale)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rustico_scuro",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.3,
+        "nordica": 1.5
+       }
+      }
+     },
+     {
+      "id": "cinto",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.5
+       }
+      },
+      "imposta": {
+       "disegno": "cinghiato",
+       "mantello": "nero"
+      },
+      "fonte_imposta": "il cinto è per definizione nero con la fascia bianca sulle spalle (Buon Governo, Siena 1338)"
+     },
+     {
+      "id": "rosso_di_pianura",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "scrofa",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "verro",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "castrato_da_ingrasso",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "porcello",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.5,
+        "inverno": 0.6
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     0.62,
+     0.85
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "misurato: misurato: maiali medievali in Polonia, astragalo 70,4 cm (alto medioevo) e 70,0 cm (basso medioevo), metacarpo 67,9-87,7 cm (Makowiecki, Diachronic Changes in the Size of Domestic Mammals in Medieval and Post-Medieval Poland)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nero",
+      "frequenza": 0.38,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "rustico_scuro",
+        "cinto"
+       ]
+      }
+     },
+     {
+      "id": "bruno_grigio",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "rustico_scuro"
+       ]
+      }
+     },
+     {
+      "id": "rosso",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "rosso_di_pianura",
+        "rustico_scuro"
+       ]
+      }
+     },
+     {
+      "id": "rosa_chiaro",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "solo_se": {
+       "tipo": [
+        "rosso_di_pianura"
+       ]
+      }
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "rosso_di_pianura",
+        "rustico_scuro"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "unito",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cinghiato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "cinto"
+       ]
+      },
+      "nota": "fascia bianca sulle spalle"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "pezzato"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "finimenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "collare_e_campanaccio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavezza",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "corda al collo per portarlo al mercato"
+     }
+    ]
+   },
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.3,
+        "restaurato": 2.0
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 2.5,
+        "restaurato": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.26,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pascolo",
+      "frequenza": 0.34,
+      "fonte": "canonico",
+      "nota": "grufola col muso a terra"
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "porcile",
+   "cortile",
+   "all_aperto",
+   "bosco",
+   "mercato",
+   "strada"
+  ],
+  "esclusi": [
+   "camera",
+   "sala",
+   "chiesa",
+   "cucina",
+   "bottega"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "cinto_e_mantello",
+   "parti": [
+    "disegno",
+    "mantello"
+   ],
+   "regola": "la fascia del cinto solo su mantello nero",
+   "fonte": "canonico"
+  }
+ ],
+ "legami_di_ricetta": [
+  "branco nel bosco a ghiande in autunno col porcaro",
+  "scrofa con 6-10 porcelli in primavera"
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "formato": "regole/1",
+ "pezzo": "ponte",
+ "nota": "Ponte del villaggio (25/12). Ogni numero ha la sua fonte; casi reali per forme e danni in riferimenti-reali/ponte/ (scansioni CC BY).",
+ "misure": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "stato e lusso dalle schede comuni; il resto dalla scheda delle variabili"
+ },
+ "misure_per_tipo": {
+  "arco": {
+   "freccia_su_luce": {
+    "a_tutto_sesto": [
+     0.38,
+     0.5
+    ],
+    "ribassato": [
+     0.16,
+     0.3
+    ],
+    "a_sesto_acuto": [
+     0.55,
+     0.75
+    ],
+    "irregolare": [
+     0.3,
+     0.5
+    ]
+   },
+   "luce_m": {
+    "una": [
+     3.0,
+     12.0
+    ],
+    "piu": [
+     3.0,
+     9.0
+    ]
+   },
+   "pila_su_luce": [
+    0.18,
+    0.33
+   ],
+   "ghiera_m": "0,25 + luce/14 (± 15%)",
+   "riempimento_sopra_chiave": [
+    0.2,
+    0.45
+   ],
+   "larghezza_m": {
+    "da_some": [
+     1.1,
+     1.9
+    ],
+    "carraio": [
+     2.5,
+     4.5
+    ]
+   },
+   "schiena_gradi": [
+    4,
+    14
+   ],
+   "fonte": "freccia/luce misurata (E222: tutto sesto 0,38-0,49, ribassato 0,16-0,17 su 5 archi; acuto canonico >0,5); ponte da some 1,1-1,8 m fra i parapetti (scheda ponte.json, High Sweden e Moulton nei casi reali); pila 1/3-1/5 della luce e ghiera ~luce/14 canonici dei ponti medievali"
+  },
+  "parapetto": {
+   "pietra_alto": [
+    0.6,
+    1.0
+   ],
+   "pietra_basso_da_some": [
+    0.25,
+    0.5
+   ],
+   "spesso": [
+    0.3,
+    0.45
+   ],
+   "copertina_sporge": [
+    0.02,
+    0.05
+   ],
+   "legno_alto": [
+    0.9,
+    1.1
+   ],
+   "montanti_passo": [
+    1.2,
+    2.0
+   ],
+   "fonte": "parapetti bassi a secco del ponte da some (0751476c, 723ba547); legno: montanti e due correnti (345f1cab, 5188c1be); misure canoniche"
+  },
+  "rostro": {
+   "sporge_su_pila": [
+    0.6,
+    1.0
+   ],
+   "angolo_gradi": [
+    60,
+    90
+   ],
+   "fonte": "canonico: rostri triangolari a monte, spesso a valle; piazzola sopra quando arrivano al piano"
+  },
+  "tronco": {
+   "luce_m": [
+    2.5,
+    6.0
+   ],
+   "diametro_m": [
+    0.25,
+    0.42
+   ],
+   "tavola_spessa": [
+    0.04,
+    0.07
+   ],
+   "tavola_larga": [
+    0.18,
+    0.3
+   ],
+   "larghezza_m": [
+    1.0,
+    2.2
+   ],
+   "fonte": "scheda (tronco o tavole ≤ 6 m); tavole su due tronchi con tronco di bordo (b92fba0b), tavole sconnesse (f40a1983)"
+  },
+  "cavalletti": {
+   "luce_m": [
+    5.0,
+    14.0
+   ],
+   "passo_m": [
+    2.0,
+    3.2
+   ],
+   "larghezza_m": [
+    0.6,
+    1.2
+   ],
+   "gamba_d": [
+    0.1,
+    0.16
+   ],
+   "fonte": "passerella stretta (5188c1be); canonico dei passaggi su cavalletti"
+  },
+  "lastre": {
+   "lastra_lunga": [
+    1.6,
+    3.0
+   ],
+   "lastra_larga": [
+    0.5,
+    1.0
+   ],
+   "lastra_spessa": [
+    0.15,
+    0.3
+   ],
+   "pila_alta_sopra_acqua": [
+    0.5,
+    1.1
+   ],
+   "lastre_per_campata": [
+    1,
+    3
+   ],
+   "fonte": "canonico dei clapper bridge (Postbridge, Tarr Steps): campate ≤ 3 m (coerenza della scheda)"
+  },
+  "pali": {
+   "campata_m": [
+    3.0,
+    6.0
+   ],
+   "pali_per_stilata": [
+    3,
+    5
+   ],
+   "palo_d": [
+    0.24,
+    0.34
+   ],
+   "luce_m": [
+    8.0,
+    24.0
+   ],
+   "larghezza_m": [
+    2.2,
+    4.0
+   ],
+   "fonte": "canonico dei ponti a stilate (ponti di legno medievali, Jaaninoja costruito coi metodi tradizionali 65a60cc3)"
+  },
+  "coperto": {
+   "tetto_pendenza_gradi": [
+    30,
+    45
+   ],
+   "gronda_m": [
+    0.3,
+    0.6
+   ],
+   "fonte": "canonico dei ponti coperti alpini (Kapellbrücke, ponti del Vallese)"
+  },
+  "guado": {
+   "passo_m": [
+    0.5,
+    0.7
+   ],
+   "pietra_m": [
+    0.4,
+    0.75
+   ],
+   "fonte": "canonico: passo d'uomo 0,6-0,7 m"
+  },
+  "alveo": {
+   "torrente_sassoso": {
+    "acqua_m": [
+     0.15,
+     0.4
+    ]
+   },
+   "fiume_lento": {
+    "acqua_m": [
+     0.8,
+     1.6
+    ]
+   },
+   "fosso_asciutto": {
+    "acqua_m": [
+     0.0,
+     0.0
+    ]
+   },
+   "salici_e_canne": {
+    "acqua_m": [
+     0.4,
+     1.0
+    ]
+   },
+   "mulino_vicino": {
+    "acqua_m": [
+     0.5,
+     1.0
+    ]
+   },
+   "lavandaie_o_guado": {
+    "acqua_m": [
+     0.2,
+     0.5
+    ]
+   },
+   "fonte": "canonico; sponde di massi e ciottoli in 0751476c"
+  }
+ },
+ "danni_dai_casi_reali": {
+  "tavole_rotte_o_mancanti": "f40a1983: tavole sconnesse, una mancante lascia vedere i travetti e l'acqua sotto; 345f1cab: tavole spaccate in testa, una più corta",
+  "segni_di_piena": "fascia scura e depositi di fango e rami sulle pile fino a un livello, alghe sotto (0751476c: sponde sporche di limo)",
+  "erba_fra_le_pietre": "0751476c: erba e cespugli in cima ai parapetti e sul selciato ai bordi",
+  "muschio_ed_edera": "4a739ba8: muschio sulla ghiera e sul parapetto, edera che cade dalla spalla"
+ },
+ "tinte": {
+  "erba": [
+   0.33,
+   0.42,
+   0.19
+  ],
+  "terra": [
+   0.43,
+   0.35,
+   0.25
+  ],
+  "terra_battuta": [
+   0.52,
+   0.46,
+   0.37
+  ],
+  "fango": [
+   0.26,
+   0.21,
+   0.15
+  ],
+  "limo": [
+   0.36,
+   0.32,
+   0.25
+  ],
+  "ghiaia": [
+   0.55,
+   0.52,
+   0.46
+  ],
+  "acqua_torrente": [
+   0.08,
+   0.14,
+   0.13
+  ],
+  "acqua_fiume": [
+   0.05,
+   0.1,
+   0.08
+  ],
+  "canne": [
+   0.55,
+   0.52,
+   0.3
+  ],
+  "fonte": "canonico; erba e terra come recinzione.json"
+ },
+ "variabili": {
+  "scheda": "ponte",
+  "tutte": true,
+  "file": "schede-variabili/ponte.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "arco": "forma_base.arco",
+   "profilo": "forma_base.profilo",
+   "campate": "forma_base.campate",
+   "parti": "struttura.parti",
+   "addosso": "sopra_addosso.addosso",
+   "sotto": "attorno.sotto_e_attorno",
+   "materia": "materiali_finitura_decoro.materiale",
+   "decoro": "materiali_finitura_decoro.decoro"
+  },
+  "non_costruibili": {},
+  "nota": "ogni ponte scrive in regole.variabili valore e stato; arco e profilo «non si applica» ai ponti senza arco"
+ },
+ "set": {
+  "a_se": true,
+  "terreno_sotto": false
+ }
+}

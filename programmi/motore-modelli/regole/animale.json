@@ -1,0 +1,3975 @@
+{
+ "formato": "regole-animale/1",
+ "data": "2026-12-25",
+ "nota": "Proporzioni in frazioni dell'altezza al garrese H. Le altezze vengono da misure archeozoologiche del medioevo (fonte per specie); le proporzioni del corpo sono «stima» da zootecnia e anatomia veterinaria finché lo studio C1121 (pilota quadrupede) non le misura sugli esemplari reali. I low poly di studio non danno misure (regola 4b).",
+ "griglia": {
+  "celle_per_garrese": 140,
+  "quad_facce": {
+   "bovino": 18000,
+   "cavallo": 18000,
+   "asino": 15000,
+   "pecora": 14000,
+   "capra": 13000,
+   "maiale": 14000,
+   "cane": 11000,
+   "gatto": 9000,
+   "gallina": 7000,
+   "oca": 9000
+  },
+  "pelle": 0.03,
+  "pelle_fonte": "stima: spessore di pelle e grasso che liscia i solchi (si allarga col grasso, si stringe col magro)"
+ },
+ "eta": {
+  "adulto": {
+   "H": 1.0
+  },
+  "giovane": {
+   "H": 0.62,
+   "fonte": "stima: un vitello o un puledro di qualche mese ha testa e zampe in proporzione più grandi",
+   "proporzioni": {
+    "testa": 1.18,
+    "testa_larg": 1.12,
+    "arto": 0.92,
+    "tronco": 0.88,
+    "torace": 0.86,
+    "collo_spess": 0.85,
+    "muscolo": 0.85,
+    "omero": 1.05,
+    "avambraccio": 1.08,
+    "metacarpo": 1.12,
+    "metatarso": 1.12,
+    "coscia": 1.03,
+    "gamba": 1.06,
+    "occhio_r": 1.2,
+    "pancia": 0.92
+   }
+  },
+  "vecchio": {
+   "H": 0.99,
+   "fonte": "stima: dorso insellato, magrezza, ossa più in vista",
+   "proporzioni": {
+    "insellatura": 2.0,
+    "muscolo": 0.88,
+    "pancia": 1.05
+   }
+  }
+ },
+ "pose": {
+  "in_piedi": {
+   "testa": "normale"
+  },
+  "testa_alta": {
+   "testa": "alta",
+   "girata": 25
+  },
+  "pascolo": {
+   "testa": "pascolo"
+  },
+  "passo": {
+   "testa": "normale",
+   "passo": "ant_s"
+  },
+  "girata": {
+   "testa": "normale",
+   "girata": 40
+  },
+  "sdraiata": {
+   "testa": "normale",
+   "sdraiata": true,
+   "girata": 20
+  }
+ },
+ "specie": {
+  "bovino": {
+   "scheda": "bovino",
+   "piede": "doppio_zoccolo",
+   "lana": false,
+   "H": {
+    "campo": [
+     1.0,
+     1.25
+    ],
+    "moda": 1.1,
+    "fonte": "misurato: altezze al garrese da ossa lunghe, Inghilterra orientale (EAA 143, Animal Husbandry: bovini Età del ferro 1,00-1,16 m media 1,07; primo periodo sassone 1,12-1,14; romani ~1,30; pecore 0,56-0,62)"
+   },
+   "dimorfismo": {
+    "femmina": 1.0,
+    "castrato": 1.08,
+    "maschio": 1.06
+   },
+   "dimorfismo_fonte": "stima: i buoi (castrati) crescono più a lungo e sono i più alti; i tori più pesanti",
+   "dispersione": 0.04,
+   "collo_maschio": 1.18,
+   "proporzioni": {
+    "tronco": 1.2,
+    "torace": 0.52,
+    "larg_torace": 0.4,
+    "larg_anca": 0.42,
+    "groppa": 1.0,
+    "insellatura": 0.02,
+    "punta_spalla_h": 0.6,
+    "pancia": 1.12,
+    "collo": 0.36,
+    "collo_ang": -2,
+    "testa": 0.4,
+    "testa_ang": -62,
+    "testa_larg": 0.21,
+    "muso_l": 0.14,
+    "collo_spess": 0.42,
+    "omero": 0.24,
+    "avambraccio": 0.26,
+    "metacarpo": 0.18,
+    "pastorale": 0.06,
+    "pastorale_ang": 55,
+    "metatarso": 0.22,
+    "metatarso_ang": 5,
+    "coscia": 0.33,
+    "gamba": 0.3,
+    "arto": 0.052,
+    "zoccolo_h": 0.05,
+    "zoccolo_l": 0.09,
+    "occhio_r": 0.02,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.05,
+    "muso_largo": 1.12,
+    "occhio_pos": 0.26,
+    "fronte": 1.15,
+    "nuca_cresta": 1.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 1.0,
+    "giogaia": 0.6,
+    "mammella": 1.0,
+    "scroto": 1.0,
+    "prepuzio": 1.0,
+    "cresta": 0.6,
+    "base_collo_h": 0.8
+   },
+   "proporzioni_fonte": "stima da zootecnia (rapporti garrese/lunghezza/torace di razze rustiche piccole: Kerry, Dexter, Bruna alpina originaria, Podolica)",
+   "tipi": {
+    "rossa_di_pianura": {
+     "titolo": "rossa di pianura"
+    },
+    "bruna_di_montagna": {
+     "titolo": "bruna di montagna",
+     "H": {
+      "campo": [
+       0.98,
+       1.18
+      ],
+      "moda": 1.06,
+      "fonte": "misurato: altezze al garrese da ossa lunghe, Inghilterra orientale (EAA 143, Animal Husbandry: bovini Età del ferro 1,00-1,16 m media 1,07; primo periodo sassone 1,12-1,14; romani ~1,30; pecore 0,56-0,62)"
+     },
+     "proporzioni": {
+      "testa_larg": 0.22,
+      "arto": 0.056,
+      "pancia": 1.15
+     }
+    },
+    "nera_piccola": {
+     "titolo": "nera piccola dei pascoli",
+     "H": {
+      "campo": [
+       0.95,
+       1.12
+      ],
+      "moda": 1.02,
+      "fonte": "misurato: altezze al garrese da ossa lunghe, Inghilterra orientale (EAA 143, Animal Husbandry: bovini Età del ferro 1,00-1,16 m media 1,07; primo periodo sassone 1,12-1,14; romani ~1,30; pecore 0,56-0,62)"
+     },
+     "proporzioni": {
+      "tronco": 1.24,
+      "testa": 0.38
+     }
+    },
+    "grigia_delle_steppe": {
+     "titolo": "grigia a corna lunghe",
+     "H": {
+      "campo": [
+       1.12,
+       1.35
+      ],
+      "moda": 1.22,
+      "fonte": "stima: grigie podoliche del basso medioevo, più alte delle vacche del nord"
+     },
+     "proporzioni": {
+      "tronco": 1.18,
+      "torace": 0.48,
+      "testa": 0.43,
+      "testa_larg": 0.19,
+      "pancia": 1.05,
+      "giogaia": 0.8
+     }
+    },
+    "pezzata_del_nord": {
+     "titolo": "pezzata del nord",
+     "proporzioni": {
+      "tronco": 1.22,
+      "pancia": 1.15
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "orizzontale",
+    "lunghezza": 0.17,
+    "larghezza": 0.09,
+    "a": 0.06,
+    "b": 0.05,
+    "c": 0.48,
+    "spessore": 0.006,
+    "interno": [
+     0.8,
+     0.62,
+     0.55
+    ]
+   },
+   "corna": {
+    "corte": {
+     "forma": "corto",
+     "lunghezza": 0.13,
+     "raggio": 0.025,
+     "b": 0.3,
+     "c": 0.42
+    },
+    "lira": {
+     "forma": "lira",
+     "lunghezza": 0.3,
+     "raggio": 0.03,
+     "b": 0.3,
+     "c": 0.42
+    },
+    "mezzaluna": {
+     "forma": "mezzaluna",
+     "lunghezza": 0.55,
+     "raggio": 0.034,
+     "b": 0.3,
+     "c": 0.44
+    }
+   },
+   "coda": {
+    "tipo": "pendente",
+    "lunghezza": 0.7,
+    "raggio": 0.018,
+    "fiocco": {
+     "da": 0.72,
+     "ciocche": 40,
+     "lunghezza": 0.2,
+     "larghezza": 0.012
+    }
+   },
+   "occhio_colore": [
+    0.06,
+    0.04,
+    0.03
+   ],
+   "zoccolo_colore": [
+    0.12,
+    0.1,
+    0.09
+   ],
+   "mantelli": {
+    "rosso": {
+     "colore": [
+      0.45,
+      0.2,
+      0.09
+     ],
+     "chiaro": [
+      0.7,
+      0.45,
+      0.28
+     ],
+     "ventre": 0.25,
+     "muso_chiaro": [
+      0.8,
+      0.68,
+      0.55
+     ],
+     "coda_colore": [
+      0.4,
+      0.18,
+      0.08
+     ]
+    },
+    "fromentino": {
+     "colore": [
+      0.62,
+      0.42,
+      0.24
+     ],
+     "chiaro": [
+      0.85,
+      0.72,
+      0.55
+     ],
+     "ventre": 0.35,
+     "muso_chiaro": [
+      0.88,
+      0.8,
+      0.68
+     ]
+    },
+    "bruno": {
+     "colore": [
+      0.27,
+      0.19,
+      0.13
+     ],
+     "chiaro": [
+      0.55,
+      0.45,
+      0.35
+     ],
+     "ventre": 0.2,
+     "muso_chiaro": [
+      0.8,
+      0.75,
+      0.68
+     ],
+     "dorso_scuro": 0.1
+    },
+    "nero": {
+     "colore": [
+      0.045,
+      0.04,
+      0.038
+     ],
+     "chiaro": [
+      0.1,
+      0.08,
+      0.07
+     ],
+     "ventre": 0.1
+    },
+    "grigio": {
+     "colore": [
+      0.62,
+      0.6,
+      0.55
+     ],
+     "chiaro": [
+      0.8,
+      0.78,
+      0.74
+     ],
+     "ventre": 0.25,
+     "estremita": {
+      "colore": [
+       0.08,
+       0.07,
+       0.07
+      ],
+      "muso": true
+     },
+     "occhiaie": [
+      0.25,
+      0.23,
+      0.22
+     ],
+     "orecchie_scure": [
+      0.2,
+      0.18,
+      0.17
+     ],
+     "coda_colore": [
+      0.45,
+      0.43,
+      0.4
+     ]
+    },
+    "pezzato_rosso": {
+     "colore": [
+      0.42,
+      0.18,
+      0.08
+     ],
+     "chiaro": [
+      0.7,
+      0.5,
+      0.35
+     ],
+     "ventre": 0.1,
+     "macchia": [
+      0.92,
+      0.9,
+      0.85
+     ],
+     "naso": [
+      0.75,
+      0.55,
+      0.52
+     ]
+    },
+    "pezzato_nero": {
+     "colore": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "ventre": 0.05,
+     "macchia": [
+      0.93,
+      0.92,
+      0.89
+     ],
+     "naso": [
+      0.2,
+      0.18,
+      0.18
+     ]
+    }
+   },
+   "naso_colore": [
+    0.28,
+    0.22,
+    0.22
+   ]
+  },
+  "pecora": {
+   "scheda": "pecora",
+   "piede": "doppio_zoccolo",
+   "lana": true,
+   "H": {
+    "campo": [
+     0.52,
+     0.68
+    ],
+    "moda": 0.6,
+    "fonte": "misurato: pecore altomedievali inglesi 0,56-0,62 m al garrese (EAA 143: West Stow ~0,62, Kilham ~0,56); medioevo pieno simile"
+   },
+   "dimorfismo": {
+    "femmina": 1.0,
+    "castrato": 1.04,
+    "maschio": 1.06
+   },
+   "dimorfismo_fonte": "stima",
+   "dispersione": 0.04,
+   "collo_maschio": 1.15,
+   "proporzioni": {
+    "tronco": 1.12,
+    "torace": 0.47,
+    "larg_torace": 0.36,
+    "larg_anca": 0.38,
+    "groppa": 1.0,
+    "insellatura": 0.01,
+    "punta_spalla_h": 0.62,
+    "pancia": 1.06,
+    "collo": 0.42,
+    "collo_ang": 38,
+    "testa": 0.4,
+    "testa_ang": -58,
+    "testa_larg": 0.17,
+    "muso_l": 0.13,
+    "collo_spess": 0.3,
+    "omero": 0.22,
+    "avambraccio": 0.3,
+    "metacarpo": 0.2,
+    "pastorale": 0.07,
+    "pastorale_ang": 58,
+    "metatarso": 0.25,
+    "metatarso_ang": 5,
+    "coscia": 0.32,
+    "gamba": 0.34,
+    "arto": 0.04,
+    "zoccolo_h": 0.055,
+    "zoccolo_l": 0.085,
+    "occhio_r": 0.022,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.04,
+    "muso_largo": 0.85,
+    "occhio_pos": 0.3,
+    "fronte": 0.85,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 0.8,
+    "giogaia": 0.0,
+    "mammella": 0.55,
+    "scroto": 1.3,
+    "prepuzio": 0.6,
+    "cresta": 0.0,
+    "base_collo_h": 0.84
+   },
+   "proporzioni_fonte": "stima da pecore rustiche a coda lunga e poco selezionate (Soay, Manx Loaghtan, pecore delle Alpi antiche)",
+   "tipi": {
+    "rustica_a_coda_lunga": {
+     "titolo": "rustica a coda lunga"
+    },
+    "di_montagna_cornuta": {
+     "titolo": "di montagna, cornuta",
+     "H": {
+      "campo": [
+       0.5,
+       0.62
+      ],
+      "moda": 0.56,
+      "fonte": "misurato: pecore altomedievali inglesi 0,56-0,62 m al garrese (EAA 143: West Stow ~0,62, Kilham ~0,56); medioevo pieno simile"
+     },
+     "proporzioni": {
+      "testa_larg": 0.18
+     }
+    },
+    "da_lana_di_pianura": {
+     "titolo": "da lana di pianura",
+     "H": {
+      "campo": [
+       0.58,
+       0.7
+      ],
+      "moda": 0.64,
+      "fonte": "stima: pecore da lana del basso medioevo un po' più grandi"
+     },
+     "proporzioni": {
+      "tronco": 1.18,
+      "pancia": 1.1
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "semi",
+    "lunghezza": 0.17,
+    "larghezza": 0.07,
+    "a": 0.1,
+    "b": 0.02,
+    "c": 0.5,
+    "spessore": 0.006,
+    "interno": [
+     0.85,
+     0.68,
+     0.62
+    ]
+   },
+   "corna": {
+    "spirale": {
+     "forma": "spirale",
+     "lunghezza": 0.7,
+     "raggio": 0.05,
+     "a": 0.06,
+     "b": 0.3,
+     "c": 0.3,
+     "anelli": 0.08,
+     "base_colore": [
+      0.7,
+      0.64,
+      0.52
+     ],
+     "punta_colore": [
+      0.45,
+      0.4,
+      0.33
+     ]
+    },
+    "corte": {
+     "forma": "scimitarra",
+     "lunghezza": 0.16,
+     "raggio": 0.025,
+     "a": 0.06,
+     "b": 0.3,
+     "c": 0.3,
+     "anelli": 0.06,
+     "base_colore": [
+      0.7,
+      0.64,
+      0.52
+     ],
+     "punta_colore": [
+      0.45,
+      0.4,
+      0.33
+     ]
+    }
+   },
+   "coda": {
+    "tipo": "pendente",
+    "lunghezza": 0.55,
+    "raggio": 0.04
+   },
+   "occhio_colore": [
+    0.1,
+    0.08,
+    0.03
+   ],
+   "zoccolo_colore": [
+    0.18,
+    0.16,
+    0.14
+   ],
+   "naso_colore": [
+    0.25,
+    0.2,
+    0.2
+   ],
+   "mantelli": {
+    "bianco": {
+     "colore": [
+      0.84,
+      0.79,
+      0.68
+     ],
+     "chiaro": [
+      0.9,
+      0.86,
+      0.78
+     ],
+     "ventre": 0.1,
+     "estremita": {
+      "colore": [
+       0.8,
+       0.74,
+       0.66
+      ],
+      "zampe_sotto": 0.4,
+      "muso": true
+     },
+     "coda_colore": [
+      0.84,
+      0.79,
+      0.68
+     ]
+    },
+    "bianco_faccia_nera": {
+     "colore": [
+      0.83,
+      0.78,
+      0.67
+     ],
+     "ventre": 0.1,
+     "estremita": {
+      "colore": [
+       0.07,
+       0.06,
+       0.06
+      ],
+      "zampe_sotto": 0.45,
+      "muso": true
+     },
+     "faccia_scura": [
+      0.07,
+      0.06,
+      0.06
+     ],
+     "orecchie_scure": [
+      0.07,
+      0.06,
+      0.06
+     ]
+    },
+    "nero": {
+     "colore": [
+      0.1,
+      0.085,
+      0.08
+     ],
+     "chiaro": [
+      0.2,
+      0.17,
+      0.15
+     ],
+     "ventre": 0.05
+    },
+    "bruno": {
+     "colore": [
+      0.36,
+      0.23,
+      0.14
+     ],
+     "chiaro": [
+      0.55,
+      0.4,
+      0.28
+     ],
+     "ventre": 0.2
+    },
+    "grigio": {
+     "colore": [
+      0.48,
+      0.45,
+      0.42
+     ],
+     "chiaro": [
+      0.6,
+      0.57,
+      0.53
+     ],
+     "ventre": 0.1,
+     "estremita": {
+      "colore": [
+       0.15,
+       0.13,
+       0.12
+      ],
+      "zampe_sotto": 0.4,
+      "muso": true
+     }
+    },
+    "pezzato": {
+     "colore": [
+      0.12,
+      0.1,
+      0.09
+     ],
+     "macchia": [
+      0.86,
+      0.82,
+      0.72
+     ],
+     "ventre": 0.0
+    }
+   },
+   "note_stima": {
+    "collo_ang": "stima da foto di profilo di pecore rustiche: collo portato a 35-45° sull'orizzontale"
+   }
+  },
+  "cavallo": {
+   "scheda": "cavallo",
+   "piede": "zoccolo",
+   "lana": false,
+   "H": {
+    "campo": [
+     1.22,
+     1.5
+    ],
+    "moda": 1.36,
+    "fonte": "misurato: cavalli medievali per lo più 13-14 palmi, 1,32-1,42 m (Exeter, The Warhorse in Medieval England); Beverley Hall Garth XIV-XV sec. 1,35 m (York EAU 94/60); Scozia medievale 1,22-1,47 m (Smith 1999); Polonia altomedievale media 1,35 m, campo 1,16-1,51 (Makowiecki)"
+   },
+   "dimorfismo": {
+    "femmina": 1.0,
+    "castrato": 1.02,
+    "maschio": 1.02
+   },
+   "dimorfismo_fonte": "stima",
+   "dispersione": 0.035,
+   "collo_maschio": 1.15,
+   "proporzioni": {
+    "tronco": 1.04,
+    "torace": 0.44,
+    "larg_torace": 0.33,
+    "larg_anca": 0.36,
+    "groppa": 0.99,
+    "insellatura": 0.03,
+    "punta_spalla_h": 0.64,
+    "pancia": 0.86,
+    "collo": 0.62,
+    "collo_ang": 50,
+    "testa": 0.42,
+    "testa_ang": -58,
+    "testa_larg": 0.15,
+    "muso_l": 0.2,
+    "collo_spess": 0.28,
+    "omero": 0.21,
+    "avambraccio": 0.3,
+    "metacarpo": 0.17,
+    "pastorale": 0.07,
+    "pastorale_ang": 56,
+    "metatarso": 0.25,
+    "metatarso_ang": 5,
+    "coscia": 0.3,
+    "gamba": 0.33,
+    "arto": 0.043,
+    "zoccolo_h": 0.06,
+    "zoccolo_l": 0.095,
+    "occhio_r": 0.018,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.03,
+    "muso_largo": 0.85,
+    "occhio_pos": 0.3,
+    "fronte": 0.85,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 1.0,
+    "giogaia": 0.0,
+    "mammella": 0.25,
+    "scroto": 0.7,
+    "prepuzio": 0.8,
+    "cresta": 0.45,
+    "base_collo_h": 0.8,
+    "ischio_h": 0.8,
+    "coscia_post": 0.92
+   },
+   "proporzioni_fonte": "stima da pony e cavalli rustici di taglia medievale (Exmoor, Konik, Haflinger antico, cavallino della Giara) e dalle miniature dei salteri; torace profondo circa 0,44 del garrese e ventre a metà altezza o poco sotto (rapporto zampe/torace dei cavalli rustici)",
+   "tipi": {
+    "ronzino": {
+     "titolo": "ronzino da lavoro"
+    },
+    "palafreno": {
+     "titolo": "palafreno da sella",
+     "H": {
+      "campo": [
+       1.3,
+       1.48
+      ],
+      "moda": 1.4,
+      "fonte": "misurato: cavalli medievali per lo più 13-14 palmi, 1,32-1,42 m (Exeter, The Warhorse in Medieval England); Beverley Hall Garth XIV-XV sec. 1,35 m (York EAU 94/60); Scozia medievale 1,22-1,47 m (Smith 1999); Polonia altomedievale media 1,35 m, campo 1,16-1,51 (Makowiecki)"
+     },
+     "proporzioni": {
+      "collo": 0.58,
+      "testa": 0.4,
+      "arto": 0.04
+     }
+    },
+    "cavallino_di_brughiera": {
+     "titolo": "cavallino di brughiera",
+     "H": {
+      "campo": [
+       1.15,
+       1.32
+      ],
+      "moda": 1.24,
+      "fonte": "misurato: cavalli medievali per lo più 13-14 palmi, 1,32-1,42 m (Exeter, The Warhorse in Medieval England); Beverley Hall Garth XIV-XV sec. 1,35 m (York EAU 94/60); Scozia medievale 1,22-1,47 m (Smith 1999); Polonia altomedievale media 1,35 m, campo 1,16-1,51 (Makowiecki)"
+     },
+     "proporzioni": {
+      "tronco": 1.08,
+      "testa": 0.44,
+      "collo": 0.5,
+      "arto": 0.046,
+      "pancia": 1.08
+     }
+    },
+    "destriero": {
+     "titolo": "destriero",
+     "H": {
+      "campo": [
+       1.42,
+       1.55
+      ],
+      "moda": 1.48,
+      "fonte": "misurato: i cavalli da guerra di rado oltre 15 palmi (1,52 m) (Exeter, The Warhorse)"
+     },
+     "proporzioni": {
+      "larg_torace": 0.36,
+      "collo_spess": 0.4,
+      "arto": 0.047,
+      "cresta": 0.7
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "eretto",
+    "lunghezza": 0.11,
+    "larghezza": 0.05,
+    "a": 0.04,
+    "b": 0.3,
+    "c": 0.36,
+    "spessore": 0.005,
+    "interno": [
+     0.35,
+     0.28,
+     0.25
+    ]
+   },
+   "corna": {},
+   "coda": {
+    "tipo": "pendente",
+    "lunghezza": 0.24,
+    "raggio": 0.032,
+    "fiocco": {
+     "da": 0.1,
+     "ciocche": 160,
+     "lunghezza": 0.46,
+     "larghezza": 0.024
+    }
+   },
+   "criniera": {
+    "lunghezza": 0.2,
+    "ciocche": 180,
+    "larghezza": 0.03
+   },
+   "occhio_colore": [
+    0.04,
+    0.03,
+    0.025
+   ],
+   "zoccolo_colore": [
+    0.16,
+    0.14,
+    0.12
+   ],
+   "naso_colore": [
+    0.12,
+    0.1,
+    0.1
+   ],
+   "mantelli": {
+    "baio": {
+     "colore": [
+      0.42,
+      0.22,
+      0.11
+     ],
+     "chiaro": [
+      0.5,
+      0.3,
+      0.16
+     ],
+     "ventre": 0.08,
+     "estremita": {
+      "colore": [
+       0.07,
+       0.06,
+       0.05
+      ],
+      "zampe_sotto": 0.3,
+      "muso": false
+     },
+     "crini": [
+      0.06,
+      0.05,
+      0.045
+     ],
+     "coda_colore": [
+      0.06,
+      0.05,
+      0.045
+     ]
+    },
+    "sauro": {
+     "colore": [
+      0.58,
+      0.3,
+      0.13
+     ],
+     "chiaro": [
+      0.66,
+      0.4,
+      0.2
+     ],
+     "ventre": 0.12,
+     "crini": [
+      0.66,
+      0.42,
+      0.2
+     ],
+     "coda_colore": [
+      0.66,
+      0.42,
+      0.2
+     ]
+    },
+    "morello": {
+     "colore": [
+      0.07,
+      0.06,
+      0.055
+     ],
+     "chiaro": [
+      0.12,
+      0.1,
+      0.09
+     ],
+     "ventre": 0.03,
+     "crini": [
+      0.05,
+      0.045,
+      0.04
+     ]
+    },
+    "grigio": {
+     "colore": [
+      0.72,
+      0.71,
+      0.68
+     ],
+     "chiaro": [
+      0.8,
+      0.79,
+      0.76
+     ],
+     "ventre": 0.05,
+     "estremita": {
+      "colore": [
+       0.3,
+       0.29,
+       0.28
+      ],
+      "zampe_sotto": 0.2,
+      "muso": true
+     },
+     "crini": [
+      0.55,
+      0.54,
+      0.52
+     ]
+    },
+    "falbo": {
+     "colore": [
+      0.7,
+      0.58,
+      0.4
+     ],
+     "chiaro": [
+      0.78,
+      0.68,
+      0.52
+     ],
+     "ventre": 0.12,
+     "estremita": {
+      "colore": [
+       0.1,
+       0.08,
+       0.06
+      ],
+      "zampe_sotto": 0.3,
+      "muso": false
+     },
+     "crini": [
+      0.1,
+      0.08,
+      0.06
+     ],
+     "riga": [
+      0.15,
+      0.11,
+      0.08
+     ]
+    },
+    "roano": {
+     "colore": [
+      0.55,
+      0.45,
+      0.42
+     ],
+     "chiaro": [
+      0.68,
+      0.62,
+      0.6
+     ],
+     "ventre": 0.05,
+     "estremita": {
+      "colore": [
+       0.12,
+       0.09,
+       0.08
+      ],
+      "zampe_sotto": 0.3,
+      "muso": true
+     },
+     "crini": [
+      0.1,
+      0.08,
+      0.07
+     ]
+    },
+    "pezzato": {
+     "colore": [
+      0.4,
+      0.22,
+      0.11
+     ],
+     "macchia": [
+      0.9,
+      0.88,
+      0.84
+     ],
+     "ventre": 0.0,
+     "crini": [
+      0.2,
+      0.15,
+      0.12
+     ]
+    }
+   }
+  },
+  "asino": {
+   "scheda": "asino",
+   "piede": "zoccolo",
+   "lana": false,
+   "H": {
+    "campo": [
+     0.98,
+     1.25
+    ],
+    "moda": 1.1,
+    "fonte": "stima: asini medievali senza misure trovate; campo da asini rustici mediterranei e da ossa romane (1,00-1,25 m)"
+   },
+   "dimorfismo": {
+    "femmina": 1.0,
+    "castrato": 1.02,
+    "maschio": 1.03
+   },
+   "dimorfismo_fonte": "stima",
+   "dispersione": 0.04,
+   "collo_maschio": 1.12,
+   "proporzioni": {
+    "tronco": 1.06,
+    "torace": 0.46,
+    "larg_torace": 0.32,
+    "larg_anca": 0.33,
+    "groppa": 1.0,
+    "insellatura": 0.02,
+    "punta_spalla_h": 0.64,
+    "pancia": 1.1,
+    "collo": 0.46,
+    "collo_ang": 30,
+    "testa": 0.5,
+    "testa_ang": -55,
+    "testa_larg": 0.18,
+    "muso_l": 0.2,
+    "collo_spess": 0.36,
+    "omero": 0.21,
+    "avambraccio": 0.3,
+    "metacarpo": 0.17,
+    "pastorale": 0.07,
+    "pastorale_ang": 56,
+    "metatarso": 0.24,
+    "metatarso_ang": 5,
+    "coscia": 0.3,
+    "gamba": 0.33,
+    "arto": 0.04,
+    "zoccolo_h": 0.055,
+    "zoccolo_l": 0.075,
+    "occhio_r": 0.018,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.03,
+    "muso_largo": 0.95,
+    "occhio_pos": 0.3,
+    "fronte": 0.85,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 1.0,
+    "giogaia": 0.0,
+    "mammella": 0.25,
+    "scroto": 0.7,
+    "prepuzio": 0.8,
+    "cresta": 0.25,
+    "base_collo_h": 0.8
+   },
+   "proporzioni_fonte": "stima da asini rustici (asino dell'Amiata, di Provenza, catalano piccolo) e dalle miniature",
+   "tipi": {
+    "grigio_comune": {
+     "titolo": "asino grigio comune"
+    },
+    "piccolo_da_soma": {
+     "titolo": "piccolo da soma",
+     "H": {
+      "campo": [
+       0.9,
+       1.05
+      ],
+      "moda": 0.98,
+      "fonte": "stima: asini medievali senza misure trovate; campo da asini rustici mediterranei e da ossa romane (1,00-1,25 m)"
+     },
+     "proporzioni": {
+      "testa": 0.52
+     }
+    },
+    "grande_da_mulattiere": {
+     "titolo": "grande, da mulattiere",
+     "H": {
+      "campo": [
+       1.18,
+       1.38
+      ],
+      "moda": 1.28,
+      "fonte": "stima: stalloni grandi tenuti per fare i muli (Catalogna, Poitou)"
+     },
+     "proporzioni": {
+      "arto": 0.045,
+      "testa": 0.48
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "eretto",
+    "lunghezza": 0.23,
+    "larghezza": 0.075,
+    "a": 0.04,
+    "b": 0.32,
+    "c": 0.36,
+    "spessore": 0.006,
+    "interno": [
+     0.8,
+     0.76,
+     0.7
+    ],
+    "punta_scura": true
+   },
+   "corna": {},
+   "coda": {
+    "tipo": "pendente",
+    "lunghezza": 0.48,
+    "raggio": 0.02,
+    "fiocco": {
+     "da": 0.7,
+     "ciocche": 40,
+     "lunghezza": 0.14,
+     "larghezza": 0.01
+    }
+   },
+   "criniera": {
+    "lunghezza": 0.07,
+    "ciocche": 110,
+    "larghezza": 0.016,
+    "eretta": true
+   },
+   "occhio_colore": [
+    0.04,
+    0.03,
+    0.025
+   ],
+   "zoccolo_colore": [
+    0.14,
+    0.12,
+    0.11
+   ],
+   "naso_colore": [
+    0.75,
+    0.72,
+    0.68
+   ],
+   "mantelli": {
+    "grigio_sorcino": {
+     "colore": [
+      0.46,
+      0.43,
+      0.4
+     ],
+     "chiaro": [
+      0.62,
+      0.6,
+      0.57
+     ],
+     "ventre": 0.45,
+     "estremita": {
+      "colore": [
+       0.88,
+       0.86,
+       0.82
+      ],
+      "zampe_sotto": 0.0,
+      "muso": true
+     },
+     "crini": [
+      0.2,
+      0.18,
+      0.17
+     ],
+     "riga": [
+      0.16,
+      0.14,
+      0.13
+     ],
+     "orecchie_scure": [
+      0.08,
+      0.07,
+      0.065
+     ]
+    },
+    "bruno": {
+     "colore": [
+      0.3,
+      0.22,
+      0.16
+     ],
+     "chiaro": [
+      0.45,
+      0.36,
+      0.28
+     ],
+     "ventre": 0.4,
+     "estremita": {
+      "colore": [
+       0.85,
+       0.82,
+       0.76
+      ],
+      "zampe_sotto": 0.0,
+      "muso": true
+     },
+     "crini": [
+      0.14,
+      0.11,
+      0.09
+     ],
+     "riga": [
+      0.12,
+      0.09,
+      0.07
+     ],
+     "orecchie_scure": [
+      0.08,
+      0.07,
+      0.065
+     ]
+    },
+    "morello": {
+     "colore": [
+      0.11,
+      0.095,
+      0.09
+     ],
+     "chiaro": [
+      0.2,
+      0.18,
+      0.16
+     ],
+     "ventre": 0.25,
+     "estremita": {
+      "colore": [
+       0.7,
+       0.65,
+       0.58
+      ],
+      "zampe_sotto": 0.0,
+      "muso": true
+     },
+     "crini": [
+      0.08,
+      0.07,
+      0.06
+     ],
+     "orecchie_scure": [
+      0.08,
+      0.07,
+      0.065
+     ]
+    },
+    "bianco": {
+     "colore": [
+      0.84,
+      0.82,
+      0.78
+     ],
+     "chiaro": [
+      0.9,
+      0.88,
+      0.85
+     ],
+     "ventre": 0.05,
+     "crini": [
+      0.8,
+      0.78,
+      0.74
+     ],
+     "orecchie_scure": [
+      0.08,
+      0.07,
+      0.065
+     ]
+    }
+   }
+  },
+  "capra": {
+   "scheda": "capra",
+   "piede": "doppio_zoccolo",
+   "lana": false,
+   "H": {
+    "campo": [
+     0.55,
+     0.76
+    ],
+    "moda": 0.65,
+    "fonte": "stima: per le capre medievali gli scavi non danno altezze separate dalle pecore (Salvagno e Albarella 2019 distinguono solo dalle corna); campo preso da capre rustiche europee non selezionate (0,55-0,75 m)"
+   },
+   "dimorfismo": {
+    "femmina": 1.0,
+    "castrato": 1.06,
+    "maschio": 1.08
+   },
+   "dimorfismo_fonte": "stima",
+   "dispersione": 0.045,
+   "collo_maschio": 1.15,
+   "proporzioni": {
+    "tronco": 1.1,
+    "torace": 0.45,
+    "larg_torace": 0.26,
+    "larg_anca": 0.27,
+    "groppa": 1.02,
+    "insellatura": 0.02,
+    "punta_spalla_h": 0.62,
+    "pancia": 1.0,
+    "collo": 0.44,
+    "collo_ang": 36,
+    "testa": 0.36,
+    "testa_ang": -52,
+    "testa_larg": 0.15,
+    "muso_l": 0.12,
+    "collo_spess": 0.26,
+    "omero": 0.22,
+    "avambraccio": 0.3,
+    "metacarpo": 0.2,
+    "pastorale": 0.07,
+    "pastorale_ang": 58,
+    "metatarso": 0.25,
+    "metatarso_ang": 5,
+    "coscia": 0.32,
+    "gamba": 0.34,
+    "arto": 0.036,
+    "zoccolo_h": 0.05,
+    "zoccolo_l": 0.075,
+    "occhio_r": 0.022,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.04,
+    "muso_largo": 0.75,
+    "occhio_pos": 0.3,
+    "fronte": 0.95,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 0.8,
+    "giogaia": 0.0,
+    "mammella": 0.9,
+    "scroto": 1.3,
+    "prepuzio": 0.6,
+    "cresta": 0.0,
+    "base_collo_h": 0.84,
+    "ossa": 1.3,
+    "grasso_pelle": 0.8
+   },
+   "proporzioni_fonte": "stima da capre rustiche alpine e mediterranee non selezionate (Orobica, capra di Montecristo, Girgentana antica) e dalle miniature",
+   "tipi": {
+    "alpina_rustica": {
+     "titolo": "alpina rustica"
+    },
+    "mediterranea_a_pelo_lungo": {
+     "titolo": "mediterranea a pelo lungo",
+     "proporzioni": {
+      "orecchie_l": 1.2
+     }
+    },
+    "nana_da_cortile": {
+     "titolo": "piccola da cortile",
+     "H": {
+      "campo": [
+       0.48,
+       0.62
+      ],
+      "moda": 0.55,
+      "fonte": "stima: per le capre medievali gli scavi non danno altezze separate dalle pecore (Salvagno e Albarella 2019 distinguono solo dalle corna); campo preso da capre rustiche europee non selezionate (0,55-0,75 m)"
+     },
+     "proporzioni": {
+      "testa": 0.38,
+      "arto": 0.038
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "orizzontale",
+    "lunghezza": 0.18,
+    "larghezza": 0.09,
+    "a": 0.08,
+    "b": 0.1,
+    "c": 0.48,
+    "spessore": 0.005,
+    "interno": [
+     0.8,
+     0.66,
+     0.6
+    ]
+   },
+   "corna": {
+    "scimitarra": {
+     "forma": "scimitarra",
+     "lunghezza": 0.34,
+     "raggio": 0.024,
+     "a": 0.1,
+     "b": 0.36,
+     "c": 0.22,
+     "anelli": 0.05,
+     "base_colore": [
+      0.38,
+      0.33,
+      0.27
+     ],
+     "punta_colore": [
+      0.22,
+      0.19,
+      0.16
+     ]
+    },
+    "corte": {
+     "forma": "scimitarra",
+     "lunghezza": 0.14,
+     "raggio": 0.018,
+     "a": 0.1,
+     "b": 0.36,
+     "c": 0.22,
+     "anelli": 0.04,
+     "base_colore": [
+      0.38,
+      0.33,
+      0.27
+     ],
+     "punta_colore": [
+      0.22,
+      0.19,
+      0.16
+     ]
+    },
+    "a_cavatappi": {
+     "forma": "spirale",
+     "lunghezza": 0.45,
+     "raggio": 0.022,
+     "a": 0.1,
+     "b": 0.36,
+     "c": 0.22,
+     "anelli": 0.04,
+     "base_colore": [
+      0.38,
+      0.33,
+      0.27
+     ],
+     "punta_colore": [
+      0.22,
+      0.19,
+      0.16
+     ]
+    }
+   },
+   "coda": {
+    "tipo": "alta",
+    "lunghezza": 0.17,
+    "raggio": 0.025
+   },
+   "barba": {
+    "ciocche": 28,
+    "lunghezza": 0.13,
+    "larghezza": 0.01
+   },
+   "occhio_colore": [
+    0.42,
+    0.32,
+    0.08
+   ],
+   "zoccolo_colore": [
+    0.16,
+    0.14,
+    0.12
+   ],
+   "naso_colore": [
+    0.25,
+    0.2,
+    0.2
+   ],
+   "mantelli": {
+    "bianco": {
+     "colore": [
+      0.86,
+      0.83,
+      0.76
+     ],
+     "chiaro": [
+      0.9,
+      0.88,
+      0.82
+     ],
+     "ventre": 0.05,
+     "crini": [
+      0.84,
+      0.8,
+      0.72
+     ]
+    },
+    "nero": {
+     "colore": [
+      0.08,
+      0.07,
+      0.065
+     ],
+     "chiaro": [
+      0.16,
+      0.14,
+      0.12
+     ],
+     "ventre": 0.05,
+     "crini": [
+      0.06,
+      0.055,
+      0.05
+     ]
+    },
+    "camosciato": {
+     "colore": [
+      0.48,
+      0.3,
+      0.16
+     ],
+     "chiaro": [
+      0.6,
+      0.42,
+      0.26
+     ],
+     "ventre": 0.1,
+     "estremita": {
+      "colore": [
+       0.07,
+       0.06,
+       0.05
+      ],
+      "zampe_sotto": 0.45,
+      "muso": false
+     },
+     "crini": [
+      0.08,
+      0.07,
+      0.06
+     ],
+     "riga": [
+      0.08,
+      0.07,
+      0.06
+     ]
+    },
+    "bruno": {
+     "colore": [
+      0.3,
+      0.19,
+      0.11
+     ],
+     "chiaro": [
+      0.42,
+      0.3,
+      0.2
+     ],
+     "ventre": 0.15,
+     "crini": [
+      0.2,
+      0.14,
+      0.1
+     ]
+    },
+    "grigio": {
+     "colore": [
+      0.5,
+      0.47,
+      0.44
+     ],
+     "chiaro": [
+      0.62,
+      0.59,
+      0.55
+     ],
+     "ventre": 0.1,
+     "crini": [
+      0.35,
+      0.33,
+      0.3
+     ]
+    },
+    "pezzato": {
+     "colore": [
+      0.3,
+      0.19,
+      0.11
+     ],
+     "macchia": [
+      0.88,
+      0.85,
+      0.78
+     ],
+     "ventre": 0.0,
+     "crini": [
+      0.3,
+      0.2,
+      0.12
+     ]
+    }
+   }
+  },
+  "maiale": {
+   "scheda": "maiale",
+   "piede": "doppio_zoccolo",
+   "lana": false,
+   "H": {
+    "campo": [
+     0.62,
+     0.85
+    ],
+    "moda": 0.7,
+    "fonte": "misurato: maiali medievali in Polonia, astragalo 70,4 cm (alto medioevo) e 70,0 cm (basso medioevo), metacarpo 67,9-87,7 cm (Makowiecki, Diachronic Changes in the Size of Domestic Mammals in Medieval and Post-Medieval Poland)"
+   },
+   "dimorfismo": {
+    "femmina": 1.0,
+    "castrato": 1.04,
+    "maschio": 1.05
+   },
+   "dimorfismo_fonte": "stima",
+   "dispersione": 0.05,
+   "collo_maschio": 1.2,
+   "proporzioni": {
+    "tronco": 1.12,
+    "torace": 0.58,
+    "larg_torace": 0.36,
+    "larg_anca": 0.37,
+    "groppa": 0.98,
+    "insellatura": -0.04,
+    "punta_spalla_h": 0.62,
+    "pancia": 1.02,
+    "collo": 0.1,
+    "collo_ang": 22,
+    "testa": 0.5,
+    "testa_ang": -14,
+    "testa_larg": 0.3,
+    "muso_l": 0.24,
+    "collo_spess": 0.46,
+    "omero": 0.17,
+    "avambraccio": 0.16,
+    "metacarpo": 0.1,
+    "pastorale": 0.05,
+    "pastorale_ang": 55,
+    "metatarso": 0.13,
+    "metatarso_ang": 5,
+    "coscia": 0.25,
+    "gamba": 0.21,
+    "arto": 0.07,
+    "zoccolo_h": 0.055,
+    "zoccolo_l": 0.085,
+    "occhio_r": 0.011,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.02,
+    "muso_largo": 0.62,
+    "occhio_pos": 0.34,
+    "fronte": 0.8,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 0.7,
+    "coda_spess": 0.6,
+    "giogaia": 0.0,
+    "mammella": 0.6,
+    "scroto": 1.2,
+    "prepuzio": 0.6,
+    "cresta": 0.0,
+    "base_collo_h": 0.78,
+    "ossa": 0.35,
+    "testa_forma": "grifo",
+    "grasso_pelle": 4.0,
+    "coscia_post": 1.15,
+    "pascolo_avanti": 0.22,
+    "pascolo_ang": -55,
+    "pascolo_h": 0.05,
+    "sezione_n": 2.2,
+    "muscoli_coperti": [
+     "gran_dorsale",
+     "trapezio",
+     "tricipite",
+     "spalla"
+    ],
+    "scafo": true
+   },
+   "proporzioni_fonte": "misurato: Cinta Senese adulta, lunghezza dal grifo all'attacco della coda 104-107 cm, circonferenza toracica 126-132 cm, garrese 82-90 cm, ossatura leggera ma solida, orecchie medie portate in avanti e in basso (scheda di razza, Università di Firenze, flore.unifi.it): da qui tronco 1,12 H (grifo-coda ≈ 1,24 H), torace 0,58 H e larghezza 0,36 H (circonferenza ≈ 1,5 H). Stima: testa lunga e dritta a cuneo, collo quasi assente, groppa tonda e prosciutto pieno fino al garretto, grasso sotto la pelle che liscia i solchi dei muscoli e copre le ossa",
+   "tipi": {
+    "rustico_scuro": {
+     "titolo": "rustico scuro di bosco"
+    },
+    "cinto": {
+     "titolo": "cinto (con la fascia)",
+     "proporzioni": {
+      "tronco": 1.1
+     }
+    },
+    "rosso_di_pianura": {
+     "titolo": "rosso di pianura",
+     "H": {
+      "campo": [
+       0.65,
+       0.88
+      ],
+      "moda": 0.74,
+      "fonte": "misurato: maiali medievali in Polonia, astragalo 70,4 cm (alto medioevo) e 70,0 cm (basso medioevo), metacarpo 67,9-87,7 cm (Makowiecki, Diachronic Changes in the Size of Domestic Mammals in Medieval and Post-Medieval Poland)"
+     },
+     "proporzioni": {
+      "pancia": 1.15,
+      "testa": 0.46
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "visiera",
+    "lunghezza": 0.26,
+    "larghezza": 0.2,
+    "a": 0.14,
+    "b": 0.36,
+    "c": 0.36,
+    "spessore": 0.006,
+    "interno": [
+     0.55,
+     0.4,
+     0.38
+    ],
+    "fonte": "misurato/canonico: Cinta Senese, orecchie medie dirette in avanti e in basso (scheda di razza, Università di Firenze); triangolari a punta, a tetto sopra l'occhio"
+   },
+   "corna": {},
+   "coda": {
+    "tipo": "riccia",
+    "lunghezza": 0.36,
+    "raggio": 0.02,
+    "fiocco": {
+     "da": 0.8,
+     "ciocche": 14,
+     "lunghezza": 0.06,
+     "larghezza": 0.006
+    }
+   },
+   "setole": {
+    "ciocche": 160,
+    "lunghezza": 0.09,
+    "larghezza": 0.007
+   },
+   "occhio_colore": [
+    0.1,
+    0.07,
+    0.04
+   ],
+   "zoccolo_colore": [
+    0.14,
+    0.12,
+    0.11
+   ],
+   "naso_colore": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "mantelli": {
+    "nero": {
+     "colore": [
+      0.09,
+      0.08,
+      0.075
+     ],
+     "chiaro": [
+      0.16,
+      0.14,
+      0.13
+     ],
+     "ventre": 0.05,
+     "crini": [
+      0.05,
+      0.045,
+      0.04
+     ]
+    },
+    "bruno_grigio": {
+     "colore": [
+      0.26,
+      0.22,
+      0.19
+     ],
+     "chiaro": [
+      0.36,
+      0.32,
+      0.28
+     ],
+     "ventre": 0.1,
+     "crini": [
+      0.14,
+      0.12,
+      0.1
+     ]
+    },
+    "rosso": {
+     "colore": [
+      0.55,
+      0.3,
+      0.16
+     ],
+     "chiaro": [
+      0.64,
+      0.4,
+      0.24
+     ],
+     "ventre": 0.12,
+     "crini": [
+      0.45,
+      0.25,
+      0.12
+     ]
+    },
+    "rosa_chiaro": {
+     "colore": [
+      0.78,
+      0.62,
+      0.55
+     ],
+     "chiaro": [
+      0.85,
+      0.72,
+      0.66
+     ],
+     "ventre": 0.05,
+     "crini": [
+      0.82,
+      0.72,
+      0.6
+     ]
+    },
+    "pezzato": {
+     "colore": [
+      0.09,
+      0.08,
+      0.075
+     ],
+     "macchia": [
+      0.8,
+      0.66,
+      0.6
+     ],
+     "ventre": 0.0,
+     "crini": [
+      0.06,
+      0.05,
+      0.045
+     ]
+    }
+   },
+   "cinghia_x": 0.84,
+   "cinghia_fonte": "canonico: maiale cinto nell'affresco del Buon Governo di Ambrogio Lorenzetti (Siena, 1338-39), fascia bianca su spalle e zampe anteriori"
+  },
+  "cane": {
+   "scheda": "cane",
+   "piede": "zampa",
+   "lana": false,
+   "H": {
+    "campo": [
+     0.35,
+     0.58
+    ],
+    "moda": 0.45,
+    "fonte": "misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki)"
+   },
+   "dimorfismo": {
+    "femmina": 0.96,
+    "castrato": 1.0,
+    "maschio": 1.03
+   },
+   "dimorfismo_fonte": "stima: nei cani i maschi sono di solito un po' più alti",
+   "dispersione": 0.05,
+   "collo_maschio": 1.1,
+   "proporzioni": {
+    "tronco": 1.1,
+    "torace": 0.47,
+    "larg_torace": 0.27,
+    "larg_anca": 0.24,
+    "groppa": 0.97,
+    "insellatura": 0.0,
+    "punta_spalla_h": 0.63,
+    "pancia": 0.8,
+    "collo": 0.4,
+    "collo_ang": 52,
+    "testa": 0.45,
+    "testa_ang": -18,
+    "testa_larg": 0.24,
+    "muso_l": 0.18,
+    "collo_spess": 0.21,
+    "omero": 0.25,
+    "avambraccio": 0.28,
+    "metacarpo": 0.1,
+    "pastorale": 0.03,
+    "pastorale_ang": 60,
+    "metatarso": 0.18,
+    "metatarso_ang": 14,
+    "coscia": 0.3,
+    "gamba": 0.32,
+    "arto": 0.047,
+    "zoccolo_h": 0.04,
+    "zoccolo_l": 0.08,
+    "occhio_r": 0.022,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.05,
+    "muso_largo": 1.3,
+    "occhio_pos": 0.4,
+    "fronte": 0.55,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 0.45,
+    "giogaia": 0.0,
+    "mammella": 0.25,
+    "scroto": 0.5,
+    "prepuzio": 0.5,
+    "cresta": 0.0,
+    "base_collo_h": 0.84,
+    "metacarpo_ang": 16,
+    "cupola": 1.0,
+    "ossa": 0.7,
+    "grasso_pelle": 1.0,
+    "vita": 1.0,
+    "naso_r": 0.12,
+    "testa_forma": "carnivoro",
+    "muso_rel": 0.42,
+    "occhio_b": 0.22,
+    "occhio_c": 0.36,
+    "ischio_h": 0.8,
+    "coscia_post": 0.72,
+    "scafo": false
+   },
+   "proporzioni_fonte": "stima da cani rustici non selezionati (cani di villaggio, cani da pastore e segugi antichi) e dalle tavole del Livre de la chasse di Gaston Phébus (1387-89): zampe a dita, cranio con stop, ventre retratto",
+   "tipi": {
+    "cane_di_villaggio": {
+     "titolo": "cane di villaggio"
+    },
+    "da_pastore": {
+     "titolo": "cane da pastore",
+     "H": {
+      "campo": [
+       0.48,
+       0.62
+      ],
+      "moda": 0.55,
+      "fonte": "misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki)"
+     },
+     "proporzioni": {
+      "collo_spess": 0.36
+     },
+     "orecchie": {
+      "tipo": "eretto",
+      "lunghezza": 0.16,
+      "larghezza": 0.12
+     },
+     "coda": {
+      "tipo": "bassa",
+      "fiocco": {
+       "da": 0.2,
+       "ciocche": 50,
+       "lunghezza": 0.07,
+       "larghezza": 0.028
+      }
+     }
+    },
+    "segugio": {
+     "titolo": "segugio (chien courant)",
+     "H": {
+      "campo": [
+       0.48,
+       0.6
+      ],
+      "moda": 0.54,
+      "fonte": "misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki)"
+     },
+     "proporzioni": {
+      "testa": 0.46,
+      "muso_largo": 0.65,
+      "cupola": 0.7,
+      "muso_rel": 0.5
+     },
+     "orecchie": {
+      "tipo": "pendente",
+      "lunghezza": 0.22,
+      "larghezza": 0.13
+     }
+    },
+    "levriero": {
+     "titolo": "levriero",
+     "H": {
+      "campo": [
+       0.58,
+       0.71
+      ],
+      "moda": 0.64,
+      "fonte": "misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki)"
+     },
+     "proporzioni": {
+      "torace": 0.5,
+      "larg_torace": 0.22,
+      "larg_anca": 0.2,
+      "pancia": 0.62,
+      "testa": 0.4,
+      "testa_larg": 0.17,
+      "muso_largo": 0.42,
+      "cupola": 0.55,
+      "collo": 0.42,
+      "arto": 0.034,
+      "groppa": 1.0,
+      "muscolo": 0.85,
+      "muso_rel": 0.55
+     },
+     "orecchie": {
+      "tipo": "semieretto",
+      "lunghezza": 0.1,
+      "larghezza": 0.07
+     },
+     "coda": {
+      "tipo": "bassa",
+      "lunghezza": 0.7,
+      "raggio": 0.02
+     }
+    },
+    "mastino": {
+     "titolo": "mastino da guardia (matin)",
+     "H": {
+      "campo": [
+       0.58,
+       0.71
+      ],
+      "moda": 0.64,
+      "fonte": "misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki)"
+     },
+     "proporzioni": {
+      "larg_torace": 0.34,
+      "larg_anca": 0.29,
+      "testa_larg": 0.27,
+      "muso_largo": 0.75,
+      "cupola": 1.0,
+      "collo_spess": 0.42,
+      "pancia": 0.92,
+      "arto": 0.05,
+      "muscolo": 1.15,
+      "muso_rel": 0.4
+     },
+     "orecchie": {
+      "tipo": "pendente",
+      "lunghezza": 0.12,
+      "larghezza": 0.1
+     }
+    },
+    "cagnolino": {
+     "titolo": "cagnolino da compagnia",
+     "H": {
+      "campo": [
+       0.23,
+       0.32
+      ],
+      "moda": 0.27,
+      "fonte": "misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki); cagnolini da dama nelle miniature e nei sepolcri"
+     },
+     "proporzioni": {
+      "testa": 0.46,
+      "testa_larg": 0.25,
+      "cupola": 1.2,
+      "muso_largo": 0.5,
+      "tronco": 1.18,
+      "muso_rel": 0.36
+     },
+     "orecchie": {
+      "tipo": "pendente",
+      "lunghezza": 0.18,
+      "larghezza": 0.12
+     },
+     "coda": {
+      "tipo": "alta",
+      "fiocco": {
+       "da": 0.0,
+       "ciocche": 50,
+       "lunghezza": 0.1,
+       "larghezza": 0.01
+      }
+     }
+    }
+   },
+   "orecchie": {
+    "tipo": "semieretto",
+    "lunghezza": 0.17,
+    "larghezza": 0.12,
+    "a": 0.18,
+    "b": 0.42,
+    "c": 0.34,
+    "spessore": 0.006,
+    "interno": [
+     0.62,
+     0.48,
+     0.42
+    ]
+   },
+   "corna": {},
+   "coda": {
+    "tipo": "bassa",
+    "lunghezza": 0.6,
+    "raggio": 0.036,
+    "punta": 0.55,
+    "fonte_forma": "coda del cane di villaggio a pelo corto: grossa all'attacco, si assottiglia a metà; solo il cane da pastore ha la coda frangiata"
+   },
+   "occhio_colore": [
+    0.22,
+    0.12,
+    0.05
+   ],
+   "naso_colore": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "mantelli": {
+    "fulvo": {
+     "colore": [
+      0.62,
+      0.4,
+      0.2
+     ],
+     "chiaro": [
+      0.8,
+      0.66,
+      0.46
+     ],
+     "ventre": 0.35,
+     "dorso_scuro": 0.15
+    },
+    "nero": {
+     "colore": [
+      0.07,
+      0.06,
+      0.055
+     ],
+     "chiaro": [
+      0.14,
+      0.12,
+      0.11
+     ],
+     "ventre": 0.05
+    },
+    "nero_focato": {
+     "colore": [
+      0.07,
+      0.06,
+      0.055
+     ],
+     "chiaro": [
+      0.14,
+      0.12,
+      0.11
+     ],
+     "ventre": 0.0,
+     "fuoco": [
+      0.58,
+      0.34,
+      0.15
+     ]
+    },
+    "bianco": {
+     "colore": [
+      0.86,
+      0.84,
+      0.8
+     ],
+     "chiaro": [
+      0.9,
+      0.88,
+      0.85
+     ],
+     "ventre": 0.05
+    },
+    "grigio_lupo": {
+     "colore": [
+      0.46,
+      0.42,
+      0.37
+     ],
+     "chiaro": [
+      0.76,
+      0.72,
+      0.64
+     ],
+     "ventre": 0.45,
+     "dorso_scuro": 0.45
+    },
+    "tigrato": {
+     "colore": [
+      0.52,
+      0.34,
+      0.18
+     ],
+     "chiaro": [
+      0.64,
+      0.48,
+      0.3
+     ],
+     "ventre": 0.15,
+     "riga": [
+      0.1,
+      0.08,
+      0.06
+     ]
+    },
+    "pezzato": {
+     "colore": [
+      0.4,
+      0.24,
+      0.12
+     ],
+     "macchia": [
+      0.88,
+      0.86,
+      0.82
+     ],
+     "ventre": 0.0
+    },
+    "fulvo_mascherato": {
+     "colore": [
+      0.62,
+      0.42,
+      0.22
+     ],
+     "chiaro": [
+      0.8,
+      0.66,
+      0.46
+     ],
+     "ventre": 0.3,
+     "occhiaie": [
+      0.12,
+      0.09,
+      0.07
+     ],
+     "estremita": {
+      "colore": [
+       0.12,
+       0.09,
+       0.07
+      ],
+      "muso": true
+     }
+    }
+   }
+  },
+  "gatto": {
+   "scheda": "gatto",
+   "piede": "zampa",
+   "lana": false,
+   "H": {
+    "campo": [
+     0.22,
+     0.3
+    ],
+    "moda": 0.26,
+    "fonte": "misurato: gatti medievali di Novgorod, garrese circa 26 cm e 3,5 kg dalle ossa lunghe (Zinoviev); gatti di Schleswig e di York della stessa taglia o poco meno dei gatti domestici d'oggi"
+   },
+   "dimorfismo": {
+    "femmina": 0.95,
+    "castrato": 1.02,
+    "maschio": 1.04
+   },
+   "dimorfismo_fonte": "stima",
+   "dispersione": 0.04,
+   "collo_maschio": 1.1,
+   "proporzioni": {
+    "tronco": 1.18,
+    "torace": 0.42,
+    "larg_torace": 0.33,
+    "larg_anca": 0.3,
+    "groppa": 1.04,
+    "insellatura": -0.03,
+    "punta_spalla_h": 0.6,
+    "pancia": 0.85,
+    "collo": 0.26,
+    "collo_ang": 40,
+    "testa": 0.31,
+    "testa_ang": -12,
+    "testa_larg": 0.31,
+    "muso_l": 0.1,
+    "collo_spess": 0.22,
+    "omero": 0.3,
+    "avambraccio": 0.3,
+    "metacarpo": 0.11,
+    "pastorale": 0.03,
+    "pastorale_ang": 60,
+    "metatarso": 0.28,
+    "metatarso_ang": 18,
+    "coscia": 0.38,
+    "gamba": 0.4,
+    "arto": 0.06,
+    "zoccolo_h": 0.045,
+    "zoccolo_l": 0.09,
+    "occhio_r": 0.04,
+    "appiombo_ant": 0.0,
+    "appiombo_post": -0.06,
+    "muso_largo": 1.0,
+    "occhio_pos": 0.77,
+    "fronte": 0.45,
+    "nuca_cresta": 0.0,
+    "narice": 1.0,
+    "collo_larg": 1.0,
+    "muscolo": 1.0,
+    "coda_spess": 0.55,
+    "giogaia": 0.0,
+    "mammella": 0.2,
+    "scroto": 0.4,
+    "prepuzio": 0.4,
+    "cresta": 0.0,
+    "base_collo_h": 0.84,
+    "metacarpo_ang": 10,
+    "cupola": 1.15,
+    "ossa": 0.5,
+    "grasso_pelle": 1.3,
+    "vita": 0.7,
+    "naso_r": 0.09,
+    "testa_forma": "carnivoro",
+    "muso_rel": 0.19,
+    "cuscinetti_baffi": 1,
+    "occhio_b": 0.2,
+    "occhio_c": 0.28,
+    "ischio_h": 0.84,
+    "coscia_post": 1.0,
+    "cranio_inizio": 0.16,
+    "cranio_fine": 0.41,
+    "scafo": false
+   },
+   "proporzioni_fonte": "stima da gatti domestici europei non selezionati e da gatti selvatici europei (stessa forma, poco più piccoli): corpo lungo, posteriori più lunghi, testa tonda con muso corto, occhi grandi",
+   "tipi": {
+    "soriano_di_casa": {
+     "titolo": "gatto di casa"
+    },
+    "gatto_di_stalla": {
+     "titolo": "gatto di stalla e granaio",
+     "proporzioni": {
+      "muscolo": 1.05,
+      "testa_larg": 0.29
+     }
+    },
+    "gattino": {
+     "titolo": "gattino",
+     "H": {
+      "campo": [
+       0.13,
+       0.18
+      ],
+      "moda": 0.15,
+      "fonte": "stima: gattino di 2-3 mesi"
+     },
+     "proporzioni": {
+      "testa": 0.5,
+      "testa_larg": 0.34,
+      "occhio_r": 0.036,
+      "tronco": 1.15,
+      "omero": 0.26,
+      "avambraccio": 0.26,
+      "coscia": 0.33,
+      "gamba": 0.34,
+      "metatarso": 0.24
+     },
+     "proporzioni_fonte": "stima: gattino di 2-3 mesi, testa grande rispetto al corpo, zampe corte, occhi grandi ma dentro l'orbita"
+    }
+   },
+   "orecchie": {
+    "tipo": "eretto",
+    "lunghezza": 0.17,
+    "larghezza": 0.22,
+    "a": 0.33,
+    "b": 0.44,
+    "c": 0.3,
+    "spessore": 0.006,
+    "interno": [
+     0.75,
+     0.55,
+     0.52
+    ]
+   },
+   "corna": {},
+   "coda": {
+    "tipo": "bassa",
+    "lunghezza": 1.0,
+    "raggio": 0.055,
+    "punta": 0.25,
+    "anelli": 6,
+    "fonte_forma": "coda del gatto: grossa quasi uguale fino alla punta arrotondata, lunga circa quanto il tronco"
+   },
+   "occhio_colore": [
+    0.55,
+    0.52,
+    0.12
+   ],
+   "naso_colore": [
+    0.55,
+    0.32,
+    0.3
+   ],
+   "mantelli": {
+    "soriano_grigio": {
+     "colore": [
+      0.5,
+      0.47,
+      0.42
+     ],
+     "chiaro": [
+      0.74,
+      0.7,
+      0.62
+     ],
+     "ventre": 0.4,
+     "riga": [
+      0.16,
+      0.15,
+      0.14
+     ],
+     "tigrato": true,
+     "riga_forza": 0.5,
+     "riga_passo": 0.03
+    },
+    "soriano_bruno": {
+     "colore": [
+      0.5,
+      0.38,
+      0.24
+     ],
+     "chiaro": [
+      0.72,
+      0.62,
+      0.46
+     ],
+     "ventre": 0.4,
+     "riga": [
+      0.1,
+      0.08,
+      0.06
+     ],
+     "tigrato": true,
+     "riga_forza": 0.5,
+     "riga_passo": 0.03
+    },
+    "rosso": {
+     "colore": [
+      0.74,
+      0.44,
+      0.2
+     ],
+     "chiaro": [
+      0.86,
+      0.66,
+      0.44
+     ],
+     "ventre": 0.4,
+     "riga": [
+      0.52,
+      0.26,
+      0.1
+     ],
+     "tigrato": true,
+     "riga_forza": 0.5,
+     "riga_passo": 0.03
+    },
+    "nero": {
+     "colore": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "chiaro": [
+      0.1,
+      0.09,
+      0.08
+     ],
+     "ventre": 0.0
+    },
+    "bianco_e_nero": {
+     "colore": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "macchia": [
+      0.88,
+      0.86,
+      0.82
+     ],
+     "ventre": 0.0,
+     "disegno_base": "smoking"
+    },
+    "grigio_unito": {
+     "colore": [
+      0.4,
+      0.4,
+      0.41
+     ],
+     "chiaro": [
+      0.48,
+      0.48,
+      0.49
+     ],
+     "ventre": 0.05
+    }
+   }
+  },
+  "gallina": {
+   "corpo": "uccello",
+   "scheda": "gallina",
+   "H": {
+    "campo": [
+     0.24,
+     0.32
+    ],
+    "moda": 0.28,
+    "fonte": "stima: i polli medievali erano piccoli, vicini al gallo bankiva (Gallus gallus: gallo 1-1,5 kg, gallina 0,5-1 kg) e alle razze nane di oggi; la taglia dei polli è cresciuta piano dall'età romana fino a metà Novecento (studio britannico e sudafricano, Archaeology, marzo-aprile 2019). Altezza al dorso stimata da galline rustiche nane e bankiva"
+   },
+   "dispersione": 0.05,
+   "dimorfismo": {
+    "femmina": 1.0
+   },
+   "proporzioni": {
+    "corpo_l": 1.05,
+    "corpo_h": 0.62,
+    "corpo_w": 0.55,
+    "corpo_ang": 18,
+    "collo": 0.48,
+    "collo_r": 0.095,
+    "collo_ang": 75,
+    "collo_s": 0.4,
+    "testa": 0.2,
+    "testa_r": 0.085,
+    "testa_ang": -8,
+    "becco_l": 0.09,
+    "becco_h": 0.05,
+    "becco_w": 0.045,
+    "coscia_r": 0.16,
+    "gamba": 0.3,
+    "gamba_r": 0.1,
+    "tarso": 0.3,
+    "tarso_r": 0.028,
+    "dito": 0.2,
+    "ala_l": 0.62,
+    "coda_l": 0.45,
+    "coda_ang": 40,
+    "coda_ventaglio": 22,
+    "coda_tetto": 0.7,
+    "occhio_r": 0.022,
+    "cresta_h": 0.12,
+    "bargigli_l": 0.1,
+    "falcate_l": 0.0,
+    "faccia_nuda": 1,
+    "orecchione": 1,
+    "mantellina_l": 1.0
+   },
+   "proporzioni_fonte": "stima da gallo bankiva e galline rustiche non selezionate (Valdarnese antica, Siciliana, razze nane), dalle miniature e dal Tacuinum sanitatis: corpo a uovo inclinato, collo a S, coda a tetto",
+   "celle_per_altezza": 150,
+   "pelle": 0.02,
+   "cresta": true,
+   "becco": "adunco",
+   "becco_colore": [
+    0.85,
+    0.72,
+    0.42
+   ],
+   "faccia_colore": [
+    0.78,
+    0.12,
+    0.1
+   ],
+   "occhio_colore": [
+    0.75,
+    0.4,
+    0.1
+   ],
+   "primarie": 10,
+   "secondarie": 11,
+   "timoniere": 14,
+   "cappone_falcate": true,
+   "tipi": {
+    "rustica_comune": {
+     "titolo": "gallina rustica comune"
+    },
+    "piccola_nana": {
+     "titolo": "piccola, quasi nana",
+     "scala": 0.82,
+     "proporzioni": {
+      "tarso": 0.26
+     }
+    },
+    "alta_da_combattimento": {
+     "titolo": "alta, da combattimento",
+     "scala": 1.1,
+     "proporzioni": {
+      "collo": 0.56,
+      "tarso": 0.38,
+      "gamba": 0.36,
+      "corpo_ang": 30,
+      "coda_l": 0.4,
+      "cresta_h": 0.08,
+      "corpo_w": 0.5
+     },
+     "fonte": "canonico: combattimenti di galli citati a Londra nel XII secolo (William Fitzstephen)"
+    }
+   },
+   "ruoli": {
+    "gallo": {
+     "H": {
+      "campo": [
+       0.3,
+       0.4
+      ],
+      "moda": 0.34,
+      "fonte": "stima: i polli medievali erano piccoli, vicini al gallo bankiva (Gallus gallus: gallo 1-1,5 kg, gallina 0,5-1 kg) e alle razze nane di oggi; la taglia dei polli è cresciuta piano dall'età romana fino a metà Novecento (studio britannico e sudafricano, Archaeology, marzo-aprile 2019). Altezza al dorso stimata da galline rustiche nane e bankiva"
+     },
+     "proporzioni": {
+      "collo": 0.56,
+      "tarso": 0.36,
+      "gamba": 0.34,
+      "corpo_ang": 26,
+      "coda_ang": 52,
+      "falcate_l": 1.0,
+      "cresta_h": 0.16,
+      "bargigli_l": 0.16,
+      "testa": 0.22
+     }
+    },
+    "cappone": {
+     "H": {
+      "campo": [
+       0.3,
+       0.38
+      ],
+      "moda": 0.33,
+      "fonte": "stima: i polli medievali erano piccoli, vicini al gallo bankiva (Gallus gallus: gallo 1-1,5 kg, gallina 0,5-1 kg) e alle razze nane di oggi; la taglia dei polli è cresciuta piano dall'età romana fino a metà Novecento (studio britannico e sudafricano, Archaeology, marzo-aprile 2019). Altezza al dorso stimata da galline rustiche nane e bankiva; il cappone cresce come un gallo ma resta con cresta e bargigli piccoli"
+     },
+     "proporzioni": {
+      "collo": 0.52,
+      "tarso": 0.34,
+      "corpo_w": 0.62,
+      "falcate_l": 0.8,
+      "mantellina_l": 1.3,
+      "cresta_h": 0.1
+     }
+    },
+    "pollastra": {
+     "H": {
+      "campo": [
+       0.18,
+       0.24
+      ],
+      "moda": 0.21,
+      "fonte": "stima: pollastra di 3-4 mesi"
+     },
+     "proporzioni": {
+      "cresta_h": 0.06,
+      "bargigli_l": 0.04,
+      "coda_l": 0.32
+     }
+    },
+    "pulcino": {
+     "H": {
+      "campo": [
+       0.055,
+       0.085
+      ],
+      "moda": 0.07,
+      "fonte": "stima: pulcino di pochi giorni, 5-8 cm al dorso"
+     },
+     "proporzioni": {
+      "corpo_l": 0.95,
+      "corpo_h": 0.95,
+      "corpo_w": 0.85,
+      "corpo_ang": 8,
+      "collo": 0.38,
+      "collo_r": 0.24,
+      "collo_ang": 80,
+      "testa": 0.4,
+      "testa_r": 0.21,
+      "becco_l": 0.15,
+      "becco_h": 0.09,
+      "becco_w": 0.085,
+      "coscia_r": 0.25,
+      "gamba": 0.26,
+      "gamba_r": 0.13,
+      "tarso": 0.42,
+      "tarso_r": 0.045,
+      "dito": 0.3,
+      "occhio_r": 0.045,
+      "faccia_nuda": 0,
+      "orecchione": 0
+     }
+    }
+   },
+   "piumaggi": {
+    "selvatico": {
+     "femmina": {
+      "corpo": [
+       0.45,
+       0.31,
+       0.18
+      ],
+      "petto": [
+       0.62,
+       0.42,
+       0.3
+      ],
+      "collo": [
+       0.7,
+       0.5,
+       0.22
+      ],
+      "mantellina": [
+       0.7,
+       0.5,
+       0.22
+      ],
+      "testa": [
+       0.55,
+       0.35,
+       0.18
+      ],
+      "dorso": [
+       0.42,
+       0.28,
+       0.16
+      ],
+      "ala": [
+       0.44,
+       0.3,
+       0.18
+      ],
+      "remiganti": [
+       0.3,
+       0.22,
+       0.14
+      ],
+      "coda": [
+       0.18,
+       0.14,
+       0.1
+      ],
+      "ventre": [
+       0.48,
+       0.38,
+       0.28
+      ]
+     },
+     "maschio": {
+      "corpo": [
+       0.1,
+       0.09,
+       0.08
+      ],
+      "petto": [
+       0.06,
+       0.06,
+       0.06
+      ],
+      "collo": [
+       0.85,
+       0.52,
+       0.18
+      ],
+      "mantellina": [
+       0.88,
+       0.55,
+       0.18
+      ],
+      "testa": [
+       0.75,
+       0.35,
+       0.12
+      ],
+      "dorso": [
+       0.55,
+       0.15,
+       0.08
+      ],
+      "sella": [
+       0.85,
+       0.5,
+       0.16
+      ],
+      "ala": [
+       0.55,
+       0.16,
+       0.08
+      ],
+      "copritrici": [
+       0.07,
+       0.1,
+       0.09
+      ],
+      "remiganti": [
+       0.45,
+       0.28,
+       0.14
+      ],
+      "coda": [
+       0.05,
+       0.07,
+       0.06
+      ],
+      "falcate": [
+       0.04,
+       0.08,
+       0.06
+      ],
+      "ventre": [
+       0.07,
+       0.07,
+       0.07
+      ]
+     },
+     "pulcino": {
+      "corpo": [
+       0.6,
+       0.45,
+       0.26
+      ],
+      "testa": [
+       0.52,
+       0.38,
+       0.22
+      ],
+      "ventre": [
+       0.85,
+       0.78,
+       0.55
+      ]
+     },
+     "punta_mantellina": [
+      0.12,
+      0.09,
+      0.07
+     ],
+     "matita": true,
+     "righe_collo": [
+      0.15,
+      0.11,
+      0.08
+     ]
+    },
+    "rosso": {
+     "femmina": {
+      "corpo": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "petto": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "collo": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "mantellina": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "testa": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "dorso": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "ala": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "remiganti": [
+       0.42,
+       0.22,
+       0.12
+      ],
+      "coda": [
+       0.2,
+       0.12,
+       0.08
+      ],
+      "ventre": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "sella": [
+       0.56,
+       0.3,
+       0.15
+      ],
+      "falcate": [
+       0.56,
+       0.3,
+       0.15
+      ]
+     },
+     "maschio": {
+      "corpo": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "petto": [
+       0.45,
+       0.18,
+       0.08
+      ],
+      "collo": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "mantellina": [
+       0.75,
+       0.38,
+       0.14
+      ],
+      "testa": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "dorso": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "ala": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "remiganti": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "coda": [
+       0.06,
+       0.07,
+       0.06
+      ],
+      "ventre": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "sella": [
+       0.58,
+       0.22,
+       0.1
+      ],
+      "falcate": [
+       0.05,
+       0.08,
+       0.06
+      ]
+     },
+     "pulcino": {
+      "corpo": [
+       0.8,
+       0.6,
+       0.3
+      ]
+     }
+    },
+    "nero": {
+     "comune": {
+      "corpo": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "petto": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "collo": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "mantellina": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "testa": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "dorso": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "ala": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "remiganti": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "coda": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "ventre": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "sella": [
+       0.06,
+       0.06,
+       0.07
+      ],
+      "falcate": [
+       0.04,
+       0.07,
+       0.06
+      ]
+     },
+     "pulcino": {
+      "corpo": [
+       0.1,
+       0.1,
+       0.1
+      ],
+      "ventre": [
+       0.8,
+       0.78,
+       0.65
+      ]
+     }
+    },
+    "bianco": {
+     "comune": {
+      "corpo": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "petto": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "collo": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "mantellina": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "testa": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "dorso": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "ala": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "remiganti": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "coda": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "ventre": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "sella": [
+       0.9,
+       0.89,
+       0.85
+      ],
+      "falcate": [
+       0.9,
+       0.89,
+       0.85
+      ]
+     },
+     "pulcino": {
+      "corpo": [
+       0.95,
+       0.88,
+       0.55
+      ]
+     }
+    },
+    "fulvo": {
+     "comune": {
+      "corpo": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "petto": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "collo": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "mantellina": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "testa": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "dorso": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "ala": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "remiganti": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "coda": [
+       0.68,
+       0.48,
+       0.28
+      ],
+      "ventre": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "sella": [
+       0.8,
+       0.6,
+       0.35
+      ],
+      "falcate": [
+       0.8,
+       0.6,
+       0.35
+      ]
+     },
+     "maschio": {
+      "corpo": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "petto": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "collo": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "mantellina": [
+       0.88,
+       0.65,
+       0.35
+      ],
+      "testa": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "dorso": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "ala": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "remiganti": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "coda": [
+       0.62,
+       0.4,
+       0.2
+      ],
+      "ventre": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "sella": [
+       0.82,
+       0.58,
+       0.3
+      ],
+      "falcate": [
+       0.82,
+       0.58,
+       0.3
+      ]
+     },
+     "pulcino": {
+      "corpo": [
+       0.95,
+       0.82,
+       0.48
+      ]
+     }
+    },
+    "cuculo": {
+     "comune": {
+      "corpo": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "petto": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "collo": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "mantellina": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "testa": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "dorso": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "ala": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "remiganti": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "coda": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "ventre": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "sella": [
+       0.66,
+       0.66,
+       0.66
+      ],
+      "falcate": [
+       0.66,
+       0.66,
+       0.66
+      ]
+     },
+     "barre": true,
+     "barra_colore": [
+      0.18,
+      0.18,
+      0.2
+     ],
+     "pulcino": {
+      "corpo": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "ventre": [
+       0.75,
+       0.72,
+       0.62
+      ]
+     }
+    },
+    "screziato": {
+     "comune": {
+      "corpo": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "petto": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "collo": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "mantellina": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "testa": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "dorso": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "ala": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "remiganti": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "coda": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "ventre": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "sella": [
+       0.08,
+       0.08,
+       0.09
+      ],
+      "falcate": [
+       0.08,
+       0.08,
+       0.09
+      ]
+     },
+     "screziato": true,
+     "punta": [
+      0.9,
+      0.89,
+      0.85
+     ],
+     "pulcino": {
+      "corpo": [
+       0.2,
+       0.18,
+       0.15
+      ],
+      "ventre": [
+       0.8,
+       0.75,
+       0.6
+      ]
+     }
+    }
+   },
+   "zampe_colori": {
+    "gialle": [
+     0.88,
+     0.7,
+     0.25
+    ],
+    "ardesia": [
+     0.38,
+     0.4,
+     0.45
+    ],
+    "bianche": [
+     0.88,
+     0.82,
+     0.72
+    ]
+   },
+   "pose": {
+    "in_piedi": {},
+    "becca": {
+     "becca": true
+    },
+    "allerta": {
+     "collo_ang": 86,
+     "collo_k": 1.08,
+     "testa_ang": -2
+    },
+    "accovacciata": {
+     "accovacciata": true,
+     "collo_k": 0.72,
+     "collo_ang": 62
+    },
+    "canta": {
+     "collo_ang": 60,
+     "collo_k": 1.12,
+     "testa_ang": 38,
+     "becco_aperto": 0.6,
+     "corpo_d": 8
+    },
+    "passo": {
+     "passo": "s"
+    },
+    "girata": {
+     "girata": 55
+    }
+   }
+  },
+  "oca": {
+   "corpo": "uccello",
+   "scheda": "oca",
+   "H": {
+    "campo": [
+     0.36,
+     0.48
+    ],
+    "moda": 0.42,
+    "fonte": "stima: le oche domestiche medievali europee sono della taglia dell'oca selvatica grigia (Anser anser: 74-91 cm di lunghezza, 2,5-4 kg), da cui discendono; altezza al dorso stimata da oche grigie rustiche"
+   },
+   "dispersione": 0.045,
+   "dimorfismo": {
+    "femmina": 1.0
+   },
+   "proporzioni": {
+    "corpo_l": 1.35,
+    "corpo_h": 0.74,
+    "corpo_w": 0.62,
+    "corpo_ang": 10,
+    "collo": 0.85,
+    "collo_r": 0.055,
+    "collo_ang": 72,
+    "collo_s": 0.15,
+    "testa": 0.2,
+    "testa_r": 0.072,
+    "testa_ang": -15,
+    "becco_l": 0.16,
+    "becco_h": 0.07,
+    "becco_w": 0.08,
+    "coscia_r": 0.15,
+    "gamba": 0.14,
+    "gamba_r": 0.09,
+    "tarso": 0.22,
+    "tarso_r": 0.035,
+    "dito": 0.22,
+    "ala_l": 1.05,
+    "coda_l": 0.32,
+    "coda_ang": 12,
+    "coda_ventaglio": 40,
+    "coda_tetto": 0.1,
+    "occhio_r": 0.018,
+    "cresta_h": 0,
+    "bargigli_l": 0,
+    "falcate_l": 0,
+    "faccia_nuda": 0,
+    "orecchione": 0,
+    "tubercolo": 0,
+    "ala_su": 0.15
+   },
+   "proporzioni_fonte": "stima da oche grigie rustiche e dall'oca selvatica grigia, dalle miniature (Luttrell Psalter, oca e volpe): corpo lungo e orizzontale, collo lungo poco a S, becco largo con unghia, zampe corte palmate",
+   "celle_per_altezza": 150,
+   "pelle": 0.02,
+   "cresta": false,
+   "becco": "largo",
+   "palmato": true,
+   "occhio_colore": [
+    0.2,
+    0.14,
+    0.08
+   ],
+   "primarie": 10,
+   "secondarie": 14,
+   "timoniere": 18,
+   "tipi": {
+    "grigia_comune": {
+     "titolo": "oca grigia comune"
+    },
+    "grande_bianca": {
+     "titolo": "grande, bianca",
+     "scala": 1.1,
+     "proporzioni": {
+      "corpo_w": 0.68
+     }
+    },
+    "piccola_dei_pascoli": {
+     "titolo": "piccola dei pascoli",
+     "scala": 0.88
+    }
+   },
+   "ruoli": {
+    "maschio": {
+     "H": {
+      "campo": [
+       0.4,
+       0.5
+      ],
+      "moda": 0.45,
+      "fonte": "stima: le oche domestiche medievali europee sono della taglia dell'oca selvatica grigia (Anser anser: 74-91 cm di lunghezza, 2,5-4 kg), da cui discendono; altezza al dorso stimata da oche grigie rustiche"
+     },
+     "proporzioni": {
+      "collo": 0.92,
+      "collo_r": 0.095
+     }
+    },
+    "ochetta": {
+     "H": {
+      "campo": [
+       0.26,
+       0.34
+      ],
+      "moda": 0.3,
+      "fonte": "stima: oca giovane di 2-3 mesi"
+     },
+     "proporzioni": {
+      "coda_l": 0.22,
+      "ala_l": 0.8
+     }
+    },
+    "paperotto": {
+     "H": {
+      "campo": [
+       0.09,
+       0.14
+      ],
+      "moda": 0.11,
+      "fonte": "stima: paperotto di 1-2 settimane"
+     },
+     "proporzioni": {
+      "corpo_l": 1.0,
+      "corpo_h": 0.8,
+      "corpo_w": 0.85,
+      "collo": 0.58,
+      "collo_r": 0.13,
+      "testa": 0.32,
+      "testa_r": 0.19,
+      "becco_l": 0.2,
+      "becco_h": 0.075,
+      "becco_w": 0.1,
+      "tarso": 0.36,
+      "tarso_r": 0.06,
+      "dito": 0.3,
+      "gamba": 0.2,
+      "gamba_r": 0.11,
+      "coscia_r": 0.22,
+      "occhio_r": 0.035,
+      "corpo_ang": 5,
+      "collo_ang": 70
+     }
+    }
+   },
+   "piumaggi": {
+    "grigio_selvatico": {
+     "comune": {
+      "corpo": [
+       0.46,
+       0.43,
+       0.38
+      ],
+      "petto": [
+       0.62,
+       0.6,
+       0.55
+      ],
+      "collo": [
+       0.45,
+       0.42,
+       0.38
+      ],
+      "testa": [
+       0.42,
+       0.39,
+       0.35
+      ],
+      "dorso": [
+       0.4,
+       0.37,
+       0.33
+      ],
+      "ala": [
+       0.44,
+       0.41,
+       0.37
+      ],
+      "copritrici": [
+       0.42,
+       0.4,
+       0.37
+      ],
+      "remiganti": [
+       0.25,
+       0.24,
+       0.23
+      ],
+      "coda": [
+       0.4,
+       0.38,
+       0.35
+      ],
+      "ventre": [
+       0.88,
+       0.87,
+       0.84
+      ],
+      "becco": [
+       0.92,
+       0.55,
+       0.25
+      ]
+     },
+     "orlo": [
+      0.66,
+      0.64,
+      0.6
+     ],
+     "pulcino": {
+      "corpo": [
+       0.58,
+       0.55,
+       0.32
+      ],
+      "ventre": [
+       0.8,
+       0.76,
+       0.5
+      ],
+      "becco": [
+       0.3,
+       0.28,
+       0.25
+      ]
+     }
+    },
+    "bianco": {
+     "comune": {
+      "corpo": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "petto": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "collo": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "mantellina": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "testa": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "dorso": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "ala": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "remiganti": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "coda": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "ventre": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "sella": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "falcate": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "becco": [
+       0.95,
+       0.58,
+       0.25
+      ]
+     },
+     "pulcino": {
+      "corpo": [
+       0.95,
+       0.88,
+       0.5
+      ],
+      "becco": [
+       0.9,
+       0.6,
+       0.3
+      ]
+     }
+    },
+    "pezzato": {
+     "comune": {
+      "corpo": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "petto": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "collo": [
+       0.5,
+       0.48,
+       0.44
+      ],
+      "mantellina": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "testa": [
+       0.48,
+       0.46,
+       0.42
+      ],
+      "dorso": [
+       0.5,
+       0.48,
+       0.44
+      ],
+      "ala": [
+       0.5,
+       0.48,
+       0.44
+      ],
+      "remiganti": [
+       0.4,
+       0.38,
+       0.35
+      ],
+      "coda": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "ventre": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "sella": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "falcate": [
+       0.92,
+       0.91,
+       0.88
+      ],
+      "copritrici": [
+       0.55,
+       0.53,
+       0.5
+      ],
+      "becco": [
+       0.92,
+       0.55,
+       0.25
+      ]
+     },
+     "orlo": [
+      0.66,
+      0.64,
+      0.6
+     ],
+     "pulcino": {
+      "corpo": [
+       0.7,
+       0.65,
+       0.4
+      ]
+     }
+    }
+   },
+   "zampe_colori": {
+    "arancio": [
+     0.95,
+     0.55,
+     0.25
+    ],
+    "rosa": [
+     0.9,
+     0.62,
+     0.55
+    ]
+   },
+   "pose": {
+    "in_piedi": {},
+    "pascolo": {
+     "becca": true
+    },
+    "allerta": {
+     "collo_ang": 88,
+     "collo_k": 1.04,
+     "testa_ang": -4
+    },
+    "sibila": {
+     "collo_ang": 18,
+     "collo_k": 0.95,
+     "testa_ang": -8,
+     "becco_aperto": 0.5,
+     "ali_aperte": 0.45,
+     "corpo_d": -6
+    },
+    "accovacciata": {
+     "accovacciata": true,
+     "collo_k": 0.75,
+     "collo_ang": 55
+    },
+    "passo": {
+     "passo": "s"
+    },
+    "girata": {
+     "girata": 60
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[
+ {"tipo": "ad_arco_di_pietra", "arco": "a_tutto_sesto", "profilo": "a_schiena_d_asino", "campate": "una", "parti": ["parapetto_di_pietra"], "addosso": ["muschio_ed_edera"], "sotto": "torrente_sassoso", "materia": "pietra_locale", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "ad_arco_di_pietra", "arco": "a_sesto_acuto", "profilo": "a_schiena_d_asino", "campate": "tre", "parti": ["parapetto_di_pietra", "rostri_contro_la_corrente", "piazzole_sopra_i_rostri", "edicola_o_cappella"], "addosso": ["segni_di_piena", "croce_o_statua_del_santo"], "sotto": "fiume_lento", "materia": "pietra_locale", "decoro": "dipinto", "lusso": 0.6},
+ {"tipo": "ad_arco_di_pietra", "arco": "ribassato", "profilo": "piano", "campate": "due", "parti": ["parapetto_di_pietra", "rampe_d_accesso", "torre_o_porta"], "addosso": ["erba_fra_le_pietre"], "sotto": "fosso_asciutto", "materia": "mattoni", "decoro": "chiave_d_arco_scolpita", "lusso": 0.55},
+ {"tipo": "ad_arco_di_pietra", "arco": "ribassato", "profilo": "spezzato", "campate": "molte", "parti": ["parapetto_di_pietra"], "addosso": ["neve"], "sotto": "fiume_lento", "materia": "pietra_locale", "decoro": "stemma_o_iscrizione", "lusso": 0.4},
+ {"tipo": "tronco_o_tavole_su_sponde", "profilo": "piano", "campate": "una", "parti": ["nessun_parapetto"], "addosso": ["tavole_rotte_o_mancanti"], "sotto": "torrente_sassoso", "materia": "quercia", "decoro": "nessuno", "lusso": 0.0},
+ {"tipo": "tronco_o_tavole_su_sponde", "profilo": "piano", "campate": "una", "parti": ["nessun_parapetto"], "addosso": ["muschio_ed_edera"], "sotto": "salici_e_canne", "materia": "castagno_o_larice", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "passerella_su_cavalletti", "profilo": "piano", "campate": "tre", "parti": ["parapetto_di_legno"], "addosso": [], "sotto": "lavandaie_o_guado", "materia": "quercia", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "di_legno_a_campate_su_pali", "profilo": "piano", "campate": "molte", "parti": ["parapetto_di_legno", "rostri_contro_la_corrente"], "addosso": ["segni_di_piena"], "sotto": "fiume_lento", "materia": "castagno_o_larice", "decoro": "nessuno", "lusso": 0.25},
+ {"tipo": "lastre_di_pietra_su_pile", "profilo": "piano", "campate": "tre", "parti": ["nessun_parapetto"], "addosso": ["muschio_ed_edera"], "sotto": "torrente_sassoso", "materia": "pietra_locale", "decoro": "nessuno", "lusso": 0.12},
+ {"tipo": "coperto", "profilo": "piano", "campate": "una", "parti": ["parapetto_di_legno"], "addosso": [], "sotto": "mulino_vicino", "materia": "quercia", "decoro": "dipinto", "lusso": 0.4}
+]

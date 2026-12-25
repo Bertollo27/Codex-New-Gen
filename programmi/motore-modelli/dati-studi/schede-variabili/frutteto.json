@@ -1,0 +1,274 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "frutteto",
+ "nodo": "E1 (vegetale coltivato, legnoso)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread alberi e cespugli, 25/12): canonico; da sostituire con uno studio dei frutteti e delle vigne medievali",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "iconografia dei mesi (Très Riches Heures: vendemmia di settembre, potatura di marzo), Tacuinum sanitatis (raccolta delle mele, pergole)",
+  "trattati agrari: Pietro de' Crescenzi, Ruralia commoda (1304-1309): sesti, potatura, vite a palo e a pergola",
+  "arnie di paglia a cupola (skep) nei frutteti e negli orti dei monasteri"
+ ],
+ "pezzo_motore": "libreria-regole/codice/frutteto.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "frutteto_di_meli_e_peri",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frutteto_misto_con_noci",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vigna_a_pali",
+      "frequenza": 0.25,
+      "fonte": "canonico: vite bassa legata a un palo secco, filari a 1-1,5 m"
+     },
+     {
+      "id": "pergola_di_vite",
+      "frequenza": 0.1,
+      "fonte": "canonico: pergola su pali e traverse, Tacuinum"
+     },
+     {
+      "id": "orto_frutteto_recintato",
+      "frequenza": 0.15,
+      "fonte": "canonico: orto murato o siepato con pochi alberi"
+     }
+    ]
+   },
+   {
+    "id": "stagione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fioritura",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frutti_verdi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "raccolta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spoglio_e_potatura",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "sesto_alberi",
+    "campo": [
+     5.0,
+     8.0
+    ],
+    "moda": 6.0,
+    "unita": "m",
+    "fonte": "canonico: meli e peri ad alto fusto 6-8 m, 5 m nei frutteti stretti"
+   },
+   {
+    "id": "sesto_vite",
+    "campo": [
+     0.9,
+     1.5
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "canonico: vite a palo 1-1,5 m sulla fila"
+   },
+   {
+    "id": "lato",
+    "campo": [
+     9.0,
+     14.0
+    ],
+    "moda": 12.0,
+    "unita": "m",
+    "fonte": "misura d'uso del pezzo"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "sesto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "in_filari",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_quinconce",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sparso",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "curato_e_potato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trascurato",
+      "frequenza": 0.35,
+      "fonte": "canonico: erba alta, polloni, rami secchi"
+     },
+     {
+      "id": "inselvatichito",
+      "frequenza": 0.15,
+      "fonte": "canonico: rovi, alberi caduti, nessuna potatura"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "nota": "insieme: ogni valore esce da solo col suo peso",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scala_appoggiata",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceste_di_frutta",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frutti_caduti",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna_di_potatura",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arnie_di_paglia",
+      "frequenza": 0.1,
+      "fonte": "canonico: arnie a cupola di paglia intrecciata su una panca"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "recinto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "siepe_viva",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "staccionata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muretto_a_secco",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.stagione",
+  "struttura.cura",
+  "attorno.recinto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "dietro le case",
+   "al bordo del villaggio",
+   "dentro un orto murato",
+   "sui pendii al sole (vigna)"
+  ],
+  "esclusi": [
+   "in piazza",
+   "in mezzo alla strada"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "vite",
+   "parti": [
+    "vigna_a_pali",
+    "pergola_di_vite"
+   ],
+   "regola": "niente alberi da frutto grandi, solo viti (al massimo un albero a capo filare)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stagione_dei_segni",
+   "parti": [
+    "stagione",
+    "segni"
+   ],
+   "regola": "ceste, scala e frutti caduti solo con frutti o raccolta; legna di potatura con lo spoglio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "recintato",
+   "parti": [
+    "orto_frutteto_recintato",
+    "recinto"
+   ],
+   "regola": "l'orto frutteto ha sempre un recinto",
+   "fonte": "canonico"
+  },
+  {
+   "id": "inselvatichito",
+   "parti": [
+    "inselvatichito",
+    "segni"
+   ],
+   "regola": "niente ceste né scale né arnie; rovi fra gli alberi",
+   "fonte": "canonico"
+  }
+ ]
+}

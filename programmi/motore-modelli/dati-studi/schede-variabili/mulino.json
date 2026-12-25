@@ -1,0 +1,627 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "mulino",
+ "nodo": "E221 edificio · speciali · mulino",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread edifici speciali): Bourn per il mulino a vento, Nendrum e Appennino per il ritrecine, magicoveneto per le parti; misure della ruota canoniche da sostituire",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire)",
+  "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+  "scritto (Zagnoni, mulini dell'Appennino: i primi mulini «una casetta posta sopra un torrente»; ritrecine a pale poi a cucchiaio, un giro della ruota = un giro della macina; bottaccio per l'acqua d'estate; Alpes Appenninae)",
+  "misurato (mulino a marea di Nendrum, VII sec., ruota orizzontale: macine da 0,83 m; Wikipedia «Nendrum Monastery mill»)",
+  "scheda impianto_mulino.json (thread degli impianti dei mestieri): macina 0,9-1,6 m moda 1,2, spessore 0,2-0,4, ruota 2,5-6 m moda 4",
+  "scheda edificio_speciale.json: ruota 2,5-6 m, pianta 6-12 m, pale del vento 6-12 m; parti ruota per di sotto 0,45, per di sopra 0,3, orizzontale 0,1, pale di tela 0,15"
+ ],
+ "pezzo_motore": "libreria-regole/regole/mulino.json",
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.posizione_ruota",
+  "forma_base.corpo",
+  "struttura.canale",
+  "materiali_finitura_decoro.muro"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ruota_per_di_sotto",
+      "frequenza": 0.42,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli); scheda edificio_speciale.json: ruota 2,5-6 m, pianta 6-12 m, pale del vento 6-12 m; parti ruota per di sotto 0,45, per di sopra 0,3, orizzontale 0,1, pale di tela 0,15",
+      "nota": "ruota verticale a pale piatte, l'acqua passa sotto (gora quasi in piano)"
+     },
+     {
+      "id": "ruota_per_di_sopra",
+      "frequenza": 0.28,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli); scheda edificio_speciale.json: ruota 2,5-6 m, pianta 6-12 m, pale del vento 6-12 m; parti ruota per di sotto 0,45, per di sopra 0,3, orizzontale 0,1, pale di tela 0,15",
+      "nota": "ruota a cassette, l'acqua arriva dall'alto con una doccia (salto ≥ diametro)",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 0.8,
+        "centro_europea": 1.0,
+        "nordica": 1.1
+       }
+      }
+     },
+     {
+      "id": "ruota_di_petto",
+      "frequenza": 0.08,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "ruota a mezza altezza con la canaletta curva di pietra o legno"
+     },
+     {
+      "id": "ruota_orizzontale",
+      "frequenza": 0.1,
+      "fonte": "scritto (Zagnoni, mulini dell'Appennino: i primi mulini «una casetta posta sopra un torrente»; ritrecine a pale poi a cucchiaio, un giro della ruota = un giro della macina; bottaccio per l'acqua d'estate; Alpes Appenninae); misurato (mulino a marea di Nendrum, VII sec., ruota orizzontale: macine da 0,83 m; Wikipedia «Nendrum Monastery mill»)",
+      "nota": "ritrecine sotto la casetta, l'acqua cade da una doccia inclinata",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.2,
+        "centro_europea": 1.0,
+        "nordica": 1.2
+       }
+      }
+     },
+     {
+      "id": "a_vento_a_cavalletto",
+      "frequenza": 0.12,
+      "fonte": "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire); scheda edificio_speciale.json: ruota 2,5-6 m, pianta 6-12 m, pale del vento 6-12 m; parti ruota per di sotto 0,45, per di sopra 0,3, orizzontale 0,1, pale di tela 0,15",
+      "nota": "casotto di legno girevole su un palo, quattro pale"
+     }
+    ]
+   },
+   {
+    "id": "posizione_ruota",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sul_fianco",
+      "frequenza": 0.62,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "la ruota corre lungo il muro lungo, la gora parallela al colmo"
+     },
+     {
+      "id": "sul_timpano",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "la ruota sta sul muro corto, la gora entra di testa"
+     },
+     {
+      "id": "non_si_applica",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "ruota orizzontale o mulino a vento"
+     }
+    ]
+   },
+   {
+    "id": "corpo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "un_piano",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "un_piano_e_soppalco",
+      "frequenza": 0.45,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "palco delle macine rialzato sopra gli ingranaggi"
+     },
+     {
+      "id": "due_piani",
+      "frequenza": 0.43,
+      "fonte": "canonico",
+      "nota": "abitazione del mugnaio sopra"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "ruota_sotto_diametro",
+    "campo": [
+     2.5,
+     5.0
+    ],
+    "moda": 3.6,
+    "unita": "m",
+    "fonte": "scheda edificio_speciale.json: ruota 2,5-6 m, pianta 6-12 m, pale del vento 6-12 m; parti ruota per di sotto 0,45, per di sopra 0,3, orizzontale 0,1, pale di tela 0,15"
+   },
+   {
+    "id": "ruota_sopra_diametro",
+    "campo": [
+     3.0,
+     6.0
+    ],
+    "moda": 4.2,
+    "unita": "m",
+    "fonte": "scheda impianto_mulino.json (thread degli impianti dei mestieri): macina 0,9-1,6 m moda 1,2, spessore 0,2-0,4, ruota 2,5-6 m moda 4"
+   },
+   {
+    "id": "ruota_larga",
+    "campo": [
+     0.5,
+     1.4
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pale_numero",
+    "campo": [
+     16,
+     32
+    ],
+    "moda": 24,
+    "unita": "pezzi",
+    "fonte": "canonico"
+   },
+   {
+    "id": "cassette_numero",
+    "campo": [
+     24,
+     48
+    ],
+    "moda": 36,
+    "unita": "pezzi",
+    "fonte": "canonico"
+   },
+   {
+    "id": "raggi_per_lato",
+    "campo": [
+     6,
+     12
+    ],
+    "moda": 8,
+    "unita": "pezzi",
+    "fonte": "canonico"
+   },
+   {
+    "id": "corpo_lungo",
+    "campo": [
+     6.0,
+     12.0
+    ],
+    "moda": 8.5,
+    "unita": "m",
+    "fonte": "scheda edificio_speciale.json: ruota 2,5-6 m, pianta 6-12 m, pale del vento 6-12 m; parti ruota per di sotto 0,45, per di sopra 0,3, orizzontale 0,1, pale di tela 0,15"
+   },
+   {
+    "id": "corpo_largo",
+    "campo": [
+     5.0,
+     8.0
+    ],
+    "moda": 6.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "ritrecine_diametro",
+    "campo": [
+     0.9,
+     1.6
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "casetta_lato",
+    "campo": [
+     3.2,
+     5.0
+    ],
+    "moda": 4.0,
+    "unita": "m",
+    "fonte": "scritto (Zagnoni, mulini dell'Appennino: i primi mulini «una casetta posta sopra un torrente»; ritrecine a pale poi a cucchiaio, un giro della ruota = un giro della macina; bottaccio per l'acqua d'estate; Alpes Appenninae)"
+   },
+   {
+    "id": "arco_sotto_alto",
+    "campo": [
+     1.2,
+     2.2
+    ],
+    "moda": 1.6,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "macina_diametro",
+    "campo": [
+     0.83,
+     1.6
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "misurato (mulino a marea di Nendrum, VII sec., ruota orizzontale: macine da 0,83 m; Wikipedia «Nendrum Monastery mill»); scheda impianto_mulino.json (thread degli impianti dei mestieri): macina 0,9-1,6 m moda 1,2, spessore 0,2-0,4, ruota 2,5-6 m moda 4"
+   },
+   {
+    "id": "gora_larga",
+    "campo": [
+     0.8,
+     2.2
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "salto_d_acqua",
+    "campo": [
+     0.6,
+     6.5
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)"
+   },
+   {
+    "id": "vento_corpo_lungo",
+    "campo": [
+     3.6,
+     5.5
+    ],
+    "moda": 4.42,
+    "unita": "m",
+    "fonte": "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire)"
+   },
+   {
+    "id": "vento_corpo_largo",
+    "campo": [
+     2.6,
+     3.8
+    ],
+    "moda": 3.12,
+    "unita": "m",
+    "fonte": "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire)"
+   },
+   {
+    "id": "vento_alto_al_colmo",
+    "campo": [
+     8.0,
+     11.5
+    ],
+    "moda": 9.6,
+    "unita": "m",
+    "fonte": "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire)"
+   },
+   {
+    "id": "pala_lunga",
+    "campo": [
+     7.0,
+     11.0
+    ],
+    "moda": 9.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pala_larga",
+    "campo": [
+     1.6,
+     2.6
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "palo_lato",
+    "campo": [
+     0.38,
+     0.55
+    ],
+    "moda": 0.46,
+    "unita": "m",
+    "fonte": "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire)"
+   },
+   {
+    "id": "crociera_lunga",
+    "campo": [
+     5.5,
+     7.5
+    ],
+    "moda": 6.4,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "canale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "gora_di_terra",
+      "frequenza": 0.45,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "argini d'erba, fondo fangoso"
+     },
+     {
+      "id": "canale_in_muratura",
+      "frequenza": 0.3,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)"
+     },
+     {
+      "id": "doccia_di_legno_su_cavalletti",
+      "frequenza": 0.25,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "canaletta di tavole su cavalletti, per la ruota per di sopra e l'orizzontale"
+     }
+    ]
+   },
+   {
+    "id": "vele",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tela_tesa",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "tela stesa sul telaio a graticcio"
+     },
+     {
+      "id": "tela_avvolta",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "tela arrotolata e legata lungo l'asse della pala"
+     },
+     {
+      "id": "telaio_nudo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "pale senza tela, a riposo"
+     }
+    ]
+   },
+   {
+    "id": "parti",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "paratoia",
+      "frequenza": 0.3,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "saracinesca di tavole a leva o vite sulla gora"
+     },
+     {
+      "id": "scaricatore_laterale",
+      "frequenza": 0.1,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
+      "nota": "seconda bocca che porta l'acqua oltre la ruota"
+     },
+     {
+      "id": "finestrella_sulla_ruota",
+      "frequenza": 0.15,
+      "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli) (Molinetto della Croda: finestrella sulla doccia)"
+     },
+     {
+      "id": "tettoia_dei_sacchi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scala_esterna",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "argano_dei_sacchi",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "nota": "trave sporgente sotto il colmo con carrucola"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "alghe_e_muschio_sulla_ruota",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "legno sempre bagnato: scuro, verde in basso"
+     },
+     {
+      "id": "farina_sulla_porta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pale_mancanti",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "danno: da costruire solo partendo da una foto di un caso reale (regola di Nico, 25/12); finché la foto manca il motore non lo fa"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.24,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fiume_e_salici",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carro_e_sacchi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "macine_vecchie_appoggiate",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "macine consumate appoggiate al muro"
+     },
+     {
+      "id": "aia",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "steccato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "muro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pietra_non_a_corsi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronchi",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno_ruota",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.6,
+      "fonte": "scheda impianto_mulino.json (thread degli impianti dei mestieri): macina 0,9-1,6 m moda 1,2, spessore 0,2-0,4, ruota 2,5-6 m moda 4"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.4,
+      "fonte": "scheda impianto_mulino.json (thread degli impianti dei mestieri): macina 0,9-1,6 m moda 1,2, spessore 0,2-0,4, ruota 2,5-6 m moda 4"
+     }
+    ]
+   }
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "ruota_e_acqua",
+   "parti": [
+    "tipo",
+    "canale"
+   ],
+   "regola": "la ruota per di sopra e l'orizzontale prendono l'acqua da una doccia (di legno o in muratura), quella per di sotto da una gora in piano",
+   "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)"
+  },
+  {
+   "id": "orizzontale_sopra_l_acqua",
+   "parti": [
+    "tipo",
+    "corpo"
+   ],
+   "regola": "la ruota orizzontale sta sotto una casetta piccola a un piano costruita sopra il torrente, su un arco",
+   "fonte": "scritto (Zagnoni, mulini dell'Appennino: i primi mulini «una casetta posta sopra un torrente»; ritrecine a pale poi a cucchiaio, un giro della ruota = un giro della macina; bottaccio per l'acqua d'estate; Alpes Appenninae)"
+  },
+  {
+   "id": "vento_niente_acqua",
+   "parti": [
+    "tipo",
+    "canale",
+    "posizione_ruota"
+   ],
+   "regola": "il mulino a vento non ha canale né ruota; sta su un rialzo aperto",
+   "fonte": "misurato (Bourn Mill, Cambridgeshire, il mulino a vento più vecchio d'Inghilterra, palo da un albero tagliato dopo il 1515: corpo 4,42 × 3,12 m, alto 9,60 m al colmo, palo maestro 0,46 m di lato alla base, «crowntree» 0,41 × 0,46 m, tetto ripido; Wikipedia «Bourn Windmill» e Mills Archive, Technical descriptions of English windmills, Cambridgeshire)"
+  },
+  {
+   "id": "farina",
+   "parti": [
+    "addosso"
+   ],
+   "regola": "farina sulla porta e sulle soglie dove si portano i sacchi",
+   "fonte": "scheda impianto_mulino.json (thread degli impianti dei mestieri): macina 0,9-1,6 m moda 1,2, spessore 0,2-0,4, ruota 2,5-6 m moda 4"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "fiume",
+   "gora del villaggio",
+   "collina ventosa (a vento)"
+  ],
+  "esclusi": [
+   "dentro le mura senza acqua"
+  ]
+ }
+}

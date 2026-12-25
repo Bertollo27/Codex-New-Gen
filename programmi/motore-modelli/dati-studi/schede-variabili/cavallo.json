@@ -1,0 +1,512 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "cavallo",
+ "nodo": "C1121 quadrupede · cavallo domestico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezze misurate da ossa medievali, mantelli e usi canonici (miniature, inventari), proporzioni stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "Exeter, The Warhorse in Medieval England",
+  "York EAU 94/60 Hall Garth, Beverley",
+  "Smith 1999, Dogs, cats and horses in the Scottish medieval town",
+  "Makowiecki, size of domestic mammals in medieval Poland"
+ ],
+ "pezzo_motore": "animale.py (specie cavallo)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ronzino",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavallino_di_brughiera",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 2.0,
+        "freddo_umido": 1.6
+       }
+      }
+     },
+     {
+      "id": "palafreno",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 4.0
+       }
+      }
+     },
+     {
+      "id": "destriero",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 6.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "giumenta",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "castrone",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "stallone",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "puledro",
+      "frequenza": 0.13,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.5,
+        "inverno": 0.4
+       }
+      }
+     },
+     {
+      "id": "vecchio",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "vecchio"
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     1.22,
+     1.5
+    ],
+    "moda": 1.36,
+    "unita": "m",
+    "fonte": "misurato: misurato: cavalli medievali per lo più 13-14 palmi, 1,32-1,42 m (Exeter, The Warhorse in Medieval England); Beverley Hall Garth XIV-XV sec. 1,35 m (York EAU 94/60); Scozia medievale 1,22-1,47 m (Smith 1999); Polonia altomedievale media 1,35 m, campo 1,16-1,51 (Makowiecki)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "baio",
+      "frequenza": 0.32,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sauro",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "morello",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigio",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "falbo",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2.5,
+        "orientale": 2.0
+       }
+      }
+     },
+     {
+      "id": "roano",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "unito",
+      "frequenza": 0.43,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stella",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lista",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calzini",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pomellato",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "grigio"
+       ]
+      }
+     },
+     {
+      "id": "riga_mulina",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "falbo"
+       ]
+      }
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "pezzato"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "criniera",
+    "principale": false,
+    "valori": [
+     {
+      "id": "lunga",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corta",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "nota": "tagliata per il lavoro"
+     },
+     {
+      "id": "rasata",
+      "frequenza": 0.08,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "finimenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.32,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavezza",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "mercato": 3.0,
+        "viaggio": 2.0
+       }
+      }
+     },
+     {
+      "id": "sella",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 3.0
+       },
+       "V-MES": {
+        "viaggio": 3.0
+       }
+      },
+      "solo_se": {
+       "sesso_ruolo": [
+        "giumenta",
+        "castrone",
+        "stallone",
+        "vecchio"
+       ]
+      }
+     },
+     {
+      "id": "basto",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 3.0,
+        "mercato": 2.0
+       }
+      },
+      "solo_se": {
+       "sesso_ruolo": [
+        "giumenta",
+        "castrone",
+        "stallone",
+        "vecchio"
+       ]
+      }
+     },
+     {
+      "id": "coperta",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 3.0,
+        "estate": 0.3
+       }
+      },
+      "solo_se": {
+       "sesso_ruolo": [
+        "giumenta",
+        "castrone",
+        "stallone",
+        "vecchio"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.3,
+        "restaurato": 2.0
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 2.5,
+        "restaurato": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pascolo",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 1.5,
+        "stalla": 0.3
+       }
+      }
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "viaggio": 3.0
+       }
+      }
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "nota": "i cavalli dormono per lo più in piedi"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "stalla",
+   "all_aperto",
+   "pascolo",
+   "mercato",
+   "strada",
+   "cortile"
+  ],
+  "esclusi": [
+   "camera",
+   "sala",
+   "chiesa",
+   "cucina",
+   "bottega"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "crini_e_mantello",
+   "parti": [
+    "criniera",
+    "coda"
+   ],
+   "regola": "stesso colore dei crini salvo nel sauro (crini chiari)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "lavoro_da_adulti",
+   "parti": [
+    "finimenti",
+    "sesso_ruolo"
+   ],
+   "regola": "sella, basto e coperta solo su animali adulti, mai sui puledri",
+   "fonte": "canonico"
+  }
+ ],
+ "legami_di_ricetta": [
+  "un cavallo ogni 1-3 famiglie contadine agiate",
+  "basto e sella solo con cavezza o morso"
+ ]
+}

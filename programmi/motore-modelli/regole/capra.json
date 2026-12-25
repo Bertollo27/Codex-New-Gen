@@ -1,0 +1,19 @@
+{
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "nota": "Pezzo a sé: codice/capra.py chiama animale.py con la specie fissata. Regole e misure in regole/animale.json, variabili in ricerca-reale/schede-variabili/capra.json.",
+ "variabili": {
+  "scheda": "capra",
+  "campi": {
+   "forma_base.tipo": "tipo",
+   "forma_base.sesso_ruolo": "sesso_ruolo",
+   "struttura.corna": "corna",
+   "struttura.mantello": "mantello",
+   "struttura.barba": "barba",
+   "struttura.condizione": "condizione",
+   "attorno.posa": "posa"
+  }
+ }
+}

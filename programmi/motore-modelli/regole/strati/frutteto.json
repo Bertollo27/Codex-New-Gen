@@ -1,0 +1,12 @@
+[
+ {"tipo":"frutteto_di_meli_e_peri","stagione":"raccolta","sesto":"in_filari","cura":"curato_e_potato","segni":["scala_appoggiata","ceste_di_frutta","frutti_caduti"],"recinto":"staccionata"},
+ {"tipo":"vigna_a_pali","stagione":"raccolta","sesto":"in_filari","cura":"curato_e_potato","segni":["ceste_di_frutta"],"recinto":"muretto_a_secco"},
+ {"tipo":"pergola_di_vite","stagione":"fioritura","sesto":"in_filari","cura":"trascurato","segni":["arnie_di_paglia"],"recinto":"siepe_viva"},
+ {"tipo":"frutteto_misto_con_noci","stagione":"spoglio_e_potatura","sesto":"a_quinconce","cura":"curato_e_potato","segni":["legna_di_potatura"],"recinto":"nessuno"},
+ {"tipo":"orto_frutteto_recintato","stagione":"frutti_verdi","sesto":"sparso","cura":"curato_e_potato","segni":["arnie_di_paglia"],"recinto":"muretto_a_secco"},
+ {"tipo":"frutteto_di_meli_e_peri","stagione":"fioritura","sesto":"a_quinconce","cura":"trascurato","segni":["arnie_di_paglia"],"recinto":"siepe_viva"},
+ {"tipo":"frutteto_misto_con_noci","stagione":"raccolta","sesto":"sparso","cura":"inselvatichito","segni":["frutti_caduti"],"recinto":"staccionata"},
+ {"tipo":"vigna_a_pali","stagione":"spoglio_e_potatura","sesto":"in_filari","cura":"trascurato","segni":["legna_di_potatura"],"recinto":"nessuno"},
+ {"tipo":"orto_frutteto_recintato","stagione":"raccolta","sesto":"in_filari","cura":"curato_e_potato","segni":["scala_appoggiata","ceste_di_frutta"],"recinto":"staccionata"},
+ {"tipo":"frutteto_di_meli_e_peri","stagione":"frutti_verdi","sesto":"sparso","cura":"inselvatichito","segni":[],"recinto":"nessuno"}
+]

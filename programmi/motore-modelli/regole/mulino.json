@@ -1,0 +1,250 @@
+{
+ "formato": "regole/1",
+ "pezzo": "mulino",
+ "nota": "Mulino del villaggio (edifici speciali, 25/12). Frequenze, misure e coerenze nella scheda ricerca-reale/schede-variabili/mulino.json; qui solo i numeri del motore (misure d'uso dove la scheda non ne ha). Il corpo dei mulini ad acqua è una casa (codice/casa.py) con le scelte fissate dal mulino.",
+ "set": {
+  "a_se": true
+ },
+ "misure": {
+  "ruota_sotto_diametro": {
+   "campo": [
+    2.5,
+    5.0
+   ],
+   "moda": 3.6,
+   "fonte": "scheda mulino"
+  },
+  "ruota_sopra_diametro": {
+   "campo": [
+    3.0,
+    6.0
+   ],
+   "moda": 4.2,
+   "fonte": "scheda mulino"
+  },
+  "ruota_larga": {
+   "campo": [
+    0.5,
+    1.4
+   ],
+   "moda": 0.8,
+   "fonte": "scheda mulino"
+  },
+  "pale_numero": {
+   "campo": [
+    16,
+    32
+   ],
+   "moda": 24,
+   "fonte": "scheda mulino"
+  },
+  "cassette_numero": {
+   "campo": [
+    24,
+    48
+   ],
+   "moda": 36,
+   "fonte": "scheda mulino"
+  },
+  "ritrecine_diametro": {
+   "campo": [
+    0.9,
+    1.6
+   ],
+   "moda": 1.2,
+   "fonte": "scheda mulino"
+  },
+  "casetta_lato": {
+   "campo": [
+    3.2,
+    5.0
+   ],
+   "moda": 4.0,
+   "fonte": "scheda mulino"
+  },
+  "arco_sotto_alto": {
+   "campo": [
+    1.2,
+    2.2
+   ],
+   "moda": 1.6,
+   "fonte": "scheda mulino"
+  },
+  "gora_larga": {
+   "campo": [
+    0.8,
+    2.2
+   ],
+   "moda": 1.3,
+   "fonte": "scheda mulino"
+  },
+  "vento_corpo_lungo": {
+   "campo": [
+    3.6,
+    5.5
+   ],
+   "moda": 4.42,
+   "fonte": "scheda mulino (Bourn)"
+  },
+  "vento_corpo_largo": {
+   "campo": [
+    2.6,
+    3.8
+   ],
+   "moda": 3.12,
+   "fonte": "scheda mulino (Bourn)"
+  },
+  "vento_alto_al_colmo": {
+   "campo": [
+    8.0,
+    11.5
+   ],
+   "moda": 9.6,
+   "fonte": "scheda mulino (Bourn)"
+  },
+  "pala_lunga": {
+   "campo": [
+    7.0,
+    11.0
+   ],
+   "moda": 9.0,
+   "fonte": "scheda mulino"
+  },
+  "pala_larga": {
+   "campo": [
+    1.6,
+    2.6
+   ],
+   "moda": 2.0,
+   "fonte": "scheda mulino"
+  },
+  "palo_lato": {
+   "campo": [
+    0.38,
+    0.55
+   ],
+   "moda": 0.46,
+   "fonte": "scheda mulino (Bourn)"
+  },
+  "crociera_lunga": {
+   "campo": [
+    5.5,
+    7.5
+   ],
+   "moda": 6.4,
+   "fonte": "scheda mulino"
+  },
+  "corona_alta": {
+   "campo": [
+    0.18,
+    0.3
+   ],
+   "moda": 0.22,
+   "fonte": "misura d'uso: corona della ruota (larghezza radiale dei gavelli)"
+  },
+  "albero_diametro": {
+   "campo": [
+    0.36,
+    0.55
+   ],
+   "moda": 0.44,
+   "fonte": "misura d'uso: albero ottagonale di quercia"
+  },
+  "sporto_pale": {
+   "campo": [
+    0.28,
+    0.45
+   ],
+   "moda": 0.35,
+   "fonte": "misura d'uso: pala piatta oltre la corona"
+  },
+  "spazio_ruota_muro": {
+   "campo": [
+    0.12,
+    0.3
+   ],
+   "moda": 0.18,
+   "fonte": "misura d'uso"
+  },
+  "doccia_larga": {
+   "campo": [
+    0.5,
+    1.0
+   ],
+   "moda": 0.7,
+   "fonte": "misura d'uso: canaletta di tavole"
+  },
+  "inclinazione_albero_vento": {
+   "campo": [
+    5,
+    12
+   ],
+   "moda": 8,
+   "unita": "gradi",
+   "fonte": "canonico: l'albero delle pale sale verso il davanti"
+  },
+  "macina_diametro": {
+   "campo": [
+    0.83,
+    1.6
+   ],
+   "moda": 1.2,
+   "fonte": "scheda mulino (Nendrum; scheda impianto_mulino)"
+  },
+  "raggi_per_lato": {
+   "campo": [
+    6,
+    12
+   ],
+   "moda": 8,
+   "fonte": "scheda mulino"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ]
+ },
+ "casa_per_mulino": {
+  "muro": {
+   "pietra_non_a_corsi": "pietra_non_a_corsi",
+   "pietra_a_corsi": "pietra_a_corsi",
+   "graticcio": "graticcio",
+   "tronchi": "tronchi",
+   "mattoni": "mattoni"
+  }
+ },
+ "variabili": {
+  "scheda": "mulino",
+  "tutte": true,
+  "file": "schede-variabili/mulino.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "posizione_ruota": "forma_base.posizione_ruota",
+   "corpo": "forma_base.corpo",
+   "canale": "struttura.canale",
+   "vele": "struttura.vele",
+   "parti": "struttura.parti",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "muro": "materiali_finitura_decoro.muro",
+   "legno_ruota": "materiali_finitura_decoro.legno_ruota",
+   "manto": "materiali_finitura_decoro.copertura"
+  },
+  "etichetta": [
+   [
+    "tipo",
+    "posizione_ruota"
+   ],
+   [
+    "corpo",
+    "canale",
+    "vele"
+   ],
+   [
+    "muro",
+    "manto"
+   ]
+  ]
+ }
+}

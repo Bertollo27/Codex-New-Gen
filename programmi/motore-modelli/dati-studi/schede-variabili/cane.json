@@ -1,0 +1,437 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "cane",
+ "nodo": "C1121 quadrupede · cane domestico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezze misurate da ossa medievali (Scozia, Beverley, Polonia), tipi dal Livre de la chasse di Gaston Phébus (1387-89), mantelli canonici, proporzioni stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "Smith 1999, Dogs, cats and horses in the Scottish medieval town",
+  "York EAU 94/60 Hall Garth, Beverley",
+  "Makowiecki, size of domestic mammals in medieval Poland",
+  "Gaston Phébus, Livre de la chasse (1387-89): alan, lévrier, chien courant, mâtin"
+ ],
+ "pezzo_motore": "animale.py (specie cane)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cane_di_villaggio",
+      "frequenza": 0.4,
+      "fonte": "stima",
+      "nota": "cani senza razza, i più comuni nelle ossa dei villaggi"
+     },
+     {
+      "id": "da_pastore",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "campo": 3.0,
+        "stalla": 1.5
+       }
+      }
+     },
+     {
+      "id": "mastino",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "nota": "mâtin a guardia di case e greggi"
+     },
+     {
+      "id": "segugio",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 4.0
+       }
+      }
+     },
+     {
+      "id": "levriero",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 5.0
+       }
+      }
+     },
+     {
+      "id": "cagnolino",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 6.0
+       }
+      },
+      "nota": "cagnolino da dama"
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cane",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "cagna",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "cucciolo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.0
+       }
+      }
+     },
+     {
+      "id": "cane_vecchio",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "vecchio"
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     0.35,
+     0.58
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "misurato: misurato: cani medievali al garrese 23-64 cm, media 43 (Scozia, Smith 1999); 28-68 cm, media 46 (Beverley Hall Garth, York EAU 94/60); 22,6-71 cm, media 42,5 (Polonia, Makowiecki)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fulvo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fulvo_mascherato",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "nota": "maschera nera dei mastini e degli alani"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nero_focato",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bianco",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "i levrieri e i segugi bianchi delle cacce"
+     },
+     {
+      "id": "grigio_lupo",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tigrato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "unito",
+      "frequenza": 0.62,
+      "fonte": "canonico"
+     },
+     {
+      "id": "focato",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "nero_focato"
+       ]
+      }
+     },
+     {
+      "id": "tigrato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "tigrato"
+       ]
+      }
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "pezzato"
+       ]
+      }
+     },
+     {
+      "id": "calzini",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "fulvo",
+        "nero",
+        "grigio_lupo"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "finimenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "collare",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "nota": "collare di cuoio",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 2.5
+       }
+      }
+     },
+     {
+      "id": "collare_chiodato",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "mastino",
+        "da_pastore"
+       ]
+      },
+      "nota": "collare a punte contro i lupi"
+     }
+    ]
+   },
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.3,
+        "restaurato": 2.0
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 2.5,
+        "restaurato": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.26,
+      "fonte": "canonico"
+     },
+     {
+      "id": "seduto",
+      "frequenza": 0.0,
+      "fonte": "stima",
+      "nota": "posa non ancora costruita"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pascolo",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "naso a terra, fiuta"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "strada",
+   "all_aperto",
+   "pascolo",
+   "mercato",
+   "sala",
+   "cucina",
+   "bottega",
+   "stalla",
+   "taverna"
+  ],
+  "esclusi": [
+   "chiesa"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "orecchie_gemelle",
+   "parti": [
+    "orecchio_s",
+    "orecchio_d"
+   ],
+   "regola": "stessa forma",
+   "fonte": "stima"
+  }
+ ],
+ "legami_di_ricetta": [
+  "un cane in molte case contadine",
+  "segugi e levrieri a muta, solo con cacciatori e signori",
+  "il mastino legato vicino alla porta"
+ ]
+}
