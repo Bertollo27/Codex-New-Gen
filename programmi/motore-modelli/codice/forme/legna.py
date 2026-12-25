@@ -346,6 +346,7 @@ RITORTE = []
 # ---------------------------------------------------------------- dove sta: muro, tettoia, forno, cortile
 IMPR_P, IMPR_M = [], []
 def impronta_pav(nome, cx, cy, rx, ry, *parti):
+    rx, ry = max(rx, 0.03), max(ry, 0.03)          # almeno un passo e mezzo del pavimento rado (4 cm), sennò cade fra i suoi punti
     IMPR_P.append((nome, cx - rx, cx + rx, cy - ry, cy + ry)); unisci(nome, "pavimento")
     for p in parti: unisci(p, nome)
 MURO = POS in ("muro_della_casa", "accanto_al_forno") or FORMA == "catasta_contro_il_muro"
