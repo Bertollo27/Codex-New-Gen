@@ -1,0 +1,296 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "forno_comune",
+ "nodo": "E221 (edificio, impianto)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread del metodo, 25/12); canonico e stime da sostituire con lo studio del gruppo",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Weald & Downland (forno di Hangleton)",
+  "scavi di forni di villaggio",
+  "Campus Galli"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "forno_a_cupola_isolato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "forno_sotto_tettoia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "casetta_del_forno",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "nobile": 1.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_camera",
+    "campo": [
+     1.2,
+     3.0
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_cupola",
+    "campo": [
+     0.9,
+     1.8
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_bocca",
+    "campo": [
+     0.3,
+     0.6
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_piano_cottura",
+    "campo": [
+     0.7,
+     1.0
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cupola",
+    "principale": true,
+    "valori": [
+     {
+      "id": "argilla_su_centina",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "basamento",
+    "principale": false,
+    "valori": [
+     {
+      "id": "muretto_di_pietra",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_di_paglia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_di_scandole",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "a_portata",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pale_da_forno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fascine",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "bocca",
+    "principale": false,
+    "valori": [
+     {
+      "id": "chiusa_con_lastra",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aperta",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "piazza",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "margine",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cortile_del_signore",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "catasta_di_fascine",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "superficie",
+    "principale": false,
+    "valori": [
+     {
+      "id": "argilla_crepata",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_annerita",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intonaco",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.cupola",
+  "struttura.copertura",
+  "attorno.posto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "piazza",
+   "margine del villaggio",
+   "cortile del signore"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "accanto a tetti di paglia senza distanza (oltre 5 m)"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "fuliggine",
+   "parti": [
+    "bocca",
+    "superficie"
+   ],
+   "regola": "sopra la bocca sempre annerito",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tettoia_e_tetti",
+   "parti": [
+    "copertura",
+    "tetti vicini"
+   ],
+   "regola": "stesso materiale dei tetti del villaggio",
+   "fonte": "canonico"
+  }
+ ]
+}

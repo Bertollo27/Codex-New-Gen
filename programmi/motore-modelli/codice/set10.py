@@ -18,7 +18,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 PEZZO, OUT = sys.argv[1], sys.argv[2]; S0 = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 os.makedirs(OUT, exist_ok=True)
 # Un pezzo nuovo si dichiara da sé, senza toccare questo file: in regole/<pezzo>.json
-#   "set": {"a_se": true, "sfoltire": false}   (a_se: lanciato come codice/<pezzo>.py SEME CARTELLA; sfoltire: DECIMATE nel set)
+#   "set": {"a_se": true, "sfoltire": false, "terreno_sotto": false}   (a_se: lanciato come codice/<pezzo>.py SEME CARTELLA; sfoltire: DECIMATE nel set; terreno_sotto: piano chiaro sotto il set)
 try:
     _set = json.load(open(os.path.join(QUI, "..", "regole", PEZZO + ".json"), encoding="utf-8")).get("set", {})
 except (OSError, ValueError):
@@ -205,11 +205,13 @@ me.materials.append(mp); me.shade_smooth()
 o = bpy.data.objects.new("scala · archetipo 0 uomo adulto", me); sc.collection.objects.link(o)
 xs = -2 * W - dim[:, 0].max() / 2 - 0.9; o.location = (xs, 0, 0)
 scritta(f"scala: archetipo 0\nuomo adulto {V[:, 1].max():.2f} m", xs, 0, V[:, 1].max() + 0.25, 0.08, "scritta scala")
-# terreno chiaro sotto tutto (aiuta a leggere appoggio e grandezza)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.45, D / 2, -0.012)); t = bpy.context.object; t.name = "terreno"
-t.scale = (5 * W + 3, 2 * D + 3, 1)
-mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1)
-t.data.materials.append(mg)
+# terreno chiaro sotto tutto (aiuta a leggere appoggio e grandezza); "set": {"terreno_sotto": false} lo toglie
+# per i pezzi che scendono sotto lo zero (pozzanghere, alvei, fossi), che il piano coprirebbe
+if _set.get("terreno_sotto", True):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.45, D / 2, -0.012)); t = bpy.context.object; t.name = "terreno"
+    t.scale = (5 * W + 3, 2 * D + 3, 1)
+    mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1)
+    t.data.materials.append(mg)
 for o, r in DA_SFOLTIRE:
     d = o.modifiers.new("set", "DECIMATE"); d.ratio = r
     d.use_collapse_triangulate = True       # senza, BM_faces_join rifà le facce a n lati e su maglie grandi impiega ore (il glTF triangola comunque)
