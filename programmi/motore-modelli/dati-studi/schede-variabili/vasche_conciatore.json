@@ -1,0 +1,340 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "vasche_conciatore",
+ "nodo": "E221 (impianto) · vasche e cortile del conciatore",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico da scavi e trattati; gli attrezzi a mano li fa il thread degli attrezzi (qui solo quelli legati alle vasche: pertica a uncino, coltello sul cavalletto)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, abitato",
+ "fonti_generali": [
+  "concerie medievali scavate (Leicester, Northampton, York, Bordesley; Shaw 1996, «The excavation of a later 15th- to 17th-century tanning complex»; Thomson 1981): fosse rettangolari in fila scavate nel terreno, rivestite di tavole, d'argilla o di pietre, vicino all'acqua, fuori dall'abitato per l'odore (canonico)",
+  "Hausbuch della fondazione Mendel (Norimberga, dal 1425, «Lederer», «Gerber»): il conciatore scarna la pelle sul cavalletto curvo col coltello a due manici; tini di legno, pelli stese sulle pertiche (canonico)",
+  "processo: rinverdimento in acqua, calcinaio (calce: pelli bianche e gonfie), scarnatura e depilazione sul cavalletto, concia per mesi in fosse a strati di pelle e corteccia di quercia macinata (liquido bruno scuro), asciugatura appesa (canonico)",
+  "cortili di conceria: mucchi di corteccia, botti di calce, pelli appese, carniccio e peli di scarto, terreno fradicio (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/conceria.py",
+ "principali": [
+  "forma_base.tipo",
+  "sopra_addosso.contenuti",
+  "attorno.attorno"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "fuori dall'abitato, sotto vento",
+   "lungo un torrente o un canale"
+  ],
+  "esclusi": [
+   "piazza",
+   "dentro una casa"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "ordine_del_lavoro",
+   "parti": [
+    "contenuti"
+   ],
+   "regola": "una fila di vasche ha più stadi insieme: acqua, calce, concia; la calce sta vicino al cavalletto per scarnare",
+   "fonte": "canonico"
+  },
+  {
+   "id": "acqua",
+   "parti": [
+    "attorno"
+   ],
+   "regola": "ci vuole acqua corrente vicino: canaletta o secchi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pelli_e_stadio",
+   "parti": [
+    "pelli",
+    "contenuti"
+   ],
+   "regola": "le pelli nella calce sono bianche e gonfie, nella concia brune; quelle appese sono già conciate o rasate",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fosse_interrate_in_fila",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "fosse rettangolari scavate, bordo a filo del terreno"
+     },
+     {
+      "id": "tini_di_legno_fuori_terra",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "tini a doghe cerchiati, in piedi"
+     },
+     {
+      "id": "vasche_in_muratura",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "nota": "vasche murate con le sponde fuori terra"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "numero_vasche",
+    "campo": [
+     3,
+     8
+    ],
+    "moda": 5,
+    "unita": "n",
+    "fonte": "canonico"
+   },
+   {
+    "id": "lato_vasca",
+    "campo": [
+     0.9,
+     1.8
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "rivestimento",
+    "valori": [
+     {
+      "id": "tavole",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "argilla",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.4
+       }
+      }
+     },
+     {
+      "id": "pietre",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "bordo",
+    "valori": [
+     {
+      "id": "travi_di_bordo",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuti",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "acqua_del_rinverdimento",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calcinaio",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "concia_di_corteccia",
+      "frequenza": 0.9,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vasca_vuota",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "pelli",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "pelli_in_ammollo",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pelli_sul_bordo",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pelli_appese_ad_asciugare",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "schiuma_e_pellicola",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bordi_incrostati_di_calce",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terreno_fradicio",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "macchie_di_concia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "cavalletto_per_scarnare",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rastrelliera_ad_asciugare",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mucchio_di_corteccia",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "botti_di_calce",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pertiche_a_uncino",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canaletta_d_acqua",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carniccio_e_peli_di_scarto",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "animale",
+    "valori": [
+     {
+      "id": "bovino",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ovino_caprino",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "misto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ }
+}

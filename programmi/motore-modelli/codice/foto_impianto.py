@@ -36,6 +36,12 @@ if not os.environ.get("MIRA") and ag.get("bocca"):       # forni: la bocca e que
     bo = ag["bocca"]; os.environ["MIRA"] = f"{bo['x']},{bo['y'] - 0.3},{bo['altezza_piano'] * 0.9},{4.6 + 0.3 * max(0, ing[0] - 4.6)}"
 if not os.environ.get("MIRA") and ag.get("tornio"):       # tornio del vasaio: la ruota e la bottega attorno
     to = ag["tornio"]; os.environ["MIRA"] = f"{to['x']},{to['y'] + 0.2},{to['testa_z'] * 0.8},4.8"
+if not os.environ.get("MIRA") and ag.get("torchio"):      # torchio: il letto col carico, la vite e la tinozza davanti
+    tc = ag["torchio"]; xm = tc["x"] + tc.get("leva", 0) * 0.3; os.environ["MIRA"] = f"{xm},{tc['y'] - 0.4},{tc['alto'] * 0.35},{3.0 + 0.5 * tc.get('leva', 0) + tc['lato']}"
+if not os.environ.get("MIRA") and ag.get("carbonaia"):    # carbonaia nel bosco: il cumulo con l'aia attorno
+    cb = ag["carbonaia"]; os.environ["MIRA"] = f"{cb['x']},{cb['y'] - 0.5},{cb['alta'] * 0.4},{5.0 + 1.4 * cb['raggio']}"
+if not os.environ.get("MIRA") and ag.get("vasche"):       # conceria all'aperto: le vasche col cortile davanti
+    vs = ag["vasche"]; os.environ["MIRA"] = f"{(vs['x0'] + vs['x1']) / 2},{(vs['y0'] + vs['y1']) / 2 - 0.8},0.2,{3.8 + 0.6 * max(vs['x1'] - vs['x0'], vs['y1'] - vs['y0'])}"
 if not os.environ.get("MIRA") and ag.get("fornace"):      # fornace all'aperto: la bocca, la fornace e quel che c'è attorno
     fn = ag["fornace"]; os.environ["MIRA"] = f"{fn['x']},{fn['y'] - 0.6},{fn['cima_z'] * 0.45},{6.2 + 1.2 * max(0, fn['raggio'] - 1.0)}"
 if not os.environ.get("MIRA") and ag.get("telaio"):      # telaio: il centro del telaio all'altezza del petto

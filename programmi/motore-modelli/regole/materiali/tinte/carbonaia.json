@@ -1,0 +1,112 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "carbonaia",
+ "nota": "tinte sRGB della carbonaia: terre (di bosco, nera di carbonaia, di copertura, fresca dei rattoppi), cortecce per essenza, carbone, cenere, fumo bianco e azzurrino (thread degli impianti, 25/12; canonico da carbonaie ricostruite)",
+ "colori": {
+  "carbonaia_corteccia_faggio": [
+   0.52,
+   0.5,
+   0.46
+  ],
+  "carbonaia_corteccia_quercia": [
+   0.33,
+   0.28,
+   0.23
+  ],
+  "carbonaia_corteccia_castagno": [
+   0.4,
+   0.33,
+   0.27
+  ],
+  "carbonaia_terra_di_carbonaia": [
+   0.2,
+   0.18,
+   0.16
+  ],
+  "carbonaia_terra_di_bosco": [
+   0.38,
+   0.3,
+   0.22
+  ],
+  "carbonaia_terra_di_copertura": [
+   0.34,
+   0.28,
+   0.22
+  ],
+  "carbonaia_terra_secca": [
+   0.52,
+   0.47,
+   0.42
+  ],
+  "carbonaia_terra_fresca": [
+   0.24,
+   0.19,
+   0.15
+  ],
+  "carbonaia_terra_viva": [
+   0.5,
+   0.38,
+   0.26
+  ],
+  "carbonaia_erba_secca": [
+   0.55,
+   0.5,
+   0.32
+  ],
+  "carbonaia_foglie_secche": [
+   0.5,
+   0.37,
+   0.24
+  ],
+  "carbonaia_paglia": [
+   0.78,
+   0.68,
+   0.42
+  ],
+  "carbonaia_muschio": [
+   0.32,
+   0.38,
+   0.2
+  ],
+  "carbonaia_foro": [
+   0.06,
+   0.05,
+   0.045
+  ],
+  "carbonaia_carbone": [
+   0.07,
+   0.07,
+   0.075
+  ],
+  "carbonaia_cenere": [
+   0.62,
+   0.6,
+   0.57
+  ],
+  "carbonaia_ombra_legna": [
+   0.09,
+   0.07,
+   0.06
+  ],
+  "carbonaia_fumo_bianco": [
+   0.88,
+   0.88,
+   0.86
+  ],
+  "carbonaia_fumo_azzurro": [
+   0.7,
+   0.74,
+   0.8
+  ],
+  "carbonaia_tela": [
+   0.62,
+   0.56,
+   0.45
+  ],
+  "carbonaia_acqua": [
+   0.2,
+   0.24,
+   0.22
+  ]
+ }
+}
