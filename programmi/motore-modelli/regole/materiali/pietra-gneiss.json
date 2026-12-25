@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "pietra.gneiss",
+ "gruppo": "materiale",
+ "famiglia": "pietra",
+ "titolo": "Gneiss a bande",
+ "peso": 0.1,
+ "descrizione": "gneiss a bande",
+ "tinte": [
+  [
+   0.55,
+   0.53,
+   0.5
+  ],
+  [
+   0.45,
+   0.43,
+   0.41
+  ],
+  [
+   0.62,
+   0.6,
+   0.56
+  ]
+ ],
+ "malta": [
+  0.62,
+  0.6,
+  0.55
+ ],
+ "grana": 0.1,
+ "chiazze": 0.14,
+ "fonte": "colori indicativi a occhio (canonico)"
+}

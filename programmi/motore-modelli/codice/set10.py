@@ -9,10 +9,23 @@
 #  -> CARTELLA/<pezzo>-set10.glb, CARTELLA/<pezzo>-set10.json (registro di ogni esemplare), CARTELLA/pezzi/<n>/
 import os, sys, json, subprocess
 import numpy as np
-A_SE = {"muro", "masso", "pavimento"}            # pezzi con uno script a sé; gli altri passano dalla catena
+A_SE = {"muro", "masso", "pavimento", "porta", "finestra", "camino", "scala", "tetto", "campo", "recinzione",
+        "pozzo", "ponte", "acqua", "albero", "conifera", "cespuglio",
+        "pollaio", "porcile", "granaio", "tettoia", "latrina", "capanno", "piccionaia", "letamaio", "arnia", "mangiatoia", "trogolo", "aratro",
+        "chiesa", "mulino", "fucina", "taverna", "stalla"}            # pezzi con uno script a sé; gli altri passano dalla catena
+SENZA_SFOLTIRE = {"muro", "masso", "pavimento", "albero", "conifera", "cespuglio"}   # la maglia la tiene già il generatore (le foglie sfoltite si rompono)
 QUI = os.path.dirname(os.path.abspath(__file__))
 PEZZO, OUT = sys.argv[1], sys.argv[2]; S0 = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 os.makedirs(OUT, exist_ok=True)
+# Un pezzo nuovo si dichiara da sé, senza toccare questo file: in regole/<pezzo>.json
+#   "set": {"a_se": true, "sfoltire": false}   (a_se: lanciato come codice/<pezzo>.py SEME CARTELLA; sfoltire: DECIMATE nel set)
+try:
+    _set = json.load(open(os.path.join(QUI, "..", "regole", PEZZO + ".json"), encoding="utf-8")).get("set", {})
+except (OSError, ValueError):
+    _set = {}
+if _set.get("a_se"): A_SE.add(PEZZO)
+if _set.get("sfoltire") is False: SENZA_SFOLTIRE.add(PEZZO)
+elif _set.get("sfoltire") is True: SENZA_SFOLTIRE.discard(PEZZO)
 
 def etichetta(j):
     """Le 2-3 cose che distinguono l'esemplare, in parole."""
@@ -155,10 +168,11 @@ for j in REG:
     with bpy.data.libraries.load(loc) as (src, dst): dst.objects = list(src.objects)
     e = bpy.data.objects.new(f"{j['n']:02d} · seme {j['seme']}", None); sc.collection.objects.link(e); e.location = (x, y, 0)
     mesh = [o for o in dst.objects if o is not None and o.type == "MESH"]
-    tot = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in mesh)
+    tot = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in mesh if not o.name.startswith(("carte", "piante")))
     for o in mesh:
         sc.collection.objects.link(o); o.parent = e if o.parent is None or o.parent.name not in sc.objects else o.parent
-        if PEZZO not in A_SE and tot > TETTO:          # sfoltisce la maglia per il set (forma intera in pezzi/NN/)
+        if o.name.startswith(("carte", "piante")): continue                    # le carte (steli, foglie, paglia) sono già leggere: sfoltirle le rovina
+        if PEZZO not in SENZA_SFOLTIRE and tot > TETTO:          # sfoltisce la maglia per il set (forma intera in pezzi/NN/)
             d = o.modifiers.new("set", "DECIMATE"); d.ratio = max(TETTO / tot, 0.02)
     H = j["ingombro_m"][2] if PEZZO != "pavimento" else 0.0
     righe = etichetta(j); j["righe"] = righe
@@ -185,6 +199,15 @@ t.scale = (5 * W + 3, 2 * D + 3, 1)
 mg = bpy.data.materials.new("terreno"); mg.use_nodes = True; mg.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.55, 0.53, 0.5, 1)
 t.data.materials.append(mg)
 glb = os.path.join(OUT, f"{PEZZO}-set10.glb")
+IMMAGINI_MAX = int(os.environ.get("IMMAGINI_MAX", "0"))   # lato massimo delle immagini nel .glb del set (0 = come sono); i pezzi in pezzi/NN/ restano interi
+if IMMAGINI_MAX > 0:
+    for im in bpy.data.images:
+        if im.type != "IMAGE": continue                        # salta Render Result e Viewer Node
+        w, h = im.size[:]
+        if max(w, h) > IMMAGINI_MAX:
+            k = IMMAGINI_MAX / max(w, h)
+            try: im.scale(max(1, int(w * k)), max(1, int(h * k)))
+            except RuntimeError as e: print("AVVISO immagine non rimpicciolita:", im.name, e)
 bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", export_apply=True, export_image_format="JPEG", export_jpeg_quality=85)
 # il json prima del .blend: un .blend enorme (carro, 640 MB) può fallire sulla cartella di rete
 json.dump({"pezzo": PEZZO, "semi": [S0, S0 + 9], "passo_griglia_m": [round(W, 2), round(D, 2)], "copertura": COP, "esemplari": REG},
