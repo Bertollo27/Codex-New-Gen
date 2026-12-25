@@ -1,0 +1,192 @@
+[
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "in_cottura",
+  "copertura": "terra_e_zolle",
+  "aia": "in_piano",
+  "sfiatatoi": "due_file",
+  "segni": [
+   "fumo",
+   "crepe_e_franamenti",
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "capanna_del_carbonaio",
+   "cataste_di_legna",
+   "scala_a_pioli",
+   "mastello_d_acqua"
+  ],
+  "legno": "faggio",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "appena_accesa",
+  "copertura": "foglie_e_terra",
+  "aia": "terrazzata_col_muretto",
+  "sfiatatoi": "una_fila",
+  "segni": [
+   "fumo",
+   "rattoppi_di_terra_fresca"
+  ],
+  "attorno": [
+   "scala_a_pioli",
+   "paraventi_di_frasche",
+   "terra_di_copertura_ammucchiata",
+   "attrezzi_del_carbonaio"
+  ],
+  "legno": "quercia",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_coricata",
+  "momento": "in_cottura",
+  "copertura": "paglia_e_terra",
+  "aia": "scavata_nel_pendio",
+  "sfiatatoi": "tre_file",
+  "segni": [
+   "fumo",
+   "crepe_e_franamenti",
+   "rattoppi_di_terra_fresca",
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "capanna_del_carbonaio",
+   "cataste_di_legna",
+   "mastello_d_acqua",
+   "ceste_e_sacchi_di_carbone"
+  ],
+  "legno": "castagno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "in_costruzione",
+  "copertura": "foglie_e_terra",
+  "aia": "in_piano",
+  "sfiatatoi": "due_file",
+  "segni": [
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "cataste_di_legna",
+   "scala_a_pioli",
+   "attrezzi_del_carbonaio",
+   "terra_di_copertura_ammucchiata"
+  ],
+  "legno": "quercia",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "scoperchiata",
+  "copertura": "terra_e_zolle",
+  "aia": "scavata_nel_pendio",
+  "sfiatatoi": "una_fila",
+  "segni": [
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "mucchio_di_carbone",
+   "ceste_e_sacchi_di_carbone",
+   "attrezzi_del_carbonaio",
+   "mastello_d_acqua"
+  ],
+  "legno": "faggio",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "fossa_da_carbone",
+  "momento": "in_cottura",
+  "copertura": "terra_e_zolle",
+  "aia": "in_piano",
+  "sfiatatoi": "una_fila",
+  "segni": [
+   "fumo",
+   "crepe_e_franamenti"
+  ],
+  "attorno": [
+   "ceste_e_sacchi_di_carbone",
+   "cataste_di_legna",
+   "attrezzi_del_carbonaio"
+  ],
+  "legno": "quercia",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "aia_vuota",
+  "copertura": "paglia_e_terra",
+  "aia": "terrazzata_col_muretto",
+  "sfiatatoi": "tre_file",
+  "segni": [
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "capanna_del_carbonaio",
+   "mucchio_di_carbone",
+   "ceste_e_sacchi_di_carbone",
+   "paraventi_di_frasche"
+  ],
+  "legno": "castagno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_coricata",
+  "momento": "appena_accesa",
+  "copertura": "terra_e_zolle",
+  "aia": "terrazzata_col_muretto",
+  "sfiatatoi": "due_file",
+  "segni": [
+   "fumo",
+   "rattoppi_di_terra_fresca",
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "paraventi_di_frasche",
+   "scala_a_pioli",
+   "terra_di_copertura_ammucchiata",
+   "mastello_d_acqua"
+  ],
+  "legno": "faggio",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "in_cottura",
+  "copertura": "paglia_e_terra",
+  "aia": "in_piano",
+  "sfiatatoi": "tre_file",
+  "segni": [
+   "fumo",
+   "crepe_e_franamenti",
+   "rattoppi_di_terra_fresca"
+  ],
+  "attorno": [
+   "capanna_del_carbonaio",
+   "cataste_di_legna",
+   "attrezzi_del_carbonaio",
+   "scala_a_pioli"
+  ],
+  "legno": "castagno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cumulo_a_legna_ritta",
+  "momento": "scoperchiata",
+  "copertura": "foglie_e_terra",
+  "aia": "scavata_nel_pendio",
+  "sfiatatoi": "due_file",
+  "segni": [
+   "aia_nera_di_polvere"
+  ],
+  "attorno": [
+   "mucchio_di_carbone",
+   "ceste_e_sacchi_di_carbone",
+   "terra_di_copertura_ammucchiata",
+   "paraventi_di_frasche"
+  ],
+  "legno": "quercia",
+  "lusso": 0.12
+ }
+]

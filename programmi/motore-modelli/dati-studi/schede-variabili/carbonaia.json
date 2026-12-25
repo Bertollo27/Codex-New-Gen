@@ -1,0 +1,356 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "carbonaia",
+ "nodo": "E221 (impianto all'aperto) · carbonaia e piazzola del carbonaio",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico da trattati, tavole e carbonaie ricostruite; misure d'uso dei carbonai dell'Appennino e delle Alpi; da tarare con lo studio sul reale",
+ "caso_medio": "bosco al margine del villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, autunno",
+ "fonti_generali": [
+  "Encyclopédie di Diderot e d'Alembert (1765), tavole «Charbon de bois»: piazzola spianata, camino centrale di pali, legna in piedi in due o tre giri, copertura di foglie e terra, sfiatatoi in file, scala appoggiata, capanna conica del carbonaio (canonico)",
+  "carbonaie ricostruite degli ecomusei appenninici e alpini (Pistoiese, Casentino, Valle di Ledro) e dei Köhler tedeschi (Glashütten, Harz): diametro 3-9 m, altezza un terzo-mezzo diametro, cottura 5-15 giorni, fumo bianco poi azzurrino a carbone fatto (canonico)",
+  "piazzole dei carbonai rilevate col LiDAR nei boschi (aie piane di 6-12 m con muretto a valle, terra nera di carbone; studi di archeologia del paesaggio in Liguria, Toscana, Germania) (canonico)",
+  "Biringuccio, «De la pirotechnia» (1540), libro X: costruzione della carbonaia, ordine della legna, copertura e governo del fuoco (scritto)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/carbonaia.py",
+ "principali": [
+  "forma_base.tipo",
+  "sopra_addosso.momento",
+  "attorno.attorno"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bosco",
+   "radura",
+   "margine del bosco",
+   "pendio terrazzato"
+  ],
+  "esclusi": [
+   "piazza",
+   "dentro una casa",
+   "vicino ai fienili",
+   "campo coltivato"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "camino_e_momento",
+   "parti": [
+    "momento",
+    "camino"
+   ],
+   "regola": "il camino centrale si vede solo in costruzione o appena acceso (bocca in cima); a carbonaia coperta resta un foro fumante in cima",
+   "fonte": "canonico (Diderot)"
+  },
+  {
+   "id": "sfiatatoi_e_diametro",
+   "parti": [
+    "sfiatatoi",
+    "misure"
+   ],
+   "regola": "una fila sulle carbonaie piccole, due o tre sulle grandi; i fori a palmo a intervalli di 0,5-1 m",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fumo_e_momento",
+   "parti": [
+    "segni",
+    "momento"
+   ],
+   "regola": "il fumo esce solo in cottura o appena accesa; denso e bianco all'inizio, azzurrino e sottile alla fine",
+   "fonte": "canonico"
+  },
+  {
+   "id": "scoperchiata_carbone",
+   "parti": [
+    "momento",
+    "attorno"
+   ],
+   "regola": "a carbonaia scoperchiata la terra è tirata via a rastrello e il carbone nero si stende a raffreddare; ceste e sacchi pronti",
+   "fonte": "canonico"
+  },
+  {
+   "id": "aia_nera",
+   "parti": [
+    "segni",
+    "aia"
+   ],
+   "regola": "una piazzola usata più volte ha la terra nera di polvere di carbone per tutta l'aia",
+   "fonte": "canonico (LiDAR, scavi)"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cumulo_a_legna_ritta",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "legna in piedi in giri attorno al camino centrale, cupola a pan di zucchero schiacciato"
+     },
+     {
+      "id": "cumulo_a_legna_coricata",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "legna stesa a raggiera a strati, cupola più bassa e larga"
+     },
+     {
+      "id": "fossa_da_carbone",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.3
+       }
+      },
+      "nota": "fossa scavata riempita di legna e coperta di terra, poco fuori terra"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro",
+    "campo": [
+     3.0,
+     8.0
+    ],
+    "moda": 4.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_su_diametro",
+    "campo": [
+     0.3,
+     0.48
+    ],
+    "moda": 0.38,
+    "unita": "rapporto",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "copertura",
+    "valori": [
+     {
+      "id": "terra_e_zolle",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "zolle d'erba rovesciate e terra battuta a pala"
+     },
+     {
+      "id": "foglie_e_terra",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "strato di foglie secche sotto un velo di terra fine"
+     },
+     {
+      "id": "paglia_e_terra",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "paglia o felci sotto la terra"
+     }
+    ]
+   },
+   {
+    "id": "aia",
+    "valori": [
+     {
+      "id": "in_piano",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "radura spianata"
+     },
+     {
+      "id": "terrazzata_col_muretto",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "piazzola sul pendio retta a valle da un muretto a secco"
+     },
+     {
+      "id": "scavata_nel_pendio",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "tagliata a monte, scarpata di terra"
+     }
+    ]
+   },
+   {
+    "id": "sfiatatoi",
+    "valori": [
+     {
+      "id": "una_fila",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_file",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tre_file",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "momento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_costruzione",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "legna già ritta, camino visibile, copertura a metà"
+     },
+     {
+      "id": "appena_accesa",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "coperta, fumo denso e bianco dalla cima"
+     },
+     {
+      "id": "in_cottura",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "coperta e un po' calata, fumo dagli sfiatatoi"
+     },
+     {
+      "id": "scoperchiata",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "terra tirata via, carbone nero steso a raffreddare"
+     },
+     {
+      "id": "aia_vuota",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "piazzola nera con resti di carbone e terra di copertura ammucchiata"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "fumo",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "pennacchi dagli sfiatatoi e dalla cima"
+     },
+     {
+      "id": "crepe_e_franamenti",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "caso reale: la copertura si spacca dove il fuoco ha mangiato la legna sotto e il cumulo cala; si vede la crosta di terra crepata a lembi e la legna nera sotto, non una macchia"
+     },
+     {
+      "id": "rattoppi_di_terra_fresca",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "terra più scura e umida battuta sopra una crepa, con zolle"
+     },
+     {
+      "id": "aia_nera_di_polvere",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "terra nera di carbone su tutta la piazzola"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "capanna_del_carbonaio",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "capanna conica di pali coperta di zolle o frasche, porta bassa"
+     },
+     {
+      "id": "cataste_di_legna",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "nota": "legna da carbone tagliata a 1 m, in cataste"
+     },
+     {
+      "id": "scala_a_pioli",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "per salire a governare la cima"
+     },
+     {
+      "id": "paraventi_di_frasche",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "graticci di frasche sul lato del vento"
+     },
+     {
+      "id": "mucchio_di_carbone",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "carbone fatto ammucchiato"
+     },
+     {
+      "id": "ceste_e_sacchi_di_carbone",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "attrezzi_del_carbonaio",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "rastrello di ferro, pala, forca, pertica: appoggiati o a terra"
+     },
+     {
+      "id": "mastello_d_acqua",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "acqua per spegnere le fiammate"
+     },
+     {
+      "id": "terra_di_copertura_ammucchiata",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "mucchio di terra nera e zolle accanto all'aia"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "faggio",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ }
+}

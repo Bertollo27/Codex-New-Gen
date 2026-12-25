@@ -1,0 +1,258 @@
+[
+ {
+  "tipo": "fosse_interrate_in_fila",
+  "rivestimento": "tavole",
+  "contenuti": [
+   "acqua_del_rinverdimento",
+   "calcinaio",
+   "concia_di_corteccia"
+  ],
+  "pelli": [
+   "pelli_in_ammollo",
+   "pelli_sul_bordo",
+   "pelli_appese_ad_asciugare"
+  ],
+  "segni": [
+   "schiuma_e_pellicola",
+   "terreno_fradicio",
+   "macchie_di_concia"
+  ],
+  "attorno": [
+   "cavalletto_per_scarnare",
+   "rastrelliera_ad_asciugare",
+   "canaletta_d_acqua",
+   "carniccio_e_peli_di_scarto"
+  ],
+  "legno": "quercia",
+  "animale": "bovino",
+  "lusso": 0.2,
+  "bordo": "travi_di_bordo"
+ },
+ {
+  "tipo": "fosse_interrate_in_fila",
+  "rivestimento": "argilla",
+  "contenuti": [
+   "calcinaio",
+   "concia_di_corteccia",
+   "vasca_vuota"
+  ],
+  "pelli": [
+   "pelli_in_ammollo"
+  ],
+  "segni": [
+   "bordi_incrostati_di_calce",
+   "macchie_di_concia"
+  ],
+  "attorno": [
+   "cavalletto_per_scarnare",
+   "botti_di_calce",
+   "mucchio_di_corteccia",
+   "pertiche_a_uncino"
+  ],
+  "legno": "castagno",
+  "animale": "ovino_caprino",
+  "lusso": 0.12,
+  "bordo": "lastre_di_pietra"
+ },
+ {
+  "tipo": "fosse_interrate_in_fila",
+  "rivestimento": "pietre",
+  "contenuti": [
+   "acqua_del_rinverdimento",
+   "concia_di_corteccia"
+  ],
+  "pelli": [
+   "pelli_sul_bordo",
+   "pelli_appese_ad_asciugare"
+  ],
+  "segni": [
+   "schiuma_e_pellicola",
+   "terreno_fradicio"
+  ],
+  "attorno": [
+   "rastrelliera_ad_asciugare",
+   "canaletta_d_acqua",
+   "mucchio_di_corteccia"
+  ],
+  "legno": "olmo",
+  "animale": "misto",
+  "lusso": 0.25,
+  "bordo": "terra_battuta"
+ },
+ {
+  "tipo": "fosse_interrate_in_fila",
+  "rivestimento": "tavole",
+  "contenuti": [
+   "acqua_del_rinverdimento",
+   "calcinaio",
+   "vasca_vuota"
+  ],
+  "pelli": [
+   "pelli_in_ammollo",
+   "pelli_sul_bordo"
+  ],
+  "segni": [
+   "bordi_incrostati_di_calce",
+   "terreno_fradicio"
+  ],
+  "attorno": [
+   "cavalletto_per_scarnare",
+   "botti_di_calce",
+   "pertiche_a_uncino",
+   "carniccio_e_peli_di_scarto"
+  ],
+  "legno": "pino",
+  "animale": "bovino",
+  "lusso": 0.3,
+  "bordo": "travi_di_bordo"
+ },
+ {
+  "tipo": "tini_di_legno_fuori_terra",
+  "rivestimento": "argilla",
+  "contenuti": [
+   "calcinaio",
+   "concia_di_corteccia"
+  ],
+  "pelli": [
+   "pelli_in_ammollo",
+   "pelli_appese_ad_asciugare"
+  ],
+  "segni": [
+   "schiuma_e_pellicola",
+   "bordi_incrostati_di_calce",
+   "macchie_di_concia"
+  ],
+  "attorno": [
+   "rastrelliera_ad_asciugare",
+   "mucchio_di_corteccia",
+   "canaletta_d_acqua",
+   "botti_di_calce"
+  ],
+  "legno": "quercia",
+  "animale": "ovino_caprino",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "tini_di_legno_fuori_terra",
+  "rivestimento": "pietre",
+  "contenuti": [
+   "acqua_del_rinverdimento",
+   "vasca_vuota"
+  ],
+  "pelli": [
+   "pelli_sul_bordo"
+  ],
+  "segni": [
+   "terreno_fradicio"
+  ],
+  "attorno": [
+   "cavalletto_per_scarnare",
+   "pertiche_a_uncino",
+   "carniccio_e_peli_di_scarto"
+  ],
+  "legno": "castagno",
+  "animale": "misto",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "tini_di_legno_fuori_terra",
+  "rivestimento": "tavole",
+  "contenuti": [
+   "concia_di_corteccia",
+   "vasca_vuota",
+   "calcinaio"
+  ],
+  "pelli": [
+   "pelli_in_ammollo",
+   "pelli_sul_bordo"
+  ],
+  "segni": [
+   "bordi_incrostati_di_calce",
+   "macchie_di_concia",
+   "schiuma_e_pellicola"
+  ],
+  "attorno": [
+   "mucchio_di_corteccia",
+   "botti_di_calce",
+   "pertiche_a_uncino",
+   "canaletta_d_acqua"
+  ],
+  "legno": "olmo",
+  "animale": "bovino",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "vasche_in_muratura",
+  "rivestimento": "argilla",
+  "contenuti": [
+   "acqua_del_rinverdimento",
+   "calcinaio",
+   "concia_di_corteccia"
+  ],
+  "pelli": [
+   "pelli_appese_ad_asciugare"
+  ],
+  "segni": [
+   "schiuma_e_pellicola",
+   "terreno_fradicio",
+   "bordi_incrostati_di_calce"
+  ],
+  "attorno": [
+   "cavalletto_per_scarnare",
+   "rastrelliera_ad_asciugare",
+   "botti_di_calce",
+   "carniccio_e_peli_di_scarto"
+  ],
+  "legno": "pino",
+  "animale": "ovino_caprino",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "vasche_in_muratura",
+  "rivestimento": "pietre",
+  "contenuti": [
+   "concia_di_corteccia",
+   "vasca_vuota"
+  ],
+  "pelli": [
+   "pelli_in_ammollo",
+   "pelli_sul_bordo",
+   "pelli_appese_ad_asciugare"
+  ],
+  "segni": [
+   "macchie_di_concia",
+   "terreno_fradicio"
+  ],
+  "attorno": [
+   "rastrelliera_ad_asciugare",
+   "mucchio_di_corteccia",
+   "pertiche_a_uncino",
+   "canaletta_d_acqua"
+  ],
+  "legno": "quercia",
+  "animale": "misto",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "vasche_in_muratura",
+  "rivestimento": "tavole",
+  "contenuti": [
+   "acqua_del_rinverdimento",
+   "concia_di_corteccia"
+  ],
+  "pelli": [
+   "pelli_sul_bordo"
+  ],
+  "segni": [
+   "schiuma_e_pellicola"
+  ],
+  "attorno": [
+   "cavalletto_per_scarnare",
+   "carniccio_e_peli_di_scarto",
+   "rastrelliera_ad_asciugare"
+  ],
+  "legno": "castagno",
+  "animale": "bovino",
+  "lusso": 0.2
+ }
+]

@@ -1,0 +1,314 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "torchio",
+ "nodo": "E221 (impianto) · torchio da vino, sidro o olio, col tino e i recipienti",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico da torchi conservati e miniature; misure d'uso da torchi museali; da tarare con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, autunno (vendemmia o raccolta delle mele)",
+ "fonti_generali": [
+  "torchi a leva («a trave» o «a bilanciere») conservati in Borgogna (Clos de Vougeot, XIII-XV sec.), Piemonte e Friuli: trave lunga, vite di legno all'estremità con la pietra di contrappeso, letto di pietra scavata col becco (canonico)",
+  "Hausbuch della fondazione Mendel (Norimberga, XV sec.) e Tacuinum Sanitatis («vinum», «mosti»): torchi a due viti con telaio di travi, tini di pigiatura, mastelli sotto il becco, gerle d'uva (canonico)",
+  "torchi da sidro normanni e bretoni (pressoir à cidre): pastone di mele macinate stratificato con la paglia, a vite centrale o a leva (canonico)",
+  "frantoi a torchio mediterranei: fiscoli di fibra impilati sul letto, olio nel pozzetto (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/torchio.py",
+ "principali": [
+  "forma_base.tipo",
+  "sopra_addosso.prodotto",
+  "sopra_addosso.carico"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cantina",
+   "tettoia",
+   "cortile",
+   "casa del signore",
+   "monastero"
+  ],
+  "esclusi": [
+   "piazza",
+   "camera",
+   "chiesa"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "becco_e_tinozza",
+   "parti": [
+    "letto",
+    "attorno"
+   ],
+   "regola": "dal becco del letto il liquido cola in una tinozza o in un pozzetto, sempre sotto il becco",
+   "fonte": "canonico"
+  },
+  {
+   "id": "prodotto_e_carico",
+   "parti": [
+    "prodotto",
+    "carico"
+   ],
+   "regola": "uva: vinacce fra le tavole o nella gabbia di doghe; mele: pastone a strati con la paglia; olive: fiscoli impilati",
+   "fonte": "canonico"
+  },
+  {
+   "id": "leva_e_peso",
+   "parti": [
+    "tipo"
+   ],
+   "regola": "il torchio a leva ha la trave lunga incernierata fra due ritti a un capo, la vite e la pietra all'altro; il carico sta vicino al fulcro",
+   "fonte": "canonico (Clos de Vougeot)"
+  },
+  {
+   "id": "colore_dei_segni",
+   "parti": [
+    "segni",
+    "prodotto"
+   ],
+   "regola": "le colature e le macchie hanno il colore del prodotto: viola-bruno (vino rosso), ambra (bianco, sidro), oliva scuro e unto (olio)",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_leva_con_peso",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "trave lunga, vite all'estremità con la pietra di contrappeso"
+     },
+     {
+      "id": "a_due_viti_con_telaio",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "due viti di legno in un telaio di travi, tavola di pressione che scende"
+     },
+     {
+      "id": "a_vite_centrale_con_gabbia",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "vite unica su un'architrave, gabbia di doghe o tavole sul letto"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lato_letto",
+    "campo": [
+     1.0,
+     2.0
+    ],
+    "moda": 1.4,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "lunghezza_leva",
+    "campo": [
+     3.5,
+     6.0
+    ],
+    "moda": 4.5,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "solo a leva; i torchi signorili arrivavano a 10 m, qui misura di villaggio"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "letto",
+    "valori": [
+     {
+      "id": "pietra_scavata",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "un blocco o lastre con la canaletta tutto attorno e il becco"
+     },
+     {
+      "id": "tavole_con_sponde",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "piano di tavole spesse con un bordo e il becco di legno"
+     },
+     {
+      "id": "muratura_intonacata",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "vasca bassa murata e intonacata col becco di pietra"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "prodotto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vino_rosso",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vino_bianco",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sidro",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 0.2
+       }
+      }
+     },
+     {
+      "id": "olio",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 4.0,
+        "centro_europea": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "carico",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_pressatura",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "carico schiacciato, liquido che cola dal becco"
+     },
+     {
+      "id": "appena_caricato",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "carico alto, tavole e ceppi sopra, vite alzata"
+     },
+     {
+      "id": "scaricato_vuoto",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "letto vuoto e umido, residui; vinacce o sansa ammucchiate accanto"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "colature_del_liquido",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "colature lungo il becco, le sponde e la tinozza"
+     },
+     {
+      "id": "legno_macchiato",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "il legno del letto e delle tavole impregnato del colore del prodotto, più scuro in basso"
+     },
+     {
+      "id": "umido_e_muffa",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "verde-grigio di muffa negli angoli bassi e sulle tavole dal lato in ombra"
+     },
+     {
+      "id": "residui_a_terra",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "bucce, raspi, pezzi di mela o sansa caduti attorno"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "tinozza_sotto_il_becco",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tino_di_pigiatura",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "tino largo dove si pigia l'uva coi piedi, o la macina delle mele"
+     },
+     {
+      "id": "botti",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceste_di_frutta",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "gerle e ceste d'uva, mele o olive"
+     },
+     {
+      "id": "mucchio_di_vinacce",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "vinacce, pastone o sansa spremuti, a torta spaccata"
+     },
+     {
+      "id": "secchi_e_imbuti",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "barra_di_manovra",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "stanga infilata nella testa della vite per girarla"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ }
+}

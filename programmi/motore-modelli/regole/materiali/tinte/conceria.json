@@ -1,0 +1,87 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "conceria",
+ "nota": "tinte sRGB delle vasche del conciatore: liquidi degli stadi (rinverdimento torbido, calce lattiginosa, concia di quercia bruno scuro), pelli crude col pelo, calcinate (bianche e gonfie) e conciate, corteccia di quercia (thread degli impianti, 25/12; canonico da foto di concerie tradizionali e dalle miniature)",
+ "colori": {
+  "conceria_acqua_torbida": [
+   0.42,
+   0.44,
+   0.36
+  ],
+  "conceria_calce_liquida": [
+   0.86,
+   0.85,
+   0.8
+  ],
+  "conceria_calce_secca": [
+   0.9,
+   0.89,
+   0.85
+  ],
+  "conceria_concia": [
+   0.25,
+   0.15,
+   0.08
+  ],
+  "conceria_fango": [
+   0.33,
+   0.27,
+   0.2
+  ],
+  "conceria_corteccia_dentro": [
+   0.47,
+   0.28,
+   0.18
+  ],
+  "conceria_corteccia_fuori": [
+   0.5,
+   0.47,
+   0.42
+  ],
+  "conceria_schiuma": [
+   0.74,
+   0.68,
+   0.55
+  ],
+  "conceria_pelle_calcinata": [
+   0.88,
+   0.84,
+   0.76
+  ],
+  "conceria_pelle_conciata": [
+   0.46,
+   0.3,
+   0.19
+  ],
+  "conceria_pelo_bruno": [
+   0.36,
+   0.22,
+   0.13
+  ],
+  "conceria_pelo_nero": [
+   0.21,
+   0.16,
+   0.125
+  ],
+  "conceria_pelo_fulvo": [
+   0.62,
+   0.4,
+   0.22
+  ],
+  "conceria_pelo_bianco": [
+   0.86,
+   0.83,
+   0.76
+  ],
+  "conceria_pelo_pecora": [
+   0.78,
+   0.72,
+   0.6
+  ],
+  "conceria_carniccio": [
+   0.72,
+   0.52,
+   0.45
+  ]
+ }
+}
