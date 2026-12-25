@@ -1,0 +1,951 @@
+{
+ "pezzo": "cespuglio",
+ "versione": 1,
+ "data": "2026-12-25",
+ "fonte_generale": "scheda ricerca-reale/schede-variabili/cespuglio.json (studio E112: un solo cespuglio intero leggibile nelle scansioni libere, quindi forme da fonti canoniche: flore, guide alle siepi, foto di riferimento delle specie)",
+ "specie": {
+  "rovo": {
+   "alto_m": [
+    0.8,
+    2.2
+   ],
+   "larga_su_H": [
+    1.6,
+    3.0
+   ],
+   "struttura": "canne",
+   "canne": [
+    8,
+    22
+   ],
+   "foglia": "seghettata",
+   "foglia_l_m": 0.065,
+   "foglie_per": 1.0,
+   "colori": {
+    "estate": [
+     0.15,
+     0.27,
+     0.08
+    ],
+    "primavera": [
+     0.24,
+     0.38,
+     0.12
+    ],
+    "autunno": [
+     [
+      0.42,
+      0.14,
+      0.12
+     ],
+     [
+      0.3,
+      0.24,
+      0.09
+     ],
+     [
+      0.15,
+      0.27,
+      0.08
+     ]
+    ]
+   },
+   "semi_sempreverde": true,
+   "fiori": [
+    [
+     0.97,
+     0.93,
+     0.95
+    ],
+    [
+     0.95,
+     0.84,
+     0.9
+    ]
+   ],
+   "bacche": {
+    "forma": "mora",
+    "d_m": 0.018,
+    "colori": [
+     [
+      0.07,
+      0.03,
+      0.08
+     ],
+     [
+      0.4,
+      0.05,
+      0.08
+     ],
+     [
+      0.6,
+      0.15,
+      0.1
+     ]
+    ],
+    "grappolo": [
+     2,
+     6
+    ]
+   },
+   "spine": true,
+   "legno": [
+    0.35,
+    0.15,
+    0.18
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "composta_o_pennata",
+   "fonte": "canonico (Rubus fruticosus agg.: canne arcuate spinose rosso-violacee che radicano in punta, foglie a 3-5 foglioline seghettate, fiori bianco-rosa, more che passano dal rosso al nero sullo stesso grappolo)"
+  },
+  "biancospino": {
+   "alto_m": [
+    2.0,
+    5.0
+   ],
+   "larga_su_H": [
+    0.8,
+    1.4
+   ],
+   "struttura": "rami",
+   "foglia": "lobata",
+   "foglia_l_m": 0.04,
+   "foglie_per": 1.1,
+   "colori": {
+    "estate": [
+     0.14,
+     0.27,
+     0.08
+    ],
+    "primavera": [
+     0.22,
+     0.38,
+     0.12
+    ],
+    "autunno": [
+     [
+      0.62,
+      0.36,
+      0.1
+     ],
+     [
+      0.52,
+      0.2,
+      0.08
+     ]
+    ]
+   },
+   "fiori": [
+    [
+     0.98,
+     0.97,
+     0.94
+    ],
+    [
+     0.97,
+     0.92,
+     0.92
+    ]
+   ],
+   "bacche": {
+    "forma": "liscia",
+    "d_m": 0.01,
+    "colori": [
+     [
+      0.7,
+      0.08,
+      0.06
+     ],
+     [
+      0.58,
+      0.05,
+      0.05
+     ]
+    ],
+    "grappolo": [
+     5,
+     14
+    ]
+   },
+   "spine": true,
+   "legno": [
+    0.4,
+    0.38,
+    0.34
+   ],
+   "corteccia": "ruvida_a_scaglie",
+   "foglia_tipo": "piccola_lucida",
+   "fonte": "canonico (Crataegus monogyna: cespuglio fitto e intricato o alberello, spine, foglie lobate, mazzi di fiori bianchi a maggio, bacche rosse d'autunno; la pianta tipica delle siepi di campo)"
+  },
+  "nocciolo": {
+   "alto_m": [
+    3.0,
+    6.0
+   ],
+   "larga_su_H": [
+    0.9,
+    1.5
+   ],
+   "struttura": "polloni",
+   "polloni": [
+    6,
+    18
+   ],
+   "foglia": "cuore",
+   "foglia_l_m": 0.1,
+   "foglie_per": 0.8,
+   "colori": {
+    "estate": [
+     0.19,
+     0.31,
+     0.1
+    ],
+    "primavera": [
+     0.28,
+     0.42,
+     0.14
+    ],
+    "autunno": [
+     [
+      0.75,
+      0.62,
+      0.2
+     ],
+     [
+      0.65,
+      0.52,
+      0.18
+     ]
+    ]
+   },
+   "fiori_amenti": [
+    0.85,
+    0.75,
+    0.3
+   ],
+   "bacche": {
+    "forma": "nocciola",
+    "d_m": 0.02,
+    "colori": [
+     [
+      0.55,
+      0.42,
+      0.22
+     ],
+     [
+      0.45,
+      0.5,
+      0.22
+     ]
+    ],
+    "grappolo": [
+     1,
+     4
+    ]
+   },
+   "spine": false,
+   "legno": [
+    0.45,
+    0.33,
+    0.25
+   ],
+   "corteccia": "a_strisce_bianche_no",
+   "corteccia_tipo": "liscia",
+   "foglia_tipo": "larga_opaca",
+   "fonte": "canonico (Corylus avellana: molti polloni dritti dalla ceppaia aperti a vaso, foglie larghe tonde doppiamente seghettate, amenti gialli pendenti a fine inverno prima delle foglie, nocciole nella cupola frangiata; ceduato per pertiche e graticci)"
+  },
+  "sambuco": {
+   "alto_m": [
+    2.5,
+    6.0
+   ],
+   "larga_su_H": [
+    1.0,
+    1.6
+   ],
+   "struttura": "arcuati",
+   "polloni": [
+    4,
+    10
+   ],
+   "foglia": "fogliolina",
+   "foglia_l_m": 0.075,
+   "foglie_per": 0.9,
+   "opposte": true,
+   "colori": {
+    "estate": [
+     0.2,
+     0.33,
+     0.1
+    ],
+    "primavera": [
+     0.28,
+     0.42,
+     0.14
+    ],
+    "autunno": [
+     [
+      0.5,
+      0.46,
+      0.2
+     ],
+     [
+      0.42,
+      0.3,
+      0.16
+     ]
+    ]
+   },
+   "ombrelle": [
+    0.95,
+    0.93,
+    0.82
+   ],
+   "bacche": {
+    "forma": "ombrella",
+    "d_m": 0.006,
+    "colori": [
+     [
+      0.12,
+      0.04,
+      0.1
+     ],
+     [
+      0.2,
+      0.05,
+      0.12
+     ]
+    ],
+    "grappolo": [
+     60,
+     140
+    ]
+   },
+   "spine": false,
+   "legno": [
+    0.5,
+    0.45,
+    0.38
+   ],
+   "corteccia": "ruvida_a_scaglie",
+   "foglia_tipo": "composta_o_pennata",
+   "fonte": "canonico (Sambucus nigra: rami arcuati dalla base, corteccia sugherosa grigia, foglie pennate a 5-7 foglioline opposte, ombrelle piatte bianco-crema 10-20 cm a giugno, grappoli pendenti di bacche nere d'estate tardi)"
+  },
+  "prugnolo": {
+   "alto_m": [
+    1.0,
+    3.0
+   ],
+   "larga_su_H": [
+    1.2,
+    2.0
+   ],
+   "struttura": "rami",
+   "foglia": "ovale",
+   "foglia_l_m": 0.035,
+   "foglie_per": 1.1,
+   "colori": {
+    "estate": [
+     0.13,
+     0.24,
+     0.08
+    ],
+    "primavera": [
+     0.22,
+     0.36,
+     0.12
+    ],
+    "autunno": [
+     [
+      0.45,
+      0.3,
+      0.1
+     ],
+     [
+      0.35,
+      0.18,
+      0.1
+     ]
+    ]
+   },
+   "fiori": [
+    [
+     0.98,
+     0.98,
+     0.96
+    ]
+   ],
+   "fiori_prima_delle_foglie": true,
+   "bacche": {
+    "forma": "pruina",
+    "d_m": 0.013,
+    "colori": [
+     [
+      0.2,
+      0.22,
+      0.36
+     ],
+     [
+      0.16,
+      0.16,
+      0.3
+     ]
+    ],
+    "grappolo": [
+     1,
+     3
+    ]
+   },
+   "spine": true,
+   "legno": [
+    0.18,
+    0.15,
+    0.14
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "piccola_lucida",
+   "polloni_tipici": true,
+   "fonte": "canonico (Prunus spinosa: macchia fitta e spinosa di rami scuri, fiorisce bianco prima delle foglie a marzo, prugnole blu-nere con la pruina; si allarga coi polloni)"
+  },
+  "rosa_canina": {
+   "alto_m": [
+    1.0,
+    3.0
+   ],
+   "larga_su_H": [
+    1.2,
+    2.2
+   ],
+   "struttura": "canne",
+   "canne": [
+    6,
+    16
+   ],
+   "foglia": "fogliolina",
+   "foglia_l_m": 0.03,
+   "foglie_per": 1.0,
+   "colori": {
+    "estate": [
+     0.18,
+     0.3,
+     0.1
+    ],
+    "primavera": [
+     0.26,
+     0.4,
+     0.14
+    ],
+    "autunno": [
+     [
+      0.55,
+      0.4,
+      0.12
+     ],
+     [
+      0.45,
+      0.22,
+      0.1
+     ]
+    ]
+   },
+   "fiori": [
+    [
+     0.98,
+     0.78,
+     0.82
+    ],
+    [
+     0.98,
+     0.9,
+     0.92
+    ]
+   ],
+   "fiore_grande": true,
+   "bacche": {
+    "forma": "cinorrodo",
+    "d_m": 0.016,
+    "colori": [
+     [
+      0.78,
+      0.15,
+      0.06
+     ],
+     [
+      0.7,
+      0.22,
+      0.05
+     ]
+    ],
+    "grappolo": [
+     1,
+     3
+    ]
+   },
+   "spine": true,
+   "legno": [
+    0.3,
+    0.3,
+    0.15
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "composta_o_pennata",
+   "bacche_d_inverno": true,
+   "fonte": "canonico (Rosa canina: canne arcuate con aculei ricurvi, foglie pennate, fiori rosa chiaro a 5 petali, cinorrodi rossi ovali che restano sui rami spogli d'inverno)"
+  },
+  "ginestra": {
+   "alto_m": [
+    1.0,
+    2.5
+   ],
+   "larga_su_H": [
+    0.8,
+    1.4
+   ],
+   "struttura": "verghe",
+   "verghe": [
+    25,
+    60
+   ],
+   "foglia": "stretta",
+   "foglia_l_m": 0.012,
+   "foglie_per": 0.25,
+   "colori": {
+    "estate": [
+     0.2,
+     0.34,
+     0.12
+    ],
+    "primavera": [
+     0.22,
+     0.36,
+     0.12
+    ],
+    "autunno": [
+     [
+      0.2,
+      0.32,
+      0.12
+     ]
+    ]
+   },
+   "sempreverde": true,
+   "fiori_lungo": [
+    0.98,
+    0.82,
+    0.08
+   ],
+   "bacche": {
+    "forma": "baccello",
+    "d_m": 0.006,
+    "colori": [
+     [
+      0.1,
+      0.09,
+      0.07
+     ]
+    ],
+    "grappolo": [
+     1,
+     2
+    ]
+   },
+   "spine": false,
+   "legno": [
+    0.22,
+    0.36,
+    0.13
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "aghiforme_o_squamosa",
+   "fonte": "canonico (Spartium junceum e Cytisus scoparius: verghe verdi quasi senza foglie, fiori gialli a farfalla fitti lungo le verghe, baccelli neri; verde anche d'inverno)"
+  },
+  "felce": {
+   "alto_m": [
+    0.5,
+    1.4
+   ],
+   "larga_su_H": [
+    1.0,
+    1.8
+   ],
+   "struttura": "fronde",
+   "fronde": [
+    8,
+    24
+   ],
+   "foglia": "fogliolina",
+   "foglia_l_m": 0.05,
+   "foglie_per": 1.0,
+   "colori": {
+    "estate": [
+     0.22,
+     0.4,
+     0.12
+    ],
+    "primavera": [
+     0.32,
+     0.48,
+     0.15
+    ],
+    "autunno": [
+     [
+      0.58,
+      0.38,
+      0.15
+     ],
+     [
+      0.48,
+      0.3,
+      0.12
+     ]
+    ]
+   },
+   "secca": [
+    0.45,
+    0.28,
+    0.12
+   ],
+   "legno": [
+    0.35,
+    0.3,
+    0.15
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "composta_o_pennata",
+   "fonte": "canonico (Pteridium aquilinum: fronde pennate ad arco da un rizoma, color ruggine d'autunno, secche e coricate d'inverno)"
+  },
+  "bosso": {
+   "alto_m": [
+    0.5,
+    2.0
+   ],
+   "larga_su_H": [
+    0.8,
+    1.3
+   ],
+   "struttura": "rami",
+   "foglia": "ovale",
+   "foglia_l_m": 0.016,
+   "foglie_per": 1.5,
+   "colori": {
+    "estate": [
+     0.12,
+     0.24,
+     0.07
+    ],
+    "primavera": [
+     0.2,
+     0.34,
+     0.1
+    ],
+    "autunno": [
+     [
+      0.12,
+      0.24,
+      0.07
+     ]
+    ]
+   },
+   "sempreverde": true,
+   "spine": false,
+   "legno": [
+    0.45,
+    0.4,
+    0.3
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "piccola_lucida",
+   "potabile": true,
+   "fonte": "canonico (Buxus sempervirens: foglioline lucide fitte, sempreverde, si pota a siepe e a forma nei giardini ricchi e nei chiostri)"
+  },
+  "ortica": {
+   "alto_m": [
+    0.5,
+    1.5
+   ],
+   "larga_su_H": [
+    0.8,
+    1.6
+   ],
+   "struttura": "steli",
+   "steli": [
+    15,
+    45
+   ],
+   "foglia": "seghettata",
+   "foglia_l_m": 0.08,
+   "foglie_per": 1.0,
+   "opposte": true,
+   "colori": {
+    "estate": [
+     0.18,
+     0.3,
+     0.1
+    ],
+    "primavera": [
+     0.24,
+     0.38,
+     0.12
+    ],
+    "autunno": [
+     [
+      0.3,
+      0.32,
+      0.12
+     ]
+    ]
+   },
+   "secca": [
+    0.4,
+    0.32,
+    0.2
+   ],
+   "legno": [
+    0.3,
+    0.35,
+    0.15
+   ],
+   "corteccia": "liscia",
+   "foglia_tipo": "larga_opaca",
+   "fonte": "canonico (Urtica dioica: steli dritti non ramificati in colonia fitta, foglie opposte seghettate a cuore, infiorescenze verdi pendenti; secca e bruna d'inverno; segno di terreno ricco vicino alle case e ai letamai)"
+  }
+ },
+ "forme": {
+  "cupola_folta": {
+   "involucro": "cupola",
+   "densita": 1.0,
+   "fonte": "canonico"
+  },
+  "macchia_arruffata": {
+   "involucro": "arruffata",
+   "densita": 0.9,
+   "fonte": "canonico"
+  },
+  "a_fontana_con_rami_arcuati": {
+   "involucro": "fontana",
+   "densita": 0.75,
+   "fonte": "canonico"
+  },
+  "potato_a_siepe": {
+   "involucro": "siepe",
+   "densita": 1.4,
+   "lungo_m": [
+    1.6,
+    3.5
+   ],
+   "largo_m": [
+    0.6,
+    1.0
+   ],
+   "fonte": "canonico: siepe tosata a muro, facce piatte",
+   "alto_m": [
+    1.1,
+    2.2
+   ],
+   "fonte_alto": "canonico: siepi tosate di campo e d'orto 1-2 m"
+  },
+  "potato_a_forma": {
+   "involucro": "forma",
+   "densita": 1.6,
+   "fonte": "canonico: bosso a palla o a cono nei giardini e nei chiostri"
+  },
+  "rado_e_spoglio": {
+   "involucro": "arruffata",
+   "densita": 0.35,
+   "fonte": "canonico: cespuglio all'ombra o malandato"
+  }
+ },
+ "specie_e_forme": {
+  "rovo": [
+   "macchia_arruffata",
+   "a_fontana_con_rami_arcuati",
+   "rado_e_spoglio"
+  ],
+  "rosa_canina": [
+   "a_fontana_con_rami_arcuati",
+   "macchia_arruffata",
+   "rado_e_spoglio"
+  ],
+  "felce": [
+   "cupola_folta",
+   "a_fontana_con_rami_arcuati",
+   "rado_e_spoglio"
+  ],
+  "ortica": [
+   "cupola_folta",
+   "macchia_arruffata",
+   "rado_e_spoglio"
+  ],
+  "ginestra": [
+   "cupola_folta",
+   "a_fontana_con_rami_arcuati",
+   "macchia_arruffata",
+   "rado_e_spoglio"
+  ],
+  "nocciolo": [
+   "a_fontana_con_rami_arcuati",
+   "cupola_folta",
+   "macchia_arruffata",
+   "potato_a_siepe",
+   "rado_e_spoglio"
+  ],
+  "sambuco": [
+   "a_fontana_con_rami_arcuati",
+   "cupola_folta",
+   "macchia_arruffata",
+   "rado_e_spoglio"
+  ],
+  "fonte": "canonico: le piante a canne e le erbacee non si tosano a siepe; potato_a_forma solo bosso (scheda: giardino ricco, chiostro)"
+ },
+ "carte": {
+  "foglie_per_carta": 8,
+  "larga_su_lunga": 0.9,
+  "varianti_lato": 4,
+  "cella_px": 256,
+  "massimo": 9000
+ },
+ "colori": {
+  "terra": [
+   0.3,
+   0.24,
+   0.17
+  ],
+  "erba": [
+   [
+    0.24,
+    0.36,
+    0.12
+   ],
+   [
+    0.3,
+    0.4,
+    0.14
+   ],
+   [
+    0.36,
+    0.42,
+    0.18
+   ]
+  ],
+  "erba_autunno": [
+   [
+    0.42,
+    0.38,
+    0.18
+   ],
+   [
+    0.36,
+    0.34,
+    0.16
+   ]
+  ],
+  "neve": [
+   0.93,
+   0.95,
+   0.98
+  ],
+  "edera": [
+   0.08,
+   0.18,
+   0.06
+  ],
+  "ragnatela": [
+   0.86,
+   0.88,
+   0.9
+  ],
+  "sasso": [
+   0.48,
+   0.47,
+   0.44
+  ],
+  "muschio": [
+   0.2,
+   0.3,
+   0.1
+  ],
+  "acqua": [
+   0.1,
+   0.13,
+   0.1
+  ],
+  "legno_paletto": [
+   0.42,
+   0.33,
+   0.22
+  ],
+  "foglie_secche": [
+   [
+    0.5,
+    0.33,
+    0.15
+   ],
+   [
+    0.42,
+    0.28,
+    0.14
+   ],
+   [
+    0.55,
+    0.4,
+    0.18
+   ]
+  ],
+  "panni": [
+   [
+    0.86,
+    0.83,
+    0.74
+   ],
+   [
+    0.8,
+    0.78,
+    0.72
+   ],
+   [
+    0.55,
+    0.4,
+    0.28
+   ],
+   [
+    0.42,
+    0.45,
+    0.52
+   ],
+   [
+    0.62,
+    0.3,
+    0.22
+   ]
+  ],
+  "pelle": [
+   0.5,
+   0.36,
+   0.24
+  ]
+ },
+ "danni": {
+  "panni_o_pelli_ad_asciugare": {
+   "fonte": "canonico: biancheria stesa ad asciugare e a imbiancare sulle siepi e sui cespugli vicino a casa (pratica documentata in Europa fino al XIX secolo)"
+  },
+  "ragnatele_con_rugiada": {
+   "fonte": "canonico: tele a raggiera fra i rametti esterni, visibili con la rugiada del mattino d'autunno"
+  }
+ },
+ "variabili": {
+  "scheda": "cespuglio",
+  "tutte": true,
+  "file": "schede-variabili/cespuglio.json",
+  "gruppi": {
+   "specie": "forma_base.specie",
+   "forma": "forma_base.forma",
+   "stagione": "forma_base.stagione",
+   "dettagli": "struttura.dettagli",
+   "addosso": "sopra_addosso.addosso",
+   "dove": "attorno.dove",
+   "foglia": "materiali_finitura_decoro.foglia"
+  },
+  "non_costruibili": {},
+  "nota": "nord = +y; la siepe corre lungo x; il muro e il recinto stanno a nord (+y) del cespuglio"
+ }
+}

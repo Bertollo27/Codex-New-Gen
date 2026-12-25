@@ -548,7 +548,7 @@ def tela_aghi(rng, tipo, palette, ramo_col, n=4, cella=256, spoglio=False, punte
                 d_ = u * tot; i = min(int(np.searchsorted(np.cumsum(lseg), d_)), len(seg) - 1)
                 t = (d_ - np.cumsum(lseg)[i] + lseg[i]) / max(lseg[i], 1e-6); return pts[i] + seg[i] * t, seg[i] / max(lseg[i], 1e-6)
             if tipo in ("attorno", "pungenti", "pettinati"):
-                m = int(tot * (260 if tipo == "attorno" else 150 if tipo == "pettinati" else 90))
+                m = int(tot * (260 if tipo == "attorno" else 150 if tipo == "pettinati" else 190))
                 la = {"attorno": 0.045, "pettinati": 0.06, "pungenti": 0.05}[tipo]
                 for u in np.sort(rng.uniform(0.02, 1, m)):
                     p, d = lungo(u); nrm = np.array([-d[1], d[0]])
@@ -579,3 +579,23 @@ def tela_aghi(rng, tipo, palette, ramo_col, n=4, cella=256, spoglio=False, punte
     a = np.array(im.resize((n * cella, n * cella), Image.LANCZOS))
     a[..., 3] = np.where(a[..., 3] > 110, 255, 0).astype(np.uint8)
     return a
+
+
+def neve_sopra(racc, prefissi=("corteccia",), spessore=(0.015, 0.04), colore=(0.92, 0.94, 0.97), rng=None, soglia=0.3):
+    """Neve fresca posata sui legni (caso reale: dopo una nevicata senza vento la neve resta solo sulle facce rivolte in alto,
+    più spessa dove il ramo è orizzontale, assente sui fusti dritti). Copia le facce della corteccia rivolte in alto,
+    alzate di uno spessore che cresce con quanto la faccia guarda il cielo. Generico per ogni pezzo con legni."""
+    rng = rng or np.random.default_rng(0)
+    for mat in [m for m in list(racc.g) if m.split(":")[0] in prefissi]:
+        V, F, _ = racc.unito(mat)
+        n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); a = np.linalg.norm(n, axis=1) + 1e-12; n /= a[:, None]
+        if np.median(n[:, 2]) < 0 and (n[:, 2] < -soglia).sum() > (n[:, 2] > soglia).sum() * 1.5: n = -n   # facce girate al contrario
+        sel = n[:, 2] > soglia
+        if not sel.any(): continue
+        Fs = F[sel]; usati, inv = np.unique(Fs, return_inverse=True); Vs = V[usati]
+        nz = np.zeros(len(usati)); cnt = np.zeros(len(usati))
+        np.add.at(nz, inv.reshape(-1, 3), np.repeat(n[sel, 2:3], 3, 1)); np.add.at(cnt, inv.reshape(-1, 3), 1); nz /= np.maximum(cnt, 1)
+        th = (spessore[0] + (spessore[1] - spessore[0]) * np.clip((nz - soglia) / (1 - soglia), 0, 1) ** 1.5) * rng.uniform(0.7, 1.2, len(usati))
+        Vn = Vs + np.c_[np.zeros((len(usati), 2)), th]
+        C = np.tile(colore, (len(Vn), 1)) * (0.92 + 0.08 * rng.random((len(Vn), 1)))
+        racc.aggiungi("neve", Vn, inv.reshape(-1, 3), C)

@@ -1,0 +1,10 @@
+[{"specie": "abete_rosso", "portamento": "isolato_con_rami_fino_a_terra", "età": "adulto", "dettagli": ["palchi_regolari_di_rami"], "addosso": ["pigne"], "al_piede": "tappeto_di_aghi"},
+ {"specie": "abete_bianco", "portamento": "di_bosco_fitto", "età": "vecchio", "dettagli": ["rami_secchi_in_basso"], "addosso": ["licheni_barbuti"], "al_piede": "mirtilli_e_felci"},
+ {"specie": "pino_silvestre", "portamento": "di_margine_sbilanciato", "età": "adulto", "dettagli": ["resina_che_cola"], "addosso": ["pigne"], "al_piede": "tappeto_di_aghi"},
+ {"specie": "larice", "portamento": "isolato_con_rami_fino_a_terra", "età": "adulto", "stagione": "autunno", "dettagli": [], "addosso": ["niente"], "al_piede": "massi"},
+ {"specie": "pino_domestico", "portamento": "isolato_con_rami_fino_a_terra", "età": "vecchio", "dettagli": ["tronco_inclinato"], "addosso": ["pigne"], "al_piede": "erba"},
+ {"specie": "tasso", "portamento": "isolato_con_rami_fino_a_terra", "età": "vecchio", "dettagli": [], "addosso": ["pigne"], "al_piede": "tappeto_di_aghi"},
+ {"specie": "ginepro", "portamento": "giovane", "età": "giovane", "dettagli": [], "addosso": ["niente"], "al_piede": "erba"},
+ {"specie": "abete_rosso", "portamento": "di_bosco_fitto", "età": "adulto", "stagione": "inverno", "dettagli": ["cima_spezzata_o_doppia"], "addosso": ["neve_sui_rami"], "al_piede": "altre_conifere"},
+ {"specie": "abete_rosso", "portamento": "morto_in_piedi", "età": "vecchio", "dettagli": ["radici_affioranti"], "addosso": ["licheni_barbuti", "muschio_al_piede"], "al_piede": "tappeto_di_aghi"},
+ {"specie": "pino_silvestre", "portamento": "al_limite_degli_alberi_contorto", "età": "adulto", "dettagli": ["radici_affioranti"], "addosso": ["aghi_gialli"], "al_piede": "massi"}]

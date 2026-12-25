@@ -1,0 +1,468 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "cespuglio",
+ "nodo": "E112 cespuglio",
+ "data": "2026-12-24",
+ "stato": "prima compilazione: senza studio sul reale (LIM-E112-01/02), tutto canonico",
+ "caso_medio": "campagna attorno al villaggio, basso medioevo, centro_europea, clima temperato, estate",
+ "fonti_generali": [
+  "studio E112: scansioni libere insufficienti (LIM-E112-01/02); tabella Knepp non raggiungibile",
+  "arbusti europei e siepi (canonico)"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/cespuglio.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "specie",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rovo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 0.5,
+        "abbandonato_da_anni": 3,
+        "rovina_antica": 3
+       }
+      }
+     },
+     {
+      "id": "biancospino",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "siepi"
+     },
+     {
+      "id": "nocciolo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sambuco",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "prugnolo",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rosa_canina",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ginestra",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "mediterraneo": 3,
+        "freddo_umido": 0.5
+       }
+      }
+     },
+     {
+      "id": "felce",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "bosso",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "patrizio": 3,
+        "nobile": 4,
+        "re": 4
+       },
+       "V-MES": {
+        "chiesa": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "potato, giardini dei ricchi e dei chiostri"
+     },
+     {
+      "id": "ortica",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3
+       }
+      },
+      "nota": "vicino a letame e case"
+     }
+    ]
+   },
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cupola_folta",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "macchia_arruffata",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_fontana_con_rami_arcuati",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "rovo, rosa"
+     },
+     {
+      "id": "potato_a_siepe",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "potato_a_forma",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "nobile": 5,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "rado_e_spoglio",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stagione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "verde",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 3,
+        "inverno": 0
+       }
+      }
+     },
+     {
+      "id": "in_fiore",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "primavera": 6,
+        "inverno": 0
+       }
+      }
+     },
+     {
+      "id": "con_bacche",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 5,
+        "estate": 1
+       }
+      }
+     },
+     {
+      "id": "foglie_rosse_o_gialle",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 6
+       }
+      }
+     },
+     {
+      "id": "spoglio",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 8,
+        "estate": 0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza",
+    "campo": [
+     0.3,
+     5
+    ],
+    "moda": 1.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "larghezza_su_altezza",
+    "campo": [
+     0.6,
+     2.5
+    ],
+    "moda": 1.2,
+    "fonte": "canonico"
+   },
+   {
+    "id": "ramo_principale_diametro",
+    "campo": [
+     0.01,
+     0.12
+    ],
+    "moda": 0.03,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "dettagli",
+    "principale": false,
+    "valori": [
+     {
+      "id": "molti_fusti_dalla_base",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rami_morti_dentro",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spine",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "rovo, biancospino, prugnolo, rosa"
+     },
+     {
+      "id": "polloni_attorno",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 5
+       }
+      }
+     },
+     {
+      "id": "nidi",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rampicante_sopra",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ragnatele_con_rugiada",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 3
+       }
+      }
+     },
+     {
+      "id": "panni_o_pelli_ad_asciugare",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fiori_o_bacche",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "dove",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lungo_siepe_o_recinto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "margine_del_bosco",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ai_piedi_di_un_muro",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "isolato_nel_prato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lungo_il_fosso",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fra_le_rovine",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 0,
+        "rovina_antica": 5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "foglia",
+    "principale": false,
+    "valori": [
+     {
+      "id": "piccola_lucida",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "larga_opaca",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "composta_o_pennata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aghiforme_o_squamosa",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.specie",
+  "forma_base.forma",
+  "forma_base.stagione",
+  "sopra_addosso.addosso",
+  "attorno.dove"
+ ],
+ "coerenza": [
+  {
+   "id": "specie_unica",
+   "parti": [
+    "foglie",
+    "fiori",
+    "bacche",
+    "spine"
+   ],
+   "regola": "stesso valore (dalla specie)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "siepe_mista",
+   "parti": [
+    "cespugli della siepe"
+   ],
+   "regola": "siepi di 2-4 specie mescolate; ogni cespuglio diverso",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stagione_unica",
+   "parti": [
+    "stagione"
+   ],
+   "regola": "stessa stagione della scena",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "siepe",
+   "margine",
+   "fosso",
+   "prato",
+   "rovine",
+   "giardino (bosso potato)"
+  ],
+  "esclusi": [
+   "strada",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "potato_a_forma": {
+    "ammessi_solo": [
+     "giardino ricco",
+     "chiostro"
+    ]
+   }
+  }
+ }
+}

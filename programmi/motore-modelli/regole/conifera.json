@@ -1,0 +1,805 @@
+{
+ "pezzo": "conifera",
+ "versione": 1,
+ "data": "2026-12-25",
+ "fonte_generale": "scheda ricerca-reale/schede-variabili/conifera.json; misure E111 (piede, Leonardo, inclinazione); Silva Fennica (abete rosso in bosco: chioma 0,22 H, base 0,35 H); forme delle specie: canonico (chiavi forestali, foto di riferimento)",
+ "misure": {
+  "ampiezza_piede": {
+   "campo": [
+    0.15,
+    1.7
+   ],
+   "moda": 0.4,
+   "fonte": "E111-R02 (tutti gli alberi)"
+  },
+  "inclinazione_gradi": {
+   "campo": [
+    0,
+    9
+   ],
+   "moda": 2.5,
+   "fonte": "E111 (conifere più dritte delle latifoglie: canonico)"
+  },
+  "asimmetria_chioma": {
+   "campo": [
+    0,
+    0.3
+   ],
+   "moda": 0.12,
+   "fonte": "canonico"
+  }
+ },
+ "specie": {
+  "abete_rosso": {
+   "alto_adulto_m": [
+    25,
+    40
+   ],
+   "larga_su_H": [
+    0.2,
+    0.3
+   ],
+   "forma": "conica_pendula",
+   "palco_m": [
+    0.35,
+    0.7
+   ],
+   "rami_per_palco": [
+    4,
+    6
+   ],
+   "angolo_base_gradi": -25,
+   "angolo_cima_gradi": 35,
+   "piega": 0.45,
+   "punta_su": 0.5,
+   "secondari": "pendenti",
+   "aghi": "attorno",
+   "carta_m": 0.5,
+   "colore": [
+    0.12,
+    0.21,
+    0.09
+   ],
+   "colore_nuovo": [
+    0.32,
+    0.48,
+    0.16
+   ],
+   "corteccia": "a_scaglie_bruna",
+   "corteccia_colore": [
+    0.36,
+    0.24,
+    0.17
+   ],
+   "pigne": {
+    "forma": "pendula",
+    "lungo_m": 0.13,
+    "largo_m": 0.035,
+    "colore": [
+     0.36,
+     0.22,
+     0.12
+    ],
+    "dove": "cima"
+   },
+   "H_su_D": [
+    55,
+    90,
+    70
+   ],
+   "base_chioma_su_H": [
+    0.25,
+    0.45,
+    0.35
+   ],
+   "fonte": "canonico (Picea abies: chioma conica, rami primari che scendono e rialzano la punta, rametti a pettine pendenti; pigne pendule 10-15 cm); chioma e base misurate (Silva Fennica)"
+  },
+  "abete_bianco": {
+   "alto_adulto_m": [
+    25,
+    45
+   ],
+   "larga_su_H": [
+    0.22,
+    0.32
+   ],
+   "forma": "conica_piatta",
+   "palco_m": [
+    0.35,
+    0.65
+   ],
+   "rami_per_palco": [
+    4,
+    6
+   ],
+   "angolo_base_gradi": -8,
+   "angolo_cima_gradi": 25,
+   "piega": 0.12,
+   "punta_su": 0.15,
+   "secondari": "piatti",
+   "aghi": "pettinati",
+   "carta_m": 0.45,
+   "colore": [
+    0.09,
+    0.19,
+    0.08
+   ],
+   "colore_nuovo": [
+    0.25,
+    0.42,
+    0.15
+   ],
+   "corteccia": "grigia_liscia",
+   "corteccia_colore": [
+    0.42,
+    0.42,
+    0.4
+   ],
+   "pigne": {
+    "forma": "eretta",
+    "lungo_m": 0.13,
+    "largo_m": 0.04,
+    "colore": [
+     0.4,
+     0.3,
+     0.18
+    ],
+    "dove": "cima"
+   },
+   "H_su_D": [
+    50,
+    85,
+    65
+   ],
+   "base_chioma_su_H": [
+    0.25,
+    0.45,
+    0.35
+   ],
+   "cima_vecchia": "a_nido",
+   "fonte": "canonico (Abies alba: rami orizzontali piatti, aghi su due file con due righe bianche sotto, pigne erette che si sfaldano sul ramo, corteccia grigia; da vecchio cima piatta «a nido di cicogna»)"
+  },
+  "pino_silvestre": {
+   "alto_adulto_m": [
+    18,
+    32
+   ],
+   "larga_su_H": [
+    0.28,
+    0.45
+   ],
+   "forma": "pino",
+   "palco_m": [
+    0.4,
+    0.9
+   ],
+   "rami_per_palco": [
+    3,
+    5
+   ],
+   "angolo_base_gradi": 5,
+   "angolo_cima_gradi": 40,
+   "piega": 0.2,
+   "punta_su": 0.35,
+   "secondari": "ciuffi",
+   "aghi": "ciuffi_lunghi",
+   "carta_m": 0.42,
+   "colore": [
+    0.2,
+    0.29,
+    0.17
+   ],
+   "colore_nuovo": [
+    0.3,
+    0.42,
+    0.22
+   ],
+   "corteccia": "a_scaglie_bruna",
+   "corteccia_alta": "rossiccia_a_placche",
+   "corteccia_colore": [
+    0.38,
+    0.3,
+    0.25
+   ],
+   "corteccia_alta_colore": [
+    0.62,
+    0.36,
+    0.22
+   ],
+   "pigne": {
+    "forma": "ovale",
+    "lungo_m": 0.05,
+    "largo_m": 0.025,
+    "colore": [
+     0.42,
+     0.33,
+     0.22
+    ],
+    "dove": "punte"
+   },
+   "H_su_D": [
+    45,
+    75,
+    60
+   ],
+   "base_chioma_su_H": [
+    0.45,
+    0.7,
+    0.55
+   ],
+   "fonte": "canonico (Pinus sylvestris: fusto spoglio in basso, chioma alta irregolare e appiattita, aghi a due blu-verdi 4-7 cm a ciuffi alle punte; corteccia bruno-grigia a placche spesse in basso, arancione sottile in alto)"
+  },
+  "larice": {
+   "alto_adulto_m": [
+    25,
+    38
+   ],
+   "larga_su_H": [
+    0.25,
+    0.35
+   ],
+   "forma": "conica_rada",
+   "palco_m": [
+    0.45,
+    0.9
+   ],
+   "rami_per_palco": [
+    3,
+    5
+   ],
+   "angolo_base_gradi": -18,
+   "angolo_cima_gradi": 30,
+   "piega": 0.35,
+   "punta_su": 0.4,
+   "secondari": "pendenti",
+   "aghi": "rosette",
+   "carta_m": 0.45,
+   "colore": [
+    0.3,
+    0.46,
+    0.16
+   ],
+   "colore_autunno": [
+    0.82,
+    0.58,
+    0.14
+   ],
+   "corteccia": "rossiccia_a_placche",
+   "corteccia_colore": [
+    0.48,
+    0.28,
+    0.2
+   ],
+   "pigne": {
+    "forma": "eretta_piccola",
+    "lungo_m": 0.035,
+    "largo_m": 0.025,
+    "colore": [
+     0.45,
+     0.32,
+     0.2
+    ],
+    "dove": "rami"
+   },
+   "H_su_D": [
+    50,
+    80,
+    62
+   ],
+   "base_chioma_su_H": [
+    0.25,
+    0.5,
+    0.35
+   ],
+   "spogliante": true,
+   "fonte": "canonico (Larix decidua: chioma conica rada e leggera, rametti pendenti, aghi a rosette verde chiaro, gialli oro in autunno e caduti d'inverno; corteccia rosso-bruna a placche)"
+  },
+  "pino_domestico": {
+   "alto_adulto_m": [
+    12,
+    25
+   ],
+   "larga_su_H": [
+    0.7,
+    1.05
+   ],
+   "forma": "ombrello",
+   "palco_m": [
+    0.5,
+    1.0
+   ],
+   "rami_per_palco": [
+    3,
+    4
+   ],
+   "angolo_base_gradi": 45,
+   "angolo_cima_gradi": 60,
+   "piega": 0.15,
+   "punta_su": 0.3,
+   "secondari": "ciuffi",
+   "aghi": "ciuffi_lunghi",
+   "carta_m": 0.55,
+   "colore": [
+    0.17,
+    0.29,
+    0.13
+   ],
+   "colore_nuovo": [
+    0.28,
+    0.4,
+    0.18
+   ],
+   "corteccia": "rossiccia_a_placche",
+   "corteccia_colore": [
+    0.42,
+    0.28,
+    0.2
+   ],
+   "pigne": {
+    "forma": "globosa",
+    "lungo_m": 0.12,
+    "largo_m": 0.09,
+    "colore": [
+     0.45,
+     0.3,
+     0.17
+    ],
+    "dove": "punte"
+   },
+   "H_su_D": [
+    25,
+    45,
+    32
+   ],
+   "base_chioma_su_H": [
+    0.55,
+    0.75,
+    0.65
+   ],
+   "fonte": "canonico (Pinus pinea: fusto nudo spesso inclinato, chioma a ombrello piatta larga quanto l'albero è alto, aghi lunghi 10-20 cm, pigne grosse globose; corteccia a placche rosso-arancio fra solchi grigi)"
+  },
+  "cipresso": {
+   "alto_adulto_m": [
+    14,
+    28
+   ],
+   "larga_su_H": [
+    0.1,
+    0.18
+   ],
+   "forma": "colonna",
+   "palco_m": [
+    0.25,
+    0.45
+   ],
+   "rami_per_palco": [
+    4,
+    7
+   ],
+   "angolo_base_gradi": 62,
+   "angolo_cima_gradi": 78,
+   "piega": 0.0,
+   "punta_su": 0.2,
+   "secondari": "fitti",
+   "aghi": "squame",
+   "carta_m": 0.6,
+   "colore": [
+    0.1,
+    0.18,
+    0.08
+   ],
+   "colore_nuovo": [
+    0.18,
+    0.28,
+    0.12
+   ],
+   "corteccia": "fibrosa_a_strisce",
+   "corteccia_colore": [
+    0.4,
+    0.33,
+    0.27
+   ],
+   "pigne": {
+    "forma": "galbulo",
+    "lungo_m": 0.03,
+    "largo_m": 0.03,
+    "colore": [
+     0.45,
+     0.42,
+     0.32
+    ],
+    "dove": "rami"
+   },
+   "H_su_D": [
+    35,
+    60,
+    45
+   ],
+   "base_chioma_su_H": [
+    0.0,
+    0.08,
+    0.03
+   ],
+   "fonte": "canonico (Cupressus sempervirens var. pyramidalis: colonna stretta e fitta dal piede alla cima, rami quasi verticali, foglie a squame, galbuli tondi 3 cm; corteccia grigio-bruna a strisce fibrose)"
+  },
+  "tasso": {
+   "alto_adulto_m": [
+    6,
+    15
+   ],
+   "larga_su_H": [
+    0.55,
+    0.9
+   ],
+   "forma": "tasso",
+   "palco_m": [
+    0.3,
+    0.6
+   ],
+   "rami_per_palco": [
+    3,
+    6
+   ],
+   "angolo_base_gradi": 25,
+   "angolo_cima_gradi": 50,
+   "piega": 0.15,
+   "punta_su": 0.3,
+   "secondari": "piatti",
+   "aghi": "pettinati",
+   "carta_m": 0.4,
+   "colore": [
+    0.09,
+    0.2,
+    0.08
+   ],
+   "colore_nuovo": [
+    0.2,
+    0.34,
+    0.12
+   ],
+   "corteccia": "fibrosa_a_strisce",
+   "corteccia_colore": [
+    0.42,
+    0.26,
+    0.21
+   ],
+   "pigne": {
+    "forma": "arillo",
+    "lungo_m": 0.01,
+    "largo_m": 0.009,
+    "colore": [
+     0.75,
+     0.08,
+     0.06
+    ],
+    "dove": "rami"
+   },
+   "H_su_D": [
+    12,
+    25,
+    16
+   ],
+   "base_chioma_su_H": [
+    0.0,
+    0.2,
+    0.08
+   ],
+   "piu_fusti": [
+    1,
+    4
+   ],
+   "fonte": "canonico (Taxus baccata: chioma larga e tonda, scura, spesso a più fusti scanalati; aghi piatti su due file; arilli rossi; corteccia sottile bruno-rossiccia che si sfoglia; albero dei cimiteri e delle chiese)"
+  },
+  "ginepro": {
+   "alto_adulto_m": [
+    1.5,
+    6
+   ],
+   "larga_su_H": [
+    0.3,
+    0.6
+   ],
+   "forma": "ginepro",
+   "palco_m": [
+    0.15,
+    0.35
+   ],
+   "rami_per_palco": [
+    3,
+    5
+   ],
+   "angolo_base_gradi": 30,
+   "angolo_cima_gradi": 65,
+   "piega": 0.1,
+   "punta_su": 0.3,
+   "secondari": "fitti",
+   "aghi": "pungenti",
+   "carta_m": 0.3,
+   "colore": [
+    0.16,
+    0.3,
+    0.17
+   ],
+   "colore_nuovo": [
+    0.28,
+    0.38,
+    0.26
+   ],
+   "corteccia": "fibrosa_a_strisce",
+   "corteccia_colore": [
+    0.42,
+    0.3,
+    0.24
+   ],
+   "pigne": {
+    "forma": "bacca",
+    "lungo_m": 0.008,
+    "largo_m": 0.008,
+    "colore": [
+     0.18,
+     0.2,
+     0.32
+    ],
+    "dove": "rami"
+   },
+   "H_su_D": [
+    12,
+    30,
+    20
+   ],
+   "base_chioma_su_H": [
+    0.0,
+    0.1,
+    0.03
+   ],
+   "piu_fusti": [
+    2,
+    6
+   ],
+   "fonte": "canonico (Juniperus communis: arbusto o alberello a più fusti, colonnare o irregolare, aghi pungenti a tre grigio-verdi con riga bianca, galbuli blu-neri pruinosi; corteccia fibrosa a strisce)"
+  }
+ },
+ "portamento": {
+  "di_bosco_fitto": {
+   "larga_mult": 0.8,
+   "base_add": 0.15,
+   "H_su_D_mult": 1.15,
+   "fonte": "misurato (Silva Fennica): in bosco chioma stretta e alta"
+  },
+  "isolato_con_rami_fino_a_terra": {
+   "larga_mult": 1.2,
+   "base_fisso": [
+    0.0,
+    0.06
+   ],
+   "H_su_D_mult": 0.75,
+   "fonte": "canonico: al sole il ramo basso non muore"
+  },
+  "di_margine_sbilanciato": {
+   "larga_mult": 1.0,
+   "base_add": 0.05,
+   "asimmetria": [
+    0.3,
+    0.55
+   ],
+   "fonte": "canonico: rami più lunghi verso il sole (sud, -y)"
+  },
+  "al_limite_degli_alberi_contorto": {
+   "H_mult": [
+    0.12,
+    0.25
+   ],
+   "larga_mult": 1.1,
+   "base_fisso": [
+    0.0,
+    0.05
+   ],
+   "contorto": 1.0,
+   "bandiera": 0.75,
+   "H_su_D_mult": 0.5,
+   "fonte": "canonico (krummholz): fusto basso e storto, rami solo sottovento «a bandiera», cuscino di rami a terra"
+  },
+  "morto_in_piedi": {
+   "larga_mult": 0.9,
+   "base_add": 0.1,
+   "fonte": "canonico; foto di casi reali E111 2115d595/273ee07e (cima rotta a schegge, corteccia caduta a pezze, rami secchi spezzati)"
+  },
+  "giovane": {
+   "H_fisso": [
+    1.5,
+    5.0
+   ],
+   "larga_mult": 1.1,
+   "base_fisso": [
+    0.0,
+    0.05
+   ],
+   "fonte": "canonico: novellame con i rami fino a terra"
+  }
+ },
+ "eta": {
+  "giovane": {
+   "H_mult": [
+    0.15,
+    0.35
+   ],
+   "D_mult": 1.0
+  },
+  "adulto": {
+   "H_mult": [
+    0.75,
+    1.0
+   ],
+   "D_mult": 1.0
+  },
+  "vecchio": {
+   "H_mult": [
+    0.95,
+    1.1
+   ],
+   "D_mult": 1.3
+  },
+  "monumentale": {
+   "H_mult": [
+    1.05,
+    1.2
+   ],
+   "D_mult": 1.7
+  }
+ },
+ "carte": {
+  "per_metro": 2.2,
+  "massimo": 24000,
+  "larga_su_lunga": 0.85,
+  "varianti_lato": 4,
+  "cella_px": 256
+ },
+ "corteccia": {
+  "passo_anello_m": 0.035,
+  "lato_m": 0.03,
+  "tela_m": 0.5,
+  "tela_px": 512,
+  "tipi": {
+   "a_scaglie_bruna": {
+    "tela": "ruvida_a_scaglie",
+    "largo_m": 0.03,
+    "allungato": 1.3,
+    "profondo_m": 0.008
+   },
+   "rossiccia_a_placche": {
+    "tela": "a_placche",
+    "largo_m": 0.07,
+    "allungato": 1.6,
+    "profondo_m": 0.014
+   },
+   "grigia_liscia": {
+    "tela": "liscia",
+    "largo_m": 0.05,
+    "allungato": 1.0,
+    "profondo_m": 0.002
+   },
+   "fibrosa_a_strisce": {
+    "tela": "fibrosa",
+    "largo_m": 0.025,
+    "allungato": 8.0,
+    "profondo_m": 0.008
+   }
+  }
+ },
+ "colori": {
+  "legno_grigio": [
+   0.55,
+   0.53,
+   0.5
+  ],
+  "legno": [
+   0.78,
+   0.66,
+   0.48
+  ],
+  "neve": [
+   0.93,
+   0.95,
+   0.98
+  ],
+  "resina": [
+   0.86,
+   0.7,
+   0.35
+  ],
+  "resina_vecchia": [
+   0.88,
+   0.86,
+   0.8
+  ],
+  "licheni": [
+   0.62,
+   0.68,
+   0.52
+  ],
+  "muschio": [
+   0.2,
+   0.3,
+   0.1
+  ],
+  "terra_aghi": [
+   0.36,
+   0.24,
+   0.14
+  ],
+  "aghi_secchi": [
+   0.55,
+   0.36,
+   0.18
+  ],
+  "aghi_gialli": [
+   0.72,
+   0.52,
+   0.18
+  ],
+  "terra": [
+   0.3,
+   0.24,
+   0.17
+  ],
+  "sasso": [
+   0.48,
+   0.47,
+   0.44
+  ],
+  "erba": [
+   [
+    0.24,
+    0.36,
+    0.12
+   ],
+   [
+    0.3,
+    0.4,
+    0.14
+   ],
+   [
+    0.36,
+    0.42,
+    0.18
+   ]
+  ],
+  "mirtillo": [
+   0.16,
+   0.3,
+   0.1
+  ],
+  "felce": [
+   0.22,
+   0.4,
+   0.12
+  ]
+ },
+ "danni": {
+  "aghi_gialli": {
+   "fonte": "casi reali: larice d'autunno (canonico); abete rosso colpito dal bostrico, chioma che vira al rosso-bruno dall'alto a chiazze (canonico, foreste alpine dopo il 2018)"
+  },
+  "cima_spezzata_o_doppia": {
+   "fonte": "canonico: cima rotta dal vento o dalla neve, un ramo del palco sotto si raddrizza e fa da nuova cima (cima doppia, «a candelabro»)"
+  },
+  "resina_che_cola": {
+   "fonte": "canonico: colate ambrate da ferite e cicatrici, che invecchiando diventano bianche e polverose"
+  }
+ },
+ "variabili": {
+  "scheda": "conifera",
+  "tutte": true,
+  "file": "schede-variabili/conifera.json",
+  "gruppi": {
+   "specie": "forma_base.specie",
+   "portamento": "forma_base.portamento",
+   "età": "forma_base.età",
+   "dettagli": "struttura.dettagli",
+   "addosso": "sopra_addosso.addosso",
+   "al_piede": "attorno.al_piede",
+   "corteccia": "materiali_finitura_decoro.corteccia"
+  },
+  "non_costruibili": {},
+  "nota": "nord = +y, sud (sole) = -y; stagione facoltativa (SCHEDE stagione): larice giallo in autunno, spoglio d'inverno"
+ }
+}
