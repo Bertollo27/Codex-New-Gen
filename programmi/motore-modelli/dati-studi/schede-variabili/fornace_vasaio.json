@@ -1,0 +1,396 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "fornace_vasaio",
+ "nodo": "E221 (impianto) · fornace del vasaio all'aperto, a tiraggio verticale",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico da trattati e scavi; il tornio è un'altra scheda (tornio_vasaio)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, abitato",
+ "fonti_generali": [
+  "C. Piccolpasso, Li tre libri dell'arte del vasaio (1557): fornace a due piani, sotto la camera del fuoco con la bocca (prefurnio), sopra la camera dei vasi separata da un piano forato; vasi impilati con i distanziatori (canonico)",
+  "fornaci medievali inglesi scavate (Laverstock, Lyveden, Olney Hyde; Musty 1974, «Medieval pottery kilns»): pianta ovale o tonda, una o due bocche opposte, piano retto da una lingua o da pilastrini, copertura provvisoria di cocci e argilla rifatta a ogni cottura, cumuli di scarti (canonico)",
+  "fornaci da vasaio scavate nel pendio (scavi in Italia e Germania meridionale): camera sotto terra dentro una scarpata, muro di contenimento in pietra con la bocca ad arco, solo la bocca di sopra esce dal terreno (canonico)",
+  "cottura: legna minuta e fascine nella bocca, 800-1000 °C per un giorno o due, annerimento e vetrificazione verdastra attorno alla bocca, crepe da calore rattoppate con argilla (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/fornace.py",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.copertura",
+  "sopra_addosso.momento"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile del vasaio",
+   "fuori dall'abitato, sotto vento",
+   "scarpata vicino alla cava d'argilla"
+  ],
+  "esclusi": [
+   "dentro una casa",
+   "piazza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "copertura_e_carico",
+   "parti": [
+    "copertura",
+    "momento"
+   ],
+   "regola": "la copertura provvisoria si fa sopra il carico (in cottura o carica); a fornace vuota o sfornata la bocca di sopra è aperta",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fuoco_e_momento",
+   "parti": [
+    "momento",
+    "prefurnio"
+   ],
+   "regola": "in cottura il fuoco arde nella bocca e la fossa davanti ha legna pronta; dopo, cenere e brace spenta",
+   "fonte": "canonico"
+  },
+  {
+   "id": "scarti",
+   "parti": [
+    "attorno"
+   ],
+   "regola": "ogni fornace usata da anni ha accanto il cumulo degli scarti (vasi deformati, spaccati, incollati)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pendio",
+   "parti": [
+    "tipo",
+    "fossa"
+   ],
+   "regola": "nella fornace scavata nel pendio la fossa davanti è il piede della scarpata",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tonda_a_una_bocca",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "pianta tonda, una bocca, piano forato su una lingua"
+     },
+     {
+      "id": "ovale_a_due_bocche",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "pianta ovale con due bocche opposte (tipo inglese)"
+     },
+     {
+      "id": "scavata_nel_pendio",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.5
+       }
+      },
+      "nota": "dentro una scarpata, muro con la bocca ad arco"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_camera",
+    "campo": [
+     1.1,
+     2.4
+    ],
+    "moda": 1.6,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_fuori_terra",
+    "campo": [
+     0.6,
+     1.9
+    ],
+    "unita": "m",
+    "fonte": "canonico",
+    "per_forma": {
+     "tonda_a_una_bocca": [
+      1.1,
+      1.9
+     ],
+     "ovale_a_due_bocche": [
+      0.6,
+      1.1
+     ],
+     "scavata_nel_pendio": [
+      0.2,
+      0.45
+     ]
+    }
+   }
+  ],
+  "struttura": [
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cupola_fissa_con_sfiatatoi",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "copertura_provvisoria_di_cocci_e_argilla",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aperta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "parete",
+    "valori": [
+     {
+      "id": "argilla_e_pietre",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.5
+       }
+      }
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "pietra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "prefurnio",
+    "valori": [
+     {
+      "id": "arco_di_pietra",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arco_di_mattoni",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "architrave_di_pietra",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "fossa",
+    "valori": [
+     {
+      "id": "fossa_rivestita_di_pietre",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fossa_di_terra",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      }
+     },
+     {
+      "id": "piano_a_terra_senza_fossa",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "momento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_cottura",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carica_pronta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appena_sfornata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fredda_e_vuota",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "annerimento_sopra_la_bocca",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "crepe_da_calore",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppi_d_argilla",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vetrificazione_attorno_alla_bocca",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "cumulo_degli_scarti",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fascine_e_legna_minuta",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ciocchi_accatastati",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vasi_cotti_in_fila",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta_di_vasi_crudi",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "attrezzi_del_fuochista",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "rastrello da brace, pala, forcone di ferro"
+     },
+     {
+      "id": "mucchio_di_cenere",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "argilla",
+    "valori": [
+     {
+      "id": "rossa",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gialla_chiara",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -290,5 +290,12 @@
   "piede_in_piu": 0.45,
   "fiori": 0.04,
   "fonte": "misura d'uso: prato a carte ogni ~11 cm (campo.py); pascolo brucato 5-15 cm, erba non falciata 30-60 cm, al piede delle recinzioni il doppio (canonico)"
+ },
+ "neve": {
+  "legno_bagnato": 0.6,
+  "largo_su_r": 0.55,
+  "alto_su_largo": 0.35,
+  "soglia_buchi": -0.55,
+  "fonte": "foto di staccionate a zig zag e a traverse innevate: cappello bianco stretto e sottile sul dorso, interrotto a tratti; legno sotto bagnato e molto scuro (stima)"
  }
 }

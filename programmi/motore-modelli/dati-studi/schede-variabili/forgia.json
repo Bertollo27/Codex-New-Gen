@@ -1,0 +1,761 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "forgia",
+ "nodo": "O (impianto di bottega) · fucina",
+ "data": "2026-12-25",
+ "stato": "seconda compilazione (thread degli impianti dei mestieri, 25/12): allargata dalla prima del thread del metodo; canonico, scritto e misure di reperti museali; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Historical Metallurgy Society, datasheet 303 «Blacksmithing»: focolari a terra (fosse ~1 m) nell'alto medioevo, focolari rialzati all'altezza della vita dal medioevo in poi, coppia di soffietti singoli alternati poi «great bellows» a due camere con piano zavorrato; ugelli conici di ferro (tuyirons); tinozza, vasca o botte accanto al focolare (scritto)",
+  "Ingenium (Canada) 1966.0467.001: mantice a due camere, 97 x 70,5 x 40 cm, assi e traverse di legno, cuoio nero, ugello di metallo (misurato, ottocentesco)",
+  "Ingenium 1969.1093.001: mantice 208 x 103 x 38 cm, telaio di legno, chiodi e staffe di ferro battuto, ugello di ghisa; CONDIZIONE: legno carbonizzato vicino all'ugello (caso reale del danno «legno_bruciato_all_ugello»)",
+  "Smithsonian NMAH 845591: mantice da fucina ca. 1850, 147 x 76 x 30 cm, asta di tiro 76 cm (misurato)",
+  "Wareham Forge (D. Booth), mantice vichingo a due camere ricostruito dall'iconografia: 71 x 51 cm, camere 51 x 25 cm, alzata 30 cm, sacche in tre spicchi di cuoio, cerniera di cuoio rinforzata (canonico)",
+  "Mendelsche Hausbuch (Norimberga, XV sec.) e Tacuinum Sanitatis: fabbri al focolare rialzato con cappa e mantice a leva (canonico)",
+  "fucine ricostruite: Guédelon, Campus Galli (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/forgia.py",
+ "principali": [
+  "forma_base.focolare",
+  "struttura.mantice",
+  "struttura.cappa",
+  "attorno.tinozza"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bottega",
+   "fucina",
+   "tettoia_della_fucina",
+   "castello",
+   "all_aperto"
+  ],
+  "esclusi": [
+   "casa",
+   "cucina",
+   "camera",
+   "chiesa",
+   "vicino_a_fienili"
+  ],
+  "per_tipo": {
+   "a_terra": {
+    "ammessi": [
+     "all_aperto",
+     "tettoia_della_fucina",
+     "fucina"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "mantice_lato",
+   "parti": [
+    "mantice",
+    "focolare"
+   ],
+   "regola": "il mantice sta su un fianco o dietro il focolare e il suo ugello entra nel fuoco attraverso il muretto o la sponda; mai davanti al fabbro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "incudine_vicina",
+   "parti": [
+    "incudine",
+    "focolare"
+   ],
+   "regola": "incudine a un passo (0,8-1,5 m) dal fuoco, dal lato opposto al mantice",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tinozza_a_portata",
+   "parti": [
+    "tinozza",
+    "focolare"
+   ],
+   "regola": "tinozza accanto al focolare dal lato del fabbro, a meno di un braccio dal bordo",
+   "fonte": "scritto (HMS 303)"
+  },
+  {
+   "id": "azionamento_col_mantice",
+   "parti": [
+    "azionamento",
+    "mantice"
+   ],
+   "regola": "il mantice grande a due camere si muove con la leva a bilanciere; la coppia di soffietti a mano o a pedale; il sacco solo a mano",
+   "fonte": "scritto (HMS 303)"
+  },
+  {
+   "id": "cappa_con_focolare",
+   "parti": [
+    "cappa",
+    "focolare"
+   ],
+   "regola": "cappa in muratura solo su focolare rialzato; focolare a terra solo con foro nel tetto o all'aperto",
+   "fonte": "canonico"
+  },
+  {
+   "id": "un_materiale",
+   "parti": [
+    "focolare",
+    "muretto",
+    "cappa"
+   ],
+   "regola": "stesso materiale salvo cappa di legno e argilla; riparazioni con altro materiale solo da V-RIP",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "focolare",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rialzato_in_muratura",
+      "frequenza": 0.55,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.3
+       }
+      },
+      "nota": "all'altezza della vita, piano di argilla e lastre"
+     },
+     {
+      "id": "a_terra",
+      "frequenza": 0.15,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "re": 0.1
+       },
+       "V-EPO": {
+        "alto_medioevo": 4,
+        "primo_rinascimento": 0.2
+       }
+      },
+      "nota": "fossa bassa con sponda di pietre, il fabbro lavora in ginocchio o seduto"
+     },
+     {
+      "id": "in_cassa_di_legno_con_argilla",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.2
+       }
+      },
+      "nota": "cassone di tavole riempito di argilla e terra, piano di fuoco in mezzo"
+     },
+     {
+      "id": "rialzato_su_arco_con_carbonile",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.5
+       },
+       "V-EPO": {
+        "alto_medioevo": 0.1,
+        "primo_rinascimento": 1.8
+       }
+      },
+      "nota": "focolare in muratura con un vano ad arco sotto, dove si tiene il carbone"
+     }
+    ]
+   },
+   {
+    "id": "posizione",
+    "valori": [
+     {
+      "id": "addossato_al_muro",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "isolato_con_muretto",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "in mezzo alla bottega, muretto dell'ugello dietro e mantice dietro il muretto"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_focolare",
+    "campo": [
+     0.0,
+     0.9
+    ],
+    "moda": 0.75,
+    "fonte": "scritto (HMS 303: «waist-level»)",
+    "unita": "m",
+    "per_forma": {
+     "a_terra": [
+      0.0,
+      0.25
+     ],
+     "rialzato": [
+      0.6,
+      0.9
+     ]
+    }
+   },
+   {
+    "id": "lato_focolare",
+    "campo": [
+     0.9,
+     1.8
+    ],
+    "moda": 1.2,
+    "fonte": "scritto (HMS 303: fosse ~1 m) + stima",
+    "unita": "m"
+   },
+   {
+    "id": "fondo_focolare",
+    "campo": [
+     0.7,
+     1.3
+    ],
+    "moda": 0.95,
+    "fonte": "stima",
+    "unita": "m"
+   },
+   {
+    "id": "mantice_lungo",
+    "campo": [
+     0.7,
+     2.1
+    ],
+    "moda": 1.4,
+    "fonte": "misurato (Ingenium 0,97 e 2,08 m; Smithsonian 1,47 m; Wareham 0,71 m)",
+    "unita": "m"
+   },
+   {
+    "id": "mantice_largo_su_lungo",
+    "campo": [
+     0.45,
+     0.75
+    ],
+    "moda": 0.52,
+    "fonte": "misurato (0,73; 0,50; 0,52; 0,72)"
+   },
+   {
+    "id": "pozzetto_profondo",
+    "campo": [
+     0.08,
+     0.18
+    ],
+    "moda": 0.12,
+    "fonte": "stima",
+    "unita": "m"
+   },
+   {
+    "id": "ugello_alto_sul_piano",
+    "campo": [
+     0.04,
+     0.12
+    ],
+    "moda": 0.07,
+    "fonte": "stima (soffiata laterale)",
+    "unita": "m"
+   },
+   {
+    "id": "tinozza_diametro",
+    "campo": [
+     0.45,
+     0.8
+    ],
+    "moda": 0.6,
+    "fonte": "stima (mezza botte)",
+    "unita": "m"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "mantice",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_due_camere_grande",
+      "frequenza": 0.45,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.1,
+        "primo_rinascimento": 1.6
+       },
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 1.5
+       }
+      },
+      "nota": "«great bellows»: due camere, piano superiore zavorrato, soffio continuo"
+     },
+     {
+      "id": "coppia_di_soffietti",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2.5,
+        "primo_rinascimento": 0.4
+       }
+      },
+      "nota": "due soffietti a una camera mossi alternati"
+     },
+     {
+      "id": "soffietto_singolo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "a_sacco_di_pelle",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3,
+        "primo_rinascimento": 0.1
+       },
+       "V-LUS": {
+        "misero": 3,
+        "re": 0.05
+       }
+      },
+      "nota": "otre di pelle intera con bocchino, schiacciato a mano"
+     }
+    ]
+   },
+   {
+    "id": "azionamento",
+    "valori": [
+     {
+      "id": "leva_a_bilanciere_con_catena",
+      "frequenza": 0.5,
+      "fonte": "scritto"
+     },
+     {
+      "id": "a_mano_coi_manici",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_pedale",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ruota_idraulica",
+      "frequenza": 0.08,
+      "fonte": "scritto",
+      "sposta": {
+       "V-DIS": {
+        "acqua:abbondante": 2,
+        "acqua:assente": 0
+       },
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2
+       }
+      },
+      "nota": "maglio e mantice ad acqua delle ferriere: fuori dal villaggio, segnato non costruito"
+     }
+    ]
+   },
+   {
+    "id": "cappa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna_fumo_dal_tetto",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "cappa_piramidale_in_muratura",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2
+       }
+      }
+     },
+     {
+      "id": "cappa_di_legno_e_argilla",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.2
+       }
+      },
+      "nota": "graticcio intonacato di argilla su travetti"
+     },
+     {
+      "id": "cappa_sul_muretto_dell_ugello",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "cappa stretta che poggia sul muretto dietro il fuoco"
+     }
+    ]
+   },
+   {
+    "id": "parti",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "muretto_dell_ugello",
+      "frequenza": 0.6,
+      "fonte": "scritto (HMS 303: muro fra focolare e mantice)"
+     },
+     {
+      "id": "ugello_di_ferro",
+      "frequenza": 0.85,
+      "fonte": "scritto (tuyiron)"
+     },
+     {
+      "id": "pozzetto_del_fuoco",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "bordo_di_lastre_o_ferro",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "mensola_o_ferri_per_gli_attrezzi",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassone_del_carbone_accostato",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchiello_e_aspersorio",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "per bagnare il carbone attorno al fuoco (HMS 303)"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "fuoco",
+    "valori": [
+     {
+      "id": "acceso",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "brace",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "spento",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 1,
+        "rovina_antica": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "addosso",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "tenaglie_e_attizzatoi_sul_bordo",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ferro_nel_fuoco",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scorie_e_scaglie",
+      "frequenza": 0.7,
+      "fonte": "scritto (scaglie di battitura attorno all'incudine)"
+     },
+     {
+      "id": "carbone_sul_piano",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fuliggine",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "legno_bruciato_all_ugello",
+      "frequenza": 0.35,
+      "fonte": "misurato (Ingenium 1969.1093.001: «charring of the wood near the nozzle»)"
+     },
+     {
+      "id": "orlo_del_focolare_sbrecciato",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 3
+       }
+      }
+     },
+     {
+      "id": "cuoio_rattoppato",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      }
+     },
+     {
+      "id": "piano_vetrificato_e_crepato",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "tinozza",
+    "principale": true,
+    "valori": [
+     {
+      "id": "mezza_botte",
+      "frequenza": 0.45,
+      "fonte": "scritto (HMS 303: barrel)"
+     },
+     {
+      "id": "vasca_di_pietra",
+      "frequenza": 0.25,
+      "fonte": "scritto (HMS 303: trough)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.5
+       }
+      }
+     },
+     {
+      "id": "tino_di_doghe",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "carbone",
+    "valori": [
+     {
+      "id": "mucchio_a_terra",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassone_di_tavole",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      }
+     },
+     {
+      "id": "sacchi",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "incudine_su_ceppo",
+      "frequenza": 0.9,
+      "fonte": "canonico",
+      "nota": "pezzo del thread degli attrezzi: qui solo il posto"
+     },
+     {
+      "id": "mola",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "posto",
+    "valori": [
+     {
+      "id": "fucina",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_aperta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materia",
+    "valori": [
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "britannica": 0.6,
+        "centro_europea": 1.3
+       },
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.5
+       }
+      }
+     },
+     {
+      "id": "argilla_e_pietre",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.1
+       }
+      }
+     },
+     {
+      "id": "pietra_squadrata",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "legno_del_mantice",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.8,
+      "fonte": "stima"
+     },
+     {
+      "id": "ferro_di_cavallo_appeso",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segno_del_fabbro_inciso",
+      "frequenza": 0.08,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 2
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

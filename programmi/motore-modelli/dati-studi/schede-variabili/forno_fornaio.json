@@ -1,0 +1,580 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "forno_fornaio",
+ "nodo": "E221 (impianto) · forno del fornaio dentro la bottega",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico e stime; il forno comune all'aperto è un'altra scheda (forno_comune, thread della piazza)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Tacuinum Sanitatis (XIV sec., «panis»): forno a cupola con la bocca ad arco, il fornaio inforna con la pala lunga, pani tondi sulla tavola (canonico)",
+  "forni a legna tradizionali conservati: camera a cupola bassa (alta circa un terzo del diametro), bocca larga 40-60 cm e alta 30-45, piano a 0,8-1 m, sotto il piano la legnaia ad arco, cappa sopra la bocca che porta il fumo nella canna (canonico)",
+  "scavi di forni medievali di villaggio: piano di cottura di argilla o mattoni su un letto di pietre, cupole di argilla rifatte spesso, con crepe a raggiera (canonico)",
+  "foto di forni d'argilla in uso: le crepe partono dalla bocca e corrono a raggiera sulla cupola, la fuliggine sale dalla bocca a ventaglio (stima, da sostituire con foto scelte)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/forno.py",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.cupola",
+  "struttura.cappa",
+  "sopra_addosso.dentro"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bottega del fornaio",
+   "cucina del signore",
+   "monastero"
+  ],
+  "esclusi": [
+   "casa contadina (usa il forno comune)",
+   "piazza"
+  ],
+  "per_tipo": {
+   "bocca_nel_muro_cupola_fuori": {
+    "ammessi_solo": [
+     "bottega con la cupola sporgente all'esterno (aggancio dell'edificio)"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "fuliggine_sulla_bocca",
+   "parti": [
+    "bocca",
+    "superficie"
+   ],
+   "regola": "sopra la bocca sempre annerito, a ventaglio verso la cappa",
+   "fonte": "canonico"
+  },
+  {
+   "id": "cappa_e_canna",
+   "parti": [
+    "cappa",
+    "edificio"
+   ],
+   "regola": "la cappa porta il fumo a una canna nel muro (aggancio.canna); senza cappa il fumo esce dalla bocca e annerisce di più",
+   "fonte": "canonico"
+  },
+  {
+   "id": "dentro_e_chiusura",
+   "parti": [
+    "dentro",
+    "chiusura"
+   ],
+   "regola": "col fuoco acceso la bocca è aperta; coi pani dentro è chiusa o accostata; da freddo può essere in tutti e due i modi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pale_e_spazio",
+   "parti": [
+    "attrezzi",
+    "spazio"
+   ],
+   "regola": "davanti alla bocca resta libero almeno la lunghezza della pala (2 m)",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cupola_addossata",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "cupola d'argilla o di pietra in vista dentro la bottega, addossata al muro"
+     },
+     {
+      "id": "cupola_in_cassa_di_muratura",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.6
+       }
+      },
+      "nota": "la cupola chiusa in un blocco squadrato col piano sopra"
+     },
+     {
+      "id": "bocca_nel_muro_cupola_fuori",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "dentro si vede solo la bocca nel muro con la cappa: la cupola sporge fuori sotto un tettuccio"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_camera",
+    "campo": [
+     1.3,
+     2.6
+    ],
+    "moda": 1.9,
+    "unita": "m",
+    "fonte": "canonico",
+    "sposta": {
+     "V-LUS": {
+      "misero": 0.85,
+      "re": 1.2
+     }
+    }
+   },
+   {
+    "id": "altezza_camera",
+    "campo": [
+     0.42,
+     0.65
+    ],
+    "moda": 0.52,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_piano",
+    "campo": [
+     0.75,
+     1.0
+    ],
+    "moda": 0.86,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "larghezza_bocca",
+    "campo": [
+     0.38,
+     0.62
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_bocca",
+    "campo": [
+     0.28,
+     0.45
+    ],
+    "moda": 0.36,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "spessore_cupola",
+    "campo": [
+     0.18,
+     0.35
+    ],
+    "moda": 0.25,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "lunghezza_pala",
+    "campo": [
+     1.6,
+     2.6
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cupola",
+    "principale": true,
+    "valori": [
+     {
+      "id": "argilla",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "bocca",
+    "valori": [
+     {
+      "id": "arco_a_tutto_sesto",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arco_ribassato",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "architrave_di_pietra",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "chiusura",
+    "valori": [
+     {
+      "id": "lastra_di_pietra_appoggiata",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sportello_di_ferro",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2
+       }
+      }
+     },
+     {
+      "id": "tavola_di_legno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aperta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cappa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cappa_sopra_la_bocca",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "foro_sopra_la_bocca",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sotto",
+    "valori": [
+     {
+      "id": "legnaia_ad_arco",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceneraio_piccolo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pieno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "dentro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fuoco_acceso",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "braci_spinte_di_lato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pani_che_cuociono",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "freddo_e_pulito",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "attrezzi",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "pala_lunga_di_legno",
+      "frequenza": 0.92,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pale_piccole",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tirabrace_di_ferro",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spazzatoio",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "pertica con lo straccio bagnato che pulisce il piano"
+     },
+     {
+      "id": "rastrelliera_a_muro",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "secchio_d_acqua",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "pani",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "pani_tondi_sulla_tavola",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cestini_di_lievitazione",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      }
+     },
+     {
+      "id": "pagnotte_sullo_scaffale",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "focacce",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "crepe_a_raggiera_sulla_cupola",
+      "frequenza": 0.45,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 2.5
+       }
+      }
+     },
+     {
+      "id": "bocca_sbrecciata",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 2
+       }
+      }
+     },
+     {
+      "id": "piano_davanti_consumato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo_d_argilla_fresca",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.2,
+        "rudere": 1.5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "madia",
+    "principale": false,
+    "valori": [
+     {
+      "id": "madia_a_cassa_con_coperchio",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "madia_a_tronco_scavato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "tavola_su_cavalletti",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legna",
+    "valori": [
+     {
+      "id": "fascine_ammucchiate",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ciocchi_spaccati",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "poca",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "a_terra",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "sacchi_di_farina",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "setaccio_e_staio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta_di_pani",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "superficie",
+    "valori": [
+     {
+      "id": "argilla_crepata",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intonaco_di_calce",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_annerita",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "forno",
+ "nota": "tinte sRGB del forno del fornaio (crosta e pasta da foto di pane di forno a legna; brace, cenere e carbone come forgia)",
+ "colori": {
+  "forno_farina": [
+   0.93,
+   0.91,
+   0.86
+  ],
+  "forno_cenere": [
+   0.55,
+   0.54,
+   0.52
+  ],
+  "forno_argilla_fresca": [
+   0.66,
+   0.52,
+   0.38
+  ],
+  "forno_coccio_vivo": [
+   0.72,
+   0.5,
+   0.36
+  ],
+  "forno_brace_rossa": [
+   0.75,
+   0.16,
+   0.04
+  ],
+  "forno_brace_gialla": [
+   1.0,
+   0.62,
+   0.15
+  ],
+  "forno_carbone": [
+   0.09,
+   0.08,
+   0.075
+  ],
+  "forno_corteccia": [
+   0.33,
+   0.27,
+   0.21
+  ],
+  "forno_fiamma_base": [
+   1.0,
+   0.45,
+   0.08
+  ],
+  "forno_fiamma_punta": [
+   1.0,
+   0.85,
+   0.45
+  ],
+  "forno_crosta": [
+   0.72,
+   0.48,
+   0.24
+  ],
+  "forno_crosta_scura": [
+   0.45,
+   0.26,
+   0.11
+  ],
+  "forno_mollica_aperta": [
+   0.88,
+   0.76,
+   0.55
+  ],
+  "forno_pasta": [
+   0.9,
+   0.84,
+   0.7
+  ],
+  "forno_paglia": [
+   0.78,
+   0.66,
+   0.4
+  ],
+  "forno_tela_lino": [
+   0.78,
+   0.73,
+   0.62
+  ],
+  "forno_acqua": [
+   0.16,
+   0.18,
+   0.17
+  ],
+  "forno_crine": [
+   0.3,
+   0.25,
+   0.2
+  ],
+  "forno_vimini": [
+   0.62,
+   0.5,
+   0.32
+  ],
+  "forno_terra": [
+   0.36,
+   0.29,
+   0.22
+  ],
+  "forno_spago": [
+   0.62,
+   0.55,
+   0.4
+  ]
+ }
+}

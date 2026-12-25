@@ -273,6 +273,8 @@ if __name__ == "__main__":
         if dipinto:                                                    # calce sul legno, scrostata a chiazze dove l'acqua batte
             sc_ = smooth(-0.2, 0.4, g + 0.6 * f - 0.6 * VECCHIO)
             c = c * (1 - 0.85 * sc_[:, None]) + np.array([2.1, 2.05, 1.95]) * 0.85 * sc_[:, None]
+        if NEVE and not dipinto:                                       # legno sotto la neve: bagnato dalla neve che si scioglie, molto più scuro
+            c = c * REG["neve"]["legno_bagnato"]                       # (foto di staccionate innevate: legno quasi nero sotto il cappello bianco)
         return c
     def metti(V, F, U, info, mat_lato, mat_testa="testa", seme=0, nuovo=False, dipinto=False, piede=None, tinta=None):
         C = tinta if tinta is not None else tinta_legno(V, seme, nuovo=nuovo, dipinto=dipinto, piede=piede)
@@ -311,8 +313,10 @@ if __name__ == "__main__":
             a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b - a); n = max(int(L / 0.05), 3); t = np.linspace(0, 1, n)
             P = a[None] + t[:, None] * (b - a)[None] + np.array([0, 0, r * 0.95]) - np.array([0, 0, 1]) * ced * L * 4 * t[:, None] * (1 - t[:, None])
             dd = (b - a) / L; sd = np.cross(dd, [0, 0, 1.0]); sd /= np.linalg.norm(sd) + 1e-9; th = np.linspace(0, math.pi, 7)
-            rs = r * 0.78 * (0.6 + 0.4 * np.abs(np.sin(t * 9 + seme)))      # cappello di neve che si assottiglia e si interrompe
-            Vn = (P[:, None, :] + rs[:, None, None] * (np.cos(th)[None, :, None] * sd[None, None] + 0.45 * np.sin(th)[None, :, None] * np.array([0, 0, 1.0])[None, None])).reshape(-1, 3)
+            # cappello di neve: stretto (più stretto del dorso, la neve scivola dai fianchi tondi), sottile, interrotto dove il vento l'ha tolta
+            pieno = (np.sin(t * L * 2.3 + seme) + 0.7 * np.sin(t * L * 5.9 + seme * 1.7)) > REG["neve"]["soglia_buchi"]
+            rs = r * REG["neve"]["largo_su_r"] * (0.55 + 0.45 * np.abs(np.sin(t * 9 + seme))) * pieno
+            Vn = (P[:, None, :] + rs[:, None, None] * (np.cos(th)[None, :, None] * sd[None, None] + REG["neve"]["alto_su_largo"] * np.sin(th)[None, :, None] * np.array([0, 0, 1.0])[None, None])).reshape(-1, 3)
             Fn = FR.griglia_facce(n, 7, chiuso=False)
             G("neve").aggiungi(Vn, Fn, lin([0.92, 0.94, 0.98]) * np.ones((len(Vn), 3)))
     def legaccio(c, r_giro, seme, asse=(0, 0, 1), giri=3):

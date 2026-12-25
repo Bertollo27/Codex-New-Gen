@@ -7,7 +7,7 @@
 # (strozzatura scura), poi si inclina o si spezza lì e cade; la punta si sfibra e si apre; i buchi si chiudono con pali nuovi,
 # chiari e spesso più sottili, legati ai correnti con la corda. Fonti delle foto nel registro (fonti_foto) quando arrivano.
 # La linea corre lungo x; fuori (verso il nemico, col fossato) è y<0, dentro y>0. Si guarda da y<0.
-import math, os, sys, json
+import math, os, sys, json, subprocess
 import numpy as np
 from scipy.ndimage import gaussian_filter, zoom
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -77,6 +77,11 @@ if __name__ == "__main__":
     if tipo == "graticcio_su_terrapieno": H = float(rm.uniform(*REG["graticcio"]["alto_m"]))
     LUNGO = float(rm.uniform(*REG["tratto_lungo_m"]))
     VARCO = float(rm.uniform(*AG["varco"]["luce_prevista_m"])); XV = float(rm.uniform(-0.12, 0.12) * LUNGO)
+    # porta a gomito (ingresso a gomito dei castellari e delle palizzate altomedievali): dietro il varco uno schermo di pali
+    # parallelo alla linea e un ritorno che lo lega alla palizzata; chi entra deve girare nel corridoio fra linea e schermo
+    GOMITO = porta == "porta_a_gomito"; cg = R.caso("gomito"); GW = REG["gomito"]
+    GOM = float(cg.uniform(*GW["corridoio_m"])) if GOMITO else 0.0; OVG = float(cg.uniform(*GW["sormonto_m"])) if GOMITO else 0.0
+    LATO_G = 1 if cg.random() < 0.5 else -1
     R.registro["scelte"].update({"tipo": tipo, "andamento": andamento, "porta": porta, "parti": parti, "addosso": addosso, "attorno": attorno, "legno": legno, "stato": STATO})
     R.registro["misure"].update({"altezza_fuori_terra": round(H, 2), "diametro_palo": round(D_P, 3), "lungo": round(LUNGO, 1), "luce_varco": round(VARCO, 2)})
     QW = {"nuovo": 0.0, "usato": 0.6, "vecchio": 1.0, "in_rovina": 1.0}.get(STATO, 0.6); VECCHIO = {"nuovo": 0.0, "usato": 0.4, "vecchio": 0.8, "in_rovina": 1.0}.get(STATO, 0.4)
@@ -98,28 +103,53 @@ if __name__ == "__main__":
     LT = float(rm.uniform(*REG["terrapieno"]["largo_m"])); FL = float(rm.uniform(*AG["fossato"]["largo_m"])) if "fossato_davanti" in parti else 0.0
     FP = float(rm.uniform(*AG["fossato"]["profondo_m"])); FB = float(rm.uniform(*AG["fossato"]["bordo_interno_dai_pali_m"]))
     DOPPIA = float(rm.uniform(*REG["doppia"]["distanza_m"])) if tipo == "doppia_con_terra_in_mezzo" else 0.0
-    GX0, GX1 = -LUNGO / 2 - 1.8, LUNGO / 2 + 1.8; GY0 = -(FB + FL + 2.5) if FL else -4.0; GY1 = 4.5 + (LT if HT else 0)
+    TM = REG["terreno"]                                               # il terreno è una striscia attorno alla linea: la palizzata deve dominarlo
+    GX0, GX1 = -LUNGO / 2 - TM["margine_x_m"], LUNGO / 2 + TM["margine_x_m"]; GY0 = -(FB + FL + TM["oltre_fossato_m"]) if FL else -TM["fuori_m"]; GY1 = TM["dentro_m"] + (LT if HT else 0)
     if andamento == "poligonale": GY1 += abs(math.tan(ANG_P)) * LUNGO / 2; GY0 -= 0.5
     if andamento == "cerchio_irregolare": GY0 -= LUNGO ** 2 / 8 / REG["raggio_cerchio_m"]
     D = 0.07; xs_g = np.arange(GX0, GX1 + D / 2, D); ys_g = np.arange(GY0, GY1 + D / 2, D); Xg, Yg = np.meshgrid(xs_g, ys_g, indexing="ij"); sh = Xg.shape
     dy = Yg - linea_y(Xg); Zg = quota0(Xg, Yg)
+    def taglio_varco(x): return smooth(VARCO / 2 + 0.9, VARCO / 2 + 0.15, np.abs(np.asarray(x) - XV))   # 1 nel varco: il terrapieno è tagliato, il fosso ha il passaggio di terra
+    VM = taglio_varco(Xg)
+    # davanti alla porta: ponte di legno sul fosso (lo fa la porta, con le misure del nostro fosso) o passaggio di terra (fosso interrotto)
+    cp_ = R.caso("fuori_porta"); FUORI_P = None
+    if FL: FUORI_P = "passaggio_di_terra" if cp_.random() < REG["porta"]["passaggio_di_terra"] else str(cp_.choice(["ponte_di_legno_sul_fosso", "ponte_con_tavole_levabili"]))
+    PTERRA = (FUORI_P == "passaggio_di_terra")
     if HT:                                                             # terrapieno dentro, con la terra del fossato: dorso tondo, scarpa verso l'interno
-        Zg = Zg + HT * smooth(LT * 0.5 + 0.9, LT * 0.15, np.abs(dy - LT * 0.35)) * smooth(-0.6, 0.15, dy)
+        Zg = Zg + HT * smooth(LT * 0.5 + 0.9, LT * 0.15, np.abs(dy - LT * 0.35)) * smooth(-0.6, 0.15, dy) * (1 - VM)
     if FL:                                                             # fossato fuori, a V aperta / fondo stretto
-        cy = -(FB + FL / 2); Zg = Zg - FP * np.clip(1 - (np.abs(dy - cy) / (FL / 2)) ** 1.6, 0, 1)
-    if DOPPIA: Zg = Zg + (H * 0.8) * smooth(DOPPIA / 2 + 0.05, DOPPIA / 2 - 0.05, np.abs(dy - DOPPIA / 2))   # terra fra le due file
+        cy = -(FB + FL / 2); Zg = Zg - FP * np.clip(1 - (np.abs(dy - cy) / (FL / 2)) ** 1.6, 0, 1) * (1 - VM * PTERRA)
+    if DOPPIA: Zg = Zg + (H * 0.8) * smooth(DOPPIA / 2 + 0.05, DOPPIA / 2 - 0.05, np.abs(dy - DOPPIA / 2)) * (1 - VM)   # terra fra le due file
     Zg = Zg + 0.12 * smooth(0.35, 0.0, np.abs(dy)) * (tipo != "doppia_con_terra_in_mezzo")          # rinterro della trincea al piede
     if VARCO:                                                          # strada che passa nel varco (terra battuta)
         Zg = Zg - 0.04 * smooth(VARCO / 2 + 0.4, VARCO / 2 - 0.2, np.abs(Xg - XV))
-    SUB = 4; Xi, Yi = np.meshgrid(np.linspace(GX0, GX1, sh[0] * SUB), np.linspace(GY0, GY1, sh[1] * SUB), indexing="ij"); dyi = Yi - linea_y(Xi); shi = Xi.shape
+    Zs = gaussian_filter(Zg, 0.8)
+    # trama del suolo a lunghezza d'arco lungo y: sulle scarpe (terrapieno, fossato, terra fra le file) i pixel restano quadrati,
+    # mentre con la proiezione dall'alto una scarpa ripida prende pochi pixel e la terra si vede stirata a strisce sfocate
+    S_c = np.concatenate([np.zeros((sh[0], 1)), np.cumsum(np.sqrt(D ** 2 + np.diff(Zs, axis=1) ** 2), axis=1)], 1); SMAX = float(S_c[:, -1].max())
+    SUB = 4; nxi = sh[0] * SUB; nsi = int(round(sh[1] * SUB * SMAX / (GY1 - GY0)))
+    xs_i = np.linspace(GX0, GX1, nxi); S_i = np.linspace(0, SMAX, nsi)
+    fxi = np.clip((xs_i - GX0) / D, 0, sh[0] - 1.001); i0x = np.floor(fxi).astype(int); axi = fxi - i0x
+    S_col = S_c[i0x] * (1 - axi[:, None]) + S_c[i0x + 1] * axi[:, None]
+    Yi = np.stack([np.interp(S_i, S_col[k], ys_g[:sh[1]]) for k in range(nxi)]); Xi = np.repeat(xs_i[:, None], nsi, 1)
+    dyi = Yi - linea_y(Xi); shi = Xi.shape
+    def j_di(x, y):                                                    # riga della trama sotto il punto (x, y)
+        fx = np.clip((np.asarray(x, float) - GX0) / D, 0, sh[0] - 1.001); i_ = np.floor(fx).astype(int); a_ = fx - i_
+        fy = np.clip((np.asarray(y, float) - GY0) / D, 0, sh[1] - 1.001); j_ = np.floor(fy).astype(int); b_ = fy - j_
+        s_ = (S_c[i_, j_] * (1 - b_) + S_c[i_, j_ + 1] * b_) * (1 - a_) + (S_c[i_ + 1, j_] * (1 - b_) + S_c[i_ + 1, j_ + 1] * b_) * a_
+        return np.clip((s_ / SMAX * (nsi - 1)).astype(int), 0, nsi - 1)
     def rum2(shp, cella, s):
         z = np.asarray(zoom(np.random.default_rng(s).normal(size=(shp[0] // cella + 3, shp[1] // cella + 3)), cella, order=3)[:shp[0], :shp[1]]); return z / (z.std() + 1e-9)
     n1 = rum2(shi, 24, SEME + 1); n2 = rum2(shi, 5, SEME + 2); n4 = rum2(shi, 2, SEME + 4)
     nudo = smooth(0.6, 0.1, np.abs(dyi)) * 0.7 * smooth(-0.8, 0.6, n2)
     if VARCO: nudo = np.maximum(nudo, smooth(VARCO / 2 + 0.5, VARCO / 2 - 0.3, np.abs(Xi - XV)) * smooth(-1.2, 0.8, n2 + 0.5 * n1))
+    if GOMITO:                                                         # la strada gira nel corridoio ed esce dal capo aperto dello schermo
+        xa_ = XV - LATO_G * (VARCO / 2 + OVG + 1.2); lo_, hi_ = min(XV, xa_), max(XV, xa_)
+        nudo = np.maximum(nudo, smooth(0.15, 0.6, dyi) * smooth(GOM - 0.1, GOM - 0.6, dyi) * smooth(lo_ - 0.3, lo_ + 0.2, Xi) * smooth(hi_ + 0.3, hi_ - 0.2, Xi) * smooth(-1.4, 0.6, n2 + 0.5 * n1))
+        nudo = np.maximum(nudo, smooth(1.0, 0.4, np.abs(Xi - xa_)) * smooth(GOM * 0.4, GOM + 0.4, dyi) * smooth(GOM + 2.5, GOM + 1.0, dyi) * smooth(-1.4, 0.6, n2))
     if attorno == "sentiero": nudo = np.maximum(nudo, smooth(0.9, 0.5, np.abs(dyi - (2.2 + LT * 0.7 if HT else 2.0))) * smooth(-1.3, 0.6, n2 + 0.6 * n1))
     if attorno == "campo_spoglio": nudo = np.maximum(nudo, smooth(-4.0, -2.0, -dyi * 0 + (dyi - (-(FB + FL) - 0.6 if FL else -1.2)) * -1) * 0.95)
-    if FL: fi = np.clip(1 - (np.abs(dyi + FB + FL / 2) / (FL / 2)) ** 1.6, 0, 1); nudo = np.maximum(nudo, smooth(0.2, 0.7, fi) * 0.8)
+    if FL: fi = np.clip(1 - (np.abs(dyi + FB + FL / 2) / (FL / 2)) ** 1.6, 0, 1) * (1 - taglio_varco(Xi) * PTERRA); nudo = np.maximum(nudo, smooth(0.2, 0.7, fi) * 0.8)
     if HT: nudo = np.maximum(nudo, smooth(0.6, 1.0, n1 * 0.5 + 0.6) * smooth(-0.3, 0.3, dyi) * smooth(LT + 0.5, LT - 0.3, dyi) * 0.6)    # terra smossa del terrapieno
     erba_c, terra_c = np.array(RC["tinte"]["erba"]), np.array(RC["tinte"]["terra"])
     COLI = lin(erba_c)[None, None] * (1 + 0.14 * n1[..., None] + 0.1 * n2[..., None])
@@ -128,7 +158,6 @@ if __name__ == "__main__":
     COLI = COLI * (1 - nudo[..., None]) + TERRAI * nudo[..., None]
     if FL: COLI = COLI * (1 - 0.55 * smooth(0.5, 0.9, fi)[..., None]) + lin([0.2, 0.19, 0.14])[None, None] * (0.55 * smooth(0.5, 0.9, fi))[..., None]
     HI = 0.12 * n4 + 0.06 * n2
-    Zs = gaussian_filter(Zg, 0.8)
     def zq(x, y):
         fx = np.clip((np.asarray(x, float) - GX0) / D, 0, sh[0] - 1.001); fy = np.clip((np.asarray(y, float) - GY0) / D, 0, sh[1] - 1.001)
         i0, j0 = np.floor(fx).astype(int), np.floor(fy).astype(int); a, b = fx - i0, fy - j0
@@ -137,7 +166,7 @@ if __name__ == "__main__":
         nl = nrm_l(x); xx = x + dyo * nl[0]; y = float(linea_y(x)) + dyo * nl[1]; return np.array([xx, y, float(zq(xx, y)) + h])
     nu, nv = sh; idx = np.arange(nu * nv).reshape(nu, nv)
     Fq = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
-    Vt = np.stack([Xg, Yg, Zs], -1).reshape(-1, 3); Ut = np.stack([(Xg - GX0) / (GX1 - GX0), (Yg - GY0) / (GY1 - GY0)], -1).reshape(-1, 2)
+    Vt = np.stack([Xg, Yg, Zs], -1).reshape(-1, 3); Ut = np.stack([(Xg - GX0) / (GX1 - GX0), S_c / SMAX], -1).reshape(-1, 2)
     msu = FR.Maglia("suolo"); msu.aggiungi(Vt, Fq, np.ones((len(Vt), 3)), Ut)
     def mat_suolo():
         m = bpy.data.materials.new("suolo"); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]; p.inputs["Roughness"].default_value = 0.95
@@ -213,7 +242,8 @@ if __name__ == "__main__":
 
     # ================================================================ i pali (struttura minima: la fila di pali affiancati con i correnti dietro)
     X0, X1 = -LUNGO / 2, LUNGO / 2
-    tratti = [(X0, XV - VARCO / 2 - 0.2), (XV + VARCO / 2 + 0.2, X1)]
+    tratti = [(X0, XV - VARCO / 2 - 0.2, 0.0), (XV + VARCO / 2 + 0.2, X1, 0.0)]
+    if GOMITO: tratti.append((XV - VARCO / 2 - OVG, XV + VARCO / 2 + OVG, GOM))   # schermo dietro il varco
     marci = "pali_marci_o_mancanti" in addosso; ratt = "rattoppi_di_pali_chiari" in addosso
     lato_d = 1 if XV < 0 else -1
     BUCO = None
@@ -226,23 +256,24 @@ if __name__ == "__main__":
         for x_ in np.arange(X0 + 1.0, X1 - 0.5, float(rm.uniform(*REG["feritoie"]["ogni_m"]))):
             if abs(x_ - XV) > VARCO / 2 + 0.6 and not dentro(x_, BUCO) and not dentro(x_, RATT): FERI.append(x_)
     CIME = []; righe_pali = [0.0] + ([DOPPIA] if DOPPIA else [])
-    def fila(dyo, alto, r_m, seme0, punta=True):
-        for a, b in tratti:
+    def fila(dyo, alto, r_m, seme0, punta=True, solo_linea=False):
+        for a, b, off in tratti:
+            if solo_linea and off: continue
             x = a; k = 0
             while x < b - r_m * 0.8:
                 r_ = r_m * float(rr.uniform(0.82, 1.15)) / 2; xc = x + r_
                 s_ = seme0 + k + int((a + 50) * 10); nuovo = dentro(xc, RATT); scort = False
-                p = punto(xc, dyo + rr.normal(0, 0.012))
+                p = punto(xc, dyo + off + rr.normal(0, 0.012))
                 h = alto + rr.normal(0, 0.09)
                 if nuovo: r_ *= float(rr.uniform(0.7, 0.9)); h += rr.normal(0, 0.15)                 # pali di rattoppo: chiari, più sottili, irregolari
-                if dentro(xc, BUCO) and dyo == 0:
+                if dentro(xc, BUCO) and dyo == 0 and off == 0:
                     c_ = rr.random()
                     if c_ < 0.45: x += 2 * r_ + 0.01; k += 1; continue                                # mancante: resta il buco nella trincea
                     if c_ < 0.75:                                                                     # moncone marcio a filo del terreno
                         palo(p, float(rr.uniform(0.15, 0.6)), r_, s_, punta=False, marcio=1.0, spezzato=True); x += 2 * r_ + 0.01; k += 1; continue
                     palo(p, h, r_, s_, punta=True, marcio=0.9, inclina=(rr.normal(0, 0.05), -float(rr.uniform(0.12, 0.3))))  # inclinato verso fuori, piede mangiato
                     x += 2 * r_ + 0.01; k += 1; continue
-                fe = [f for f in FERI if abs(xc - f) < r_ * 1.2] if dyo == 0 else []
+                fe = [f for f in FERI if abs(xc - f) < r_ * 1.2] if dyo == 0 and off == 0 else []
                 if fe:
                     FERI.remove(fe[0])                                                                                # feritoia: fessura verticale fra due pali, chiusa dietro
                     zf = float(rr.uniform(*REG["feritoie"]["quota_m"])); lf = float(rr.uniform(*REG["feritoie"]["alta_m"]))   # da una tavola sopra e una sotto
@@ -250,23 +281,23 @@ if __name__ == "__main__":
                     pb = punto(xg, r_ + 0.03)
                     asse(pb + np.array([0, 0, -0.05]), zf + 0.05, gap + 0.2, 0.04, s_ + 11, (0, 0, 1), (t_[0], t_[1], 0))
                     asse(pb + np.array([0, 0, zf + lf]), h - zf - lf - 0.35, gap + 0.2, 0.04, s_ + 12, (0, 0, 1), (t_[0], t_[1], 0))
-                    x += gap; xc += gap; p = punto(xc, dyo + rr.normal(0, 0.012))
+                    x += gap; xc += gap; p = punto(xc, dyo + off + rr.normal(0, 0.012))
                     cima = palo(p, h, r_, s_, punta=punta, scort=rr.random() < REG["scortecciati"])
                 else:
                     m_ = 0.25 * VECCHIO * (rr.random() < 0.4)
                     cima = palo(p, h, r_, s_, punta=punta, nuovo=nuovo, marcio=m_, scort=rr.random() < REG["scortecciati"],
                                 inclina=(rr.normal(0, 0.008), rr.normal(0, 0.008 + 0.02 * VECCHIO)))
                     if k % 3 == 0: CIME.append(cima)
-                if nuovo and dyo == 0 and rr.random() < 0.6: legatura(p + np.array([0, 0, alto * 0.62]) + np.array([0, 0.02, 0]), (r_ * 1.25, r_ * 1.4), s_ + 3)
+                if nuovo and dyo == 0 and off == 0 and rr.random() < 0.6: legatura(p + np.array([0, 0, alto * 0.62]) + np.array([0, 0.02, 0]), (r_ * 1.25, r_ * 1.4), s_ + 3)
                 x += 2 * r_ + float(rr.uniform(*REG["fessura_m"])); k += 1
 
     if tipo == "graticcio_su_terrapieno":
         # graticcio di verghe su paletti in cima al terrapieno: sopra la terra del fossato (canonico altomedievale)
         rv = 0.011; passo_r = 0.026
-        for a, b in tratti:
+        for a, b, off in tratti:
             pal = np.linspace(a + 0.05, b - 0.05, max(2, int((b - a) / 0.5) + 1))
             for k, x in enumerate(pal):
-                p = punto(x); cima = palo(p, H + 0.12 + rr.normal(0, 0.04), float(rr.uniform(0.035, 0.05)), SEME * 30 + k + int((a + 50) * 10), punta=True, infisso=0.4)
+                p = punto(x, off); cima = palo(p, H + 0.12 + rr.normal(0, 0.04), float(rr.uniform(0.035, 0.05)), SEME * 30 + k + int((a + 50) * 10), punta=True, infisso=0.4)
                 if k % 4 == 0: CIME.append(cima)
             for j, hz in enumerate(np.arange(0.1, H, passo_r)):
                 x = a + rr.uniform(-0.2, 0.1)
@@ -275,25 +306,26 @@ if __name__ == "__main__":
                     if len(xs_) < 3: break
                     if BUCO and BUCO[0] < xs_.mean() < BUCO[1] and hz > H * 0.3: x += Lr * 0.9; continue
                     ph = (np.interp(xs_, pal, np.arange(len(pal))) + j) * math.pi
-                    P = np.array([punto(float(xx), float(math.cos(p_) * 0.035), hz) for xx, p_ in zip(xs_, ph)])
+                    P = np.array([punto(float(xx), float(math.cos(p_) * 0.035) + off, hz) for xx, p_ in zip(xs_, ph)])
                     V, F, U, info = FR.verga(P, rv * rr.uniform(1.0, 1.3), rv * 0.55, SEME * 9 + j * 31 + int((x + 50) * 10), lati=5)
                     G("verghe").aggiungi(V, F, np.ones((len(V), 3)) * (0.85 + 0.3 * rr.random()), U); x += Lr * float(rr.uniform(0.75, 0.9))
     else:
         fila(0.0, H, D_P, SEME * 100, punta=True)
-        if DOPPIA: fila(DOPPIA, H - float(rr.uniform(0.2, 0.5)), D_P * 0.85, SEME * 200, punta=True)
+        if DOPPIA: fila(DOPPIA, H - float(rr.uniform(0.2, 0.5)), D_P * 0.85, SEME * 200, punta=True, solo_linea=True)
         # correnti dietro i pali (dentro), legati o inchiodati con caviglie: due o tre file
-        for a, b in tratti:
+        for a, b, off in tratti:
             for hz in ((0.45, H * 0.62) if H < 3.0 else (0.45, H * 0.45, H * 0.75)):
                 xs_ = np.arange(a, b, 3.2)
                 for x0 in xs_:
                     x1 = min(x0 + 3.4, b)
                     if x1 - x0 < 0.5: continue
                     if BUCO and (BUCO[0] < x0 < BUCO[1] or BUCO[0] < x1 < BUCO[1]) and hz > 0.5: continue
-                    traversa(punto(x0, D_P * 0.5 + 0.06, hz), punto(x1, D_P * 0.5 + 0.06, hz), float(rr.uniform(0.05, 0.07)), SEME * 7 + int((x0 + 50) * 10) + int(hz * 10), nuovo=dentro(0.5 * (x0 + x1), RATT))
+                    traversa(punto(x0, D_P * 0.5 + 0.06 + off, hz), punto(x1, D_P * 0.5 + 0.06 + off, hz), float(rr.uniform(0.05, 0.07)), SEME * 7 + int((x0 + 50) * 10) + int(hz * 10), nuovo=dentro(0.5 * (x0 + x1), RATT))
         if tipo == "pali_con_camminamento":
             CW = REG["camminamento"]; zc = H - float(rr.uniform(*AG["camminamento"]["piano_sotto_la_punta_m"])); lw = float(rr.uniform(*AG["camminamento"]["largo_m"]))
             R.registro["misure"]["camminamento_quota"] = round(zc, 2); R.registro["misure"]["camminamento_largo"] = round(lw, 2)
-            for a, b in tratti:
+            for a, b, off in tratti:
+                if off: continue                                       # niente camminamento sullo schermo del gomito
                 for k, x in enumerate(np.arange(a + 0.4, b, CW["passo_ritti_m"])):
                     p = punto(x, D_P / 2 + lw + 0.05); palo(p, zc + 0.05, 0.075, SEME * 40 + k + int((a + 50) * 10), punta=False, infisso=0.5)   # ritti dentro
                     traversa(punto(x, D_P / 2 + 0.02, zc - 0.06), punto(x, D_P / 2 + lw + 0.14, zc - 0.06), 0.06, SEME * 41 + k)   # trave che entra fra i pali
@@ -308,10 +340,41 @@ if __name__ == "__main__":
                 for k, f in enumerate(np.linspace(0.12, 0.9, 6)):
                     pp = base + (top + np.array([0, 0, 0.6]) - base) * f; t_ = np.array([*tg(xl), 0]); traversa(pp - t_ * 0.26, pp + t_ * 0.26, 0.022, SEME * 51 + k)
                 break
+    if GOMITO:                                                         # ritorno: pali di traverso che chiudono il corridoio da un lato
+        xr = XV + LATO_G * (VARCO / 2 + OVG); yy = D_P * 0.6; k = 0; hr = (H + 0.12) if tipo == "graticcio_su_terrapieno" else H
+        rm_ = float(rr.uniform(0.035, 0.05)) * 2 if tipo == "graticcio_su_terrapieno" else D_P
+        while yy < GOM - rm_ * 0.5:
+            r_ = rm_ * float(rr.uniform(0.82, 1.15)) / 2
+            palo(punto(xr, yy + r_), hr + rr.normal(0, 0.09), r_, SEME * 300 + k, punta=True, scort=rr.random() < REG["scortecciati"])
+            yy += 2 * r_ + float(rr.uniform(*REG["fessura_m"])); k += 1
+        tr_ = np.array([-LATO_G * (rm_ * 0.5 + 0.06), 0.0])          # correnti sul lato del corridoio
+        for hz in (0.45, hr * 0.62):
+            pa, pb = punto(xr, D_P * 0.6, hz), punto(xr, GOM, hz); pa[:2] += tr_; pb[:2] += tr_
+            traversa(pa, pb, 0.055, SEME * 301 + int(hz * 10))
+        R.registro["misure"]["gomito"] = {"corridoio_m": round(GOM, 2), "sormonto_m": round(OVG, 2), "ritorno_x": round(xr, 2)}
     # stipiti del varco: due pali grossi più alti dove la porta si aggancia (la porta è un pezzo a sé)
-    PORTA_ESTERNA = bool(_sc.get("porta_esterna"))                    # la porta della palizzata porta i suoi stipiti (thread delle difese)
+    PORTA_ESTERNA = bool(_sc.get("porta_esterna"))                    # la scena mette la porta della palizzata (thread delle difese)
+    PORTA_QUI = (not PORTA_ESTERNA) and bool(REG["porta"]["dal_generatore"]) and porta in REG["porta"]["tipo_della_porta"]   # la palizzata la lancia da sé
+    PORTA_STATO, PORTA_REG, PORTA_TMP = "costruito altrove", None, os.path.join(OUT, "_porta")
+    if FUORI_P: R.registro["misure"]["davanti_alla_porta"] = FUORI_P
+    if PORTA_QUI:                                                      # la porta vera, dal suo generatore, nel varco (aggancio di regole/palizzata.json)
+        PR_ = REG["porta"]; tipo_p = PR_["tipo_della_porta"][porta]
+        if isinstance(tipo_p, list): tipo_p = tipo_p[int(R.caso("tipo_porta").integers(len(tipo_p)))]
+        scp = {"tipo": tipo_p, "legno": legno, "stato": STATO}
+        if FL: scp["fuori"] = "strada_sterrata" if PTERRA else FUORI_P   # ponte della porta sul nostro fosso (FOSSO) o passaggio di terra
+        else: scp["fuori"] = "strada_sterrata"
+        if GOMITO or tipo == "pali_con_camminamento": scp["dentro"] = "niente"   # il posto di guardia starebbe nello schermo o sotto il camminamento
+        os.makedirs(PORTA_TMP, exist_ok=True)
+        env_p = {**os.environ, "SCHEDE": json.dumps(scp), "LUCE": f"{VARCO:.3f}", "PALIZZATA_ACCANTO": "0", "PALIZZATA_ALTA": f"{max(H, REG['porta']['palizzata_alta_min_m']):.3f}", "PALO_D": f"{max(D_P, 0.2):.3f}"}
+        if FL: env_p["FOSSO"] = json.dumps({"largo": FL, "profondo": FP, "dai_pali": FB})
+        try:
+            subprocess.run([sys.executable, os.path.join(QUI, "porta_palizzata.py"), str(SEME + 13), PORTA_TMP], env=env_p, check=True, timeout=1500, capture_output=True)
+            PORTA_REG = json.load(open(os.path.join(PORTA_TMP, "porta_palizzata.json"), encoding="utf-8")); PORTA_STATO = "costruito"
+        except Exception as e:
+            PORTA_STATO = f"non costruito ({type(e).__name__}): restano gli stipiti"; PORTA_QUI = False
+            R.avvisi.append("porta della palizzata non costruita: " + type(e).__name__)
     for s_ in (-1, 1):
-        if PORTA_ESTERNA: break
+        if PORTA_ESTERNA or PORTA_QUI: break
         x_ = XV + s_ * (VARCO / 2 + 0.12); p = punto(x_); palo(p, H + 0.5, D_P * 0.75, SEME * 3 + s_ + 10, punta=False, scort=True, infisso=0.6)
     R.registro["misure"]["stipiti_x"] = [round(XV - VARCO / 2 - 0.12, 3), round(XV + VARCO / 2 + 0.12, 3)]
 
@@ -387,9 +450,10 @@ if __name__ == "__main__":
             R.registro["scelte"]["bandiera_o_teschi"] = "bandiera"
 
     # ================================================================ prato a carte
-    PR = RC["prato"]; gx, gy = np.meshgrid(np.arange(GX0 + 0.1, GX1 - 0.1, PR["passo_m"]), np.arange(GY0 + 0.1, GY1 - 0.1, PR["passo_m"]), indexing="ij")
-    gx = (gx + rr.uniform(-0.45, 0.45, gx.shape) * PR["passo_m"]).ravel(); gy = (gy + rr.uniform(-0.45, 0.45, gy.shape) * PR["passo_m"]).ravel()
-    ii = np.clip(((gx - GX0) / (GX1 - GX0) * (shi[0] - 1)).astype(int), 0, shi[0] - 1); jj = np.clip(((gy - GY0) / (GY1 - GY0) * (shi[1] - 1)).astype(int), 0, shi[1] - 1)
+    PR = RC["prato"]; PP = REG["prato_passo_m"]                       # palizzata lunga: prato un po' più rado (il set da 10 deve stare sotto i 32 MB)
+    gx, gy = np.meshgrid(np.arange(GX0 + 0.1, GX1 - 0.1, PP), np.arange(GY0 + 0.1, GY1 - 0.1, PP), indexing="ij")
+    gx = (gx + rr.uniform(-0.45, 0.45, gx.shape) * PP).ravel(); gy = (gy + rr.uniform(-0.45, 0.45, gy.shape) * PP).ravel()
+    ii = np.clip(((gx - GX0) / (GX1 - GX0) * (shi[0] - 1)).astype(int), 0, shi[0] - 1); jj = j_di(gx, gy)
     dyc = np.abs(gy - linea_y(gx)); ok = (rr.random(len(gx)) > nudo[ii, jj] * 1.15) & (dyc > D_P * 0.6)
     if DOPPIA: ok &= ~((gy - linea_y(gx) > 0) & (gy - linea_y(gx) < DOPPIA))
     gx, gy, dyc = gx[ok], gy[ok], dyc[ok]
@@ -397,16 +461,29 @@ if __name__ == "__main__":
     FR.carte_da_tela("prato", FR.tela_erba(SEME + 61, RC["tinte"]["erba_ciuffo"], [0.66, 0.6, 0.4], quota_secco=0.2, fiori=PR["fiori"]), FR.quad_incrociati(gx, gy, zq(gx, gy), alto, PR["largo_m"], SEME + 62))
     R.registro["misure"]["carte_prato"] = int(len(gx) * 2)
     if FL:                                                             # acqua ferma nel fondo del fossato
-        xs_ = np.arange(GX0, GX1 + 0.1, 0.25); Vw = []
-        for x in xs_:
-            y0 = float(linea_y(x)) - FB - FL / 2; zw = float(zq(x, y0)) + FP * 0.25
-            for s_ in (-1, 1): Vw.append([x, y0 + s_ * FL * 0.2, zw])
-        Vw = np.array(Vw); G("acqua").aggiungi(Vw, FR.griglia_facce(len(xs_), 2, chiuso=False), lin([0.1, 0.12, 0.09]) * np.ones((len(Vw), 3)))
+        xs_a = np.arange(GX0, GX1 + 0.1, 0.25)
+        for xs_ in ((xs_a[xs_a < XV - VARCO / 2 - 0.55], xs_a[xs_a > XV + VARCO / 2 + 0.55]) if PTERRA else (xs_a,)):   # due specchi, interrotti dal passaggio di terra
+            if len(xs_) < 2: continue
+            Vw = []
+            for x in xs_:
+                y0 = float(linea_y(x)) - FB - FL / 2; zw = float(zq(x, y0)) + FP * 0.25
+                for s_ in (-1, 1): Vw.append([x, y0 + s_ * FL * 0.2, zw])
+            Vw = np.array(Vw); G("acqua").aggiungi(Vw, FR.griglia_facce(len(xs_), 2, chiuso=False), lin([0.1, 0.12, 0.09]) * np.ones((len(Vw), 3)))
 
     # ================================================================ scrittura
     msu.scrivi(mat_suolo())
     for nome, m in MG.items(): m.scrivi(M(nome))
     ntri = sum(m.ntri for m in MG.values()) + msu.ntri
+    if PORTA_QUI:                                                      # oggetti della porta: al centro del varco, girati sulla tangente della linea
+        from mathutils import Matrix
+        with bpy.data.libraries.load(os.path.join(PORTA_TMP, "porta_palizzata.blend")) as (src, dst):
+            dst.objects = [n for n in src.objects if not any(n.startswith(t) for t in REG["porta"]["togli"])]
+        t_p = tg(XV); yv = float(linea_y(XV))
+        Mp = Matrix.Translation((XV, yv, float(zq(XV, yv)) + REG["porta"]["quota_m"])) @ Matrix.Rotation(math.atan2(t_p[1], t_p[0]), 4, "Z")
+        for o in dst.objects:
+            if o is None: continue
+            bpy.context.scene.collection.objects.link(o); o.matrix_world = Mp @ o.matrix_basis; o.name = "porta_" + o.name.replace(" ", "_")
+            if o.type == "MESH": ntri += len(o.data.polygons)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "palizzata.blend"))
     G_ = REG["variabili"]["gruppi"]
     def voce(nome, valore, stato="costruito", nota=None):
@@ -415,7 +492,9 @@ if __name__ == "__main__":
         return d_
     R.registro["variabili"] = {"tipo": voce("tipo", tipo), "andamento": voce("andamento", andamento), "parti": voce("parti", parti), "addosso": voce("addosso", addosso),
                                "attorno": voce("attorno", attorno), "legno": voce("legno", legno),
-                               "porta": voce("porta", porta, "costruito altrove", "la porta è un pezzo a sé (porta della palizzata): qui il varco con gli stipiti dove si aggancia")}
+                               "porta": voce("porta", porta, PORTA_STATO, "costruita dal generatore della porta (porta_palizzata.py), messa nel varco" if PORTA_REG else
+                                             "la porta è un pezzo a sé (porta della palizzata): qui il varco con gli stipiti dove si aggancia")}
+    if PORTA_REG: R.registro["porta"] = {"scelte": PORTA_REG.get("regole", {}).get("scelte"), "righe": PORTA_REG.get("righe_pezzo")}
     R.registro["fonti_foto"] = REG.get("fonti_foto", [])
     t_ = lambda s: (s or "").replace("_", " ")
     righe = [f"{t_(tipo)} · {t_(andamento)} · {STATO}", f"pali {D_P * 100:.0f} cm, fuori terra {H:.1f} m · {t_(legno)} · varco {VARCO:.1f} m",

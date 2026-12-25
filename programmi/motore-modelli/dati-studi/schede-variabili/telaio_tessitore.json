@@ -1,0 +1,553 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "telaio_tessitore",
+ "nodo": "E221 (impianto) · telaio del tessitore con filatoio, arcolaio e conocchia",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico e stime da miniature e pezzi di museo",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato",
+ "fonti_generali": [
+  "Libro dei mestieri di Ypres (Keure, c. 1310) e Hausbuch della fondazione Mendel di Norimberga (dal 1425, «Weber»): telaio orizzontale a pedali con castello alto, cassa battente appesa, due licci su carrucole, subbio del petto e subbio dell'ordito con ruota a denti, tessitore seduto su una panca incastrata nel telaio (canonico)",
+  "drapperia fiamminga e inglese (XIII-XV sec.): il panno largo (1,6-2,2 m sul telaio) si tesse in due, seduti fianco a fianco, che si passano la navetta; il panno stretto (60-100 cm) da uno solo (canonico)",
+  "M. Hoffmann, The Warp-Weighted Loom (1964): telaio verticale a pesi appoggiato al muro, ordito tenuto teso da pesi d'argilla a ciambella, ancora in uso nelle case di campagna (canonico)",
+  "Luttrell Psalter (c. 1330): donna alla ruota da filare grande, girata a mano, accanto la cardatura; la conocchia tenuta sotto il braccio o piantata (canonico)",
+  "ruota grande da filare conservata (Future Museum, «great or muckle wheel»): lunga 1,26 m, ruota di 81 cm, la filatrice cammina indietro per tirare il filo; arcolai e incannatoi nei musei del lavoro (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/telaio.py",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.licci",
+  "sopra_addosso.tela",
+  "attorno.accanto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bottega del tessitore",
+   "casa contadina (stanza grande)",
+   "monastero"
+  ],
+  "esclusi": [
+   "cucina col focolare aperto (fuliggine)",
+   "all'aperto"
+  ],
+  "per_tipo": {
+   "telaio_largo_a_due": {
+    "ammessi_solo": [
+     "bottega del tessitore in borgo o villaggio grande"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "pedali_e_licci",
+   "parti": [
+    "licci",
+    "pedali"
+   ],
+   "regola": "tanti pedali quanti licci (2 per la tela, 3-4 per la saia); il telaio a pesi non ha pedali",
+   "fonte": "canonico"
+  },
+  {
+   "id": "disegno_e_licci",
+   "parti": [
+    "disegno",
+    "licci"
+   ],
+   "regola": "la saia diagonale vuole almeno 3 licci; la tela semplice ne basta 2",
+   "fonte": "canonico"
+  },
+  {
+   "id": "larghezza_e_tessitori",
+   "parti": [
+    "tipo",
+    "panca"
+   ],
+   "regola": "il telaio largo ha la panca lunga per due; quello stretto una panca o uno sgabello",
+   "fonte": "canonico"
+  },
+  {
+   "id": "luce",
+   "parti": [
+    "posto"
+   ],
+   "regola": "il telaio sta vicino alla finestra o alla porta: si tesse con la luce del giorno",
+   "fonte": "canonico"
+  },
+  {
+   "id": "filato_e_tela",
+   "parti": [
+    "filato",
+    "tela",
+    "accanto"
+   ],
+   "regola": "il filato nei cesti, sulle spole e sul filatoio è lo stesso dell'ordito e della trama",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "telaio_a_pedali_stretto",
+      "frequenza": 0.58,
+      "fonte": "canonico",
+      "nota": "un tessitore, tela larga 60-100 cm"
+     },
+     {
+      "id": "telaio_largo_a_due",
+      "frequenza": 0.17,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "nota": "panno largo, due tessitori fianco a fianco"
+     },
+     {
+      "id": "telaio_verticale_a_pesi",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      },
+      "nota": "appoggiato al muro, ordito teso dai pesi d'argilla"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza_tela",
+    "campo": [
+     0.55,
+     2.2
+    ],
+    "unita": "m",
+    "fonte": "canonico",
+    "per_forma": {
+     "telaio_a_pedali_stretto": [
+      0.55,
+      1.0
+     ],
+     "telaio_largo_a_due": [
+      1.6,
+      2.2
+     ],
+     "telaio_verticale_a_pesi": [
+      0.9,
+      1.6
+     ]
+    }
+   },
+   {
+    "id": "lunghezza_telaio",
+    "campo": [
+     1.5,
+     2.4
+    ],
+    "moda": 1.9,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "dal subbio del petto al subbio dell'ordito"
+   },
+   {
+    "id": "altezza_petto",
+    "campo": [
+     0.72,
+     0.9
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_castello",
+    "campo": [
+     1.6,
+     2.1
+    ],
+    "moda": 1.85,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pesi_dell_ordito",
+    "campo": [
+     24,
+     60
+    ],
+    "unita": "n",
+    "fonte": "Hoffmann 1964",
+    "nota": "solo telaio a pesi, a ciambella 0,3-1 kg"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "licci",
+    "principale": true,
+    "valori": [
+     {
+      "id": "due_licci",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tre_licci",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quattro_licci",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sospensione",
+    "valori": [
+     {
+      "id": "carrucole_sul_castello",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rullo_a_bilanciere",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "leve_in_alto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "come i licci stanno appesi; non per il telaio a pesi"
+   },
+   {
+    "id": "cassa",
+    "valori": [
+     {
+      "id": "cassa_appesa_in_alto",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassa_su_perni_in_basso",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "arresto",
+    "valori": [
+     {
+      "id": "ruota_a_denti_e_arpione",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "leva_nei_fori",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corda_avvolta",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sedile",
+    "valori": [
+     {
+      "id": "panca_incastrata",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sgabello",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca_lunga_per_due",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "tela",
+    "principale": true,
+    "valori": [
+     {
+      "id": "appena_ordita",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "sul subbio del petto un palmo di tela"
+     },
+     {
+      "id": "a_meta",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quasi_finita",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "rotolo grosso sul subbio, poco ordito dietro"
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "valori": [
+     {
+      "id": "tela_semplice",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "saia_diagonale",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "righe_colorate",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quadri",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sul_telaio",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "navetta_nel_passo",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "navette_sul_petto",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "forbici_appese",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tempiale",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "stecca che tiene larga la tela"
+     },
+     {
+      "id": "lucerna_appesa",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "subbio_lucido_d_uso",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "licci_rattoppati_con_spago",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "filo_rotto_annodato",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "peluria_e_fili_a_terra",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "accanto",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "filatoio_a_ruota_grande",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "ruota girata a mano, si fila in piedi"
+     },
+     {
+      "id": "arcolaio",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "aspo a croce girevole per svolgere le matasse"
+     },
+     {
+      "id": "conocchia_appoggiata",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "incannatoio",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "ruota piccola per caricare le spole"
+     },
+     {
+      "id": "orditoio_a_muro",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.4
+       }
+      }
+     },
+     {
+      "id": "cesta_di_gomitoli_e_matasse",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panno_piegato_finito",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "posto",
+    "valori": [
+     {
+      "id": "davanti_alla_finestra",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vicino_alla_porta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_mezzo_alla_stanza",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "filato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lana_naturale",
+      "frequenza": 0.42,
+      "fonte": "canonico",
+      "nota": "bianco sporco, grigio, bruno di pecora nera"
+     },
+     {
+      "id": "lino",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lana_tinta",
+      "frequenza": 0.28,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 2
+       }
+      },
+      "nota": "guado (azzurro), robbia (rosso), reseda (giallo), noce (bruno)"
+     }
+    ]
+   }
+  ]
+ }
+}

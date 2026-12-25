@@ -237,19 +237,19 @@
   ],
   "ghiaia": {
    "base": [
-    0.5,
-    0.47,
-    0.42
+    0.43,
+    0.4,
+    0.35
    ],
    "scuro": [
-    0.34,
-    0.32,
-    0.29
+    0.28,
+    0.26,
+    0.23
    ],
    "chiaro": [
-    0.66,
-    0.63,
-    0.57
+    0.57,
+    0.54,
+    0.48
    ]
   },
   "pietra": {
@@ -370,5 +370,15 @@
  },
  "set": {
   "a_se": true
+ },
+ "ghiaia": {
+  "sassi_scuri": 0.18,
+  "scuro_su": 0.6,
+  "fuga_min": 0.45,
+  "fuga_terra": 0.4,
+  "chiazze_terra": 0.35,
+  "carreggiata_terra": 0.55,
+  "terra_scura": 0.8,
+  "fonte": "foto di strade bianche e mulattiere inghiaiate: carreggiate compatte più scure della schiena, sassi di pietre diverse, terra che affiora a chiazze (stima)"
  }
 }

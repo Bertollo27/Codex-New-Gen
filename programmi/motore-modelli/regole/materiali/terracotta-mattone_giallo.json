@@ -1,0 +1,39 @@
+{
+ "formato": "materiale/1",
+ "id": "terracotta.mattone_giallo",
+ "gruppo": "materiale",
+ "famiglia": "terracotta",
+ "titolo": "Mattone giallo",
+ "peso": 0.1,
+ "descrizione": "mattoni chiari, giallo paglia (argille calcaree)",
+ "tinte": [
+  [
+   0.72,
+   0.6,
+   0.4
+  ],
+  [
+   0.68,
+   0.56,
+   0.37
+  ],
+  [
+   0.75,
+   0.64,
+   0.45
+  ],
+  [
+   0.64,
+   0.52,
+   0.34
+  ]
+ ],
+ "malta": [
+  0.66,
+  0.63,
+  0.56
+ ],
+ "grana": 0.08,
+ "chiazze": 0.12,
+ "fonte": "colori indicativi a occhio (canonico)"
+}

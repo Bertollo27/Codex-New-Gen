@@ -1,0 +1,18 @@
+{
+ "formato": "tinte/1",
+ "nota": "Tinte delle macine e del mulino (thread degli impianti dei mestieri, 25/12), sRGB. Pietre: arenaria del Millstone Grit (camoscio grigio), lava di Niedermendig (grigio scuro bolloso), granito grigio, pietra francese (quarzo cellulare color crema): colori canonici delle macine conservate.",
+ "colori": {
+  "macina_arenaria": [0.62, 0.56, 0.47],
+  "macina_lava": [0.33, 0.33, 0.34],
+  "macina_granito": [0.6, 0.59, 0.57],
+  "macina_francese": [0.8, 0.76, 0.66],
+  "macina_farina": [0.93, 0.91, 0.86],
+  "macina_grano": [0.72, 0.55, 0.3],
+  "macina_tela_canapa": [0.6, 0.53, 0.41],
+  "macina_tela_lino": [0.78, 0.74, 0.64],
+  "macina_spago": [0.52, 0.44, 0.31],
+  "macina_terra": [0.34, 0.27, 0.2],
+  "macina_acqua_scura": [0.1, 0.13, 0.12],
+  "macina_acqua_chiara": [0.45, 0.55, 0.56]
+ }
+}

@@ -1,0 +1,222 @@
+[
+ {
+  "tipo": "ruota_a_calcio",
+  "telaio": "cassa_di_tavole",
+  "volano": "ruota_piena_di_tavole",
+  "sedile": "asse_inclinata",
+  "sul_tornio": "vaso_a_meta",
+  "forma_in_lavoro": "olla",
+  "segni": [
+   "schizzi_d_argilla_attorno",
+   "fango_e_trucioli_a_terra",
+   "tavole_incrostate"
+  ],
+  "attorno": [
+   "mensole_coi_vasi_crudi",
+   "mucchio_d_argilla_bagnata",
+   "banco_per_battere_l_argilla",
+   "vasi_cotti_accatastati",
+   "bacinella_e_attrezzi",
+   "cocci_di_scarto"
+  ],
+  "vetrina": "vetrina_verde",
+  "argilla": "rossa",
+  "legno": "quercia",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "ruota_a_calcio",
+  "telaio": "quattro_pali_e_traverse",
+  "volano": "ruota_a_raggi_e_cerchio",
+  "sedile": "sgabello",
+  "sul_tornio": "vaso_appena_finito",
+  "forma_in_lavoro": "brocca",
+  "segni": [
+   "schizzi_d_argilla_attorno",
+   "tavole_incrostate"
+  ],
+  "attorno": [
+   "asse_di_vasi_ad_asciugare",
+   "bacinella_e_attrezzi",
+   "banco_per_battere_l_argilla"
+  ],
+  "vetrina": "nessuna",
+  "argilla": "gialla_chiara",
+  "legno": "faggio",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "ruota_a_calcio",
+  "telaio": "incassato_nella_buca",
+  "volano": "disco_di_pietra",
+  "sedile": "sgabello",
+  "sul_tornio": "pane_d_argilla_centrato",
+  "forma_in_lavoro": "scodella",
+  "segni": [
+   "fango_e_trucioli_a_terra",
+   "impronte_di_mani"
+  ],
+  "attorno": [
+   "mensole_coi_vasi_crudi",
+   "vasi_cotti_accatastati",
+   "bacinella_e_attrezzi",
+   "mucchio_d_argilla_bagnata"
+  ],
+  "vetrina": "vetrina_gialla",
+  "argilla": "gialla_chiara",
+  "legno": "faggio",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "ruota_a_calcio",
+  "telaio": "quattro_pali_e_traverse",
+  "volano": "disco_di_pietra",
+  "sedile": "asse_inclinata",
+  "sul_tornio": "testa_pulita",
+  "forma_in_lavoro": "catino",
+  "segni": [
+   "fango_e_trucioli_a_terra",
+   "tavole_incrostate"
+  ],
+  "attorno": [
+   "mensole_coi_vasi_crudi",
+   "asse_di_vasi_ad_asciugare",
+   "cocci_di_scarto"
+  ],
+  "vetrina": "nessuna",
+  "argilla": "grigia",
+  "legno": "olmo",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "ruota_a_calcio",
+  "telaio": "cassa_di_tavole",
+  "volano": "ruota_piena_di_tavole",
+  "sedile": "asse_inclinata",
+  "sul_tornio": "vaso_a_meta",
+  "forma_in_lavoro": "brocca",
+  "segni": [
+   "schizzi_d_argilla_attorno",
+   "fango_e_trucioli_a_terra",
+   "tavole_incrostate",
+   "impronte_di_mani"
+  ],
+  "attorno": [
+   "mensole_coi_vasi_crudi",
+   "banco_per_battere_l_argilla",
+   "vasi_cotti_accatastati",
+   "bacinella_e_attrezzi"
+  ],
+  "vetrina": "vetrina_gialla",
+  "argilla": "rossa",
+  "legno": "quercia",
+  "lusso": 0.3
+ },
+ {
+  "tipo": "ruota_a_bastone",
+  "telaio": "quattro_pali_e_traverse",
+  "volano": "ruota_a_raggi_e_cerchio",
+  "sedile": "a_terra_accovacciato",
+  "sul_tornio": "vaso_appena_finito",
+  "forma_in_lavoro": "olla",
+  "segni": [
+   "schizzi_d_argilla_attorno",
+   "impronte_di_mani"
+  ],
+  "attorno": [
+   "asse_di_vasi_ad_asciugare",
+   "mucchio_d_argilla_bagnata",
+   "bacinella_e_attrezzi"
+  ],
+  "vetrina": "nessuna",
+  "argilla": "grigia",
+  "legno": "abete",
+  "lusso": 0.05
+ },
+ {
+  "tipo": "ruota_a_bastone",
+  "telaio": "incassato_nella_buca",
+  "volano": "ruota_a_raggi_e_cerchio",
+  "sedile": "sgabello",
+  "sul_tornio": "vaso_a_meta",
+  "forma_in_lavoro": "catino",
+  "segni": [
+   "schizzi_d_argilla_attorno",
+   "fango_e_trucioli_a_terra"
+  ],
+  "attorno": [
+   "mucchio_d_argilla_bagnata",
+   "vasi_cotti_accatastati",
+   "bacinella_e_attrezzi",
+   "cocci_di_scarto"
+  ],
+  "vetrina": "vetrina_verde",
+  "argilla": "rossa",
+  "legno": "olmo",
+  "lusso": 0.15
+ },
+ {
+  "tipo": "ruota_a_bastone",
+  "telaio": "quattro_pali_e_traverse",
+  "volano": "ruota_a_raggi_e_cerchio",
+  "sedile": "a_terra_accovacciato",
+  "sul_tornio": "pane_d_argilla_centrato",
+  "forma_in_lavoro": "scodella",
+  "segni": [
+   "fango_e_trucioli_a_terra",
+   "schizzi_d_argilla_attorno"
+  ],
+  "attorno": [
+   "asse_di_vasi_ad_asciugare",
+   "banco_per_battere_l_argilla",
+   "bacinella_e_attrezzi"
+  ],
+  "vetrina": "nessuna",
+  "argilla": "gialla_chiara",
+  "legno": "abete",
+  "lusso": 0.1
+ },
+ {
+  "tipo": "tornietta_a_mano",
+  "telaio": "quattro_pali_e_traverse",
+  "volano": "ruota_piena_di_tavole",
+  "sedile": "sgabello",
+  "sul_tornio": "vaso_appena_finito",
+  "forma_in_lavoro": "scodella",
+  "segni": [
+   "schizzi_d_argilla_attorno",
+   "tavole_incrostate"
+  ],
+  "attorno": [
+   "mensole_coi_vasi_crudi",
+   "bacinella_e_attrezzi",
+   "cocci_di_scarto"
+  ],
+  "vetrina": "nessuna",
+  "argilla": "rossa",
+  "legno": "abete",
+  "lusso": 0.0
+ },
+ {
+  "tipo": "tornietta_a_mano",
+  "telaio": "cassa_di_tavole",
+  "volano": "ruota_piena_di_tavole",
+  "sedile": "a_terra_accovacciato",
+  "sul_tornio": "vaso_a_meta",
+  "forma_in_lavoro": "olla",
+  "segni": [
+   "fango_e_trucioli_a_terra",
+   "schizzi_d_argilla_attorno"
+  ],
+  "attorno": [
+   "mucchio_d_argilla_bagnata",
+   "vasi_cotti_accatastati",
+   "bacinella_e_attrezzi",
+   "mensole_coi_vasi_crudi"
+  ],
+  "vetrina": "vetrina_verde",
+  "argilla": "grigia",
+  "legno": "quercia",
+  "lusso": 0.2
+ }
+]

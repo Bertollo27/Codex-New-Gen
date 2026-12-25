@@ -1,0 +1,435 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "porta_palizzata",
+ "nodo": "E2231 (muro, varco)",
+ "data": "2026-12-24",
+ "stato": "seconda compilazione (thread delle difese, 25/12): casi reali Kanzach/Eschelbronn, Hen Domen, arazzo di Bayeux (Dinan); danni dalle ispezioni dei ponti di legno",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Hen Domen (Montgomeryshire), ricostruzione di Higham e Barker: varco col ponte, camminamenti presunti (intarch.ac.uk/journal/issue8/huggett)",
+  "Bachritterburg Kanzach: torre a ritti di quercia di Eschelbronn 1271, piano di difesa a sbalzo da Amorbach (Mittelstraß, BLB Rekonstruktion Turmburg)",
+  "Arazzo di Bayeux, scena 19: assedio di Dinan, palizzata col ponte e le torce",
+  "FHWA Bridge visual inspection e USDA Forest Service timber decks: tavole del ponte marce, allentate o mancanti, piede dei pali marcio a filo d'acqua"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "varco_con_battenti",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "due stipiti grossi piantati, architrave o niente sopra, ante fra gli stipiti"
+     },
+     {
+      "id": "porta_con_tettoia",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "quattro ritti (gli stipiti e due dentro) con il tettuccio a due falde sopra il varco: ripara le ante e chi fa la guardia"
+     },
+     {
+      "id": "porta_a_torre",
+      "frequenza": 0.25,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.5
+       }
+      },
+      "nota": "torretta di legno a cavallo del varco: quattro ritti d'angolo, il passaggio sotto, il piano di guardia sopra coi parapetti di tavole e il tetto a padiglione (torre di Eschelbronn 1271 ricostruita a Kanzach: torre a ritti di quercia, piano di difesa a sbalzo preso dal Templerhaus di Amorbach; Hen Domen: varco col ponte e camminamento presunto)"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza_varco",
+    "campo": [
+     2.6,
+     3.4
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "passa un carro (2,2-2,5 m) col gioco; uguale alla luce prevista da regole/palizzata.json"
+   },
+   {
+    "id": "altezza_varco",
+    "campo": [
+     2.4,
+     3.2
+    ],
+    "moda": 2.7,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "passa un carro col fieno basso o un cavaliere chinato"
+   },
+   {
+    "id": "stipite_diametro",
+    "campo": [
+     0.3,
+     0.45
+    ],
+    "moda": 0.36,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "più grossi dei pali della palizzata (0,20-0,32)"
+   },
+   {
+    "id": "anta_spessore",
+    "campo": [
+     0.05,
+     0.09
+    ],
+    "moda": 0.065,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "tavoloni spaccati e piallati d'ascia"
+   },
+   {
+    "id": "torre_alta",
+    "campo": [
+     5.5,
+     7.5
+    ],
+    "moda": 6.3,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "piano di guardia 1,5-2,5 m sopra le punte della palizzata, come la torretta di regole/palizzata.json"
+   },
+   {
+    "id": "ponte_largo",
+    "campo": [
+     2.4,
+     3.2
+    ],
+    "moda": 2.8,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "ponte_campata",
+    "campo": [
+     2.0,
+     3.2
+    ],
+    "moda": 2.6,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "distanza fra due cavalletti di pali: travi di tronco da 0,25-0,3 m"
+   },
+   {
+    "id": "tavola_ponte_larga",
+    "campo": [
+     0.18,
+     0.32
+    ],
+    "moda": 0.24,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "battenti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "due_ante_di_tavoloni",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "anta_con_portello",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "nell'anta grande una porticina per passare a piedi senza aprire (portello, postierla)"
+     },
+     {
+      "id": "cancello_a_graticcio",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      },
+      "nota": "telaio di pertiche con le verghe intrecciate"
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "varco aperto: le ante mancano o non ci sono mai state"
+     }
+    ]
+   },
+   {
+    "id": "costruzione_anta",
+    "valori": [
+     {
+      "id": "traverse_e_saetta",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "tre traverse e la diagonale a Z che regge il peso verso il cardine"
+     },
+     {
+      "id": "traverse_doppie",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "due ordini di tavole incrociate inchiodate (anta doppia)"
+     },
+     {
+      "id": "telaio_a_croce",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "telaio con la croce di sant'Andrea dietro le tavole"
+     }
+    ]
+   },
+   {
+    "id": "aperta",
+    "valori": [
+     {
+      "id": "chiusa",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "socchiusa",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spalancata",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "chiusura",
+    "valori": [
+     {
+      "id": "sbarra_trasversale",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "trave messa di traverso dentro, nei ganci (staffe) sugli stipiti; quando è aperta sta appoggiata a uno stipite"
+     },
+     {
+      "id": "sbarra_scorrevole",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "trave che scorre in un foro dello stipite e si tira fuori dall'altro lato"
+     },
+     {
+      "id": "catena",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "catena di ferro fra le due ante, col lucchetto"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "valori": [
+     {
+      "id": "architrave_di_tronco",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "camminamento",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "ballatoio di tavole sopra il varco che unisce i camminamenti della palizzata, col parapetto verso fuori"
+     }
+    ]
+   },
+   {
+    "id": "oggetti",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lanterna_appesa",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "lanterna di ferro a un gancio sullo stipite"
+     },
+     {
+      "id": "secchio_d_acqua",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "secchio pieno contro il fuoco, al piede dello stipite"
+     },
+     {
+      "id": "lanterna_e_secchio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "fuori",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ponte_di_legno_sul_fosso",
+      "frequenza": 0.45,
+      "fonte": "scritto",
+      "nota": "ponte a cavalletti di pali sul fossato (Hen Domen: la strada sale dal varco sul ponte)"
+     },
+     {
+      "id": "ponte_con_tavole_levabili",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "come il ponte, ma l'ultima campata è di tavoloni sciolti che si tolgono di notte"
+     },
+     {
+      "id": "strada_sterrata",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "niente fossato davanti al varco: la strada entra a raso"
+     }
+    ]
+   },
+   {
+    "id": "dentro",
+    "valori": [
+     {
+      "id": "posto_di_guardia",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "pezzo a sé (posto_di_guardia.py) messo dentro accanto al varco"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "ferramenta",
+    "valori": [
+     {
+      "id": "bandelle_di_ferro",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "nota": "bandelle forgiate che finiscono a punta o a giglio, chiodi a testa grossa"
+     },
+     {
+      "id": "cardini_di_legno",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      },
+      "nota": "anta su un montante col perno di legno in basso in una pietra e in alto in un collare"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino_o_abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.battenti",
+  "attorno.fuori"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "nella palizzata",
+   "sulla strada principale"
+  ],
+  "esclusi": [
+   "senza palizzata o muro attorno"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "come_palizzata",
+   "parti": [
+    "montanti",
+    "palizzata"
+   ],
+   "regola": "stesso legno e stessa altezza della palizzata, montanti più grossi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "strada",
+   "parti": [
+    "varco",
+    "strada"
+   ],
+   "regola": "sempre allineata a una strada",
+   "fonte": "canonico"
+  }
+ ],
+ "segni_dal_reale": [
+  {
+   "id": "piede_marcio",
+   "caso": "pali e stipiti marciscono a filo del terreno o dell'acqua (palizzate ricostruite; FHWA: decay at the waterline of timber piles)"
+  },
+  {
+   "id": "anta_ceduta",
+   "caso": "anta che cala dal lato libero quando la saetta o i cardini cedono e striscia a terra lasciando un arco consumato nella terra (cancelli di legno vecchi)"
+  },
+  {
+   "id": "tavole_mancanti_o_rotte",
+   "caso": "tavole del ponte marce, spezzate o portate via, coi buchi sulla trave (USDA timber decks, FHWA)"
+  },
+  {
+   "id": "rattoppo_chiaro",
+   "caso": "tavola o palo nuovo, chiaro, messo dove il vecchio è marcito"
+  }
+ ]
+}

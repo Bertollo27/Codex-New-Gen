@@ -73,6 +73,13 @@ class Scelte:
         return float(r.triangular(c[0], m, c[1])) if c[1] > c[0] else float(c[0])
 
 
+def annerisci(col, s):
+    """Fuliggine: scurisce moltiplicando (la trama del muro resta) e stende un velo uniforme che smorza le macchie larghe
+    dell'intonaco e delle pietre sotto; senza il velo, sotto la fuliggine le chiazze dell'argilla risaltano come vernice."""
+    s = np.clip(s, 0, 0.92)[..., None]
+    return col * (1 - 0.6 * s) * (1 - 0.45 * s) + lin([0.035, 0.03, 0.028]) * 0.45 * s
+
+
 class Murature:
     """Facce in muratura a griglia (rilievo + colore in immagine + normali fini), come nel camino del guscio."""
     def __init__(self, R, seme, eta=1.0):
@@ -91,6 +98,11 @@ class Murature:
                                          "rilievo_su_h": 0.1, "pietra": PI}, du=du)[2:]
             if tipo_s in ("intonaco", "argilla", "argilla_e_pietre"):
                 tinta = FM["intonaci"]["intonaco_di_terra" if tipo_s != "intonaco" else ("scialbo_di_calce" if r.random() < 0.5 else "intonaco_di_terra")]
+                # dove l'intonaco è caduto la pietra non torna pulita: nelle foto di muri scrostati giunti e pietre tengono
+                # un velo di malta e di calce dell'intonaco, quindi la lacuna resta vicina al tono dell'intonaco e non fa
+                # una macchia scura (le chiazze scure sembravano vernice nera, Nico 25/12)
+                tl = lin(np.array(tinta)); vel = 0.38 + 0.12 * vrum(U.shape, 9, seme + 7)
+                col = col * (1 - vel[..., None]) + tl * vel[..., None] * 0.92
                 dep, col = MF.intonaca(U, V, dep, col, seme + 3, tinta, 0.012, {"argilla": 0.18, "argilla_e_pietre": 0.45}.get(tipo_s, 0.1) * self.ETA, None)
         elif tipo_s == "pietra_squadrata":
             dep, col, _ = MF.pezzi(U, V, seme, PI, MF.righe_conci(r, L, H, False, FM), 0.004, 0.003, 0.01, ruvido=0.0015)
@@ -113,8 +125,10 @@ class Murature:
     def fuliggine(U, V, col, forza, seme, dall_alto=False):
         if forza <= 0: return col
         g = smooth(0, V.max() + 1e-6, V) if not dall_alto else smooth(V.max() + 1e-6, 0, V)
-        s = np.clip(forza * (0.55 + 0.45 * g) * (0.75 + 0.35 * vrum(U.shape, 25, seme) + 0.2 * MF.vrum_a(U.shape, 40, 2, seme + 1)), 0, 0.92)
-        return col * (1 - s)[..., None] + lin([0.04, 0.035, 0.03]) * s[..., None]
+        # sfumatura continua che scurisce moltiplicando (resta la trama della pietra); niente nuvole di rumore largo,
+        # che sul muro sembravano chiazze di vernice nera (Nico, 25/12): solo una grana fine e più nero nei giunti
+        s = np.clip(forza * (0.55 + 0.45 * g) * (0.92 + 0.08 * vrum(U.shape, 3, seme)), 0, 0.9)
+        return annerisci(col, s)
 
     def faccia_piana(self, nome, tipo_s, O, ax, ay, an, L, H, seme, du=0.008, ful=0.0, maschera=None, rid=0.15, extra=None, ful_alto=False):
         U, V, dep, col = self.superficie(tipo_s, L, H, seme, du)
@@ -398,3 +412,38 @@ def colore_tela(tinta_srgb, seme, sporco=None, sporco_forza=0.0, polvere=None, p
             c = mescola(c, m * (0.6 + 0.4 * smooth(-0.3, 0.6, rumore(P, 7, 3, seme + 2))), lin(np.asarray(polvere)), polvere_forza)   # velo, non chiazze
         return c
     return f
+
+
+# ----------------------------------------------------------------------------- vasellame tornito (tornio, fornace, 25/12)
+def giro_bm(contorno, lati=48):
+    """Superficie girata attorno a z da un contorno [(r, z), …] (aperto o chiuso), senza tappi n-goni."""
+    import bmesh
+    bm = bmesh.new(); m = len(contorno); aa = np.linspace(0, 2 * math.pi, lati, endpoint=False)
+    V = [[bm.verts.new((r * math.cos(a), r * math.sin(a), z)) for (r, z) in contorno] for a in aa]
+    for i in range(lati):
+        A, B = V[i], V[(i + 1) % lati]
+        for j in range(m - 1): bm.faces.new((A[j], A[j + 1], B[j + 1], B[j]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+
+
+def profilo_vaso(forma, s=1.0):
+    """Profilo esterno (r, z) dal piede all'orlo delle forme di villaggio (olla, brocca, catino, scodella); s = scala."""
+    if forma == "olla":
+        H = 0.24 * s; Rb = 0.065 * s; Rp = 0.12 * s; Rc = 0.085 * s
+        return [(Rb, 0), (Rb * 1.25, 0.03 * s), (Rp, H * 0.45), (Rp * 0.95, H * 0.62), (Rc, H * 0.86), (Rc * 0.95, H * 0.9), (Rc * 1.12, H * 0.97), (Rc * 1.14, H)]
+    if forma == "brocca":
+        H = 0.3 * s; Rb = 0.06 * s; Rp = 0.1 * s; Rc = 0.042 * s
+        return [(Rb, 0), (Rb * 1.3, 0.04 * s), (Rp, H * 0.42), (Rp * 0.9, H * 0.6), (Rc, H * 0.82), (Rc * 0.95, H * 0.88), (Rc * 1.15, H)]
+    if forma == "catino":
+        H = 0.12 * s; Rb = 0.1 * s; Rc = 0.2 * s
+        return [(Rb, 0), (Rb * 1.1, 0.01 * s), (Rc * 0.9, H * 0.75), (Rc, H * 0.92), (Rc * 1.06, H)]
+    H = 0.07 * s; Rb = 0.04 * s; Rc = 0.085 * s
+    return [(Rb, 0), (Rb * 1.15, 0.008 * s), (Rc * 0.92, H * 0.8), (Rc, H)]
+
+
+def vaso_bm(forma, s=1.0, spess=0.006, lati=36):
+    """Vaso con parete spessa spess (fuori, orlo arrotondato, dentro, fondo): torna (bmesh, profilo)."""
+    pr = profilo_vaso(forma, s)
+    est = [(0.0, 0.0)] + pr; inn = [(max(r - spess, 0.002), z) for (r, z) in reversed(pr)]
+    inn = inn[:1] + [(r, max(z, spess)) for (r, z) in inn[1:]] + [(0.0, spess)]
+    return giro_bm(est + [(pr[-1][0] - spess / 2, pr[-1][1] + spess * 0.35)] + inn, lati), pr

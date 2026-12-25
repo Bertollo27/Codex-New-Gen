@@ -1,0 +1,17 @@
+{
+ "formato": "materiale/1",
+ "id": "legno.olmo",
+ "gruppo": "materiale",
+ "famiglia": "legno",
+ "titolo": "Olmo",
+ "peso": 0.1,
+ "descrizione": "bruno rossiccio, fibra intrecciata e anelli larghi",
+ "colori": {"base": [0.52, 0.38, 0.27], "vena": [0.38, 0.26, 0.17], "chiaro": [0.63, 0.49, 0.36]},
+ "passo_anelli": 0.005,
+ "contrasto_vena": 0.6,
+ "nodi_per": 0.6,
+ "intarsio": [0.8, 0.66, 0.5],
+ "fonte": "colori indicativi a occhio (canonico), da misurare come gli altri legni",
+ "lusso": 0.3,
+ "fonte_lusso": "come castagno: legno da porte e carri, non da mobili ricchi"
+}
