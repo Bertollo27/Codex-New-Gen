@@ -1,0 +1,14 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "pollaio (annesso del cortile): casotto a terra, su pali, di assi, addossato al muro o stia di vimini",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=pollaio), geometria in codice/annesso_geo.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/pollaio.json. Numeri del motore senza studio (passo dei paletti 0,24-0,32 m, verghe 6-11 mm di raggio, lunghe 1,2-2,4 m, spessore della paglia 0,18-0,26 m) = misura d'uso dalle ricostruzioni (Butser) e dai tetti di paglia.",
+ "set": {"a_se": true, "sfoltire": true},
+ "schede": {"ordine": ["stato"], "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"},
+ "variabili": {
+  "scheda": "pollaio", "tutte": true, "file": "schede-variabili/pollaio.json",
+  "gruppi": {"tipo": "forma_base.tipo", "forma_del_tetto": "forma_base.forma_del_tetto", "pareti": "struttura.pareti", "tetto": "struttura.tetto",
+             "porta": "struttura.porta", "scaletta": "struttura.scaletta", "nidi": "struttura.nidi", "posatoi": "struttura.posatoi", "base": "struttura.base",
+             "segni": "sopra_addosso.segni", "pietre_sul_tetto": "sopra_addosso.pietre_sul_tetto", "recinto": "attorno.recinto", "suolo": "attorno.suolo",
+             "acqua_e_cibo": "attorno.acqua_e_cibo", "legno": "materiali_finitura_decoro.legno", "finitura": "materiali_finitura_decoro.finitura", "stato": "materiali_finitura_decoro.stato"}
+ }
+}

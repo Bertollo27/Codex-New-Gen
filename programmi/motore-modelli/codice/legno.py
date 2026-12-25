@@ -175,6 +175,23 @@ mat_o = bpy.data.materials.new("oggetto"); mat_o.use_nodes = True; _po = mat_o.n
 _po.inputs["Roughness"].default_value = 0.5
 _ao = mat_o.node_tree.nodes.new("ShaderNodeAttribute"); _ao.attribute_name = "Col"; mat_o.node_tree.links.new(_ao.outputs["Color"], _po.inputs["Base Color"])
 
+def _mat_colore(nome, **ingressi):
+    """Materiale comune col colore dei vertici (attributo Col) e ingressi fissi del Principled; lo usano tutti i pezzi."""
+    m = bpy.data.materials.new(nome); m.use_nodes = True; pr = m.node_tree.nodes["Principled BSDF"]
+    a = m.node_tree.nodes.new("ShaderNodeAttribute"); a.attribute_name = "Col"
+    m.node_tree.links.new(a.outputs["Color"], pr.inputs["Base Color"])
+    for k, v in ingressi.items():
+        if k == "emissione":                       # la fiamma prende il suo colore come luce
+            m.node_tree.links.new(a.outputs["Color"], pr.inputs["Emission Color"]); pr.inputs["Emission Strength"].default_value = v
+        elif k in pr.inputs: pr.inputs[k].default_value = v
+    return m
+
+# materie comuni oltre a legno, tessuto e oggetto: pezzo(..., materia="metallo"|"fiamma"|"corno", colore=...)
+mat_metallo = _mat_colore("metallo", Metallic=1.0, Roughness=0.55)            # ferro battuto, latta, ottone: il colore dice quale
+mat_fiamma = _mat_colore("fiamma", Roughness=1.0, emissione=6.0)               # fiamme, braci: emettono la loro tinta
+mat_corno = _mat_colore("corno", Roughness=0.35, **{"Transmission Weight": 0.6}) # corno, pergamena oliata, vetro grezzo: lasciano passare luce
+MATERIE = {"tessuto": mat_t, "oggetto": mat_o, "metallo": mat_metallo, "fiamma": mat_fiamma, "corno": mat_corno}
+
 def dipingi_oggetto(o, seme, colore, extra=None):
     """Oggetti sopra il tavolo (stoviglie, candele, pane): colore pieno, cavi più scuri, rilievi più chiari."""
     P, N, k = curvatura(o)
@@ -246,13 +263,13 @@ def _usura(L):
 
 def _superficie(L):
     if L.get("materia") == "tessuto": dipingi_tessuto(L["o"], L["seme"], L["extra"])
-    elif L.get("materia") == "oggetto": dipingi_oggetto(L["o"], L["seme"], L["colore"], L["extra"])
+    elif L.get("materia") in ("oggetto", "metallo", "fiamma", "corno"): dipingi_oggetto(L["o"], L["seme"], L["colore"], L["extra"])
     else: dipingi(L["o"], L["asse"], L["seme"], L["extra"])
 
 def _montaggio(L):
     o = L["o"]
     if L["posa"]: P, N = leggi(o); scrivi(o, L["posa"](P.copy()))
-    o.data.materials.append({"tessuto": mat_t, "oggetto": mat_o}.get(L.get("materia"), mat)); o.data.shade_smooth()
+    o.data.materials.append(MATERIE.get(L.get("materia"), mat)); o.data.shade_smooth()
 
 FASI = {"forma": _forma, "usura": _usura, "superficie": _superficie, "montaggio": _montaggio}
 

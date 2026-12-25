@@ -1,0 +1,750 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "pollaio",
+ "nodo": "E221 (edificio, annesso) · tipo pollaio di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da ricostruzioni e iconografia, stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "Butser Ancient Farm, casotto delle galline 2026: quattro pali di castagno scortecciati, intelaiatura di nocciolo intrecciato, tetto di canna palustre legato, porticina e rampa (https://www.butserancientfarm.co.uk/blog/2026/3/30/the-chicken-house-eggsperiment)",
+  "Tacuinum Sanitatis (Italia del nord, 1380-1400): galline, uova e cortili con stie di vimini (canonico)",
+  "Salterio Luttrell (1325-1340): massaia che dà da mangiare alle galline con pulcini, cortile aperto (canonico)",
+  "pollai su pali dell'Europa centrale e orientale (kurnik), conservati nei musei all'aperto: casotto rialzato con scaletta a listelli contro volpi, faine e umido (canonico)",
+  "uso comune: posatoi tondi a 0,5-1 m, nidi di paglia in ceste o cassette, botola con la scaletta (stima)"
+ ],
+ "pezzo_motore": "pollaio (codice/annesso.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "casotto_a_terra",
+      "frequenza": 0.32,
+      "fonte": "canonico"
+     },
+     {
+      "id": "casotto_su_pali",
+      "frequenza": 0.26,
+      "fonte": "canonico",
+      "nota": "Butser, kurnik: contro volpi e umido; sempre con scaletta"
+     },
+     {
+      "id": "casotto_di_assi",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "stia_di_vimini",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "cesta rovesciata a campana, per la chioccia coi pulcini (Tacuinum)"
+     },
+     {
+      "id": "addossato_al_muro",
+      "frequenza": 0.14,
+      "fonte": "canonico",
+      "nota": "a una falda contro la casa o la stalla"
+     }
+    ]
+   },
+   {
+    "id": "forma_del_tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "due_falde",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "una_falda",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_cupola_di_vimini",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "solo stia"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza",
+    "campo": [
+     0.9,
+     2.4
+    ],
+    "moda": 1.4,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     0.8,
+     1.8
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza_gronda",
+    "campo": [
+     0.8,
+     1.7
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "dal pavimento del casotto"
+   },
+   {
+    "id": "sollevamento",
+    "campo": [
+     0.5,
+     1.1
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "casotto su pali"
+   },
+   {
+    "id": "stia_diametro",
+    "campo": [
+     0.6,
+     1.1
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pendenza_paglia",
+    "campo": [
+     40,
+     55
+    ],
+    "moda": 45,
+    "unita": "gradi",
+    "fonte": "scritto",
+    "nota": "come i tetti di paglia (scheda tetto)"
+   },
+   {
+    "id": "botola_larga",
+    "campo": [
+     0.22,
+     0.32
+    ],
+    "moda": 0.26,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "posatoi_quota",
+    "campo": [
+     0.45,
+     1.0
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "pareti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "graticcio_di_nocciolo",
+      "frequenza": 0.34,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_intonacato",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi_verticali",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi_orizzontali",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "pali_e_vimini_radi",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.38,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canna",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "zolle",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "porta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "botola_a_saracinesca",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "tavoletta che scorre in due guide, tirata da una corda"
+     },
+     {
+      "id": "porticina_con_cardini_di_cuoio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_appoggiato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "apertura_libera",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "scaletta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "asse_con_listelli",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "palo_con_tacche",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rampa_di_graticcio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo casotto su pali e stia mai"
+   },
+   {
+    "id": "nidi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ceste_di_paglia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassette_di_assi",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "paglia_in_un_angolo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "posatoi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pertiche_tonde",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scaletta_di_posatoi_inclinata",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "base",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pali_infissi",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "su_sassi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "soglia_di_trave",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "valori": [
+     {
+      "id": "colature_di_sterco",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "bianche sotto la botola, sulla scaletta e sui posatoi"
+     },
+     {
+      "id": "piume_e_paglia_che_escono",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "graticcio_sfondato",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 4
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      },
+      "nota": "da foto di graticci rotti veri: verghe spezzate con le punte sfilacciate, paletti ritti"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "pietre_sul_tetto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietre_e_pertiche_di_zavorra",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "recinto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_basso",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_e_rami_intrecciati",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "terra_razzolata",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_sparsa",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba_rada",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "acqua_e_cibo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "mezzo_tronco_scavato",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coccio_o_ciotola",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.437,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.312,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "legno del telaio (pali, correnti, assi); le verghe del graticcio sono sempre nocciolo o salice (coerenza stesso_legno)"
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "imbiancato_a_calce",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "la calce contro i parassiti"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.forma_del_tetto",
+  "struttura.pareti",
+  "struttura.tetto",
+  "attorno.recinto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "aia",
+   "retro della casa",
+   "bordo dell orto",
+   "sotto la scala esterna"
+  ],
+  "esclusi": [
+   "piazza",
+   "strada principale",
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "addossato_al_muro": {
+    "ammessi_preferiti": [
+     "contro casa, stalla o fienile"
+    ]
+   },
+   "stia_di_vimini": {
+    "ammessi": [
+     "cortile",
+     "aia",
+     "orto"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "su_pali_con_scaletta",
+   "parti": [
+    "tipo",
+    "scaletta"
+   ],
+   "regola": "casotto_su_pali sempre con scaletta; gli altri tipi senza (al più una soglia)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stia_tutta_di_vimini",
+   "parti": [
+    "tipo",
+    "pareti",
+    "tetto",
+    "forma_del_tetto"
+   ],
+   "regola": "stia_di_vimini: pareti e cupola dello stesso intreccio, niente tetto a parte",
+   "fonte": "canonico"
+  },
+  {
+   "id": "addossato_una_falda",
+   "parti": [
+    "tipo",
+    "forma_del_tetto"
+   ],
+   "regola": "addossato_al_muro sempre a una falda che scende dal muro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "intonaco_sul_graticcio",
+   "parti": [
+    "pareti"
+   ],
+   "regola": "graticcio_intonacato: l'argilla copre il graticcio su tutte le pareti, si stacca a chiazze mostrando le verghe",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "pali",
+    "assi",
+    "telaio"
+   ],
+   "regola": "stesso legno per tutto il telaio salvo V-RIP; le verghe sono sempre nocciolo o salice",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tetto_come_casa",
+   "parti": [
+    "tetto",
+    "tetto della casa"
+   ],
+   "regola": "in un cortile di solito stesso manto della casa, salvo V-RIP",
+   "fonte": "annesso_rustico"
+  }
+ ]
+}

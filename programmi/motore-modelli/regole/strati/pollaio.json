@@ -1,0 +1,140 @@
+[
+ {
+  "tipo": "casotto_a_terra",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio_di_nocciolo",
+  "tetto": "paglia",
+  "recinto": "nessuno",
+  "porta": "botola_a_saracinesca",
+  "nidi": "paglia_in_un_angolo",
+  "suolo": "terra_razzolata",
+  "legno": "castagno",
+  "posatoi": "pertiche_tonde",
+  "acqua_e_cibo": "coccio_o_ciotola"
+ },
+ {
+  "tipo": "casotto_su_pali",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "scandole",
+  "recinto": "graticcio_basso",
+  "scaletta": "asse_con_listelli",
+  "segni": [
+   "colature_di_sterco"
+  ],
+  "porta": "apertura_libera",
+  "nidi": "ceste_di_paglia",
+  "suolo": "terra_razzolata",
+  "legno": "quercia",
+  "posatoi": "scaletta_di_posatoi_inclinata"
+ },
+ {
+  "tipo": "casotto_di_assi",
+  "forma_del_tetto": "una_falda",
+  "pareti": "assi_orizzontali",
+  "tetto": "assi",
+  "recinto": "nessuno",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "pietre_sul_tetto": "pietre_e_pertiche_di_zavorra",
+  "nidi": "cassette_di_assi",
+  "porta": "botola_a_saracinesca",
+  "suolo": "paglia_sparsa",
+  "legno": "abete",
+  "acqua_e_cibo": "mezzo_tronco_scavato"
+ },
+ {
+  "tipo": "stia_di_vimini",
+  "pareti": "graticcio_di_nocciolo",
+  "recinto": "nessuno",
+  "porta": "graticcio_appoggiato",
+  "suolo": "erba_rada",
+  "legno": "castagno"
+ },
+ {
+  "tipo": "addossato_al_muro",
+  "pareti": "graticcio_intonacato",
+  "tetto": "canna",
+  "recinto": "pali_e_rami_intrecciati",
+  "nidi": "ceste_di_paglia",
+  "porta": "porticina_con_cardini_di_cuoio",
+  "suolo": "fango",
+  "legno": "quercia",
+  "posatoi": "pertiche_tonde"
+ },
+ {
+  "tipo": "casotto_su_pali",
+  "forma_del_tetto": "una_falda",
+  "pareti": "pali_e_vimini_radi",
+  "tetto": "zolle",
+  "recinto": "graticcio_basso",
+  "segni": [
+   "graticcio_sfondato"
+  ],
+  "stato": "logoro",
+  "scaletta": "rampa_di_graticcio",
+  "porta": "graticcio_appoggiato",
+  "nidi": "paglia_in_un_angolo",
+  "suolo": "paglia_sparsa",
+  "legno": "castagno",
+  "pietre_sul_tetto": "nessuna"
+ },
+ {
+  "tipo": "casotto_su_pali",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio_intonacato",
+  "tetto": "paglia",
+  "recinto": "nessuno",
+  "scaletta": "palo_con_tacche",
+  "finitura": "imbiancato_a_calce",
+  "segni": [
+   "colature_di_sterco",
+   "piume_e_paglia_che_escono"
+  ],
+  "porta": "botola_a_saracinesca",
+  "nidi": "cassette_di_assi",
+  "suolo": "terra_razzolata",
+  "legno": "abete",
+  "acqua_e_cibo": "mezzo_tronco_scavato"
+ },
+ {
+  "tipo": "casotto_a_terra",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "zolle",
+  "recinto": "pali_e_rami_intrecciati",
+  "segni": [
+   "rattoppo"
+  ],
+  "stato": "nuovo",
+  "porta": "porticina_con_cardini_di_cuoio",
+  "nidi": "ceste_di_paglia",
+  "suolo": "terra_razzolata",
+  "legno": "castagno",
+  "pietre_sul_tetto": "pietre_e_pertiche_di_zavorra"
+ },
+ {
+  "tipo": "addossato_al_muro",
+  "pareti": "assi_orizzontali",
+  "tetto": "scandole",
+  "recinto": "graticcio_basso",
+  "porta": "graticcio_appoggiato",
+  "nidi": "paglia_in_un_angolo",
+  "suolo": "paglia_sparsa",
+  "legno": "quercia",
+  "acqua_e_cibo": "coccio_o_ciotola"
+ },
+ {
+  "tipo": "casotto_di_assi",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "assi",
+  "recinto": "nessuno",
+  "nidi": "cassette_di_assi",
+  "porta": "botola_a_saracinesca",
+  "suolo": "fango",
+  "legno": "abete",
+  "posatoi": "scaletta_di_posatoi_inclinata"
+ }
+]

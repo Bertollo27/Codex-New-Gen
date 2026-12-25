@@ -1,0 +1,12 @@
+[
+ {"tipo": "secchio_a_doghe", "uso": "acqua_dal_pozzo", "cerchi": "ferro", "manico": "ferro_ad_arco", "contenuto": "acqua", "posizione": "al_pozzo", "legno": "quercia", "lusso": 0.12},
+ {"tipo": "secchio_a_doghe", "uso": "bottega", "cerchi": "legno", "manico": "corda", "contenuto": "altro", "posizione": "a_terra_in_cucina", "legno": "abete", "lusso": 0.12},
+ {"tipo": "secchio_di_cuoio", "uso": "fuoco", "manico": "corda", "contenuto": "acqua", "posizione": "in_mano", "lusso": 0.4},
+ {"tipo": "secchio_di_metallo", "uso": "acqua_dal_pozzo", "manico": "ferro_ad_arco", "contenuto": "vuoto", "posizione": "appeso", "lusso": 0.5},
+ {"tipo": "mastello_a_due_prese", "uso": "bucato", "cerchi": "legno", "contenuto": "altro", "posizione": "a_terra_in_cucina", "legno": "castagno", "lusso": 0.12},
+ {"tipo": "mungitoio_con_una_doga_lunga", "uso": "mungitura", "cerchi": "legno", "contenuto": "latte", "posizione": "stalla", "legno": "abete", "lusso": 0.12},
+ {"tipo": "secchio_a_doghe", "uso": "mungitura", "cerchi": "legno", "manico": "doga_forata", "contenuto": "latte", "posizione": "stalla", "legno": "castagno", "lusso": 0.0},
+ {"tipo": "secchio_a_doghe", "uso": "bucato", "cerchi": "ferro", "manico": "corda", "contenuto": "vuoto", "posizione": "appeso", "legno": "abete", "lusso": 0.25},
+ {"tipo": "secchio_a_doghe", "uso": "acqua_dal_pozzo", "cerchi": "legno", "manico": "ferro_ad_arco", "contenuto": "altro", "posizione": "al_pozzo", "legno": "quercia", "lusso": 0.0},
+ {"tipo": "secchio_a_doghe", "uso": "fuoco", "cerchi": "ferro", "manico": "ferro_ad_arco", "contenuto": "acqua", "posizione": "in_mano", "legno": "quercia", "lusso": 0.4}
+]

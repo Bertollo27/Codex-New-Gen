@@ -1,0 +1,299 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "secchio",
+ "nodo": "O1215 cavo con manico",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Mary Rose: secchi a doghe (canonico)",
+  "iconografia di pozzi e stalle (canonico)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "secchio_a_doghe",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio_di_cuoio",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "per gli incendi e le navi"
+     },
+     {
+      "id": "secchio_di_metallo",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 2,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "mastello_a_due_prese",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mungitoio_con_una_doga_lunga",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "uso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "acqua_dal_pozzo",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mungitura",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bucato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fuoco",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bottega",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto",
+    "campo": [
+     0.25,
+     0.4
+    ],
+    "moda": 0.32,
+    "unita": "m",
+    "fonte": "misurato: secchio di quercia del pozzo di Castell-y-Bere, H 390 mm, Ø 340 mm, manico di ferro (Museum Wales); il resto stima"
+   },
+   {
+    "id": "diametro_su_alto",
+    "campo": [
+     0.85,
+     1.3
+    ],
+    "moda": 0.95,
+    "fonte": "misurato: Castell-y-Bere 0,87; il resto stima"
+   },
+   {
+    "id": "capienza",
+    "campo": [
+     6,
+     20
+    ],
+    "moda": 12,
+    "unita": "l",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cerchi",
+    "principale": false,
+    "valori": [
+     {
+      "id": "legno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ferro",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.3,
+        "primo_rinascimento": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "manico",
+    "principale": false,
+    "valori": [
+     {
+      "id": "corda",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "ferro_ad_arco",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "doga_forata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "contenuto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "vuoto",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "acqua",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "latte",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "altro",
+      "frequenza": 0.05,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "al_pozzo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_terra_in_cucina",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stalla",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appeso",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_mano",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.uso",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cucina",
+   "stalla",
+   "bottega",
+   "all_aperto",
+   "cantina"
+  ],
+  "esclusi": [
+   "sala_di_rappresentanza",
+   "chiesa",
+   "attorno_tavola_pasto"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "doghe_uguali",
+   "parti": [
+    "doghe"
+   ],
+   "regola": "stesso legno; doga lunga solo nel mungitoio",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}
