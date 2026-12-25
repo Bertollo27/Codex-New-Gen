@@ -1,0 +1,147 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "panni_stesi",
+ "nodo": "O221 foglio (flessibile) · composizione all'aperto",
+ "nota": "Struttura minima: un sostegno (corda fra due pali, pertica su forcelle, siepe, staccionata o il prato) e da uno a sette capi di stoffa che ci cadono sopra con la simulazione comune (codice/stoffa.py). Capo principale, sostegno, umido e il resto vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/panni_stesi.json). Misure dei capi e del sostegno in forme/panni_stesi.py (misure d'uso: niente studio sul reale ancora).",
+ "misure": {},
+ "segni": {},
+ "schede": {
+  "ordine": [
+   "capo_principale",
+   "sostegno",
+   "umido",
+   "numero_capi",
+   "luce_del_sostegno",
+   "modo_di_appendere",
+   "fermi_a_terra",
+   "vento",
+   "usura_dei_capi",
+   "dove",
+   "cesta_del_bucato",
+   "fibra",
+   "tinta"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "capo_principale": [
+    "capo_principale.lenzuolo",
+    "capo_principale.camicia",
+    "capo_principale.braghe",
+    "capo_principale.tovaglia_o_telo",
+    "capo_principale.asciugamano_o_pezza",
+    "capo_principale.grembiule",
+    "capo_principale.calze_e_fasce"
+   ],
+   "sostegno": [
+    "sostegno.corda_fra_due_pali",
+    "sostegno.pertica_su_forcelle",
+    "sostegno.siepe",
+    "sostegno.staccionata",
+    "sostegno.prato_a_sbiancare"
+   ],
+   "umido": [
+    "umido.bagnato_appena_steso",
+    "umido.mezzo_asciutto",
+    "umido.asciutto"
+   ],
+   "numero_capi": [
+    "numero_capi.uno_o_due",
+    "numero_capi.tre_o_quattro",
+    "numero_capi.cinque_a_sette"
+   ],
+   "luce_del_sostegno": [
+    "luce_del_sostegno.corta_1_5_2_m",
+    "luce_del_sostegno.media_2_3_m",
+    "luce_del_sostegno.lunga_3_4_m"
+   ],
+   "modo_di_appendere": [
+    "modo_di_appendere.a_cavallo",
+    "modo_di_appendere.annodato_per_un_capo",
+    "modo_di_appendere.aperto_disteso"
+   ],
+   "fermi_a_terra": [
+    "fermi_a_terra.sassi",
+    "fermi_a_terra.picchetti",
+    "fermi_a_terra.niente"
+   ],
+   "vento": [
+    "vento.calmo",
+    "vento.brezza",
+    "vento.vento_forte"
+   ],
+   "usura_dei_capi": [
+    "usura_dei_capi.nuovo",
+    "usura_dei_capi.consumato",
+    "usura_dei_capi.rammendato_con_toppe",
+    "usura_dei_capi.strappato"
+   ],
+   "dove": [
+    "dove.cortile",
+    "dove.orto",
+    "dove.prato_fuori_dal_villaggio",
+    "dove.riva_del_fiume"
+   ],
+   "cesta_del_bucato": [
+    "cesta_del_bucato.cesta_a_terra",
+    "cesta_del_bucato.mastello",
+    "cesta_del_bucato.niente"
+   ],
+   "fibra": [
+    "fibra.lino",
+    "fibra.canapa",
+    "fibra.lana"
+   ],
+   "tinta": [
+    "tinta.naturale_grezzo",
+    "tinta.sbiancato",
+    "tinta.tinto_modesto"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/panni_stesi.json",
+  "scheda": "panni_stesi",
+  "gruppi": {
+   "capo_principale": "forma_base.capo_principale",
+   "sostegno": "forma_base.sostegno",
+   "umido": "forma_base.umido"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "capo_principale",
+    "sostegno"
+   ],
+   [
+    "umido",
+    "vento",
+    "numero_capi"
+   ],
+   [
+    "usura_dei_capi",
+    "fibra",
+    "tinta"
+   ],
+   [
+    "dove",
+    "cesta_del_bucato"
+   ]
+  ],
+  "esclude_con": {
+   "sostegno.prato_a_sbiancare": [
+    "capo_principale=camicia",
+    "capo_principale=braghe",
+    "capo_principale=grembiule",
+    "capo_principale=calze_e_fasce"
+   ],
+   "tinta.tinto_modesto": [
+    "capo_principale=lenzuolo",
+    "capo_principale=tovaglia_o_telo"
+   ]
+  },
+  "nota": "modo di appendere e fermi a terra dipendono dal sostegno: la forma segna «non si applica» quando la scheda chiede altro."
+ }
+}

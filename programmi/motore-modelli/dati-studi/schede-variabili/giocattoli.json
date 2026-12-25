@@ -1,0 +1,312 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "giocattoli",
+ "nodo": "O2 oggetti · giocattoli dei bambini",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread attrezzi e lumi), da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, lusso contadino-artigiano, giochi di strada e di casa",
+ "fonti_generali": [
+  "trottole di legno tornito con la punta di ferro e la frusta di corda; birilli e palla; cerchio spinto col bastone; cavalluccio su bastone; girandole; aliossi (astragali di pecora) e biglie di terracotta (canonico: Bruegel, Giochi di bambini, 1560; miniature dei libri d'ore)",
+  "trottole e birilli trovati negli scavi urbani medievali (Londra, Norimberga, Lubecca): legno di bosso, faggio, acero, tornito (canonico, archeologia)",
+  "biglie di terracotta e di pietra, a volte invetriate, diametro 1,5-2,5 cm (canonico, scavi)",
+  "bambole di stracci e di legno, bambole di terracotta di Norimberga del XIV-XV secolo (canonico)",
+  "giocattoli usati: vernice consumata sugli spigoli, punta della trottola consumata e ammaccata, birilli scheggiati, cerchio con le doghe spaccate, stoffa scolorita e rammendata (caso reale degli oggetti d'uso)"
+ ],
+ "pezzo_motore": "giocattoli",
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.conservazione",
+  "attorno.posizione"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "trottola_con_frusta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bambola_di_stracci",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "birilli_e_palla",
+      "frequenza": 0.17,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavalluccio_su_bastone",
+      "frequenza": 0.13,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.4
+       }
+      }
+     },
+     {
+      "id": "cerchio_e_bastone",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girandola",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aliossi_e_biglie",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "conservazione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "usato",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "consunto",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.4
+       }
+      },
+      "nota": "vernice via sugli spigoli, schegge, stoffa scolorita e rammendata"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "quanti",
+    "valori": [
+     {
+      "id": "un_solo_giocattolo",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "due_giocattoli",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "giochi_sparsi",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "nota": "tre o quattro giocattoli diversi lasciati a terra"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "naturale",
+      "frequenza": 0.45,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      }
+     },
+     {
+      "id": "dipinta_rosso_e_verde",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinta_a_righe",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "faggio",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bosso",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "duro e fine, per trottole e birilli"
+     },
+     {
+      "id": "noce",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "pioppo",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "stoffa",
+    "valori": [
+     {
+      "id": "lana_grezza",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "lino_scolorito",
+      "frequenza": 0.35,
+      "fonte": "stima"
+     },
+     {
+      "id": "stracci_misti",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_terra_in_strada",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_pavimento_di_casa",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     },
+     {
+      "id": "sull_erba",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni_a_terra",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "cerchio_tracciato",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "il cerchio delle biglie e il segno di partenza dei birilli"
+     },
+     {
+      "id": "impronte_di_piedi",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "strada",
+   "cortile",
+   "casa",
+   "aia",
+   "prato"
+  ],
+  "esclusi": [
+   "chiesa",
+   "bottega"
+  ],
+  "per_tipo": {}
+ },
+ "coerenza": [
+  {
+   "id": "segni_solo_su_terra",
+   "parti": [
+    "segni_a_terra",
+    "posizione"
+   ],
+   "regola": "se A allora B: cerchio e impronte solo sulla terra battuta (strada, muro sulla terra), non sul pavimento di assi né sull'erba",
+   "fonte": "stima"
+  },
+  {
+   "id": "legno_e_stoffa",
+   "parti": [
+    "tipo",
+    "legno",
+    "stoffa"
+   ],
+   "regola": "la bambola di stracci non ha legno; trottola, birilli, cerchio e girandola non hanno stoffa (il cavalluccio ha la criniera di lana e la palla può essere di cuoio imbottito)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "lunghi_al_muro",
+   "parti": [
+    "tipo",
+    "posizione"
+   ],
+   "regola": "cavalluccio, cerchio e girandola contro il muro stanno appoggiati ritti; i piccoli stanno a terra al piede del muro",
+   "fonte": "stima"
+  }
+ ],
+ "note_motore": [
+  "giocattoli tutti costruiti in 3D: legno tornito, stoffa modellata con pieghe e legature, terracotta",
+  "danni dal caso reale: vernice consumata sugli spigoli, punta ammaccata, schegge, rammendi"
+ ]
+}

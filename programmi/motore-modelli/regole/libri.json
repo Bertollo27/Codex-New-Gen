@@ -1,0 +1,139 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "libri",
+ "nodo": "O2 oggetti · scritti (libri, rotoli, fogli) · composizione",
+ "nota": "Struttura minima: un appoggio (tavolo, leggio, mensola sul muro) e uno o più scritti: codice in assi e cuoio, libro d'ore, registro in pergamena floscia, rotolo, fogli e lettere. Tipo, conservazione, posizione e il resto vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/libri.json). Misure dei formati in forme/libri.py (canoniche: folio 35-45 cm, quarto 22-30, ottavo 14-20); niente studio sul reale ancora.",
+ "misure": {},
+ "segni": {},
+ "schede": {
+  "ordine": [
+   "tipo",
+   "conservazione",
+   "posizione",
+   "formato",
+   "spessore_del_blocco",
+   "chiusura",
+   "nervi_sul_dorso",
+   "borchie",
+   "segnalibri",
+   "compagni",
+   "cuoio",
+   "tagli",
+   "pagine"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.codice_in_assi_e_cuoio",
+    "tipo.libro_d_ore_piccolo",
+    "tipo.registro_in_pergamena_floscia",
+    "tipo.rotolo_di_pergamena",
+    "tipo.fogli_e_lettere"
+   ],
+   "conservazione": [
+    "conservazione.nuovo",
+    "conservazione.usato",
+    "conservazione.consunto"
+   ],
+   "formato": [
+    "formato.folio",
+    "formato.quarto",
+    "formato.ottavo"
+   ],
+   "spessore_del_blocco": [
+    "spessore_del_blocco.sottile",
+    "spessore_del_blocco.medio",
+    "spessore_del_blocco.grosso"
+   ],
+   "chiusura": [
+    "chiusura.fermagli_a_cinghia",
+    "chiusura.lacci",
+    "chiusura.niente"
+   ],
+   "nervi_sul_dorso": [
+    "nervi_sul_dorso.tre",
+    "nervi_sul_dorso.quattro",
+    "nervi_sul_dorso.cinque"
+   ],
+   "borchie": [
+    "borchie.niente",
+    "borchie.cinque_per_piatto",
+    "borchie.cantonali_di_ottone"
+   ],
+   "segnalibri": [
+    "segnalibri.niente",
+    "segnalibri.nastri",
+    "segnalibri.striscia_di_pergamena"
+   ],
+   "compagni": [
+    "compagni.niente",
+    "compagni.calamaio_e_penna",
+    "compagni.candela",
+    "compagni.occhiali_a_rivetto"
+   ],
+   "posizione": [
+    "posizione.chiuso_sul_tavolo",
+    "posizione.in_pila",
+    "posizione.aperto_sul_leggio",
+    "posizione.ritto_sulla_mensola"
+   ],
+   "cuoio": [
+    "cuoio.bruno",
+    "cuoio.rosso",
+    "cuoio.bianco_allumato",
+    "cuoio.nero"
+   ],
+   "tagli": [
+    "tagli.naturali",
+    "tagli.dipinti_di_rosso",
+    "tagli.dorati"
+   ],
+   "pagine": [
+    "pagine.testo_a_due_colonne_con_rubriche",
+    "pagine.testo_a_piena_pagina",
+    "pagine.iniziali_miniate"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti dalla forma"
+ },
+ "variabili": {
+  "file": "schede-variabili/libri.json",
+  "scheda": "libri",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "conservazione": "forma_base.conservazione",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "tipo",
+    "conservazione",
+    "posizione"
+   ],
+   [
+    "formato",
+    "spessore_del_blocco",
+    "chiusura"
+   ],
+   [
+    "borchie",
+    "cuoio",
+    "tagli"
+   ],
+   [
+    "pagine",
+    "segnalibri",
+    "compagni"
+   ]
+  ],
+  "esclude_con": {
+   "posizione.aperto_sul_leggio": [
+    "tipo=rotolo_di_pergamena",
+    "tipo=fogli_e_lettere"
+   ]
+  },
+  "nota": "chiusura, borchie, nervi, cuoio e tagli valgono per i libri legati: per rotoli e fogli la forma segna «non si applica»; la legatura floscia porta solo lacci."
+ }
+}

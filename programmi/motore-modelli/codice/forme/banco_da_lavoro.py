@@ -731,20 +731,49 @@ ZW1 = (FIN[3] + 0.45) if FIN else ZT + 1.1
 if POS == "sotto_la_tettoia_esterna": ZW1 = 2.5                 # il muro sale fin sopra la trave della tettoia, che ci entra
 PIETRA = POS == "sotto_la_tettoia_esterna" or VEND
 
+# Il muro è quello vero della libreria (muro.faccia, regole E2231-R02/R03): pietre a corsi irregolari con giunti di malta
+# incassati e rilievo vero, non giunti dipinti. Contro il muro intonacato l'intonaco gli sta sopra (muro_facce.intonaca),
+# con le cadute che lasciano vedere il pietrame come nei muri veri di bottega. Dove entrano pioli, travi e davanzali il
+# muro ha il suo rappezzo di malta a filo (la buca del piolo si richiude con la malta). Rilievo e colore stanno in un
+# campo calcolato una volta (passo 6 mm) e letto dal foglio del muro, dalle impronte e dalla bottega buia.
+_CM = {}
+def campo_muro():
+    if _CM: return _CM
+    import muro as MU, muro_facce as MF
+    from scipy.ndimage import gaussian_filter as _gf
+    Lw, Hw = XW1 - XW0 + 0.02, ZW1 + 0.02; du = 0.006
+    gm = np.random.default_rng(int(SEME_P) + 7001)
+    nome_p = "pietra-arenaria-bruna" if PIETRA else str(gm.choice(["pietra-calcare-chiaro", "pietra-calcare-arenaria", "pietra-arenaria-bruna"]))
+    pi = _matd(nome_p)
+    PM = {"concio_h": gm.uniform(0.15, 0.26), "concio_w_su_h": gm.uniform(1.3, 2.0), "giunto_su_h": 0.113, "rilievo_su_h": 0.056, "pietra": pi}
+    U, V, dep, col = MU.faccia(Lw, Hw, int(SEME_P) + 7003, PM, du=du, umido=0.3 if PIETRA else 0.0, corsi="irregolari")
+    buchi = 0.0
+    if not PIETRA:
+        buchi = float(gm.uniform(0.1, 0.38))
+        dep, col = MF.intonaca(U, V, dep, col, int(SEME_P) + 7005, _matd("tinte-contenuti_e_segni")["colori"]["intonaco"], 0.012, buchi=buchi)
+    m = np.zeros(U.shape)
+    for _, x0_, x1_, z0_, z1_ in IMPR_M:
+        m = np.maximum(m, ((U + XW0 > x0_ - 0.025) & (U + XW0 < x1_ + 0.025) & (V > z0_ - 0.025) & (V < z1_ + 0.025)).astype(float))
+    m = np.clip(_gf(m, 0.012 / du) * 1.5, 0, 1)
+    dmax = float(np.percentile(dep, 99.5)); dep = np.minimum(dep, dmax); dep = dep * (1 - m) + dmax * m
+    if PIETRA:
+        malta = lin(np.array(pi["malta"]))[None, None, :] * (0.9 + 0.06 * MU.vrum(U.shape, 5, int(SEME_P) + 7007))[..., None]
+        col = col * (1 - m[..., None]) + malta * m[..., None]
+    _CM.update(du=du, rientro=dmax - dep, col=col, pietra=nome_p, buchi=buchi)
+    return _CM
+
+def campione_muro(X, Z):
+    from scipy.ndimage import map_coordinates
+    C = campo_muro(); q = np.stack([np.clip((np.asarray(X) - XW0) / C["du"], 0, C["col"].shape[0] - 1), np.clip(np.asarray(Z) / C["du"], 0, C["col"].shape[1] - 1)])
+    col = np.stack([map_coordinates(C["col"][..., k], q, order=1) for k in range(3)], -1)
+    return map_coordinates(C["rientro"], q, order=1), col
+
 def colore_muro(P, N, c):
     X, Z = P[:, 0], P[:, 2]
-    if PIETRA:                                     # muro di pietre a corsi irregolari: giunti di malta, pietre di toni diversi
-        rows = np.floor(Z / 0.17 + 0.3 * np.sin(X * 3)); jit = (np.sin(rows * 12.9898) * 43758.5453) % 1
-        xx = X / (0.24 + 0.1 * jit) + rows * 0.5; cell = np.floor(xx); fx = xx - cell; fz = (Z / 0.17 + 0.3 * np.sin(X * 3)) - rows
-        giunto = np.maximum(smooth(0.07, 0.0, np.minimum(fx, 1 - fx)), smooth(0.09, 0.0, np.minimum(fz, 1 - fz)))
-        idx = ((np.sin(cell * 78.233 + rows * 12.9898) * 43758.5453) % 1 * len(ARE)).astype(int) % len(ARE)
-        cp = np.array(ARE)[idx] * (0.85 + 0.2 * ((np.sin(cell * 3.1 + rows * 7.7) * 9999.1) % 1))[:, None]
-        c = cp * (1 - giunto[:, None]) + lin((0.62, 0.6, 0.55))[None, :] * giunto[:, None]
-        c = mescola(c, giunto * smooth(0.4, 0.8, rumore(P, 25, 2, 901)), COL["sporco"], 0.4)
-    else:
-        c = c * (0.92 + 0.08 * smooth(0.2, 0.8, rumore(P, 1.5, 2, 903)))[:, None]
+    _, c = campione_muro(X, Z)
+    if not PIETRA:
         lim = 0.25 + 0.06 * rumore(P * [1, 1, 0.1], 4, 3, 905)                                   # l'umido che sale: orlo ondulato netto
-        c = mescola(c, smooth(lim + 0.02, lim - 0.02, Z), TIN["intonaco_scuro"], 0.55)
+        c = mescola(c, smooth(lim + 0.02, lim - 0.02, Z), TIN["intonaco_scuro"], 0.35)
         c = mescola(c, smooth(0.06, 0.0, np.abs(Z - ZT + 0.02)) * smooth(L / 2 + 0.05, L / 2 - 0.05, np.abs(X)), COL["sporco"], 0.3)   # strisciata del banco
     if FIN:
         x0, x1, z0, z1 = FIN; d = np.maximum(np.maximum(x0 - X, X - x1), np.maximum(z0 - Z, Z - z1))
@@ -752,8 +781,9 @@ def colore_muro(P, N, c):
     return c
 
 def foglio_muro():
-    passo = 0.012 if PIETRA else 0.02; xs = np.arange(XW0, XW1 + 1e-6, passo); zs = np.arange(0.0, ZW1 + 1e-6, passo)   # fitto: i giunti delle pietre restano netti
-    X_, Z_ = np.meshgrid(xs, zs, indexing="ij"); bm = griglia(np.stack([X_, np.full_like(X_, YW), Z_], -1))
+    du = campo_muro()["du"]; xs = np.arange(XW0, XW1 + 1e-6, du); zs = np.arange(0.0, ZW1 + 1e-6, du)
+    X_, Z_ = np.meshgrid(xs, zs, indexing="ij"); rie, _ = campione_muro(X_.ravel(), Z_.ravel())
+    bm = griglia(np.stack([X_, YW + rie.reshape(X_.shape), Z_], -1))      # le pietre sporgono fino a YW, i giunti rientrano
     if FIN:
         bm.faces.ensure_lookup_table(); x0, x1, z0, z1 = FIN
         via = [f for f in bm.faces if (lambda c: x0 < c.x < x1 and z0 < c.z < z1)(f.calc_center_median())]
@@ -762,22 +792,24 @@ def foglio_muro():
         if f.normal[1] > 0: f.normal_flip()
     pezzo("muro", bm, 0.004, 2, smusso=0.0, spigoli=0.0, materia="oggetto", colore=TIN["intonaco"] if not PIETRA else ARE[0], foglio=0.012, extra=colore_muro, posa=mondo)
     unisci("muro", "pavimento")
+    C = campo_muro()
+    difetto("muro", ("muro di " + C["pietra"].replace("pietra-", "").replace("-", " ") + " a corsi irregolari, giunti di malta incassati")
+            if PIETRA else f"intonaco sopra il pietrame, caduto per il {int(C['buchi'] * 100)}% della soglia dove l'umido risale", "muro vero della libreria (muro.faccia)")
 
 def colore_pav(P, N, c):
     X, Y = P[:, 0], P[:, 1]
     c = c * (0.9 + 0.12 * smooth(0.2, 0.8, rumore(P, 1.2, 2, 911)))[:, None]
     # (il pavimento è un foglio a passo di 2 cm: niente rumore sopra ~12 cicli/m, sennò si vedono onde a zig zag)
-    c = mescola(c, smooth(0.3, 0.8, rumore(P, 5, 1, 913)), TER_B[min(2, len(TER_B) - 1)], 0.25)
+    c = mescola(c, smooth(0.0, 0.6, legno.celle(P, 0.22, 913)), TER_B[min(2, len(TER_B) - 1)], 0.25)
     dav = smooth(0.5, 0.0, np.abs(Y - (Y0 - 0.35))) * smooth(L / 2 + 0.3, L / 2 - 0.2, np.abs(X))
     c = mescola(c, dav, TER_B[0] * 0.8, 0.3)                                                             # terra battuta dove si sta in piedi
     if MEST == "falegname" and not VEND:
         c = mescola(c, smooth(0.9, 0.2, np.hypot(X / (L / 2 + 0.3), (Y - Y0 + 0.1) / 0.6)) * 0.8, TIN["truciolo"], 0.4)   # segatura: alone morbido attorno al banco
-    if MEST == "fabbro": c = mescola(c, smooth(0.4, 0.8, rumore(P, 4, 1, 917)) * smooth(1.2, 0.3, np.abs(X)), lin((0.1, 0.09, 0.08)), 0.45)                 # polvere di scaglia nera
-    if ESTERNO: c = mescola(c, smooth(0.6, 0.85, rumore(P, 6, 1, 919)) * smooth(0.5, 1.4, np.abs(Y - YW)), TIN["erba_secca"], 0.45)
+    if MEST == "fabbro": c = mescola(c, smooth(0.1, 0.6, legno.celle(P, 0.25, 917)) * smooth(1.2, 0.3, np.abs(X)), lin((0.1, 0.09, 0.08)), 0.45)                 # polvere di scaglia nera
+    if ESTERNO: c = mescola(c, smooth(0.2, 0.65, legno.celle(P, 0.12, 919)) * smooth(0.5, 1.4, np.abs(Y - YW)), TIN["erba_secca"], 0.45)
     return c
 
-if MURO: foglio_muro()
-YF0 = min(Y0 - 0.9, -1.0); YF1 = YW if MURO else max(Y1 + 0.7, 0.8)
+YF0 = min(Y0 - 0.9, -1.0); YF1 = (YW + 0.035) if MURO else max(Y1 + 0.7, 0.8)      # il pavimento passa sotto il muro (i giunti rientrano)
 if VEND: YF0 = -D - 1.0
 xs_g = np.arange(XW0, XW1 + 1e-6, 0.02); ys_g = np.r_[np.arange(YF0, YF1 - 1e-6, 0.02), YF1]
 X_, Y_ = np.meshgrid(xs_g, ys_g, indexing="ij"); bm = griglia(np.stack([X_, Y_, np.zeros_like(X_)], -1))
@@ -895,6 +927,7 @@ if VEND:
         cen = np.array([(xa_ + xb_) / 2, (YW + yb_) / 2, z1 * 0.5])
         fuori = smooth(-0.1, 0.3, np.sum(N * (P - cen), 1) / (np.linalg.norm(P - cen, axis=1) + 1e-9))
         Q = P.copy(); lato = np.abs(N[:, 0]) > 0.7; Q[lato, 0] = P[lato, 1]                   # sui fianchi la trama corre lungo Y
+        sopra = N[:, 2] > 0.7; Q[sopra, 2] = P[sopra, 1] - YW                            # sul colmo del muro la trama corre lungo Y (niente righe stirate)
         cm = colore_muro(Q, N, np.tile(ARE[0], (len(P), 1)))
         cd = c * (0.7 + 0.3 * smooth(0.3, 0.8, rumore(P, 3, 2, 963)))[:, None]
         return cd * (1 - fuori[:, None]) + cm * fuori[:, None]
@@ -965,6 +998,8 @@ if VEND:
 if ESTERNO: difetto("legno", "legno ingrigito dal tempo all'aperto, piedi infangati", "posizione della scheda: sotto la tettoia esterna")
 if PIEDI_S and not VEND: difetto("gambe", "piedi scuriti dallo sporco e sbrecciati sugli spigoli", R.dati["segni"]["piedi_sporchi"]["motivo"])
 
+# il muro si fa qui, quando tutte le impronte sul muro sono note (il rappezzo di malta le segue)
+if MURO: foglio_muro()
 # impronte sul muro e sul pavimento (fogli fitti che toccano le parti)
 for nome, x0_, x1_, y0_, y1_ in IMPR_P:
     xs_ = np.arange(x0_, x1_ + 1e-6, 0.0034); ys_ = np.arange(y0_, min(y1_, (YW if MURO else 9.0) - 0.001) + 1e-6, 0.0034)
