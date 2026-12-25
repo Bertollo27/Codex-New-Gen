@@ -1,0 +1,168 @@
+{
+ "formato": "regole/1",
+ "pezzo": "edicola_votiva",
+ "nota": "Edicola votiva ai crocicchi e ai bordi dei campi (G4, luoghi sacri). Struttura minima in codice/edicola_votiva.py. Variabili e coerenze dalla scheda ricerca-reale/schede-variabili/edicola_votiva.json; qui misure, segni e tinte.",
+ "misure": {
+  "alto_pietra": {
+   "campo": [
+    2.2,
+    3.6
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili edicola_votiva.json: Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento"
+  },
+  "fusto_lato": {
+   "campo": [
+    0.25,
+    0.42
+   ],
+   "moda": 0.32,
+   "unita": "m",
+   "fonte": "scheda delle variabili edicola_votiva.json: stima (pilastri a tabernacolo)"
+  },
+  "pilone_lato": {
+   "campo": [
+    0.9,
+    1.6
+   ],
+   "moda": 1.2,
+   "unita": "m",
+   "fonte": "scheda delle variabili edicola_votiva.json: stima (piloni votivi piemontesi)"
+  },
+  "pilone_alto": {
+   "campo": [
+    2.4,
+    3.8
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili edicola_votiva.json: stima (piloni votivi piemontesi)"
+  },
+  "cassetta_alta": {
+   "campo": [
+    1.6,
+    2.4
+   ],
+   "moda": 1.9,
+   "unita": "m",
+   "fonte": "scheda delle variabili edicola_votiva.json: stima (cassette votive su palo)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "segni": {
+  "intonaco_caduto": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "motivo": "piloni intonacati: l'intonaco cade a placche dal basso e dagli spigoli, sotto si vede il pietrame"
+  },
+  "affresco_sbiadito": {
+   "cursore": "eta",
+   "probabilita": 0.8,
+   "motivo": "pilone di Bricherasio (ICCD14187474): affreschi delle nicchie laterali consumati"
+  },
+  "croce_mancante": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "motivo": "tabernacoli di pietra: croce spezzata, resta il perno di ferro"
+  },
+  "palo_marcito": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "motivo": "cassette su palo: piede marcito, la cassetta pende"
+  }
+ },
+ "tinte": {
+  "intonaco": [
+   0.86,
+   0.83,
+   0.76
+  ],
+  "intonaco_sporco": [
+   0.62,
+   0.6,
+   0.52
+  ],
+  "azzurro_manto": [
+   0.22,
+   0.33,
+   0.55
+  ],
+  "rosso_veste": [
+   0.6,
+   0.2,
+   0.15
+  ],
+  "oro_aureola": [
+   0.85,
+   0.68,
+   0.3
+  ],
+  "incarnato": [
+   0.85,
+   0.68,
+   0.55
+  ],
+  "fondo_affresco": [
+   0.55,
+   0.62,
+   0.68
+  ],
+  "lichene": [
+   0.78,
+   0.72,
+   0.42
+  ],
+  "muschio": [
+   0.28,
+   0.36,
+   0.14
+  ],
+  "erba_1": [
+   0.36,
+   0.52,
+   0.2
+  ],
+  "erba_secca": [
+   0.62,
+   0.58,
+   0.36
+  ],
+  "prato": [
+   0.3,
+   0.4,
+   0.17
+  ],
+  "terra": [
+   0.36,
+   0.27,
+   0.18
+  ],
+  "fonte": "colori indicativi a occhio (sRGB); azzurro e rosso delle vesti dagli affreschi votivi"
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "edicola_votiva",
+  "tutte": true,
+  "file": "schede-variabili/edicola_votiva.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "dove": "forma_base.dove",
+   "fusto": "struttura.fusto",
+   "nicchia": "struttura.nicchia",
+   "sopra": "struttura.sopra",
+   "dentro": "sopra_addosso.dentro",
+   "offerte": "sopra_addosso.offerte",
+   "attorno": "attorno.attorno",
+   "pietra": "materiali_finitura_decoro.pietra",
+   "legno": "materiali_finitura_decoro.legno"
+  }
+ }
+}

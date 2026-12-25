@@ -1,0 +1,372 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "edicola_votiva",
+ "nodo": "E2231 (luoghi sacri)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione sul reale (thread dei luoghi sacri, 25/12): Bildstöcke di Vienna, pilone di Bricherasio, Bildstock KuLaDig; misure in parte stimate",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "https://www.geschichtewiki.wien.gv.at/Bildstock",
+  "https://sigecweb.beniculturali.it/sigec/item/print/ICCD14187474",
+  "https://www.kuladig.de/Objektansicht/Drucken/KLD-271227"
+ ],
+ "pezzo_motore": "edicola_votiva",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pilastro_di_pietra_a_tabernacolo",
+      "frequenza": 0.35,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento; Bildstock di arenaria rossa (KuLaDig KLD-271227): basamento, fusto con l'iscrizione, tabernacolo con la nicchia dipinta, croce in cima, da un solo blocco",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.5
+       }
+      },
+      "nota": "basamento, fusto quadro o ottagono, tabernacolo con la nicchia, cappello o croce in cima; alto circa 3 m"
+     },
+     {
+      "id": "pilone_in_muratura",
+      "frequenza": 0.35,
+      "fonte": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro",
+      "nota": "pilone quadro intonacato, nicchia ad arco sul fronte, tettuccio a falde di lastre"
+     },
+     {
+      "id": "cassetta_di_legno_su_palo",
+      "frequenza": 0.3,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      },
+      "nota": "cassetta di tavole col tettuccio a capanna su un palo: la più povera, ai bordi dei campi"
+     }
+    ]
+   },
+   {
+    "id": "dove",
+    "valori": [
+     {
+      "id": "crocevia",
+      "frequenza": 0.5,
+      "fonte": "villaggio-mancanti.md"
+     },
+     {
+      "id": "bordo_del_campo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contro_un_muro",
+      "frequenza": 0.2,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento",
+      "nota": "pilastro mezzo infilato nel muro di una casa"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto_pietra",
+    "campo": [
+     2.2,
+     3.6
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento",
+    "nota": "«drei Meter hohen Steinpfeiler»"
+   },
+   {
+    "id": "fusto_lato",
+    "campo": [
+     0.25,
+     0.42
+    ],
+    "moda": 0.32,
+    "unita": "m",
+    "fonte": "stima (pilastri a tabernacolo)"
+   },
+   {
+    "id": "pilone_lato",
+    "campo": [
+     0.9,
+     1.6
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "stima (piloni votivi piemontesi)"
+   },
+   {
+    "id": "pilone_alto",
+    "campo": [
+     2.4,
+     3.8
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "stima (piloni votivi piemontesi)"
+   },
+   {
+    "id": "cassetta_alta",
+    "campo": [
+     1.6,
+     2.4
+    ],
+    "moda": 1.9,
+    "unita": "m",
+    "fonte": "stima (cassette votive su palo)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "fusto",
+    "valori": [
+     {
+      "id": "quadro_smussato",
+      "frequenza": 0.5,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento"
+     },
+     {
+      "id": "ottagono",
+      "frequenza": 0.3,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento"
+     },
+     {
+      "id": "tondo",
+      "frequenza": 0.2,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento"
+     }
+    ]
+   },
+   {
+    "id": "nicchia",
+    "valori": [
+     {
+      "id": "ad_arco",
+      "frequenza": 0.45,
+      "fonte": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro"
+     },
+     {
+      "id": "trilobata",
+      "frequenza": 0.25,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento (gotici)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "quadra",
+      "frequenza": 0.3,
+      "fonte": "Bildstock di arenaria rossa (KuLaDig KLD-271227): basamento, fusto con l'iscrizione, tabernacolo con la nicchia dipinta, croce in cima, da un solo blocco"
+     }
+    ]
+   },
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tettuccio_a_falde",
+      "frequenza": 0.45,
+      "fonte": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro"
+     },
+     {
+      "id": "cappello_di_pietra_con_croce",
+      "frequenza": 0.35,
+      "fonte": "Bildstock di arenaria rossa (KuLaDig KLD-271227): basamento, fusto con l'iscrizione, tabernacolo con la nicchia dipinta, croce in cima, da un solo blocco"
+     },
+     {
+      "id": "croce_di_ferro",
+      "frequenza": 0.2,
+      "fonte": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "dentro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "statuetta",
+      "frequenza": 0.4,
+      "fonte": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro"
+     },
+     {
+      "id": "immagine_dipinta",
+      "frequenza": 0.35,
+      "fonte": "Bildstock di arenaria rossa (KuLaDig KLD-271227): basamento, fusto con l'iscrizione, tabernacolo con la nicchia dipinta, croce in cima, da un solo blocco"
+     },
+     {
+      "id": "croce_col_cristo",
+      "frequenza": 0.25,
+      "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento"
+     }
+    ]
+   },
+   {
+    "id": "offerte",
+    "tipo": "insieme",
+    "nota": "più valori insieme: ognuno esce da solo con la sua frequenza",
+    "valori": [
+     {
+      "id": "fiori",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lume",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ex_voto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rosario_appeso",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "valori": [
+     {
+      "id": "erba_e_sassi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gradino_di_pietra",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "gradino o inginocchiatoio davanti"
+     },
+     {
+      "id": "panca",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cespuglio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "pietra",
+    "valori": [
+     {
+      "id": "arenaria",
+      "frequenza": 0.4,
+      "fonte": "Bildstock di arenaria rossa (KuLaDig KLD-271227): basamento, fusto con l'iscrizione, tabernacolo con la nicchia dipinta, croce in cima, da un solo blocco"
+     },
+     {
+      "id": "calcare_chiaro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino_o_abete",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.sopra",
+  "sopra_addosso.dentro"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "crocevia",
+   "bordo del campo",
+   "contro il muro di una casa",
+   "all'ingresso del villaggio"
+  ],
+  "esclusi": [
+   "dentro la chiesa"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "legno_semplice",
+   "parti": [
+    "tipo",
+    "fusto",
+    "nicchia"
+   ],
+   "regola": "la cassetta di legno ha il palo e la cassetta quadra, niente fusto di pietra né nicchia trilobata",
+   "fonte": "Bildstöcke di Vienna (Wien Geschichte Wiki, voce «Bildstock»): pilastri quadri, ottagoni, a nicchia, cassetta di legno su palo; dal tardo Quattrocento"
+  },
+  {
+   "id": "pilone_tetto",
+   "parti": [
+    "tipo",
+    "sopra"
+   ],
+   "regola": "il pilone in muratura ha il tettuccio a falde o la croce di ferro, non il cappello di pietra",
+   "fonte": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro"
+  }
+ ],
+ "segni_dal_reale": [
+  {
+   "id": "intonaco_caduto",
+   "caso": "piloni intonacati: l'intonaco cade a placche dal basso e dagli spigoli, sotto si vede il pietrame (piloni piemontesi)"
+  },
+  {
+   "id": "affresco_sbiadito",
+   "caso": "pilone della Madonnina di Bricherasio (Catalogo generale dei Beni Culturali, ICCD14187474): pianta quadra, muratura intonacata, nicchia ad arco con la statua, nicchie laterali affrescate, tetto a quattro falde di lastre di Luserna, croce di ferro: affreschi delle nicchie laterali consumati dalla pioggia"
+  },
+  {
+   "id": "croce_mancante",
+   "caso": "tabernacoli di pietra: croce in cima spezzata, resta il perno di ferro nel cappello"
+  },
+  {
+   "id": "palo_marcito",
+   "caso": "cassette di legno: palo marcito al piede, la cassetta pende"
+  }
+ ]
+}

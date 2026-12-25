@@ -1,0 +1,140 @@
+[
+ {
+  "tipo": "pilastro_di_pietra_a_tabernacolo",
+  "dove": "crocevia",
+  "fusto": "quadro_smussato",
+  "nicchia": "ad_arco",
+  "sopra": "cappello_di_pietra_con_croce",
+  "dentro": "statuetta",
+  "offerte": [
+   "fiori",
+   "lume"
+  ],
+  "attorno": "gradino_di_pietra",
+  "pietra": "arenaria",
+  "legno": "quercia",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "pilastro_di_pietra_a_tabernacolo",
+  "dove": "bordo_del_campo",
+  "fusto": "ottagono",
+  "nicchia": "trilobata",
+  "sopra": "tettuccio_a_falde",
+  "dentro": "immagine_dipinta",
+  "offerte": [
+   "ex_voto"
+  ],
+  "attorno": "erba_e_sassi",
+  "pietra": "calcare_chiaro",
+  "legno": "quercia",
+  "stato": "vecchio"
+ },
+ {
+  "tipo": "pilastro_di_pietra_a_tabernacolo",
+  "dove": "contro_un_muro",
+  "fusto": "tondo",
+  "nicchia": "quadra",
+  "sopra": "croce_di_ferro",
+  "dentro": "croce_col_cristo",
+  "offerte": [
+   "rosario_appeso",
+   "fiori"
+  ],
+  "attorno": "panca",
+  "pietra": "granito",
+  "legno": "castagno",
+  "stato": "usato"
+ },
+ {
+  "tipo": "pilastro_di_pietra_a_tabernacolo",
+  "dove": "crocevia",
+  "fusto": "quadro_smussato",
+  "nicchia": "ad_arco",
+  "sopra": "cappello_di_pietra_con_croce",
+  "dentro": "immagine_dipinta",
+  "offerte": [],
+  "attorno": "cespuglio",
+  "pietra": "calcare_chiaro",
+  "legno": "quercia",
+  "stato": "in_rovina"
+ },
+ {
+  "tipo": "pilone_in_muratura",
+  "dove": "crocevia",
+  "nicchia": "ad_arco",
+  "sopra": "tettuccio_a_falde",
+  "dentro": "statuetta",
+  "offerte": [
+   "fiori",
+   "ex_voto"
+  ],
+  "attorno": "gradino_di_pietra",
+  "pietra": "arenaria",
+  "legno": "quercia",
+  "stato": "vecchio"
+ },
+ {
+  "tipo": "pilone_in_muratura",
+  "dove": "contro_un_muro",
+  "nicchia": "quadra",
+  "sopra": "croce_di_ferro",
+  "dentro": "immagine_dipinta",
+  "offerte": [
+   "lume"
+  ],
+  "attorno": "erba_e_sassi",
+  "pietra": "granito",
+  "legno": "quercia",
+  "stato": "usato"
+ },
+ {
+  "tipo": "pilone_in_muratura",
+  "dove": "bordo_del_campo",
+  "nicchia": "trilobata",
+  "sopra": "tettuccio_a_falde",
+  "dentro": "croce_col_cristo",
+  "offerte": [
+   "rosario_appeso"
+  ],
+  "attorno": "cespuglio",
+  "pietra": "calcare_chiaro",
+  "legno": "pino_o_abete",
+  "stato": "in_rovina"
+ },
+ {
+  "tipo": "cassetta_di_legno_su_palo",
+  "dove": "bordo_del_campo",
+  "dentro": "statuetta",
+  "offerte": [
+   "fiori"
+  ],
+  "attorno": "erba_e_sassi",
+  "pietra": "arenaria",
+  "legno": "quercia",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "cassetta_di_legno_su_palo",
+  "dove": "crocevia",
+  "dentro": "croce_col_cristo",
+  "offerte": [
+   "lume",
+   "rosario_appeso"
+  ],
+  "attorno": "panca",
+  "pietra": "granito",
+  "legno": "castagno",
+  "stato": "in_rovina"
+ },
+ {
+  "tipo": "cassetta_di_legno_su_palo",
+  "dove": "contro_un_muro",
+  "dentro": "immagine_dipinta",
+  "offerte": [],
+  "attorno": "gradino_di_pietra",
+  "pietra": "calcare_chiaro",
+  "legno": "pino_o_abete",
+  "stato": "vecchio"
+ }
+]
