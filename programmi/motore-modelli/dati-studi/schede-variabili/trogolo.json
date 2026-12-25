@@ -1,0 +1,386 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "trogolo",
+ "nodo": "E221/O12 (arredo del cortile e del porcile) · trogoli per il pastone e l'acqua di maiali, polli e pecore",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da iconografia (calendari dei mesi, maiale al trogolo), trogoli conservati nei musei all'aperto e casi reali; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, inverno",
+ "fonti_generali": [
+  "trogolo di tronco scavato a terra per i maiali, il più comune nelle corti contadine (calendari dei mesi, musei all'aperto) (canonico)",
+  "trogolo di pietra scavata a scalpello, coi segni dello scalpello dentro e gli spigoli sbrecciati: trogoli conservati in pietra calcarea e granito (canonico)",
+  "trogolo di due assi a V con le testate, a volte con le traverse sopra perché i maiali non ci entrino coi piedi (canonico)",
+  "mezza botte segata per il lungo e trogoletti di assi per i polli col bastone girevole o le stecche sopra (canonico)",
+  "casi reali di trogoli vecchi: tronco fesso tenuto da una graffa di ferro piantata a cavallo della crepa, bordo consumato dai musi e dai denti, riga verde di alghe dove sta l'acqua (stima)"
+ ],
+ "pezzo_motore": "trogolo (codice/annesso.py + annesso_trogolo.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tronco_scavato",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.4,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "pietra_scavata",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi_a_v",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mezza_botte",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "trogoletto_per_polli",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     0.6,
+     2.4
+    ],
+    "moda": 1.4,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "i trogoletti per polli 0,6-1 m"
+   },
+   {
+    "id": "larghezza",
+    "campo": [
+     0.22,
+     0.6
+    ],
+    "moda": 0.4,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza",
+    "campo": [
+     0.15,
+     0.45
+    ],
+    "moda": 0.3,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "traverse_contro_i_piedi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stecche_o_bastone_girevole",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "stecche e bastone soprattutto sul trogoletto dei polli"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "dentro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pastone",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "acqua",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "avanzi_e_bucce",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vuoto_e_sporco",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "crepa_con_graffa",
+      "frequenza": 0.18,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "bordo_consumato",
+      "frequenza": 0.27,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.2,
+        "rudere": 2
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "alghe_verdi",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     },
+     {
+      "id": "fango_e_impronte",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "appoggio",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_terra",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "su_pietre",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "interrato_a_meta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fango",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_e_ciottoli",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio_del_pastone",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sassola_di_legno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "conta per il tronco e le traverse; la pietra non ha finitura di legno"
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.sopra",
+  "sopra_addosso.dentro"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "porcile",
+   "cortile",
+   "pollaio",
+   "stalla",
+   "pascolo"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "piazza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "stecche_sui_polli",
+   "parti": [
+    "tipo",
+    "sopra"
+   ],
+   "regola": "le stecche o il bastone girevole solo sul trogoletto dei polli; le traverse contro i piedi sui trogoli dei maiali",
+   "fonte": "canonico"
+  },
+  {
+   "id": "polli_piccolo",
+   "parti": [
+    "tipo",
+    "lungo",
+    "altezza"
+   ],
+   "regola": "il trogoletto per polli è lungo 0,6-1 m e alto 0,1-0,18 m",
+   "fonte": "canonico"
+  },
+  {
+   "id": "alghe_con_acqua",
+   "parti": [
+    "dentro",
+    "segni"
+   ],
+   "regola": "la riga verde di alghe c'è dove il trogolo tiene l'acqua (acqua o pastone liquido)",
+   "fonte": "stima"
+  }
+ ]
+}

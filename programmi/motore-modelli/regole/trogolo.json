@@ -1,0 +1,32 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "trogolo per il pastone e l'acqua: tronco scavato, pietra scavata, assi a V, mezza botte, trogoletto per polli",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=trogolo), costruttore in codice/annesso_trogolo.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/trogolo.json. Numeri del motore senza studio (pareti della pietra 5,5-8,5 cm, traverse ogni 30-40 cm, stecche dei polli ogni 5,5-7 cm) = misura d'uso da trogoli conservati. Mastelli e tini: secchio.py e botte.py.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "trogolo",
+  "tutte": true,
+  "file": "schede-variabili/trogolo.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "sopra": "struttura.sopra",
+   "dentro": "sopra_addosso.dentro",
+   "segni": "sopra_addosso.segni",
+   "appoggio": "attorno.appoggio",
+   "suolo": "attorno.suolo",
+   "vicino": "attorno.vicino",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}

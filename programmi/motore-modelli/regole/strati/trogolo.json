@@ -1,0 +1,149 @@
+[
+ {
+  "tipo": "tronco_scavato",
+  "sopra": "niente",
+  "dentro": "pastone",
+  "segni": [
+   "crepa_con_graffa",
+   "fango_e_impronte"
+  ],
+  "appoggio": "a_terra",
+  "suolo": "fango",
+  "vicino": "niente",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "tronco_scavato",
+  "sopra": "traverse_contro_i_piedi",
+  "dentro": "acqua",
+  "segni": [
+   "alghe_verdi",
+   "fango_e_impronte"
+  ],
+  "appoggio": "su_pietre",
+  "suolo": "fango",
+  "vicino": "secchio_del_pastone",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "tronco_scavato",
+  "sopra": "niente",
+  "dentro": "avanzi_e_bucce",
+  "segni": [
+   "bordo_consumato"
+  ],
+  "appoggio": "interrato_a_meta",
+  "suolo": "fango",
+  "vicino": "sassola_di_legno",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "pietra_scavata",
+  "sopra": "niente",
+  "dentro": "acqua",
+  "segni": [
+   "crepa_con_graffa",
+   "alghe_verdi",
+   "bordo_consumato"
+  ],
+  "appoggio": "interrato_a_meta",
+  "suolo": "lastre_e_ciottoli",
+  "vicino": "niente",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "pietra_scavata",
+  "sopra": "traverse_contro_i_piedi",
+  "dentro": "vuoto_e_sporco",
+  "segni": [
+   "bordo_consumato",
+   "fango_e_impronte"
+  ],
+  "appoggio": "a_terra",
+  "suolo": "lastre_e_ciottoli",
+  "vicino": "sassola_di_legno",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "assi_a_v",
+  "sopra": "niente",
+  "dentro": "pastone",
+  "segni": [
+   "alghe_verdi"
+  ],
+  "appoggio": "a_terra",
+  "suolo": "terra_battuta",
+  "vicino": "secchio_del_pastone",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "nuovo"
+ },
+ {
+  "tipo": "assi_a_v",
+  "sopra": "traverse_contro_i_piedi",
+  "dentro": "avanzi_e_bucce",
+  "segni": [
+   "crepa_con_graffa",
+   "fango_e_impronte"
+  ],
+  "appoggio": "su_pietre",
+  "suolo": "fango",
+  "vicino": "secchio_del_pastone",
+  "legno": "castagno",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "assi_a_v",
+  "sopra": "niente",
+  "dentro": "vuoto_e_sporco",
+  "segni": [
+   "niente"
+  ],
+  "appoggio": "a_terra",
+  "suolo": "terra_battuta",
+  "vicino": "niente",
+  "legno": "quercia",
+  "finitura": "con_corteccia",
+  "stato": "stagionato"
+ },
+ {
+  "tipo": "mezza_botte",
+  "sopra": "niente",
+  "dentro": "acqua",
+  "segni": [
+   "alghe_verdi",
+   "fango_e_impronte"
+  ],
+  "appoggio": "su_pietre",
+  "suolo": "lastre_e_ciottoli",
+  "vicino": "sassola_di_legno",
+  "legno": "abete",
+  "finitura": "scortecciato",
+  "stato": "logoro"
+ },
+ {
+  "tipo": "trogoletto_per_polli",
+  "sopra": "stecche_o_bastone_girevole",
+  "dentro": "pastone",
+  "segni": [
+   "bordo_consumato"
+  ],
+  "appoggio": "a_terra",
+  "suolo": "terra_battuta",
+  "vicino": "niente",
+  "legno": "quercia",
+  "finitura": "scortecciato",
+  "stato": "stagionato"
+ }
+]

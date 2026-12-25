@@ -1,0 +1,382 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "aratro",
+ "nodo": "O12 (attrezzi da tiro dei campi) · aratro a chiodo, aratro pesante a ruote col versoio, erpice, giogo",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da iconografia (Salterio di Luttrell, Très Riches Heures, calendari dei mesi, arazzo di Bayeux per l'erpice), aratri conservati nei musei all'aperto; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, campagna, autunno",
+ "fonti_generali": [
+  "aratro a chiodo (ard) di legno: bure, ceppo, stegola unica e punta ferrata, senza versoio: graffia il suolo (canonico)",
+  "aratro pesante a ruote: coltro davanti, vomere di ferro, versoio di tavola che rovescia la zolla, due stegole, carrello con due ruote davanti (Salterio di Luttrell, Très Riches Heures) (canonico)",
+  "erpice a telaio di travi con denti di legno o di ferro, a griglia o a triangolo; erpice di rami di spino legati, trascinato (arazzo di Bayeux, calendari) (canonico)",
+  "giogo da collo per due buoi con gli archetti di legno curvato e il timone, giogo da testa legato alle corna (canonico)",
+  "casi reali di attrezzi vecchi: zolle e terra secca attaccate al vomere e al versoio, stegola spezzata legata con la corda, ferro arrugginito, erba cresciuta attorno all'attrezzo lasciato nel campo (stima)"
+ ],
+ "pezzo_motore": "aratro (codice/annesso.py + annesso_aratro.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "aratro_a_chiodo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "aratro_a_ruote_con_versoio",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "erpice_a_telaio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erpice_di_rami",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     1.6,
+     3.2
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "aratro con la bure; erpici 1,2-2 m"
+   },
+   {
+    "id": "largo",
+    "campo": [
+     0.5,
+     1.8
+    ],
+    "moda": 1.0,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "erpici; l'aratro è largo quanto le stegole o il carrello"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "vomere",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ferro_nuovo",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ferro_arrugginito",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "punta_di_legno_indurita",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ],
+    "nota": "per l'erpice vale per i denti: ferro o legno"
+   },
+   {
+    "id": "giogo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "giogo_da_collo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "giogo_da_testa",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "terra_attaccata",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stegola_rotta_legata",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "erba_cresciuta_attorno",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.2,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "denti_mancanti",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nel_solco",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lasciato_a_terra",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appoggiato_al_muro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "arato",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stoppie",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "stanghe e rami dell'erpice di rami e i pezzi tondi"
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.vomere",
+  "attorno.posa"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "campo",
+   "cortile",
+   "sotto la tettoia",
+   "muro del fienile"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "piazza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "stegola_solo_aratri",
+   "parti": [
+    "tipo",
+    "segni"
+   ],
+   "regola": "la stegola rotta solo sugli aratri; i denti mancanti solo sugli erpici a telaio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "terra_nel_campo",
+   "parti": [
+    "posa",
+    "suolo"
+   ],
+   "regola": "nel solco il suolo è arato; appoggiato al muro il suolo è terra battuta o erba del cortile",
+   "fonte": "canonico"
+  },
+  {
+   "id": "versoio_ferro",
+   "parti": [
+    "tipo",
+    "vomere"
+   ],
+   "regola": "l'aratro a ruote col versoio ha il vomere di ferro",
+   "fonte": "canonico"
+  }
+ ]
+}

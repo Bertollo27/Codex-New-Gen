@@ -1,0 +1,31 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "covoni, biche e pagliai: covone in piedi, bica di covoni, covoni coricati in fila, pagliaio conico",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=covone), costruttore in codice/annesso_covone.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/covone.json. Numeri del motore senza studio (90-130 steli di fuori per covone, legaccio a 0,58 dell'altezza, covoni della bica inclinati di 14-20°) = misura d'uso da campi mietuti a mano. Per le scene: annesso.costruisci('covone', …).",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "covone",
+  "tutte": true,
+  "file": "schede-variabili/covone.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "coltura": "struttura.coltura",
+   "cappello": "struttura.cappello",
+   "colore": "sopra_addosso.colore",
+   "segni": "sopra_addosso.segni",
+   "suolo": "attorno.suolo",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}
