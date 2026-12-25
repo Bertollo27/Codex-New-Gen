@@ -12,7 +12,7 @@ import numpy as np
 A_SE = {"muro", "masso", "pavimento", "porta", "finestra", "camino", "scala", "tetto", "campo", "recinzione",
         "pozzo", "ponte", "acqua", "albero", "conifera", "cespuglio",
         "pollaio", "porcile", "granaio", "tettoia", "latrina", "capanno", "piccionaia", "letamaio", "arnia", "mangiatoia", "trogolo", "aratro",
-        "chiesa", "mulino", "fucina", "taverna", "stalla"}            # pezzi con uno script a sé; gli altri passano dalla catena
+        "chiesa", "mulino", "fucina", "taverna", "stalla", "casa"}            # pezzi con uno script a sé; gli altri passano dalla catena
 SENZA_SFOLTIRE = {"muro", "masso", "pavimento", "albero", "conifera", "cespuglio"}   # la maglia la tiene già il generatore (le foglie sfoltite si rompono)
 QUI = os.path.dirname(os.path.abspath(__file__))
 PEZZO, OUT = sys.argv[1], sys.argv[2]; S0 = int(sys.argv[3]) if len(sys.argv) > 3 else 1
@@ -120,14 +120,14 @@ def copertura(REG):
                 else: stato = "manca nel set"
                 valori.append({"id": x["id"], "frequenza": f, "esemplari": dove, "stato": stato})
             diversi = sum(1 for v in valori if v["esemplari"])
-            ok = diversi >= 3 and all(v["stato"] not in ("troppi", "manca nel set") for v in valori)
+            ok = diversi >= min(3, len(valori)) and all(v["stato"] not in ("troppi", "manca nel set") for v in valori)
             out.append({"variabile": chiave, "titolo": nome.replace("_", " "), "valori": valori, "diversi": diversi, "passa": ok})
         return out
     for chiave, campo in conf["campi"].items():
         sez, vid = chiave.split(".", 1); var = next(v for v in sv["sezioni"][sez] if v["id"] == vid)
         fatti = set(conf.get("fatti", {}).get(chiave, [])); valori = []
         for x in var["valori"]:
-            dove = [j["n"] for j in REG if norma(valore(j, campo)) == x["id"]]
+            dove = [j["n"] for j in REG if (lambda v_: x["id"] in [norma(a_) for a_ in v_] if isinstance(v_, list) else norma(v_) == x["id"])(valore(j, campo))]
             f = x.get("frequenza", 0.0)
             if dove: stato = "troppi" if len(dove) > 10 * f + 2 else "coperto"
             elif fatti and x["id"] not in fatti: stato = "non ancora nel motore"
@@ -135,7 +135,7 @@ def copertura(REG):
             else: stato = "manca nel set"
             valori.append({"id": x["id"], "frequenza": f, "esemplari": dove, "stato": stato})
         diversi = sum(1 for v in valori if v["esemplari"])
-        ok = diversi >= 3 and all(v["stato"] not in ("troppi", "manca nel set") for v in valori)
+        ok = diversi >= min(3, len(valori)) and all(v["stato"] not in ("troppi", "manca nel set") for v in valori)
         out.append({"variabile": chiave, "titolo": vid.replace("_", " "), "valori": valori, "diversi": diversi, "passa": ok})
     return out
 

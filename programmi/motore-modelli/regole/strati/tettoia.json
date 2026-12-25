@@ -1,0 +1,149 @@
+[
+ {
+  "tipo": "addossata_alla_casa",
+  "pali": "tondi_con_forcella",
+  "tetto": "paglia",
+  "contenuto": "catasta_di_ciocchi",
+  "segni": [
+   "palo_storto_puntellato"
+  ],
+  "vicino": "ceppo_con_ascia",
+  "suolo": "terra_battuta",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "addossata_alla_casa",
+  "pali": "squadrati_con_saette",
+  "tetto": "assi",
+  "contenuto": "attrezzi_appesi",
+  "segni": [
+   "schegge_e_trucioli_a_terra"
+  ],
+  "vicino": "niente",
+  "suolo": "erba",
+  "legno": "quercia",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "addossata_alla_casa",
+  "pali": "tondi_su_sassi",
+  "tetto": "scandole",
+  "contenuto": "catasta_di_ciocchi",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "vicino": "cavalletto_da_sega",
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "addossata_alla_casa",
+  "pali": "tondi_con_forcella",
+  "tetto": "cortecce_e_frasche",
+  "contenuto": "fascine_in_piedi",
+  "segni": [
+   "niente"
+  ],
+  "vicino": "niente",
+  "suolo": "paglia_sparsa",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "libera_su_pali",
+  "forma_del_tetto": "due_falde",
+  "pali": "squadrati_con_saette",
+  "tetto": "paglia",
+  "contenuto": "tronchi_da_spaccare",
+  "segni": [
+   "schegge_e_trucioli_a_terra",
+   "muschio_sul_tetto"
+  ],
+  "vicino": "ceppo_con_ascia",
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "libera_su_pali",
+  "forma_del_tetto": "una_falda",
+  "pali": "tondi_con_forcella",
+  "tetto": "zolle",
+  "contenuto": "catasta_di_ciocchi",
+  "segni": [
+   "rattoppo"
+  ],
+  "vicino": "niente",
+  "suolo": "erba",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "libera_su_pali",
+  "forma_del_tetto": "due_falde",
+  "pali": "tondi_su_sassi",
+  "tetto": "cortecce_e_frasche",
+  "contenuto": "vuota",
+  "segni": [
+   "palo_storto_puntellato"
+  ],
+  "vicino": "cavalletto_da_sega",
+  "suolo": "erba",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "legnaia_chiusa_su_tre_lati",
+  "pali": "squadrati_con_saette",
+  "tetto": "assi",
+  "pareti": "assi",
+  "contenuto": "catasta_di_ciocchi",
+  "segni": [
+   "schegge_e_trucioli_a_terra"
+  ],
+  "vicino": "ceppo_con_ascia",
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "legnaia_chiusa_su_tre_lati",
+  "pali": "tondi_con_forcella",
+  "tetto": "paglia",
+  "pareti": "graticcio",
+  "contenuto": "fascine_in_piedi",
+  "segni": [
+   "rattoppo"
+  ],
+  "vicino": "ceppo_con_ascia",
+  "suolo": "paglia_sparsa",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "carraia_aperta",
+  "forma_del_tetto": "due_falde",
+  "pali": "squadrati_con_saette",
+  "tetto": "paglia",
+  "contenuto": "catasta_di_ciocchi",
+  "segni": [
+   "niente"
+  ],
+  "vicino": "niente",
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ }
+]

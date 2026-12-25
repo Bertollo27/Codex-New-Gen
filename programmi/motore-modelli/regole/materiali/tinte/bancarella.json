@@ -1,0 +1,20 @@
+{
+ "colori": {
+  "carne_cruda": [0.55, 0.16, 0.14],
+  "carne_scura": [0.36, 0.09, 0.08],
+  "grasso": [0.88, 0.82, 0.70],
+  "sangue_secco": [0.24, 0.05, 0.04],
+  "porro_bianco": [0.86, 0.86, 0.74],
+  "porro_verde": [0.24, 0.40, 0.22],
+  "rapa_viola": [0.52, 0.27, 0.45],
+  "foglia_larga": [0.22, 0.38, 0.16],
+  "stoffa_verde": [0.20, 0.36, 0.24],
+  "stoffa_gialla": [0.78, 0.62, 0.26],
+  "stoffa_bruna": [0.40, 0.27, 0.18],
+  "formaggio_fresco": [0.93, 0.91, 0.84],
+  "pesce_ventre": [0.82, 0.83, 0.80],
+  "interno_buio": [0.05, 0.04, 0.035],
+  "trave_scura": [0.26, 0.18, 0.12]
+ },
+ "fonte": "canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02)"
+}

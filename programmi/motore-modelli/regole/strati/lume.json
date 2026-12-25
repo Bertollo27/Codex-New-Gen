@@ -1,0 +1,12 @@
+[
+ {"tipo": "lucerna_a_olio_aperta", "materia": "terracotta", "posizione": "sul_tavolo", "luce": "spenta", "punte": "una", "fuliggine": "nessuna", "lusso": 0.12},
+ {"tipo": "lampada_a_grasso_di_pietra", "posizione": "nella_nicchia", "luce": "accesa", "punte": "due_tre", "fuliggine": "macchia_sul_muro", "lusso": 0.0},
+ {"tipo": "candela_di_sego_su_bugia", "materia": "ottone_bronzo", "posizione": "sul_tavolo", "luce": "accesa", "appiglio": "manico_ad_anello", "cera": "colature", "lusso": 0.4},
+ {"tipo": "candeliere", "materia": "argento", "posizione": "sul_tavolo", "luce": "accesa", "punte": "molte", "appiglio": "piede", "cera": "colature", "lusso": 0.7},
+ {"tipo": "lanterna_di_corno", "materia": "ferro", "posizione": "appeso", "luce": "accesa", "appiglio": "manico_ad_anello", "lusso": 0.25},
+ {"tipo": "portatorcia_a_muro", "materia": "ferro", "posizione": "al_muro", "luce": "accesa", "fuliggine": "macchia_sul_muro", "lusso": 0.25},
+ {"tipo": "lampada_appesa_a_catena", "materia": "ottone_bronzo", "posizione": "appeso", "luce": "spenta", "punte": "due_tre", "lusso": 0.4},
+ {"tipo": "lampadario_a_corona", "materia": "legno", "posizione": "appeso", "luce": "spenta", "punte": "molte", "cera": "colature", "lusso": 0.55},
+ {"tipo": "braciere_di_resinosa", "materia": "ferro", "posizione": "a_terra", "luce": "accesa", "appiglio": "piede", "lusso": 0.12},
+ {"tipo": "torcia_in_mano", "materia": "legno", "posizione": "al_muro", "luce": "spenta", "lusso": 0.12}
+]

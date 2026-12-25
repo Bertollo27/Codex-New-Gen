@@ -1,0 +1,534 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "lume",
+ "nodo": "O12222 pezzo singolo e O1215 cavo con manico",
+ "nota": "Struttura minima del lume: qualcosa che brucia (stoppino in olio o grasso, candela, torcia, schegge di resinosa) e qualcosa che lo regge (piede, manico, gancio, catena, staffa). Tipo, luce, punte, appiglio, cera, fuliggine, posizione e materiale vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/lume.json).",
+ "misure": {
+  "alto_lucerna": {
+   "campo": [
+    0.032,
+    0.053
+   ],
+   "moda": 0.045,
+   "unita": "m",
+   "fonte": "misurato: Met fino al 1650, 23 lucerne di ceramica, alte 3,2-5,3 cm"
+  },
+  "lungo_lucerna": {
+   "campo": [
+    0.07,
+    0.11
+   ],
+   "moda": 0.085,
+   "unita": "m",
+   "fonte": "misurato: le stesse 23 lucerne, lunghe 7-10 cm"
+  },
+  "largo_grasso": {
+   "campo": [
+    0.11,
+    0.24
+   ],
+   "moda": 0.15,
+   "unita": "m",
+   "fonte": "scritto: lampade di pietra a coppa (cresset stones) dei monasteri e delle case, blocchi da 10-25 cm; coppe da 5-8 cm"
+  },
+  "coppa_grasso": {
+   "campo": [
+    0.045,
+    0.08
+   ],
+   "moda": 0.06,
+   "unita": "m",
+   "fonte": "scritto: coppe delle lampade di pietra, 5-8 cm"
+  },
+  "piatto_bugia": {
+   "campo": [
+    0.1,
+    0.17
+   ],
+   "moda": 0.13,
+   "unita": "m",
+   "fonte": "canonico: bugie (portacandele a piattello col manico ad anello), piattello 10-17 cm"
+  },
+  "alto_candeliere": {
+   "campo": [
+    0.16,
+    0.53
+   ],
+   "moda": 0.33,
+   "unita": "m",
+   "fonte": "misurato: Met fino al 1650, 46 candelieri d'ottone, 16-53 cm, moda 33"
+  },
+  "alto_candeliere_da_terra": {
+   "campo": [
+    0.95,
+    1.65
+   ],
+   "moda": 1.25,
+   "unita": "m",
+   "fonte": "misurato: Met, 23 candelieri di ferro; i più alti (fino a 1,65 m) sono da terra, a tre piedi con punta"
+  },
+  "alto_lanterna": {
+   "campo": [
+    0.2,
+    0.4
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "canonico (scheda: stima): lanterne di corno a cilindro con tetto a cono"
+  },
+  "largo_lanterna_su_alto": {
+   "campo": [
+    0.42,
+    0.6
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "stima dalle lanterne di corno conservate e dipinte"
+  },
+  "lungo_torcia": {
+   "campo": [
+    0.45,
+    0.75
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "canonico: torce a mano di legno con la testa fasciata di stoppa e pece"
+  },
+  "testa_torcia": {
+   "campo": [
+    0.1,
+    0.18
+   ],
+   "moda": 0.14,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "anello_portatorcia": {
+   "campo": [
+    0.05,
+    0.08
+   ],
+   "moda": 0.065,
+   "unita": "m",
+   "fonte": "canonico: anelli dei portatorcia di ferro battuto, 5-8 cm"
+  },
+  "sporgenza_portatorcia": {
+   "campo": [
+    0.12,
+    0.26
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "ciotola_appesa": {
+   "campo": [
+    0.09,
+    0.16
+   ],
+   "moda": 0.12,
+   "unita": "m",
+   "fonte": "canonico: lampade a ciotola appese a tre catene (chiese, sale)"
+  },
+  "catena_appesa": {
+   "campo": [
+    0.35,
+    0.8
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "stima"
+  },
+  "diametro_corona": {
+   "campo": [
+    0.55,
+    1.2
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "misurato (scheda): lampadari a corona; i grandi delle chiese restano fuori (oltre 2 m)"
+  },
+  "catena_corona": {
+   "campo": [
+    0.45,
+    0.85
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "stima"
+  },
+  "cesto_resinosa": {
+   "campo": [
+    0.16,
+    0.3
+   ],
+   "moda": 0.22,
+   "unita": "m",
+   "fonte": "canonico: cestelli di ferro per le schegge di resinosa (pine knots), su punta o su asta"
+  },
+  "alto_asta_resinosa": {
+   "campo": [
+    0.9,
+    1.4
+   ],
+   "moda": 1.15,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "candela_diametro": {
+   "campo": [
+    0.016,
+    0.028
+   ],
+   "moda": 0.021,
+   "unita": "m",
+   "fonte": "canonico: candele di sego a immersione 1,6-2,8 cm"
+  },
+  "candela_alta": {
+   "campo": [
+    0.06,
+    0.24
+   ],
+   "moda": 0.14,
+   "unita": "m",
+   "fonte": "canonico: candele nuove fino a 25 cm, consumate a mozzicone"
+  },
+  "fiamma_candela": {
+   "campo": [
+    0.022,
+    0.04
+   ],
+   "moda": 0.03,
+   "unita": "m",
+   "fonte": "canonico: la fiamma del sego è più alta e fumosa di quella della cera"
+  },
+  "spessore_ferro": {
+   "campo": [
+    0.003,
+    0.006
+   ],
+   "moda": 0.004,
+   "unita": "m",
+   "fonte": "canonico: bandella e tondino del fabbro"
+  },
+  "zona_appeso": {
+   "campo": [
+    1.0,
+    1.3
+   ],
+   "moda": 1.15,
+   "unita": "m",
+   "fonte": "stima: altezza del fondo di un lume appeso in una stanza bassa"
+  },
+  "zona_muro": {
+   "campo": [
+    1.2,
+    1.5
+   ],
+   "moda": 1.35,
+   "unita": "m",
+   "fonte": "stima: un lume al muro sta poco sopra la testa di chi passa"
+  }
+ },
+ "struttura": {
+  "lati_lanterna": {
+   "opzioni": [
+    0,
+    4,
+    6
+   ],
+   "pesi": [
+    0.55,
+    0.25,
+    0.2
+   ],
+   "fonte": "canonico: 0 = cilindro di corno, 4 o 6 facce piane"
+  },
+  "candela_usata": {
+   "opzioni": [
+    "nuova",
+    "a_metà",
+    "mozzicone"
+   ],
+   "pesi": [
+    0.25,
+    0.45,
+    0.3
+   ],
+   "fonte": "stima"
+  },
+  "becchi_lucerna": {
+   "opzioni": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.8,
+    0.2
+   ],
+   "fonte": "scritto: lucerne a uno o due becchi"
+  }
+ },
+ "segni": {
+  "ammaccature": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    3
+   ],
+   "motivo": "il metallo sottile si ammacca cadendo o urtando il muro"
+  },
+  "corno_rotto": {
+   "cursore": "usura",
+   "probabilita": 0.3,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "le lastre di corno si spaccano e si sfaldano a strati: resta un pezzo nella scanalatura, il resto manca"
+  },
+  "becco_annerito": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "il fumo dello stoppino annerisce il becco e l'orlo vicino"
+  },
+  "orlo_sbeccato": {
+   "cursore": "usura",
+   "probabilita": 0.35,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "la terracotta si sbecca sull'orlo e sul becco (cadute)"
+  },
+  "ruggine": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il ferro arrugginisce al fumo umido e nelle giunture"
+  },
+  "verderame": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "l'ottone non lucidato prende verde nei cavi e scurisce"
+  },
+  "colature_olio": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "l'olio trabocca dal becco e cola sotto"
+  },
+  "candela_storta": {
+   "cursore": "usura",
+   "probabilita": 0.25,
+   "intensita": [
+    0.03,
+    0.1
+   ],
+   "motivo": "il sego scalda e la candela si piega da un lato"
+  },
+  "stoppa_sfilacciata": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "la stoppa della torcia si sfilaccia e brucia a lembi"
+  },
+  "crepa_intonaco": {
+   "cursore": "eta",
+   "probabilita": 0.4,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "l'intonaco attorno al ferro piantato nel muro si crepa e si stacca"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "tipo",
+   "luce",
+   "posizione",
+   "punte",
+   "appiglio",
+   "cera",
+   "fuliggine",
+   "materia"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.lucerna_a_olio_aperta",
+    "tipo.lampada_a_grasso_di_pietra",
+    "tipo.candela_di_sego_su_bugia",
+    "tipo.candeliere",
+    "tipo.lanterna_di_corno",
+    "tipo.portatorcia_a_muro",
+    "tipo.lampada_appesa_a_catena",
+    "tipo.lampadario_a_corona",
+    "tipo.braciere_di_resinosa",
+    "tipo.torcia_in_mano"
+   ],
+   "luce": [
+    "luce.spenta",
+    "luce.accesa"
+   ],
+   "punte": [
+    "punte.una",
+    "punte.due_tre",
+    "punte.molte"
+   ],
+   "appiglio": [
+    "appiglio.piede",
+    "appiglio.manico_ad_anello",
+    "appiglio.gancio",
+    "appiglio.punta_da_muro"
+   ],
+   "cera": [
+    "cera.nessuna",
+    "cera.colature"
+   ],
+   "fuliggine": [
+    "fuliggine.nessuna",
+    "fuliggine.macchia_sul_muro"
+   ],
+   "posizione": [
+    "posizione.sul_tavolo",
+    "posizione.nella_nicchia",
+    "posizione.appeso",
+    "posizione.al_muro",
+    "posizione.a_terra"
+   ],
+   "materia": [
+    "materia.terracotta",
+    "materia.ferro",
+    "materia.ottone_bronzo",
+    "materia.argento",
+    "materia.legno"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti; dove un valore non ha senso per il tipo (punte sulla torcia, materia della lampada di pietra) la forma lo segna «non si applica» con il motivo"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/lume.json",
+  "scheda": "lume",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "luce": "forma_base.luce",
+   "posizione": "attorno.posizione",
+   "materia": "materiali_finitura_decoro.materiale"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "tipo",
+    "luce"
+   ],
+   [
+    "punte",
+    "appiglio",
+    "materia"
+   ],
+   [
+    "cera",
+    "fuliggine"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "posizione.appeso": [
+    "tipo=lucerna_a_olio_aperta",
+    "tipo=lampada_a_grasso_di_pietra",
+    "tipo=candela_di_sego_su_bugia",
+    "tipo=candeliere",
+    "tipo=portatorcia_a_muro",
+    "tipo=braciere_di_resinosa",
+    "tipo=torcia_in_mano"
+   ],
+   "posizione.sul_tavolo": [
+    "tipo=portatorcia_a_muro",
+    "tipo=lampada_appesa_a_catena",
+    "tipo=lampadario_a_corona",
+    "tipo=braciere_di_resinosa"
+   ],
+   "posizione.nella_nicchia": [
+    "tipo=portatorcia_a_muro",
+    "tipo=lampada_appesa_a_catena",
+    "tipo=lampadario_a_corona",
+    "tipo=braciere_di_resinosa",
+    "tipo=torcia_in_mano"
+   ],
+   "posizione.al_muro": [
+    "tipo=lampada_a_grasso_di_pietra",
+    "tipo=lampada_appesa_a_catena",
+    "tipo=lampadario_a_corona",
+    "tipo=candela_di_sego_su_bugia"
+   ],
+   "posizione.a_terra": [
+    "tipo=lucerna_a_olio_aperta",
+    "tipo=lampada_a_grasso_di_pietra",
+    "tipo=candela_di_sego_su_bugia",
+    "tipo=lampada_appesa_a_catena",
+    "tipo=lampadario_a_corona",
+    "tipo=portatorcia_a_muro"
+   ],
+   "materia.terracotta": [
+    "tipo=candeliere",
+    "tipo=lanterna_di_corno",
+    "tipo=portatorcia_a_muro",
+    "tipo=lampadario_a_corona",
+    "tipo=braciere_di_resinosa",
+    "tipo=torcia_in_mano",
+    "tipo=lampada_a_grasso_di_pietra"
+   ],
+   "materia.argento": [
+    "tipo=lampada_a_grasso_di_pietra",
+    "tipo=portatorcia_a_muro",
+    "tipo=braciere_di_resinosa",
+    "tipo=torcia_in_mano",
+    "tipo=lanterna_di_corno"
+   ],
+   "materia.legno": [
+    "tipo=lucerna_a_olio_aperta",
+    "tipo=lampada_a_grasso_di_pietra",
+    "tipo=portatorcia_a_muro",
+    "tipo=lampada_appesa_a_catena",
+    "tipo=braciere_di_resinosa"
+   ],
+   "cera.colature": [
+    "tipo=lucerna_a_olio_aperta",
+    "tipo=lampada_a_grasso_di_pietra",
+    "tipo=lampada_appesa_a_catena",
+    "tipo=braciere_di_resinosa",
+    "tipo=torcia_in_mano",
+    "tipo=portatorcia_a_muro"
+   ],
+   "fuliggine.macchia_sul_muro": [
+    "posizione=sul_tavolo",
+    "posizione=a_terra"
+   ]
+  }
+ }
+}

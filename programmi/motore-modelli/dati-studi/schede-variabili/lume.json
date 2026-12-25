@@ -1,0 +1,454 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "lume",
+ "nodo": "O12222 pezzo singolo e O1215 cavo con manico",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Met: candelieri e lampade (misurato, O12222-pezzi-singoli/tipi)",
+  "Tacuinum Sanitatis e interni fiamminghi (canonico)",
+  "lanterne di corno e lucerne di terracotta dagli scavi (scritto)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "lucerna_a_olio_aperta",
+      "frequenza": 0.2,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3,
+        "nordica": 0.3
+       }
+      }
+     },
+     {
+      "id": "lampada_a_grasso_di_pietra",
+      "frequenza": 0.08,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "re": 0.33
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "candela_di_sego_su_bugia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "candeliere",
+      "frequenza": 0.15,
+      "fonte": "misurato"
+     },
+     {
+      "id": "lanterna_di_corno",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "portatorcia_a_muro",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "castello": 4,
+        "chiesa": 2
+       }
+      }
+     },
+     {
+      "id": "lampada_appesa_a_catena",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 6
+       }
+      }
+     },
+     {
+      "id": "lampadario_a_corona",
+      "frequenza": 0.02,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 8,
+        "re": 10,
+        "misero": 0.1
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero"
+       ]
+      },
+      "esclude_con": {
+       "V-MES": {
+        "chiesa": 4
+       }
+      }
+     },
+     {
+      "id": "braciere_di_resinosa",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "torcia_in_mano",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "luce",
+    "principale": true,
+    "valori": [
+     {
+      "id": "spenta",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     },
+     {
+      "id": "accesa",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "alto",
+    "unita": "m",
+    "fonte": "misurato: Met fino al 1650, 46 candelieri d'ottone, 23 di ferro, 23 lucerne di ceramica; lanterna di corno stima",
+    "per_valore": {
+     "candeliere": {
+      "campo": [
+       0.16,
+       0.53
+      ],
+      "moda": 0.33,
+      "nota": "ottone, 46 pezzi"
+     },
+     "lanterna_di_corno": {
+      "campo": [
+       0.2,
+       0.4
+      ],
+      "moda": 0.3
+     },
+     "lucerna_a_olio_aperta": {
+      "campo": [
+       0.032,
+       0.053
+      ],
+      "moda": 0.045,
+      "nota": "23 lucerne di ceramica, lunghe 7-10 cm"
+     },
+     "candeliere_di_ferro": {
+      "campo": [
+       0.18,
+       1.65
+      ],
+      "moda": 0.62,
+      "nota": "23 pezzi; i più alti sono candelieri da terra"
+     }
+    }
+   }
+  ],
+  "struttura": [
+   {
+    "id": "punte",
+    "principale": false,
+    "valori": [
+     {
+      "id": "una",
+      "frequenza": 0.75,
+      "fonte": "misurato"
+     },
+     {
+      "id": "due_tre",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "molte",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 5,
+        "misero": 0.2,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "appiglio",
+    "principale": false,
+    "valori": [
+     {
+      "id": "piede",
+      "frequenza": 0.5,
+      "fonte": "misurato"
+     },
+     {
+      "id": "manico_ad_anello",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gancio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "punta_da_muro",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "cera",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     },
+     {
+      "id": "colature",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "fuliggine",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "macchia_sul_muro",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sul_tavolo",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nella_nicchia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appeso",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "al_muro",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_terra",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materiale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "terracotta",
+      "frequenza": 0.25,
+      "fonte": "scritto"
+     },
+     {
+      "id": "ferro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ottone_bronzo",
+      "frequenza": 0.25,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "argento",
+      "frequenza": 0.05,
+      "fonte": "misurato",
+      "sposta": {
+       "V-LUS": {
+        "nobile": 8,
+        "principe": 10,
+        "misero": 0.1,
+        "re": 10
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "legno",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.luce",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno_tavola_pasto",
+   "cucina",
+   "camera",
+   "bottega",
+   "chiesa",
+   "sala_di_rappresentanza",
+   "cantina",
+   "stalla",
+   "scrittoio",
+   "all_aperto"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "lampadario_a_corona": {
+    "ammessi": [
+     "sala_di_rappresentanza",
+     "chiesa"
+    ]
+   },
+   "portatorcia_a_muro": {
+    "esclusi": [
+     "cantina"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "punte_uguali",
+   "parti": [
+    "punte",
+    "bracci"
+   ],
+   "regola": "stessa forma, simmetriche",
+   "fonte": "misurato"
+  },
+  {
+   "id": "luce_e_combustibile",
+   "parti": [
+    "tipo",
+    "fuliggine"
+   ],
+   "regola": "se A allora B: fuliggine più marcata con sego e grasso che con cera",
+   "fonte": "scritto"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

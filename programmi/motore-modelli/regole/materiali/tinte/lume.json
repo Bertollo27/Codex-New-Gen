@@ -1,0 +1,21 @@
+{
+ "colori": {
+  "sego": [0.86, 0.82, 0.66],
+  "sego_vecchio": [0.74, 0.68, 0.5],
+  "cera_api": [0.84, 0.66, 0.34],
+  "stoppino": [0.12, 0.1, 0.08],
+  "stoppino_nuovo": [0.82, 0.78, 0.66],
+  "fiamma_base": [0.35, 0.45, 0.95],
+  "fiamma_corpo": [1.0, 0.86, 0.5],
+  "fiamma_punta": [1.0, 0.5, 0.12],
+  "olio_lume": [0.5, 0.4, 0.12],
+  "corno_lastra": [0.8, 0.62, 0.34],
+  "corno_scuro": [0.5, 0.34, 0.16],
+  "pece_torcia": [0.07, 0.06, 0.05],
+  "stoppa": [0.62, 0.52, 0.36],
+  "carbonizzato": [0.05, 0.045, 0.04],
+  "resinosa": [0.62, 0.38, 0.18],
+  "resina_lucida": [0.78, 0.52, 0.16]
+ },
+ "fonte": "lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare"
+}

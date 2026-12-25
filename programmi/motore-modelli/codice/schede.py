@@ -114,7 +114,10 @@ def schede_da_variabili(pezzo, gruppo):
     for x in voce.get("valori", []):
         out.append({"formato": "scheda/1", "id": f"{gruppo}.{x['id']}", "gruppo": gruppo, "titolo": x["id"].replace("_", " "),
                     "peso": float(x.get("frequenza", 0)), "sposta": x.get("sposta", {}),
-                    "esclude_con": x.get("esclude_con", []) + (conf.get("esclude_con") or {}).get(f"{gruppo}.{x['id']}", []),
+                    # solo le esclusioni strutturali a lista; un «esclude_con» a dizionario sulle scale (es. {"V-MES": {"chiesa": 4}})
+                    # è un peso di scala dello studio: resta in «esclude_scale», letto ma non applicato come esclusione
+                    "esclude_con": (x["esclude_con"] if isinstance(x.get("esclude_con"), list) else []) + (conf.get("esclude_con") or {}).get(f"{gruppo}.{x['id']}", []),
+                    "esclude_scale": x["esclude_con"] if isinstance(x.get("esclude_con"), dict) else {},
                     "fonte": x.get("fonte"), "nota": x.get("nota"), "si_applica": [pezzo], "da_variabili": conf["file"],
                     "caso_medio": _json(pf).get("caso_medio", ""),
                     "insieme": str(voce.get("tipo") or "").startswith("insieme") or gruppo in conf.get("insieme", [])})

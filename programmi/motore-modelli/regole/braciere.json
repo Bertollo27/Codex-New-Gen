@@ -1,0 +1,282 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "braciere",
+ "nodo": "O12222 pezzo singolo",
+ "nota": "Struttura minima del braciere: un letto di fuoco (carbone, braci, ceppi, cenere) e ciò che lo contiene (vasca di ferro, terracotta o bronzo, scaldino, cerchio di pietre a terra). Tipo, acceso, piedi, prese, sopra, posizione, vicini e decoro vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/braciere.json). Riferimenti: brazier in ferro battuto, Spagna XIII-XIV sec. (proantic 1575924), bracieri del V&A (O92547, O90175); riparazioni a grappe sulle ceramiche (Florida Museum, ceramiclab «mending pottery»).",
+ "misure": {
+  "diametro_vasca": {
+   "campo": [
+    0.3,
+    0.8
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili: diametro 0,3-0,8 m (stima)"
+  },
+  "alto_braciere": {
+   "campo": [
+    0.15,
+    0.7
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili: alto 0,15-0,7 m (stima)"
+  },
+  "diametro_scaldino": {
+   "campo": [
+    0.16,
+    0.26
+   ],
+   "moda": 0.2,
+   "unita": "m",
+   "fonte": "canonico: scaldini da mano e da letto 15-25 cm"
+  },
+  "diametro_focolare": {
+   "campo": [
+    0.7,
+    1.2
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "canonico: focolari aperti al centro della casa, 0,7-1,2 m fra le pietre"
+  },
+  "pietra_focolare": {
+   "campo": [
+    0.12,
+    0.24
+   ],
+   "moda": 0.17,
+   "unita": "m",
+   "fonte": "canonico: pietre di campo o di fiume a cerchio"
+  },
+  "lamiera": {
+   "campo": [
+    0.0025,
+    0.004
+   ],
+   "moda": 0.003,
+   "unita": "m",
+   "fonte": "scritto: vasche battute a mano da lamiera di 2,5-4 mm"
+  },
+  "parete_terracotta": {
+   "campo": [
+    0.009,
+    0.016
+   ],
+   "moda": 0.012,
+   "unita": "m",
+   "fonte": "canonico: bracieri di terracotta a pareti spesse 1-1,5 cm"
+  },
+  "ceppo_lungo": {
+   "campo": [
+    0.25,
+    0.45
+   ],
+   "moda": 0.34,
+   "unita": "m",
+   "fonte": "canonico: legna da focolare spaccata"
+  },
+  "ceppo_diametro": {
+   "campo": [
+    0.05,
+    0.11
+   ],
+   "moda": 0.075,
+   "unita": "m",
+   "fonte": "canonico"
+  }
+ },
+ "struttura": {
+  "cerchio_rinforzo": {
+   "opzioni": [
+    true,
+    false
+   ],
+   "pesi": [
+    0.6,
+    0.4
+   ],
+   "fonte": "canonico: anello che lega le gambe a metà altezza"
+  },
+  "pietre_cerchio": {
+   "opzioni": [
+    9,
+    11,
+    13,
+    15
+   ],
+   "pesi": [
+    0.2,
+    0.3,
+    0.3,
+    0.2
+   ],
+   "fonte": "stima"
+  }
+ },
+ "segni": {
+  "ruggine": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il ferro scaldato e raffreddato arrugginisce dove la scaglia si stacca"
+  },
+  "ammaccature": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    3
+   ],
+   "motivo": "la vasca battuta si ammacca sull'orlo a forza di spostarla"
+  },
+  "sbeccature": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "la terracotta si sbecca sull'orlo: scheggia a conchiglia che mostra l'impasto più chiaro"
+  },
+  "crepa_graffata": {
+   "cursore": "usura",
+   "probabilita": 0.3,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "crepa da calore riparata con grappe di ferro in fori ai due lati (riparazioni a grappe, Florida Museum)"
+  },
+  "cenere_sparsa": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "togliendo la cenere se ne sparge attorno"
+  },
+  "gamba_storta": {
+   "cursore": "usura",
+   "probabilita": 0.15,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "una gamba di ferro piegata da un urto: il braciere pende appena"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "tipo",
+   "acceso",
+   "posizione",
+   "piedi",
+   "prese",
+   "sopra",
+   "vicini",
+   "decoro"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.focolare_a_terra",
+    "tipo.braciere_di_ferro_su_piedi",
+    "tipo.braciere_di_terracotta",
+    "tipo.scaldino_portatile",
+    "tipo.braciere_di_bronzo"
+   ],
+   "acceso": [
+    "acceso.spento",
+    "acceso.braci",
+    "acceso.fiamma"
+   ],
+   "piedi": [
+    "piedi.tre",
+    "piedi.quattro",
+    "piedi.nessuno"
+   ],
+   "prese": [
+    "prese.due_anelli",
+    "prese.manico_lungo",
+    "prese.nessuna"
+   ],
+   "sopra": [
+    "sopra.niente",
+    "sopra.treppiede_con_pentola",
+    "sopra.spiedo",
+    "sopra.grata"
+   ],
+   "posizione": [
+    "posizione.centro_stanza",
+    "posizione.accanto_al_letto",
+    "posizione.bottega",
+    "posizione.corpo_di_guardia"
+   ],
+   "vicini": [
+    "vicini.legna",
+    "vicini.attizzatoio_e_paletta",
+    "vicini.niente"
+   ],
+   "decoro": [
+    "decoro.nessuno",
+    "decoro.traforo",
+    "decoro.stemma"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti; dove un valore non ha senso per il tipo (piedi del focolare, manico lungo della terracotta) la forma lo segna «non si applica» con il motivo"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/braciere.json",
+  "scheda": "braciere",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "acceso": "forma_base.acceso",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "tipo",
+    "acceso"
+   ],
+   [
+    "piedi",
+    "prese",
+    "decoro"
+   ],
+   [
+    "sopra",
+    "vicini"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "posizione.accanto_al_letto": [
+    "tipo=focolare_a_terra"
+   ],
+   "sopra.spiedo": [
+    "tipo=scaldino_portatile"
+   ],
+   "sopra.treppiede_con_pentola": [
+    "tipo=scaldino_portatile"
+   ],
+   "sopra.grata": [
+    "tipo=scaldino_portatile"
+   ],
+   "prese.manico_lungo": [
+    "tipo=focolare_a_terra",
+    "tipo=braciere_di_terracotta"
+   ]
+  }
+ }
+}
