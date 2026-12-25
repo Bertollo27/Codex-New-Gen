@@ -107,6 +107,21 @@ def campo_fronte(P):
     """Coordinate (u lungo X, v lungo Z) normalizzate sul fronte: 0-1 dentro il corpo."""
     return (P[:, 0] + W / 2) / W, (P[:, 2] - HP) / max(HB, 1e-6)
 
+
+rg_c = np.random.default_rng(int(RR.integers(1, 99999)))
+def gocce_sparse(P, n, raggi, seme, allunga=1.0):
+    """Poche macchie tonde (gocce di cera) o allungate (trucioli) messe una per una sulla faccia di sopra,
+    con l'orlo morbido: una soglia sul rumore dà invece chiazze sparse come vernice."""
+    r_ = np.random.default_rng(seme + len(P)); top = np.where(P[:, 2] >= np.percentile(P[:, 2], 60))[0]
+    m = np.zeros(len(P))
+    if len(top) == 0: return m
+    for q in r_.choice(top, min(n, len(top)), replace=False):
+        r0 = r_.uniform(*raggi); a = r_.uniform(0, math.pi); ca, sa = math.cos(a), math.sin(a)
+        dx, dy, dz = (P - P[q]).T; u = (dx * ca + dy * sa) / allunga; v = -dx * sa + dy * ca
+        d = np.sqrt(u * u + v * v + dz * dz * 4) * (1 + 0.12 * np.sin(np.arctan2(v, u) * 3 + r_.uniform(0, 6)))
+        m = np.maximum(m, smooth(r0, r0 * 0.75, d))
+    return m
+
 def tinta(P, N, c, faccia):
     fr = faccia in ("fronte", "coperchio")
     if DEC == "cuoio_inciso" and faccia != "fondo":                          # cuoio steso su tutto il fuori, inciso a losanghe, borchie
@@ -142,20 +157,21 @@ def tinta(P, N, c, faccia):
         c = mescola(c, ((np.abs(du) < 0.006) & (righe < 0.006)).astype(float), COL["testa"] * 0.6, 0.9)
     if POS == "ai_piedi_del_letto":
         if faccia == "coperchio": c = mescola(c, smooth(0.25 * D, 0.0, np.abs(P[:, 1] + D * 0.1)) * 0.6, COL["consumato"], 0.7)
-        if faccia == "fronte": c = mescola(c, smooth(HP + 0.12, HP, P[:, 2]) * smooth(0.2, 0.8, rumore(P, 18, 4, 3)), COL["sporco"], 0.6)
+        if faccia == "fronte": c = mescola(c, smooth(HP + 0.14, HP, P[:, 2]) * (0.55 + 0.45 * smooth(-0.6, 0.9, legno.celle(np.c_[P[:, 0], P[:, 2] * 3, P[:, 0] * 0], 0.09, 3))), COL["sporco"], 0.45)   # sporco di piedi: velo che sale dal basso
     elif POS == "contro_il_muro":
         if faccia == "retro": c = mescola(c, np.ones(len(P)), COL["chiaro"] * 0.9 + TIN["polvere_grigia"] * 0.1, 0.5)
         if faccia == "coperchio": c = mescola(c, smooth(D * 0.2, D * 0.45, P[:, 1]), TIN["polvere_grigia"], 0.45)
     elif POS == "sacrestia_o_tesoro":
         c = c * 0.78
-        if faccia == "coperchio": c = mescola(c, smooth(0.6, 0.95, rumore(P, 30, 4, 7)), TIN["cera"], 0.8)
+        if faccia == "coperchio":                                             # gocce di cera (caso reale: cassoni di sacrestia): poche gocce tonde, rade, non chiazze
+            c = mescola(c, gocce_sparse(P, int(rg_c.integers(6, 13)), tuple(np.array((0.008, 0.017)) * float(np.clip(W / 1.2, 0.35, 1.0))), 7, allunga=1.0), TIN["cera"] * 0.86, 0.7)
     elif POS == "bottega":
         if faccia == "coperchio":
             gr = np.abs(np.sin(P[:, 0] * 140 + 3 * rumore(P, 4, 3, 9))) < 0.03
             c = mescola(c, gr * smooth(0.3, 0.7, rumore(P, 6, 3, 10)), COL["sporco"], 0.7)
-            c = mescola(c, smooth(0.75, 0.95, rumore(P, 60, 3, 12)), TIN["truciolo"], 0.8)
+            c = mescola(c, gocce_sparse(P, int(rg_c.integers(10, 22)), (0.004, 0.009), 12, allunga=3.0), TIN["truciolo"], 0.8)   # trucioli: scaglie sottili sparse
     elif POS == "carro":                                                     # fango agli spigoli bassi, schizzi dal viaggio
-        c = mescola(c, smooth(HP + 0.15, HP, P[:, 2]) * smooth(0.1, 0.7, rumore(P, 14, 4, 14)), COL["sporco"], 0.55)
+        c = mescola(c, smooth(HP + 0.15, HP, P[:, 2]) * (0.5 + 0.5 * smooth(-0.6, 0.9, legno.celle(np.c_[P[:, 0], P[:, 2] * 3, P[:, 0] * 0], 0.07, 14))), COL["sporco"], 0.5)
     if SPACCO and faccia == "coperchio":
         sp = np.abs(P[:, 1] - D * 0.12 - 0.01 * rumore(P, 8, 3, 15)) < 0.0025 * SPACCO
         c = mescola(c, sp * (np.abs(P[:, 0]) < W * 0.35 * SPACCO + 0.05), COL["sporco"], 0.95)

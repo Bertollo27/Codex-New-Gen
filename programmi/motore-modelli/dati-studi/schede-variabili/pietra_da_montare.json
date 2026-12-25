@@ -1,0 +1,221 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "pietra_da_montare",
+ "nodo": "E2232 · segna o serve: pietra per montare a cavallo (montatoio) presso porte, chiese, osterie",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Costruire gli altri oggetti nel motore dei modelli», 25/12) da casi reali elencati (Historic England) e canonico",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, davanti alla chiesa o all'osteria",
+ "fonti_generali": [
+  "Historic England, montatoi elencati: «ragstone with large stone flag steps, 5 steps, parallel to the churchyard wall, height about 3 feet» (list entry 1344264); «red brick, sandstone slab treads, four steps to a top slab, about 3 feet» (1084555)",
+  "montatoi monolitici a gradini scavati nel blocco (canonico, campagne inglesi e francesi)",
+  "ceppo con uno scalino come montatoio povero (canonico)"
+ ],
+ "pezzo_motore": "pietra_da_montare",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.gradini",
+  "sopra_addosso.stato",
+  "attorno.posizione"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "monolito_a_gradini",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "un solo blocco con i gradini scavati"
+     },
+     {
+      "id": "blocchi_squadrati",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "gradini di blocchi squadrati sovrapposti, a secco o con poca malta"
+     },
+     {
+      "id": "muratura_e_lastre",
+      "frequenza": 0.25,
+      "fonte": "reale",
+      "nota": "corpo in muratura di pietrame e lastre grandi per pedate (caso reale 1344264)"
+     },
+     {
+      "id": "ceppo_a_scalino",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "un ceppo grosso con un ceppo più basso davanti: il montatoio del povero",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.1
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "struttura": [
+   {
+    "id": "gradini",
+    "principale": true,
+    "valori": [
+     {
+      "id": "due",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "due gradini e il piano"
+     },
+     {
+      "id": "tre",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "tre gradini"
+     },
+     {
+      "id": "quattro_cinque",
+      "frequenza": 0.25,
+      "fonte": "reale",
+      "nota": "quattro o cinque gradini bassi, alto ~0,9 m (casi reali)"
+     }
+    ]
+   },
+   {
+    "id": "anello",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "niente anello"
+     },
+     {
+      "id": "anello_per_legare",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "anello di ferro impiombato nella pietra o nel muro per legare il cavallo"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "stato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "spigoli vivi, segni della subbia ancora leggibili"
+     },
+     {
+      "id": "consumato",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "pedate incavate al centro, spigoli arrotondati dal passaggio"
+     },
+     {
+      "id": "sbrecciato",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "spigoli scheggiati, una crepa, una pedata spostata"
+     },
+     {
+      "id": "abbandonato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "muschio e licheni, erba alla base, un poco inclinato"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.55,
+      "fonte": "reale",
+      "nota": "addossato e parallelo al muro (della chiesa, del recinto, della casa)"
+     },
+     {
+      "id": "isolato",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "libero davanti alla porta o al cancello, si sale di fianco"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materia",
+    "valori": [
+     {
+      "id": "calcare",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "calcare chiaro"
+     },
+     {
+      "id": "arenaria",
+      "frequenza": 0.35,
+      "fonte": "reale",
+      "nota": "arenaria bruna (pedate dei casi reali)"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "granito grigio"
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "chiesa",
+   "taverna",
+   "casa_del_signore",
+   "piazza",
+   "porta_del_villaggio",
+   "strada",
+   "stalla"
+  ],
+  "esclusi": [
+   "interno"
+  ]
+ },
+ "coerenza": [
+  {
+   "se": "tipo=ceppo_a_scalino",
+   "allora": "materia non si applica (legno)"
+  },
+  {
+   "se": "tipo=ceppo_a_scalino",
+   "allora": "gradini=due"
+  },
+  {
+   "se": "posizione=isolato",
+   "allora": "anello sulla pietra, non nel muro"
+  }
+ ],
+ "ordine_di_scelta": [
+  "tipo",
+  "gradini",
+  "stato",
+  "posizione",
+  "anello",
+  "materia"
+ ]
+}

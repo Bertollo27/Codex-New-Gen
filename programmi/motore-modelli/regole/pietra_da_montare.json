@@ -1,0 +1,141 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "pietra_da_montare",
+ "nodo": "E2232 · segna o serve — pietra per montare a cavallo (montatoio)",
+ "nota": "Struttura minima del montatoio: gradini di pietra (monolito, blocchi, muratura con lastre) o due ceppi, addossato al muro o isolato. Pietra da campo di distanza (marching cubes) con erosione, schegge e licheni messi uno per uno. Tutto dalla scheda ricerca-reale/schede-variabili/pietra_da_montare.json.",
+ "struttura": {},
+ "parti": [],
+ "segni": {
+  "licheni": {
+   "cursore": "usura",
+   "probabilita": 0.75,
+   "intensita": [
+    0.1,
+    0.9
+   ],
+   "motivo": "rosette di licheni sulle facce all'aria, più dove la pietra resta umida"
+  },
+  "sporco": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.1,
+    0.7
+   ],
+   "motivo": "terra e schizzi di fango alla base"
+  }
+ },
+ "misure": {
+  "alto": {
+   "campo": [
+    0.5,
+    0.95
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "Historic England 1344264 e 1084555: «about 3 feet» (0,91 m) con 4-5 gradini"
+  },
+  "largo": {
+   "campo": [
+    0.55,
+    1.1
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "stima: un piede e il passo del cavallo"
+  },
+  "pedata": {
+   "campo": [
+    0.22,
+    0.32
+   ],
+   "moda": 0.27,
+   "unita": "m",
+   "fonte": "misura d'uso: pedata di scala esterna"
+  },
+  "piano": {
+   "campo": [
+    0.35,
+    0.55
+   ],
+   "moda": 0.42,
+   "unita": "m",
+   "fonte": "stima: la lastra in cima su cui si sta in piedi"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "tipo",
+   "gradini",
+   "anello",
+   "stato",
+   "posizione",
+   "materia"
+  ],
+  "pronti": {
+   "tipo": [
+    "tipo.monolito_a_gradini",
+    "tipo.blocchi_squadrati",
+    "tipo.muratura_e_lastre",
+    "tipo.ceppo_a_scalino"
+   ],
+   "gradini": [
+    "gradini.due",
+    "gradini.tre",
+    "gradini.quattro_cinque"
+   ],
+   "anello": [
+    "anello.nessuno",
+    "anello.anello_per_legare"
+   ],
+   "stato": [
+    "stato.nuovo",
+    "stato.consumato",
+    "stato.sbrecciato",
+    "stato.abbandonato"
+   ],
+   "posizione": [
+    "posizione.contro_il_muro",
+    "posizione.isolato"
+   ],
+   "materia": [
+    "materia.calcare",
+    "materia.arenaria",
+    "materia.granito"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti dalla forma"
+ },
+ "variabili": {
+  "file": "schede-variabili/pietra_da_montare.json",
+  "scheda": "pietra_da_montare",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "gradini": "struttura.gradini",
+   "anello": "struttura.anello",
+   "stato": "sopra_addosso.stato",
+   "posizione": "attorno.posizione",
+   "materia": "materiali_finitura_decoro.materia"
+  },
+  "tutte": true,
+  "etichetta": [
+   [
+    "tipo",
+    "gradini",
+    "posizione"
+   ],
+   [
+    "stato",
+    "materia",
+    "anello"
+   ]
+  ],
+  "esclude_con": {
+   "tipo.ceppo_a_scalino": [
+    "gradini=tre",
+    "gradini=quattro_cinque"
+   ]
+  },
+  "nota": "coerenze della scheda: le altre si sistemano nella forma e si scrivono nel registro"
+ }
+}

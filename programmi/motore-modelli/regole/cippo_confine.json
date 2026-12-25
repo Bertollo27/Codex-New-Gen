@@ -1,0 +1,143 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "cippo_confine",
+ "nodo": "E2232 · segna — pietre di confine (termini) fra campi, parrocchie, signorie",
+ "nota": "Struttura minima del cippo: una pietra ritta (stele, pilastrino, sasso grezzo) piantata nel terreno, col segno inciso (croce, lettere, stemma, linea sulla testa). Pietra da campo di distanza con incisioni a V, erosione e licheni. Tutto dalla scheda ricerca-reale/schede-variabili/cippo_confine.json.",
+ "struttura": {},
+ "parti": [],
+ "segni": {
+  "licheni": {
+   "cursore": "usura",
+   "probabilita": 0.75,
+   "intensita": [
+    0.1,
+    0.9
+   ],
+   "motivo": "rosette di licheni sulle facce all'aria, più dove la pietra resta umida"
+  },
+  "sporco": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.1,
+    0.7
+   ],
+   "motivo": "terra e schizzi di fango alla base"
+  }
+ },
+ "misure": {
+  "alto_fuori": {
+   "campo": [
+    0.35,
+    0.95
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "Lincolnshire HER MLI60397 (0,86 m) e Historic England 1009233 (fusto 0,8 m); i termini dei campi sporgono meno"
+  },
+  "largo": {
+   "campo": [
+    0.16,
+    0.5
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "MLI60397: 0,48 m la stele; 0,18-0,3 m i pilastrini (stima)"
+  },
+  "spesso": {
+   "campo": [
+    0.12,
+    0.3
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "MLI60397: 7 pollici (0,18 m)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "forma",
+   "testa",
+   "testimoni",
+   "segno",
+   "stato",
+   "luogo",
+   "materia"
+  ],
+  "pronti": {
+   "forma": [
+    "forma.stele_piatta",
+    "forma.pilastrino_squadrato",
+    "forma.sasso_grezzo"
+   ],
+   "testa": [
+    "testa.tonda",
+    "testa.a_punta",
+    "testa.piana",
+    "testa.a_capanna"
+   ],
+   "testimoni": [
+    "testimoni.nessuno",
+    "testimoni.sassi_alla_base"
+   ],
+   "segno": [
+    "segno.croce",
+    "segno.lettere",
+    "segno.stemma",
+    "segno.linea_sulla_testa",
+    "segno.nessuno"
+   ],
+   "stato": [
+    "stato.dritto",
+    "stato.inclinato",
+    "stato.spezzato",
+    "stato.affondato"
+   ],
+   "luogo": [
+    "luogo.campo",
+    "luogo.bordo_strada"
+   ],
+   "materia": [
+    "materia.calcare",
+    "materia.arenaria",
+    "materia.granito"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti dalla forma"
+ },
+ "variabili": {
+  "file": "schede-variabili/cippo_confine.json",
+  "scheda": "cippo_confine",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "testa": "forma_base.testa",
+   "testimoni": "struttura.testimoni",
+   "segno": "sopra_addosso.segno",
+   "stato": "sopra_addosso.stato",
+   "luogo": "attorno.luogo",
+   "materia": "materiali_finitura_decoro.materia"
+  },
+  "tutte": true,
+  "etichetta": [
+   [
+    "forma",
+    "testa",
+    "segno"
+   ],
+   [
+    "stato",
+    "materia",
+    "testimoni",
+    "luogo"
+   ]
+  ],
+  "esclude_con": {
+   "forma.sasso_grezzo": [
+    "segno=lettere",
+    "segno=stemma",
+    "segno=linea_sulla_testa"
+   ]
+  },
+  "nota": "coerenze della scheda: le altre si sistemano nella forma e si scrivono nel registro"
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "cippo_confine",
+ "nodo": "E2232 · segna: pietre di confine (termini) fra campi, parrocchie, signorie",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Costruire gli altri oggetti nel motore dei modelli», 25/12) da casi reali (Lincolnshire HER, Historic England) e canonico",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, campi e bordo strada, pietra locale",
+ "fonti_generali": [
+  "Lincolnshire HER MLI60397: pietra di confine ~0,48 × 0,86 × 0,18 m con croce di Malta incisa, spezzata appena sopra terra e trovata a faccia in su (forse dei Templari, al punto d'incontro di tre parrocchie)",
+  "Historic England 1009233: croce di confine, fusto ~0,8 m su una pietra a incastro di ~0,8 m, cima arrotondata dal tempo, base quasi sepolta",
+  "termini dei catasti: cippo squadrato con la linea di confine incisa sulla testa e i «testimoni» (sassi o cocci) sepolti alla base (canonico)"
+ ],
+ "pezzo_motore": "cippo_confine",
+ "principali": [
+  "forma_base.forma",
+  "forma_base.testa",
+  "sopra_addosso.segno",
+  "sopra_addosso.stato"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "stele_piatta",
+      "frequenza": 0.35,
+      "fonte": "reale",
+      "nota": "lastra ritta più larga che spessa (caso reale: 0,48 × 0,86 × 0,18 m)"
+     },
+     {
+      "id": "pilastrino_squadrato",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "pilastrino a sezione quadrata 0,18-0,3 m"
+     },
+     {
+      "id": "sasso_grezzo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "sasso lungo appena sbozzato, piantato ritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "testa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tonda",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "cima arrotondata"
+     },
+     {
+      "id": "a_punta",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "cima a piramide bassa"
+     },
+     {
+      "id": "piana",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "cima piana con la linea di confine"
+     },
+     {
+      "id": "a_capanna",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "cima a due spioventi"
+     }
+    ]
+   }
+  ],
+  "struttura": [
+   {
+    "id": "testimoni",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "niente"
+     },
+     {
+      "id": "sassi_alla_base",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "due o tre sassi piccoli piantati accanto, i «testimoni»"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "croce",
+      "frequenza": 0.35,
+      "fonte": "reale",
+      "nota": "croce incisa (caso reale: croce di Malta)"
+     },
+     {
+      "id": "lettere",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "iniziali dei due confinanti"
+     },
+     {
+      "id": "stemma",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "scudetto inciso del signore",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "linea_sulla_testa",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "solco sulla testa che dà la direzione del confine"
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "pietra muta"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "dritto",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "ritto e saldo"
+     },
+     {
+      "id": "inclinato",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "inclinato dal gelo e dall'aratro"
+     },
+     {
+      "id": "spezzato",
+      "frequenza": 0.15,
+      "fonte": "reale",
+      "nota": "spezzato poco sopra terra, la parte alta a terra a faccia in su (caso reale)"
+     },
+     {
+      "id": "affondato",
+      "frequenza": 0.15,
+      "fonte": "reale",
+      "nota": "quasi sepolto, sporge poco, base nell'erba (caso reale 1009233)"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "luogo",
+    "valori": [
+     {
+      "id": "campo",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "fra due campi, erba alta attorno"
+     },
+     {
+      "id": "bordo_strada",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "al ciglio della strada, terra battuta ed erba"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "materia",
+    "valori": [
+     {
+      "id": "calcare",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "calcare chiaro"
+     },
+     {
+      "id": "arenaria",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "arenaria bruna"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "granito grigio"
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "campo",
+   "strada",
+   "bosco",
+   "porta_del_villaggio"
+  ],
+  "esclusi": [
+   "interno"
+  ]
+ },
+ "coerenza": [
+  {
+   "se": "forma=sasso_grezzo",
+   "allora": "testa non si applica (sasso)"
+  },
+  {
+   "se": "forma=sasso_grezzo",
+   "allora": "segno=croce o nessuno"
+  },
+  {
+   "se": "stato=spezzato",
+   "allora": "testa sul pezzo a terra"
+  }
+ ],
+ "ordine_di_scelta": [
+  "forma",
+  "testa",
+  "segno",
+  "stato",
+  "testimoni",
+  "luogo",
+  "materia"
+ ]
+}

@@ -135,7 +135,10 @@ def tinta_doga(P, N, c, k):
     base = smooth(0.12 * H, 0.0, z)                                           # piede della botte
     if POS == "cantina_in_fila":
         c = mescola(c, base, COL["sporco"], 0.55)
-        c = mescola(c, smooth(0.55, 0.85, rumore(P, 22, 4, 31)) * smooth(0.35 * H, 0.05 * H, z), TIN["muffa"], 0.7)
+        # muffa di cantina (caso reale: botti in grotta) è un velo grigio-nero morbido, più fitto verso il fondo, non chiazze bianche nette
+        velo = (0.35 + 0.65 * smooth(0.1, 1.1, rumore(P, 9, 6, 31))) * smooth(0.4 * H, 0.02 * H, z)
+        c = mescola(c, velo, TIN["muffa"] * 0.45 + COL["sporco"] * 0.55, 0.5)
+        c = mescola(c, velo * smooth(0.9, 1.5, rumore(P, 30, 6, 32)), TIN["muffa"] * 0.8, 0.25)       # qualche fiocco più chiaro dentro il velo
     elif POS == "cortile":
         c = mescola(c, np.ones(len(P)), TIN["grigio_esposto"], 0.55 * (0.6 + 0.4 * K["eta"]) / 1.4)
         c = mescola(c, base * smooth(0.0, 0.6, rumore(P, 9, 4, 41)), TIN["muschio"], 0.8)

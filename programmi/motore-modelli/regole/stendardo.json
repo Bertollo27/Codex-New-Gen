@@ -1,0 +1,186 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "stendardo",
+ "nodo": "O1 oggetti d'uso — insegne di stoffa e addobbi della festa (bandiere, gonfaloni, fiamme, drappi, bandierine, festoni)",
+ "nota": "Struttura minima delle insegne di stoffa e degli addobbi della festa: un sostegno (asta infissa a terra, asta al muro in un anello murato, asta su piede a croce, due pali con un filo) e la stoffa che ci pende con la simulazione comune (codice/stoffa.py): bandiera, gonfalone sulla traversa, fiamma a coda di rondine, drappo alla finestra, bandierine a filo, festone di fronde. Tutto dalla scheda ricerca-reale/schede-variabili/stendardo.json.",
+ "struttura": {},
+ "parti": [],
+ "segni": {
+  "sbiadito": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.2,
+    0.9
+   ],
+   "motivo": "il sole toglie forza ai colori, più sul lato che sventola"
+  },
+  "sporco": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.1,
+    0.7
+   ],
+   "motivo": "fumo e polvere sull'orlo basso e vicino all'asta"
+  }
+ },
+ "misure": {
+  "telo_lungo": {
+   "campo": [
+    0.6,
+    1.6
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "stima da iconografia: bandiere portate a mano e da asta fissa"
+  },
+  "telo_alto": {
+   "campo": [
+    0.45,
+    1.3
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "stima: rapporto 2:3 o quadrato"
+  },
+  "asta_alta": {
+   "campo": [
+    2.4,
+    4.5
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "stima: asta da festa infissa a terra o a muro"
+  },
+  "filo_lungo": {
+   "campo": [
+    3.0,
+    7.0
+   ],
+   "moda": 4.5,
+   "unita": "m",
+   "fonte": "misura d'uso: larghezza di una strada di villaggio"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "tipo",
+   "orlo",
+   "sostegno",
+   "puntale",
+   "disegno",
+   "stato",
+   "vento",
+   "stoffa"
+  ],
+  "pronti": {
+   "tipo": [
+    "tipo.bandiera_su_asta",
+    "tipo.gonfalone",
+    "tipo.fiamma_a_coda_di_rondine",
+    "tipo.drappo_alla_finestra",
+    "tipo.bandierine_a_filo",
+    "tipo.festone_di_fronde"
+   ],
+   "orlo": [
+    "orlo.dritto",
+    "orlo.a_code",
+    "orlo.a_punte",
+    "orlo.frangiato"
+   ],
+   "sostegno": [
+    "sostegno.asta_infissa_a_terra",
+    "sostegno.asta_al_muro",
+    "sostegno.asta_su_piede",
+    "sostegno.pali_e_filo"
+   ],
+   "puntale": [
+    "puntale.nudo",
+    "puntale.punta_di_lancia",
+    "puntale.pomo",
+    "puntale.croce"
+   ],
+   "disegno": [
+    "disegno.tinta_unita",
+    "disegno.partito",
+    "disegno.bande",
+    "disegno.croce",
+    "disegno.stemma",
+    "disegno.scaccato"
+   ],
+   "stato": [
+    "stato.nuovo",
+    "stato.sbiadito",
+    "stato.lacero"
+   ],
+   "vento": [
+    "vento.calma",
+    "vento.brezza",
+    "vento.vento_forte"
+   ],
+   "stoffa": [
+    "stoffa.lana",
+    "stoffa.lino_dipinto",
+    "stoffa.seta"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti dalla forma"
+ },
+ "variabili": {
+  "file": "schede-variabili/stendardo.json",
+  "scheda": "stendardo",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "orlo": "forma_base.orlo",
+   "sostegno": "struttura.sostegno",
+   "puntale": "struttura.puntale",
+   "disegno": "sopra_addosso.disegno",
+   "stato": "sopra_addosso.stato",
+   "vento": "attorno.vento",
+   "stoffa": "materiali_finitura_decoro.stoffa"
+  },
+  "tutte": true,
+  "etichetta": [
+   [
+    "tipo",
+    "sostegno",
+    "vento"
+   ],
+   [
+    "disegno",
+    "stato",
+    "orlo",
+    "puntale",
+    "stoffa"
+   ]
+  ],
+  "esclude_con": {
+   "tipo.drappo_alla_finestra": [
+    "sostegno=asta_infissa_a_terra",
+    "sostegno=asta_su_piede",
+    "sostegno=pali_e_filo"
+   ],
+   "tipo.bandierine_a_filo": [
+    "sostegno=asta_infissa_a_terra",
+    "sostegno=asta_al_muro",
+    "sostegno=asta_su_piede"
+   ],
+   "tipo.festone_di_fronde": [
+    "sostegno=asta_infissa_a_terra",
+    "sostegno=asta_al_muro",
+    "sostegno=asta_su_piede"
+   ],
+   "tipo.bandiera_su_asta": [
+    "sostegno=pali_e_filo"
+   ],
+   "tipo.gonfalone": [
+    "sostegno=pali_e_filo"
+   ],
+   "tipo.fiamma_a_coda_di_rondine": [
+    "sostegno=pali_e_filo"
+   ]
+  },
+  "nota": "il puntale si costruisce solo sulle aste; il disegno non si applica al festone di fronde; l'orlo non si applica a festone e bandierine (triangoli)"
+ }
+}
