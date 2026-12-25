@@ -1,0 +1,465 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "latrina",
+ "nodo": "E221 (edificio, annesso) · tipo latrina di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da scavi di pozzi neri, iconografia e ricostruzioni; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "scavi di pozzi neri medievali nei cortili (Londra, York, Lubecca): fosse rivestite di graticcio, assi o pietra, sedile di tavole sopra, casotto leggero (canonico)",
+  "musei all'aperto (Weald & Downland, Campus Galli): casotto di assi o graticcio sopra la fossa, sedile a uno o due buchi (canonico)",
+  "latrine su pali sopra fossi e ruscelli nei villaggi e nei mulini, documentate da fonti scritte e iconografia (canonico)",
+  "uso comune: muschio, fieno o foglie per pulirsi in un cesto o un fascio appeso, secchio, tenda di sacco al posto della porta (stima)"
+ ],
+ "pezzo_motore": "latrina (codice/annesso.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "casotto_di_assi_sul_pozzo",
+      "frequenza": 0.36,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "casotto_di_graticcio",
+      "frequenza": 0.28,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trave_sulla_fossa_con_paravento",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.1
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "una pertica o un'asse su cui sedersi, sopra la fossa aperta, schermo di graticcio su due lati"
+     },
+     {
+      "id": "su_pali_sopra_il_fosso",
+      "frequenza": 0.16,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 1.4,
+        "città_murata": 0.5
+       }
+      },
+      "nota": "casotto su pali sopra un fosso o un ruscello"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza",
+    "campo": [
+     0.9,
+     1.6
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     0.9,
+     1.4
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza_gronda",
+    "campo": [
+     1.7,
+     2.1
+    ],
+    "moda": 1.85,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "sedile_alto",
+    "campo": [
+     0.4,
+     0.5
+    ],
+    "moda": 0.44,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.34,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.18,
+      "fonte": "canonico",
+      "nota": "solo per la trave con paravento"
+     }
+    ]
+   },
+   {
+    "id": "porta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "porta_di_tavole",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tenda_di_sacco",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_appoggiato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "buchi_nel_sedile",
+    "principale": false,
+    "valori": [
+     {
+      "id": "uno",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "rivestimento_della_fossa",
+    "principale": false,
+    "valori": [
+     {
+      "id": "graticcio",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_a_secco",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2,
+        "pietra:assente": 0
+       }
+      }
+     },
+     {
+      "id": "terra_nuda",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "dentro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "muschio_in_un_cesto",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fascio_di_fieno_appeso",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio_d_acqua",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "valori": [
+     {
+      "id": "assi_marce_al_piede",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      },
+      "nota": "il piede delle assi annerisce e si sfalda per l'umido"
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "terreno_scuro_e_bagnato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "accesso",
+    "principale": false,
+    "valori": [
+     {
+      "id": "assi_sul_fango",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietre_piatte",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba_alta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.tetto",
+  "struttura.porta"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "fondo del cortile",
+   "dietro la casa",
+   "sopra un fosso",
+   "accanto al letamaio"
+  ],
+  "esclusi": [
+   "accanto al pozzo",
+   "piazza",
+   "davanti alla casa",
+   "dentro casa"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "lontano_dal_pozzo",
+   "parti": [
+    "posto"
+   ],
+   "regola": "mai vicino al pozzo o alla fonte (almeno 10-15 m)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "senza_tetto_solo_trave",
+   "parti": [
+    "tipo",
+    "tetto",
+    "porta"
+   ],
+   "regola": "tetto nessuno e porta nessuna solo per la trave sulla fossa con paravento",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "pali",
+    "assi"
+   ],
+   "regola": "stesso legno salvo V-RIP",
+   "fonte": "canonico"
+  }
+ ]
+}

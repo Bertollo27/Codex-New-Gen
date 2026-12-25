@@ -1,0 +1,155 @@
+[
+ {
+  "tipo": "casotto_di_assi_sul_pozzo",
+  "tetto": "paglia",
+  "porta": "porta_di_tavole",
+  "buchi": "uno",
+  "rivestimento": "graticcio",
+  "dentro": "muschio_in_un_cesto",
+  "segni": [
+   "assi_marce_al_piede"
+  ],
+  "accesso": "assi_sul_fango",
+  "suolo": "erba_alta",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "casotto_di_assi_sul_pozzo",
+  "tetto": "assi",
+  "porta": "tenda_di_sacco",
+  "buchi": "due",
+  "rivestimento": "assi",
+  "dentro": "fascio_di_fieno_appeso",
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "accesso": "pietre_piatte",
+  "suolo": "fango",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "casotto_di_assi_sul_pozzo",
+  "tetto": "scandole",
+  "porta": "porta_di_tavole",
+  "buchi": "uno",
+  "rivestimento": "pietra_a_secco",
+  "dentro": "secchio_d_acqua",
+  "segni": [
+   "terreno_scuro_e_bagnato"
+  ],
+  "accesso": "niente",
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "casotto_di_graticcio",
+  "tetto": "paglia",
+  "porta": "graticcio_appoggiato",
+  "buchi": "uno",
+  "rivestimento": "terra_nuda",
+  "dentro": "muschio_in_un_cesto",
+  "segni": [
+   "rattoppo"
+  ],
+  "accesso": "assi_sul_fango",
+  "suolo": "fango",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "casotto_di_graticcio",
+  "tetto": "assi",
+  "porta": "tenda_di_sacco",
+  "buchi": "uno",
+  "rivestimento": "graticcio",
+  "dentro": "niente",
+  "segni": [
+   "muschio_sul_tetto",
+   "terreno_scuro_e_bagnato"
+  ],
+  "accesso": "pietre_piatte",
+  "suolo": "erba_alta",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "casotto_di_graticcio",
+  "tetto": "paglia",
+  "porta": "porta_di_tavole",
+  "buchi": "due",
+  "rivestimento": "assi",
+  "dentro": "fascio_di_fieno_appeso",
+  "segni": [
+   "niente"
+  ],
+  "accesso": "niente",
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "trave_sulla_fossa_con_paravento",
+  "rivestimento": "graticcio",
+  "dentro": "muschio_in_un_cesto",
+  "segni": [
+   "terreno_scuro_e_bagnato"
+  ],
+  "accesso": "assi_sul_fango",
+  "suolo": "fango",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "trave_sulla_fossa_con_paravento",
+  "rivestimento": "pietra_a_secco",
+  "dentro": "secchio_d_acqua",
+  "segni": [
+   "niente"
+  ],
+  "accesso": "pietre_piatte",
+  "suolo": "erba_alta",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_pali_sopra_il_fosso",
+  "tetto": "assi",
+  "porta": "tenda_di_sacco",
+  "buchi": "uno",
+  "rivestimento": "graticcio",
+  "dentro": "muschio_in_un_cesto",
+  "segni": [
+   "assi_marce_al_piede"
+  ],
+  "suolo": "erba_alta",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "su_pali_sopra_il_fosso",
+  "tetto": "scandole",
+  "porta": "porta_di_tavole",
+  "buchi": "due",
+  "rivestimento": "graticcio",
+  "dentro": "fascio_di_fieno_appeso",
+  "segni": [
+   "rattoppo"
+  ],
+  "suolo": "fango",
+  "legno": "quercia",
+  "stato": "nuovo",
+  "finitura": "con_corteccia"
+ }
+]
