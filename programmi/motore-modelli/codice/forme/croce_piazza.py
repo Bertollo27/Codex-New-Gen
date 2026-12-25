@@ -437,7 +437,7 @@ if TIPO == "loggia_della_croce":
     for k, a in enumerate(ANG):
         x, y = RL * math.cos(a), RL * math.sin(a); zp = zq(x, y)
         oggetto(f"plinto_{k + 1}", scatola(x - 0.15, x + 0.15, y - 0.15, y + 0.15, zp - 0.05, zp + 0.14), PIE[1], vox=0.005, smusso=0.012, extra=pietra_colore(PIE[1], 160 + k))
-        unisci(f"plinto_{k + 1}", "suolo")
+        impronta(f"impronta_plinto_{k + 1}", x, y, 0.19, 0.19, f"plinto_{k + 1}")      # pezza fitta: col suolo a passo 2,5 cm il contatto si misurava a 4-5 mm
         nm = legno_(f"palo_loggia_{k + 1}", asta([(x, y, zp + 0.13), (x, y, ZTR + 0.01)], 0.15, 0.15), 2, vox=0.005, extra=legno_colore(161 + k))
         unisci(nm, f"plinto_{k + 1}"); pali.append((x, y))
         # saette fra palo e trave: due per palo, nel piano della trave

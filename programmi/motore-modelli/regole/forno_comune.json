@@ -1,0 +1,316 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "forno_comune",
+ "nodo": "E221 (edificio, impianto) · E2232 (edifici speciali)",
+ "nota": "Struttura minima del forno comune: basamento, piano di cottura, cupola con la bocca davanti e uno sfiato per il fumo. Tipo (isolato, sotto tettoia, casetta del forno), cupola, basamento, copertura, attrezzi a portata, bocca, luogo, vicini e superficie vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/forno_comune.json). Il fuoco e il fumo sono effetti: fuori dai modelli; restano cenere e fuliggine.",
+ "misure": {
+  "diametro_camera": {
+   "campo": [
+    1.2,
+    3.0
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico); forno di Hangleton ricostruito a Weald & Downland ~1,5 m"
+  },
+  "altezza_cupola": {
+   "campo": [
+    0.9,
+    1.8
+   ],
+   "moda": 1.3,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico): altezza della cupola esterna sopra il piano di cottura"
+  },
+  "altezza_bocca": {
+   "campo": [
+    0.3,
+    0.6
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "larghezza_bocca": {
+   "campo": [
+    0.4,
+    0.7
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "regola ambienti forno-comune.json (bocca_larga, canonico)"
+  },
+  "altezza_piano_cottura": {
+   "campo": [
+    0.7,
+    1.0
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "spessore_cupola": {
+   "campo": [
+    0.18,
+    0.35
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "misura d'uso dei forni a legna in argilla e pietra: parete di 20-30 cm che tiene il calore"
+  },
+  "altezza_tettoia": {
+   "campo": [
+    2.3,
+    2.9
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "misura d'uso: gronda sopra la testa di chi infila la pala, colmo sopra la cupola"
+  },
+  "falda": {
+   "campo": [
+    35,
+    50
+   ],
+   "moda": 45,
+   "unita": "gradi",
+   "fonte": "pendenze d'uso: paglia ≥45°, scandole 35-45°"
+  },
+  "sporto": {
+   "campo": [
+    0.35,
+    0.7
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "misura d'uso: gronda che protegge la bocca dalla pioggia"
+  },
+  "lunghezza_pala": {
+   "campo": [
+    2.0,
+    3.2
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "pale da forno a manico lungo: più del raggio della camera più un passo"
+  },
+  "spessore_intonaco": {
+   "campo": [
+    0.015,
+    0.04
+   ],
+   "moda": 0.025,
+   "unita": "m",
+   "fonte": "intonaco di calce o argilla in uno o due strati (Historic England, Earth and clay plasters)"
+  }
+ },
+ "struttura": {
+  "fascine_catasta": {
+   "opzioni": [
+    6,
+    9,
+    12,
+    15
+   ],
+   "pesi": [
+    0.2,
+    0.35,
+    0.3,
+    0.15
+   ],
+   "fonte": "misura d'uso: una cotta consuma molte fascine, la scorta sta accanto"
+  },
+  "pali_tettoia": {
+   "opzioni": [
+    4,
+    6
+   ],
+   "pesi": [
+    0.7,
+    0.3
+   ],
+   "fonte": "canonico: tettoia su quattro pali, sei se lunga"
+  }
+ },
+ "segni": {
+  "fuliggine": {
+   "cursore": "usura",
+   "probabilita": 0.95,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il fumo esce dalla bocca e sale lungo la faccia: sopra la bocca sempre annerito, a ventaglio verso l'alto, più scuro vicino all'arco (scheda delle variabili, coerenza «fuliggine»)"
+  },
+  "crepe_argilla": {
+   "cursore": "usura",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "l'argilla cotta e raffreddata a ogni cotta si ritira: crepe a rete larghe pochi millimetri, più fitte e aperte attorno alla bocca e in cima (forni in terra cruda, Historic England)"
+  },
+  "intonaco_caduto": {
+   "cursore": "abbandono",
+   "probabilita": 0.55,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "l'intonaco si stacca a scaglie e lascia vedere sotto le pietre o i mattoni della cupola, con un bordo vivo e più chiaro dove la caduta è recente (Historic England, Earth and clay plasters)"
+  },
+  "cenere_davanti": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la cenere tirata fuori col rastrello cade davanti alla bocca e sul piano"
+  },
+  "soglia_consumata": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la pala striscia sulla soglia di pietra: incavo lisciato al centro"
+  },
+  "erba_al_piede": {
+   "cursore": "abbandono",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "dove non si calpesta cresce l'erba contro il basamento (margine del villaggio)"
+  },
+  "muschio_tetto": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la falda a nord e le scandole vecchie si coprono di muschio e licheni"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "forno",
+   "cupola",
+   "basamento",
+   "tetto_forno",
+   "a_portata",
+   "bocca_forno",
+   "luogo_forno",
+   "accanto_forno",
+   "superficie_forno"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma",
+  "pronti": {
+   "forno": [
+    "forno.forno_a_cupola_isolato",
+    "forno.forno_sotto_tettoia",
+    "forno.casetta_del_forno"
+   ],
+   "cupola": [
+    "cupola.argilla_su_centina",
+    "cupola.pietra",
+    "cupola.mattoni"
+   ],
+   "basamento": [
+    "basamento.muretto_di_pietra",
+    "basamento.terra_battuta"
+   ],
+   "tetto_forno": [
+    "tetto_forno.nessuna",
+    "tetto_forno.tettoia_di_paglia",
+    "tetto_forno.tettoia_di_scandole"
+   ],
+   "a_portata": [
+    "a_portata.pale_da_forno",
+    "a_portata.fascine",
+    "a_portata.niente"
+   ],
+   "bocca_forno": [
+    "bocca_forno.chiusa_con_lastra",
+    "bocca_forno.aperta"
+   ],
+   "luogo_forno": [
+    "luogo_forno.piazza",
+    "luogo_forno.margine",
+    "luogo_forno.cortile_del_signore"
+   ],
+   "accanto_forno": [
+    "accanto_forno.catasta_di_fascine",
+    "accanto_forno.panca",
+    "accanto_forno.niente"
+   ],
+   "superficie_forno": [
+    "superficie_forno.argilla_crepata",
+    "superficie_forno.pietra_annerita",
+    "superficie_forno.intonaco"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/forno_comune.json",
+  "scheda": "forno_comune",
+  "gruppi": {
+   "forno": "forma_base.tipo",
+   "cupola": "struttura.cupola",
+   "basamento": "struttura.basamento",
+   "tetto_forno": "struttura.copertura",
+   "a_portata": "sopra_addosso.a_portata",
+   "bocca_forno": "sopra_addosso.bocca",
+   "luogo_forno": "attorno.posto",
+   "accanto_forno": "attorno.vicino",
+   "superficie_forno": "materiali_finitura_decoro.superficie"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "forno",
+    "tetto_forno"
+   ],
+   [
+    "cupola",
+    "superficie_forno",
+    "basamento"
+   ],
+   [
+    "bocca_forno",
+    "a_portata",
+    "accanto_forno",
+    "luogo_forno"
+   ]
+  ],
+  "esclude_con": {
+   "tetto_forno.nessuna": [
+    "forno=forno_sotto_tettoia",
+    "forno=casetta_del_forno"
+   ],
+   "tetto_forno.tettoia_di_paglia": [
+    "forno=forno_a_cupola_isolato"
+   ],
+   "tetto_forno.tettoia_di_scandole": [
+    "forno=forno_a_cupola_isolato"
+   ],
+   "superficie_forno.argilla_crepata": [
+    "cupola=pietra",
+    "cupola=mattoni"
+   ]
+  }
+ },
+ "set": {
+  "sfoltire": true
+ }
+}
