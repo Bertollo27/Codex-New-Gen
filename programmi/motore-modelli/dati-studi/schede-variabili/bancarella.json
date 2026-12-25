@@ -1,0 +1,405 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "bancarella",
+ "nodo": "O12221 (mobili) / ambiente montato per il mercato",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread del metodo, 25/12); canonico e stime da sostituire con lo studio",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate; giorno di mercato",
+ "fonti_generali": [
+  "Tacuinum Sanitatis (banchi di bottega e di mercato)",
+  "miniature di mercato XIV-XV sec.",
+  "villaggi ricostruiti (Campus Galli, Weald & Downland)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "banco_su_cavalletti",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "banco_con_tettoia",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ribalta_di_bottega",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "anta della finestra di bottega che si abbassa a banco"
+     },
+     {
+      "id": "telo_a_terra",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "borghese": 0.3,
+        "re": 0.15
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "carretto_banco",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lunghezza_piano",
+    "campo": [
+     1.2,
+     3.0
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "profondita_piano",
+    "campo": [
+     0.6,
+     1.0
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_piano",
+    "campo": [
+     0.7,
+     0.95
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_tettoia",
+    "campo": [
+     1.8,
+     2.4
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "sostegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cavalletti",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_infissi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "casse_impilate",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "telo_su_pali",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_di_assi",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "merce",
+    "principale": true,
+    "valori": [
+     {
+      "id": "verdura_e_frutta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pani",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stoffe",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.8,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "vasellame",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pesce",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carne",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "formaggi_e_uova",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "attrezzi_e_ferri",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gabbie_di_animali",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "contenitori",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ceste",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacchi_aperti",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassette",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vicini",
+    "principale": false,
+    "valori": [
+     {
+      "id": "altre_bancarelle_in_fila",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "da_sola",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "davanti_alla_bottega",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "a_terra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "ceste_e_sacchi",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carretto_fermo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "telo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "canapa_grezza",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lino",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_righe_tinto",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "borghese": 2,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "insegna",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "oggetto_appeso",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "un pane, un vaso o una scarpa appesi come segno"
+     },
+     {
+      "id": "cartello_dipinto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "borghese": 2,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.sostegno",
+  "struttura.copertura",
+  "sopra_addosso.merce"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "piazza",
+   "strada principale",
+   "davanti alla bottega",
+   "sagrato nei giorni di fiera"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "campi",
+   "cortile privato"
+  ],
+  "per_tipo": {
+   "ribalta_di_bottega": {
+    "ammessi_solo": [
+     "facciata di bottega su strada"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "merce_e_contenitori",
+   "parti": [
+    "merce",
+    "contenitori"
+   ],
+   "regola": "pesce e carne su piano nudo o foglie, mai in sacchi; stoffe piegate, mai in ceste",
+   "fonte": "canonico"
+  },
+  {
+   "id": "telo_e_tettoia",
+   "parti": [
+    "copertura",
+    "telo"
+   ],
+   "regola": "telo solo se copertura = telo_su_pali",
+   "fonte": "canonico"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "formato": "regole/1",
+ "pezzo": "porta",
+ "nota": "porta nel suo tratto di muro (guscio della casa). Struttura minima nel codice (codice/porta.py); tipi, testate, battenti, ferramenta e finiture dalla scheda delle variabili ricerca-reale/schede-variabili/porta.json, legno da regole/materiali/legno-*.json, stato da regole/schede/stato/.",
+ "misure": {
+  "largo": {
+   "campo": [
+    0.75,
+    1.2
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta.json (canonico)"
+  },
+  "alto": {
+   "campo": [
+    1.6,
+    2.2
+   ],
+   "moda": 1.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta.json (canonico): porte di casa basse"
+  },
+  "soglia_alta": {
+   "campo": [
+    0.0,
+    0.25
+   ],
+   "moda": 0.08,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta.json (canonico)"
+  },
+  "spessore_battente": {
+   "campo": [
+    0.03,
+    0.09
+   ],
+   "moda": 0.05,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta.json (canonico)"
+  },
+  "assi_battente": {
+   "campo": [
+    3,
+    7
+   ],
+   "moda": 5,
+   "fonte": "scheda delle variabili porta.json (canonico)"
+  },
+  "muro_lato": {
+   "campo": [
+    0.55,
+    0.9
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "misura d'uso: quanto muro si mostra ai lati della porta nel set"
+  },
+  "muro_sopra": {
+   "campo": [
+    0.55,
+    0.9
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "misura d'uso: muro mostrato sopra la porta"
+  }
+ },
+ "segni": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "struttura minima nel codice; il legno lo sceglie la scheda delle variabili (legno), lo stato le schede di stato"
+ },
+ "carraia": {
+  "largo": [
+   2.2,
+   3.2
+  ],
+  "alto": [
+   2.5,
+   3.1
+  ],
+  "fonte": "scheda delle variabili porta.json: carraia 2-3,5 m"
+ },
+ "bottega": {
+  "largo": [
+   1.2,
+   1.7
+  ],
+  "davanzale": [
+   0.7,
+   0.85
+  ],
+  "alto": [
+   0.85,
+   1.05
+  ],
+  "fonte": "canonico (iconografia delle botteghe con banco a ribalta)"
+ },
+ "spessore_muro": {
+  "pietra": [
+   0.53,
+   0.9
+  ],
+  "mattoni": [
+   0.3,
+   0.45
+  ],
+  "intonaco": [
+   0.2,
+   0.3
+  ],
+  "fonte": "pietra: ricerca-reale/ambienti/E221-casa-intera (scavi, muri di pietra o terra 0,53-0,94 m, moda 0,72); mattoni e intonaco come regole/muro.json spessore_per_tipo"
+ },
+ "tinte_dipinto": [
+  [
+   0.45,
+   0.17,
+   0.12
+  ],
+  [
+   0.22,
+   0.33,
+   0.22
+  ],
+  [
+   0.26,
+   0.31,
+   0.37
+  ],
+  [
+   0.56,
+   0.42,
+   0.2
+  ],
+  [
+   0.35,
+   0.22,
+   0.14
+  ]
+ ],
+ "tinte_tenda": {
+  "pelle": [
+   0.45,
+   0.33,
+   0.22
+  ],
+  "lana": [
+   0.52,
+   0.47,
+   0.38
+  ],
+  "tela": [
+   0.66,
+   0.6,
+   0.48
+  ]
+ },
+ "verde_fronde": [
+  [
+   0.14,
+   0.24,
+   0.09
+  ],
+  [
+   0.2,
+   0.3,
+   0.12
+  ],
+  [
+   0.26,
+   0.33,
+   0.14
+  ]
+ ],
+ "coerenza_muro": {
+  "piattabanda_di_mattoni": [
+   "mattoni"
+  ],
+  "arco_a_tutto_sesto": [
+   "pietra",
+   "conci"
+  ],
+  "arco_ribassato": [
+   "pietra",
+   "conci",
+   "mattoni"
+  ],
+  "arco_a_sesto_acuto": [
+   "conci",
+   "pietra"
+  ],
+  "architrave_dritto_di_pietra": [
+   "pietra",
+   "conci"
+  ],
+  "a_mensole_o_arco_a_spalla": [
+   "pietra",
+   "conci"
+  ],
+  "architrave_dritto_di_legno": [
+   "intonaco",
+   "pietra",
+   "terra"
+  ],
+  "fonte": "scheda porta.json, coerenza testata_e_muro: piattabanda solo coi mattoni, archi di pietra solo con la pietra, nel graticcio solo architrave di legno"
+ },
+ "variabili": {
+  "scheda": "porta",
+  "tutte": true,
+  "file": "schede-variabili/porta.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "testata": "forma_base.testata",
+   "costruzione": "forma_base.costruzione_del_battente",
+   "cardini": "struttura.cardini",
+   "chiusura": "struttura.chiusura",
+   "accessori": "struttura.accessori",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura"
+  },
+  "non_costruibili": {},
+  "nota": "ogni porta scrive in regole.variabili valore e stato; l'etichetta del set viene da righe_pezzo"
+ }
+}

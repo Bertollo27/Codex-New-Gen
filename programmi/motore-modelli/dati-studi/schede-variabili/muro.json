@@ -295,7 +295,35 @@
      1.4
     ],
     "unita": "m",
-    "fonte": "canonico per tipo (muro.*)"
+    "fonte": "canonico per tipo (muro.*)",
+    "per_valore": {
+     "pietra_non_a_corsi": {
+      "campo": [
+       0.53,
+       0.94
+      ],
+      "moda": 0.72,
+      "fonte": "misurato (16 case del Somerset)"
+     },
+     "graticcio": {
+      "campo": [
+       0.12,
+       0.2
+      ],
+      "moda": 0.15,
+      "fonte": "canonico"
+     }
+    }
+   },
+   {
+    "id": "muretto_sotto_il_graticcio",
+    "campo": [
+     0.3,
+     0.6
+    ],
+    "moda": 0.46,
+    "unita": "m",
+    "fonte": "misurato (Wharram e Oxfordshire: 18 pollici)"
    },
    {
     "id": "scarpa",
@@ -328,7 +356,7 @@
     ],
     "moda": 0.9,
     "unita": "m",
-    "fonte": "scritto (stecche fitte ≤ 60 cm)"
+    "fonte": "misurato (stecche fitte ≤ 0,6 m, Close studding); maglia larga canonico"
    }
   ],
   "struttura": [

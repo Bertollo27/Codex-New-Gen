@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "pietra.ardesia",
+ "gruppo": "materiale",
+ "famiglia": "pietra",
+ "titolo": "Ardesia grigio-blu",
+ "peso": 0.1,
+ "descrizione": "ardesia grigio-blu",
+ "tinte": [
+  [
+   0.3,
+   0.32,
+   0.34
+  ],
+  [
+   0.27,
+   0.29,
+   0.31
+  ],
+  [
+   0.34,
+   0.35,
+   0.36
+  ]
+ ],
+ "malta": [
+  0.62,
+  0.6,
+  0.55
+ ],
+ "grana": 0.05,
+ "chiazze": 0.08,
+ "fonte": "colori indicativi a occhio (canonico)"
+}

@@ -1,0 +1,156 @@
+[
+ {
+  "tipo": "pietra_non_a_corsi",
+  "apparecchio": "pietrame_irregolare",
+  "finitura": "a_vista",
+  "profilo": "a_piombo",
+  "parti": [
+   "zoccolo"
+  ],
+  "superficie": [
+   "umido_al_piede",
+   "muschio_e_licheni"
+  ],
+  "materiale_muro": "pietra_locale",
+  "decoro": "nessuno",
+  "al_piede": "erba_alta"
+ },
+ {
+  "tipo": "pietra_non_a_corsi",
+  "apparecchio": "a_spina_di_pesce",
+  "finitura": "scialbo_di_calce",
+  "profilo": "con_scarpa",
+  "parti": [
+   "buche_pontaie"
+  ],
+  "superficie": [
+   "intonaco_caduto"
+  ],
+  "materiale_muro": "pietra_locale",
+  "decoro": "nessuno",
+  "al_piede": "niente"
+ },
+ {
+  "tipo": "pietra_a_corsi",
+  "apparecchio": "a_filari",
+  "finitura": "a_vista",
+  "profilo": "a_piombo",
+  "parti": [
+   "cantonali",
+   "coronamento_di_pietre_a_coltello"
+  ],
+  "superficie": [
+   "edera"
+  ],
+  "materiale_muro": "pietra_locale",
+  "decoro": "segno",
+  "al_piede": "niente"
+ },
+ {
+  "tipo": "graticcio",
+  "apparecchio": "graticcio_maglia_quadra",
+  "finitura": "scialbo_di_calce",
+  "profilo": "a_piombo",
+  "parti": [
+   "zoccolo"
+  ],
+  "superficie": [
+   "pulito"
+  ],
+  "materiale_muro": "legno_di_quercia",
+  "decoro": "nessuno",
+  "al_piede": "niente"
+ },
+ {
+  "tipo": "graticcio",
+  "apparecchio": "graticcio_decorato",
+  "finitura": "intonaco_dipinto",
+  "profilo": "fuori_piombo",
+  "parti": [
+   "zoccolo",
+   "cornice_di_gronda"
+  ],
+  "superficie": [
+   "fuliggine"
+  ],
+  "materiale_muro": "legno_di_quercia",
+  "decoro": "intaglio",
+  "al_piede": "niente"
+ },
+ {
+  "tipo": "mattoni",
+  "apparecchio": "mattoni_gotico",
+  "finitura": "a_vista",
+  "profilo": "a_piombo",
+  "parti": [
+   "cornice_di_gronda",
+   "catene_di_ferro"
+  ],
+  "superficie": [
+   "pulito"
+  ],
+  "materiale_muro": "mattone_rosso",
+  "decoro": "nessuno",
+  "al_piede": "niente"
+ },
+ {
+  "tipo": "mattoni",
+  "apparecchio": "mattoni_a_fascia",
+  "finitura": "intonaco_di_terra",
+  "profilo": "a_piombo",
+  "parti": [
+   "zoccolo"
+  ],
+  "superficie": [
+   "intonaco_caduto",
+   "crepe"
+  ],
+  "materiale_muro": "mattone_giallo",
+  "decoro": "nessuno",
+  "al_piede": "niente"
+ },
+ {
+  "tipo": "terra_cruda",
+  "finitura": "a_vista",
+  "profilo": "fuori_piombo",
+  "parti": [
+   "zoccolo"
+  ],
+  "superficie": [
+   "crepe",
+   "umido_al_piede"
+  ],
+  "materiale_muro": "terra",
+  "decoro": "nessuno",
+  "al_piede": "erba_alta"
+ },
+ {
+  "tipo": "pietra_a_corsi",
+  "apparecchio": "a_filari_alterni",
+  "finitura": "cantonali_squadrati",
+  "profilo": "con_scarpa",
+  "parti": [
+   "buche_pontaie",
+   "cornice_di_gronda"
+  ],
+  "superficie": [
+   "rappezzi_e_pietre_di_spoglio"
+  ],
+  "materiale_muro": "pietra_locale",
+  "decoro": "stemma_o_iscrizione",
+  "al_piede": "erba_alta"
+ },
+ {
+  "tipo": "tronchi",
+  "finitura": "a_vista",
+  "profilo": "a_piombo",
+  "parti": [],
+  "superficie": [
+   "pulito",
+   "graffiti_e_segni"
+  ],
+  "materiale_muro": "legno_di_abete",
+  "decoro": "segno",
+  "al_piede": "erba_alta"
+ }
+]

@@ -1,0 +1,416 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "bancarella",
+ "nodo": "O12221 (mobili) / ambiente montato per il mercato",
+ "nota": "Struttura minima della bancarella: un piano dove si espone la merce, alto da terra quanto serve a chi vende in piedi (o steso a terra). Tipo, sostegno, riparo, merce, contenitori, vicini, cose a terra, telo e insegna vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/bancarella.json). Le persone e gli animali vivi sono creature: non si fanno qui.",
+ "misure": {
+  "lunghezza_piano": {
+   "campo": [
+    1.2,
+    3.0
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "profondita_piano": {
+   "campo": [
+    0.6,
+    1.0
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_piano": {
+   "campo": [
+    0.7,
+    0.95
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_tettoia": {
+   "campo": [
+    1.8,
+    2.4
+   ],
+   "moda": 2.1,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "lunghezza_ribalta": {
+   "campo": [
+    0.61,
+    3.0
+   ],
+   "moda": 1.83,
+   "unita": "m",
+   "fonte": "inventari di botteghe di Londra 1572-1599 (Schofield, LAMAS 40: 1,83 × 0,56 m; 0,61 × 0,36; 4,57 × 0,76): massimo tenuto a 3 m per una bottega di villaggio"
+  },
+  "profondita_ribalta": {
+   "campo": [
+    0.36,
+    0.76
+   ],
+   "moda": 0.56,
+   "unita": "m",
+   "fonte": "inventari di botteghe di Londra 1572-1599 (Schofield, LAMAS 40)"
+  },
+  "altezza_ribalta": {
+   "campo": [
+    0.8,
+    1.01
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "Fleet Street 1,01 m da terra (Schofield, LAMAS 40); davanzale della bottega «poco sopra la vita»"
+  },
+  "spessore_asse": {
+   "campo": [
+    0.028,
+    0.045
+   ],
+   "moda": 0.035,
+   "unita": "m",
+   "fonte": "misura d'uso (assi da banco spaccate o segate)"
+  },
+  "larghezza_asse": {
+   "campo": [
+    0.22,
+    0.36
+   ],
+   "moda": 0.28,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "palo": {
+   "campo": [
+    0.055,
+    0.09
+   ],
+   "moda": 0.07,
+   "unita": "m",
+   "fonte": "misura d'uso (pali di castagno o frassino)"
+  },
+  "sacca_telo": {
+   "campo": [
+    0.03,
+    0.09
+   ],
+   "moda": 0.05,
+   "unita": "m",
+   "fonte": "misura d'uso: freccia del telo tra due pali a 2 m"
+  },
+  "falda_tettoia": {
+   "campo": [
+    8,
+    22
+   ],
+   "moda": 14,
+   "unita": "gradi",
+   "fonte": "misura d'uso (tettoia di assi a una falda, gocciola verso chi compra)"
+  },
+  "sporto_tettoia": {
+   "campo": [
+    0.15,
+    0.4
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "ruota_carretto": {
+   "campo": [
+    0.55,
+    0.85
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "come le ruote piccole del carro (scheda carro, stima)"
+  }
+ },
+ "struttura": {
+  "assi_piano": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.35,
+    0.45,
+    0.2
+   ],
+   "fonte": "misura d'uso: piano di 0,6-1 m in assi da 22-36 cm"
+  },
+  "file_merce": {
+   "opzioni": [
+    2,
+    3
+   ],
+   "pesi": [
+    0.5,
+    0.5
+   ],
+   "fonte": "miniature di mercato (Tacuinum Sanitatis): merce in due o tre file lungo il piano"
+  },
+  "pali_telo": {
+   "opzioni": [
+    2,
+    4
+   ],
+   "pesi": [
+    0.4,
+    0.6
+   ],
+   "fonte": "canonico: telo da due pali dietro al muro o quattro pali agli angoli"
+  }
+ },
+ "segni": {
+  "strappo_cucitura": {
+   "cursore": "usura",
+   "probabilita": 0.35,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "i teli si strappano soprattutto lungo le cuciture, a fine vita (NPS Preservation Brief 44): un lembo aperto che pende"
+  },
+  "toppa": {
+   "cursore": "eta",
+   "probabilita": 0.4,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "le rotture grandi si chiudono con una pezza cucita d'altro tessuto (NPS Preservation Brief 44)"
+  },
+  "telo_sbiadito": {
+   "cursore": "eta",
+   "probabilita": 0.8,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la tela al sole sbiadisce sopra e resta più viva nelle pieghe e sotto (USU-X02, NPS Preservation Brief 44)"
+  },
+  "ruggine_ferri": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "ganci e chiodi di ferro lasciano colature di ruggine sul legno e sul telo (NPS Preservation Brief 44)"
+  },
+  "piano_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.85,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il bordo del piano verso chi compra si arrotonda e schiarisce dove passano merce, mani e monete"
+  },
+  "tagli_coltello": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "su carne e pesce si taglia sul piano: graffi fitti e chiazze scure"
+  },
+  "macchie_merce": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "la merce lascia il suo segno sul piano (sangue, salamoia, farina, terra delle verdure)"
+  },
+  "fango_piedi": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "piedi dei cavalletti e pali raccolgono fango e schizzi della piazza"
+  },
+  "asse_spaccata": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "un'asse del piano spaccata in testa, lungo la vena, tenuta da un chiodo"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "banco",
+   "sostegno",
+   "riparo",
+   "merce",
+   "contenitori",
+   "accanto",
+   "a_terra",
+   "telo",
+   "insegna"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma; gli animali delle gabbie sono creature (le gabbie hanno paglia e piume)",
+  "pronti": {
+   "banco": [
+    "banco.banco_su_cavalletti",
+    "banco.banco_con_tettoia",
+    "banco.ribalta_di_bottega",
+    "banco.telo_a_terra",
+    "banco.carretto_banco"
+   ],
+   "sostegno": [
+    "sostegno.cavalletti",
+    "sostegno.pali_infissi",
+    "sostegno.casse_impilate"
+   ],
+   "riparo": [
+    "riparo.nessuna",
+    "riparo.telo_su_pali",
+    "riparo.tettoia_di_assi"
+   ],
+   "merce": [
+    "merce.verdura_e_frutta",
+    "merce.pani",
+    "merce.stoffe",
+    "merce.vasellame",
+    "merce.pesce",
+    "merce.carne",
+    "merce.formaggi_e_uova",
+    "merce.attrezzi_e_ferri",
+    "merce.gabbie_di_animali"
+   ],
+   "contenitori": [
+    "contenitori.ceste",
+    "contenitori.sacchi_aperti",
+    "contenitori.cassette"
+   ],
+   "accanto": [
+    "accanto.altre_bancarelle_in_fila",
+    "accanto.da_sola",
+    "accanto.davanti_alla_bottega"
+   ],
+   "a_terra": [
+    "a_terra.ceste_e_sacchi",
+    "a_terra.niente",
+    "a_terra.carretto_fermo"
+   ],
+   "telo": [
+    "telo.canapa_grezza",
+    "telo.lino",
+    "telo.a_righe_tinto"
+   ],
+   "insegna": [
+    "insegna.nessuna",
+    "insegna.oggetto_appeso",
+    "insegna.cartello_dipinto"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/bancarella.json",
+  "scheda": "bancarella",
+  "gruppi": {
+   "banco": "forma_base.tipo",
+   "sostegno": "struttura.sostegno",
+   "riparo": "struttura.copertura",
+   "merce": "sopra_addosso.merce",
+   "contenitori": "sopra_addosso.contenitori",
+   "accanto": "attorno.vicini",
+   "a_terra": "attorno.a_terra",
+   "telo": "materiali_finitura_decoro.telo",
+   "insegna": "materiali_finitura_decoro.insegna"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "banco",
+    "sostegno",
+    "riparo"
+   ],
+   [
+    "merce",
+    "contenitori",
+    "telo"
+   ],
+   [
+    "accanto",
+    "a_terra",
+    "insegna"
+   ]
+  ],
+  "esclude_con": {
+   "sostegno.casse_impilate": [
+    "banco=telo_a_terra",
+    "banco=carretto_banco",
+    "banco=ribalta_di_bottega"
+   ],
+   "sostegno.pali_infissi": [
+    "banco=telo_a_terra",
+    "banco=carretto_banco"
+   ],
+   "sostegno.cavalletti": [
+    "banco=telo_a_terra",
+    "banco=carretto_banco"
+   ],
+   "riparo.nessuna": [
+    "banco=banco_con_tettoia"
+   ],
+   "riparo.tettoia_di_assi": [
+    "banco=telo_a_terra",
+    "banco=carretto_banco"
+   ],
+   "contenitori.sacchi_aperti": [
+    "merce=pesce",
+    "merce=carne",
+    "merce=stoffe",
+    "merce=vasellame",
+    "merce=gabbie_di_animali",
+    "merce=formaggi_e_uova"
+   ],
+   "contenitori.ceste": [
+    "merce=stoffe",
+    "merce=carne",
+    "merce=attrezzi_e_ferri"
+   ],
+   "accanto.davanti_alla_bottega": [
+    "banco=carretto_banco"
+   ],
+   "accanto.altre_bancarelle_in_fila": [
+    "banco=ribalta_di_bottega"
+   ],
+   "accanto.da_sola": [
+    "banco=ribalta_di_bottega"
+   ],
+   "a_terra.carretto_fermo": [
+    "banco=carretto_banco",
+    "banco=ribalta_di_bottega"
+   ],
+   "telo.canapa_grezza": [],
+   "telo.lino": [],
+   "telo.a_righe_tinto": []
+  },
+  "nota": "Le coerenze della scheda (merce e contenitori, telo e tettoia) stanno in esclude_con; quelle che la scelta del master può scavalcare le corregge la forma e le scrive nel registro («non si applica»). Il sostegno non si applica a telo a terra e carretto; la ribalta di bottega ha davanti la sua facciata."
+ },
+ "set": {
+  "sfoltire": true
+ }
+}

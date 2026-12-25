@@ -1,0 +1,34 @@
+{
+ "formato": "materiale/1",
+ "id": "pietra.basalto",
+ "gruppo": "materiale",
+ "famiglia": "pietra",
+ "titolo": "Basalto scuro",
+ "peso": 0.1,
+ "descrizione": "basalto scuro",
+ "tinte": [
+  [
+   0.22,
+   0.22,
+   0.22
+  ],
+  [
+   0.19,
+   0.19,
+   0.2
+  ],
+  [
+   0.26,
+   0.25,
+   0.24
+  ]
+ ],
+ "malta": [
+  0.62,
+  0.6,
+  0.55
+ ],
+ "grana": 0.06,
+ "chiazze": 0.07,
+ "fonte": "colori indicativi a occhio (canonico)"
+}

@@ -1,0 +1,859 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "porta",
+ "nodo": "E221 edificio · aperture",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "porte, finestre e ferramenta conservate in case e musei, iconografia (canonico)",
+  "regole del villaggio: ambienti/schede-villaggio/regole/"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/porta.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_un_battente",
+      "frequenza": 0.62,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_due_battenti",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.8,
+        "patrizio": 2.5,
+        "misero": 0.4,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "divisa_in_alto_e_basso",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 4,
+        "casa": 1.2
+       },
+       "V-REG": {
+        "britannica": 2,
+        "centro_europea": 1.5
+       }
+      },
+      "nota": "porta da stalla: si apre solo la metà alta"
+     },
+     {
+      "id": "carraia",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3,
+        "campo": 3
+       }
+      },
+      "nota": "grande, spesso con porticina nel battente"
+     },
+     {
+      "id": "graticcio_o_vimini",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 4,
+        "contadino": 1.5,
+        "borghese": 0.1,
+        "re": 0.05
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "porta leggera di rami o canne"
+     },
+     {
+      "id": "tenda_o_pelle",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 5,
+        "artigiano": 0.3,
+        "borghese": 0,
+        "re": 0.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "con_sportello_di_bottega",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "borgo": 3,
+        "città": 5,
+        "isolato": 0,
+        "città_murata": 5
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
+      },
+      "nota": "banco ribaltabile accanto alla porta"
+     }
+    ]
+   },
+   {
+    "id": "testata",
+    "principale": true,
+    "valori": [
+     {
+      "id": "architrave_dritto_di_legno",
+      "frequenza": 0.42,
+      "fonte": "canonico"
+     },
+     {
+      "id": "architrave_dritto_di_pietra",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arco_a_tutto_sesto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arco_ribassato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arco_a_sesto_acuto",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "basso_medioevo": 1.5,
+        "primo_rinascimento": 1.5
+       },
+       "V-MES": {
+        "chiesa": 5
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
+     },
+     {
+      "id": "a_mensole_o_arco_a_spalla",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "nota": "architrave su due mensole sagomate"
+     },
+     {
+      "id": "piattabanda_di_mattoni",
+      "frequenza": 0.02,
+      "fonte": "canonico",
+      "nota": "solo muri di mattoni"
+     }
+    ]
+   },
+   {
+    "id": "costruzione_del_battente",
+    "principale": true,
+    "valori": [
+     {
+      "id": "assi_verticali_e_traverse",
+      "frequenza": 0.48,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi_e_traverse_a_Z",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "traversa diagonale contro il cedimento"
+     },
+     {
+      "id": "doppio_strato_incrociato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5,
+        "patrizio": 2,
+        "misero": 0.5,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "assi verticali fuori, orizzontali dentro, chiodate"
+     },
+     {
+      "id": "a_riquadri",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "patrizio": 3,
+        "nobile": 5,
+        "misero": 0.2,
+        "re": 5
+       },
+       "V-EPO": {
+        "primo_rinascimento": 3,
+        "alto_medioevo": 0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "tronco_spaccato_o_tavolone",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3,
+        "slava": 3
+       }
+      }
+     },
+     {
+      "id": "vimini",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "solo graticcio_o_vimini"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "largo",
+    "campo": [
+     0.76,
+     1.3
+    ],
+    "moda": 0.9,
+    "unita": "m",
+    "fonte": "misurato (porte esterne di case scavate 0,8-1,0, moda 0,9, Burton Dassett Southend, scavo 1986-88, XIII-XV sec.; Walderton 0,82-0,97 dai mortase; porta interna 0,76 Hinton)",
+    "nota": "fra campate anche 1,3-2 m; carraia 1,5-2,4 (BDS) e fino a 3,5 canonico"
+   },
+   {
+    "id": "alto",
+    "campo": [
+     1.6,
+     2.2
+    ],
+    "moda": 1.85,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "porte di casa basse: si entra chinati"
+   },
+   {
+    "id": "soglia_alta",
+    "campo": [
+     0,
+     0.25
+    ],
+    "moda": 0.08,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "spessore_battente",
+    "campo": [
+     0.025,
+     0.12
+    ],
+    "moda": 0.03,
+    "unita": "m",
+    "fonte": "misurato (assi 25-32 mm, Building Conservation; porte a doppio strato 5-10 cm, porta del XIII secolo; portone di chiesa 12 cm, V&A Gannat)"
+   },
+   {
+    "id": "assi_battente",
+    "campo": [
+     2,
+     5
+    ],
+    "moda": 3,
+    "fonte": "scritto (le porte più antiche 2-3 assi, 4 dal XVII secolo; 3-4 traverse)"
+   },
+   {
+    "id": "traverse",
+    "campo": [
+     3,
+     4
+    ],
+    "moda": 3,
+    "fonte": "scritto (Building Conservation)"
+   },
+   {
+    "id": "bandella_lunga",
+    "campo": [
+     0.2,
+     1.2
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "misurato (bandelle di York, XI secolo, 0,20 m; sulle porte grandi le bandelle attraversano il battente: canonico)"
+   },
+   {
+    "id": "cardine_perno_lungo",
+    "campo": [
+     0.08,
+     0.1
+    ],
+    "moda": 0.09,
+    "unita": "m",
+    "fonte": "misurato (perni a gancio 83 e 91 mm, rapporto metalli Oxford Archaeology cap. 15)"
+   },
+   {
+    "id": "portone_di_chiesa",
+    "unita": "m",
+    "fonte": "misurato (Gannat, XIII secolo: 2,56 × 1,83 m, due battenti di quercia)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "cardini",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bandelle_e_cardini_di_ferro",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bandelle_decorate_a_volute",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 2,
+        "patrizio": 3,
+        "misero": 0.33,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      },
+      "nota": "bandelle che si aprono in riccioli o gigli"
+     },
+     {
+      "id": "perno_di_legno_nel_bilico",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "contadino": 1.5,
+        "re": 0.33
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "il battente ruota su un perno infilato in un foro della soglia e dell'architrave"
+     },
+     {
+      "id": "cerniere_di_cuoio",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "re": 0.33
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "chiusura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 3,
+        "re": 0.33
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "chiavistello_di_legno",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "stanga che scorre in occhielli"
+     },
+     {
+      "id": "paletto_di_ferro",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "serratura_a_chiave_con_bocchetta",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "borghese": 2,
+        "patrizio": 3,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "stanga_trasversale_interna",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "trave che sbarra la porta dall'interno"
+     },
+     {
+      "id": "serratura_con_toppa_decorata",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "patrizio": 3,
+        "nobile": 5,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "accessori",
+    "principale": false,
+    "valori": [
+     {
+      "id": "anello_o_battiporta",
+      "frequenza": 0.376,
+      "fonte": "canonico"
+     },
+     {
+      "id": "maniglia_a_staffa",
+      "frequenza": 0.269,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spioncino_o_grata",
+      "frequenza": 0.054,
+      "fonte": "canonico"
+     },
+     {
+      "id": "borchie_o_chiodi_a_vista",
+      "frequenza": 0.161,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "borghese": 1.5,
+        "misero": 0.67,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "porticina_nel_battente",
+      "frequenza": 0.054,
+      "fonte": "canonico",
+      "nota": "solo carraia"
+     },
+     {
+      "id": "gattaiola",
+      "frequenza": 0.032,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sopraluce",
+      "frequenza": 0.054,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 2,
+        "isolato": 0.5,
+        "città_murata": 2
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.376,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ferro_di_cavallo_o_amuleto",
+      "frequenza": 0.129,
+      "fonte": "canonico"
+     },
+     {
+      "id": "croce_o_segno_di_benedizione",
+      "frequenza": 0.129,
+      "fonte": "canonico",
+      "nota": "iniziali segnate col gesso"
+     },
+     {
+      "id": "frasca_della_taverna",
+      "frequenza": 0.032,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "cantina": 15
+       }
+      }
+     },
+     {
+      "id": "ghirlanda_o_ramo",
+      "frequenza": 0.065,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 2,
+        "primavera": 1.5
+       }
+      }
+     },
+     {
+      "id": "graffi_e_ammaccature",
+      "frequenza": 0.161,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "logoro": 2,
+        "rudere": 3
+       }
+      }
+     },
+     {
+      "id": "assi_mancanti_o_cadenti",
+      "frequenza": 0.075,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rotto": 4,
+        "rudere": 6
+       },
+       "V-ABB": {
+        "abitato": 0.2,
+        "rovina_antica": 6
+       }
+      }
+     },
+     {
+      "id": "sbarrata_con_assi",
+      "frequenza": 0.032,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 0,
+        "abbandonato_da_anni": 8,
+        "rovina_antica": 4
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "gradino_o_pietra_davanti",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "panca_accanto",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia_o_pensilina",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stipiti_di_pietra",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete_o_pino",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "grezzo",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "dipinto",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 2,
+        "centro_europea": 1.5
+       }
+      },
+      "nota": "rosso sangue di bue, verde, blu"
+     },
+     {
+      "id": "annerito_dal_fumo_e_dagli_anni",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ETA": {
+        "recente": 0,
+        "secoli": 3
+       }
+      }
+     },
+     {
+      "id": "intagliato",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "patrizio": 3,
+        "nobile": 5,
+        "re": 5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "rivestito_di_ferro",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "castello": 8,
+        "chiesa": 3
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.testata",
+  "forma_base.costruzione_del_battente",
+  "struttura.cardini",
+  "struttura.chiusura",
+  "sopra_addosso.addosso",
+  "materiali_finitura_decoro.finitura"
+ ],
+ "coerenza": [
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "battenti",
+    "traverse",
+    "telaio"
+   ],
+   "regola": "stesso materiale salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "ferramenta_unica",
+   "parti": [
+    "cardini",
+    "chiusura",
+    "maniglia"
+   ],
+   "regola": "stesso stile di ferro; se bandelle decorate allora toppa e battiporta decorati",
+   "fonte": "canonico"
+  },
+  {
+   "id": "testata_e_muro",
+   "parti": [
+    "testata",
+    "muro"
+   ],
+   "regola": "piattabanda solo nei muri di mattoni; archi di pietra solo nei muri di pietra; nel graticcio solo architrave di legno",
+   "fonte": "canonico"
+  },
+  {
+   "id": "chiusura_e_tipo",
+   "parti": [
+    "tipo",
+    "chiusura"
+   ],
+   "regola": "se tenda o vimini allora niente serratura né cardini di ferro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "porte_gemelle",
+   "parti": [
+    "porte della stessa casa"
+   ],
+   "regola": "stesso stile, la porta della strada può essere più ricca",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "casa",
+   "bottega",
+   "stalla",
+   "fienile",
+   "chiesa",
+   "taverna",
+   "cantina",
+   "muro di cinta"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "carraia": {
+    "ammessi_solo": [
+     "stalla",
+     "fienile",
+     "cortile",
+     "muro di cinta"
+    ]
+   },
+   "con_sportello_di_bottega": {
+    "ammessi_solo": [
+     "bottega sulla strada"
+    ]
+   }
+  }
+ }
+}

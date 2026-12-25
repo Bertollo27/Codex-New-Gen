@@ -1,0 +1,174 @@
+[
+ {
+  "forma": "capanna",
+  "copertura": "paglia",
+  "profilo": "dritta",
+  "sul_tetto": [
+   "pertiche_per_la_paglia"
+  ],
+  "superficie": [
+   "muschio"
+  ],
+  "colmo": "avvolto_di_paglia",
+  "bordo": "niente",
+  "attorno": "niente",
+  "tinta": "stagionato",
+  "lusso": 0.1
+ },
+ {
+  "forma": "capanna",
+  "copertura": "coppi",
+  "profilo": "avvallata",
+  "sul_tetto": [
+   "comignolo"
+  ],
+  "superficie": [
+   "licheni",
+   "rattoppi_di_altro_materiale"
+  ],
+  "colmo": "coppi_di_colmo",
+  "bordo": "tavola_intagliata",
+  "attorno": "tetto_vicino_che_si_tocca",
+  "tinta": "vecchio_scuro",
+  "lusso": 0.4
+ },
+ {
+  "forma": "padiglione",
+  "copertura": "tegole_piane",
+  "profilo": "a_campana_svasata_in_basso",
+  "sul_tetto": [
+   "comignolo",
+   "abbaino"
+  ],
+  "superficie": [
+   "pulito"
+  ],
+  "colmo": "cresta_decorata",
+  "bordo": "niente",
+  "attorno": "niente",
+  "tinta": "nuovo",
+  "lusso": 0.6,
+  "muro": "mattoni"
+ },
+ {
+  "forma": "una_falda",
+  "copertura": "scandole",
+  "profilo": "dritta",
+  "sul_tetto": [
+   "pietre_di_zavorra"
+  ],
+  "superficie": [
+   "muschio",
+   "licheni"
+  ],
+  "colmo": "tavole",
+  "bordo": "tavola_di_bordo",
+  "attorno": "scala_appoggiata",
+  "tinta": "stagionato",
+  "lusso": 0.25,
+  "clima": "montano"
+ },
+ {
+  "forma": "mezzo_padiglione",
+  "copertura": "paglia",
+  "profilo": "tonda_morbida",
+  "sul_tetto": [
+   "foro_o_lanterna_del_fumo"
+  ],
+  "superficie": [
+   "pulito"
+  ],
+  "colmo": "cresta_decorata",
+  "bordo": "niente",
+  "attorno": "alberi_che_lo_sovrastano",
+  "tinta": "nuovo",
+  "lusso": 0.2,
+  "muro": "intonaco"
+ },
+ {
+  "forma": "capanna_bassa_fino_a_terra",
+  "copertura": "zolle_erbose",
+  "profilo": "avvallata",
+  "sul_tetto": [
+   "foro_o_lanterna_del_fumo"
+  ],
+  "superficie": [
+   "erba_e_semprevivi"
+  ],
+  "colmo": "zolle_o_lastre",
+  "bordo": "teste_di_cavallo_o_corna_incrociate",
+  "attorno": "niente",
+  "tinta": "stagionato",
+  "lusso": 0.05,
+  "regione": "nordica"
+ },
+ {
+  "forma": "capanna_con_ali_incrociate",
+  "copertura": "ardesia",
+  "profilo": "dritta",
+  "sul_tetto": [
+   "comignolo"
+  ],
+  "superficie": [
+   "neve"
+  ],
+  "colmo": "coppi_di_colmo",
+  "bordo": "muro_del_timpano_sopra_il_tetto",
+  "attorno": "niente",
+  "tinta": "stagionato",
+  "lusso": 0.7,
+  "stagione": "inverno"
+ },
+ {
+  "forma": "capanna",
+  "copertura": "lastre_di_pietra",
+  "profilo": "dritta",
+  "sul_tetto": [
+   "niente"
+  ],
+  "superficie": [
+   "muschio",
+   "pezzi_mancanti"
+  ],
+  "colmo": "zolle_o_lastre",
+  "bordo": "niente",
+  "attorno": "niente",
+  "tinta": "vecchio_scuro",
+  "lusso": 0.35,
+  "muro": "pietra_locale"
+ },
+ {
+  "forma": "cono",
+  "copertura": "piombo_o_rame",
+  "profilo": "dritta",
+  "sul_tetto": [
+   "niente"
+  ],
+  "superficie": [
+   "pulito"
+  ],
+  "colmo": "zolle_o_lastre",
+  "bordo": "niente",
+  "attorno": "niente",
+  "tinta": "stagionato",
+  "lusso": 0.9,
+  "mestiere": "torre"
+ },
+ {
+  "forma": "capanna",
+  "copertura": "canna",
+  "profilo": "avvallata",
+  "sul_tetto": [
+   "foro_o_lanterna_del_fumo"
+  ],
+  "superficie": [
+   "rattoppi_di_altro_materiale",
+   "foglie_e_rami"
+  ],
+  "colmo": "avvolto_di_paglia",
+  "bordo": "tavola_di_bordo",
+  "attorno": "alberi_che_lo_sovrastano",
+  "tinta": "vecchio_scuro",
+  "lusso": 0.15
+ }
+]
