@@ -1,0 +1,766 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "bancone_taverna",
+ "nodo": "O12221 (mobili) · banco di mescita",
+ "data": "2026-12-25",
+ "stato": "seconda compilazione (thread degli impianti dei mestieri, 25/12): allargata dalla prima del thread del metodo; canonico e scritto, misure d'uso; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Wikipedia «Buttery (room)»: nelle case e nei collegi la birra si spillava nella dispensa (buttery) e si passava attraverso uno sportello sul passaggio dei paraventi; il banco a vista nella sala arriva tardi (scritto)",
+  "Wikipedia «Alestake»: palo o frasca appesa fuori dalla casa dove si vendeva birra, obbligatoria nelle ordinanze inglesi del XIV sec. (scritto)",
+  "taglie di conto (tally sticks): bastoni con tacche incise per i debiti, in uso in tutto il medioevo (scritto)",
+  "Tacuinum Sanitatis (XIV sec.), tavole del vino e della birra: botti su cavalletti, brocche e boccali su una tavola, vendita dallo sporto della bottega (canonico)",
+  "Internet Archaeology 24.4 (banchi di vendita in muratura con piano, tipo C senza focolare): il banco in muratura col piano di vendita verso la strada (scritto, di età romana: modello del banco in muratura)",
+  "taverne canoniche dell'iconografia moderna e dei giochi: bancone di assi con fronte chiusa, botti dietro e scaffale dei boccali (canonico, Nico 24/12: «disegni o dettagli famosi o canonici»)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/bancone.py",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.fronte",
+  "struttura.dietro",
+  "sopra_addosso.sopra"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "taverna",
+   "osteria",
+   "locanda",
+   "cantina_di_vendita",
+   "bottega_del_vino"
+  ],
+  "esclusi": [
+   "casa_privata",
+   "chiesa",
+   "camera"
+  ],
+  "per_tipo": {
+   "finestra_banco": {
+    "ammessi": [
+     "bottega_del_vino",
+     "osteria"
+    ]
+   },
+   "sportello_della_dispensa": {
+    "ammessi": [
+     "locanda",
+     "taverna",
+     "castello"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "botti_dietro",
+   "parti": [
+    "dietro",
+    "tipo"
+   ],
+   "regola": "botti_con_asse ha già le botti sotto il piano: dietro non ripete botti su cavalletti",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fronte_col_tipo",
+   "parti": [
+    "fronte",
+    "tipo"
+   ],
+   "regola": "la fronte chiusa (specchiature o assi) solo sul bancone di assi; il banco in muratura ha fronte di muratura; tavola e botti restano aperte",
+   "fonte": "canonico"
+  },
+  {
+   "id": "pianta_col_tipo",
+   "parti": [
+    "pianta",
+    "tipo"
+   ],
+   "regola": "pianta a elle solo per bancone di assi e banco in muratura; ribalta di passaggio solo dove c'è una fronte chiusa",
+   "fonte": "canonico"
+  },
+  {
+   "id": "spina_sulla_botte",
+   "parti": [
+    "spina",
+    "dietro"
+   ],
+   "regola": "cannella o zipolo solo se ci sono botti (dietro o sotto)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "peltro_col_lusso",
+   "parti": [
+    "sopra",
+    "V-LUS"
+   ],
+   "regola": "misure di peltro e brocche smaltate crescono col lusso, boccali di legno e terracotta grezza calano",
+   "fonte": "canonico"
+  },
+  {
+   "id": "segni_e_stato",
+   "parti": [
+    "segni",
+    "V-STA"
+   ],
+   "regola": "spigolo consumato, asse fessa e toppe crescono con l'usura; cerchi di boccale ci sono quasi sempre in un locale abitato",
+   "fonte": "stima"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tavola_su_cavalletti",
+      "frequenza": 0.25,
+      "fonte": "canonico (Tacuinum)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.3
+       }
+      },
+      "nota": "piano di assi su due o tre cavalletti, smontabile"
+     },
+     {
+      "id": "bancone_di_assi",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.5
+       }
+      },
+      "nota": "cassa fissa a montanti con piano spesso e fronte chiusa"
+     },
+     {
+      "id": "botti_con_asse",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.5,
+        "re": 0.1
+       }
+      },
+      "nota": "due o tre botti coricate o in piedi con tavoloni sopra"
+     },
+     {
+      "id": "banco_in_muratura_con_piano",
+      "frequenza": 0.1,
+      "fonte": "scritto (Internet Archaeology 24.4, modello)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      },
+      "nota": "zoccolo di pietra o mattoni intonacato, piano di legno"
+     },
+     {
+      "id": "sportello_della_dispensa",
+      "frequenza": 0.1,
+      "fonte": "scritto (buttery hatch)",
+      "nota": "muro con sportello e mensola: si spilla dietro, si serve dal varco"
+     },
+     {
+      "id": "finestra_banco",
+      "frequenza": 0.1,
+      "fonte": "canonico (sporto di bottega)",
+      "nota": "ribalta di legno incernierata sotto una finestra larga, verso la strada"
+     }
+    ]
+   },
+   {
+    "id": "pianta",
+    "valori": [
+     {
+      "id": "dritta",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_elle",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2
+       }
+      }
+     },
+     {
+      "id": "con_ribalta_di_passaggio",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lunghezza",
+    "campo": [
+     1.2,
+     4.5
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "misura d'uso",
+    "per_forma": {
+     "finestra_banco": [
+      1.0,
+      2.2
+     ],
+     "sportello_della_dispensa": [
+      0.5,
+      1.0
+     ]
+    }
+   },
+   {
+    "id": "altezza",
+    "campo": [
+     0.85,
+     1.1
+    ],
+    "moda": 1.0,
+    "unita": "m",
+    "fonte": "misura d'uso (gomito di chi sta in piedi)",
+    "per_forma": {
+     "tavola_su_cavalletti": [
+      0.75,
+      0.95
+     ]
+    }
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     0.45,
+     0.9
+    ],
+    "moda": 0.65,
+    "unita": "m",
+    "fonte": "misura d'uso",
+    "per_forma": {
+     "finestra_banco": [
+      0.3,
+      0.55
+     ],
+     "sportello_della_dispensa": [
+      0.25,
+      0.45
+     ]
+    }
+   },
+   {
+    "id": "spessore_piano",
+    "campo": [
+     0.035,
+     0.09
+    ],
+    "moda": 0.05,
+    "unita": "m",
+    "fonte": "stima",
+    "sposta": {
+     "V-LUS": {
+      "misero": 0.8,
+      "re": 1.4
+     }
+    }
+   },
+   {
+    "id": "sbalzo_del_piano",
+    "campo": [
+     0.0,
+     0.12
+    ],
+    "moda": 0.05,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "lunghezza_braccio_elle",
+    "campo": [
+     0.9,
+     2.0
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "fronte",
+    "principale": true,
+    "valori": [
+     {
+      "id": "assi_verticali",
+      "frequenza": 0.22,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.4
+       }
+      }
+     },
+     {
+      "id": "pannelli_a_specchiature",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 4
+       }
+      }
+     },
+     {
+      "id": "aperta_con_ripiano",
+      "frequenza": 0.13,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muratura_intonacata",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.45,
+      "fonte": "derivata dai tipi",
+      "nota": "tavola su cavalletti, botti con asse, sportello e finestra (0,6 dei tipi) non hanno fronte"
+     }
+    ]
+   },
+   {
+    "id": "piano",
+    "valori": [
+     {
+      "id": "assi_affiancate",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.5
+       }
+      }
+     },
+     {
+      "id": "tavolone_unico",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "assi_con_bordo_rialzato",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "dietro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "botti_su_cavalletti",
+      "frequenza": 0.45,
+      "fonte": "canonico (Tacuinum)"
+     },
+     {
+      "id": "scaffale_con_boccali",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mensole_a_muro_e_pioli",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "spina",
+    "valori": [
+     {
+      "id": "cannella_di_legno",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "zipolo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      }
+     },
+     {
+      "id": "cannella_di_ottone",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.02,
+        "re": 6
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "boccali_e_brocche",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "misure_di_peltro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "pani_e_formaggio",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tagliere_e_coltello",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lucerna_o_candela",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "taglie_dei_conti",
+      "frequenza": 0.25,
+      "fonte": "scritto (tally sticks)"
+     },
+     {
+      "id": "panno",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bacile_d_acqua",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "appeso",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "boccali_ai_pioli",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mazzi_d_aglio_e_cipolle",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "prosciutto_o_salsicce",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.5
+       }
+      }
+     },
+     {
+      "id": "frasca",
+      "frequenza": 0.15,
+      "fonte": "scritto (alestake)",
+      "nota": "ramo verde appeso: insegna della vendita"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "cerchi_di_boccale",
+      "frequenza": 0.75,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 1,
+        "rovina_antica": 0.3
+       }
+      }
+     },
+     {
+      "id": "spigolo_consumato",
+      "frequenza": 0.5,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 2
+       }
+      }
+     },
+     {
+      "id": "bruciature_di_candela",
+      "frequenza": 0.3,
+      "fonte": "stima"
+     },
+     {
+      "id": "tacche_incise_sul_bordo",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "asse_fessa_con_toppa",
+      "frequenza": 0.2,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      }
+     },
+     {
+      "id": "lucido_d_uso",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "panche_e_sgabelli",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sgabelli_al_banco",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavole_comuni",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "a_terra",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "brocca_grande_o_orcio",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "secchio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia_sparsa",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.1
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "muratura",
+    "valori": [
+     {
+      "id": "pietra_intonacata",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_a_vista",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "valori": [
+     {
+      "id": "grezzo",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "oliato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cerato_e_sagomato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.7,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.2
+       }
+      }
+     },
+     {
+      "id": "modanatura_sul_bordo",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 3
+       }
+      }
+     },
+     {
+      "id": "intaglio_sul_fronte",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.02,
+        "re": 5
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

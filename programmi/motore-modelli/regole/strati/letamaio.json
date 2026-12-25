@@ -1,0 +1,160 @@
+[
+ {
+  "tipo": "cumulo_libero",
+  "maturazione": "misto",
+  "forma": "a_forcate",
+  "cose": [
+   "forca_infilata",
+   "strame_sparso"
+  ],
+  "segni": [
+   "colaticcio",
+   "ortiche_attorno"
+  ],
+  "suolo": "fango",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "recinto_su_tre_lati",
+  "recinto": "assi",
+  "maturazione": "fresco_paglioso",
+  "forma": "pressato_a_strati",
+  "cose": [
+   "asse_per_salire"
+  ],
+  "segni": [
+   "colaticcio"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "contro_il_muro",
+  "maturazione": "maturo_scuro",
+  "forma": "sfatto_e_basso",
+  "cose": [
+   "niente"
+  ],
+  "segni": [
+   "ortiche_attorno"
+  ],
+  "suolo": "erba_rada",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "cordolo_di_pietre",
+  "maturazione": "misto",
+  "forma": "pressato_a_strati",
+  "cose": [
+   "forca_infilata"
+  ],
+  "segni": [
+   "colaticcio"
+  ],
+  "suolo": "fango",
+  "legno": "quercia",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "recinto_su_tre_lati",
+  "recinto": "graticcio",
+  "maturazione": "maturo_scuro",
+  "forma": "a_forcate",
+  "cose": [
+   "strame_sparso"
+  ],
+  "segni": [
+   "ortiche_attorno"
+  ],
+  "suolo": "erba_rada",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "cumulo_libero",
+  "maturazione": "fresco_paglioso",
+  "forma": "sfatto_e_basso",
+  "cose": [
+   "strame_sparso",
+   "asse_per_salire"
+  ],
+  "segni": [
+   "niente"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "abete",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "contro_il_muro",
+  "maturazione": "misto",
+  "forma": "a_forcate",
+  "cose": [
+   "forca_infilata",
+   "strame_sparso"
+  ],
+  "segni": [
+   "colaticcio",
+   "ortiche_attorno"
+  ],
+  "suolo": "fango",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "recinto_su_tre_lati",
+  "recinto": "pali_e_pertiche",
+  "maturazione": "misto",
+  "forma": "sfatto_e_basso",
+  "cose": [
+   "niente"
+  ],
+  "segni": [
+   "colaticcio"
+  ],
+  "suolo": "fango",
+  "legno": "quercia",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "cordolo_di_pietre",
+  "maturazione": "fresco_paglioso",
+  "forma": "a_forcate",
+  "cose": [
+   "asse_per_salire"
+  ],
+  "segni": [
+   "ortiche_attorno"
+  ],
+  "suolo": "erba_rada",
+  "legno": "abete",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "cumulo_libero",
+  "maturazione": "maturo_scuro",
+  "forma": "pressato_a_strati",
+  "cose": [
+   "forca_infilata"
+  ],
+  "segni": [
+   "colaticcio"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "castagno",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ }
+]

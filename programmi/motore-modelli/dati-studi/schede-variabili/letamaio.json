@@ -1,0 +1,357 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "letamaio",
+ "nodo": "E221 (edificio, annesso) · tipo letamaio di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da iconografia, trattati agrari e casi reali di letamai di cortile; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "letamaio davanti o accanto alla stalla nel cortile contadino (Misthaufen dell'Europa centrale, fumier francese): cumulo di strame e sterco a forcate, alto 1-1,5 m (canonico)",
+  "trattati agrari medievali (Walter of Henley, Piero de' Crescenzi): letame ammucchiato, tenuto umido e girato, portato sui campi in autunno e primavera (canonico)",
+  "casi reali di letamai vecchi: base scura e compatta, sopra le forcate fresche chiare di paglia, colaticcio nero che cola in una pozza, ortiche e romici tutto attorno (stima)",
+  "concimaie con cordolo di pietre o recinto di assi e graticcio per tenere il cumulo (canonico, più comuni dal tardo medioevo)"
+ ],
+ "pezzo_motore": "letamaio (codice/annesso.py + annesso_letamaio.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cumulo_libero",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "cordolo_di_pietre",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "recinto_su_tre_lati",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contro_il_muro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "addossato al muro della stalla o della casa"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     1.6,
+     4.5
+    ],
+    "moda": 2.6,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "largo",
+    "campo": [
+     1.2,
+     3.0
+    ],
+    "moda": 1.8,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "alto",
+    "campo": [
+     0.6,
+     1.5
+    ],
+    "moda": 1.0,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "recinto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "graticcio",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_e_pertiche",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "solo per il recinto su tre lati"
+   },
+   {
+    "id": "maturazione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fresco_paglioso",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "misto",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "maturo_scuro",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "forma_del_cumulo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_forcate",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pressato_a_strati",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "lati quasi a piombo, strati visibili"
+     },
+     {
+      "id": "sfatto_e_basso",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.5,
+        "rudere": 2
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "cose",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "forca_infilata",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "strame_sparso",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asse_per_salire",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "colaticcio",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ortiche_attorno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fango",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "erba_rada",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.maturazione",
+  "struttura.forma_del_cumulo"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "davanti alla stalla",
+   "accanto al porcile",
+   "dietro la casa"
+  ],
+  "esclusi": [
+   "accanto al pozzo",
+   "dentro casa",
+   "piazza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "lontano_dal_pozzo",
+   "parti": [
+    "posto"
+   ],
+   "regola": "mai a monte o accanto al pozzo",
+   "fonte": "canonico"
+  },
+  {
+   "id": "recinto_solo_tre_lati",
+   "parti": [
+    "tipo",
+    "recinto"
+   ],
+   "regola": "il recinto c'è solo nel tipo recinto su tre lati",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fresco_in_cima",
+   "parti": [
+    "maturazione"
+   ],
+   "regola": "lo strame fresco sta sempre in cima, il maturo in basso",
+   "fonte": "canonico"
+  }
+ ]
+}

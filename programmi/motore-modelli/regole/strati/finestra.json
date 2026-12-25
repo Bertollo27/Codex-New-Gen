@@ -1,0 +1,146 @@
+[
+ {
+  "forma": "quadrata_piccola",
+  "chiusura": "aperta_solo_scuri",
+  "scuri": "un_anta_interna",
+  "cornice": "nessuna",
+  "accessori": [],
+  "addosso": "niente",
+  "attorno": "muro_pieno",
+  "legno": "abete_o_pino",
+  "finitura": "grezzo",
+  "lusso": 0.12,
+  "muro": "intonaco"
+ },
+ {
+  "forma": "rettangolare_alta",
+  "chiusura": "tela_oliata_o_carta",
+  "scuri": "due_ante_esterne",
+  "cornice": "stipiti_e_architrave_di_legno",
+  "accessori": [
+   "asta_dello_scuro"
+  ],
+  "addosso": "luce_accesa_dentro",
+  "attorno": "altra_finestra_gemella",
+  "legno": "quercia",
+  "finitura": "dipinto",
+  "lusso": 0.25,
+  "muro": "mattoni"
+ },
+ {
+  "forma": "feritoia_strombata",
+  "chiusura": "aperta_solo_scuri",
+  "scuri": "nessuno",
+  "cornice": "nessuna",
+  "accessori": [],
+  "addosso": "ragnatele",
+  "attorno": "muro_pieno",
+  "legno": "quercia",
+  "finitura": "grezzo",
+  "lusso": 0.1,
+  "muro": "pietra"
+ },
+ {
+  "forma": "ad_arco",
+  "chiusura": "vetro_a_tondi_legati_a_piombo",
+  "scuri": "due_ante_esterne",
+  "cornice": "cornice_di_pietra",
+  "accessori": [
+   "vaso_o_cassetta_di_fiori"
+  ],
+  "addosso": "niente",
+  "attorno": "rampicante_attorno",
+  "legno": "castagno",
+  "finitura": "dipinto",
+  "lusso": 0.55,
+  "muro": "conci"
+ },
+ {
+  "forma": "bifora",
+  "chiusura": "vetro_a_losanghe_legate_a_piombo",
+  "scuri": "un_anta_interna",
+  "cornice": "cornice_scolpita",
+  "accessori": [
+   "sedili_di_pietra_nello_sguancio"
+  ],
+  "addosso": "luce_accesa_dentro",
+  "attorno": "muro_pieno",
+  "legno": "quercia",
+  "finitura": "intagliato",
+  "lusso": 0.85,
+  "muro": "conci"
+ },
+ {
+  "forma": "a_croce",
+  "chiusura": "vetro_a_tondi_legati_a_piombo",
+  "scuri": "a_stecche_inclinate",
+  "cornice": "cornice_di_pietra",
+  "accessori": [
+   "gabbia_d_uccello"
+  ],
+  "addosso": "niente",
+  "attorno": "insegna_o_tenda_sopra",
+  "legno": "castagno",
+  "finitura": "grezzo",
+  "lusso": 0.7,
+  "muro": "pietra"
+ },
+ {
+  "forma": "sotto_la_gronda",
+  "chiusura": "corno_o_pergamena",
+  "scuri": "anta_a_ribalta_in_alto",
+  "cornice": "nessuna",
+  "accessori": [
+   "asta_dello_scuro"
+  ],
+  "addosso": "fuliggine_sopra",
+  "attorno": "muro_pieno",
+  "legno": "abete_o_pino",
+  "finitura": "annerito",
+  "lusso": 0.12,
+  "muro": "terra"
+ },
+ {
+  "forma": "quadrata_piccola",
+  "chiusura": "tela_oliata_o_carta",
+  "scuri": "scorrevole",
+  "cornice": "davanzale_sporgente",
+  "accessori": [
+   "mensola_per_il_pane"
+  ],
+  "addosso": "rotta_o_tappata",
+  "attorno": "muro_pieno",
+  "legno": "abete_o_pino",
+  "finitura": "annerito",
+  "lusso": 0.25,
+  "muro": "pietra"
+ },
+ {
+  "forma": "rettangolare_alta",
+  "chiusura": "grata_di_legno_o_ferro",
+  "scuri": "due_ante_esterne",
+  "cornice": "stipiti_e_architrave_di_legno",
+  "accessori": [
+   "panni_stesi_sotto"
+  ],
+  "addosso": "scuro_che_pende",
+  "attorno": "muro_pieno",
+  "legno": "castagno",
+  "finitura": "grezzo",
+  "lusso": 0.25,
+  "muro": "intonaco"
+ },
+ {
+  "forma": "ad_arco",
+  "chiusura": "grata_di_legno_o_ferro",
+  "scuri": "un_anta_interna",
+  "cornice": "cornice_di_pietra",
+  "accessori": [],
+  "addosso": "ghiaccio_o_brina",
+  "attorno": "altra_finestra_gemella",
+  "legno": "quercia",
+  "finitura": "dipinto",
+  "lusso": 0.4,
+  "muro": "pietra"
+ }
+]

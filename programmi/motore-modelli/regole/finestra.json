@@ -1,0 +1,360 @@
+{
+ "formato": "regole/1",
+ "pezzo": "finestra",
+ "nota": "Finestra nel suo tratto di muro (guscio della casa). Struttura minima nel codice (codice/finestra.py), variabili dalla scheda ricerca-reale/schede-variabili/finestra.json; qui misure per forma, tinte e coerenze.",
+ "misure": {
+  "davanzale_da_terra": {
+   "campo": [
+    0.7,
+    1.6
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "scheda delle variabili finestra.json (canonico)"
+  }
+ },
+ "misure_per_forma": {
+  "quadrata_piccola": {
+   "largo": [
+    0.35,
+    0.6
+   ],
+   "davanzale": [
+    0.9,
+    1.4
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico): luci piccole delle case contadine"
+  },
+  "rettangolare_alta": {
+   "largo": [
+    0.45,
+    0.75
+   ],
+   "alto": [
+    0.8,
+    1.3
+   ],
+   "davanzale": [
+    0.8,
+    1.1
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico)"
+  },
+  "feritoia_strombata": {
+   "largo": [
+    0.12,
+    0.22
+   ],
+   "alto": [
+    0.6,
+    1.0
+   ],
+   "davanzale": [
+    1.0,
+    1.5
+   ],
+   "strombatura": [
+    25,
+    45
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico): strombatura 25-45 gradi"
+  },
+  "ad_arco": {
+   "largo": [
+    0.45,
+    0.75
+   ],
+   "alto": [
+    0.8,
+    1.3
+   ],
+   "davanzale": [
+    0.8,
+    1.2
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico)"
+  },
+  "bifora": {
+   "largo": [
+    0.75,
+    1.2
+   ],
+   "alto": [
+    1.0,
+    1.5
+   ],
+   "davanzale": [
+    0.8,
+    1.1
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico)"
+  },
+  "a_croce": {
+   "largo": [
+    0.8,
+    1.2
+   ],
+   "alto": [
+    1.1,
+    1.6
+   ],
+   "davanzale": [
+    0.7,
+    1.0
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico)"
+  },
+  "sotto_la_gronda": {
+   "largo": [
+    0.3,
+    0.55
+   ],
+   "alto": [
+    0.25,
+    0.4
+   ],
+   "davanzale": [
+    1.6,
+    1.9
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico): luce bassa sotto le travi del tetto"
+  },
+  "a_banco_di_bottega": {
+   "largo": [
+    0.9,
+    1.2
+   ],
+   "alto": [
+    0.8,
+    1.1
+   ],
+   "davanzale": [
+    0.7,
+    0.8
+   ],
+   "fonte": "scheda delle variabili finestra.json (canonico)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "spessore_muro": {
+  "pietra": [
+   0.53,
+   0.9
+  ],
+  "mattoni": [
+   0.3,
+   0.45
+  ],
+  "intonaco": [
+   0.2,
+   0.3
+  ],
+  "fonte": "pietra: ricerca-reale/ambienti/E221-casa-intera (scavi, muri di pietra o terra 0,53-0,94 m, moda 0,72); mattoni e intonaco come regole/muro.json spessore_per_tipo"
+ },
+ "intonaco_casa": [
+  "scialbo_di_calce",
+  "intonaco_di_terra"
+ ],
+ "coerenza_muro": {
+  "ad_arco": [
+   "pietra",
+   "conci"
+  ],
+  "bifora": [
+   "pietra",
+   "conci"
+  ],
+  "a_croce": [
+   "conci",
+   "pietra"
+  ],
+  "feritoia_strombata": [
+   "pietra",
+   "conci"
+  ],
+  "altre": [
+   "pietra",
+   "conci",
+   "mattoni",
+   "intonaco",
+   "terra"
+  ],
+  "fonte": "come la porta: archi e croci di pietra solo in muri di pietra"
+ },
+ "tinte_luce": {
+  "tela_oliata_o_carta": [
+   0.86,
+   0.76,
+   0.52
+  ],
+  "corno_o_pergamena": [
+   0.82,
+   0.66,
+   0.38
+  ],
+  "vetro": [
+   0.55,
+   0.66,
+   0.6
+  ],
+  "vetrata": [
+   [
+    0.62,
+    0.12,
+    0.1
+   ],
+   [
+    0.12,
+    0.22,
+    0.55
+   ],
+   [
+    0.75,
+    0.6,
+    0.15
+   ],
+   [
+    0.18,
+    0.42,
+    0.2
+   ],
+   [
+    0.5,
+    0.25,
+    0.5
+   ]
+  ],
+  "fonte": "colori d'uso: tela oliata giallina, corno ambrato, vetro verdognolo di bosco"
+ },
+ "tinte_dipinto": [
+  [
+   0.45,
+   0.17,
+   0.12
+  ],
+  [
+   0.22,
+   0.33,
+   0.22
+  ],
+  [
+   0.26,
+   0.31,
+   0.37
+  ],
+  [
+   0.56,
+   0.42,
+   0.2
+  ],
+  [
+   0.35,
+   0.22,
+   0.14
+  ]
+ ],
+ "tenda": [
+  [
+   0.62,
+   0.18,
+   0.12
+  ],
+  [
+   0.88,
+   0.82,
+   0.66
+  ]
+ ],
+ "fiori": [
+  [
+   0.85,
+   0.2,
+   0.18
+  ],
+  [
+   0.95,
+   0.8,
+   0.25
+  ],
+  [
+   0.9,
+   0.9,
+   0.85
+  ],
+  [
+   0.6,
+   0.3,
+   0.7
+  ]
+ ],
+ "verde": [
+  [
+   0.22,
+   0.38,
+   0.14
+  ],
+  [
+   0.3,
+   0.45,
+   0.18
+  ],
+  [
+   0.18,
+   0.3,
+   0.12
+  ]
+ ],
+ "panni": [
+  [
+   0.85,
+   0.82,
+   0.72
+  ],
+  [
+   0.55,
+   0.45,
+   0.3
+  ],
+  [
+   0.4,
+   0.45,
+   0.55
+  ],
+  [
+   0.7,
+   0.3,
+   0.2
+  ]
+ ],
+ "variabili": {
+  "scheda": "finestra",
+  "tutte": true,
+  "file": "schede-variabili/finestra.json",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "chiusura": "forma_base.chiusura_della_luce",
+   "scuri": "forma_base.scuri",
+   "cornice": "struttura.cornice",
+   "accessori": "struttura.accessori",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura"
+  },
+  "non_costruibili": {
+   "forma": [
+    "a_banco_di_bottega"
+   ],
+   "chiusura": [
+    "vetrata_colorata"
+   ],
+   "nota": "bottega solo in città e vetrata solo in chiesa: nel villaggio di casa non si estraggono"
+  },
+  "nota": "ogni finestra scrive in regole.variabili valore e stato; l'etichetta viene da righe_pezzo"
+ }
+}
