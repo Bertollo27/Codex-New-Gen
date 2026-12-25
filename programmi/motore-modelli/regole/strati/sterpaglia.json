@@ -1,0 +1,12 @@
+[
+ {"tipo":"roveto_fitto","stagione":"estate","estensione":"macchia","posto":"bordo_campo","segni":["canne_secche"]},
+ {"tipo":"margine_incolto","stagione":"estate","estensione":"fascia_lunga","posto":"piede_dei_muri","segni":["cardi_secchi"]},
+ {"tipo":"felceto","stagione":"autunno","estensione":"macchia","posto":"lungo_il_fosso","segni":[]},
+ {"tipo":"sterpaglia_secca","stagione":"inverno","estensione":"chiazza","posto":"bordo_campo","segni":["canne_secche","cardi_secchi"]},
+ {"tipo":"rovi_sulle_macerie","stagione":"primavera","estensione":"chiazza","posto":"rudere","segni":["sassi_e_macerie"]},
+ {"tipo":"roveto_fitto","stagione":"inverno","estensione":"macchia","posto":"bordo_campo","segni":["vitalba","cardi_secchi"]},
+ {"tipo":"margine_incolto","stagione":"autunno","estensione":"macchia","posto":"rudere","segni":["sassi_e_macerie","vitalba"]},
+ {"tipo":"felceto","stagione":"estate","estensione":"fascia_lunga","posto":"piede_dei_muri","segni":[]},
+ {"tipo":"sterpaglia_secca","stagione":"autunno","estensione":"fascia_lunga","posto":"lungo_il_fosso","segni":["cardi_secchi"]},
+ {"tipo":"roveto_fitto","stagione":"primavera","estensione":"chiazza","posto":"lungo_il_fosso","segni":["vitalba"]}
+]

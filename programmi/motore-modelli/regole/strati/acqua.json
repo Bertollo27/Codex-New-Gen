@@ -1,0 +1,12 @@
+[
+ {"tipo": "ruscello", "corso": "a_meandri", "sponda": "erba_e_terra", "opere": ["passerella_o_pietre_di_guado"], "in_acqua": ["limpida", "foglie_galleggianti"], "riva": ["salici_e_ontani", "sentiero"], "fondo": "sassi_e_ghiaia"},
+ {"tipo": "ruscello", "corso": "a_salti_e_sassi", "sponda": "sassi", "opere": ["nessuna"], "in_acqua": ["limpida"], "riva": ["salici_e_ontani", "massi"], "fondo": "roccia"},
+ {"tipo": "fiume", "corso": "a_meandri", "sponda": "muro_di_pietra", "opere": ["ruota_del_mulino", "pietre_per_lavare"], "in_acqua": ["torbida", "nebbia_sull_acqua"], "riva": ["case_o_mulino"], "fondo": "fango"},
+ {"tipo": "fosso_di_scolo", "corso": "dritto_scavato", "sponda": "erba_e_terra", "opere": ["nessuna"], "in_acqua": ["torbida", "lenticchia_d_acqua"], "riva": ["prato", "sentiero"], "fondo": "fango"},
+ {"tipo": "stagno_o_peschiera", "corso": "fermo", "sponda": "canne_e_giunchi", "opere": ["pontile_o_approdo"], "in_acqua": ["limpida", "ninfee", "anatre_o_oche"], "riva": ["canneto", "salici_e_ontani"], "fondo": "fango"},
+ {"tipo": "gora_del_mulino", "corso": "dritto_scavato", "sponda": "palizzata_di_pali", "opere": ["chiusa_o_paratoia"], "in_acqua": ["torbida"], "riva": ["case_o_mulino", "prato"], "fondo": "sassi_e_ghiaia"},
+ {"tipo": "lavatoio_o_abbeveratoio", "corso": "fermo", "sponda": "muro_di_pietra", "opere": ["pietre_per_lavare"], "in_acqua": ["limpida", "lenticchia_d_acqua"], "riva": ["prato", "sentiero"], "fondo": "roccia"},
+ {"tipo": "ruscello", "corso": "a_salti_e_sassi", "sponda": "argine_di_pietre_a_secco", "opere": ["passerella_o_pietre_di_guado"], "in_acqua": ["limpida", "nebbia_sull_acqua"], "riva": ["salici_e_ontani", "case_o_mulino"], "fondo": "sassi_e_ghiaia"},
+ {"tipo": "palude", "corso": "fermo", "sponda": "canne_e_giunchi", "opere": ["passerella_o_pietre_di_guado"], "in_acqua": ["ghiaccio"], "riva": ["canneto", "salici_e_ontani"], "fondo": "fango"},
+ {"tipo": "fiume", "corso": "a_meandri", "sponda": "erba_e_terra", "opere": ["nassa_o_rete_da_pesca"], "in_acqua": ["torbida", "anatre_o_oche"], "riva": ["canneto", "prato"], "fondo": "sabbia", "uccelli": "oca"}
+]

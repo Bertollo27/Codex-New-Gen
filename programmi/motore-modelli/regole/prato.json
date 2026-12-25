@@ -1,0 +1,908 @@
+{
+ "pezzo": "prato",
+ "nota": "Manto erboso a regole (25/12, thread alberi e cespugli). Tinte sRGB. Misure canoniche (flore dei pascoli e dei calpestii dell'Europa centrale, vegetazione ruderale).",
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "lato_m": [
+  3.6,
+  4.4
+ ],
+ "terreno": {
+  "passo_m": 0.04,
+  "rilievo_m": 0.03,
+  "terra": [
+   0.36,
+   0.27,
+   0.18
+  ],
+  "terra_bagnata": [
+   0.22,
+   0.17,
+   0.12
+  ],
+  "fango": [
+   0.25,
+   0.2,
+   0.14
+  ],
+  "fonte": "misura d'uso"
+ },
+ "tipi": {
+  "prato_rasato_dal_pascolo": {
+   "alto_m": [
+    0.03,
+    0.07
+   ],
+   "carte_m2": 260,
+   "copertura": [
+    0.85,
+    1.0
+   ],
+   "rifiutati": 0.1,
+   "fonte": "canonico: cotica brucata 2-6 cm; ciuffi rifiutati alti 15-30 cm attorno allo sterco"
+  },
+  "erba_alta": {
+   "alto_m": [
+    0.35,
+    0.8
+   ],
+   "carte_m2": 85,
+   "copertura": [
+    0.9,
+    1.0
+   ],
+   "spighe": 0.45,
+   "fonte": "canonico: prato da fieno a giugno 40-80 cm, pannocchie di erba mazzolina e spighe di loglio"
+  },
+  "erbacce_ai_muri": {
+   "alto_m": [
+    0.12,
+    0.35
+   ],
+   "carte_m2": 150,
+   "copertura": [
+    0.6,
+    0.9
+   ],
+   "fascia_muro_m": [
+    0.3,
+    1.0
+   ],
+   "fonte": "canonico: fascia al piede del muro, nitrofile più alte vicino al muro"
+  },
+  "erba_calpestata_a_chiazze": {
+   "alto_m": [
+    0.04,
+    0.14
+   ],
+   "carte_m2": 170,
+   "copertura": [
+    0.35,
+    0.7
+   ],
+   "fonte": "canonico: Lolio-Plantaginetum dei calpestii, terra nuda dove si passa"
+  },
+  "prato_falciato": {
+   "alto_m": [
+    0.05,
+    0.08
+   ],
+   "carte_m2": 220,
+   "copertura": [
+    0.9,
+    1.0
+   ],
+   "andane": [
+    1,
+    2
+   ],
+   "fonte": "canonico: stoppia di 5-8 cm, fieno in andane larghe 0,6-1 m"
+  }
+ },
+ "piante": {
+  "graminacee": {
+   "rosette": {},
+   "alte": {},
+   "fonte": "canonico"
+  },
+  "graminacee_e_fiori": {
+   "rosette": {
+    "margherita": 1.5,
+    "tarassaco": 0.6
+   },
+   "alte": {},
+   "fonte": "canonico"
+  },
+  "trifoglio_e_piantaggine": {
+   "rosette": {
+    "piantaggine_maggiore": 3.0,
+    "piantaggine_lanciuola": 1.5
+   },
+   "trifoglio": 0.35,
+   "alte": {},
+   "fonte": "canonico: cotica di pascolo e calpestio"
+  },
+  "ortiche_e_romice": {
+   "rosette": {
+    "romice": 0.5
+   },
+   "alte": {
+    "ortica": 2.5
+   },
+   "fonte": "canonico: Urtica dioica a gruppi 0,6-1,2 m, Rumex obtusifolius foglie 15-30 cm, pannocchia rugginosa"
+  },
+  "cardi_e_bardana": {
+   "rosette": {
+    "bardana": 0.25
+   },
+   "alte": {
+    "cardo": 0.6
+   },
+   "fonte": "canonico: Cirsium 0,6-1,5 m capolini porpora, Arctium foglie a cuore fino a 50 cm"
+  }
+ },
+ "rosette": {
+  "piantaggine_maggiore": {
+   "foglie": [
+    5,
+    9
+   ],
+   "lung_m": [
+    0.06,
+    0.14
+   ],
+   "sagoma": "ovale_picciolo",
+   "colore": [
+    0.22,
+    0.36,
+    0.13
+   ],
+   "spighe": [
+    1,
+    3
+   ],
+   "spiga_m": [
+    0.08,
+    0.18
+   ],
+   "fonte": "canonico: Plantago major, foglie ovate a terra con nervi paralleli, spighe sottili"
+  },
+  "piantaggine_lanciuola": {
+   "foglie": [
+    6,
+    12
+   ],
+   "lung_m": [
+    0.1,
+    0.2
+   ],
+   "sagoma": "lanceolata",
+   "colore": [
+    0.24,
+    0.36,
+    0.15
+   ],
+   "testine": [
+    2,
+    5
+   ],
+   "spiga_m": [
+    0.2,
+    0.4
+   ],
+   "fonte": "canonico: Plantago lanceolata, testine scure con anello di stami bianchi"
+  },
+  "tarassaco": {
+   "foglie": [
+    6,
+    12
+   ],
+   "lung_m": [
+    0.1,
+    0.22
+   ],
+   "sagoma": "runcinata",
+   "colore": [
+    0.25,
+    0.4,
+    0.14
+   ],
+   "fonte": "canonico: Taraxacum, foglie a denti rivolti indietro"
+  },
+  "margherita": {
+   "foglie": [
+    5,
+    10
+   ],
+   "lung_m": [
+    0.025,
+    0.05
+   ],
+   "sagoma": "spatola",
+   "colore": [
+    0.24,
+    0.38,
+    0.14
+   ],
+   "fonte": "canonico: Bellis perennis"
+  },
+  "romice": {
+   "foglie": [
+    4,
+    8
+   ],
+   "lung_m": [
+    0.15,
+    0.3
+   ],
+   "sagoma": "lanceolata_larga",
+   "colore": [
+    0.2,
+    0.32,
+    0.12
+   ],
+   "pannocchia_m": [
+    0.5,
+    1.0
+   ],
+   "fonte": "canonico: Rumex obtusifolius, nervo rossastro, pannocchia di frutti rugginosi"
+  },
+  "bardana": {
+   "foglie": [
+    3,
+    6
+   ],
+   "lung_m": [
+    0.25,
+    0.45
+   ],
+   "sagoma": "cuore_largo",
+   "colore": [
+    0.2,
+    0.33,
+    0.13
+   ],
+   "fonte": "canonico: Arctium, foglie a cuore grandi, rovescio grigio"
+  }
+ },
+ "sagome": {
+  "ovale_picciolo": [
+   [
+    0,
+    0
+   ],
+   [
+    0.03,
+    0.2
+   ],
+   [
+    0.2,
+    0.32
+   ],
+   [
+    0.3,
+    0.55
+   ],
+   [
+    0.26,
+    0.8
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.26,
+    0.8
+   ],
+   [
+    -0.3,
+    0.55
+   ],
+   [
+    -0.2,
+    0.32
+   ],
+   [
+    -0.03,
+    0.2
+   ]
+  ],
+  "lanceolata_larga": [
+   [
+    0,
+    0
+   ],
+   [
+    0.12,
+    0.12
+   ],
+   [
+    0.2,
+    0.35
+   ],
+   [
+    0.18,
+    0.65
+   ],
+   [
+    0.08,
+    0.9
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.08,
+    0.9
+   ],
+   [
+    -0.18,
+    0.65
+   ],
+   [
+    -0.2,
+    0.35
+   ],
+   [
+    -0.12,
+    0.12
+   ]
+  ],
+  "runcinata": [
+   [
+    0,
+    0
+   ],
+   [
+    0.04,
+    0.1
+   ],
+   [
+    0.14,
+    0.14
+   ],
+   [
+    0.07,
+    0.25
+   ],
+   [
+    0.18,
+    0.32
+   ],
+   [
+    0.09,
+    0.44
+   ],
+   [
+    0.21,
+    0.52
+   ],
+   [
+    0.11,
+    0.64
+   ],
+   [
+    0.22,
+    0.74
+   ],
+   [
+    0.14,
+    0.88
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.14,
+    0.88
+   ],
+   [
+    -0.22,
+    0.74
+   ],
+   [
+    -0.11,
+    0.64
+   ],
+   [
+    -0.21,
+    0.52
+   ],
+   [
+    -0.09,
+    0.44
+   ],
+   [
+    -0.18,
+    0.32
+   ],
+   [
+    -0.07,
+    0.25
+   ],
+   [
+    -0.14,
+    0.14
+   ],
+   [
+    -0.04,
+    0.1
+   ]
+  ],
+  "spatola": [
+   [
+    0,
+    0
+   ],
+   [
+    0.06,
+    0.3
+   ],
+   [
+    0.2,
+    0.6
+   ],
+   [
+    0.24,
+    0.82
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.24,
+    0.82
+   ],
+   [
+    -0.2,
+    0.6
+   ],
+   [
+    -0.06,
+    0.3
+   ]
+  ],
+  "cuore_largo": [
+   [
+    0,
+    0
+   ],
+   [
+    0.25,
+    -0.05
+   ],
+   [
+    0.42,
+    0.12
+   ],
+   [
+    0.45,
+    0.42
+   ],
+   [
+    0.3,
+    0.75
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    -0.3,
+    0.75
+   ],
+   [
+    -0.45,
+    0.42
+   ],
+   [
+    -0.42,
+    0.12
+   ],
+   [
+    -0.25,
+    -0.05
+   ]
+  ]
+ },
+ "fiori": {
+  "margherite_e_trifoglio": {
+   "tipi": {
+    "margherita": 0.6,
+    "trifoglio": 0.4
+   },
+   "per_m2": 30,
+   "fonte": "canonico"
+  },
+  "tarassaco": {
+   "tipi": {
+    "tarassaco": 0.7,
+    "soffione": 0.3
+   },
+   "per_m2": 14,
+   "fonte": "canonico: soffioni a 30-40 cm, capolini 3-5 cm"
+  },
+  "ranuncoli": {
+   "tipi": {
+    "ranuncolo": 1.0
+   },
+   "per_m2": 30,
+   "fonte": "canonico: Ranunculus acris 30-80 cm, fiore giallo lucido 2 cm"
+  },
+  "papaveri": {
+   "tipi": {
+    "papavero": 0.85,
+    "boccio": 0.15
+   },
+   "per_m2": 26,
+   "fonte": "canonico: Papaver rhoeas 30-60 cm, 4 petali rossi 5-8 cm, macchia nera"
+  },
+  "fiordalisi_e_camomilla": {
+   "tipi": {
+    "fiordaliso": 0.5,
+    "camomilla": 0.5
+   },
+   "per_m2": 20,
+   "fonte": "canonico: Centaurea cyanus 30-70 cm, Matricaria 15-40 cm"
+  },
+  "nessuno": {
+   "tipi": {},
+   "per_m2": 0
+  }
+ },
+ "fiore": {
+  "margherita": {
+   "d_m": 0.02,
+   "stelo_m": [
+    0.03,
+    0.1
+   ],
+   "raggi": [
+    0.97,
+    0.97,
+    0.95
+   ],
+   "disco": [
+    0.95,
+    0.75,
+    0.15
+   ]
+  },
+  "camomilla": {
+   "d_m": 0.022,
+   "stelo_m": [
+    0.15,
+    0.4
+   ],
+   "raggi": [
+    0.97,
+    0.97,
+    0.95
+   ],
+   "disco": [
+    0.95,
+    0.8,
+    0.2
+   ]
+  },
+  "trifoglio": {
+   "d_m": 0.02,
+   "stelo_m": [
+    0.04,
+    0.12
+   ],
+   "testa": [
+    0.95,
+    0.93,
+    0.88
+   ]
+  },
+  "tarassaco": {
+   "d_m": 0.04,
+   "stelo_m": [
+    0.08,
+    0.25
+   ],
+   "raggi": [
+    0.98,
+    0.8,
+    0.05
+   ]
+  },
+  "soffione": {
+   "d_m": 0.045,
+   "stelo_m": [
+    0.25,
+    0.4
+   ],
+   "testa": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  "ranuncolo": {
+   "d_m": 0.022,
+   "stelo_m": [
+    0.3,
+    0.6
+   ],
+   "petali": [
+    0.98,
+    0.84,
+    0.05
+   ],
+   "n": 5
+  },
+  "papavero": {
+   "d_m": 0.065,
+   "stelo_m": [
+    0.3,
+    0.6
+   ],
+   "petali": [
+    0.85,
+    0.08,
+    0.05
+   ],
+   "n": 4,
+   "centro": [
+    0.1,
+    0.08,
+    0.08
+   ]
+  },
+  "boccio": {
+   "d_m": 0.02,
+   "stelo_m": [
+    0.25,
+    0.5
+   ],
+   "testa": [
+    0.3,
+    0.42,
+    0.18
+   ]
+  },
+  "fiordaliso": {
+   "d_m": 0.035,
+   "stelo_m": [
+    0.3,
+    0.6
+   ],
+   "raggi": [
+    0.18,
+    0.32,
+    0.85
+   ],
+   "disco": [
+    0.25,
+    0.2,
+    0.5
+   ]
+  }
+ },
+ "colori": {
+  "verde_pieno": [
+   [
+    0.3,
+    0.45,
+    0.15
+   ],
+   [
+    0.36,
+    0.5,
+    0.18
+   ],
+   [
+    0.26,
+    0.4,
+    0.13
+   ]
+  ],
+  "giallo_secco": [
+   [
+    0.62,
+    0.56,
+    0.3
+   ],
+   [
+    0.55,
+    0.5,
+    0.26
+   ],
+   [
+    0.45,
+    0.45,
+    0.22
+   ]
+  ],
+  "verde_scuro_umido": [
+   [
+    0.18,
+    0.32,
+    0.12
+   ],
+   [
+    0.22,
+    0.36,
+    0.14
+   ],
+   [
+    0.16,
+    0.28,
+    0.1
+   ]
+  ],
+  "stagione": {
+   "primavera": [
+    1.1,
+    1.12,
+    0.9
+   ],
+   "estate": [
+    1,
+    1,
+    1
+   ],
+   "autunno": [
+    1.08,
+    0.95,
+    0.85
+   ],
+   "inverno": [
+    1.25,
+    1.0,
+    0.85
+   ]
+  },
+  "secco_inverno": [
+   0.6,
+   0.52,
+   0.34
+  ],
+  "fieno": [
+   0.66,
+   0.6,
+   0.36
+  ],
+  "sterco": [
+   0.24,
+   0.18,
+   0.1
+  ],
+  "talpa": [
+   0.4,
+   0.3,
+   0.21
+  ],
+  "sasso": [
+   0.55,
+   0.53,
+   0.5
+  ],
+  "lichene": [
+   0.7,
+   0.72,
+   0.55
+  ],
+  "acqua": [
+   0.16,
+   0.17,
+   0.15
+  ],
+  "foglie": [
+   [
+    0.62,
+    0.38,
+    0.12
+   ],
+   [
+    0.5,
+    0.26,
+    0.1
+   ],
+   [
+    0.7,
+    0.55,
+    0.2
+   ],
+   [
+    0.38,
+    0.22,
+    0.1
+   ]
+  ],
+  "muro_pietra": "pietra-calcare-arenaria.json"
+ },
+ "segni": {
+  "cumuli_di_talpa": {
+   "n": [
+    2,
+    6
+   ],
+   "raggio_m": [
+    0.12,
+    0.22
+   ],
+   "alto_m": [
+    0.06,
+    0.13
+   ],
+   "fonte": "canonico"
+  },
+  "sassi_affioranti": {
+   "n": [
+    5,
+    14
+   ],
+   "lung_m": [
+    0.08,
+    0.35
+   ],
+   "fonte": "canonico"
+  },
+  "sterco": {
+   "n": [
+    1,
+    3
+   ],
+   "raggio_m": [
+    0.1,
+    0.16
+   ],
+   "fonte": "canonico: bovino 20-30 cm, a anelli"
+  },
+  "solchi_di_ruote": {
+   "scartamento_m": [
+    1.1,
+    1.5
+   ],
+   "largo_m": [
+    0.1,
+    0.16
+   ],
+   "fondo_m": [
+    0.04,
+    0.09
+   ],
+   "fonte": "canonico: carri a due ruote, scartamento 1,1-1,5 m"
+  },
+  "pozzanghera": {
+   "raggio_m": [
+    0.35,
+    0.8
+   ],
+   "fonte": "canonico"
+  },
+  "foglie_cadute": {
+   "per_m2": [
+    25,
+    70
+   ],
+   "fonte": "canonico"
+  }
+ },
+ "variabili": {
+  "scheda": "manto_erboso",
+  "tutte": true,
+  "file": "schede-variabili/manto_erboso.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "piante": "struttura.piante",
+   "fiori": "sopra_addosso.fiori",
+   "segni": "sopra_addosso.segni",
+   "posto": "attorno.posto",
+   "colore": "materiali_finitura_decoro.colore",
+   "stagione": "materiali_finitura_decoro.stagione"
+  },
+  "non_costruibili": {},
+  "nota": "nord = +y: il muro sta sul bordo nord, la strada corre lungo x"
+ }
+}

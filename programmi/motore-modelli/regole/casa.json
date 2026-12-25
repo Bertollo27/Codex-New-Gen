@@ -1,0 +1,326 @@
+{
+ "formato": "regole/1",
+ "pezzo": "casa",
+ "nota": "Casa intera del villaggio (25/12): il generatore casa.py monta pareti (edifici_speciali.parete, trame di muro.py e muro_facce.py), tetto da tetto.py, porta da porta.py, finestre da finestra.py e i pezzi attorno dai loro generatori. Le scelte (frequenze, sposta, coerenze) dalla scheda ricerca-reale/schede-variabili/casa.json; qui solo misure e corrispondenze.",
+ "set": {
+  "a_se": true
+ },
+ "misure": {
+  "largo": {
+   "campo": [
+    3.5,
+    6.7
+   ],
+   "moda": 5.0,
+   "unita": "m",
+   "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi)",
+   "nota": "9 case: mediana 5,0 m; luce dei crucks 4,65-5,03 m"
+  },
+  "lungo_su_largo": {
+   "campo": [
+    1.4,
+    2.8
+   ],
+   "moda": 2.0,
+   "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi); E221 scansioni 1,0-2,3",
+   "per_valore": {
+    "casa_lunga": {
+     "campo": [
+      2.5,
+      6.0
+     ],
+     "moda": 3.5,
+     "fonte": "misurato (Beresford e Hurst: fino a 15 m normali, 25-30 m le lunghe; Hound Tor 19 m)"
+    },
+    "capanna_un_vano": {
+     "campo": [
+      1.0,
+      1.6
+     ],
+     "moda": 1.4
+    }
+   }
+  },
+  "alto_piano": {
+   "campo": [
+    2.1,
+    3.2
+   ],
+   "moda": 2.5,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "alto_gronda": {
+   "campo": [
+    1.6,
+    9.0
+   ],
+   "moda": 2.1,
+   "unita": "m",
+   "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi)",
+   "nota": "un piano: muri ~2 m (Hound Tor, High Worsall), catena dei crucks a 2,2 m; ogni piano in più +2,5-3 m (canonico)"
+  },
+  "sporto_piano_alto": {
+   "campo": [
+    0.0,
+    0.8
+   ],
+   "moda": 0.0,
+   "unita": "m",
+   "fonte": "misurato (Lancin Farmhouse 0,76 m)",
+   "nota": "solo graticcio a più piani"
+  },
+  "superficie": {
+   "campo": [
+    17,
+    200
+   ],
+   "moda": 50,
+   "unita": "m²",
+   "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi)"
+  },
+  "campata": {
+   "campo": [
+    3.0,
+    4.5
+   ],
+   "moda": 3.8,
+   "unita": "m",
+   "fonte": "misurato (casa a crucks dell'Oxfordshire: vani 3,5-4,5 m; casa scavata a Burton Dassett con tre campate 3-3,5 m su 4,25 di larghezza)"
+  },
+  "campate": {
+   "campo": [
+    1,
+    6
+   ],
+   "moda": 3,
+   "fonte": "misurato (case a 3-5 campate; sala di Rufford 5)"
+  },
+  "spessore_muro_pietra_o_terra": {
+   "campo": [
+    0.4,
+    1.0
+   ],
+   "moda": 0.65,
+   "unita": "m",
+   "fonte": "misurato (16 case del Somerset 0,53-0,94; ~40 zoccoli di case scavate a Burton Dassett 0,40-1,0, moda 0,60-0,65, quelli da 0,4-0,5 reggevano un graticcio)"
+  },
+  "porta_casa_larga": {
+   "campo": [
+    0.8,
+    1.15
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "misurato (porte di Escomb 0,91-0,99; porta.json largo)"
+  },
+  "piano_terra_sopra_suolo": {
+   "campo": [
+    0.0,
+    0.25
+   ],
+   "moda": 0.08,
+   "unita": "m",
+   "fonte": "misura d'uso (soglia di una casa contadina)"
+  },
+  "soppalco_in_più": {
+   "campo": [
+    0.6,
+    1.1
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "misura d'uso (muro più alto quanto basta per il soppalco sotto il tetto)"
+  },
+  "tettoia_profonda": {
+   "campo": [
+    1.6,
+    3.0
+   ],
+   "moda": 2.2,
+   "unita": "m",
+   "fonte": "misura d'uso (tettoia per legna e carro)"
+  },
+  "stalla_lunga": {
+   "campo": [
+    3.0,
+    5.5
+   ],
+   "moda": 4.0,
+   "unita": "m",
+   "fonte": "misura d'uso (una campata in più, più bassa)"
+  },
+  "ala_larga_su_largo": {
+   "campo": [
+    0.7,
+    1.0
+   ],
+   "moda": 0.85,
+   "fonte": "misura d'uso (l'ala della casa a L è stretta quanto la casa o poco meno)"
+  },
+  "ala_lunga_su_largo": {
+   "campo": [
+    1.1,
+    2.0
+   ],
+   "moda": 1.4,
+   "fonte": "misura d'uso"
+  },
+  "lotto_davanti": {
+   "campo": [
+    3.0,
+    8.0
+   ],
+   "moda": 5.0,
+   "unita": "m",
+   "fonte": "misurato in parte (Thuxton: casa arretrata 10-16 m dalla strada; qui solo lo spazio davanti mostrato)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato dalle schede di stato; tutto il resto dalla scheda delle variabili"
+ },
+ "muro_per_scheda": {
+  "terra_cruda": "terra_cruda",
+  "tronchi": "tronchi",
+  "pietra_non_a_corsi": "pietrame",
+  "graticcio": "graticcio",
+  "pietra_a_corsi": "pietra_a_corsi",
+  "mattoni": "mattoni",
+  "conci": "conci_squadrati"
+ },
+ "tetto_per_pianta": {
+  "rettangolare": [
+   "capanna",
+   "padiglione",
+   "mezzo_padiglione"
+  ],
+  "quadrata": [
+   "padiglione",
+   "capanna",
+   "conico_o_piramidale"
+  ],
+  "casa_lunga": [
+   "capanna",
+   "mezzo_padiglione"
+  ],
+  "a_L": [
+   "capanna"
+  ],
+  "a_corte": [
+   "capanna"
+  ],
+  "tonda": [
+   "cono"
+  ],
+  "a_trapezio_su_lotto": [
+   "capanna"
+  ],
+  "capanna_un_vano": [
+   "capanna_bassa_fino_a_terra",
+   "capanna"
+  ]
+ },
+ "copertura_minima_pendenza_nota": "la pendenza la decide tetto.py dalla copertura (E221-R04)",
+ "porta_per_muro": {
+  "terra_cruda": "architrave_dritto_di_legno",
+  "tronchi": "architrave_dritto_di_legno",
+  "graticcio": "architrave_dritto_di_legno",
+  "pietra_non_a_corsi": [
+   "architrave_dritto_di_pietra",
+   "architrave_dritto_di_legno",
+   "arco_ribassato"
+  ],
+  "pietra_a_corsi": [
+   "architrave_dritto_di_pietra",
+   "arco_a_tutto_sesto",
+   "arco_ribassato"
+  ],
+  "conci": [
+   "arco_a_tutto_sesto",
+   "arco_a_sesto_acuto",
+   "architrave_dritto_di_pietra"
+  ],
+  "mattoni": [
+   "piattabanda_di_mattoni",
+   "arco_ribassato"
+  ]
+ },
+ "finestra_per_lusso": [
+  [
+   0.0,
+   "quadrata_piccola"
+  ],
+  [
+   0.25,
+   "rettangolare_alta"
+  ],
+  [
+   0.55,
+   "a_croce"
+  ]
+ ],
+ "chiusura_per_lusso": [
+  [
+   0.0,
+   "aperta_solo_scuri"
+  ],
+  [
+   0.12,
+   "tela_oliata_o_carta"
+  ],
+  [
+   0.3,
+   "corno_o_pergamena"
+  ],
+  [
+   0.5,
+   "vetro_a_losanghe_legate_a_piombo"
+  ]
+ ],
+ "recinto_per_scheda": {
+  "vimini": "vimini_intrecciato",
+  "staccionata": "staccionata_a_pali_e_traverse",
+  "siepe": "siepe_viva",
+  "muretto": "muretto_a_secco",
+  "muro_di_cinta": "muro_di_cinta_intonacato"
+ },
+ "variabili": {
+  "scheda": "casa",
+  "tutte": false,
+  "file": "schede-variabili/casa.json",
+  "gruppi": {},
+  "gruppi_casa": {
+   "pianta": "forma_base.pianta",
+   "piani": "forma_base.piani",
+   "verso_la_strada": "forma_base.verso_la_strada",
+   "accostamento": "forma_base.accostamento",
+   "porte": "struttura.porte",
+   "finestre_per_lato": "struttura.finestre_per_lato",
+   "fuoco": "struttura.fuoco",
+   "annessi": "struttura.annessi",
+   "dettagli": "struttura.dettagli",
+   "su_muri_e_tetto": "sopra_addosso.su_muri_e_tetto",
+   "stagione_e_meteo": "sopra_addosso.stagione_e_meteo",
+   "vicino": "attorno.vicino",
+   "recinto_della_casa": "attorno.recinto_della_casa",
+   "muro": "materiali_finitura_decoro.muro",
+   "copertura": "materiali_finitura_decoro.copertura",
+   "decoro": "materiali_finitura_decoro.decoro"
+  },
+  "nota": "le scelte le fa casa.py dalla scheda (estrai/insieme con frequenze e sposta); gruppi_casa dà la variabile di ogni voce del registro. Niente schede d'uso: i nomi (copertura, muro…) sono già usati da altri pezzi con altri significati.",
+  "campi": {
+   "forma_base.pianta": "pianta",
+   "forma_base.piani": "piani",
+   "forma_base.verso_la_strada": "verso_la_strada",
+   "struttura.finestre_per_lato": "finestre_per_lato",
+   "struttura.fuoco": "fuoco",
+   "sopra_addosso.su_muri_e_tetto": "su_muri_e_tetto",
+   "attorno.vicino": "vicino",
+   "materiali_finitura_decoro.muro": "muro",
+   "materiali_finitura_decoro.copertura": "copertura"
+  }
+ }
+}

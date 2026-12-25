@@ -1,0 +1,200 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "manto_stagionale",
+ "nodo": "E2 (suolo, stato del tempo)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread alberi e cespugli, 25/12): canonico; scale V-STG (stagione) e V-MET (tempo) di variabili.json",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, inverno",
+ "fonti_generali": [
+  "neve al suolo: si accumula sottovento contro i muri (cumuli), si scioglie prima al sole e sotto gli alberi lasciando chiazze d'erba; i passaggi la battono e la sporcano di terra (canonico, foto d'inverno)",
+  "Très Riches Heures, febbraio: neve sui tetti e sul campo, sentiero battuto, legna, pecore nell'ovile (iconografia canonica)",
+  "pozzanghere gelate: ghiaccio grigio-trasparente con orlo bianco, bolle e crepe, bordo di terra gelata (canonico)",
+  "brina: erba e terra imbiancate a macchie nelle mattine fredde, più fitta all'ombra (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/stagioni.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "neve_fresca",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve_che_si_scioglie",
+      "frequenza": 0.2,
+      "fonte": "canonico: chiazze d'erba scoperte"
+     },
+     {
+      "id": "neve_battuta_con_tracce",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "brina",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ghiaccio_e_pozzanghere_gelate",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango_di_disgelo",
+      "frequenza": 0.1,
+      "fonte": "canonico: neve sporca a lembi sul fango"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "spessore",
+    "campo": [
+     0.003,
+     0.45
+    ],
+    "moda": 0.12,
+    "unita": "m",
+    "fonte": "canonico: velo 2-3 cm, nevicata normale 10-20 cm, forte 30-50 cm"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "spessore",
+    "principale": true,
+    "valori": [
+     {
+      "id": "velo",
+      "frequenza": 0.35,
+      "fonte": "2-4 cm"
+     },
+     {
+      "id": "medio",
+      "frequenza": 0.4,
+      "fonte": "8-20 cm"
+     },
+     {
+      "id": "alto",
+      "frequenza": 0.25,
+      "fonte": "25-45 cm"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "nota": "insieme: ogni valore esce da solo col suo peso",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "impronte",
+      "frequenza": 0.25,
+      "fonte": "canonico: passi e zoccoli"
+     },
+     {
+      "id": "solchi_di_ruote",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cumulo_spalato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pozzanghera_gelata",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rami_e_foglie_sulla_neve",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "prato_aperto",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "aia_e_cortile",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bordo_strada",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "piede_dei_muri",
+      "frequenza": 0.2,
+      "fonte": "canonico: cumulo sottovento contro il muro"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.spessore",
+  "attorno.posto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "ovunque all'aperto d'inverno"
+  ],
+  "esclusi": [
+   "dentro le case",
+   "sotto le tettoie"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "brina_sottile",
+   "parti": [
+    "brina",
+    "spessore"
+   ],
+   "regola": "la brina è sempre un velo",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tracce",
+   "parti": [
+    "neve_battuta_con_tracce",
+    "segni"
+   ],
+   "regola": "la neve battuta ha sempre impronte o solchi",
+   "fonte": "canonico"
+  },
+  {
+   "id": "spalare",
+   "parti": [
+    "cumulo_spalato",
+    "posto"
+   ],
+   "regola": "si spala nell'aia, in cortile e lungo la strada",
+   "fonte": "canonico"
+  }
+ ]
+}

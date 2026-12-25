@@ -1,0 +1,12 @@
+[
+ {"tipo":"ceppo_di_taglio","legno":"quercia","stagione":"autunno","stato":"fresco","segni":["trucioli_e_schegge","foglie_cadute"],"posto":"radura_tagliata"},
+ {"tipo":"tronco_abbattuto","legno":"faggio","stagione":"primavera","stato":"stagionato","segni":["muschio"],"posto":"bordo_del_bosco"},
+ {"tipo":"ceppo_da_spacco","legno":"castagno","stagione":"estate","stato":"stagionato","segni":["trucioli_e_schegge"],"posto":"cortile"},
+ {"tipo":"tronco_marcio","legno":"quercia","stagione":"autunno","stato":"marcio","segni":["funghi_a_mensola","edera"],"posto":"bordo_del_bosco"},
+ {"tipo":"ceppaia_con_polloni","legno":"castagno","stagione":"estate","stato":"stagionato","segni":["muschio"],"posto":"bordo_del_bosco"},
+ {"tipo":"mucchio_di_ramaglie","legno":"betulla","stagione":"primavera","stato":"fresco","segni":[],"posto":"radura_tagliata"},
+ {"tipo":"mucchio_di_foglie","legno":"frassino","stagione":"autunno","stato":"fresco","segni":["foglie_cadute"],"posto":"cortile"},
+ {"tipo":"ceppo_di_taglio","legno":"olmo","stagione":"inverno","stato":"marcio","segni":["neve","muschio"],"posto":"prato"},
+ {"tipo":"tronco_abbattuto","legno":"faggio","stagione":"inverno","stato":"stagionato","segni":["neve"],"posto":"cortile"},
+ {"tipo":"ceppo_da_spacco","legno":"quercia","stagione":"primavera","stato":"fresco","segni":["edera"],"posto":"prato"}
+]

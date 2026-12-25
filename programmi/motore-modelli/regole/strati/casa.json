@@ -1,0 +1,264 @@
+[
+ {
+  "pianta": "rettangolare",
+  "piani": "un_piano",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "isolata",
+  "porte": "una",
+  "finestre_per_lato": "una_o_due",
+  "fuoco": "un_camino",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "paglia",
+  "su_muri_e_tetto": [
+   "legna_accatastata_al_muro"
+  ],
+  "vicino": [
+   "orto"
+  ],
+  "annessi": [
+   "tettoia_laterale"
+  ],
+  "dettagli": [
+   "buche_pontaie"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "vimini",
+  "decoro": "nessuno",
+  "lusso": 0.12
+ },
+ {
+  "pianta": "casa_lunga",
+  "piani": "un_piano_e_soppalco",
+  "verso_la_strada": "timpano_sulla_strada",
+  "accostamento": "isolata",
+  "porte": "due_opposte",
+  "finestre_per_lato": "tre_quattro",
+  "fuoco": "focolare_centrale_foro_nel_tetto",
+  "muro": "graticcio",
+  "copertura": "canna",
+  "su_muri_e_tetto": [
+   "panni_stesi"
+  ],
+  "vicino": [
+   "recinto_bestie"
+  ],
+  "annessi": [
+   "stalla_o_porcile"
+  ],
+  "dettagli": [
+   "anello_per_legare_le_bestie"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "nessuno",
+  "decoro": "intaglio_delle_travi",
+  "lusso": 0.15
+ },
+ {
+  "pianta": "a_L",
+  "piani": "due_piani",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "isolata",
+  "porte": "carraia_più_pedonale",
+  "finestre_per_lato": "molte_e_ai_piani",
+  "fuoco": "un_camino",
+  "muro": "graticcio",
+  "copertura": "coppi",
+  "su_muri_e_tetto": [
+   "vite_a_pergola"
+  ],
+  "vicino": [
+   "albero_accanto"
+  ],
+  "annessi": [
+   "ballatoio_di_legno"
+  ],
+  "dettagli": [
+   "travi_sporgenti"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "staccionata",
+  "decoro": "nessuno",
+  "lusso": 0.45
+ },
+ {
+  "pianta": "quadrata",
+  "piani": "capanna_un_vano",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "isolata",
+  "porte": "una",
+  "finestre_per_lato": "nessuna",
+  "fuoco": "focolare_centrale_foro_nel_tetto",
+  "muro": "terra_cruda",
+  "copertura": "zolle_erbose",
+  "su_muri_e_tetto": [
+   "attrezzi_appesi"
+  ],
+  "vicino": [
+   "letamaio"
+  ],
+  "annessi": [],
+  "dettagli": [],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "siepe",
+  "decoro": "nessuno",
+  "lusso": 0.0
+ },
+ {
+  "pianta": "tonda",
+  "piani": "un_piano",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "isolata",
+  "porte": "una",
+  "finestre_per_lato": "una_o_due",
+  "fuoco": "focolare_centrale_foro_nel_tetto",
+  "muro": "terra_cruda",
+  "copertura": "paglia",
+  "su_muri_e_tetto": [
+   "edera_o_rampicante"
+  ],
+  "vicino": [
+   "covone_o_pagliaio"
+  ],
+  "annessi": [],
+  "dettagli": [],
+  "stagione_e_meteo": "fumo_dal_camino",
+  "recinto_della_casa": "nessuno",
+  "decoro": "nessuno",
+  "lusso": 0.05
+ },
+ {
+  "pianta": "a_corte",
+  "piani": "un_piano",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "isolata",
+  "porte": "tre_o_più",
+  "finestre_per_lato": "tre_quattro",
+  "fuoco": "due_camini_o_più",
+  "muro": "mattoni",
+  "copertura": "tegole_piane",
+  "su_muri_e_tetto": [
+   "insegna_della_bottega"
+  ],
+  "vicino": [
+   "pozzo"
+  ],
+  "annessi": [
+   "loggia_o_portico"
+  ],
+  "dettagli": [
+   "sedile_in_pietra_accanto_alla_porta"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "muretto",
+  "decoro": "dipinto",
+  "lusso": 0.55
+ },
+ {
+  "pianta": "a_trapezio_su_lotto",
+  "piani": "due_piani",
+  "verso_la_strada": "timpano_sulla_strada",
+  "accostamento": "a_schiera",
+  "porte": "una",
+  "finestre_per_lato": "tre_quattro",
+  "fuoco": "un_camino",
+  "muro": "pietra_a_corsi",
+  "copertura": "lastre_di_pietra",
+  "su_muri_e_tetto": [
+   "croce_o_segno_sopra_la_porta"
+  ],
+  "vicino": [
+   "aia_o_cortile"
+  ],
+  "annessi": [
+   "scala_esterna"
+  ],
+  "dettagli": [
+   "aperture_murate"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "nessuno",
+  "decoro": "segno",
+  "lusso": 0.3
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "tre_piani_o_più",
+  "verso_la_strada": "timpano_sulla_strada",
+  "accostamento": "a_schiera",
+  "porte": "una",
+  "finestre_per_lato": "molte_e_ai_piani",
+  "fuoco": "due_camini_o_più",
+  "muro": "graticcio",
+  "copertura": "ardesia",
+  "su_muri_e_tetto": [
+   "trecce_di_aglio_cipolle_pannocchie"
+  ],
+  "vicino": [
+   "aia_o_cortile"
+  ],
+  "annessi": [
+   "bottega_sulla_strada_con_banco"
+  ],
+  "dettagli": [
+   "travi_sporgenti"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "nessuno",
+  "decoro": "stemma_o_iscrizione",
+  "lusso": 0.6
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "un_piano_e_soppalco",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "su_un_pendio_con_piano_seminterrato",
+  "porte": "due_opposte",
+  "finestre_per_lato": "una_o_due",
+  "fuoco": "forno_addossato",
+  "muro": "conci",
+  "copertura": "scandole",
+  "su_muri_e_tetto": [
+   "niente"
+  ],
+  "vicino": [
+   "orto"
+  ],
+  "annessi": [
+   "scala_esterna"
+  ],
+  "dettagli": [
+   "buche_pontaie"
+  ],
+  "stagione_e_meteo": "neve_sul_tetto",
+  "recinto_della_casa": "nessuno",
+  "decoro": "nessuno",
+  "lusso": 0.35
+ },
+ {
+  "pianta": "casa_lunga",
+  "piani": "un_piano",
+  "verso_la_strada": "gronda_sulla_strada",
+  "accostamento": "addossata_a_un_muro",
+  "porte": "una",
+  "finestre_per_lato": "una_o_due",
+  "fuoco": "un_camino",
+  "muro": "tronchi",
+  "copertura": "scandole",
+  "su_muri_e_tetto": [
+   "nido_sul_comignolo"
+  ],
+  "vicino": [
+   "albero_accanto"
+  ],
+  "annessi": [
+   "tettoia_laterale"
+  ],
+  "dettagli": [
+   "anello_per_legare_le_bestie"
+  ],
+  "stagione_e_meteo": "niente",
+  "recinto_della_casa": "staccionata",
+  "decoro": "nessuno",
+  "lusso": 0.2
+ }
+]

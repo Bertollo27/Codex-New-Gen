@@ -45,7 +45,7 @@
       "licenza": "MIT, HPND"
     },
     {
-      "nome": "shapely, networkx",
+      "nome": "shapely, networkx, scikit-image",
       "versione": "recenti",
       "consegna": "scaricato",
       "fonte": "https://pypi.org",

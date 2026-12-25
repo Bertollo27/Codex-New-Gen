@@ -1,0 +1,304 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "gatto",
+ "nodo": "C1121 quadrupede · gatto domestico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezza misurata da ossa medievali di Novgorod, mantelli canonici (bestiari, Luttrell Psalter), proporzioni stima",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "Zinoviev, gatti medievali di Novgorod",
+  "bestiari e Luttrell Psalter (gatti tigrati a caccia di topi)"
+ ],
+ "pezzo_motore": "animale.py (specie gatto)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "soriano_di_casa",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "imposta": {
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "gatto_di_stalla",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "stalla": 3.0,
+        "forno": 2.0
+       }
+      },
+      "imposta": {
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "gattino",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "imposta": {
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "gatta",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina"
+      }
+     },
+     {
+      "id": "gatto",
+      "frequenza": 0.42,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio"
+      }
+     },
+     {
+      "id": "gatto_vecchio",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "vecchio"
+      },
+      "solo_se": {
+       "tipo": [
+        "soriano_di_casa",
+        "gatto_di_stalla"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     0.22,
+     0.3
+    ],
+    "moda": 0.26,
+    "unita": "m",
+    "fonte": "misurato: misurato: gatti medievali di Novgorod, garrese circa 26 cm e 3,5 kg dalle ossa lunghe (Zinoviev); gatti di Schleswig e di York della stessa taglia o poco meno dei gatti domestici d'oggi"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "soriano_grigio",
+      "frequenza": 0.32,
+      "fonte": "canonico",
+      "nota": "il mantello del gatto selvatico, il più antico"
+     },
+     {
+      "id": "soriano_bruno",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rosso",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bianco_e_nero",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigio_unito",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "unito",
+      "frequenza": 0.8,
+      "fonte": "stima"
+     },
+     {
+      "id": "smoking",
+      "frequenza": 0.12,
+      "fonte": "canonico: il gatto bicolore più comune ha petto, ventre, zampe e muso bianchi (bianco a basso grado, gene della pezzatura) · il bianco della pezzatura si somma a qualsiasi colore di base (soriano e bianco, rosso e bianco)"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.08,
+      "fonte": "bicolore ad alto grado: macchie scure sparse sul bianco · il bianco della pezzatura si somma a qualsiasi colore di base (soriano e bianco, rosso e bianco)"
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.8,
+      "fonte": "comportamento: il gatto si lecca il pelo per ore al giorno (toelettatura), quindi resta pulito quasi sempre",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.6,
+        "restaurato": 1.2
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.2,
+      "fonte": "stima: zampe e ventre sporchi dopo il cortile in giornata di pioggia",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 1.8,
+        "restaurato": 0.5
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.34,
+      "fonte": "canonico"
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "strada",
+   "granaio",
+   "stalla",
+   "cucina",
+   "sala",
+   "bottega",
+   "mulino",
+   "taverna"
+  ],
+  "esclusi": []
+ },
+ "coerenza": [
+  {
+   "id": "strisce",
+   "parti": [
+    "corpo",
+    "coda",
+    "zampe"
+   ],
+   "regola": "nel soriano le strisce corrono su corpo, zampe e coda insieme",
+   "fonte": "canonico"
+  }
+ ],
+ "legami_di_ricetta": [
+  "gatti dove si tiene il grano: granai, mulini, cucine"
+ ]
+}

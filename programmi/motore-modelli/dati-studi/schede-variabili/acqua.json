@@ -1,0 +1,474 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "acqua",
+ "nodo": "E acqua",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "campagna attorno al villaggio, basso medioevo, centro_europea, clima temperato, estate",
+ "fonti_generali": [
+  "idraulica e paesaggio dei villaggi medievali: ruscelli, fossi, stagni, gore dei mulini (canonico)",
+  "regole del villaggio: regole/acqua.json"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/acqua.json",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ruscello",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fiume",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fosso_di_scolo",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagno_o_peschiera",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "chiesa": 2,
+        "castello": 3
+       }
+      },
+      "nota": "peschiere dei monasteri e dei signori"
+     },
+     {
+      "id": "gora_del_mulino",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "canale che porta l'acqua alla ruota"
+     },
+     {
+      "id": "lavatoio_o_abbeveratoio",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "palude",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "fossato",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0.2,
+        "città_murata": 8
+       },
+       "V-MES": {
+        "castello": 8
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "corso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "dritto_scavato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "fossi e gore"
+     },
+     {
+      "id": "a_meandri",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_salti_e_sassi",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 4
+       }
+      }
+     },
+     {
+      "id": "fermo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "stagni, paludi, fossati"
+     }
+    ]
+   },
+   {
+    "id": "sponda",
+    "principale": true,
+    "valori": [
+     {
+      "id": "erba_e_terra",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canne_e_giunchi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sassi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "argine_di_pietre_a_secco",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "palizzata_di_pali",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "sponda tenuta da pali e graticci"
+     },
+     {
+      "id": "muro_di_pietra",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "città": 3,
+        "isolato": 0.33,
+        "città_murata": 3
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "isolato",
+        "città_murata"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza",
+    "campo": [
+     0.5,
+     60
+    ],
+    "moda": 3,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "fosso 0,5-1,5; ruscello 1-5; fiume 15-60"
+   },
+   {
+    "id": "profondità",
+    "campo": [
+     0.1,
+     4
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "sponda_pendenza",
+    "campo": [
+     10,
+     80
+    ],
+    "moda": 35,
+    "unita": "°",
+    "fonte": "canonico"
+   },
+   {
+    "id": "livello_sotto_la_riva",
+    "campo": [
+     0.1,
+     2
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "opere",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "passerella_o_pietre_di_guado",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "chiusa_o_paratoia",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietre_per_lavare",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nassa_o_rete_da_pesca",
+      "frequenza": 0.07,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pontile_o_approdo",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ruota_del_mulino",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ponte",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "in_acqua",
+    "principale": true,
+    "valori": [
+     {
+      "id": "limpida",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "torbida",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "bagnato": 3
+       }
+      }
+     },
+     {
+      "id": "lenticchia_d_acqua",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "solo acqua ferma"
+     },
+     {
+      "id": "ninfee",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "estate": 3,
+        "inverno": 0
+       }
+      }
+     },
+     {
+      "id": "ghiaccio",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 5,
+        "estate": 0
+       },
+       "V-MET": {
+        "gelo": 8
+       }
+      }
+     },
+     {
+      "id": "foglie_galleggianti",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "autunno": 4
+       }
+      }
+     },
+     {
+      "id": "anatre_o_oche",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nebbia_sull_acqua",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MET": {
+        "umido": 3
+       }
+      }
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "lungo_la_riva",
+    "principale": true,
+    "valori": [
+     {
+      "id": "salici_e_ontani",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canneto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "prato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sentiero",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "case_o_mulino",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "massi",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "fondo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "sassi_e_ghiaia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sabbia",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "roccia",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.corso",
+  "forma_base.sponda",
+  "sopra_addosso.in_acqua",
+  "attorno.lungo_la_riva"
+ ],
+ "coerenza": [
+  {
+   "id": "corso_e_tipo",
+   "parti": [
+    "tipo",
+    "corso"
+   ],
+   "regola": "fosso e gora dritti scavati; stagno, palude e fossato fermi; ruscello e fiume a meandri o a salti",
+   "fonte": "canonico"
+  },
+  {
+   "id": "sponda_continua",
+   "parti": [
+    "sponda"
+   ],
+   "regola": "stessa sponda per tratto; opere (argine, palizzata) dove c'è una casa o un mulino",
+   "fonte": "canonico"
+  },
+  {
+   "id": "livello_unico",
+   "parti": [
+    "acqua collegata"
+   ],
+   "regola": "stesso livello per l'acqua ferma; il corso scende verso valle",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stagione_e_meteo",
+   "parti": [
+    "ghiaccio",
+    "torbida",
+    "ninfee"
+   ],
+   "regola": "dal meteo e dalla stagione della scena",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "campagna",
+   "bosco",
+   "margine del villaggio",
+   "attorno alle mura",
+   "accanto al mulino"
+  ],
+  "esclusi": [
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "fossato": {
+    "ammessi_solo": [
+     "attorno a mura o castello"
+    ]
+   },
+   "gora_del_mulino": {
+    "ammessi_solo": [
+     "accanto al mulino"
+    ]
+   }
+  }
+ }
+}

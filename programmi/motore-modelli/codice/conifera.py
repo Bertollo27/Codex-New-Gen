@@ -228,7 +228,10 @@ def crea(R, s, racc, ox=0.0, oy=0.0, scala_dettaglio=1.0, ground=True, rot_z=0.0
             z_t = H * (1 - 0.12 * (Rl / max(Rmax, 0.1)) ** 2) - zq; rise = z_t * (1 - (1 - t) ** 2.2)
         else:
             rise = Rl * t * np.tan(a0) - SP["piega"] * Rl * t ** 2 * 0.55 + SP["punta_su"] * Rl * 0.3 * np.clip((t - 0.6) / 0.4, 0, 1) ** 2
-        wob = rng.normal(0, 0.01 + 0.05 * (forma in ("pino", "ombrello", "tasso")) + 0.08 * contorto, (len(t), 3)) * Rl * t[:, None]
+        g_ = np.cumsum(rng.normal(0, 1, (len(t), 3)), 0); g_ -= g_[:1]; g_ /= np.sqrt(np.arange(1, len(t) + 1))[:, None] ** 0 * max(1.0, np.sqrt(len(t)))
+        from scipy.ndimage import gaussian_filter1d
+        g_ = gaussian_filter1d(g_, max(1.0, len(t) / 8), axis=0, mode="nearest")      # serpeggiare dolce (passeggiata smussata): mai a zig-zag
+        wob = g_ * (0.01 + 0.05 * (forma in ("pino", "ombrello", "tasso")) + 0.08 * contorto) * 2.2 * Rl * t[:, None]
         pts = base + d[None] * (rt * 0.6 + Rl * t)[:, None] + np.c_[0 * t, 0 * t, rise] + wob * [1, 1, 0.5]
         rb = float(np.clip(0.004 + 0.0075 * Rl + 0.05 * rt, 0.004, rt * 0.35 + 0.003))
         rr = np.maximum(rb * (1 - t) ** 0.9, 0.0025)
@@ -344,8 +347,8 @@ def crea(R, s, racc, ox=0.0, oy=0.0, scala_dettaglio=1.0, ground=True, rot_z=0.0
                 tb = vg.tubo(q, np.array([0.004, 0.0015]), 3, 0.5, chiudi=True); V, F = vg.tubo_maglia(tb, 1.0); tw_V.append(V); tw_F.append(F + n_tw); n_tw += len(V)
             continue
         if not b["vivo"]: continue
-        sp_m = rng.uniform(0.12, 0.24) * float(np.clip(H / 20, 0.45, 1.0)) * (2.0 if sec_tipo == "ciuffi" else 1.0)
-        us = np.arange(0.12 + rng.uniform(0, 0.05), 0.97, sp_m / Lb)
+        sp_m = rng.uniform(0.12, 0.24) * float(np.clip(H / 20, 0.45, 1.0)) * (1.15 if sec_tipo == "ciuffi" else 1.0)
+        us = np.arange((0.32 if sec_tipo == "ciuffi" else 0.12) + rng.uniform(0, 0.05), 0.97, sp_m / Lb)    # pini: rami nudi dentro, aghi solo sui getti degli ultimi anni
         for k_i, u in enumerate(us):
             p, d, rbr = at(u); up = np.array([0, 0, 1.0]); lat = _norm(np.cross(d, up)); sg = 1 if k_i % 2 else -1
             Ls = float(np.clip((0.18 + 0.5 * (1 - u)) * b["R"] * 0.5, 0.1, 1.3)) * rng.uniform(0.75, 1.2)
@@ -356,17 +359,19 @@ def crea(R, s, racc, ox=0.0, oy=0.0, scala_dettaglio=1.0, ground=True, rot_z=0.0
             q = np.array([p, p + dd * Ls * 0.5 + np.array([0, 0, -0.04 * Ls]), p + dd * Ls + np.array([0, 0, -0.1 * Ls * (sec_tipo == "pendenti")])])
             if Ls > 0.3 and scala_dettaglio > 0.6 and rng.random() < 0.6:
                 tb = vg.tubo(q, np.array([min(rbr * 0.5, 0.008), 0.004, 0.0015]), 3, 0.6, chiudi=True); V, F = vg.tubo_maglia(tb, 1.0); tw_V.append(V); tw_F.append(F + n_tw); n_tw += len(V)
-            if sec_tipo == "ciuffi":      # pini: ciuffi alle punte, 2-3 carte incrociate
-                for c_ in range(int(rng.integers(2, 4))):
-                    ax = _norm(dd + up * rng.uniform(0.2, 0.7) + rng.normal(0, 0.25, 3)); cb.append(q[-1] - ax * Lc0 * 0.35); ca.append(ax)
-                    cn.append(_norm(np.cross(ax, lat) * np.cos(c_ * 1.2) + lat * np.sin(c_ * 1.2))); cl.append(Lc0 * rng.uniform(0.8, 1.2)); ch_.append(b["h"])
+            if sec_tipo == "ciuffi":      # pini: un pennello di aghi in punta a ogni getto (carte a stella attorno al getto che si alza)
+                gx = _norm(dd + up * rng.uniform(0.5, 1.1)); e1 = _norm(np.cross(gx, lat)); e2 = np.cross(gx, e1); m_ = int(rng.integers(4, 7))
+                for c_ in range(m_):
+                    ang_ = c_ / m_ * 2 * np.pi + rng.uniform(0, 0.6); ax = _norm(gx + (e1 * np.cos(ang_) + e2 * np.sin(ang_)) * rng.uniform(0.55, 0.95))
+                    cb.append(q[-1] - gx * Lc0 * 0.15); ca.append(ax); cn.append(_norm(np.cross(ax, e1 * np.cos(ang_ + 1.57) + e2 * np.sin(ang_ + 1.57))))
+                    cl.append(Lc0 * rng.uniform(0.8, 1.1)); ch_.append(b["h"])
             else:
                 nc_ = max(2, int(round(Ls * CT["per_metro"] * 1.3 * (1.8 if sec_tipo == "fitti" else 1.0))))
                 for c_ in range(nc_):
                     w_ = (c_ + rng.uniform(0.1, 0.6)) / nc_; cb.append(q[0] + (q[-1] - q[0]) * w_ * 0.8); ax = _norm(dd + rng.normal(0, 0.2, 3)); ca.append(ax)
                     cn.append(nrm); cl.append(Lc0 * rng.uniform(0.75, 1.15)); ch_.append(b["h"])
         # carte lungo il ramo primario stesso (la parte esterna è la più fitta: i getti degli ultimi anni)
-        for u in np.arange(0.3 + rng.uniform(0, 0.1), 0.98, max(0.25, Lc0 * 0.45) / Lb):
+        for u in (np.arange(0.3 + rng.uniform(0, 0.1), 0.98, max(0.25, Lc0 * 0.45) / Lb) if sec_tipo != "ciuffi" else []):
             p, d, _ = at(u); ax = _norm(d + rng.normal(0, 0.25, 3)); cb.append(p - ax * Lc0 * 0.3); ca.append(ax)
             cn.append(_norm(np.array([0, 0, 1.0]) + rng.normal(0, 0.6, 3))); cl.append(Lc0 * rng.uniform(0.8, 1.15)); ch_.append(b["h"])
         # punta del ramo primario: getti dell'anno

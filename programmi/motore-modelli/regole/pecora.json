@@ -1,0 +1,19 @@
+{
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "nota": "Pezzo a sé: codice/pecora.py chiama animale.py con la specie fissata. Regole e misure in regole/animale.json, variabili in ricerca-reale/schede-variabili/pecora.json.",
+ "variabili": {
+  "scheda": "pecora",
+  "campi": {
+   "forma_base.tipo": "tipo",
+   "forma_base.sesso_ruolo": "sesso_ruolo",
+   "struttura.vello": "vello",
+   "struttura.corna": "corna",
+   "struttura.mantello": "mantello",
+   "struttura.condizione": "condizione",
+   "attorno.posa": "posa"
+  }
+ }
+}

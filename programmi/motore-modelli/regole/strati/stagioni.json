@@ -1,0 +1,12 @@
+[
+ {"tipo":"neve_fresca","spessore":"alto","posto":"prato_aperto","segni":[]},
+ {"tipo":"neve_che_si_scioglie","spessore":"medio","posto":"piede_dei_muri","segni":["rami_e_foglie_sulla_neve"]},
+ {"tipo":"neve_battuta_con_tracce","spessore":"medio","posto":"aia_e_cortile","segni":["impronte","cumulo_spalato"]},
+ {"tipo":"brina","spessore":"velo","posto":"prato_aperto","segni":[]},
+ {"tipo":"ghiaccio_e_pozzanghere_gelate","spessore":"velo","posto":"bordo_strada","segni":["pozzanghera_gelata","solchi_di_ruote"]},
+ {"tipo":"fango_di_disgelo","spessore":"velo","posto":"aia_e_cortile","segni":["impronte","pozzanghera_gelata"]},
+ {"tipo":"neve_fresca","spessore":"medio","posto":"piede_dei_muri","segni":["rami_e_foglie_sulla_neve"]},
+ {"tipo":"neve_battuta_con_tracce","spessore":"alto","posto":"bordo_strada","segni":["solchi_di_ruote","impronte"]},
+ {"tipo":"neve_che_si_scioglie","spessore":"alto","posto":"bordo_strada","segni":["cumulo_spalato"]},
+ {"tipo":"neve_fresca","spessore":"velo","posto":"aia_e_cortile","segni":["impronte"]}
+]

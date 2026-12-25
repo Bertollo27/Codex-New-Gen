@@ -333,27 +333,36 @@
     "id": "largo",
     "campo": [
      3.5,
-     10
+     6.7
     ],
-    "moda": 5.5,
+    "moda": 5.0,
     "unita": "m",
-    "fonte": "canonico (luce delle travi)"
+    "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi)",
+    "nota": "9 case: mediana 5,0 m; luce dei crucks 4,65-5,03 m"
    },
    {
     "id": "lungo_su_largo",
     "campo": [
-     1.0,
-     2.3
+     1.4,
+     2.8
     ],
-    "moda": 1.5,
-    "fonte": "misurato (E221, 23 case scansionate)",
+    "moda": 2.0,
+    "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi); E221 scansioni 1,0-2,3",
     "per_valore": {
      "casa_lunga": {
       "campo": [
-       2.0,
-       3.5
+       2.5,
+       6.0
       ],
-      "moda": 2.6
+      "moda": 3.5,
+      "fonte": "misurato (Beresford e Hurst: fino a 15 m normali, 25-30 m le lunghe; Hound Tor 19 m)"
+     },
+     "capanna_un_vano": {
+      "campo": [
+       1.0,
+       1.6
+      ],
+      "moda": 1.4
      }
     }
    },
@@ -373,31 +382,60 @@
      1.6,
      9.0
     ],
-    "moda": 2.6,
+    "moda": 2.1,
     "unita": "m",
-    "fonte": "canonico",
-    "nota": "capanna 1,6-2,2; una per piano in più +2,5-3"
+    "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi)",
+    "nota": "un piano: muri ~2 m (Hound Tor, High Worsall), catena dei crucks a 2,2 m; ogni piano in più +2,5-3 m (canonico)"
    },
    {
     "id": "sporto_piano_alto",
     "campo": [
      0.0,
-     0.6
+     0.8
     ],
     "moda": 0.0,
     "unita": "m",
-    "fonte": "canonico",
+    "fonte": "misurato (Lancin Farmhouse 0,76 m)",
     "nota": "solo graticcio a più piani"
    },
    {
     "id": "superficie",
     "campo": [
-     12,
-     250
+     17,
+     200
     ],
-    "moda": 40,
+    "moda": 50,
     "unita": "m²",
-    "fonte": "canonico"
+    "fonte": "misurato (E221-casa-intera/fonti.json: scavi e rilievi)"
+   },
+   {
+    "id": "campata",
+    "campo": [
+     3.0,
+     4.5
+    ],
+    "moda": 3.8,
+    "unita": "m",
+    "fonte": "misurato (casa a crucks dell'Oxfordshire: vani 3,5-4,5 m; casa scavata a Burton Dassett con tre campate 3-3,5 m su 4,25 di larghezza)"
+   },
+   {
+    "id": "campate",
+    "campo": [
+     1,
+     6
+    ],
+    "moda": 3,
+    "fonte": "misurato (case a 3-5 campate; sala di Rufford 5)"
+   },
+   {
+    "id": "spessore_muro_pietra_o_terra",
+    "campo": [
+     0.4,
+     1.0
+    ],
+    "moda": 0.65,
+    "unita": "m",
+    "fonte": "misurato (16 case del Somerset 0,53-0,94; ~40 zoccoli di case scavate a Burton Dassett 0,40-1,0, moda 0,60-0,65, quelli da 0,4-0,5 reggevano un graticcio)"
    }
   ],
   "struttura": [

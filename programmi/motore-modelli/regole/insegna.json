@@ -1,0 +1,276 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "insegna",
+ "nodo": "E2232 · segni di bottega e di taverna sulle facciate di strada",
+ "nota": "Struttura minima dell'insegna: un tratto di facciata con la porta della bottega, un sostegno e il segno del mestiere. Tipo, mestiere, sostegno, sagoma, attacco, cose addosso, facciata e finitura dalla scheda delle variabili (ricerca-reale/schede-variabili/insegna.json).",
+ "misure": {
+  "sporto_braccio": {
+   "campo": [
+    0.5,
+    1.5
+   ],
+   "moda": 0.9,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "larghezza_insegna": {
+   "campo": [
+    0.35,
+    0.9
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_montaggio": {
+   "campo": [
+    2.2,
+    3.2
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "larghezza_porta": {
+   "campo": [
+    0.85,
+    1.2
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "porte di bottega (canonico, come la scheda della porta)"
+  },
+  "altezza_porta": {
+   "campo": [
+    1.85,
+    2.1
+   ],
+   "moda": 1.95,
+   "unita": "m",
+   "fonte": "porte di bottega (canonico)"
+  }
+ },
+ "struttura": {
+  "assi_insegna": {
+   "opzioni": [
+    2,
+    3,
+    4
+   ],
+   "pesi": [
+    0.4,
+    0.45,
+    0.15
+   ],
+   "fonte": "tavole da 15-25 cm accostate con due traverse dietro"
+  },
+  "maglie_catena": {
+   "opzioni": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "pesi": [
+    0.2,
+    0.35,
+    0.3,
+    0.15
+   ],
+   "fonte": "catenelle corte fra braccio e insegna (canonico)"
+  }
+ },
+ "segni": {
+  "vernice_scrostata": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la vernice all'aperto sbiadisce e salta a squame dai bordi e lungo le fessure fra le assi, dove il legno lavora: sotto si vede il legno ingrigito"
+  },
+  "assi_imbarcate": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "le assi esposte si imbarcano (si curvano di traverso) e si spaccano dalle teste"
+  },
+  "colature_ruggine": {
+   "cursore": "eta",
+   "probabilita": 0.8,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "sotto ogni ferro murato la pioggia porta striature di ruggine sul muro, larghe in alto e sottili in basso (NPS Preservation Brief 44)"
+  },
+  "catena_rotta": {
+   "cursore": "abbandono",
+   "probabilita": 0.3,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "quando una catena o un anello cede, l'insegna resta appesa all'altro e pende di traverso; il pezzo rotto resta appeso al braccio"
+  },
+  "schizzi_al_piede": {
+   "cursore": "eta",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "la pioggia che rimbalza dalla strada sporca e bagna il piede della facciata fino a 30-50 cm"
+  },
+  "intonaco_caduto": {
+   "cursore": "eta",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "l'intonaco cade a placche al piede (umidità) e sugli spigoli, lasciando vedere la muratura (Historic England, Earth and clay plasters)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "insegna",
+   "mestiere",
+   "sostegno",
+   "sagoma",
+   "appesa_con",
+   "addosso_insegna",
+   "facciata",
+   "finitura"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma",
+  "pronti": {
+   "insegna": [
+    "insegna.cartello_appeso",
+    "insegna.oggetto_simbolo",
+    "insegna.frasca_alla_pertica",
+    "insegna.stendardo_di_stoffa",
+    "insegna.tavola_sull_architrave"
+   ],
+   "mestiere": [
+    "mestiere.taverna",
+    "mestiere.fornaio",
+    "mestiere.calzolaio",
+    "mestiere.fabbro",
+    "mestiere.sarto",
+    "mestiere.speziale",
+    "mestiere.bottaio",
+    "mestiere.barbiere"
+   ],
+   "sostegno": [
+    "sostegno.braccio_di_ferro_battuto",
+    "sostegno.braccio_di_legno_con_saetta",
+    "sostegno.chiodi_sul_muro"
+   ],
+   "sagoma": [
+    "sagoma.rettangolare",
+    "sagoma.arcuata_in_alto",
+    "sagoma.a_scudo",
+    "sagoma.tonda"
+   ],
+   "appesa_con": [
+    "appesa_con.catene",
+    "appesa_con.anelli_di_ferro",
+    "appesa_con.corde"
+   ],
+   "addosso_insegna": [
+    "addosso_insegna.niente",
+    "addosso_insegna.lanterna_al_braccio",
+    "addosso_insegna.ghirlanda_di_fronde"
+   ],
+   "facciata": [
+    "facciata.muro_di_pietra",
+    "facciata.graticcio_intonacato",
+    "facciata.muro_intonacato"
+   ],
+   "finitura": [
+    "finitura.dipinta_viva",
+    "finitura.sbiadita_e_scrostata",
+    "finitura.legno_nudo_inciso"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/insegna.json",
+  "scheda": "insegna",
+  "gruppi": {
+   "insegna": "forma_base.tipo",
+   "mestiere": "forma_base.mestiere",
+   "sostegno": "struttura.sostegno",
+   "sagoma": "struttura.sagoma",
+   "appesa_con": "struttura.appesa_con",
+   "addosso_insegna": "sopra_addosso.addosso",
+   "facciata": "attorno.facciata",
+   "finitura": "materiali_finitura_decoro.finitura"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "insegna",
+    "mestiere"
+   ],
+   [
+    "sostegno",
+    "sagoma",
+    "appesa_con"
+   ],
+   [
+    "finitura",
+    "facciata",
+    "addosso_insegna"
+   ]
+  ],
+  "esclude_con": {
+   "mestiere.fornaio": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "mestiere.calzolaio": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "mestiere.fabbro": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "mestiere.sarto": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "mestiere.speziale": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "mestiere.bottaio": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "mestiere.barbiere": [
+    "insegna=frasca_alla_pertica"
+   ],
+   "sostegno.braccio_di_ferro_battuto": [
+    "insegna=tavola_sull_architrave",
+    "insegna=frasca_alla_pertica"
+   ],
+   "sostegno.braccio_di_legno_con_saetta": [
+    "insegna=tavola_sull_architrave"
+   ],
+   "sostegno.chiodi_sul_muro": [
+    "insegna=frasca_alla_pertica",
+    "insegna=stendardo_di_stoffa",
+    "insegna=oggetto_simbolo"
+   ]
+  }
+ },
+ "set": {
+  "sfoltire": true
+ }
+}

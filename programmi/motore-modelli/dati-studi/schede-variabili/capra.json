@@ -1,0 +1,413 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "capra",
+ "nodo": "C1121 quadrupede · capra domestica",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread animali): altezze stimate (gli scavi non separano capre e pecore), forme di corna da corna fossili e capre rustiche",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, estate",
+ "fonti_generali": [
+  "Salvagno e Albarella 2019 (capre medievali inglesi dalle corna)",
+  "capre rustiche alpine e mediterranee"
+ ],
+ "pezzo_motore": "animale.py (specie capra)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "alpina_rustica",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 2.5
+       }
+      }
+     },
+     {
+      "id": "mediterranea_a_pelo_lungo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.5
+       }
+      }
+     },
+     {
+      "id": "nana_da_cortile",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "sesso_ruolo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "capra",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "becco",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "maschio",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "castrato",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "castrato",
+       "eta": "adulto"
+      }
+     },
+     {
+      "id": "capretto",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "giovane"
+      },
+      "sposta": {
+       "V-STG": {
+        "primavera": 2.5,
+        "inverno": 0.4
+       }
+      }
+     },
+     {
+      "id": "capra_vecchia",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "imposta": {
+       "sesso": "femmina",
+       "eta": "vecchio"
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_garrese",
+    "campo": [
+     0.55,
+     0.76
+    ],
+    "moda": 0.65,
+    "unita": "m",
+    "fonte": "stima: stima: per le capre medievali gli scavi non danno altezze separate dalle pecore (Salvagno e Albarella 2019 distinguono solo dalle corna); campo preso da capre rustiche europee non selezionate (0,55-0,75 m)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "corna",
+    "principale": true,
+    "valori": [
+     {
+      "id": "scimitarra",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corte",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_cavatappi",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "solo_se": {
+       "tipo": [
+        "mediterranea_a_pelo_lungo",
+        "alpina_rustica"
+       ]
+      }
+     },
+     {
+      "id": "assenti",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "mantello",
+    "principale": true,
+    "valori": [
+     {
+      "id": "bianco",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nero",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "camosciato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 2.0
+       }
+      }
+     },
+     {
+      "id": "bruno",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "disegno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "unito",
+      "frequenza": 0.7,
+      "fonte": "canonico"
+     },
+     {
+      "id": "riga_mulina",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "camosciato",
+        "bruno"
+       ]
+      },
+      "nota": "riga nera sul dorso delle camosciate"
+     },
+     {
+      "id": "pezzato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "solo_se": {
+       "mantello": [
+        "pezzato"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "barba",
+    "principale": false,
+    "valori": [
+     {
+      "id": "si",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "no",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "condizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "magro",
+      "frequenza": 0.3,
+      "fonte": "scritto",
+      "nota": "fine inverno: fieno scarso",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       },
+       "V-STG": {
+        "inverno": 2.0,
+        "primavera": 1.6,
+        "estate": 0.7,
+        "autunno": 0.6
+       }
+      }
+     },
+     {
+      "id": "normale",
+      "frequenza": 0.55,
+      "fonte": "stima"
+     },
+     {
+      "id": "grasso",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 3.0
+       },
+       "V-STG": {
+        "autunno": 2.0,
+        "inverno": 0.7
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "finimenti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "collare_e_campanaccio",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cavezza",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "sporco",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pulito",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 0.3,
+        "restaurato": 2.0
+       }
+      }
+     },
+     {
+      "id": "fango_zampe",
+      "frequenza": 0.45,
+      "fonte": "stima"
+     },
+     {
+      "id": "letame",
+      "frequenza": 0.25,
+      "fonte": "stima",
+      "sposta": {
+       "V-CUR": {
+        "trascurato": 2.5,
+        "restaurato": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "in_piedi",
+      "frequenza": 0.28,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pascolo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "passo",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testa_alta",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "girata",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sdraiata",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": []
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "stalla",
+   "ovile",
+   "all_aperto",
+   "pascolo",
+   "mercato",
+   "strada",
+   "cortile"
+  ],
+  "esclusi": [
+   "camera",
+   "sala",
+   "chiesa",
+   "cucina",
+   "bottega"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "corna_gemelle",
+   "parti": [
+    "corno_s",
+    "corno_d"
+   ],
+   "regola": "stessa forma e lunghezza",
+   "fonte": "stima"
+  }
+ ],
+ "legami_di_ricetta": [
+  "poche capre per casa, insieme alle pecore",
+  "il becco più grande e barbuto"
+ ]
+}

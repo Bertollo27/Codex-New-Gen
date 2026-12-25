@@ -1,0 +1,321 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "ceppi_e_tronchi",
+ "nodo": "E1 (vegetale legnoso a terra) / E2 (legname lavorato)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread alberi e cespugli, 25/12): canonico, con i ceppi delle scansioni E111 e i rami di Wytham; da sostituire con uno studio dei boschi cedui e dei cortili medievali",
+ "caso_medio": "bordo del villaggio o cortile, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, autunno",
+ "fonti_generali": [
+  "ceppi delle scansioni E111 (0fa04be4, 58578307): taglio o rottura a schegge su un piede allargato",
+  "abbattimento con l'ascia (iconografia dei mesi, novembre e dicembre: legna e ghiande; boscaioli nei libri d'ore): bocca a cuneo da due lati, cresta di fibre strappate in mezzo",
+  "bosco ceduo (Wytham Woods, nocciolo e castagno a ceppaia): ceppaia larga e bassa con monconi dei tagli vecchi e polloni dritti",
+  "ceppo da spacco con l'ascia piantata, schegge e trucioli attorno (vita di cortile, canonico)",
+  "tronco marcio: corteccia che si stacca a lembi, muschio sopra, funghi a mensola sui fianchi (canonico, foto di bosco)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/ceppi.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ceppo_di_taglio",
+      "frequenza": 0.2,
+      "fonte": "canonico: ceppo d'abbattimento a cuneo o a sega, scansioni E111"
+     },
+     {
+      "id": "ceppaia_con_polloni",
+      "frequenza": 0.12,
+      "fonte": "canonico: ceduo, Wytham"
+     },
+     {
+      "id": "tronco_abbattuto",
+      "frequenza": 0.18,
+      "fonte": "canonico: tronco sramato con monconi e bocca d'ascia"
+     },
+     {
+      "id": "tronco_marcio",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceppo_da_spacco",
+      "frequenza": 0.15,
+      "fonte": "canonico: cortile"
+     },
+     {
+      "id": "mucchio_di_ramaglie",
+      "frequenza": 0.1,
+      "fonte": "canonico: ramaglia della potatura e dell'abbattimento"
+     },
+     {
+      "id": "mucchio_di_foglie",
+      "frequenza": 0.08,
+      "fonte": "canonico: foglie rastrellate in autunno"
+     },
+     {
+      "id": "albero_sradicato",
+      "frequenza": 0.05,
+      "fonte": "canonico: zolla delle radici, albero_a_terra"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "betulla",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frassino",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stagione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "primavera",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "estate",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "autunno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "inverno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_ceppo",
+    "campo": [
+     0.25,
+     1.0
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "scansioni E111: 0,3-0,9 m"
+   },
+   {
+    "id": "lungo_tronco",
+    "campo": [
+     2.5,
+     7.0
+    ],
+    "moda": 4.0,
+    "unita": "m",
+    "fonte": "misura d'uso: un tronco che un carro o due buoi trascinano"
+   },
+   {
+    "id": "alto_ceppo",
+    "campo": [
+     0.25,
+     0.9
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "canonico: col taglio d'ascia si taglia all'altezza dei fianchi o del ginocchio"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "stato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fresco",
+      "frequenza": 0.35,
+      "fonte": "canonico: legno chiaro, corteccia intera"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.4,
+      "fonte": "canonico: legno grigio, spaccature radiali, corteccia che si apre"
+     },
+     {
+      "id": "marcio",
+      "frequenza": 0.25,
+      "fonte": "canonico: corteccia a lembi, legno spugnoso, affondato"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "nota": "insieme: ogni valore esce da solo col suo peso",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     },
+     {
+      "id": "funghi_a_mensola",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "trucioli_e_schegge",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     },
+     {
+      "id": "foglie_cadute",
+      "frequenza": 0.16,
+      "fonte": "canonico"
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cortile",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bordo_del_bosco",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "radura_tagliata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "prato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.legno",
+  "forma_base.stagione",
+  "struttura.stato",
+  "attorno.posto"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "nel cortile accanto alla catasta",
+   "al bordo del bosco",
+   "in una radura tagliata",
+   "dietro le case"
+  ],
+  "esclusi": [
+   "in mezzo alla strada",
+   "dentro le case"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "spacco_in_cortile",
+   "parti": [
+    "ceppo_da_spacco",
+    "posto"
+   ],
+   "regola": "il ceppo da spacco sta in cortile o nella radura, non al bordo del bosco",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fresco_senza_marciume",
+   "parti": [
+    "fresco",
+    "segni"
+   ],
+   "regola": "un legno fresco non ha funghi né muschio fitto",
+   "fonte": "canonico"
+  },
+  {
+   "id": "marcio",
+   "parti": [
+    "tronco_marcio",
+    "stato"
+   ],
+   "regola": "il tronco marcio è sempre marcio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "neve_d_inverno",
+   "parti": [
+    "neve",
+    "stagione"
+   ],
+   "regola": "la neve solo d'inverno",
+   "fonte": "canonico"
+  },
+  {
+   "id": "foglie_rastrellate",
+   "parti": [
+    "mucchio_di_foglie",
+    "stagione"
+   ],
+   "regola": "il mucchio di foglie in autunno o all'inizio dell'inverno",
+   "fonte": "canonico"
+  }
+ ]
+}

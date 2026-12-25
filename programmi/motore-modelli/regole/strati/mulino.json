@@ -1,0 +1,168 @@
+[
+ {
+  "tipo": "ruota_per_di_sotto",
+  "posizione_ruota": "sul_fianco",
+  "corpo": "un_piano_e_soppalco",
+  "canale": "gora_di_terra",
+  "muro": "tronchi",
+  "copertura": "paglia",
+  "parti": [
+   "paratoia"
+  ],
+  "addosso": [
+   "alghe_e_muschio_sulla_ruota",
+   "edera"
+  ],
+  "attorno": "fiume_e_salici",
+  "legno_ruota": "quercia",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "ruota_per_di_sotto",
+  "posizione_ruota": "sul_timpano",
+  "corpo": "due_piani",
+  "canale": "canale_in_muratura",
+  "muro": "pietra_a_corsi",
+  "copertura": "coppi",
+  "parti": [
+   "paratoia",
+   "scaricatore_laterale",
+   "argano_dei_sacchi"
+  ],
+  "addosso": [
+   "farina_sulla_porta"
+  ],
+  "attorno": "carro_e_sacchi",
+  "legno_ruota": "olmo",
+  "lusso": 0.45
+ },
+ {
+  "tipo": "a_vento_a_cavalletto",
+  "vele": "telaio_nudo",
+  "copertura": "paglia",
+  "parti": [
+   "scala_esterna"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "aia",
+  "legno_ruota": "olmo",
+  "lusso": 0.08
+ },
+ {
+  "tipo": "ruota_per_di_sotto",
+  "posizione_ruota": "sul_fianco",
+  "corpo": "due_piani",
+  "canale": "gora_di_terra",
+  "muro": "graticcio",
+  "copertura": "tegole_piane",
+  "parti": [
+   "paratoia",
+   "finestrella_sulla_ruota"
+  ],
+  "addosso": [
+   "farina_sulla_porta",
+   "alghe_e_muschio_sulla_ruota"
+  ],
+  "attorno": "macine_vecchie_appoggiate",
+  "legno_ruota": "olmo",
+  "lusso": 0.35
+ },
+ {
+  "tipo": "ruota_per_di_sopra",
+  "posizione_ruota": "sul_timpano",
+  "corpo": "un_piano_e_soppalco",
+  "canale": "doccia_di_legno_su_cavalletti",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "lastre_di_pietra",
+  "parti": [
+   "paratoia"
+  ],
+  "addosso": [
+   "alghe_e_muschio_sulla_ruota"
+  ],
+  "attorno": "fiume_e_salici",
+  "legno_ruota": "quercia",
+  "lusso": 0.2
+ },
+ {
+  "tipo": "ruota_per_di_sopra",
+  "posizione_ruota": "sul_fianco",
+  "corpo": "due_piani",
+  "canale": "canale_in_muratura",
+  "muro": "mattoni",
+  "copertura": "tegole_piane",
+  "parti": [
+   "argano_dei_sacchi",
+   "scala_esterna"
+  ],
+  "addosso": [
+   "farina_sulla_porta"
+  ],
+  "attorno": "carro_e_sacchi",
+  "legno_ruota": "olmo",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "a_vento_a_cavalletto",
+  "vele": "tela_tesa",
+  "copertura": "scandole",
+  "parti": [
+   "argano_dei_sacchi"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "carro_e_sacchi",
+  "legno_ruota": "quercia",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "ruota_di_petto",
+  "posizione_ruota": "sul_timpano",
+  "corpo": "un_piano_e_soppalco",
+  "canale": "canale_in_muratura",
+  "muro": "pietra_a_corsi",
+  "copertura": "ardesia",
+  "parti": [
+   "paratoia"
+  ],
+  "addosso": [
+   "alghe_e_muschio_sulla_ruota"
+  ],
+  "attorno": "macine_vecchie_appoggiate",
+  "legno_ruota": "quercia",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "ruota_orizzontale",
+  "corpo": "un_piano",
+  "canale": "doccia_di_legno_su_cavalletti",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "coppi",
+  "parti": [
+   "tettoia_dei_sacchi"
+  ],
+  "addosso": [
+   "edera"
+  ],
+  "attorno": "steccato",
+  "legno_ruota": "olmo",
+  "lusso": 0.1
+ },
+ {
+  "tipo": "a_vento_a_cavalletto",
+  "vele": "tela_avvolta",
+  "copertura": "scandole",
+  "parti": [
+   "scala_esterna"
+  ],
+  "addosso": [
+   "farina_sulla_porta"
+  ],
+  "attorno": "aia",
+  "legno_ruota": "quercia",
+  "lusso": 0.3
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "nota": "Pezzo a sé: codice/oca.py chiama uccello.py (corpo da uccello) con la specie fissata. Regole e misure in regole/animale.json, variabili in ricerca-reale/schede-variabili/oca.json.",
+ "variabili": {
+  "scheda": "oca",
+  "campi": {
+   "forma_base.tipo": "tipo",
+   "forma_base.sesso_ruolo": "sesso_ruolo",
+   "struttura.piumaggio": "piumaggio",
+   "struttura.zampe": "zampe",
+   "attorno.posa": "posa"
+  }
+ }
+}

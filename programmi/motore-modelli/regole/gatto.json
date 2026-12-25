@@ -1,0 +1,18 @@
+{
+ "set": {
+  "a_se": true,
+  "sfoltire": false
+ },
+ "nota": "Pezzo a sé: codice/gatto.py chiama animale.py con la specie fissata. Regole e misure in regole/animale.json, variabili in ricerca-reale/schede-variabili/gatto.json.",
+ "variabili": {
+  "scheda": "gatto",
+  "campi": {
+   "forma_base.tipo": "tipo",
+   "forma_base.sesso_ruolo": "sesso_ruolo",
+   "struttura.mantello": "mantello",
+   "struttura.disegno": "disegno",
+   "struttura.condizione": "condizione",
+   "attorno.posa": "posa"
+  }
+ }
+}

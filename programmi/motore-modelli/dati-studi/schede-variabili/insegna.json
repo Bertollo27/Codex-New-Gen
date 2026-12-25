@@ -1,0 +1,392 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "insegna",
+ "nodo": "E2232 · segni di bottega e di taverna sulle facciate di strada",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Creare piazza e mercato del villaggio», 25/12): canonico, da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "frasca e pertica della birra delle taverne (ale-stake, ale-garland: obbligo di segnalare la birra nuova, Inghilterra XIV sec.)",
+  "insegne di bottega appese a bracci di ferro battuto (iconografia dei mestieri, Hausbuch der Mendelschen Zwölfbrüderstiftung)",
+  "insegne a oggetto: stivale del calzolaio, chiave del fabbro, ciambella del fornaio, bacile del barbiere (canonico)",
+  "danni: vernice sbiadita e scrostata a squame dai bordi, assi imbarcate e spaccate, colature di ruggine sotto i bracci sul muro, insegna rimasta appesa a una sola catena"
+ ],
+ "pezzo_motore": "insegna",
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.mestiere",
+  "struttura.sostegno",
+  "attorno.facciata"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cartello_appeso",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "tavola dipinta appesa sotto un braccio sporgente"
+     },
+     {
+      "id": "oggetto_simbolo",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "l'oggetto del mestiere, grande, appeso al braccio"
+     },
+     {
+      "id": "frasca_alla_pertica",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "pertica sporgente con una frasca o una ghirlanda di fronde: si vende vino o birra nuova"
+     },
+     {
+      "id": "stendardo_di_stoffa",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "telo dipinto appeso a un'asta, che si ritira la sera",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.6,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "tavola_sull_architrave",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "asse dipinta inchiodata sopra la porta, senza braccio"
+     }
+    ]
+   },
+   {
+    "id": "mestiere",
+    "principale": true,
+    "valori": [
+     {
+      "id": "taverna",
+      "frequenza": 0.22,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fornaio",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calzolaio",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fabbro",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sarto",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "speziale",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 1.8,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "bottaio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "barbiere",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "sporto_braccio",
+    "campo": [
+     0.5,
+     1.5
+    ],
+    "moda": 0.9,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "larghezza_insegna",
+    "campo": [
+     0.35,
+     0.9
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_montaggio",
+    "campo": [
+     2.2,
+     3.2
+    ],
+    "moda": 2.6,
+    "unita": "m",
+    "fonte": "canonico: sopra la testa di chi passa a cavallo"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "sostegno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "braccio_di_ferro_battuto",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "barra con la voluta e il tirante, murata con le grappe",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.5,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "braccio_di_legno_con_saetta",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "trave sporgente con la saetta, inchiodata a una tavola sul muro"
+     },
+     {
+      "id": "chiodi_sul_muro",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "appoggiata o inchiodata al muro, senza braccio"
+     }
+    ]
+   },
+   {
+    "id": "sagoma",
+    "principale": false,
+    "valori": [
+     {
+      "id": "rettangolare",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "arcuata_in_alto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_scudo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tonda",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "appesa_con",
+    "principale": false,
+    "valori": [
+     {
+      "id": "catene",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "anelli_di_ferro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corde",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lanterna_al_braccio",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "lanterna appesa al braccio accanto all'insegna"
+     },
+     {
+      "id": "ghirlanda_di_fronde",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "fronde fresche legate al braccio per una festa o per il vino nuovo"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "facciata",
+    "principale": true,
+    "valori": [
+     {
+      "id": "muro_di_pietra",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_intonacato",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muro_intonacato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "dipinta_viva",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "colori pieni ripassati da poco",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.6,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "sbiadita_e_scrostata",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "sole e pioggia: colori slavati, squame di vernice saltate dai bordi e dalle fessure"
+     },
+     {
+      "id": "legno_nudo_inciso",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "figura incisa e annerita col fuoco, senza colore"
+     }
+    ]
+   }
+  ]
+ },
+ "dove_puo_stare": {
+  "ammessi": [
+   "facciata di strada",
+   "piazza",
+   "mercato",
+   "porta della bottega"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "campagna aperta"
+  ],
+  "per_tipo": {
+   "frasca_alla_pertica": {
+    "ammessi": [
+     "taverna",
+     "casa che vende vino o birra"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "frasca_e_mestiere",
+   "parti": [
+    "tipo",
+    "mestiere"
+   ],
+   "regola": "se A allora B: frasca alla pertica → taverna",
+   "fonte": "scritto"
+  },
+  {
+   "id": "oggetto_e_mestiere",
+   "parti": [
+    "tipo",
+    "mestiere"
+   ],
+   "regola": "l'oggetto simbolo è quello del mestiere: taverna → botticella o boccale, fornaio → ciambella, calzolaio → stivale, fabbro → chiave o ferro, sarto → forbici, speziale → mortaio, bottaio → botticella, barbiere → bacile",
+   "fonte": "canonico"
+  },
+  {
+   "id": "sostegno_e_tipo",
+   "parti": [
+    "sostegno",
+    "tipo"
+   ],
+   "regola": "tavola sull'architrave → chiodi sul muro; frasca → pertica (braccio di legno)",
+   "fonte": "canonico"
+  },
+  {
+   "id": "ruggine",
+   "parti": [
+    "sostegno",
+    "facciata"
+   ],
+   "regola": "sotto un braccio di ferro la pioggia porta colature di ruggine sul muro",
+   "fonte": "scritto"
+  }
+ ]
+}
