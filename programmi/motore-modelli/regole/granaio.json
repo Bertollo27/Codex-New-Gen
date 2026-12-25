@@ -1,0 +1,36 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "granaio rialzato (annesso del cortile): su quattro pali, su funghi di pietra, su pilastri con piattelli (hórreo), grande su nove funghi",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=granaio), costruttore in codice/annesso_granaio.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/granaio.json. Numeri del motore senza studio (cappello del fungo r 0,27-0,36 m, fusto 0,16-0,2 m alla base, dormienti 16×14 cm, porta 0,6-0,8 × 1-1,35 m, paglia del padiglione 22-30 cm) = misura d'uso da Butser, Weald & Downland e hórreos.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "granaio",
+  "tutte": true,
+  "file": "schede-variabili/granaio.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "forma_del_tetto": "forma_base.forma_del_tetto",
+   "pareti": "struttura.pareti",
+   "tetto": "struttura.tetto",
+   "porta": "struttura.porta",
+   "scala": "struttura.scala",
+   "pavimento": "struttura.pavimento",
+   "contenuto": "sopra_addosso.contenuto_visibile",
+   "segni": "sopra_addosso.segni",
+   "suolo": "attorno.suolo",
+   "vicino": "attorno.vicino",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}
