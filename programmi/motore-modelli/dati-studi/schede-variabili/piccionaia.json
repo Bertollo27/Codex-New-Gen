@@ -1,0 +1,478 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "piccionaia",
+ "nodo": "E221 (edificio, annesso) · tipo piccionaia di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da colombaie medievali conservate e ricostruzioni; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, abitato, estate",
+ "fonti_generali": [
+  "colombaie a torre tonda in pietra dei manieri (Inghilterra, Francia: diritto di colombaia del signore), tetto conico, una porticina bassa, fila di fori in alto e cornice sporgente contro i ratti (canonico)",
+  "colombaie di legno su palo o su quattro piedi nei cortili contadini dell'Europa centrale (Taubenschlag), cassetta con fori ad arco e assi di atterraggio (canonico)",
+  "cassette e fori dei piccioni nei timpani e sui muri delle case e dei fienili (canonico)",
+  "guano bianco colato sotto i fori e sulle assi di atterraggio, intonaco scrostato nelle torri vecchie (casi reali delle colombaie in rovina: stima)"
+ ],
+ "pezzo_motore": "piccionaia (codice/annesso.py + annesso_piccionaia.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cassetta_su_palo",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "torretta_di_legno_su_quattro_piedi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "torre_tonda_in_pietra",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.05,
+        "re": 4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "diritto del signore: rara nel villaggio contadino"
+     },
+     {
+      "id": "cassette_appese_al_muro",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "pianta_della_cassetta",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quadrata",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "esagonale",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "a_casetta_lunga",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_del_piano",
+    "campo": [
+     2.2,
+     4.0
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "quota della cassetta da terra contro volpi e martore"
+   },
+   {
+    "id": "lato_cassetta",
+    "campo": [
+     0.6,
+     1.3
+    ],
+    "moda": 0.9,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "diametro_torre",
+    "campo": [
+     3.0,
+     5.5
+    ],
+    "moda": 4.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_torre",
+    "campo": [
+     3.5,
+     6.0
+    ],
+    "moda": 4.5,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "scandole",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-DIS": {
+        "pietra:abbondante": 2,
+        "pietra:assente": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "fori",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ad_arco",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tondi",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quadri_con_posatoio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cornice_antiratti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fascia_liscia",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "fascia d'intonaco o di pietra liscia o lamiera sul palo: i ratti non salgono"
+     },
+     {
+      "id": "collare_di_assi",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "cappello rovescio di assi sul palo"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "scala",
+    "principale": false,
+    "valori": [
+     {
+      "id": "scala_a_pioli",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pioli_nel_palo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "guano_colato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "intonaco_scrostato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      },
+      "nota": "solo torre in pietra"
+     },
+     {
+      "id": "posatoio_rotto",
+      "frequenza": 0.12,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.18,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cima",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pinnacolo_di_legno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lanterna_di_volo",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "cupolino aperto in cima per l'uscita dei piccioni"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba_rada",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ghiaia_e_guano",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "scortecciato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "imbiancato_a_calce",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "la calce sulla cassetta richiama i piccioni"
+     },
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.tetto",
+  "struttura.fori"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "aia",
+   "accanto al granaio",
+   "vicino al maniero"
+  ],
+  "esclusi": [
+   "dentro casa",
+   "sopra un fosso",
+   "in mezzo alla strada"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "torre_del_signore",
+   "parti": [
+    "tipo",
+    "V-LUS"
+   ],
+   "regola": "la torre tonda in pietra solo dai gradini alti o accanto al maniero",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fori_al_riparo",
+   "parti": [
+    "fori"
+   ],
+   "regola": "i fori guardano a sud o a est, sotto la gronda",
+   "fonte": "canonico"
+  },
+  {
+   "id": "antiratti_su_palo",
+   "parti": [
+    "tipo",
+    "cornice_antiratti"
+   ],
+   "regola": "collare o fascia solo dove c'è un palo o una torre da scalare",
+   "fonte": "canonico"
+  }
+ ]
+}
