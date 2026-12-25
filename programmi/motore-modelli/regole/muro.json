@@ -1,6 +1,6 @@
 {
  "formato": "libreria-regole/1",
- "pezzo": "tratto di muro in pietra non a corsi, a sé (per la prova da 10 del villaggio)",
+ "pezzo": "tratto di muro a sé, di ogni tipo della scheda delle variabili (pietrame, pietra a corsi, conci, mattoni, graticcio, terra cruda, tronchi)",
  "nodi": [
   "E2231 muro (studio ambienti)"
  ],
@@ -62,6 +62,47 @@
     "corsi": "non a corsi"
    },
    "fonte": "ricerca-reale/ambienti/E2231-muro/dati/regole-E2231.json (stato dubbio)"
+  },
+  "spessore_per_tipo": {
+   "pietra_non_a_corsi": [
+    0.45,
+    0.7
+   ],
+   "pietra_a_corsi": [
+    0.45,
+    0.65
+   ],
+   "conci_squadrati": [
+    0.4,
+    0.6
+   ],
+   "mattoni": [
+    0.28,
+    0.45
+   ],
+   "graticcio": [
+    0.16,
+    0.22
+   ],
+   "terra_cruda": [
+    0.4,
+    0.6
+   ],
+   "tronchi": [
+    0.2,
+    0.3
+   ],
+   "unita": "m",
+   "fonte": "canonico per tipo, come la scheda delle variabili (spessore 0,15-1,4 m); mattoni = una testa e mezza o due, graticcio = spessore della trave"
+  },
+  "scarpa_gradi": {
+   "campo": [
+    2,
+    6
+   ],
+   "moda": 3,
+   "unita": "°",
+   "fonte": "E2231 (muri a secco 3-4°); 9-14° solo per i muri di sostegno, che questo pezzo non è"
   }
  },
  "segni": {
@@ -87,37 +128,286 @@
  },
  "variabili": {
   "scheda": "muro",
-  "nota": "il motore fa per ora solo il muro in pietra non a corsi, a vista, pietrame irregolare",
-  "campi": {
-   "forma_base.tipo": {
-    "fisso": "pietra_non_a_corsi"
-   },
-   "forma_base.finitura": {
-    "fisso": "a_vista"
-   },
-   "struttura.apparecchio": {
-    "fisso": "pietrame_irregolare"
-   },
-   "sopra_addosso.superficie": {
-    "segno": "umido_piede",
-    "se": "umido_al_piede",
-    "altrimenti": "pulito"
-   }
+  "tutte": true,
+  "file": "schede-variabili/muro.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "finitura": "forma_base.finitura",
+   "profilo": "forma_base.profilo",
+   "apparecchio": "struttura.apparecchio",
+   "parti": "struttura.parti",
+   "superficie": "sopra_addosso.superficie",
+   "al_piede": "attorno.al_piede",
+   "materiale": "materiali_finitura_decoro.materiale",
+   "decoro": "materiali_finitura_decoro.decoro"
   },
-  "fatti": {
-   "forma_base.tipo": [
-    "pietra_non_a_corsi"
+  "non_costruibili": {
+   "parti": [
+    "contrafforti",
+    "nicchia"
    ],
-   "forma_base.finitura": [
+   "al_piede": [
+    "fosso_o_cunetta",
+    "legna_o_attrezzi",
+    "panca",
+    "aiuola"
+   ],
+   "decoro": [
+    "dipinto"
+   ]
+  },
+  "nota": "ogni muro scrive in regole.variabili valore e stato; l'etichetta del set viene da righe_pezzo"
+ },
+ "facce": {
+  "fonte": "misure d'uso e canoniche (scritte: Klosterformat 28-30 × 13-15 × 8,5-12,5 cm; graticcio a stecche fitte ≤ 60 cm, moda 0,9 m dalla scheda); colori a occhio",
+  "mattone_lungo": [
+   0.285,
+   0.31
+  ],
+  "mattone_testa": [
+   0.14,
+   0.16
+  ],
+  "mattone_alto": [
+   0.085,
+   0.12
+  ],
+  "concio_alto": [
+   0.26,
+   0.42
+  ],
+  "concio_lungo_su_alto": [
+   1.2,
+   2.6
+  ],
+  "spina_alto": [
+   0.14,
+   0.22
+  ],
+  "spina_passo": [
+   0.06,
+   0.1
+  ],
+  "spina_piatto": [
+   0.06,
+   0.1
+  ],
+  "trave_larga": [
+   0.16,
+   0.22
+  ],
+  "travi_rilievo": 0.014,
+  "legno_scurito": [
+   0.45,
+   0.85
+  ],
+  "zoccolo_graticcio": [
+   0.3,
+   0.55
+  ],
+  "passo_montanti": {
+   "graticcio_maglia_quadra": [
+    0.8,
+    1.3
+   ],
+   "graticcio_stecche_fitte": [
+    0.32,
+    0.5
+   ],
+   "graticcio_decorato": [
+    0.9,
+    1.25
+   ]
+  },
+  "terra_levata": [
+   0.5,
+   0.85
+  ],
+  "terra_cassero": [
+   1.5,
+   2.4
+  ],
+  "tronco_diametro": [
+   0.2,
+   0.3
+  ],
+  "cantonale_alto": [
+   0.28,
+   0.4
+  ],
+  "cantonale_lungo": [
+   0.5,
+   0.65
+  ],
+  "cantonale_corto": [
+   0.25,
+   0.33
+  ],
+  "zoccolo_alto": [
+   0.3,
+   0.6
+  ],
+  "intonaco_spesso": [
+   0.008,
+   0.016
+  ],
+  "intonaci": {
+   "intonaco_di_terra": [
+    0.6,
+    0.49,
+    0.36
+   ],
+   "scialbo_di_calce": [
+    0.86,
+    0.84,
+    0.78
+   ],
+   "intonaco_dipinto": [
+    0.82,
+    0.78,
+    0.68
+   ]
+  },
+  "riempimento_a_vista": [
+   0.55,
+   0.46,
+   0.34
+  ],
+  "tinte_dipinto": [
+   [
+    0.6,
+    0.28,
+    0.17
+   ],
+   [
+    0.66,
+    0.5,
+    0.24
+   ],
+   [
+    0.35,
+    0.4,
+    0.3
+   ]
+  ],
+  "verdi_edera": [
+   [
+    0.06,
+    0.14,
+    0.04
+   ],
+   [
+    0.09,
+    0.18,
+    0.05
+   ],
+   [
+    0.12,
+    0.22,
+    0.07
+   ],
+   [
+    0.05,
+    0.11,
+    0.04
+   ]
+  ],
+  "foglia_edera": [
+   0.03,
+   0.055
+  ],
+  "verdi_erba": [
+   [
+    0.25,
+    0.32,
+    0.1
+   ],
+   [
+    0.32,
+    0.35,
+    0.12
+   ],
+   [
+    0.4,
+    0.38,
+    0.18
+   ]
+  ],
+  "erba_per_metro": 140
+ },
+ "coerenza_tipi": {
+  "fonte": "canonico + coerenza della scheda (apparecchio_unico, graticcio_e_riempimento, stessa_cava)",
+  "apparecchio": {
+   "pietra_non_a_corsi": [
+    "pietrame_irregolare",
+    "a_spina_di_pesce"
+   ],
+   "pietra_a_corsi": [
+    "a_filari",
+    "a_filari_alterni",
+    "a_spina_di_pesce"
+   ],
+   "conci_squadrati": [
+    "a_filari",
+    "a_filari_alterni"
+   ],
+   "mattoni": [
+    "mattoni_gotico",
+    "mattoni_a_fascia",
+    "mattoni_inglese"
+   ],
+   "graticcio": [
+    "graticcio_maglia_quadra",
+    "graticcio_stecche_fitte",
+    "graticcio_decorato"
+   ],
+   "terra_cruda": [],
+   "tronchi": []
+  },
+  "materiale": {
+   "pietra_non_a_corsi": [
+    "pietra_locale"
+   ],
+   "pietra_a_corsi": [
+    "pietra_locale"
+   ],
+   "conci_squadrati": [
+    "pietra_locale"
+   ],
+   "mattoni": [
+    "mattone_rosso",
+    "mattone_giallo"
+   ],
+   "graticcio": [
+    "legno_di_quercia",
+    "legno_di_abete"
+   ],
+   "terra_cruda": [
+    "terra"
+   ],
+   "tronchi": [
+    "legno_di_quercia",
+    "legno_di_abete"
+   ]
+  },
+  "finitura": {
+   "tronchi": [
     "a_vista"
    ],
-   "struttura.apparecchio": [
-    "pietrame_irregolare"
-   ],
-   "sopra_addosso.superficie": [
-    "pulito",
-    "umido_al_piede"
+   "graticcio": [
+    "a_vista",
+    "intonaco_di_terra",
+    "scialbo_di_calce",
+    "intonaco_dipinto"
    ]
+  },
+  "file_materiale": {
+   "mattone_rosso": "terracotta-mattone",
+   "mattone_giallo": "terracotta-mattone_giallo",
+   "legno_di_quercia": "legno-quercia",
+   "legno_di_abete": "legno-abete",
+   "terra": "terra-battuta-*",
+   "pietra_locale": "pietra-*"
   }
  }
 }

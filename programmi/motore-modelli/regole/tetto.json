@@ -1,0 +1,353 @@
+{
+ "formato": "regole/1",
+ "pezzo": "tetto",
+ "nota": "Tetto sopra un corpo di casa semplice (guscio della casa). Struttura minima in codice/tetto.py: falde, linea di colmo, linea di gronda, più colmo, bordo del timpano, ciò che sta sul tetto, addosso e attorno. Frequenze, «sposta» e coerenze dalla scheda ricerca-reale/schede-variabili/tetto.json; pendenza, spessore del manto e sporto di gronda dalle schede delle coperture (ricerca-reale/ambienti/schede-villaggio/regole/schede/copertura/); qui le misure del corpo e le coperture che non hanno scheda.",
+ "misure": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili e le schede delle coperture"
+ },
+ "cartella_coperture": "ambienti/schede-villaggio/regole/schede/copertura",
+ "cartella_materiali_studio": "ambienti/schede-villaggio/regole/materiali",
+ "copertura_scheda": {
+  "paglia": "paglia",
+  "canna": "canna",
+  "scandole": "scandole",
+  "lastre_di_pietra": "lastre-pietra",
+  "coppi": "coppi",
+  "tegole_piane": "tegole-piane",
+  "ardesia": "ardesia",
+  "piombo_o_rame": "piombo"
+ },
+ "coperture_senza_scheda": {
+  "zolle_erbose": {
+   "lusso": 0.03,
+   "campi": {
+    "pendenza": {
+     "campo": [
+      22,
+      45
+     ],
+     "moda": 30
+    },
+    "spessore_manto": {
+     "campo": [
+      0.15,
+      0.3
+     ],
+     "moda": 0.2
+    },
+    "sporto_gronda": {
+     "campo": [
+      0.2,
+      0.4
+     ],
+     "moda": 0.3
+    }
+   },
+   "pendenza_minima": 22,
+   "fonte": "canonico: tetti d'erba nordici su corteccia di betulla, 2 strati di zolle (forma nota di mestiere, approssimata)"
+  },
+  "corteccia": {
+   "lusso": 0.05,
+   "campi": {
+    "pendenza": {
+     "campo": [
+      30,
+      50
+     ],
+     "moda": 38
+    },
+    "spessore_manto": {
+     "campo": [
+      0.02,
+      0.04
+     ],
+     "moda": 0.03
+    },
+    "sporto_gronda": {
+     "campo": [
+      0.2,
+      0.4
+     ],
+     "moda": 0.3
+    }
+   },
+   "pendenza_minima": 30,
+   "fonte": "canonico: strisce di corteccia tenute da pertiche (forma nota di mestiere, approssimata)"
+  }
+ },
+ "lusso_coperture": {
+  "regola": "il peso di ogni copertura si moltiplica per exp(-((lusso - lusso della scheda)/0.3)^2) quando il lusso è dato",
+  "fonte": "regola nostra, come per i tipi di seduta (vicinanza sulla scala del lusso)"
+ },
+ "corpo_per_forma": {
+  "capanna": {
+   "L": [
+    6.5,
+    9.0
+   ],
+   "P": [
+    4.5,
+    5.6
+   ],
+   "H": [
+    2.4,
+    2.9
+   ]
+  },
+  "padiglione": {
+   "L": [
+    7.0,
+    9.5
+   ],
+   "P": [
+    4.8,
+    5.8
+   ],
+   "H": [
+    2.5,
+    3.0
+   ]
+  },
+  "mezzo_padiglione": {
+   "L": [
+    6.5,
+    9.0
+   ],
+   "P": [
+    4.8,
+    5.8
+   ],
+   "H": [
+    2.4,
+    2.9
+   ]
+  },
+  "una_falda": {
+   "L": [
+    5.0,
+    7.0
+   ],
+   "P": [
+    3.5,
+    4.5
+   ],
+   "H": [
+    2.2,
+    2.6
+   ]
+  },
+  "conico_o_piramidale": {
+   "L": [
+    3.6,
+    4.4
+   ],
+   "P": [
+    3.6,
+    4.4
+   ],
+   "H": [
+    5.0,
+    6.5
+   ]
+  },
+  "capanna_con_ali_incrociate": {
+   "L": [
+    8.0,
+    10.0
+   ],
+   "P": [
+    4.8,
+    5.6
+   ],
+   "H": [
+    2.5,
+    3.0
+   ],
+   "ala_larga": [
+    3.6,
+    4.4
+   ],
+   "ala_sporge": [
+    2.5,
+    3.5
+   ]
+  },
+  "capanna_bassa_fino_a_terra": {
+   "L": [
+    6.0,
+    8.0
+   ],
+   "P": [
+    5.0,
+    6.0
+   ],
+   "H": [
+    0.6,
+    0.9
+   ]
+  },
+  "fonte": "proporzioni della pianta da E221 (case scansionate: lato lungo 1,3-1,8 volte il corto), altezze d'uso di una casa a un piano; torre più alta (canonico); cono su torre tonda, semicono sopra l'abside, piramide alta sui campanili: misure d'uso (canonico), di solito date da fuori con raggio/lungo/muri_alti",
+  "cono": {
+   "L": [
+    3.6,
+    5.0
+   ],
+   "P": [
+    3.6,
+    5.0
+   ],
+   "H": [
+    5.0,
+    7.0
+   ]
+  },
+  "semicono": {
+   "L": [
+    2.2,
+    3.2
+   ],
+   "P": [
+    4.4,
+    6.4
+   ],
+   "H": [
+    3.5,
+    5.0
+   ]
+  },
+  "piramide_alta": {
+   "L": [
+    3.6,
+    5.0
+   ],
+   "P": [
+    3.6,
+    5.0
+   ],
+   "H": [
+    9.0,
+    14.0
+   ]
+  }
+ },
+ "tinte_coperture_senza_materiale": {
+  "canna": [
+   [
+    0.62,
+    0.56,
+    0.42
+   ],
+   [
+    0.55,
+    0.5,
+    0.38
+   ],
+   [
+    0.68,
+    0.62,
+    0.48
+   ]
+  ],
+  "zolle_erbose": [
+   [
+    0.3,
+    0.42,
+    0.16
+   ],
+   [
+    0.36,
+    0.44,
+    0.2
+   ],
+   [
+    0.42,
+    0.38,
+    0.22
+   ]
+  ],
+  "corteccia": [
+   [
+    0.36,
+    0.27,
+    0.19
+   ],
+   [
+    0.3,
+    0.22,
+    0.15
+   ],
+   [
+    0.42,
+    0.33,
+    0.24
+   ]
+  ],
+  "piombo": [
+   [
+    0.44,
+    0.46,
+    0.48
+   ],
+   [
+    0.4,
+    0.42,
+    0.44
+   ]
+  ],
+  "rame": [
+   [
+    0.33,
+    0.58,
+    0.5
+   ],
+   [
+    0.4,
+    0.62,
+    0.52
+   ]
+  ],
+  "scandole_grigie": [
+   [
+    0.52,
+    0.5,
+    0.47
+   ],
+   [
+    0.46,
+    0.44,
+    0.41
+   ],
+   [
+    0.58,
+    0.55,
+    0.5
+   ]
+  ],
+  "fonte": "canonico: colori noti dei materiali invecchiati (legno all'aperto ingrigisce, rame fa il verderame)"
+ },
+ "variabili": {
+  "scheda": "tetto",
+  "tutte": true,
+  "file": "schede-variabili/tetto.json",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "manto": "forma_base.copertura",
+   "profilo": "forma_base.profilo_della_falda",
+   "colmo": "struttura.colmo",
+   "bordo": "struttura.bordo_del_timpano",
+   "sul_tetto": "struttura.sul_tetto",
+   "superficie": "sopra_addosso.superficie",
+   "attorno": "attorno.vicino",
+   "tinta": "materiali_finitura_decoro.tinta"
+  }
+ },
+ "set": {
+  "a_se": true,
+  "sfoltire": false,
+  "nota": "i manti a pezzi (tetto_elementi.py) si fanno leggeri da sé quando c'è TRIANGOLI: sfoltirli li rovinerebbe"
+ }
+}
