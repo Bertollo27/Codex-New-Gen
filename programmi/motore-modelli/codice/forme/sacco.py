@@ -428,7 +428,7 @@ elif POS == "sul_carro":
         for j in range(4): unisci(f"stanga_{k + 1}_{j + 1}", f"sponda_{k + 1}")
     # stanghe di tiro poggiate a terra davanti
     for k, sy in enumerate((-1, 1)):
-        pts = [(Lc / 2 + 0.2, sy * Wc * 0.32, ZP - 0.075), (Lc / 2 + 1.5, sy * Wc * 0.3, 0.03)]
+        pts = [(Lc / 2 + 0.2, sy * Wc * 0.32, ZP - 0.075), (Lc / 2 + 1.5, sy * Wc * 0.3, 0.022)]
         legno_(f"timone_{k + 1}", tubo(fitto(pts, 0.01), 0.035, 8), asse=0); unisci(f"timone_{k + 1}", f"longherina_{k + 1}")
         impronta_pav(f"impronta_timone_{k + 1}", Lc / 2 + 1.5, sy * Wc * 0.3, 0.06, 0.05, f"timone_{k + 1}")
     # sacchi sul pianale
@@ -444,11 +444,12 @@ elif POS == "sul_carro":
                 piegato(nm, HS * 0.5, WS, 0.03, trasla(x, y, ZP - 0.001 + j * 0.025, float(RR.uniform(-0.1, 0.1))), S0 + 10 * k + j)
                 unisci(nm, "asse_pianale_3" if j == 0 else (nome if j == 1 else f"{nome}_piega_{j}"))
             continue
-        P = sacco_in(nome, FORMA, WS * var(k), HS * var(k), x, y, ZP - 0.002, float(RR.uniform(-0.15, 0.15)) + (math.pi / 2 if FORMA != "sacco_coricato" else 0), S0 + k,
+        P = sacco_in(nome, FORMA, WS * var(k), HS * var(k), x, y, ZP - 0.004, float(RR.uniform(-0.15, 0.15)) + (math.pi / 2 if FORMA != "sacco_coricato" else 0), S0 + k,
                      marchio=MARCH and k == 0, toppa=toppa_caso() if k == 0 else None, farina=FARINA)
         q = piede(P); ya = q[:, 1]
-        sotto = [f"asse_pianale_{j + 1}" for j in range(6) if np.any((ya > -Wc / 2 + j * Wc / 6) & (ya < -Wc / 2 + (j + 1) * Wc / 6))]
-        unisci(nome, *sotto[:2])
+        cnt = [int(np.sum((ya > -Wc / 2 + j * Wc / 6 + 0.01) & (ya < -Wc / 2 + (j + 1) * Wc / 6 - 0.01))) for j in range(6)]
+        sotto = [f"asse_pianale_{j + 1}" for j in np.argsort(cnt)[::-1][:2] if cnt[j] >= max(15, 0.15 * max(cnt))]
+        unisci(nome, *sotto)
     difetto("posizione", f"{nc} sul pianale di un carro a due ruote con le sponde a stanghe", "posizione della scheda delle variabili")
 elif POS == "sulla_soma":
     ZB = R.misura("altezza_basto"); Lb = 1.1; hb = ZB - 0.2
