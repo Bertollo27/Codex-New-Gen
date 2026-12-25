@@ -1,0 +1,10 @@
+[{"giacitura":"appoggiato","forma":"arrotondato","taglia":"masso_piccolo_25_100cm","copertura":"licheni","al_piede":"erba","superficie":"grezza","segni_umani":"nessuno","pietra":"granito"},
+ {"giacitura":"interrato","forma":"spigoloso","taglia":"masso_1_4m","copertura":"muschio_sul_lato_a_nord","al_piede":"erba","superficie":"grezza","segni_umani":"nessuno","pietra":"calcare"},
+ {"giacitura":"accatastato_o_a_gruppo","forma":"arrotondato","taglia":"ciottolo_6_25cm","copertura":"nudo","al_piede":"terra_nuda","superficie":"levigata_dall_acqua","segni_umani":"nessuno","pietra":"arenaria"},
+ {"giacitura":"appoggiato","forma":"lastra","taglia":"masso_piccolo_25_100cm","copertura":"licheni","al_piede":"pietrisco_staccato","superficie":"a_strati_o_venature","segni_umani":"nessuno","pietra":"ardesia_o_scisto"},
+ {"giacitura":"interrato","forma":"blocco_squadrato","taglia":"masso_1_4m","copertura":"nudo","al_piede":"terra_nuda","superficie":"grezza","segni_umani":"segni_di_cava_o_cunei","pietra":"calcare"},
+ {"giacitura":"appoggiato","forma":"spigoloso","taglia":"masso_piccolo_25_100cm","copertura":"neve","al_piede":"pietrisco_staccato","superficie":"fratturata_a_giunti","segni_umani":"nessuno","pietra":"granito"},
+ {"giacitura":"appoggiato","forma":"spaccato_in_due","taglia":"masso_1_4m","copertura":"muschio_sul_lato_a_nord","al_piede":"erba","superficie":"grezza","segni_umani":"nessuno","pietra":"gneiss"},
+ {"giacitura":"interrato","forma":"arrotondato","taglia":"masso_piccolo_25_100cm","copertura":"alghe_e_bagnato","al_piede":"acqua","superficie":"levigata_dall_acqua","segni_umani":"nessuno","pietra":"basalto"},
+ {"giacitura":"accatastato_o_a_gruppo","forma":"spigoloso","taglia":"masso_piccolo_25_100cm","copertura":"erba_e_terra_sopra","al_piede":"altri_massi_più_piccoli","superficie":"grezza","segni_umani":"pietra_di_confine","pietra":"granito"},
+ {"giacitura":"appoggiato","forma":"lastra","taglia":"masso_grande_oltre_4m","copertura":"licheni","al_piede":"erba","superficie":"grezza","segni_umani":"coppelle_o_incisioni","pietra":"arenaria"}]

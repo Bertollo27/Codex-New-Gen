@@ -188,6 +188,16 @@
     "fonte": "canonico"
    },
    {
+    "id": "diametro_del_foro",
+    "campo": [
+     0.9,
+     1.4
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "misurato (canne di pozzi 0,9-1,4 m, profonde oltre 3 m, La Grava, Bedfordshire, scavo)"
+   },
+   {
     "id": "altezza_vera",
     "campo": [
      0.6,

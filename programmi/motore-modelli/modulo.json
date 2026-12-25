@@ -7,18 +7,66 @@
   "versione": "0.1.0",
   "stato": "in prova",
   "peso_mb": 1,
-  "licenza": { "nome": "codice di NG", "url": "https://github.com/Bertollo27/codex-new-gen", "ridistribuibile": true, "credito": "misure dagli studi sul reale (dati-studi/, fonti scritte in ogni scheda)" },
+  "licenza": {
+    "nome": "codice di NG",
+    "url": "https://github.com/Bertollo27/codex-new-gen",
+    "ridistribuibile": true,
+    "credito": "misure dagli studi sul reale (dati-studi/, fonti scritte in ogni scheda)"
+  },
   "fonte": "programmi/motore-modelli",
   "dipende_da": [],
   "componenti": [
-    { "nome": "Python", "versione": "3.13", "consegna": "scaricato", "fonte": "https://www.python.org", "licenza": "PSF" },
-    { "nome": "bpy (Blender come modulo Python)", "versione": "5.3", "consegna": "scaricato", "fonte": "https://pypi.org/project/bpy/", "licenza": "GPL-3.0 (attrezzo, non ridistribuito)" },
-    { "nome": "numpy, scipy", "versione": "recenti", "consegna": "scaricato", "fonte": "https://pypi.org", "licenza": "BSD" },
-    { "nome": "trimesh, Pillow", "versione": "recenti", "consegna": "scaricato", "fonte": "https://pypi.org", "licenza": "MIT, HPND" }
+    {
+      "nome": "Python",
+      "versione": "3.13",
+      "consegna": "scaricato",
+      "fonte": "https://www.python.org",
+      "licenza": "PSF"
+    },
+    {
+      "nome": "bpy (Blender come modulo Python)",
+      "versione": "5.3",
+      "consegna": "scaricato",
+      "fonte": "https://pypi.org/project/bpy/",
+      "licenza": "GPL-3.0 (attrezzo, non ridistribuito)"
+    },
+    {
+      "nome": "numpy, scipy",
+      "versione": "recenti",
+      "consegna": "scaricato",
+      "fonte": "https://pypi.org",
+      "licenza": "BSD"
+    },
+    {
+      "nome": "trimesh, Pillow",
+      "versione": "recenti",
+      "consegna": "scaricato",
+      "fonte": "https://pypi.org",
+      "licenza": "MIT, HPND"
+    },
+    {
+      "nome": "shapely, networkx",
+      "versione": "recenti",
+      "consegna": "scaricato",
+      "fonte": "https://pypi.org",
+      "licenza": "BSD"
+    }
   ],
-  "installa": ["lo prepara il Banco della scena: programmi\\banco-scena\\strumenti\\prepara-motore.ps1 -Repo <cartella del repository>"],
-  "configura": ["variabile RICERCA facoltativa: cartella degli studi sul reale; senza, usa dati-studi/ qui dentro"],
-  "verifica": { "comando": "python codice\\catena.py \"{\\\"pezzo\\\":\\\"sedia\\\",\\\"seme\\\":1}\" <cartella>", "esito_atteso": "ultima riga FATTO sedia ... controllo: ok" },
-  "usato_da": ["Banco della scena (PRG-0014): angolo di stanza col cursore del lusso e il nuovo seme"],
-  "chiamato_da": ["programmi/banco-scena"]
+  "installa": [
+    "lo prepara il Banco della scena: programmi\\banco-scena\\strumenti\\prepara-motore.ps1 -Repo <cartella del repository>"
+  ],
+  "configura": [
+    "variabile RICERCA facoltativa: cartella degli studi sul reale; senza, usa dati-studi/ qui dentro",
+    "variabile ARCHETIPI0 facoltativa: archetipo 0 per le statue; senza, usa dati/archetipi0-adulti-liv2.npz qui dentro"
+  ],
+  "verifica": {
+    "comando": "python codice\\catena.py \"{\\\"pezzo\\\":\\\"sedia\\\",\\\"seme\\\":1}\" <cartella>",
+    "esito_atteso": "ultima riga FATTO sedia ... controllo: ok"
+  },
+  "usato_da": [
+    "Banco della scena (PRG-0014): angolo di stanza col cursore del lusso e il nuovo seme"
+  ],
+  "chiamato_da": [
+    "programmi/banco-scena"
+  ]
 }

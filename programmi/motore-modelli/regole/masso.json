@@ -1,6 +1,6 @@
 {
  "formato": "libreria-regole/1",
- "pezzo": "masso intero appoggiato (E2111)",
+ "pezzo": "masso, da solo, interrato o a gruppo, di ogni forma e taglia della scheda delle variabili (E2111)",
  "nodi": [
   "E2111 masso (studio ambienti, prova cieca rev 30: 2 passano, 1 provvisorio, 1 fallisce)"
  ],
@@ -74,69 +74,109 @@
  },
  "variabili": {
   "scheda": "masso",
-  "nota": "il motore fa il masso appoggiato, da 0,6 a 1,8 m; spigoloso se le fratture sono 10 o più",
-  "campi": {
-   "forma_base.giacitura": {
-    "fisso": "appoggiato"
-   },
-   "forma_base.forma": {
-    "numero": "K",
-    "classi": [
-     [
-      0,
-      "arrotondato"
-     ],
-     [
-      10,
-      "spigoloso"
-     ]
-    ]
-   },
-   "forma_base.taglia": {
-    "ingombro_max": true,
-    "classi": [
-     [
-      0,
-      "ciottolo_6_25cm"
-     ],
-     [
-      0.25,
-      "masso_piccolo_25_100cm"
-     ],
-     [
-      1.0,
-      "masso_1_4m"
-     ],
-     [
-      4.0,
-      "masso_grande_oltre_4m"
-     ]
-    ]
-   },
-   "sopra_addosso.copertura": {
-    "fisso": "nudo"
-   },
-   "attorno.al_piede": {
-    "fisso": "terra_nuda"
-   }
+  "tutte": true,
+  "file": "schede-variabili/masso.json",
+  "gruppi": {
+   "giacitura": "forma_base.giacitura",
+   "forma": "forma_base.forma",
+   "taglia": "forma_base.taglia",
+   "copertura": "sopra_addosso.copertura",
+   "al_piede": "attorno.al_piede",
+   "superficie": "struttura.superficie",
+   "segni_umani": "struttura.segni_umani",
+   "pietra": "materiali_finitura_decoro.pietra"
   },
-  "fatti": {
-   "forma_base.giacitura": [
-    "appoggiato"
+  "non_costruibili": {
+   "al_piede": [
+    "felci_o_cespugli"
+   ]
+  },
+  "nota": "nord = +y (dietro, nel set): il muschio a nord si vede girando il modello"
+ },
+ "masso": {
+  "fonte": "taglie di Wentworth della scheda (ciottolo 6-25 cm, masso piccolo 25-100 cm, 1-4 m, oltre 4 m), affondamento della scheda (0,15-0,6), colori a occhio",
+  "taglia_m": {
+   "ciottolo_6_25cm": [
+    0.08,
+    0.25
    ],
-   "forma_base.forma": [
-    "arrotondato",
-    "spigoloso"
+   "masso_piccolo_25_100cm": [
+    0.3,
+    1.0
    ],
-   "forma_base.taglia": [
-    "masso_piccolo_25_100cm",
-    "masso_1_4m"
+   "masso_1_4m": [
+    1.1,
+    2.6
    ],
-   "sopra_addosso.copertura": [
-    "nudo"
+   "masso_grande_oltre_4m": [
+    4.0,
+    5.0
+   ]
+  },
+  "affondamento": [
+   0.15,
+   0.6
+  ],
+  "file_pietra": {
+   "granito": "pietra-granito",
+   "calcare": "pietra-calcare-chiaro",
+   "arenaria": "pietra-arenaria-bruna",
+   "ardesia_o_scisto": "pietra-ardesia",
+   "basalto": "pietra-basalto",
+   "gneiss": "pietra-gneiss"
+  },
+  "colori": {
+   "lichene": [
+    0.62,
+    0.64,
+    0.5
    ],
-   "attorno.al_piede": [
-    "terra_nuda"
+   "lichene_arancio": [
+    0.74,
+    0.52,
+    0.18
+   ],
+   "muschio": [
+    0.2,
+    0.25,
+    0.11
+   ],
+   "neve": [
+    0.9,
+    0.92,
+    0.95
+   ],
+   "terra": [
+    0.3,
+    0.24,
+    0.17
+   ],
+   "alghe": [
+    0.12,
+    0.2,
+    0.08
+   ],
+   "acqua": [
+    0.12,
+    0.15,
+    0.17
+   ],
+   "erba": [
+    [
+     0.26,
+     0.33,
+     0.1
+    ],
+    [
+     0.33,
+     0.36,
+     0.12
+    ],
+    [
+     0.4,
+     0.38,
+     0.18
+    ]
    ]
   }
  }
