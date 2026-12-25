@@ -23,10 +23,10 @@ if (-not (Test-Path $py)) {
   New-Item -ItemType Directory -Force -Path (Split-Path $ambiente) | Out-Null
   & $base -m venv $ambiente
 }
-Write-Host 'Installo bpy, numpy e scipy (la prima volta ~450 MB)…'
+Write-Host 'Installo bpy, numpy, scipy, trimesh, Pillow, shapely e networkx (la prima volta ~450 MB)…'
 & $py -m pip install --upgrade --disable-pip-version-check pip | Out-Null
-& $py -m pip install --disable-pip-version-check 'bpy>=5.3,<6' numpy scipy
-& $py -c "import bpy, numpy, scipy; print('bpy', bpy.app.version_string, 'pronto')"
+& $py -m pip install --disable-pip-version-check 'bpy>=5.3,<6' numpy scipy trimesh pillow shapely networkx
+& $py -c "import bpy, numpy, scipy, trimesh, shapely, networkx; print('bpy', bpy.app.version_string, 'pronto')"
 if ($LASTEXITCODE -ne 0) { throw 'bpy non si apre' }
 
 $motore = Join-Path $Repo 'programmi\motore-modelli\codice'

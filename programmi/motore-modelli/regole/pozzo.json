@@ -1,0 +1,35 @@
+{
+ "formato": "regole/1",
+ "pezzo": "pozzo",
+ "nota": "Pozzo, fontana e abbeveratoio della piazza del villaggio (script a sé codice/pozzo.py). Frequenze, «sposta» e coerenze dalla scheda ricerca-reale/schede-variabili/pozzo.json; qui le misure per tipo che la scheda non ha, le tinte e i danni presi dai casi reali (riferimenti-reali/pozzo/fonti.json).",
+ "misure": {},
+ "schede": {"ordine": ["stato"], "nota": "stato e lusso dalle schede comuni; il resto dalla scheda delle variabili"},
+ "misure_per_tipo": {
+  "pozzo": {"coronamento_alto": {"conci_a_toro": [0.16, 0.28], "lastre": [0.07, 0.12], "mattoni_a_coltello": [0.1, 0.13]},
+            "coronamento_sporge": [0.015, 0.05], "concio_lungo": [0.42, 0.75], "profondo_visibile": [2.4, 2.8], "acqua_sotto_terra": [1.6, 2.3],
+            "fonte": "vera di Dinan (c3842698): coronamento di conci a toro alti ~0,2 m che sporgono di 2-4 cm, 9-11 conci; pozzo «Day 234» (27be621a): coronamento di lastre sottili; profondità visibile: stima"},
+  "doghe": {"doga_larga": [0.09, 0.15], "doga_spessa": [0.035, 0.05], "cerchi": [0, 3],
+            "fonte": "«Well with water in the forest» (c5885ff9): vera di doghe senza cerchi in vista, doghe rotte ad altezze diverse, una mancante; larghezza a occhio dalla scansione"},
+  "bilanciere": {"palo_alto": [2.6, 3.6], "pertica_lunga": [5.0, 7.5], "fulcro_su_pertica": [0.25, 0.35], "fonte": "canonico (shaduf, žuráv): fulcro a 1/4-1/3 dal contrappeso"},
+  "tettoia": {"pali_alti_sulla_vera": [1.5, 1.9], "falda_inclinata_gradi": [28, 45], "sporto": [0.2, 0.4], "fonte": "«Day 234» (27be621a) e «Well» (437de32c): due ritti con saettoni, falde di tavole larghe in pendenza; pendenze del tetto 22-52° (E221)"},
+  "calice": {"alto": [1.0, 1.35], "vasca_a_quota": [0.76, 0.81], "fusto_su_piede": [0.37, 0.67], "vasca_su_piede": [1.1, 1.4], "fonte": "E2232-R21 (misurato, fontanelle a calice)"},
+  "vasca_cannella": {"lunga": [1.2, 2.2], "larga": [0.6, 0.95], "alta": [0.55, 0.8], "parete": [0.11, 0.18], "pilastro_alto": [1.2, 1.7],
+                     "fonte": "«Poor Man's Well» (1d8ee988): vasca a lastre squadrate col ceppo della cannella; misure a occhio dalla scansione (scala dalla persona nel set)"},
+  "lavatoio": {"muro_alto": [1.2, 1.7], "vasca_lunga": [2.2, 3.4], "vasca_larga": [0.8, 1.2], "fonte": "«Quellbrunnen» (5d504f06): muro a semicerchio di pietra scura con gradini e vasca; misure a occhio"},
+  "monumentale": {"vasca_raggio": [1.5, 2.2], "lati": [6, 8], "colonna_alta": [1.4, 2.2], "statua_alta": [0.9, 1.25], "fonte": "canonico (fontane di piazza a vasca poligonale); statua: archetipo 0 in pietra"},
+  "abbeveratoio": {"lungo": [1.4, 2.4], "largo": [0.5, 0.8], "alto": [0.45, 0.65], "fonte": "«Poor Man's Well» (1d8ee988): lastre di pietra squadrate"},
+  "secchio": {"alto": [0.26, 0.34], "bocca": [0.24, 0.32], "fonte": "canonico (secchio di doghe con due cerchi)"}
+ },
+ "danni_dai_casi_reali": {
+  "pietre_sbreccate": "scaglie staccate sugli spigoli del coronamento, più fitte sullo spigolo interno battuto dal secchio, fondo piatto e pietra più chiara: vera di Dinan (c3842698), USU-P02",
+  "secchio_rotto_o_corda_marcia": "secchio di doghe con doghe spezzate ad altezze diverse e una mancante, legno scurito (USU-L02): stessa rottura delle doghe di c5885ff9",
+  "doghe_rotte": "vera di doghe: cime spezzate a dente, una doga mancante che lascia vedere il buio del pozzo, marciume scuro in cima: c5885ff9"
+ },
+ "tinte": {"erba": [0.33, 0.42, 0.19], "terra": [0.43, 0.35, 0.25], "terra_battuta": [0.52, 0.46, 0.37], "fango": [0.26, 0.21, 0.15], "sabbia_giunti": [0.55, 0.5, 0.42],
+           "acqua_pozzo": [0.015, 0.03, 0.03], "acqua_vasca": [0.06, 0.12, 0.1], "corda": [0.62, 0.52, 0.36], "corda_marcia": [0.33, 0.29, 0.22],
+           "bronzo": [0.42, 0.3, 0.16], "verderame": [0.32, 0.5, 0.42], "fonte": "canonico; erba e terra come recinzione.json"},
+ "variabili": {"scheda": "pozzo", "tutte": true, "file": "schede-variabili/pozzo.json",
+  "gruppi": {"tipo": "forma_base.tipo", "vera": "forma_base.vera", "sopra": "struttura.sopra", "accessori": "struttura.accessori", "addosso": "sopra_addosso.addosso",
+             "attorno": "attorno.attorno", "materia": "materiali_finitura_decoro.materiale", "decoro": "materiali_finitura_decoro.decoro"},
+  "non_costruibili": {}, "nota": "ogni pozzo scrive in regole.variabili valore e stato; l'etichetta viene da righe_pezzo"}
+}

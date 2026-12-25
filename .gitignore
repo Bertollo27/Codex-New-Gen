@@ -2,5 +2,6 @@ node_modules/
 client/dist/
 dati/
 !programmi/motore-modelli/dati-studi/**/dati/
+!programmi/motore-modelli/dati/
 *.log
 moduli/*/client/dist/

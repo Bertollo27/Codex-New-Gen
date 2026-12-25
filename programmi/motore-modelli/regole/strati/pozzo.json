@@ -1,0 +1,151 @@
+[
+ {
+  "tipo": "pozzo_a_vera",
+  "vera": "tonda",
+  "sopra": "tettoia_a_due_falde",
+  "accessori": [
+   "secchio_e_corda",
+   "abbeveratoio_di_pietra"
+  ],
+  "addosso": [
+   "pietre_sbreccate"
+  ],
+  "attorno": "selciato",
+  "materia": "pietra_locale",
+  "decoro": "intaglio_della_tettoia",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "pozzo_a_vera",
+  "vera": "tonda",
+  "sopra": "carrucola_su_due_pali",
+  "accessori": [
+   "secchio_e_corda",
+   "gradino_attorno"
+  ],
+  "addosso": [
+   "muschio_e_bagnato"
+  ],
+  "attorno": "erba",
+  "materia": "pietra_locale",
+  "decoro": "nessuno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "pozzo_a_vera",
+  "vera": "di_doghe_o_tronco_cavo",
+  "sopra": "coperchio_di_tavole",
+  "accessori": [
+   "secchio_e_corda"
+  ],
+  "addosso": [
+   "secchio_rotto_o_corda_marcia"
+  ],
+  "attorno": "fango",
+  "materia": "legno",
+  "decoro": "nessuno",
+  "lusso": 0.0
+ },
+ {
+  "tipo": "pozzo_con_argano_e_tettoia",
+  "vera": "poligonale",
+  "sopra": "tettoia_a_due_falde",
+  "accessori": [
+   "secchio_e_corda",
+   "catena"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "piazzetta",
+  "materia": "conci_squadrati",
+  "decoro": "stemma",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "pozzo_a_bilanciere",
+  "vera": "quadrata",
+  "sopra": "niente",
+  "accessori": [
+   "secchio_e_corda",
+   "lavatoio"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "erba",
+  "materia": "pietra_locale",
+  "decoro": "nessuno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "fontana_a_vasca_con_cannella",
+  "accessori": [
+   "mestolo"
+  ],
+  "addosso": [
+   "muschio_e_bagnato"
+  ],
+  "attorno": "selciato",
+  "materia": "conci_squadrati",
+  "decoro": "maschera_sulla_cannella",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "pozzo_a_vera",
+  "vera": "tonda",
+  "sopra": "copertura_a_cupola",
+  "accessori": [
+   "secchio_e_corda",
+   "catena"
+  ],
+  "addosso": [
+   "neve_o_ghiaccio"
+  ],
+  "attorno": "panca",
+  "materia": "mattoni",
+  "decoro": "segno_o_data",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "pozzo_a_vera",
+  "vera": "poligonale",
+  "sopra": "arco_di_ferro",
+  "accessori": [
+   "secchio_e_corda"
+  ],
+  "addosso": [
+   "edicola_o_croce"
+  ],
+  "attorno": "albero_vicino",
+  "materia": "pietra_locale",
+  "decoro": "nessuno",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "sorgente_con_lavatoio",
+  "accessori": [
+   "mestolo"
+  ],
+  "addosso": [
+   "felci_e_capelvenere"
+  ],
+  "attorno": "fango",
+  "materia": "pietra_locale",
+  "decoro": "segno_o_data",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "fontana_monumentale_con_statua",
+  "accessori": [
+   "gradino_attorno"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "piazzetta",
+  "materia": "conci_squadrati",
+  "decoro": "maschera_sulla_cannella",
+  "lusso": 0.85
+ }
+]

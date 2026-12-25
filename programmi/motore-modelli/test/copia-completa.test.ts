@@ -69,3 +69,20 @@ test('motore: le schede delle variabili citate dai pezzi («variabili.file») st
     assert.ok(nelRepo(join(STUDI, v.file)), `regole/${n} legge dati-studi/${v.file}, che manca o non è nel repository`)
   }
 })
+
+// Nato dal 25/12/2026: masso.py e recinzione.py leggevano i dati da /mnt/project-files (solo nel container) e sul PC
+// non partivano. Un percorso del container nel codice va bene solo come ripiego (dopo una variabile o un controllo
+// che esista), mai come unica fonte. varieta_sedie.py è uno strumento di studio, non parte del motore.
+test('motore: nessun percorso del container come unica fonte nel codice', () => {
+  const STUDIO = new Set(['varieta_sedie.py'])
+  const cartelle = [join(M, 'codice'), join(M, 'codice', 'anelli'), join(M, 'codice', 'forme')].filter(existsSync)
+  for (const c of cartelle) for (const n of readdirSync(c).filter((f) => f.endsWith('.py') && !STUDIO.has(f))) {
+    const righe = readFileSync(join(c, n), 'utf8').split('\n')
+    righe.forEach((r, i) => {
+      const codice = r.split('#')[0]!
+      if (!codice.includes('/mnt/project-files')) return
+      const intorno = righe.slice(Math.max(0, i - 2), i + 1).join('\n')
+      assert.ok(/exists|isdir|environ|RICERCA/.test(intorno), `${relative(M, join(c, n))}:${i + 1} usa /mnt/project-files senza ripiego`)
+    })
+  }
+})
