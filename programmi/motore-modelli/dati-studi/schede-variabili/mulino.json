@@ -79,23 +79,25 @@
     "valori": [
      {
       "id": "sul_fianco",
-      "frequenza": 0.62,
+      "frequenza": 0.52,
       "fonte": "scritto (magicoveneto.it, «Mulini ad acqua»: ruota per di sotto in pianura anche grandissima, per di sopra con dislivello poco più del diametro, di petto con canaletta precisa; presa con diga di sassi o tronchi, roggia in terra, muratura o legno, paratoia di legno a leva o vite, serranda sopra la doccia azionata a leva da dentro, canale di scarico; castello di legno dentro, ingranaggi in basso, macine in alto su un palco; lubecchio e lanterna a fusoli)",
       "nota": "la ruota corre lungo il muro lungo, la gora parallela al colmo"
      },
      {
       "id": "sul_timpano",
-      "frequenza": 0.3,
+      "frequenza": 0.26,
       "fonte": "canonico",
       "nota": "la ruota sta sul muro corto, la gora entra di testa"
      },
      {
       "id": "non_si_applica",
-      "frequenza": 0.08,
+      "frequenza": 0.22,
       "fonte": "canonico",
       "nota": "ruota orizzontale o mulino a vento"
      }
-    ]
+    ],
+    "note": "",
+    "nota_frequenze": "non_si_applica = mulini a vento (0,12) + ruota orizzontale (0,10), coerente con «tipo» (25/12)"
    },
    {
     "id": "corpo",

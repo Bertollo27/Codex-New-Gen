@@ -1,0 +1,153 @@
+[
+ {
+  "disposizione": "tettoia_addossata",
+  "corpo": "un_piano_e_soppalco",
+  "parti": [
+   "travaglio_per_ferrare",
+   "banco_con_morsa"
+  ],
+  "addosso": [
+   "fuliggine_sul_muro_e_sul_tetto",
+   "ferri_appesi"
+  ],
+  "attorno": "mucchio_di_carbone",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "coppi",
+  "lusso": 0.3
+ },
+ {
+  "disposizione": "tettoia_staccata",
+  "corpo": "un_piano",
+  "parti": [
+   "mola_a_manovella"
+  ],
+  "addosso": [
+   "fuliggine_sul_muro_e_sul_tetto"
+  ],
+  "attorno": "legna_accatastata",
+  "muro": "graticcio",
+  "copertura": "paglia",
+  "lusso": 0.15
+ },
+ {
+  "disposizione": "bottega_chiusa",
+  "corpo": "un_piano",
+  "parti": [
+   "travaglio_per_ferrare",
+   "rastrelliera_dei_ferri"
+  ],
+  "addosso": [
+   "cerchioni_appoggiati"
+  ],
+  "attorno": "carro_da_riparare",
+  "muro": "pietra_a_corsi",
+  "copertura": "lastre_di_pietra",
+  "lusso": 0.35
+ },
+ {
+  "disposizione": "tettoia_addossata",
+  "corpo": "un_piano_e_soppalco",
+  "parti": [
+   "rastrelliera_dei_ferri",
+   "mola_a_manovella"
+  ],
+  "addosso": [
+   "ferri_appesi",
+   "edera"
+  ],
+  "attorno": "botte_dell_acqua",
+  "muro": "tronchi",
+  "copertura": "scandole",
+  "lusso": 0.2
+ },
+ {
+  "disposizione": "tettoia_staccata",
+  "corpo": "un_piano_e_soppalco",
+  "parti": [
+   "travaglio_per_ferrare",
+   "banco_con_morsa"
+  ],
+  "addosso": [
+   "cerchioni_appoggiati",
+   "fuliggine_sul_muro_e_sul_tetto"
+  ],
+  "attorno": "mucchio_di_carbone",
+  "muro": "mattoni",
+  "copertura": "tegole_piane",
+  "lusso": 0.5
+ },
+ {
+  "disposizione": "bottega_chiusa",
+  "corpo": "un_piano",
+  "parti": [
+   "banco_con_morsa",
+   "mola_a_manovella"
+  ],
+  "addosso": [
+   "ferri_appesi"
+  ],
+  "attorno": "legna_accatastata",
+  "muro": "terra_cruda",
+  "copertura": "coppi",
+  "lusso": 0.25
+ },
+ {
+  "disposizione": "tettoia_addossata",
+  "corpo": "un_piano_e_soppalco",
+  "parti": [
+   "niente"
+  ],
+  "addosso": [
+   "fuliggine_sul_muro_e_sul_tetto"
+  ],
+  "attorno": "niente",
+  "muro": "graticcio",
+  "copertura": "lastre_di_pietra",
+  "lusso": 0.12
+ },
+ {
+  "disposizione": "bottega_chiusa",
+  "corpo": "un_piano",
+  "parti": [
+   "travaglio_per_ferrare"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "mucchio_di_carbone",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "ardesia",
+  "lusso": 0.45
+ },
+ {
+  "disposizione": "tettoia_addossata",
+  "corpo": "un_piano_e_soppalco",
+  "parti": [
+   "mola_a_manovella",
+   "rastrelliera_dei_ferri"
+  ],
+  "addosso": [
+   "cerchioni_appoggiati",
+   "ferri_appesi"
+  ],
+  "attorno": "carro_da_riparare",
+  "muro": "mattoni",
+  "copertura": "tegole_piane",
+  "lusso": 0.5
+ },
+ {
+  "disposizione": "tettoia_staccata",
+  "corpo": "un_piano",
+  "parti": [
+   "banco_con_morsa"
+  ],
+  "addosso": [
+   "edera",
+   "fuliggine_sul_muro_e_sul_tetto"
+  ],
+  "attorno": "botte_dell_acqua",
+  "muro": "tronchi",
+  "copertura": "scandole",
+  "lusso": 0.08
+ }
+]

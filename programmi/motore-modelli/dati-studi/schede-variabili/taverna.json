@@ -1,0 +1,507 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "taverna",
+ "nodo": "E221 edificio · speciali · taverna",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread edifici speciali): insegne dalla storia dei pub sign (1393), frasca friulana; misure di insegna, banchi e stallaggio canoniche da sostituire",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, abitato, estate",
+ "fonti_generali": [
+  "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)",
+  "canonico (frasca o «privada» del Friuli e del Veneto: un ramo verde appeso sopra la porta dice che si vende il vino nuovo; osterie «alla frasca»)",
+  "scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12",
+  "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+ ],
+ "pezzo_motore": "libreria-regole/regole/taverna.json",
+ "principali": [
+  "forma_base.pianta",
+  "forma_base.piani",
+  "struttura.insegna",
+  "struttura.parti",
+  "materiali_finitura_decoro.muro"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "pianta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rettangolare",
+      "frequenza": 0.6,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "a_L",
+      "frequenza": 0.4,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)",
+      "nota": "ala per la stalla o per le camere"
+     }
+    ]
+   },
+   {
+    "id": "piani",
+    "principale": true,
+    "valori": [
+     {
+      "id": "un_piano_e_soppalco",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "osteria di campagna"
+     },
+     {
+      "id": "due_piani",
+      "frequenza": 0.6,
+      "fonte": "scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12",
+      "nota": "sala sotto, camere sopra"
+     },
+     {
+      "id": "tre_piani_o_più",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "locanda di borgo",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0.2,
+        "villaggio": 1.0,
+        "città_murata": 3.0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "braccio_insegna",
+    "campo": [
+     0.7,
+     1.3
+    ],
+    "moda": 0.95,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "insegna_larga",
+    "campo": [
+     0.45,
+     0.8
+    ],
+    "moda": 0.6,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "insegna_alta",
+    "campo": [
+     0.55,
+     1.0
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "insegna_quota",
+    "campo": [
+     2.5,
+     3.4
+    ],
+    "moda": 2.9,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "frasca_lunga",
+    "campo": [
+     0.6,
+     1.2
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "canonico (frasca o «privada» del Friuli e del Veneto: un ramo verde appeso sopra la porta dice che si vende il vino nuovo; osterie «alla frasca»)"
+   },
+   {
+    "id": "cerchio_diametro",
+    "campo": [
+     0.5,
+     0.9
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+   },
+   {
+    "id": "pertica_lunga",
+    "campo": [
+     1.4,
+     2.4
+    ],
+    "moda": 1.8,
+    "unita": "m",
+    "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+   },
+   {
+    "id": "tavolo_lungo",
+    "campo": [
+     1.6,
+     2.6
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "panca_alta",
+    "campo": [
+     0.42,
+     0.48
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "tavolo_alto",
+    "campo": [
+     0.72,
+     0.8
+    ],
+    "moda": 0.76,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "botola_cantina_larga",
+    "campo": [
+     0.9,
+     1.4
+    ],
+    "moda": 1.1,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "botola_cantina_lunga",
+    "campo": [
+     1.0,
+     1.6
+    ],
+    "moda": 1.3,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "stallaggio_profondo",
+    "campo": [
+     2.4,
+     3.6
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "mangiatoia_alta",
+    "campo": [
+     0.7,
+     0.9
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "insegna",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tavola_appesa_al_braccio",
+      "frequenza": 0.45,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)",
+      "nota": "tavola dipinta sui due lati, appesa con anelli a un braccio di ferro battuto"
+     },
+     {
+      "id": "tavola_dipinta_sul_muro",
+      "frequenza": 0.15,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+     },
+     {
+      "id": "frasca_sopra_la_porta",
+      "frequenza": 0.2,
+      "fonte": "canonico (frasca o «privada» del Friuli e del Veneto: un ramo verde appeso sopra la porta dice che si vende il vino nuovo; osterie «alla frasca»); scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12"
+     },
+     {
+      "id": "cerchio_con_la_frasca_su_una_pertica",
+      "frequenza": 0.2,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri) (cerchio di ferro); ale-stake inglese: pertica sporgente col cespuglio"
+     }
+    ]
+   },
+   {
+    "id": "figura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "brocca",
+      "frequenza": 0.22,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri) (simboli dei mestieri)"
+     },
+     {
+      "id": "grappolo",
+      "frequenza": 0.2,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri) (foglie di vite)"
+     },
+     {
+      "id": "stella",
+      "frequenza": 0.14,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+     },
+     {
+      "id": "luna",
+      "frequenza": 0.1,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+     },
+     {
+      "id": "chiavi_incrociate",
+      "frequenza": 0.1,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri) (santi: san Pietro)"
+     },
+     {
+      "id": "botte",
+      "frequenza": 0.16,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+     },
+     {
+      "id": "gallo",
+      "frequenza": 0.08,
+      "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri) (animali)"
+     }
+    ],
+    "nota": "solo con l'insegna di tavola"
+   },
+   {
+    "id": "parti",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "panche_e_tavolo_fuori",
+      "frequenza": 0.25,
+      "fonte": "scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12"
+     },
+     {
+      "id": "stallaggio_per_i_cavalli",
+      "frequenza": 0.2,
+      "fonte": "scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12",
+      "nota": "tettoia con la mangiatoia, la rastrelliera del fieno e gli anelli"
+     },
+     {
+      "id": "cantina_con_botti",
+      "frequenza": 0.15,
+      "fonte": "scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12",
+      "nota": "botola di tavole inclinata contro il muro e botti fuori"
+     },
+     {
+      "id": "loggia_o_portico",
+      "frequenza": 0.15,
+      "fonte": "scheda edificio_speciale.json: taverna rettangolare con portico; parti insegna appesa 0,35, frasca sulla porta 0,2, panche fuori 0,2, stallaggio per i cavalli 0,15, cantina con botti 0,1; decoro insegna dipinta 0,12"
+     },
+     {
+      "id": "ballatoio_alle_camere",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "lanterna_sulla_porta",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "botti_vuote_appoggiate",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna_al_muro",
+      "frequenza": 0.15,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.1,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "cavallo_legato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carro_fermo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pozzo_o_abbeveratoio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "piazzetta_lastricata",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "muro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pietra_non_a_corsi",
+      "frequenza": 0.3,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.15,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "graticcio",
+      "frequenza": 0.3,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.1,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "tronchi",
+      "frequenza": 0.1,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "terra_cruda",
+      "frequenza": 0.05,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.18,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.2,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.2,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.22,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.12,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.08,
+      "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+     }
+    ]
+   }
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "insegna_e_strada",
+   "parti": [
+    "insegna"
+   ],
+   "regola": "l'insegna sta sul fronte della strada, vicino alla porta, sopra la testa di chi passa (2,5-3,4 m)",
+   "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+  },
+  {
+   "id": "figura_e_tavola",
+   "parti": [
+    "figura",
+    "insegna"
+   ],
+   "regola": "la figura si dipinge solo sulle insegne di tavola; frasca e cerchio non hanno figura",
+   "fonte": "scritto (Wikipedia «Pub sign»: le taberne romane appendevano un mazzo di foglie di vite; nel medioevo, quando il vino scarseggiava, un cerchio di ferro o una tavola dipinta; nel 1393 Riccardo II obbliga gli osti a esporre un'insegna; figure per chi non sapeva leggere: animali, stemmi, santi, simboli dei mestieri)"
+  },
+  {
+   "id": "ballatoio_e_piani",
+   "parti": [
+    "ballatoio_alle_camere",
+    "piani"
+   ],
+   "regola": "il ballatoio vuole almeno due piani",
+   "fonte": "scheda casa.json e regole/casa.json (case del villaggio: stessa pianta, muri e coperture)"
+  },
+  {
+   "id": "stalla_e_cavallo",
+   "parti": [
+    "cavallo_legato"
+   ],
+   "regola": "il cavallo si lega all'anello o alla stanga vicino alla porta o sotto lo stallaggio",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": [
+  "villaggio",
+  "borgo",
+  "città",
+  "strada"
+ ]
+}

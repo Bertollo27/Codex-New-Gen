@@ -77,7 +77,7 @@
   "muro": "pietra_non_a_corsi",
   "copertura": "lastre_di_pietra",
   "parti": [
-   "paratoia"
+   "tettoia_dei_sacchi"
   ],
   "addosso": [
    "alghe_e_muschio_sulla_ruota"
@@ -108,9 +108,7 @@
   "tipo": "a_vento_a_cavalletto",
   "vele": "tela_tesa",
   "copertura": "scandole",
-  "parti": [
-   "argano_dei_sacchi"
-  ],
+  "parti": [],
   "addosso": [
    "niente"
   ],
@@ -142,7 +140,7 @@
   "muro": "pietra_non_a_corsi",
   "copertura": "coppi",
   "parti": [
-   "tettoia_dei_sacchi"
+   "paratoia"
   ],
   "addosso": [
    "edera"

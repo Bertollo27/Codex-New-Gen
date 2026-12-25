@@ -1,0 +1,463 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "fucina",
+ "nodo": "E221 edificio · speciali · fucina",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread edifici speciali): Southwater per la disposizione, anvilfire per l'incudine, ferro da bue lombardo; misure di tettoia, travaglio e mola canoniche da sostituire",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, abitato, estate",
+ "fonti_generali": [
+  "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni)",
+  "scritto (anvilfire, «History of the anvil», Guild of Metalsmiths: dal XII al XVII secolo nessuna forma fissa, ogni fabbro faceva la sua; le prime incudini erano blocchi rettangolari, corno e coda appena accennati, spesso senza sporgere dalla base)",
+  "misurato (Lombardia Beni Culturali, scheda v2010-00336 «ferro da bue»: piastra trapezia 5,5 × 10 cm, uncino fermaunghia 6 cm, tre fori; il bue porta due mezzi ferri per piede)",
+  "scheda forgia.json (thread degli impianti dei mestieri): focolare, mantice, azionamento, cappa, tinozza, carbone, incudine a 0,8-1,5 m dal fuoco, dal lato opposto al mantice",
+  "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata"
+ ],
+ "pezzo_motore": "libreria-regole/regole/fucina.json",
+ "principali": [
+  "forma_base.disposizione",
+  "forma_base.corpo",
+  "struttura.parti",
+  "sopra_addosso.addosso",
+  "materiali_finitura_decoro.muro"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "disposizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tettoia_addossata",
+      "frequenza": 0.45,
+      "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata",
+      "nota": "tettoia di lavoro su pali addossata al lato lungo della casa del fabbro, la forgia contro il muro"
+     },
+     {
+      "id": "tettoia_staccata",
+      "frequenza": 0.2,
+      "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata",
+      "nota": "tettoia su pali staccata dalla casa, forgia isolata col muretto dell'ugello (la casa può avere la paglia)"
+     },
+     {
+      "id": "bottega_chiusa",
+      "frequenza": 0.35,
+      "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni)",
+      "nota": "forgia dentro l'edificio, il fumo esce dal foro nel tetto; portone largo e banco sul fronte"
+     }
+    ]
+   },
+   {
+    "id": "corpo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "un_piano",
+      "frequenza": 0.65,
+      "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni)"
+     },
+     {
+      "id": "un_piano_e_soppalco",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "soppalco per il carbone e il ferro"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "tettoia_profonda",
+    "campo": [
+     3.0,
+     4.5
+    ],
+    "moda": 3.6,
+    "unita": "m",
+    "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni) (forgia in fondo, ferratura davanti)"
+   },
+   {
+    "id": "tettoia_alta_gronda",
+    "campo": [
+     2.1,
+     2.6
+    ],
+    "moda": 2.3,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "tettoia_staccata_lunga",
+    "campo": [
+     4.0,
+     6.0
+    ],
+    "moda": 4.8,
+    "unita": "m",
+    "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata"
+   },
+   {
+    "id": "tettoia_staccata_larga",
+    "campo": [
+     3.6,
+     5.0
+    ],
+    "moda": 4.2,
+    "unita": "m",
+    "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata"
+   },
+   {
+    "id": "incudine_lunga",
+    "campo": [
+     0.28,
+     0.5
+    ],
+    "moda": 0.38,
+    "unita": "m",
+    "fonte": "scritto (anvilfire, «History of the anvil», Guild of Metalsmiths: dal XII al XVII secolo nessuna forma fissa, ogni fabbro faceva la sua; le prime incudini erano blocchi rettangolari, corno e coda appena accennati, spesso senza sporgere dalla base)"
+   },
+   {
+    "id": "incudine_larga",
+    "campo": [
+     0.1,
+     0.18
+    ],
+    "moda": 0.14,
+    "unita": "m",
+    "fonte": "scritto (anvilfire, «History of the anvil», Guild of Metalsmiths: dal XII al XVII secolo nessuna forma fissa, ogni fabbro faceva la sua; le prime incudini erano blocchi rettangolari, corno e coda appena accennati, spesso senza sporgere dalla base)"
+   },
+   {
+    "id": "incudine_alta",
+    "campo": [
+     0.2,
+     0.42
+    ],
+    "moda": 0.28,
+    "unita": "m",
+    "fonte": "scheda forgia.json (thread degli impianti dei mestieri): focolare, mantice, azionamento, cappa, tinozza, carbone, incudine a 0,8-1,5 m dal fuoco, dal lato opposto al mantice"
+   },
+   {
+    "id": "ceppo_diametro",
+    "campo": [
+     0.45,
+     0.7
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "piano_incudine",
+    "campo": [
+     0.68,
+     0.82
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "scheda forgia.json (thread degli impianti dei mestieri): focolare, mantice, azionamento, cappa, tinozza, carbone, incudine a 0,8-1,5 m dal fuoco, dal lato opposto al mantice (altezza di lavoro 0,6-0,8 m)"
+   },
+   {
+    "id": "travaglio_lungo",
+    "campo": [
+     2.2,
+     2.8
+    ],
+    "moda": 2.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "travaglio_largo",
+    "campo": [
+     0.85,
+     1.1
+    ],
+    "moda": 0.95,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "travaglio_alto",
+    "campo": [
+     1.9,
+     2.3
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "travaglio_palo",
+    "campo": [
+     0.2,
+     0.3
+    ],
+    "moda": 0.24,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "mola_diametro",
+    "campo": [
+     0.6,
+     1.1
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "mola_spessa",
+    "campo": [
+     0.1,
+     0.18
+    ],
+    "moda": 0.13,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "ferro_bue_lungo",
+    "campo": [
+     0.09,
+     0.11
+    ],
+    "moda": 0.1,
+    "unita": "m",
+    "fonte": "misurato (Lombardia Beni Culturali, scheda v2010-00336 «ferro da bue»: piastra trapezia 5,5 × 10 cm, uncino fermaunghia 6 cm, tre fori; il bue porta due mezzi ferri per piede)"
+   },
+   {
+    "id": "ferro_cavallo_lungo",
+    "campo": [
+     0.11,
+     0.14
+    ],
+    "moda": 0.125,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "parti",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "travaglio_per_ferrare",
+      "frequenza": 0.25,
+      "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata",
+      "nota": "gabbia di quattro pali con le traverse e il giogo per tenere fermi buoi e cavalli"
+     },
+     {
+      "id": "mola_a_manovella",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "mola di arenaria nel suo trogolo d'acqua, con la manovella"
+     },
+     {
+      "id": "rastrelliera_dei_ferri",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "barre e verghe di ferro in piedi contro il muro, in una rastrelliera di legno"
+     },
+     {
+      "id": "banco_con_morsa",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "banco pesante con la morsa a gamba"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "fuliggine_sul_muro_e_sul_tetto",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "nero di fumo sopra la forgia e sotto la tettoia, più denso in alto"
+     },
+     {
+      "id": "ferri_appesi",
+      "frequenza": 0.2,
+      "fonte": "misurato (Lombardia Beni Culturali, scheda v2010-00336 «ferro da bue»: piastra trapezia 5,5 × 10 cm, uncino fermaunghia 6 cm, tre fori; il bue porta due mezzi ferri per piede)",
+      "nota": "ferri da cavallo e da bue appesi a un chiodo o a una pertica"
+     },
+     {
+      "id": "cerchioni_appoggiati",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "cerchioni di ruota e barre appoggiati al muro"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "mucchio_di_carbone",
+      "frequenza": 0.3,
+      "fonte": "scheda forgia.json (thread degli impianti dei mestieri): focolare, mantice, azionamento, cappa, tinozza, carbone, incudine a 0,8-1,5 m dal fuoco, dal lato opposto al mantice"
+     },
+     {
+      "id": "legna_accatastata",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "carro_da_riparare",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "carro senza una ruota, su un cavalletto"
+     },
+     {
+      "id": "botte_dell_acqua",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "muro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pietra_non_a_corsi",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tronchi",
+      "frequenza": 0.15,
+      "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni) (di legno)"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.1,
+      "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni) (muretto di mattoni dietro la forgia)"
+     },
+     {
+      "id": "terra_cruda",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.12,
+      "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata",
+      "nota": "solo con la tettoia staccata"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.18,
+      "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni)"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "fuoco_e_paglia",
+   "parti": [
+    "copertura",
+    "disposizione"
+   ],
+   "regola": "niente paglia sopra la forgia: con la paglia la forgia sta sotto una tettoia staccata coperta di scandole o lastre",
+   "fonte": "scheda edificio_speciale.json: fucina larga 4-8 m (moda 5); parti forgia col mantice, incudine sul ceppo, travaglio per ferrare, tettoia aperta di lavoro; tetto non di paglia sopra la forgia, o forgia sotto tettoia staccata"
+  },
+  {
+   "id": "forgia_e_posto",
+   "parti": [
+    "disposizione"
+   ],
+   "regola": "sotto la tettoia addossata la forgia sta contro il muro della casa; staccata e in bottega è isolata col muretto dell'ugello, sotto il foro del fumo",
+   "fonte": "scheda forgia.json (thread degli impianti dei mestieri): focolare, mantice, azionamento, cappa, tinozza, carbone, incudine a 0,8-1,5 m dal fuoco, dal lato opposto al mantice"
+  },
+  {
+   "id": "incudine",
+   "parti": [
+    "incudine"
+   ],
+   "regola": "incudine sempre presente, su un ceppo, a 0,8-1,5 m dal fuoco dal lato opposto al mantice; blocco quasi senza corno",
+   "fonte": "scritto (anvilfire, «History of the anvil», Guild of Metalsmiths: dal XII al XVII secolo nessuna forma fissa, ogni fabbro faceva la sua; le prime incudini erano blocchi rettangolari, corno e coda appena accennati, spesso senza sporgere dalla base); scheda forgia.json (thread degli impianti dei mestieri): focolare, mantice, azionamento, cappa, tinozza, carbone, incudine a 0,8-1,5 m dal fuoco, dal lato opposto al mantice"
+  },
+  {
+   "id": "ferratura",
+   "parti": [
+    "travaglio_per_ferrare"
+   ],
+   "regola": "il travaglio sta davanti, fuori o sotto la tettoia, dove passa la bestia",
+   "fonte": "scritto (Weald & Downland Living Museum, «Smithy from Southwater», Sussex, c. 1850: tutta di legno, tavole verticali; un muretto di mattoni ripara la parete di legno vicina alla forgia; forgia in fondo, fra forgia e ingresso l'area dove si ferrano i cavalli, pavimento di mattoni)"
+  }
+ ],
+ "dove_puo_stare": [
+  "villaggio",
+  "borgo",
+  "città",
+  "castello"
+ ]
+}

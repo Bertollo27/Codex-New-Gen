@@ -1,0 +1,168 @@
+[
+ {
+  "pianta": "rettangolare",
+  "piani": "due_piani",
+  "insegna": "tavola_appesa_al_braccio",
+  "figura": "brocca",
+  "parti": [
+   "panche_e_tavolo_fuori",
+   "stallaggio_per_i_cavalli"
+  ],
+  "addosso": [
+   "lanterna_sulla_porta",
+   "botti_vuote_appoggiate"
+  ],
+  "attorno": "cavallo_legato",
+  "muro": "graticcio",
+  "copertura": "tegole_piane",
+  "lusso": 0.35
+ },
+ {
+  "pianta": "a_L",
+  "piani": "tre_piani_o_più",
+  "insegna": "tavola_dipinta_sul_muro",
+  "figura": "grappolo",
+  "parti": [
+   "loggia_o_portico",
+   "ballatoio_alle_camere"
+  ],
+  "addosso": [
+   "edera"
+  ],
+  "attorno": "piazzetta_lastricata",
+  "muro": "pietra_a_corsi",
+  "copertura": "coppi",
+  "lusso": 0.55
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "un_piano_e_soppalco",
+  "insegna": "frasca_sopra_la_porta",
+  "parti": [
+   "panche_e_tavolo_fuori"
+  ],
+  "addosso": [
+   "legna_al_muro"
+  ],
+  "attorno": "niente",
+  "muro": "tronchi",
+  "copertura": "scandole",
+  "lusso": 0.12
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "due_piani",
+  "insegna": "cerchio_con_la_frasca_su_una_pertica",
+  "parti": [
+   "cantina_con_botti"
+  ],
+  "addosso": [
+   "botti_vuote_appoggiate"
+  ],
+  "attorno": "carro_fermo",
+  "muro": "terra_cruda",
+  "copertura": "paglia",
+  "lusso": 0.15
+ },
+ {
+  "pianta": "a_L",
+  "piani": "due_piani",
+  "insegna": "tavola_appesa_al_braccio",
+  "figura": "stella",
+  "parti": [
+   "stallaggio_per_i_cavalli",
+   "cantina_con_botti"
+  ],
+  "addosso": [
+   "lanterna_sulla_porta",
+   "legna_al_muro"
+  ],
+  "attorno": "pozzo_o_abbeveratoio",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "lastre_di_pietra",
+  "lusso": 0.3
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "due_piani",
+  "insegna": "tavola_appesa_al_braccio",
+  "figura": "luna",
+  "parti": [
+   "loggia_o_portico"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "cavallo_legato",
+  "muro": "mattoni",
+  "copertura": "tegole_piane",
+  "lusso": 0.45
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "tre_piani_o_più",
+  "insegna": "tavola_appesa_al_braccio",
+  "figura": "chiavi_incrociate",
+  "parti": [
+   "ballatoio_alle_camere",
+   "panche_e_tavolo_fuori"
+  ],
+  "addosso": [
+   "lanterna_sulla_porta"
+  ],
+  "attorno": "piazzetta_lastricata",
+  "muro": "mattoni",
+  "copertura": "ardesia",
+  "lusso": 0.6
+ },
+ {
+  "pianta": "a_L",
+  "piani": "un_piano_e_soppalco",
+  "insegna": "tavola_dipinta_sul_muro",
+  "figura": "botte",
+  "parti": [
+   "niente"
+  ],
+  "addosso": [
+   "edera",
+   "botti_vuote_appoggiate"
+  ],
+  "attorno": "pozzo_o_abbeveratoio",
+  "muro": "graticcio",
+  "copertura": "coppi",
+  "lusso": 0.25
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "due_piani",
+  "insegna": "tavola_appesa_al_braccio",
+  "figura": "gallo",
+  "parti": [
+   "stallaggio_per_i_cavalli"
+  ],
+  "addosso": [
+   "legna_al_muro"
+  ],
+  "attorno": "carro_fermo",
+  "muro": "pietra_a_corsi",
+  "copertura": "scandole",
+  "lusso": 0.35
+ },
+ {
+  "pianta": "rettangolare",
+  "piani": "due_piani",
+  "insegna": "tavola_dipinta_sul_muro",
+  "figura": "brocca",
+  "parti": [
+   "cantina_con_botti",
+   "panche_e_tavolo_fuori"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "niente",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "paglia",
+  "lusso": 0.2
+ }
+]

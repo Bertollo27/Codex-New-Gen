@@ -1,0 +1,504 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "stalla",
+ "nodo": "E221 edificio · speciali · stalla e fienile",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread edifici speciali): tipi canonici (stalle-fienile alpine, barchesse, granai su funghi), misure canoniche da sostituire con rilievi",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1",
+  "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)",
+  "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni)",
+  "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)",
+  "canonico (pagliaio o «mèda»: cumulo di fieno o paglia attorno a un palo centrale, alto 3-5 m, con un cappello in cima)",
+  "scheda casa.json (stessi muri e coperture del villaggio)"
+ ],
+ "pezzo_motore": "libreria-regole/regole/stalla.json",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.ventilazione",
+  "struttura.parti",
+  "attorno.attorno",
+  "materiali_finitura_decoro.muro"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "stalla_con_fienile_sopra",
+      "frequenza": 0.35,
+      "fonte": "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni); scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1"
+     },
+     {
+      "id": "fienile_a_navata",
+      "frequenza": 0.2,
+      "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1",
+      "nota": "fienile grande con due portoni carrai uno di fronte all'altro"
+     },
+     {
+      "id": "fienile_aperto_su_pilastri",
+      "frequenza": 0.25,
+      "fonte": "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)"
+     },
+     {
+      "id": "granaio_su_pilastrini",
+      "frequenza": 0.2,
+      "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia); scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 1.3,
+        "centro_europea": 0.8,
+        "britannica": 2.0,
+        "iberica": 3.0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "stalla_lunga",
+    "campo": [
+     7.0,
+     12.0
+    ],
+    "moda": 9.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "stalla_larga",
+    "campo": [
+     5.5,
+     8.0
+    ],
+    "moda": 6.5,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "stalla_alta_piano",
+    "campo": [
+     2.5,
+     3.1
+    ],
+    "moda": 2.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "fienile_alto",
+    "campo": [
+     2.0,
+     3.0
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni)"
+   },
+   {
+    "id": "navata_lunga",
+    "campo": [
+     10.0,
+     18.0
+    ],
+    "moda": 13.0,
+    "unita": "m",
+    "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1"
+   },
+   {
+    "id": "navata_larga",
+    "campo": [
+     7.0,
+     9.5
+    ],
+    "moda": 8.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "navata_alta",
+    "campo": [
+     3.2,
+     4.5
+    ],
+    "moda": 3.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pilastri_lunga",
+    "campo": [
+     8.0,
+     14.0
+    ],
+    "moda": 10.0,
+    "unita": "m",
+    "fonte": "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)"
+   },
+   {
+    "id": "pilastri_larga",
+    "campo": [
+     5.0,
+     7.5
+    ],
+    "moda": 6.0,
+    "unita": "m",
+    "fonte": "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)"
+   },
+   {
+    "id": "pilastri_alta",
+    "campo": [
+     4.0,
+     5.5
+    ],
+    "moda": 4.6,
+    "unita": "m",
+    "fonte": "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)"
+   },
+   {
+    "id": "pilastro_lato",
+    "campo": [
+     0.45,
+     0.7
+    ],
+    "moda": 0.55,
+    "unita": "m",
+    "fonte": "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)"
+   },
+   {
+    "id": "granaio_lungo",
+    "campo": [
+     3.0,
+     5.0
+    ],
+    "moda": 3.8,
+    "unita": "m",
+    "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)"
+   },
+   {
+    "id": "granaio_largo",
+    "campo": [
+     2.4,
+     3.6
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)"
+   },
+   {
+    "id": "granaio_alto",
+    "campo": [
+     1.8,
+     2.4
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)"
+   },
+   {
+    "id": "fungo_alto",
+    "campo": [
+     0.6,
+     1.0
+    ],
+    "moda": 0.8,
+    "unita": "m",
+    "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)"
+   },
+   {
+    "id": "cappello_diametro",
+    "campo": [
+     0.45,
+     0.75
+    ],
+    "moda": 0.6,
+    "unita": "m",
+    "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)"
+   },
+   {
+    "id": "portone_largo",
+    "campo": [
+     2.4,
+     3.6
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "pagliaio_diametro",
+    "campo": [
+     2.4,
+     4.4
+    ],
+    "moda": 3.2,
+    "unita": "m",
+    "fonte": "canonico (pagliaio o «mèda»: cumulo di fieno o paglia attorno a un palo centrale, alto 3-5 m, con un cappello in cima)"
+   },
+   {
+    "id": "pagliaio_alto",
+    "campo": [
+     3.0,
+     5.0
+    ],
+    "moda": 3.8,
+    "unita": "m",
+    "fonte": "canonico (pagliaio o «mèda»: cumulo di fieno o paglia attorno a un palo centrale, alto 3-5 m, con un cappello in cima)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "ventilazione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "fessure_verticali",
+      "frequenza": 0.3,
+      "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1 (fessure di ventilazione)",
+      "nota": "feritoie strette e alte nel muro, strombate dentro"
+     },
+     {
+      "id": "graticcio_di_mattoni",
+      "frequenza": 0.2,
+      "fonte": "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni) (muri a gelosia)",
+      "nota": "riquadri di mattoni messi a scacchiera con i vuoti"
+     },
+     {
+      "id": "tavole_distanziate",
+      "frequenza": 0.3,
+      "fonte": "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni)",
+      "nota": "tavole verticali con 2-4 cm d'aria fra una e l'altra"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "parti",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "porta_carraia",
+      "frequenza": 0.3,
+      "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1"
+     },
+     {
+      "id": "finestra_del_fieno_con_trave_e_carrucola",
+      "frequenza": 0.25,
+      "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1"
+     },
+     {
+      "id": "rastrelliera_e_mangiatoia",
+      "frequenza": 0.15,
+      "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1"
+     },
+     {
+      "id": "scala_a_pioli",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "insieme": true,
+    "valori": [
+     {
+      "id": "fieno_che_sporge",
+      "frequenza": 0.35,
+      "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1",
+      "sposta": {
+       "V-STG": {
+        "estate": 2,
+        "autunno": 2,
+        "inverno": 0.6,
+        "primavera": 0.3
+       }
+      }
+     },
+     {
+      "id": "attrezzi_appesi",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "forca e rastrello di legno appesi a due pioli"
+     },
+     {
+      "id": "nidi_di_rondine",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "coppe di fango sotto la gronda"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.1,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "pagliaio",
+      "frequenza": 0.3,
+      "fonte": "canonico (pagliaio o «mèda»: cumulo di fieno o paglia attorno a un palo centrale, alto 3-5 m, con un cappello in cima)"
+     },
+     {
+      "id": "carro_del_fieno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "letamaio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bovini",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "muro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pietra_non_a_corsi",
+      "frequenza": 0.35,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.15,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.15,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "tavolato",
+      "frequenza": 0.25,
+      "fonte": "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni)"
+     },
+     {
+      "id": "conci",
+      "frequenza": 0.1,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     }
+    ]
+   },
+   {
+    "id": "copertura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.22,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.22,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.18,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.16,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.14,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.08,
+      "fonte": "scheda casa.json (stessi muri e coperture del villaggio)"
+     }
+    ]
+   }
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "granaio_di_legno",
+   "parti": [
+    "tipo",
+    "muro"
+   ],
+   "regola": "il granaio su pilastrini è una cassa di legno (tavolato); niente porta carraia né mangiatoia",
+   "fonte": "canonico (granai su «staddle stones» inglesi e hórreos/espigueiros iberici: la cassa di legno sta su funghi di pietra alti 0,6-1 m con il cappello largo, perché i topi non salgano; la scaletta si ferma prima della soglia)"
+  },
+  {
+   "id": "pilastri_aperti",
+   "parti": [
+    "tipo",
+    "ventilazione"
+   ],
+   "regola": "il fienile su pilastri è aperto: niente fessure né gelosie, il fieno si vede",
+   "fonte": "canonico (fienili aperti su pilastri di pietra o mattoni della pianura padana, «barchesse» e «tezze»: tetto su pilastri, il fieno ammucchiato sotto)"
+  },
+  {
+   "id": "tavole_e_muro",
+   "parti": [
+    "ventilazione",
+    "muro"
+   ],
+   "regola": "le tavole distanziate stanno sul fienile di legno; nei muri di pietra le fessure, in quelli di mattoni le gelosie",
+   "fonte": "canonico (fienili alpini e appenninici, «tabià» e stalle-fienile: stalla in muratura sotto, fienile di tavole sopra con le fessure per l'aria; fienili emiliani e padani coi muri a gelosia di mattoni)"
+  },
+  {
+   "id": "fieno_estate",
+   "parti": [
+    "addosso"
+   ],
+   "regola": "il fieno che sporge è d'estate e d'autunno",
+   "fonte": "scheda edificio_speciale.json: stalla 0,16 e fienile o granaio 0,16 dei tipi; fienile lungo 10-40 m (moda 18); parti porta carraia 0,3, finestra del fieno con trave e carrucola 0,25, fessure di ventilazione 0,2, rastrelliera e mangiatoia 0,15, su pilastrini contro i topi 0,1 (iberica 4, britannica 2); addosso fieno che sporge 0,1"
+  }
+ ],
+ "dove_puo_stare": [
+  "villaggio",
+  "fattoria",
+  "borgo"
+ ]
+}
