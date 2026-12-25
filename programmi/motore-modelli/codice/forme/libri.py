@@ -249,7 +249,7 @@ def muro_e_mensola():
     reggimensola a squadra con il saettone, fermati da cavicchi nel muro."""
     import muro as MU, muro_facce as MF
     from scipy.ndimage import gaussian_filter as _gf, map_coordinates
-    XW0, XW1, ZW1, YW = -0.75, 0.75, 1.85, 0.30
+    XW0, XW1, ZW1, YW = -0.8, 0.8, 1.85, 0.30          # largo quanto il pavimento: ogni asse arriva al muro
     Ls = RR.uniform(0.95, 1.2); Ds = RR.uniform(0.22, 0.27); Zs = RR.uniform(1.05, 1.25); sp = 0.032
     xb = [-Ls / 2 + RR.uniform(0.12, 0.18), Ls / 2 - RR.uniform(0.12, 0.18)]
     impr = [(x - 0.03, x + 0.03, Zs - 0.36, Zs - 0.005) for x in xb]
@@ -284,7 +284,7 @@ def muro_e_mensola():
     for f in bm.faces:
         if f.normal[1] > 0: f.normal_flip()
     pezzo("muro", bm, 0.004, 2, smusso=0.0, spigoli=0.0, materia="oggetto", colore=TIN["intonaco"], foglio=0.012, extra=colore_muro)
-    unisci("muro", *TAV["pav"])
+    unisci("muro", *assi_sotto(XW0, XW1))
     difetto("muro", ("muro di " + nome_p.replace("pietra-", "").replace("-", " ") + " a corsi irregolari") if pietra
             else f"intonaco sul pietrame, caduto per il {int(buchi * 100)}% della soglia", "muro vero della libreria (muro.faccia)")
     # mensola e reggimensola
