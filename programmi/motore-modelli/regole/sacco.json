@@ -1,0 +1,281 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "sacco",
+ "nodo": "O223 sacco o imbottito",
+ "nota": "Struttura minima del sacco: un involucro di tela (o cuoio) che prende la forma di quel che contiene, chiuso in cima o aperto col bordo arrotolato. Forma, contenuto, chiusura, segni, posizione e tela vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/sacco.json). I sacchi della stessa pila hanno la stessa tela e lo stesso contenuto (coerenza pila_uniforme). Sulla soma l'animale è una creatura: il basto sta su un cavalletto.",
+ "misure": {
+  "alto_pieno": {
+   "campo": [
+    0.6,
+    1.1
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili: stima, un sacco da ~50 kg di grano"
+  },
+  "largo": {
+   "campo": [
+    0.4,
+    0.6
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili: larghezza del sacco vuoto disteso"
+  },
+  "alto_sacchetto": {
+   "campo": [
+    0.22,
+    0.38
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "stima (sacchi non misurati: LIM-O1222-08)"
+  },
+  "largo_sacchetto": {
+   "campo": [
+    0.16,
+    0.26
+   ],
+   "moda": 0.2,
+   "unita": "m",
+   "fonte": "stima (sacchi non misurati: LIM-O1222-08)"
+  },
+  "alto_bisaccia": {
+   "campo": [
+    0.32,
+    0.45
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "stima (sacchi non misurati: LIM-O1222-08): una tasca della bisaccia"
+  },
+  "largo_bisaccia": {
+   "campo": [
+    0.28,
+    0.4
+   ],
+   "moda": 0.33,
+   "unita": "m",
+   "fonte": "stima (sacchi non misurati: LIM-O1222-08)"
+  },
+  "quota_pianale": {
+   "campo": [
+    0.65,
+    0.85
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "misura d'uso: pianale del carro"
+  },
+  "altezza_basto": {
+   "campo": [
+    0.95,
+    1.15
+   ],
+   "moda": 1.05,
+   "unita": "m",
+   "fonte": "misura d'uso: cima del basto sul cavalletto, all'altezza della groppa di un mulo"
+  }
+ },
+ "struttura": {
+  "compagni_impilati": {
+   "opzioni": [
+    3,
+    4,
+    6
+   ],
+   "pesi": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "fonte": "misura d'uso: sacchi nella pila oltre al primo"
+  },
+  "compagni_vicini": {
+   "opzioni": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.5,
+    0.5
+   ],
+   "fonte": "misura d'uso"
+  }
+ },
+ "segni": {
+  "toppe": {
+   "cursore": "usura",
+   "probabilita": 0.35,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "la tela dei sacchi si strappa agli angoli e si rattoppa"
+  },
+  "sporco_al_fondo": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il fondo del sacco tocca terra e si sporca"
+  },
+  "sbiadito": {
+   "cursore": "eta",
+   "probabilita": 0.4,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la tela vecchia ingrigisce e perde colore"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "forma",
+   "contenuto",
+   "chiusura",
+   "segni",
+   "posizione",
+   "tela"
+  ],
+  "pronti": {
+   "forma": [
+    "forma.sacco_pieno_in_piedi",
+    "forma.sacco_coricato",
+    "forma.sacco_vuoto_piegato",
+    "forma.bisaccia_doppia",
+    "forma.sacchetto_legato"
+   ],
+   "contenuto": [
+    "contenuto.grano",
+    "contenuto.farina",
+    "contenuto.lana",
+    "contenuto.legumi",
+    "contenuto.carbone",
+    "contenuto.sale",
+    "contenuto.rape_o_cipolle",
+    "contenuto.vuoto"
+   ],
+   "chiusura": [
+    "chiusura.legato_in_cima",
+    "chiusura.ripiegato",
+    "chiusura.cucito"
+   ],
+   "segni": [
+    "segni.niente",
+    "segni.marchio_dipinto",
+    "segni.farina_sparsa"
+   ],
+   "posizione": [
+    "posizione.impilati",
+    "posizione.contro_il_muro",
+    "posizione.sul_carro",
+    "posizione.sulla_soma",
+    "posizione.mulino_o_granaio"
+   ],
+   "tela": [
+    "tela.canapa",
+    "tela.lino_grezzo",
+    "tela.juta",
+    "tela.cuoio"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/sacco.json",
+  "scheda": "sacco",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "contenuto": "forma_base.contenuto",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "forma",
+    "contenuto"
+   ],
+   [
+    "chiusura",
+    "tela"
+   ],
+   [
+    "segni"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "forma.sacco_vuoto_piegato": [
+    "contenuto=grano",
+    "contenuto=farina",
+    "contenuto=lana",
+    "contenuto=legumi",
+    "contenuto=carbone",
+    "contenuto=sale",
+    "contenuto=rape_o_cipolle"
+   ],
+   "contenuto.vuoto": [
+    "forma=sacco_pieno_in_piedi",
+    "forma=sacco_coricato",
+    "forma=bisaccia_doppia",
+    "forma=sacchetto_legato"
+   ],
+   "forma.bisaccia_doppia": [
+    "posizione=impilati",
+    "posizione=contro_il_muro",
+    "posizione=sul_carro",
+    "posizione=mulino_o_granaio"
+   ],
+   "posizione.sulla_soma": [
+    "forma=sacco_pieno_in_piedi",
+    "forma=sacco_vuoto_piegato"
+   ],
+   "chiusura.ripiegato": [
+    "forma=sacco_coricato",
+    "forma=bisaccia_doppia",
+    "forma=sacco_vuoto_piegato",
+    "forma=sacchetto_legato"
+   ],
+   "chiusura.cucito": [
+    "forma=sacchetto_legato",
+    "forma=bisaccia_doppia",
+    "forma=sacco_vuoto_piegato"
+   ],
+   "tela.cuoio": [
+    "forma=sacco_pieno_in_piedi",
+    "forma=sacco_coricato",
+    "forma=sacco_vuoto_piegato"
+   ],
+   "contenuto.lana": [
+    "forma=sacchetto_legato"
+   ],
+   "contenuto.rape_o_cipolle": [
+    "forma=sacchetto_legato"
+   ],
+   "segni.farina_sparsa": [
+    "contenuto=lana",
+    "contenuto=legumi",
+    "contenuto=carbone",
+    "contenuto=sale",
+    "contenuto=rape_o_cipolle",
+    "contenuto=vuoto"
+   ],
+   "posizione.mulino_o_granaio": [
+    "contenuto=lana",
+    "contenuto=carbone",
+    "contenuto=sale",
+    "contenuto=rape_o_cipolle"
+   ]
+  },
+  "nota": "le tre principali sono quelle della scheda; «tutte» porta nella catena anche chiusura, segni e tela. Coerenze d'uso in esclude_con: il sacco vuoto e piegato è l'unico vuoto, la bisaccia sta sulla soma, il cuoio fa bisacce e sacchetti"
+ }
+}

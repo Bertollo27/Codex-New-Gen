@@ -1,0 +1,82 @@
+[
+ {
+  "forma": "sacco_pieno_in_piedi",
+  "contenuto": "grano",
+  "chiusura": "legato_in_cima",
+  "segni": "niente",
+  "posizione": "mulino_o_granaio",
+  "tela": "canapa"
+ },
+ {
+  "forma": "sacco_coricato",
+  "contenuto": "farina",
+  "chiusura": "cucito",
+  "segni": "farina_sparsa",
+  "posizione": "impilati",
+  "tela": "lino_grezzo"
+ },
+ {
+  "forma": "sacco_vuoto_piegato",
+  "contenuto": "vuoto",
+  "chiusura": "legato_in_cima",
+  "segni": "niente",
+  "posizione": "contro_il_muro",
+  "tela": "canapa"
+ },
+ {
+  "forma": "bisaccia_doppia",
+  "contenuto": "legumi",
+  "chiusura": "legato_in_cima",
+  "segni": "niente",
+  "posizione": "sulla_soma",
+  "tela": "cuoio"
+ },
+ {
+  "forma": "sacchetto_legato",
+  "contenuto": "sale",
+  "chiusura": "legato_in_cima",
+  "segni": "niente",
+  "posizione": "sul_carro",
+  "tela": "lino_grezzo"
+ },
+ {
+  "forma": "sacco_pieno_in_piedi",
+  "contenuto": "lana",
+  "chiusura": "legato_in_cima",
+  "segni": "marchio_dipinto",
+  "posizione": "contro_il_muro",
+  "tela": "canapa"
+ },
+ {
+  "forma": "sacco_coricato",
+  "contenuto": "rape_o_cipolle",
+  "chiusura": "legato_in_cima",
+  "segni": "niente",
+  "posizione": "sul_carro",
+  "tela": "canapa"
+ },
+ {
+  "forma": "sacco_pieno_in_piedi",
+  "contenuto": "carbone",
+  "chiusura": "ripiegato",
+  "segni": "niente",
+  "posizione": "impilati",
+  "tela": "canapa"
+ },
+ {
+  "forma": "sacco_pieno_in_piedi",
+  "contenuto": "farina",
+  "chiusura": "ripiegato",
+  "segni": "farina_sparsa",
+  "posizione": "mulino_o_granaio",
+  "tela": "lino_grezzo"
+ },
+ {
+  "forma": "sacco_coricato",
+  "contenuto": "grano",
+  "chiusura": "cucito",
+  "segni": "marchio_dipinto",
+  "posizione": "impilati",
+  "tela": "juta"
+ }
+]
