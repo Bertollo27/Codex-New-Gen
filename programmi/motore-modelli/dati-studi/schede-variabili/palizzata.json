@@ -1,0 +1,296 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "palizzata",
+ "nodo": "E2233 recinzione · difesa",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread ambienti); canonico e stime da sostituire con lo studio dove esiste",
+ "caso_medio": "villaggio fortificato, alto-pieno medioevo, centro_europea",
+ "fonti_generali": [
+  "villaggi fortificati e motte ricostruiti (canonico)"
+ ],
+ "pezzo_motore": "ambienti/schede-villaggio/regole/recinzione.json (palizzata_a_pali_appuntiti)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pali_appuntiti_affiancati",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_con_camminamento",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-INS": {
+        "isolato": 0.2,
+        "borgo": 2,
+        "città_murata": 2
+       }
+      },
+      "stimati": {
+       "V-INS": [
+        "città_murata"
+       ]
+      }
+     },
+     {
+      "id": "graticcio_su_terrapieno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "doppia_con_terra_in_mezzo",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "castello": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "andamento",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cerchio_irregolare",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "segue_il_pendio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "poligonale",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "porta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "varco_con_battenti",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "porta_con_torretta",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "porta_a_gomito",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "il passaggio fa una curva per difesa"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza",
+    "campo": [
+     2,
+     5
+    ],
+    "moda": 3,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "diametro_palo",
+    "campo": [
+     0.15,
+     0.4
+    ],
+    "moda": 0.25,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "fossato_largo",
+    "campo": [
+     0,
+     6
+    ],
+    "moda": 3,
+    "unita": "m",
+    "fonte": "canonico"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "parti",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fossato_davanti",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terrapieno",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "torrette_di_legno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "feritoie",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pali_marci_o_mancanti",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "logoro": 3,
+        "rudere": 6
+       }
+      }
+     },
+     {
+      "id": "muschio",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bandiera_o_teschi",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "frecce_conficcate",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppi_di_pali_chiari",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-RIP": {
+        "nessuna": 0,
+        "materiale_di_spoglio": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "fossato",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "campo_spoglio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sentiero",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino_o_abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "forma_base.andamento",
+  "forma_base.porta",
+  "sopra_addosso.addosso"
+ ],
+ "coerenza": [
+  {
+   "id": "pali_gemelli",
+   "parti": [
+    "pali"
+   ],
+   "regola": "stesso legno e diametro simile; lunghezze diverse di poco; rattoppi più chiari solo da V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "chiusa",
+   "parti": [
+    "andamento"
+   ],
+   "regola": "la palizzata gira tutta attorno (anello chiuso salvo le porte)",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "attorno al villaggio fortificato",
+   "motta",
+   "castello di legno"
+  ],
+  "esclusi": [
+   "orto",
+   "città murata (ha mura)"
+  ],
+  "per_tipo": {}
+ }
+}

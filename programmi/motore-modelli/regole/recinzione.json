@@ -1,0 +1,294 @@
+{
+ "formato": "regole/1",
+ "pezzo": "recinzione",
+ "nota": "Tratto di recinzione (11-14 m) sul terreno, con la sua apertura. Struttura minima in codice/recinzione.py; frequenze, sposta e coerenze dalla scheda ricerca-reale/schede-variabili/recinzione.json; qui altezze e passi per tipo e colori del terreno.",
+ "misure": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "misure_per_tipo": {
+  "vimini_intrecciato": {
+   "alta": [
+    0.8,
+    1.3
+   ],
+   "passo": [
+    0.4,
+    0.6
+   ]
+  },
+  "staccionata_a_pali_e_traverse": {
+   "alta": [
+    1.0,
+    1.4
+   ],
+   "passo": [
+    2.0,
+    3.0
+   ]
+  },
+  "steccato_a_tavole": {
+   "alta": [
+    1.0,
+    1.6
+   ]
+  },
+  "palizzata_a_pali_appuntiti": {
+   "alta": [
+    1.6,
+    2.2
+   ]
+  },
+  "siepe_viva": {
+   "alta": [
+    1.2,
+    2.0
+   ]
+  },
+  "muretto_a_secco": {
+   "alta": [
+    0.8,
+    1.3
+   ]
+  },
+  "muro_di_cinta_intonacato": {
+   "alta": [
+    1.8,
+    2.4
+   ]
+  },
+  "a_zig_zag_di_tronchi": {
+   "alta": [
+    1.0,
+    1.3
+   ]
+  },
+  "argine_con_fosso": {
+   "alta": [
+    0.8,
+    1.2
+   ]
+  },
+  "fonte": "scheda recinzione: altezza 0,5-2,5 m, passo dei pali 0,4-3 m (graticcio fitto, staccionata rada); graticcio mobile 1,8 × 0,94 m (fonti-villaggio-2); valori per tipo d'uso (canonico)"
+ },
+ "tinte": {
+  "erba": [
+   0.32,
+   0.42,
+   0.18
+  ],
+  "terra": [
+   0.45,
+   0.36,
+   0.25
+  ],
+  "fonte": "canonico",
+  "erba_ciuffo": [
+   0.42,
+   0.5,
+   0.22
+  ]
+ },
+ "variabili": {
+  "scheda": "recinzione",
+  "tutte": true,
+  "file": "schede-variabili/recinzione.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "andamento": "forma_base.andamento",
+   "aperture": "struttura.aperture",
+   "dettagli": "struttura.dettagli",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.lungo",
+   "materia": "materiali_finitura_decoro.materiale",
+   "rifinitura": "materiali_finitura_decoro.finitura",
+   "chiude": "forma_base.cosa_chiude"
+  }
+ },
+ "tratto_lungo_m": [
+  7.5,
+  9.0
+ ],
+ "luce_apertura_m": {
+  "nessuna": 0,
+  "varco_aperto": [
+   1.1,
+   1.5
+  ],
+  "cancello_di_pali": [
+   1.2,
+   1.6
+  ],
+  "cancello_a_tavole": [
+   1.0,
+   1.4
+  ],
+  "scavalco_a_scalini": 0,
+  "portone_coperto": [
+   1.8,
+   2.4
+  ],
+  "passaggio_a_buca_per_le_pecore": 0,
+  "fonte": "canonico: cancello pedonale/da bestie 1-1,6 m, portone da carro 1,8-2,4 m (carro largo ~1,5 m)"
+ },
+ "trame": {
+  "pixel": 512,
+  "fonte": "misura d'uso: trame ripetute da 512 px"
+ },
+ "cortecce": {
+  "castagno": {
+   "base": [
+    0.36,
+    0.29,
+    0.23
+   ],
+   "scuro": [
+    0.2,
+    0.16,
+    0.12
+   ],
+   "chiaro": [
+    0.5,
+    0.43,
+    0.36
+   ],
+   "solcata": true
+  },
+  "quercia": {
+   "base": [
+    0.4,
+    0.36,
+    0.31
+   ],
+   "scuro": [
+    0.22,
+    0.2,
+    0.17
+   ],
+   "chiaro": [
+    0.55,
+    0.52,
+    0.47
+   ],
+   "solcata": true
+  },
+  "abete": {
+   "base": [
+    0.42,
+    0.33,
+    0.27
+   ],
+   "scuro": [
+    0.25,
+    0.18,
+    0.14
+   ],
+   "chiaro": [
+    0.56,
+    0.47,
+    0.4
+   ],
+   "solcata": false
+  },
+  "nocciolo": {
+   "base": [
+    0.45,
+    0.34,
+    0.26
+   ],
+   "scuro": [
+    0.3,
+    0.21,
+    0.15
+   ],
+   "chiaro": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "solcata": false
+  },
+  "nocciolo_fresco": {
+   "base": [
+    0.52,
+    0.36,
+    0.24
+   ],
+   "scuro": [
+    0.36,
+    0.23,
+    0.14
+   ],
+   "chiaro": [
+    0.66,
+    0.52,
+    0.38
+   ],
+   "solcata": false
+  },
+  "fonte": "canonico: castagno e quercia a solchi profondi, abete a scaglie, nocciolo liscio lenticellato; verghe fresche più rossicce"
+ },
+ "siepe": {
+  "foglie_m2": 200,
+  "colori_foglie": [
+   [
+    0.22,
+    0.34,
+    0.13
+   ],
+   [
+    0.28,
+    0.4,
+    0.16
+   ],
+   [
+    0.18,
+    0.28,
+    0.11
+   ]
+  ],
+  "fiori": [
+   0.96,
+   0.95,
+   0.9
+  ],
+  "fonte": "misura d'uso: ~260 foglie a m² di superficie esterna bastano a chiudere la vista; biancospino a fiori bianchi (canonico); carte di fogliame ~24 a m² da 0,28-0,42 m chiudono la massa senza vuoti (misura d'uso, metodo delle carte dei campi)",
+  "carte_m2": 24,
+  "carta_m": [
+   0.28,
+   0.42
+  ]
+ },
+ "muretto": {
+  "scarpa": 0.08,
+  "filare_h": [
+   0.12,
+   0.22
+  ],
+  "fonte": "canonico dei muri a secco: faccia che rientra ~1:6-1:8 (scarpa), filari più alti in basso"
+ },
+ "prato": {
+  "passo_m": 0.11,
+  "largo_m": 0.22,
+  "alta_m": {
+   "falciata": [
+    0.07,
+    0.16
+   ],
+   "erba_alta": [
+    0.16,
+    0.3
+   ],
+   "neve": [
+    0.06,
+    0.12
+   ]
+  },
+  "piede_in_piu": 0.45,
+  "fiori": 0.04,
+  "fonte": "misura d'uso: prato a carte ogni ~11 cm (campo.py); pascolo brucato 5-15 cm, erba non falciata 30-60 cm, al piede delle recinzioni il doppio (canonico)"
+ }
+}

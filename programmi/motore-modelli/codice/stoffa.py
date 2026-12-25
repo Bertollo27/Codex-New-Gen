@@ -118,3 +118,95 @@ class Mappa:
         s.t = cKDTree(P.reshape(-1, 3)); s.u = U.ravel(); s.v = V.ravel()
     def __call__(s, Q):
         _, i = s.t.query(Q); return s.u[i], s.v[i]
+
+
+def simula_chiuso(V, F, sostegni=(), materiale="tela_sacco", fotogrammi=60, pressione=4.0, densita=0.0, gonfi=None,
+                  distanza=0.003, autocollisione=False, qualita=6, scala_materiale=None):
+    """Sacco chiuso pieno: maglia chiusa V (n, 3), F facce; pressione interna (uniforme) più spinta idrostatica (densita > 0:
+    il contenuto pesa e va in basso, come il grano che allarga il fondo). gonfi = indici dei vertici che sentono la pressione
+    (il corpo pieno; il collo legato no). Torna V assestati."""
+    M = dict(MATERIALI[materiale]); M.update(scala_materiale or {})
+    sc = bpy.data.scenes.new("_sacco"); sc.frame_start = 1; sc.frame_end = fotogrammi; sc.gravity = (0, 0, -9.81)
+    oggetti = []
+    for k, (Vs, Fs) in enumerate(sostegni):
+        o = _maglia(sc, Vs, Fs, f"_sostegno{k}"); o.modifiers.new("urto", "COLLISION")
+        o.collision.thickness_outer = distanza * 0.6; o.collision.cloth_friction = M.get("attrito", 10); o.collision.damping = 0.7
+        oggetti.append(o)
+    so = _maglia(sc, np.asarray(V, float), F, "_sacco"); oggetti.append(so)
+    cl = so.modifiers.new("stoffa", "CLOTH"); s = cl.settings
+    lati = [np.linalg.norm(np.asarray(V)[f[0]] - np.asarray(V)[f[1]]) for f in F[:: max(1, len(F) // 400)]]
+    cella = float(np.median(lati))
+    s.quality = qualita; s.mass = M["massa"] * (cella / 0.02) ** 2; s.tension_stiffness = M["tensione"]; s.compression_stiffness = M["tensione"]
+    s.shear_stiffness = M["taglio"]; s.bending_stiffness = M["flessione"]; s.air_damping = M["aria"]
+    s.tension_damping = M.get("smorza", 8); s.compression_damping = M.get("smorza", 8); s.shear_damping = M.get("smorza", 8)
+    s.use_pressure = True; s.uniform_pressure_force = pressione; s.fluid_density = densita
+    if gonfi is not None:
+        vg = so.vertex_groups.new(name="gonfi"); vg.add([int(i) for i in gonfi], 1.0, "REPLACE"); s.vertex_group_pressure = "gonfi"
+    cs = cl.collision_settings; cs.distance_min = distanza; cs.collision_quality = 4; cs.friction = 5
+    cs.use_self_collision = autocollisione
+    if autocollisione: cs.self_distance_min = distanza * 0.8
+    cl.point_cache.frame_start = 1; cl.point_cache.frame_end = fotogrammi
+    for f in range(1, fotogrammi + 1): sc.frame_set(f)
+    dg = sc.view_layers[0].depsgraph; ev = so.evaluated_get(dg); me = ev.to_mesh()
+    P = np.array([v.co[:] for v in me.vertices], float); ev.to_mesh_clear()
+    for o in oggetti:
+        m = o.data; bpy.data.objects.remove(o, do_unlink=True)
+        if m.users == 0: bpy.data.meshes.remove(m)
+    bpy.data.scenes.remove(sc)
+    return P
+
+
+def simula_riempito(P0, nucleo, sostegni=(), fermi=None, materiale="tela_sacco", fotogrammi=70, cresce=35, inizio=0.35,
+                    distanza=0.003, qualita=8, attrito_nucleo=8, scala_materiale=None, chiudi_j=True, cuciture=()):
+    """Sacco cucito che si riempie: P0 (nr, nth, 3) la tela vuota (anello chiuso lungo j se chiudi_j), nucleo = (V, F, centro)
+    la massa del contenuto, che cresce da «inizio» a 1 fra il fotogramma 1 e «cresce» e spinge fuori la tela: le pieghe
+    e le «orecchie» del fondo nascono da sole dove la tela piana avanza. fermi = {(i, j): arrivo o None} (legaccio del collo).
+    cuciture = righe i da cucire su sé stesse: il punto j si cuce al suo specchio (nth - j) (fondo piatto, bocca cucita),
+    con le molle di cucitura di Blender, così la cucitura si muove con la tela invece di restare ferma in aria."""
+    M = dict(MATERIALI[materiale]); M.update(scala_materiale or {})
+    nr, nth = P0.shape[:2]
+    sc = bpy.data.scenes.new("_riempi"); sc.frame_start = 1; sc.frame_end = fotogrammi; sc.gravity = (0, 0, -9.81)
+    oggetti = []
+    for k, (V, F) in enumerate(sostegni):
+        o = _maglia(sc, V, F, f"_sostegno{k}"); o.modifiers.new("urto", "COLLISION")
+        o.collision.thickness_outer = distanza * 0.6; o.collision.cloth_friction = M.get("attrito", 10); o.collision.damping = 0.7
+        oggetti.append(o)
+    Vn, Fn, cen = nucleo; Vn = np.asarray(Vn, float); cen = np.asarray(cen, float)
+    on = _maglia(sc, cen + (Vn - cen) * inizio, Fn, "_nucleo")
+    bmn = bmesh.new(); bmn.from_mesh(on.data); bmesh.ops.recalc_face_normals(bmn, faces=bmn.faces); bmn.to_mesh(on.data); bmn.free()
+    on.modifiers.new("urto", "COLLISION")
+    on.collision.thickness_outer = distanza * 0.6; on.collision.cloth_friction = attrito_nucleo; on.collision.damping = 0.9
+    on.shape_key_add(name="base"); kn = on.shape_key_add(name="pieno")
+    for i, v in enumerate(Vn): kn.data[i].co = tuple(map(float, v))
+    kn.value = 0; kn.keyframe_insert("value", frame=1); kn.value = 1; kn.keyframe_insert("value", frame=max(2, cresce))
+    oggetti.append(on)
+    jj = nth if chiudi_j else nth - 1
+    F = [(i * nth + j, (i + 1) * nth + j, (i + 1) * nth + (j + 1) % nth, i * nth + (j + 1) % nth) for i in range(nr - 1) for j in range(jj)]
+    E = []
+    for i in cuciture:
+        for j in range(1, nth // 2): E.append((i * nth + j, i * nth + (nth - j) % nth))
+    me = bpy.data.meshes.new("_tela"); me.from_pydata([tuple(map(float, v)) for v in P0.reshape(-1, 3)], E, [tuple(f) for f in F]); me.update()
+    so = bpy.data.objects.new("_tela", me); sc.collection.objects.link(so); oggetti.append(so)
+    if fermi:
+        vg = so.vertex_groups.new(name="fermi"); vg.add([i * nth + j for (i, j) in fermi], 1.0, "REPLACE")
+        so.shape_key_add(name="base"); k = so.shape_key_add(name="arrivo")
+        for (i, j), q in fermi.items():
+            if q is not None: k.data[i * nth + j].co = tuple(map(float, q))
+        k.value = 0; k.keyframe_insert("value", frame=1); k.value = 1; k.keyframe_insert("value", frame=max(2, cresce))
+    cl = so.modifiers.new("stoffa", "CLOTH"); s = cl.settings
+    cella = float(np.median(np.linalg.norm(np.diff(P0, axis=0), axis=-1)))
+    s.quality = qualita; s.mass = M["massa"] * (cella / 0.02) ** 2; s.tension_stiffness = M["tensione"]; s.compression_stiffness = M["tensione"]
+    s.shear_stiffness = M["taglio"]; s.bending_stiffness = M["flessione"]; s.air_damping = M["aria"]
+    s.tension_damping = M.get("smorza", 8); s.compression_damping = M.get("smorza", 8); s.shear_damping = M.get("smorza", 8)
+    if fermi: s.vertex_group_mass = "fermi"; s.pin_stiffness = 5
+    if cuciture: s.use_sewing_springs = True; s.sewing_force_max = 120.0
+    cs = cl.collision_settings; cs.distance_min = distanza; cs.collision_quality = 5; cs.friction = 5
+    cl.point_cache.frame_start = 1; cl.point_cache.frame_end = fotogrammi
+    for f in range(1, fotogrammi + 1): sc.frame_set(f)
+    dg = sc.view_layers[0].depsgraph; ev = so.evaluated_get(dg); me = ev.to_mesh()
+    P = np.array([v.co[:] for v in me.vertices], float); ev.to_mesh_clear()
+    for o in oggetti:
+        m = o.data; bpy.data.objects.remove(o, do_unlink=True)
+        if m.users == 0: bpy.data.meshes.remove(m)
+    bpy.data.scenes.remove(sc)
+    return P.reshape(nr, nth, 3)

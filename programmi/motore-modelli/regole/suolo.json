@@ -1,0 +1,374 @@
+{
+ "formato": "regole/1",
+ "pezzo": "suolo",
+ "stato": "generatore codice/suolo.py (25/12): pezzo di suolo con strada, aia, piazza o sentiero; scheda delle variabili ricerca-reale/schede-variabili/suolo.json",
+ "nota": "Un pezzo di suolo da 10-12 × 7-8 m attraversato da una strada (o occupato da un'aia, o da un sentiero nel prato). La strada corre lungo x. Danni e segni dal reale: solchi doppi dei carri con la cresta d'erba in mezzo, buche dove mancano i ciottoli piene d'acqua, pozzanghere nei solchi con l'anello bagnato attorno, fango con impronte di zoccoli e di piedi.",
+ "pezzo_m": {
+  "lungo": [
+   10.0,
+   12.0
+  ],
+  "largo": [
+   7.0,
+   8.0
+  ],
+  "fonte": "misura d'uso: un tratto di strada con i due bordi"
+ },
+ "griglia_m": 0.03,
+ "immagine_per_cella": 4,
+ "larghezza_m": {
+  "sentiero": [
+   0.8,
+   1.6
+  ],
+  "strada": [
+   3.0,
+   4.8
+  ],
+  "strada_incassata": [
+   4.0,
+   5.5
+  ],
+  "aia": [
+   5.0,
+   6.5
+  ],
+  "fonte": "misurato (sentieri 1-2,5 m, strade 3,5-7 m, La Grava, Bedfordshire; strada di Thuxton 2 m); aia: canonico 5-8 m"
+ },
+ "solchi": {
+  "carreggiata_m": [
+   1.1,
+   1.45
+  ],
+  "largo_m": [
+   0.12,
+   0.22
+  ],
+  "profondo_m": {
+   "secco": [
+    0.03,
+    0.08
+   ],
+   "bagnato": [
+    0.08,
+    0.18
+   ]
+  },
+  "tracce": [
+   1,
+   3
+  ],
+  "cresta_erbosa": 0.6,
+  "fonte": "carreggiata dei carri medievali 1,1-1,45 m (canonico, solchi negli scavi); profondità 0-0,25 m dalla scheda; più tracce vicine perché i carri non passano mai nello stesso punto (foto di strade bianche e carrarecce)"
+ },
+ "sezione": {
+  "schiena_m": [
+   0.06,
+   0.14
+  ],
+  "cunetta_m": [
+   0.06,
+   0.15
+  ],
+  "conca_m": [
+   0.05,
+   0.1
+  ],
+  "fonte": "stima"
+ },
+ "ciottolo_m": {
+  "lungo": [
+   0.09,
+   0.2
+  ],
+  "emerge": [
+   0.008,
+   0.022
+  ],
+  "fuga": [
+   0.012,
+   0.03
+  ],
+  "fonte": "misurato (ciottoli fino a 0,15 m, sassi erratici 0,25 m, La Grava); fuga e sporgenza: foto di selciati di fiume"
+ },
+ "lastra_m": {
+  "lungo": [
+   0.35,
+   0.8
+  ],
+  "spessore": [
+   0.06,
+   0.12
+  ],
+  "fuga": [
+   0.01,
+   0.03
+  ],
+  "fonte": "misurato in parte (lastre di arenaria fino a 0,50 m, La Grava)"
+ },
+ "mattone_m": {
+  "lungo": 0.26,
+  "largo": 0.125,
+  "alto": 0.06,
+  "fuga": 0.01,
+  "fonte": "canonico (mattoni medievali 25-30 × 12-14 × 5-7 cm)"
+ },
+ "tavolato": {
+  "tronco_d_m": [
+   0.18,
+   0.28
+  ],
+  "passo_m": [
+   0.2,
+   0.28
+  ],
+  "longaroni": 3,
+  "fonte": "canonico: strade di legno di Novgorod (mezzi tronchi di traverso su tre longaroni)"
+ },
+ "buche_ciottoli": {
+  "quante": [
+   1,
+   4
+  ],
+  "r_m": [
+   0.2,
+   0.55
+  ],
+  "fonte": "caso reale: selciati vecchi dove i ciottoli saltano e la buca si riempie d'acqua e terra (foto di strade acciottolate di campagna)"
+ },
+ "pozzanghere": {
+  "quante": [
+   3,
+   9
+  ],
+  "profonde_m": [
+   0.025,
+   0.06
+  ],
+  "anello_bagnato_m": 0.12,
+  "fonte": "caso reale: l'acqua sta nei solchi e nelle conche, attorno un anello scuro di terra bagnata più liscia"
+ },
+ "fango": {
+  "lucido": 0.25,
+  "impronte_m2": 2.5,
+  "fonte": "canonico/foto di aie e stalle"
+ },
+ "erba": {
+  "passo_m": 0.11,
+  "largo_m": 0.22,
+  "alta_m": [
+   0.08,
+   0.2
+  ],
+  "fra_pietre_m": [
+   0.03,
+   0.07
+  ],
+  "fonte": "come il prato delle recinzioni (regole/recinzione.json prato)"
+ },
+ "terrazzo": {
+  "salto_m": [
+   0.6,
+   1.3
+  ],
+  "scarpa": 0.15,
+  "fonte": "canonico: muri di sostegno a secco dei terrazzamenti 0,5-1,5 m, con scarpa"
+ },
+ "siepe": {
+  "alta_m": [
+   1.0,
+   1.8
+  ],
+  "larga_m": [
+   0.7,
+   1.1
+  ],
+  "carte_m2": 24,
+  "carta_m": [
+   0.28,
+   0.42
+  ],
+  "fonte": "come regole/recinzione.json siepe (biancospino tagliato)"
+ },
+ "tinte": {
+  "terra": {
+   "base": [
+    0.47,
+    0.4,
+    0.3
+   ],
+   "scuro": [
+    0.32,
+    0.26,
+    0.19
+   ],
+   "chiaro": [
+    0.6,
+    0.53,
+    0.42
+   ]
+  },
+  "terra_aia": {
+   "base": [
+    0.62,
+    0.55,
+    0.44
+   ],
+   "scuro": [
+    0.48,
+    0.42,
+    0.33
+   ],
+   "chiaro": [
+    0.72,
+    0.66,
+    0.55
+   ]
+  },
+  "fango": [
+   0.24,
+   0.19,
+   0.13
+  ],
+  "acqua": [
+   0.33,
+   0.27,
+   0.19
+  ],
+  "ghiaia": {
+   "base": [
+    0.5,
+    0.47,
+    0.42
+   ],
+   "scuro": [
+    0.34,
+    0.32,
+    0.29
+   ],
+   "chiaro": [
+    0.66,
+    0.63,
+    0.57
+   ]
+  },
+  "pietra": {
+   "base": [
+    0.56,
+    0.54,
+    0.5
+   ],
+   "scuro": [
+    0.38,
+    0.36,
+    0.33
+   ],
+   "chiaro": [
+    0.7,
+    0.68,
+    0.63
+   ]
+  },
+  "pietra_scura": {
+   "base": [
+    0.36,
+    0.35,
+    0.34
+   ],
+   "scuro": [
+    0.24,
+    0.23,
+    0.22
+   ],
+   "chiaro": [
+    0.48,
+    0.47,
+    0.45
+   ]
+  },
+  "mattone": {
+   "base": [
+    0.6,
+    0.33,
+    0.22
+   ],
+   "scuro": [
+    0.45,
+    0.24,
+    0.16
+   ],
+   "chiaro": [
+    0.7,
+    0.45,
+    0.32
+   ]
+  },
+  "erba": [
+   0.36,
+   0.45,
+   0.2
+  ],
+  "erba_ciuffo": [
+   0.42,
+   0.5,
+   0.22
+  ],
+  "paglia": [
+   0.78,
+   0.68,
+   0.42
+  ],
+  "letame": [
+   0.36,
+   0.28,
+   0.18
+  ],
+  "foglie": [
+   [
+    0.62,
+    0.38,
+    0.12
+   ],
+   [
+    0.72,
+    0.52,
+    0.18
+   ],
+   [
+    0.45,
+    0.25,
+    0.1
+   ],
+   [
+    0.55,
+    0.45,
+    0.2
+   ]
+  ],
+  "neve": [
+   0.88,
+   0.9,
+   0.93
+  ],
+  "fonte": "stima da foto (colori sRGB); acqua = fondo fangoso visto attraverso l'acqua bassa, il cielo lo dà il riflesso"
+ },
+ "variabili": {
+  "scheda": "suolo",
+  "tutte": true,
+  "file": "schede-variabili/suolo.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "disposizione": "forma_base.disposizione",
+   "sezione": "forma_base.sezione",
+   "dettagli": "struttura.dettagli",
+   "dislivello": "struttura.dislivello",
+   "sopra": "sopra_addosso.sopra",
+   "ai_bordi": "attorno.ai_bordi",
+   "materia": "materiali_finitura_decoro.materiale",
+   "colore_dei_ciottoli": "materiali_finitura_decoro.colore_dei_ciottoli"
+  }
+ },
+ "set": {
+  "a_se": true
+ }
+}
