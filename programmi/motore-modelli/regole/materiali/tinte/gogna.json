@@ -1,0 +1,11 @@
+{
+ "colori": {
+  "tuorlo": [0.86, 0.6, 0.12],
+  "albume_secco": [0.84, 0.82, 0.7],
+  "cavolo_marcio": [0.42, 0.4, 0.2],
+  "lichene_verde": [0.5, 0.57, 0.3],
+  "legno_lucidato_mani": [0.58, 0.5, 0.4],
+  "piombo_ossidato": [0.62, 0.63, 0.62]
+ },
+ "fonte": "tuorlo, albume, cavolo marcio da campioni fotografici d'uso; lichene verde dall'asse dei ceppi di Aldbury (scansione CC BY, riferimenti-reali/gogna); legno lucidato dalle mani e piombo ossidato delle staffe murate (canonico)"
+}

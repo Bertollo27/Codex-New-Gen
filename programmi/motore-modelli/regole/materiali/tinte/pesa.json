@@ -1,0 +1,50 @@
+{
+ "colori": {
+  "bronzo_scurito": [
+   0.36,
+   0.29,
+   0.14
+  ],
+  "bronzo_toccato": [
+   0.8,
+   0.64,
+   0.33
+  ],
+  "rame_scurito": [
+   0.4,
+   0.21,
+   0.11
+  ],
+  "bollo_inciso": [
+   0.2,
+   0.15,
+   0.1
+  ],
+  "lana_sudicia": [
+   0.74,
+   0.69,
+   0.58
+  ],
+  "tela_balla": [
+   0.62,
+   0.55,
+   0.42
+  ],
+  "corda_canapa": [
+   0.6,
+   0.51,
+   0.36
+  ],
+  "coppo_pesa": [
+   0.66,
+   0.36,
+   0.24
+  ],
+  "coppo_pesa_scuro": [
+   0.46,
+   0.24,
+   0.16
+  ]
+ },
+ "fonte": "bronzo scurito e toccato dalla serie di pesi a bicchiere di Norimberga (scansione CC0, riferimenti-reali/pesa); rame scurito dei piatti, bollo, lana sudicia, tela della balla e corda di canapa da campioni fotografici d'uso (canonico); coppi della loggia da campioni fotografici di coppi vecchi (canonico)"
+}

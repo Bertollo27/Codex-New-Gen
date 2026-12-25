@@ -28,7 +28,8 @@ APO = R.scheda("a_portata") or "niente"; BOC = R.scheda("bocca_forno") or "apert
 VIC = R.scheda("accanto_forno") or "niente"; SUP = R.scheda("superficie_forno") or "argilla_crepata"
 _var = R.registro.get("variabili", {})
 def non_si_applica(g, perche):
-    if g in _var: _var[g]["stato"] = f"non si applica: {perche}"
+    # il valore scelto resta in «scelto»: la prova di copertura non lo conta fra quelli costruiti
+    if g in _var: _var[g].update(scelto=_var[g].get("valore"), valore="non_si_applica", stato=f"non si applica: {perche}")
 RR = R.caso("forno_comune")
 LUS = float(getattr(R, "lusso", None) if getattr(R, "lusso", None) is not None else 0.25)
 

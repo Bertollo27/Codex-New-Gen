@@ -1,0 +1,77 @@
+{"formato": "scheda-variabili/1", "entita": "gogna", "nodo": "E2232 (edifici speciali) · strumenti della giustizia di piazza",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Creare piazza e mercato del villaggio», 25/12): canonico, da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio con mercato, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, in uso, estate",
+ "fonti_generali": [
+  "berlina inglese e francese (pillory, pilori): tavola a due metà con i fori per collo e polsi su un palo, spesso su un palco, a volte girevole o con un tettuccio",
+  "ceppi per i piedi (stocks): due assi coi fori per le caviglie e una panca dietro, nelle piazze dei villaggi inglesi fino all'Ottocento; spesso accanto alla berlina o al palo della frusta",
+  "gogna italiana: collare di ferro a catena fissato a una colonna o al muro del palazzo (colonna infame, pietra del bando)",
+  "palo della frusta con le maniglie di ferro (whipping post), spesso unito ai ceppi",
+  "esemplari conservati (Aldbury, Beaumaris, Ruthin, Stocks di Painswick): legno di quercia grigio e spaccato, ferri arrugginiti, fori consumati"],
+ "pezzo_motore": "gogna",
+ "principali": ["forma_base.tipo", "struttura.palco", "struttura.posti", "sopra_addosso.addosso"],
+ "dove_puo_stare": {"ammessi": ["all_aperto", "mercato", "piazza", "sagrato", "davanti_al_palazzo"], "esclusi": ["dentro casa", "campagna"],
+   "per_tipo": {"collare_alla_colonna": {"ammessi": ["piazza", "davanti_al_palazzo", "mercato"]}}},
+ "coerenza": [
+  {"id": "ferri_uguali", "parti": ["cardini", "chiusura", "collare"], "regola": "stesso stato del ferro (ruggine) salvo V-RIP", "fonte": "canonico"},
+  {"id": "fori_e_posti", "parti": ["tavola", "posti"], "regola": "la berlina ha un foro grande (collo) e due piccoli (polsi) per ogni posto; i ceppi due fori (caviglie) per ogni posto", "fonte": "canonico"},
+  {"id": "palco_e_scala", "parti": ["palco", "scaletta"], "regola": "se A allora B: palco alto → scaletta o gradini", "fonte": "canonico"}],
+ "sezioni": {
+  "forma_base": [
+   {"id": "tipo", "principale": true, "valori": [
+    {"id": "berlina_a_palo", "frequenza": 0.3, "fonte": "canonico", "nota": "palo con la tavola a due metà incernierata: il condannato in piedi con testa e mani nei fori"},
+    {"id": "ceppi_per_i_piedi", "frequenza": 0.3, "fonte": "canonico", "nota": "due assi orizzontali coi fori per le caviglie fra due ritti bassi, la panca dietro: si sta seduti"},
+    {"id": "ceppi_e_palo_della_frusta", "frequenza": 0.15, "fonte": "canonico", "nota": "i ceppi con uno dei ritti alto come palo della frusta, con le maniglie di ferro per i polsi"},
+    {"id": "collare_alla_colonna", "frequenza": 0.15, "fonte": "canonico", "nota": "colonna o pilastro di pietra con il collare di ferro alla catena (gogna)", "sposta": {"V-LUS": {"misero": 0.3, "re": 1.8}}, "stimati": {"V-LUS": ["re"]}},
+    {"id": "berlina_girevole_coperta", "frequenza": 0.1, "fonte": "canonico", "nota": "berlina che gira su un perno sopra un palco alto, con un tettuccio, delle città di mercato", "sposta": {"V-LUS": {"misero": 0.1, "borghese": 1.8, "re": 2.0}}, "stimati": {"V-LUS": ["re"]}}]}],
+  "misure": [
+   {"id": "altezza_collo_berlina", "campo": [1.35, 1.6], "moda": 1.48, "unita": "m", "fonte": "canonico", "nota": "dal piano dove si sta in piedi al centro del foro del collo"},
+   {"id": "larghezza_tavola_berlina", "campo": [0.7, 2.2], "moda": 1.0, "unita": "m", "fonte": "canonico"},
+   {"id": "foro_collo", "campo": [0.11, 0.15], "moda": 0.13, "unita": "m", "fonte": "canonico"},
+   {"id": "foro_polso", "campo": [0.06, 0.085], "moda": 0.07, "unita": "m", "fonte": "canonico"},
+   {"id": "altezza_ceppi", "campo": [0.3, 0.5], "moda": 0.4, "unita": "m", "fonte": "canonico", "nota": "centro dei fori delle caviglie da terra"},
+   {"id": "foro_caviglia", "campo": [0.075, 0.1], "moda": 0.085, "unita": "m", "fonte": "canonico"},
+   {"id": "lato_palo", "campo": [0.16, 0.28], "moda": 0.22, "unita": "m", "fonte": "canonico"},
+   {"id": "altezza_palco", "campo": [0.0, 2.2], "moda": 0.5, "unita": "m", "fonte": "canonico"},
+   {"id": "altezza_collare", "campo": [1.4, 1.75], "moda": 1.55, "unita": "m", "fonte": "canonico"}],
+  "struttura": [
+   {"id": "palco", "principale": true, "valori": [
+    {"id": "a_terra", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "pedana_bassa", "frequenza": 0.3, "fonte": "canonico", "nota": "pedana di assi o gradino di pietra, 0,3-0,6 m"},
+    {"id": "palco_alto_con_scala", "frequenza": 0.25, "fonte": "canonico", "nota": "palco di travi alto 1,5-2 m con la scaletta, perché tutto il mercato veda", "sposta": {"V-LUS": {"misero": 0.3, "borghese": 1.4, "re": 1.6}}, "stimati": {"V-LUS": ["re"]}}]},
+   {"id": "posti", "principale": true, "valori": [
+    {"id": "uno", "frequenza": 0.4, "fonte": "canonico"},
+    {"id": "due", "frequenza": 0.4, "fonte": "canonico"},
+    {"id": "tre", "frequenza": 0.2, "fonte": "canonico"}]},
+   {"id": "chiusura", "principale": false, "valori": [
+    {"id": "lucchetto_e_staffa", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "perno_a_chiavetta", "frequenza": 0.3, "fonte": "canonico", "nota": "un perno di ferro passante fermato da una chiavetta a catenella"},
+    {"id": "chiavistello", "frequenza": 0.25, "fonte": "canonico"}]},
+   {"id": "tettuccio", "principale": false, "valori": [
+    {"id": "nessuno", "frequenza": 0.75, "fonte": "canonico"},
+    {"id": "a_capanna_sul_palo", "frequenza": 0.25, "fonte": "canonico", "nota": "due tavole a spiovente in cima al palo, per la pioggia"}]}],
+  "sopra_addosso": [
+   {"id": "addosso", "principale": true, "valori": [
+    {"id": "niente", "frequenza": 0.35, "fonte": "canonico"},
+    {"id": "ortaggi_marci_lanciati", "frequenza": 0.3, "fonte": "canonico", "nota": "cavoli, rape, uova rotte e fango ai piedi e sulla tavola: il pubblico tirava di tutto"},
+    {"id": "cartello_del_reato", "frequenza": 0.2, "fonte": "canonico", "nota": "un cartello o una tavoletta appesa al palo con la colpa scritta"},
+    {"id": "catene_e_ferri_appesi", "frequenza": 0.15, "fonte": "canonico", "nota": "catene, ceppi da mano e il collare a riposo appesi a un chiodo del palo"}]}],
+  "attorno": [
+   {"id": "posto", "principale": false, "valori": [
+    {"id": "piazza_del_mercato", "frequenza": 0.5, "fonte": "canonico"},
+    {"id": "contro_il_muro_del_palazzo", "frequenza": 0.3, "fonte": "canonico"},
+    {"id": "sagrato", "frequenza": 0.2, "fonte": "canonico"}]},
+   {"id": "vicino", "principale": false, "valori": [
+    {"id": "niente", "frequenza": 0.5, "fonte": "canonico"},
+    {"id": "secchio_e_fango", "frequenza": 0.25, "fonte": "canonico"},
+    {"id": "panca_della_guardia", "frequenza": 0.25, "fonte": "canonico"}]}],
+  "materiali_finitura_decoro": [
+   {"id": "materia", "principale": false, "valori": [
+    {"id": "quercia", "frequenza": 0.7, "fonte": "canonico"},
+    {"id": "castagno", "frequenza": 0.2, "fonte": "canonico"},
+    {"id": "olmo", "frequenza": 0.1, "fonte": "canonico"}]},
+   {"id": "stato", "principale": false, "valori": [
+    {"id": "nuova_di_carpentiere", "frequenza": 0.2, "fonte": "canonico"},
+    {"id": "in_uso_da_anni", "frequenza": 0.55, "fonte": "canonico", "nota": "legno grigio, fori lucidati, ferri arrugginiti"},
+    {"id": "abbandonata", "frequenza": 0.25, "fonte": "canonico", "nota": "spaccature larghe, licheni, un'asse o un ferro mancante, erba al piede"}]}]}
+}
