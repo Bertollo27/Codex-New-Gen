@@ -1,0 +1,77 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "telaio",
+ "nota": "tinte sRGB del telaio e dei filati (lane di pecora naturali, lino crudo e imbiancato, tinture medievali: guado, robbia, reseda, mallo di noce)",
+ "colori": {
+  "telaio_lana_bianca": [
+   0.86,
+   0.82,
+   0.72
+  ],
+  "telaio_lana_grigia": [
+   0.6,
+   0.58,
+   0.54
+  ],
+  "telaio_lana_bruna": [
+   0.38,
+   0.29,
+   0.22
+  ],
+  "telaio_lino_crudo": [
+   0.76,
+   0.7,
+   0.56
+  ],
+  "telaio_lino_imbiancato": [
+   0.88,
+   0.86,
+   0.8
+  ],
+  "telaio_lino_pennecchio": [
+   0.8,
+   0.72,
+   0.52
+  ],
+  "telaio_guado": [
+   0.28,
+   0.38,
+   0.55
+  ],
+  "telaio_robbia": [
+   0.62,
+   0.2,
+   0.13
+  ],
+  "telaio_reseda": [
+   0.8,
+   0.7,
+   0.28
+  ],
+  "telaio_noce": [
+   0.42,
+   0.3,
+   0.2
+  ],
+  "telaio_spago": [
+   0.62,
+   0.55,
+   0.4
+  ],
+  "telaio_canna": [
+   0.72,
+   0.62,
+   0.4
+  ],
+  "telaio_vimini": [
+   0.62,
+   0.5,
+   0.32
+  ],
+  "telaio_coccio": [
+   0.62,
+   0.42,
+   0.3
+  ]
+ }
+}

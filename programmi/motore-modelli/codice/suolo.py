@@ -303,7 +303,16 @@ if __name__ == "__main__":
         SUP = gb[None, None] * (1 + 0.38 * g2[..., None] + 0.05 * n_mid[..., None]) + (gc - gb)[None, None] * (0.5 * smooth(0.3, 1.0, g2))[..., None]
         brec = materia == "pietra_locale"                              # breccia: più spigolosa e grigia; di fiume: tonda e calda
         if not brec: SUP = SUP * np.array([1.04, 1.0, 0.93])[None, None]
-        SUP = SUP * (0.55 + 0.45 * g1[..., None]) + TERRA * 0.45 * (1 - g1[..., None])
+        GH = REG["ghiaia"]
+        scuri = np.random.default_rng(SEME + 11).random(npb)[ii_[:, 0]] < GH["sassi_scuri"]      # sassi di altra pietra, scuri e bagnati
+        ds_ = np.zeros(shi); ds_[dent] = scuri; SUP = SUP * (1 - (1 - GH["scuro_su"]) * ds_[..., None])
+        SUP = SUP * (GH["fuga_min"] + (1 - GH["fuga_min"]) * g1[..., None]) + TERRA * GH["fuga_terra"] * (1 - g1[..., None])
+        # da lontano la ghiaia vera non è un grigio uniforme: le carreggiate sono compatte, scure di terra fine e umidità,
+        # la ghiaia sciolta chiara resta sulla schiena e ai margini; chiazze grandi dove affiora la terra (foto di strade bianche)
+        fini = smooth(-0.3, 0.9, n_big + 0.5 * n_mid) * GH["chiazze_terra"]
+        for off_, car_, wd_ in SOLCHI:
+            for sg_ in (-1, 1): fini = np.maximum(fini, smooth(wd_ * 1.4, wd_ * 0.4, np.abs(T - off_ - sg_ * car_ / 2)) * GH["carreggiata_terra"])
+        SUP = SUP * (1 - fini[..., None]) + TERRA * GH["terra_scura"] * fini[..., None]
     elif tipo == "tavolato_su_fango" or "fango" in sopra: SUP = TERRA * 0.55 + lin(TI["fango"])[None, None] * 0.45
     else: SUP = TERRA
     # quanto la superficie è consumata: carreggiate nude, bordi verdi, cresta d'erba fra i solchi
@@ -323,7 +332,7 @@ if __name__ == "__main__":
     rip_ = ripido * (1 - DENTRO * (PIETRE or tipo == "tavolato_su_fango"))
     COL = COL * (1 - 0.9 * rip_[..., None]) + TERRA * (0.9 * rip_ * (1 + 0.15 * n_mid))[..., None]
     RUV = np.full(shi, 0.92) - 0.05 * DENTRO * (tipo == "aia_battuta_o_lastricata")
-    if "polvere" in sopra: COL = COL * (1 - (0.18 if tipo == "ghiaia_o_breccia" else 0.35) * DENTRO[..., None]) + lin([0.72, 0.66, 0.55])[None, None] * ((0.18 if tipo == "ghiaia_o_breccia" else 0.35) * DENTRO)[..., None]; RUV = RUV + 0.05 * DENTRO
+    if "polvere" in sopra: COL = COL * (1 - (0.08 if tipo == "ghiaia_o_breccia" else 0.35) * DENTRO[..., None]) + lin([0.72, 0.66, 0.55])[None, None] * ((0.08 if tipo == "ghiaia_o_breccia" else 0.35) * DENTRO)[..., None]; RUV = RUV + 0.05 * DENTRO
     if "fango" in sopra or tipo == "tavolato_su_fango":                # fango: scuro, lucido dove è più bagnato, con grumi
         fz = DENTRO * smooth(-0.5, 0.8, n_mid + 0.4 * n_fine - 4 * (Z - Zs_)) if tipo != "tavolato_su_fango" else smooth(0.0, 1.0, np.ones(shi))
         COL = COL * (1 - 0.75 * fz[..., None]) + lin(TI["fango"])[None, None] * (1 + 0.15 * n_fine[..., None]) * (0.75 * fz)[..., None]

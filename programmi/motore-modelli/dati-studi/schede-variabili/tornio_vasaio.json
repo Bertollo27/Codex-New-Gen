@@ -1,0 +1,434 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "tornio_vasaio",
+ "nodo": "E221 (impianto) · tornio del vasaio con la sua bottega",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread degli impianti dei mestieri, 25/12): canonico e stime da trattati e miniature; la fornace è un'altra scheda (fornace_vasaio)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, abitato",
+ "fonti_generali": [
+  "C. Piccolpasso, Li tre libri dell'arte del vasaio (1557): ruota a calcio col volano in basso e la testa in alto sullo stesso albero, il vasaio seduto su un'asse inclinata che spinge il volano col piede; mensole coi vasi crudi ad asciugare, banco per battere l'argilla (canonico)",
+  "Hausbuch della fondazione Mendel di Norimberga (dal 1425, «Hafner»): vasaio seduto alla ruota a calcio, vasi crudi in fila sulle assi (canonico)",
+  "tornio a bastone dell'Europa del nord (scavi e tradizioni della Renania e delle Fiandre): grande ruota bassa girata con un bastone infilato in un incavo, il vasaio accovacciato (canonico)",
+  "ceramica medievale di villaggio: olle, brocche, catini e scodelle; crudo grigio-bruno da bagnato, chiaro e opaco da secco; cotto rosso-arancio con fiammate scure; vetrina al piombo verde o gialla solo dentro o a gocce (canonico)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/tornio.py",
+ "principali": [
+  "forma_base.tipo",
+  "sopra_addosso.sul_tornio",
+  "attorno.attorno"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "bottega del vasaio",
+   "tettoia del vasaio vicino alla fornace"
+  ],
+  "esclusi": [
+   "casa d'abitazione",
+   "piazza"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "acqua_e_fango",
+   "parti": [
+    "sul_tornio",
+    "segni"
+   ],
+   "regola": "dove si tornisce c'è la bacinella d'acqua e l'argilla schizzata attorno alla testa",
+   "fonte": "canonico"
+  },
+  {
+   "id": "crudo_e_cotto",
+   "parti": [
+    "attorno"
+   ],
+   "regola": "i vasi crudi stanno sulle assi o sulle mensole lontani dal fuoco; i cotti in ceste o accatastati",
+   "fonte": "canonico"
+  },
+  {
+   "id": "argilla_unica",
+   "parti": [
+    "argilla",
+    "vasi"
+   ],
+   "regola": "l'argilla del mucchio, del tornio e dei vasi crudi è la stessa; il cotto ne prende il colore di cottura",
+   "fonte": "canonico"
+  },
+  {
+   "id": "seduta_e_tipo",
+   "parti": [
+    "tipo",
+    "sedile"
+   ],
+   "regola": "la ruota a calcio vuole l'asse o lo sgabello all'altezza giusta; il tornio a bastone si usa accovacciati (niente sedile alto)",
+   "fonte": "canonico"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ruota_a_calcio",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "volano in basso spinto col piede, testa in alto"
+     },
+     {
+      "id": "ruota_a_bastone",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      },
+      "nota": "grande ruota bassa girata col bastone"
+     },
+     {
+      "id": "tornietta_a_mano",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      },
+      "nota": "disco lento su perno, girato con la mano libera"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_volano",
+    "campo": [
+     0.55,
+     1.1
+    ],
+    "unita": "m",
+    "fonte": "canonico",
+    "per_forma": {
+     "ruota_a_calcio": [
+      0.6,
+      0.95
+     ],
+     "ruota_a_bastone": [
+      0.8,
+      1.1
+     ],
+     "tornietta_a_mano": [
+      0.3,
+      0.45
+     ]
+    }
+   },
+   {
+    "id": "diametro_testa",
+    "campo": [
+     0.2,
+     0.36
+    ],
+    "moda": 0.28,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "altezza_testa",
+    "campo": [
+     0.2,
+     0.8
+    ],
+    "unita": "m",
+    "fonte": "canonico",
+    "per_forma": {
+     "ruota_a_calcio": [
+      0.58,
+      0.8
+     ],
+     "ruota_a_bastone": [
+      0.2,
+      0.35
+     ],
+     "tornietta_a_mano": [
+      0.45,
+      0.7
+     ]
+    }
+   }
+  ],
+  "struttura": [
+   {
+    "id": "telaio",
+    "valori": [
+     {
+      "id": "cassa_di_tavole",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "il volano gira dentro un recinto di tavole che ferma gli schizzi"
+     },
+     {
+      "id": "quattro_pali_e_traverse",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "incassato_nella_buca",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "volano in una buca nel pavimento"
+     }
+    ]
+   },
+   {
+    "id": "volano",
+    "valori": [
+     {
+      "id": "ruota_piena_di_tavole",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ruota_a_raggi_e_cerchio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "disco_di_pietra",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "sedile",
+    "valori": [
+     {
+      "id": "asse_inclinata",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sgabello",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_terra_accovacciato",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sul_tornio",
+    "principale": true,
+    "valori": [
+     {
+      "id": "vaso_a_meta",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pane_d_argilla_centrato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vaso_appena_finito",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "testa_pulita",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "forma_in_lavoro",
+    "valori": [
+     {
+      "id": "olla",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "brocca",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "catino",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scodella",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "schizzi_d_argilla_attorno",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango_e_trucioli_a_terra",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tavole_incrostate",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "impronte_di_mani",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "mensole_coi_vasi_crudi",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "asse_di_vasi_ad_asciugare",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "un'asse lunga su due sgabelli coi vasi in fila"
+     },
+     {
+      "id": "mucchio_d_argilla_bagnata",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "banco_per_battere_l_argilla",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vasi_cotti_accatastati",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bacinella_e_attrezzi",
+      "frequenza": 0.8,
+      "fonte": "canonico",
+      "nota": "stecche, filo per staccare, spugna, punteruolo"
+     },
+     {
+      "id": "cocci_di_scarto",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vetrina",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vetrina_verde",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      }
+     },
+     {
+      "id": "vetrina_gialla",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "argilla",
+    "principale": true,
+    "valori": [
+     {
+      "id": "rossa",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gialla_chiara",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "grigia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "formato": "regole/1",
+ "pezzo": "forgia",
+ "nota": "Forgia del fabbro col mantice (impianti dei mestieri, 25/12). Struttura minima in codice/forgia.py (parti comuni in codice/mestieri_comune.py); variabili, misure e coerenze dalla scheda ricerca-reale/schede-variabili/forgia.json; tinte in materiali/tinte/forgia.json.",
+ "misure": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "variabili": {
+  "scheda": "forgia",
+  "tutte": true,
+  "file": "schede-variabili/forgia.json",
+  "gruppi": {
+   "focolare": "forma_base.focolare",
+   "posizione": "forma_base.posizione",
+   "mantice": "struttura.mantice",
+   "azionamento": "struttura.azionamento",
+   "cappa": "struttura.cappa",
+   "parti": "struttura.parti",
+   "fuoco": "sopra_addosso.fuoco",
+   "addosso": "sopra_addosso.addosso",
+   "segni": "sopra_addosso.segni",
+   "tinozza": "attorno.tinozza",
+   "carbone": "attorno.carbone",
+   "materia": "materiali_finitura_decoro.materia",
+   "legno_del_mantice": "materiali_finitura_decoro.legno_del_mantice",
+   "decoro": "materiali_finitura_decoro.decoro"
+  },
+  "non_costruibili": {
+   "azionamento": [
+    "ruota_idraulica"
+   ]
+  },
+  "nota": "ogni forgia scrive in regole.variabili valore e stato; l'etichetta viene da righe_pezzo; l'incudine è del thread degli attrezzi (aggancio.incudine)"
+ }
+}

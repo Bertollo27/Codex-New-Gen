@@ -1,0 +1,52 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "tornio",
+ "nota": "tinte sRGB del tornio del vasaio: argille crude (secche) e cotte, vetrine al piombo, tela (thread degli impianti, 25/12; canonico da ceramiche medievali di villaggio)",
+ "colori": {
+  "tornio_crudo_rossa": [
+   0.62,
+   0.5,
+   0.42
+  ],
+  "tornio_cotto_rossa": [
+   0.72,
+   0.4,
+   0.27
+  ],
+  "tornio_crudo_gialla_chiara": [
+   0.78,
+   0.72,
+   0.6
+  ],
+  "tornio_cotto_gialla_chiara": [
+   0.86,
+   0.7,
+   0.52
+  ],
+  "tornio_crudo_grigia": [
+   0.56,
+   0.55,
+   0.52
+  ],
+  "tornio_cotto_grigia": [
+   0.42,
+   0.4,
+   0.38
+  ],
+  "tornio_vetrina_verde": [
+   0.42,
+   0.5,
+   0.18
+  ],
+  "tornio_vetrina_gialla": [
+   0.78,
+   0.6,
+   0.2
+  ],
+  "tornio_tela": [
+   0.72,
+   0.66,
+   0.55
+  ]
+ }
+}

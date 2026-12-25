@@ -1,0 +1,617 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "impianto_mulino",
+ "nodo": "E221 (impianto) / O (macchina) · macine e ingranaggi",
+ "data": "2026-12-25",
+ "stato": "seconda compilazione (thread degli impianti dei mestieri, 25/12): allargata dalla prima del thread del metodo; scritto (Mills Archive) e canonico; misure delle macine e degli ingranaggi canoniche da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Mills Archive, «Medieval mills and milling»: mulini ad acqua di solito piccoli con una coppia di macine mossa da ruota verticale; ruote orizzontali rimaste nelle zone remote; mulini a cavalletto (post mill) con quattro vele di tela e una coppia di macine mossa dalla ruota del capo sull'albero delle vele; mulini a cavalli più rari, soprattutto per il malto; macine di Millstone Grit, arenarie conglomerate, granito, lava renana importata e pietre francesi; le macine erano la spesa più cara del mulino (scritto)",
+  "Herefordshire Through Time, mulino di Wellington (VIII sec.): ruota verticale, fossa della ruota su grosse travi di quercia, frammenti di più macine grandi (scritto)",
+  "Hortus deliciarum (XII sec.) e Salterio Luttrell (XIV sec.): ruota a pioli sull'albero che ingrana una lanterna a fuselli sotto le macine; tramoggia sopra la macina; mulino a cavalletto (canonico)",
+  "mulini storici conservati (Weald & Downland, Lurgashall): tino delle macine di doghe o tavole, tramoggia sul cavalletto, cassetta (scarpa) col battente, doccia della farina nel cassone, stanga di regolazione della luce fra le macine (canonico, attrezzatura postmedievale simile)"
+ ],
+ "pezzo_motore": "libreria-regole/codice/macina.py",
+ "principali": [
+  "forma_base.forza",
+  "struttura.trasmissione",
+  "struttura.appoggio_macine",
+  "sopra_addosso.a_terra"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "edificio_del_mulino",
+   "torre_del_mulino",
+   "cassa_del_mulino_a_cavalletto",
+   "stalla_del_mulino_a_cavalli"
+  ],
+  "esclusi": [
+   "casa",
+   "piazza"
+  ],
+  "per_tipo": {
+   "acqua_ruota_verticale": {
+    "ammessi_solo": [
+     "edificio_del_mulino lungo acqua corrente"
+    ]
+   },
+   "acqua_ruota_orizzontale": {
+    "ammessi_solo": [
+     "edificio_del_mulino sopra la gora"
+    ]
+   },
+   "vento_a_cavalletto": {
+    "ammessi_solo": [
+     "cassa_del_mulino_a_cavalletto"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "forza_e_trasmissione",
+   "parti": [
+    "forza",
+    "trasmissione"
+   ],
+   "regola": "ruota orizzontale: albero diretto, niente ingranaggi; ruota verticale e cavalli: ruota a pioli e lanterna; vento: ruota del capo sull'albero inclinato e lanterna sopra le macine",
+   "fonte": "scritto + canonico"
+  },
+  {
+   "id": "macine_in_piano",
+   "parti": [
+    "macina_giacente",
+    "macina_corrente"
+   ],
+   "regola": "la corrente (sopra) gira, la giacente (sotto) è fissa; stesso diametro, la corrente col foro (occhio) e la nottola",
+   "fonte": "canonico"
+  },
+  {
+   "id": "farina_attorno",
+   "parti": [
+    "polvere",
+    "macine"
+   ],
+   "regola": "farina sulle superfici attorno al tino e sul cassone, più fitta sotto la doccia",
+   "fonte": "canonico"
+  },
+  {
+   "id": "albero_dal_muro",
+   "parti": [
+    "albero",
+    "edificio"
+   ],
+   "regola": "l'albero della ruota esce dal muro dal lato dell'acqua (aggancio.albero): la ruota fuori è dell'edificio",
+   "fonte": "accordo col thread degli edifici"
+  },
+  {
+   "id": "due_coppie",
+   "parti": [
+    "macine",
+    "trasmissione"
+   ],
+   "regola": "due coppie: una seconda lanterna sulla stessa ruota a pioli",
+   "fonte": "scritto (Mills Archive: due o tre mulini sotto un tetto)"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forza",
+    "principale": true,
+    "valori": [
+     {
+      "id": "acqua_ruota_verticale",
+      "frequenza": 0.55,
+      "fonte": "scritto"
+     },
+     {
+      "id": "acqua_ruota_orizzontale",
+      "frequenza": 0.12,
+      "fonte": "scritto",
+      "sposta": {
+       "V-REG": {
+        "britannica": 1,
+        "centro_europea": 0.6
+       }
+      }
+     },
+     {
+      "id": "vento_a_cavalletto",
+      "frequenza": 0.23,
+      "fonte": "scritto"
+     },
+     {
+      "id": "animale_a_giro",
+      "frequenza": 0.1,
+      "fonte": "scritto",
+      "nota": "mulino a cavalli: grande ruota orizzontale col timone"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_macina",
+    "campo": [
+     0.9,
+     1.6
+    ],
+    "moda": 1.25,
+    "unita": "m",
+    "fonte": "canonico",
+    "sposta": {
+     "V-LUS": {
+      "misero": 0.85,
+      "re": 1.15
+     }
+    }
+   },
+   {
+    "id": "spessore_macina",
+    "campo": [
+     0.18,
+     0.38
+    ],
+    "moda": 0.28,
+    "unita": "m",
+    "fonte": "canonico",
+    "sposta": {
+     "V-STA": {
+      "nuovo": 1.0,
+      "rudere": 0.6
+     }
+    }
+   },
+   {
+    "id": "altezza_piano_macine",
+    "campo": [
+     0.35,
+     2.1
+    ],
+    "moda": 1.7,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "da terra (o dal pavimento della cassa) alla base della giacente: sotto ci stanno gli ingranaggi",
+    "per_forma": {
+     "acqua_ruota_verticale": [
+      1.55,
+      2.05
+     ],
+     "acqua_ruota_orizzontale": [
+      0.9,
+      1.3
+     ],
+     "vento_a_cavalletto": [
+      0.35,
+      0.6
+     ],
+     "animale_a_giro": [
+      0.9,
+      1.25
+     ]
+    }
+   },
+   {
+    "id": "diametro_ruota_a_pioli",
+    "campo": [
+     1.6,
+     3.0
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "canonico",
+    "nota": "ruota a pioli (acqua), ruota del capo (vento), grande ruota orizzontale (cavalli)",
+    "per_forma": {
+     "acqua_ruota_verticale": [
+      1.6,
+      2.3
+     ],
+     "vento_a_cavalletto": [
+      1.6,
+      2.2
+     ],
+     "animale_a_giro": [
+      2.4,
+      3.0
+     ]
+    }
+   },
+   {
+    "id": "pioli",
+    "campo": [
+     36,
+     72
+    ],
+    "moda": 48,
+    "unita": "n",
+    "fonte": "canonico"
+   },
+   {
+    "id": "fuselli_lanterna",
+    "campo": [
+     6,
+     12
+    ],
+    "moda": 8,
+    "unita": "n",
+    "fonte": "canonico (Hortus deliciarum: lanterna a fuselli)"
+   },
+   {
+    "id": "diametro_albero",
+    "campo": [
+     0.35,
+     0.7
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "raggio_del_giro",
+    "campo": [
+     3.0,
+     4.2
+    ],
+    "moda": 3.5,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "cerchio della bestia attorno all'albero (mulino a cavalli)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "trasmissione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ruota_a_pioli_e_lanterna",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "diretta",
+      "frequenza": 0.2,
+      "fonte": "scritto (ruota orizzontale)"
+     }
+    ]
+   },
+   {
+    "id": "appoggio_macine",
+    "principale": true,
+    "valori": [
+     {
+      "id": "castello_di_travi",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "nota": "incastellatura di travi (hurst) che regge le macine sopra gli ingranaggi"
+     },
+     {
+      "id": "piano_su_travi_e_tavolato",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "macine su un palco, ingranaggi sotto il pavimento"
+     },
+     {
+      "id": "zoccolo_in_muratura",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "macine",
+    "valori": [
+     {
+      "id": "una_coppia",
+      "frequenza": 0.8,
+      "fonte": "scritto"
+     },
+     {
+      "id": "due_coppie",
+      "frequenza": 0.2,
+      "fonte": "scritto",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "pietra",
+    "valori": [
+     {
+      "id": "arenaria_conglomerata",
+      "frequenza": 0.4,
+      "fonte": "scritto (Millstone Grit, arenarie)"
+     },
+     {
+      "id": "lava_renana",
+      "frequenza": 0.25,
+      "fonte": "scritto (lava importata dalla Germania)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.6
+       }
+      }
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.15,
+      "fonte": "scritto"
+     },
+     {
+      "id": "pietra_francese",
+      "frequenza": 0.1,
+      "fonte": "scritto (mola francisca: quarzo cellulare chiaro)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 4
+       }
+      }
+     },
+     {
+      "id": "pietra_locale",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "rabbigliatura",
+    "valori": [
+     {
+      "id": "solchi_a_settori",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "solchi_a_falce",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "consumata_quasi_liscia",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "regolazione",
+    "valori": [
+     {
+      "id": "stanga_e_ponte",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cuneo_sotto_il_ponte",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuna",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "tino",
+    "valori": [
+     {
+      "id": "di_doghe_cerchiato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "di_tavole_a_poligono",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nessuno",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra_macina",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "tramoggia_sul_cavalletto",
+      "frequenza": 0.85,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scarpa_col_battente",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "gru_per_le_macine",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "a_terra",
+    "principale": true,
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "sacchi_di_grano",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacchi_di_farina",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cassone_della_farina",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "staio_e_misure",
+      "frequenza": 0.3,
+      "fonte": "scritto (moltura presa in natura)"
+     },
+     {
+      "id": "martellina_e_picconcelli",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "attrezzi per rabbigliare le macine"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "tipo": "insieme",
+    "valori": [
+     {
+      "id": "macina_vecchia_appoggiata",
+      "frequenza": 0.25,
+      "fonte": "scritto (macine spaccate trovate negli scavi)"
+     },
+     {
+      "id": "pioli_rimpiazzati",
+      "frequenza": 0.3,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.2,
+        "rudere": 2
+       }
+      }
+     },
+     {
+      "id": "crepa_cerchiata_di_ferro",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0.1,
+        "rudere": 2.5
+       }
+      }
+     },
+     {
+      "id": "legno_lucido_d_unto",
+      "frequenza": 0.4,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "sul_fiume_o_gora",
+      "frequenza": 0.67,
+      "fonte": "canonico"
+     },
+     {
+      "id": "collina_ventosa",
+      "frequenza": 0.23,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cortile",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "pioli e fuselli"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "polvere",
+    "valori": [
+     {
+      "id": "farina_ovunque",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     },
+     {
+      "id": "velo_di_farina",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pulito",
+      "frequenza": 0.1,
+      "fonte": "stima",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 1,
+        "rovina_antica": 0.1
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

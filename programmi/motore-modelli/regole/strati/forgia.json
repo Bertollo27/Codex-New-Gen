@@ -1,0 +1,142 @@
+[
+ {
+  "focolare": "rialzato_in_muratura",
+  "posizione": "addossato_al_muro",
+  "mantice": "a_due_camere_grande",
+  "azionamento": "leva_a_bilanciere_con_catena",
+  "cappa": "cappa_piramidale_in_muratura",
+  "tinozza": "mezza_botte",
+  "carbone": "mucchio_a_terra",
+  "fuoco": "acceso",
+  "lusso": 0.3,
+  "materia": "pietra_locale",
+  "decoro": "nessuno"
+ },
+ {
+  "focolare": "rialzato_in_muratura",
+  "posizione": "isolato_con_muretto",
+  "mantice": "a_due_camere_grande",
+  "azionamento": "leva_a_bilanciere_con_catena",
+  "cappa": "cappa_sul_muretto_dell_ugello",
+  "tinozza": "vasca_di_pietra",
+  "carbone": "cassone_di_tavole",
+  "fuoco": "brace",
+  "lusso": 0.55,
+  "materia": "pietra_squadrata",
+  "decoro": "nessuno"
+ },
+ {
+  "focolare": "a_terra",
+  "mantice": "coppia_di_soffietti",
+  "azionamento": "a_mano_coi_manici",
+  "cappa": "nessuna_fumo_dal_tetto",
+  "tinozza": "mezza_botte",
+  "carbone": "cesta",
+  "fuoco": "acceso",
+  "lusso": 0.0,
+  "decoro": "ferro_di_cavallo_appeso"
+ },
+ {
+  "focolare": "in_cassa_di_legno_con_argilla",
+  "posizione": "addossato_al_muro",
+  "mantice": "soffietto_singolo",
+  "azionamento": "a_pedale",
+  "cappa": "cappa_di_legno_e_argilla",
+  "tinozza": "tino_di_doghe",
+  "carbone": "sacchi",
+  "fuoco": "acceso",
+  "segni": [
+   "cuoio_rattoppato"
+  ],
+  "lusso": 0.12,
+  "decoro": "nessuno"
+ },
+ {
+  "focolare": "rialzato_su_arco_con_carbonile",
+  "posizione": "addossato_al_muro",
+  "mantice": "a_due_camere_grande",
+  "azionamento": "leva_a_bilanciere_con_catena",
+  "cappa": "cappa_piramidale_in_muratura",
+  "tinozza": "vasca_di_pietra",
+  "carbone": "mucchio_a_terra",
+  "fuoco": "spento",
+  "segni": [
+   "orlo_del_focolare_sbrecciato"
+  ],
+  "lusso": 0.7,
+  "materia": "mattoni",
+  "decoro": "segno_del_fabbro_inciso"
+ },
+ {
+  "focolare": "rialzato_in_muratura",
+  "posizione": "isolato_con_muretto",
+  "mantice": "coppia_di_soffietti",
+  "azionamento": "a_pedale",
+  "cappa": "nessuna_fumo_dal_tetto",
+  "tinozza": "tino_di_doghe",
+  "carbone": "cesta",
+  "fuoco": "brace",
+  "lusso": 0.25,
+  "materia": "mattoni",
+  "decoro": "nessuno"
+ },
+ {
+  "focolare": "a_terra",
+  "mantice": "a_sacco_di_pelle",
+  "azionamento": "a_mano_coi_manici",
+  "cappa": "nessuna_fumo_dal_tetto",
+  "tinozza": "nessuna",
+  "carbone": "mucchio_a_terra",
+  "fuoco": "acceso",
+  "lusso": 0.05,
+  "decoro": "nessuno"
+ },
+ {
+  "focolare": "rialzato_in_muratura",
+  "posizione": "addossato_al_muro",
+  "mantice": "soffietto_singolo",
+  "azionamento": "leva_a_bilanciere_con_catena",
+  "cappa": "cappa_sul_muretto_dell_ugello",
+  "tinozza": "mezza_botte",
+  "carbone": "cassone_di_tavole",
+  "fuoco": "acceso",
+  "segni": [
+   "legno_bruciato_all_ugello"
+  ],
+  "lusso": 0.4,
+  "materia": "pietra_locale",
+  "decoro": "ferro_di_cavallo_appeso"
+ },
+ {
+  "focolare": "in_cassa_di_legno_con_argilla",
+  "posizione": "addossato_al_muro",
+  "mantice": "coppia_di_soffietti",
+  "azionamento": "a_mano_coi_manici",
+  "cappa": "cappa_di_legno_e_argilla",
+  "tinozza": "mezza_botte",
+  "carbone": "sacchi",
+  "fuoco": "brace",
+  "segni": [
+   "piano_vetrificato_e_crepato"
+  ],
+  "lusso": 0.2,
+  "decoro": "nessuno"
+ },
+ {
+  "focolare": "rialzato_in_muratura",
+  "posizione": "addossato_al_muro",
+  "mantice": "a_due_camere_grande",
+  "azionamento": "leva_a_bilanciere_con_catena",
+  "cappa": "nessuna_fumo_dal_tetto",
+  "tinozza": "tino_di_doghe",
+  "carbone": "cesta",
+  "fuoco": "acceso",
+  "segni": [
+   "orlo_del_focolare_sbrecciato",
+   "cuoio_rattoppato"
+  ],
+  "lusso": 0.35,
+  "materia": "pietra_squadrata",
+  "decoro": "segno_del_fabbro_inciso"
+ }
+]

@@ -1,0 +1,1700 @@
+{
+ "formato": "colori-materiali/1",
+ "data": "2026-12-24",
+ "versione_criteri": "usura-3",
+ "nota": "Colori CIELAB (D65) misurati con spettrofotometro negli studi citati; srgb calcolato da Lab, per il motore. Le scansioni non danno il colore assoluto: la luce è incorporata nella texture (marmi bianchi letti a L* 35-73). Da esse si prende solo la dispersione dentro una classe (colori-da-scansioni.json).",
+ "legni": [
+  {
+   "id": "legno.quercia",
+   "nome": "Rovere",
+   "sotto_fonte": "misurato",
+   "fonte": "Forests 17(1) 83 (2026), «Color Change of Ash, Oak, and Walnut Wood Through Heat Treatment», campioni non trattati",
+   "nuovo": {
+    "lab": [
+     63.8,
+     6.4,
+     19.0
+    ],
+    "srgb": [
+     0.699,
+     0.587,
+     0.475
+    ]
+   },
+   "altre_misure": [
+    {
+     "lab": [
+      62.5,
+      4.5,
+      10.1
+     ],
+     "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+    }
+   ],
+   "esposto_all_aperto": {
+    "lab": [
+     42.3,
+     2.1,
+     5.2
+    ],
+    "srgb": [
+     0.42,
+     0.386,
+     0.358
+    ],
+    "dopo": "9 mesi",
+    "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+   }
+  },
+  {
+   "id": "legno.castagno",
+   "nome": "Castagno",
+   "sotto_fonte": "misurato",
+   "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)",
+   "nuovo": {
+    "lab": [
+     72.3,
+     4.2,
+     10.5
+    ],
+    "srgb": [
+     0.757,
+     0.683,
+     0.621
+    ]
+   },
+   "esposto_all_aperto": {
+    "lab": [
+     49.7,
+     1.3,
+     3.4
+    ],
+    "srgb": [
+     0.482,
+     0.46,
+     0.441
+    ],
+    "dopo": "9 mesi",
+    "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+   }
+  },
+  {
+   "id": "legno.faggio",
+   "nome": "Faggio",
+   "sotto_fonte": "misurato",
+   "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)",
+   "nuovo": {
+    "lab": [
+     72.1,
+     3.9,
+     9.1
+    ],
+    "srgb": [
+     0.749,
+     0.682,
+     0.629
+    ]
+   },
+   "altre_misure": [
+    {
+     "lab": [
+      78.9,
+      7.6,
+      18.9
+     ],
+     "fonte": "Forests 14(6) 1103/1123: faggio maturo"
+    }
+   ],
+   "esposto_all_aperto": {
+    "lab": [
+     42.0,
+     1.1,
+     2.5
+    ],
+    "srgb": [
+     0.403,
+     0.386,
+     0.373
+    ],
+    "dopo": "9 mesi",
+    "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+   }
+  },
+  {
+   "id": "legno.abete",
+   "nome": "Abete rosso (peccio)",
+   "sotto_fonte": "misurato",
+   "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)",
+   "nuovo": {
+    "lab": [
+     86.2,
+     3.2,
+     13.5
+    ],
+    "srgb": [
+     0.911,
+     0.834,
+     0.747
+    ]
+   },
+   "esposto_all_aperto": {
+    "lab": [
+     41.8,
+     1.4,
+     3.2
+    ],
+    "srgb": [
+     0.405,
+     0.383,
+     0.366
+    ],
+    "dopo": "9 mesi",
+    "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+   }
+  },
+  {
+   "id": "legno.pino",
+   "nome": "Pino silvestre (durame)",
+   "sotto_fonte": "misurato",
+   "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)",
+   "nuovo": {
+    "lab": [
+     77.8,
+     5.1,
+     12.3
+    ],
+    "srgb": [
+     0.828,
+     0.739,
+     0.666
+    ]
+   },
+   "altre_misure": [
+    {
+     "lab": [
+      90.2,
+      2.3,
+      12.2
+     ],
+     "fonte": "alburno, Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+    }
+   ],
+   "esposto_all_aperto": {
+    "lab": [
+     47.9,
+     1.6,
+     3.4
+    ],
+    "srgb": [
+     0.466,
+     0.441,
+     0.424
+    ],
+    "dopo": "9 mesi",
+    "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+   }
+  },
+  {
+   "id": "legno.larice",
+   "nome": "Larice",
+   "sotto_fonte": "misurato",
+   "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)",
+   "nuovo": {
+    "lab": [
+     62.4,
+     8.3,
+     14.4
+    ],
+    "srgb": [
+     0.686,
+     0.569,
+     0.493
+    ]
+   },
+   "esposto_all_aperto": {
+    "lab": [
+     28.6,
+     2.6,
+     4.7
+    ],
+    "srgb": [
+     0.292,
+     0.258,
+     0.237
+    ],
+    "dopo": "9 mesi",
+    "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4-5 (legno piallato; esposto all'aperto 9 e 18 mesi a Lubiana)"
+   }
+  },
+  {
+   "id": "legno.frassino",
+   "nome": "Frassino",
+   "sotto_fonte": "misurato",
+   "fonte": "Forests 17(1) 83 (2026), «Color Change of Ash, Oak, and Walnut Wood Through Heat Treatment», campioni non trattati",
+   "nuovo": {
+    "lab": [
+     71.4,
+     7.3,
+     18.5
+    ],
+    "srgb": [
+     0.787,
+     0.664,
+     0.555
+    ]
+   }
+  },
+  {
+   "id": "legno.noce",
+   "nome": "Noce",
+   "sotto_fonte": "misurato",
+   "fonte": "Forests 17(1) 83 (2026), «Color Change of Ash, Oak, and Walnut Wood Through Heat Treatment», campioni non trattati",
+   "nuovo": {
+    "lab": [
+     49.8,
+     6.9,
+     15.2
+    ],
+    "srgb": [
+     0.546,
+     0.446,
+     0.365
+    ]
+   }
+  },
+  {
+   "id": "legno.ciliegio",
+   "nome": "Ciliegio",
+   "sotto_fonte": "misurato",
+   "fonte": "Nocetti e altri, BioResources 8(4) 6054 (ciliegio selvatico, durame normale): valori letti dagli assi del grafico, approssimati",
+   "nuovo": {
+    "lab": [
+     63.0,
+     9.0,
+     22.0
+    ],
+    "srgb": [
+     0.712,
+     0.572,
+     0.447
+    ]
+   }
+  },
+  {
+   "id": "legno.regola_grigio",
+   "nota": "All'aperto tutti i legni convergono in 9-18 mesi a un grigio L* 42-50 (larice 29-31), a* 1-3, b* 2-5, qualunque fosse il colore di partenza (abete da 86, rovere da 62): vedi USU-L08."
+  }
+ ],
+ "pietre": [
+  {
+   "id": "pietra.calcare_chiaro",
+   "nome": "Calcare da costruzione chiaro",
+   "sotto_fonte": "misurato",
+   "fonte": "Applied and Environmental Microbiology 2011, tab. 2 (PMC3187100): cinque calcari da costruzione francesi",
+   "esemplari": 5,
+   "nuovo": {
+    "lab": [
+     77.0,
+     2.4,
+     11.7
+    ],
+    "srgb": [
+     0.799,
+     0.737,
+     0.662
+    ],
+    "campo_L": [
+     75.5,
+     78.3
+    ],
+    "campo_b": [
+     9.1,
+     14.8
+    ]
+   },
+   "patina_biologica": {
+    "lab": [
+     66.8,
+     4.3,
+     16.9
+    ],
+    "srgb": [
+     0.713,
+     0.623,
+     0.519
+    ],
+    "delta": [
+     -10.3,
+     1.9,
+     5.2
+    ],
+    "nota": "scurisce di 7-13 L* e ingiallisce (Δb +3..+7)"
+   }
+  },
+  {
+   "id": "pietra.granito",
+   "nome": "Granito grigio o rosato (lucidato)",
+   "sotto_fonte": "misurato",
+   "fonte": "Università di Santiago (minerva.usc.gal), tab. 4 e 7: graniti galiziani lucidati e granito «Silvestre» poco alterato",
+   "esemplari": 4,
+   "nuovo": {
+    "lab": [
+     57.7,
+     3.0,
+     -4.2
+    ],
+    "srgb": [
+     0.551,
+     0.538,
+     0.572
+    ],
+    "campo_L": [
+     48.3,
+     68.1
+    ]
+   },
+   "varieta": [
+    {
+     "nome": "Grissal",
+     "lab": [
+      57.02,
+      3.88,
+      -8.49
+     ],
+     "srgb": [
+      0.536,
+      0.53,
+      0.594
+     ]
+    },
+    {
+     "nome": "Rosa Porriño",
+     "lab": [
+      57.45,
+      5.91,
+      -3.67
+     ],
+     "srgb": [
+      0.571,
+      0.529,
+      0.566
+     ]
+    },
+    {
+     "nome": "Blanco Cristal",
+     "lab": [
+      68.05,
+      2.75,
+      -3.42
+     ],
+     "srgb": [
+      0.659,
+      0.645,
+      0.675
+     ]
+    },
+    {
+     "nome": "Labrador Claro",
+     "lab": [
+      48.28,
+      -0.49,
+      -1.32
+     ],
+     "srgb": [
+      0.442,
+      0.451,
+      0.458
+     ]
+    }
+   ],
+   "poco_alterato": {
+    "lab": [
+     71.4,
+     0.0,
+     4.4
+    ],
+    "srgb": [
+     0.7,
+     0.684,
+     0.654
+    ],
+    "nota": "granito «Silvestre» poco alterato, bruno-dorato"
+   },
+   "nota": "Lucidato: la superficie a spacco o bocciardata è più chiara (ΔE fino a 41 rispetto al lucido, iris.unica.it)."
+  },
+  {
+   "id": "pietra.arenaria_cattedrale",
+   "nome": "Arenaria della cattedrale (in opera, secoli)",
+   "lab": [
+    62.5,
+    3.8,
+    17.1
+   ],
+   "srgb": [
+    0.664,
+    0.58,
+    0.475
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2024, 7(2), 43, tab. 1 (arenarie della cattedrale di Huesca e cave di sostituzione)"
+  },
+  {
+   "id": "pietra.arenaria_uncastillo",
+   "nome": "Arenaria di cava, giallo-bruna",
+   "lab": [
+    63,
+    4.1,
+    16.1
+   ],
+   "srgb": [
+    0.669,
+    0.585,
+    0.487
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2024, 7(2), 43, tab. 1 (arenarie della cattedrale di Huesca e cave di sostituzione)"
+  },
+  {
+   "id": "pietra.arenaria_grigia",
+   "nome": "Arenaria di cava, grigia",
+   "lab": [
+    64.1,
+    2.5,
+    9.0
+   ],
+   "srgb": [
+    0.653,
+    0.601,
+    0.547
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2024, 7(2), 43, tab. 1 (arenarie della cattedrale di Huesca e cave di sostituzione)"
+  },
+  {
+   "id": "pietra.arenaria_alcaniz",
+   "nome": "Arenaria di cava, chiara",
+   "lab": [
+    68.9,
+    4.0,
+    17.0
+   ],
+   "srgb": [
+    0.734,
+    0.646,
+    0.54
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2024, 7(2), 43, tab. 1 (arenarie della cattedrale di Huesca e cave di sostituzione)"
+  },
+  {
+   "id": "pietra.arenaria_floresta",
+   "nome": "Arenaria di cava, molto chiara",
+   "lab": [
+    75,
+    2.1,
+    12.4
+   ],
+   "srgb": [
+    0.776,
+    0.716,
+    0.635
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2024, 7(2), 43, tab. 1 (arenarie della cattedrale di Huesca e cave di sostituzione)"
+  },
+  {
+   "id": "pietra.marmo_bianco_pulito",
+   "nome": "Marmo bianco, al chiuso, pulito",
+   "lab": [
+    78.5,
+    1.0,
+    2.5
+   ],
+   "srgb": [
+    0.777,
+    0.759,
+    0.744
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Chemistry 2021, 3(4), 28 (busto in marmo della regina Margherita, Roma): tab. 3 e 7 (dorso e basi prima e dopo pulitura: L* 76-84, b* 0,8-3,6)"
+  },
+  {
+   "id": "pietra.marmo_bianco_ingiallito",
+   "nome": "Marmo bianco, al chiuso, ingiallito e sporco",
+   "lab": [
+    65.2,
+    0.6,
+    5.6
+   ],
+   "srgb": [
+    0.642,
+    0.618,
+    0.582
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Chemistry 2021, 3(4), 28 (busto in marmo della regina Margherita, Roma): tab. 3 e 7 (collo, guance, petto, spalle: L* 63,8-66,6, b* 4,8-6,9)"
+  },
+  {
+   "id": "pietra.marmo_bianco_sporco_forte",
+   "nome": "Marmo bianco, al chiuso, molto sporco",
+   "lab": [
+    52.8,
+    0.75,
+    5.85
+   ],
+   "srgb": [
+    0.516,
+    0.491,
+    0.455
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Chemistry 2021, 3(4), 28 (busto in marmo della regina Margherita, Roma): tab. 3 e 7 (punto più scuro)"
+  }
+ ],
+ "laterizi": [
+  {
+   "id": "laterizio.cotto_800",
+   "cottura_C": 800,
+   "lab": [
+    60,
+    12,
+    22
+   ],
+   "srgb": [
+    0.698,
+    0.533,
+    0.418
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC10908243, tab. 3: argilla rossa cotta a 800-1000 °C"
+  },
+  {
+   "id": "laterizio.cotto_900",
+   "cottura_C": 900,
+   "lab": [
+    46,
+    24,
+    14
+   ],
+   "srgb": [
+    0.601,
+    0.364,
+    0.34
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC10908243, tab. 3: argilla rossa cotta a 800-1000 °C"
+  },
+  {
+   "id": "laterizio.cotto_950",
+   "cottura_C": 950,
+   "lab": [
+    39,
+    28,
+    9
+   ],
+   "srgb": [
+    0.539,
+    0.286,
+    0.308
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC10908243, tab. 3: argilla rossa cotta a 800-1000 °C"
+  },
+  {
+   "id": "laterizio.cotto_1000",
+   "cottura_C": 1000,
+   "lab": [
+    33,
+    35,
+    5
+   ],
+   "srgb": [
+    0.504,
+    0.204,
+    0.279
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC10908243, tab. 3: argilla rossa cotta a 800-1000 °C"
+  }
+ ],
+ "tessuti": [
+  {
+   "id": "tessuto.lana_robbia_senza_mordente",
+   "nome": "Lana, robbia senza mordente",
+   "lab": [
+    32.5,
+    25.5,
+    20.75
+   ],
+   "srgb": [
+    0.472,
+    0.231,
+    0.177
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "EXARC 2021-4, «Before They Dyed», tab. 2: lana Shetland tinta con robbia"
+  },
+  {
+   "id": "tessuto.lana_robbia_con_allume",
+   "nome": "Lana, robbia con allume",
+   "lab": [
+    30.0,
+    34.5,
+    18.75
+   ],
+   "srgb": [
+    0.484,
+    0.173,
+    0.17
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "EXARC 2021-4, «Before They Dyed», tab. 2: lana Shetland tinta con robbia"
+  },
+  {
+   "id": "tessuto.lana_robbia_con_ferro",
+   "nome": "Lana, robbia con ferro",
+   "lab": [
+    21.6,
+    1.1,
+    2.5
+   ],
+   "srgb": [
+    0.216,
+    0.2,
+    0.189
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "EXARC 2021-4, «Before They Dyed», tab. 2: lana Shetland tinta con robbia"
+  },
+  {
+   "id": "tessuto.lana_robbia_con_lisciva_di_cenere",
+   "nome": "Lana, robbia con lisciva di cenere",
+   "lab": [
+    27.0,
+    26.5,
+    8.2
+   ],
+   "srgb": [
+    0.405,
+    0.18,
+    0.206
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "EXARC 2021-4, «Before They Dyed», tab. 2: lana Shetland tinta con robbia"
+  },
+  {
+   "id": "tessuto.lana_robbia_con_galla_di_quercia",
+   "nome": "Lana, robbia con galla di quercia",
+   "lab": [
+    32.2,
+    25.0,
+    19.5
+   ],
+   "srgb": [
+    0.465,
+    0.23,
+    0.182
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "EXARC 2021-4, «Before They Dyed», tab. 2: lana Shetland tinta con robbia"
+  },
+  {
+   "id": "tessuto.lana_grezza_bianca",
+   "nome": "Lana grezza bianca, non tinta",
+   "lab": [
+    67.1,
+    3.9,
+    22.34
+   ],
+   "srgb": [
+    0.725,
+    0.626,
+    0.484
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)",
+   "nota": "invecchiata: la lana nuova è più chiara e meno gialla"
+  },
+  {
+   "id": "tessuto.lana_nera_naturale",
+   "nome": "Lana nera di pecora, non tinta",
+   "lab": [
+    22,
+    5.0,
+    6
+   ],
+   "srgb": [
+    0.248,
+    0.195,
+    0.173
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)"
+  },
+  {
+   "id": "tessuto.lana_guado_chiaro",
+   "nome": "Lana, guado chiaro",
+   "lab": [
+    34,
+    -5.5,
+    -9.4
+   ],
+   "srgb": [
+    0.237,
+    0.326,
+    0.371
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)",
+   "nota": "azzurro spento"
+  },
+  {
+   "id": "tessuto.lana_guado_scuro",
+   "nome": "Lana, guado scuro",
+   "lab": [
+    32.6,
+    -2.7,
+    -11
+   ],
+   "srgb": [
+    0.24,
+    0.309,
+    0.368
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)",
+   "nota": "blu"
+  },
+  {
+   "id": "tessuto.lana_verde_chiaro",
+   "nome": "Lana, verde (guado + giallo) chiaro",
+   "lab": [
+    46,
+    -6.93,
+    6.7
+   ],
+   "srgb": [
+    0.398,
+    0.439,
+    0.383
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)",
+   "nota": "verde da due bagni: giallo e guado"
+  },
+  {
+   "id": "tessuto.lana_verde_scuro",
+   "nome": "Lana, verde (guado + giallo) scuro",
+   "lab": [
+    40.1,
+    -8.3,
+    5.6
+   ],
+   "srgb": [
+    0.329,
+    0.385,
+    0.334
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)"
+  },
+  {
+   "id": "tessuto.lana_giallo",
+   "nome": "Lana, giallo (reseda o simile)",
+   "lab": [
+    55.4,
+    7.2,
+    46.1
+   ],
+   "srgb": [
+    0.65,
+    0.495,
+    0.194
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)"
+  },
+  {
+   "id": "tessuto.lana_arancio_chiaro",
+   "nome": "Lana, arancio (giallo + robbia) chiaro",
+   "lab": [
+    51,
+    19.8,
+    41.1
+   ],
+   "srgb": [
+    0.665,
+    0.42,
+    0.198
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)"
+  },
+  {
+   "id": "tessuto.lana_arancio_scuro",
+   "nome": "Lana, arancio (giallo + robbia) scuro",
+   "lab": [
+    47,
+    28,
+    33
+   ],
+   "srgb": [
+    0.655,
+    0.357,
+    0.224
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)"
+  },
+  {
+   "id": "tessuto.lana_rosso_scuro",
+   "nome": "Lana, rosso scuro (robbia)",
+   "lab": [
+    25.5,
+    29,
+    5.7
+   ],
+   "srgb": [
+    0.398,
+    0.157,
+    0.208
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "El Jedd e altri 2025, Eur. Phys. J. Plus 140:710, tab. 1: lana del più antico tappeto marocchino (fibre storiche, colori già sbiaditi dal tempo)"
+  },
+  {
+   "id": "tessuto.lana_bruno_ontano",
+   "nome": "Lana, bruno di corteccia d'ontano",
+   "lab": [
+    49.44,
+    3.86,
+    25.38
+   ],
+   "srgb": [
+    0.542,
+    0.447,
+    0.292
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2025, 8(5), 150, «From Bark to Dye», tab. A2 (ricette di corteccia d'ontano, Finlandia ed Estonia)",
+   "nota": "ricetta 1"
+  },
+  {
+   "id": "tessuto.lana_bruno_scuro_ontano",
+   "nome": "Lana, bruno scuro d'ontano con lisciva",
+   "lab": [
+    34.02,
+    9.23,
+    29.11
+   ],
+   "srgb": [
+    0.416,
+    0.289,
+    0.13
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2025, 8(5), 150, «From Bark to Dye», tab. A2 (ricette di corteccia d'ontano, Finlandia ed Estonia)",
+   "nota": "ricetta 2"
+  },
+  {
+   "id": "tessuto.lana_grigio_ontano_ferro",
+   "nome": "Lana, grigio scuro d'ontano col ferro",
+   "lab": [
+    36.49,
+    1.31,
+    7.13
+   ],
+   "srgb": [
+    0.363,
+    0.332,
+    0.292
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2025, 8(5), 150, «From Bark to Dye», tab. A2 (ricette di corteccia d'ontano, Finlandia ed Estonia)",
+   "nota": "ricetta 6 (il testo dà 39,1/−0,7/6,1)"
+  },
+  {
+   "id": "tessuto.lino_nero_ontano",
+   "nome": "Lino, nero d'ontano con fuliggine",
+   "lab": [
+    30.62,
+    2.96,
+    3.88
+   ],
+   "srgb": [
+    0.311,
+    0.276,
+    0.259
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2025, 8(5), 150, «From Bark to Dye», tab. A2 (ricette di corteccia d'ontano, Finlandia ed Estonia)",
+   "nota": "ricetta 7"
+  },
+  {
+   "id": "tessuto.lino_grigio_ontano",
+   "nome": "Lino, grigio d'ontano col ferro",
+   "lab": [
+    49.33,
+    0.54,
+    5.6
+   ],
+   "srgb": [
+    0.48,
+    0.457,
+    0.423
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2025, 8(5), 150, «From Bark to Dye», tab. A2 (ricette di corteccia d'ontano, Finlandia ed Estonia)",
+   "nota": "ricetta 6"
+  },
+  {
+   "id": "tessuto.lino_bruno_ontano",
+   "nome": "Lino, bruno chiaro d'ontano",
+   "lab": [
+    55.4,
+    3.16,
+    12.25
+   ],
+   "srgb": [
+    0.575,
+    0.51,
+    0.438
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Heritage 2025, 8(5), 150, «From Bark to Dye», tab. A2 (ricette di corteccia d'ontano, Finlandia ed Estonia)",
+   "nota": "ricetta 4"
+  },
+  {
+   "id": "tessuto.lino_grezzo",
+   "nome": "Lino grezzo, non sbiancato",
+   "lab": [
+    72,
+    1.5,
+    12
+   ],
+   "srgb": [
+    0.738,
+    0.685,
+    0.607
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "colore tipico del lino crudo (grigio-beige); da misurare",
+   "nota": "valore approssimato, non misurato"
+  },
+  {
+   "id": "tessuto.lino_sbiancato",
+   "nome": "Lino sbiancato al sole",
+   "lab": [
+    88,
+    0.5,
+    5
+   ],
+   "srgb": [
+    0.886,
+    0.863,
+    0.828
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "lino curato sui prati; da misurare",
+   "nota": "valore approssimato, non misurato"
+  },
+  {
+   "id": "tessuto.velluto_cremisi_kermes",
+   "nome": "Velluto di seta, cremisi (chermes)",
+   "lab": [
+    30,
+    45,
+    20
+   ],
+   "srgb": [
+    0.532,
+    0.113,
+    0.166
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "colore canonico dei velluti di lusso (chermes); il velluto appare più scuro in piano e più chiaro sui riflessi",
+   "nota": "valore approssimato, non misurato"
+  },
+  {
+   "id": "tessuto.velluto_nero",
+   "nome": "Velluto di seta, nero",
+   "lab": [
+    14,
+    1,
+    1
+   ],
+   "srgb": [
+    0.148,
+    0.138,
+    0.134
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "nero di lusso del tardo Medioevo (galle e ferro su seta)",
+   "nota": "valore approssimato, non misurato"
+  }
+ ],
+ "da_misurare": [
+  "ardesia",
+  "lino grezzo e sbiancato (ora canonici)",
+  "velluto (ora canonico)",
+  "lana nuova non tinta (il dato è di lana storica)",
+  "mallo di noce (bruno)",
+  "marmo all'aperto con crosta nera",
+  "ferro con scaglia di forgia e brunito (finiture canoniche)",
+  "cuoio ingrassato e annerito (ora canonici)"
+ ],
+ "legni_al_chiuso": {
+  "fonte": "Applied Sciences 14(3) 1226 (2024): 72 ore di luce UV-VIS al chiuso, legno non verniciato",
+  "delta_72h_luce": {
+   "acero": [
+    -5.07,
+    1.48,
+    7.58
+   ],
+   "frassino": [
+    -4.13,
+    1.43,
+    7.05
+   ],
+   "noce": [
+    -3.25,
+    2.23,
+    4.42
+   ]
+  },
+  "nota": "Al chiuso la luce scurisce e ingiallisce il legno (ΔL −3..−5, Δb +4..+8 già in 72 ore di luce forte). Il ciliegio scurisce più di tutti, il noce meno; misure di lungo periodo non trovate."
+ },
+ "laterizi_nota": "Più è cotta, più l'argilla rossa diventa scura e rossa: a 800 °C arancio chiaro (L* 60), a 1000 °C rosso scuro (L* 33). Una scala naturale della fattura: mattone poco cotto (povero, friabile) contro ben cotto. Argille calcaree (giallo paglierino) non misurate.",
+ "tessuti_nota": "Tinte dell'epoca: le lane del tappeto marocchino sono fibre storiche già sbiadite (colori più spenti del nuovo, USU-X02). Lino e velluto per ora canonici.",
+ "finiture": {
+  "fonte": "Zlahtič e Humar 2016, BioResources 11(2) 4964, tab. 4",
+  "misure": [
+   {
+    "legno": "abete rosso",
+    "grezzo": [
+     86.2,
+     3.2,
+     13.5
+    ],
+    "olio_di_tung": [
+     59.6,
+     6.5,
+     20.0
+    ],
+    "cera": [
+     67.4,
+     5.5,
+     15.0
+    ]
+   },
+   {
+    "legno": "larice",
+    "grezzo": [
+     62.4,
+     8.3,
+     14.4
+    ],
+    "olio_di_tung": [
+     46.2,
+     8.4,
+     16.1
+    ]
+   }
+  ],
+  "regola": "La finitura a olio scurisce il legno di 16-27 L* e lo scalda (b* +2..+7); la cera di circa 19 L*. Un mobile oliato o incerato e poi invecchiato al chiuso è molto più scuro del legno appena piallato: i colori attuali del motore (abete 0,62/0,47/0,30) somigliano a legno finito e invecchiato, non a legno nuovo grezzo.",
+  "esposto_oliato": "All'aperto anche il legno oliato ingrigisce (abete oliato 59,6 → 17-22 L* in meno in 9-18 mesi)."
+ },
+ "paglia": [
+  {
+   "id": "paglia.frumento",
+   "nome": "Paglia di frumento",
+   "lab": [
+    62.67,
+    3.91,
+    14.83
+   ],
+   "srgb": [
+    0.662,
+    0.582,
+    0.492
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Agronomy 2025, 15(2), 302, tab. (non trattata)",
+   "nota": "paglia secca macinata; il tetto nuovo è dorato, poi grigio (canonico, da misurare)"
+  },
+  {
+   "id": "paglia.riso",
+   "nome": "Paglia di riso",
+   "lab": [
+    68.14,
+    4.03,
+    16.75
+   ],
+   "srgb": [
+    0.725,
+    0.638,
+    0.534
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Agronomy 2025, 15(2), 302"
+  },
+  {
+   "id": "paglia.stocchi_mais",
+   "nome": "Stocchi di mais",
+   "lab": [
+    60.28,
+    3.52,
+    14.46
+   ],
+   "srgb": [
+    0.633,
+    0.558,
+    0.471
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Agronomy 2025, 15(2), 302"
+  }
+ ],
+ "intonaci": [
+  {
+   "id": "intonaco.calce_imbiancata",
+   "nome": "Calce pura (imbiancatura fresca)",
+   "lab": [
+    94.47,
+    1.38,
+    2.37
+   ],
+   "srgb": [
+    0.957,
+    0.934,
+    0.92
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Buildings 2025, 16(22), 4504, tab. 2: calce in polvere",
+   "nota": "il latte di calce steso e asciutto è vicino a questo valore"
+  },
+  {
+   "id": "intonaco.malta_con_sabbia",
+   "nome": "Intonaco con sabbia (malta)",
+   "lab": [
+    84.18,
+    1.51,
+    5.63
+   ],
+   "srgb": [
+    0.853,
+    0.818,
+    0.782
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "Buildings 2025, 16(22), 4504, tab. 2: malta di riferimento (metà calce, metà cemento, sabbia)",
+   "nota": "la malta storica di sola calce misura «L* circa 80» (Minerals 2024, 14(2), 147): leggermente più scura e calda"
+  },
+  {
+   "id": "intonaco.calce_storico",
+   "nome": "Intonaco di calce storico",
+   "lab": [
+    80,
+    1.5,
+    8
+   ],
+   "srgb": [
+    0.814,
+    0.772,
+    0.72
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "Minerals 2024, 14(2), 147: «L* intorno a 80», a* e b* approssimati"
+  }
+ ],
+ "dorature": [
+  {
+   "id": "doratura.foglia_oro",
+   "nome": "Foglia d'oro (23¾-24 carati)",
+   "colore_lineare": [
+    1.0,
+    0.773,
+    0.307
+   ],
+   "srgb": [
+    1.0,
+    0.893,
+    0.59
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "riflesso dell'oro, physicallybased.info (CC0)",
+   "nota": "brunita = ruvidezza bassa; a missione (su mordente) più opaca"
+  },
+  {
+   "id": "doratura.bolo_rosso",
+   "nome": "Bolo rosso sotto la doratura",
+   "lab": [
+    40,
+    25,
+    25
+   ],
+   "srgb": [
+    0.554,
+    0.301,
+    0.214
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "Heritage 2019, 2(2), 76: argilla rossa ricca di caolinite, 30-40 µm; colore approssimato"
+  },
+  {
+   "id": "doratura.oro_di_meta_annerito",
+   "nome": "Oro di metà con macchie nere",
+   "lab": [
+    25,
+    1,
+    2
+   ],
+   "srgb": [
+    0.244,
+    0.23,
+    0.221
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "Heritage 2019, 2(2), 76: solfuro d'argento nero che affiora dai pori dell'oro; colore approssimato"
+  }
+ ],
+ "metalli": [
+  {
+   "id": "metallo.ferro",
+   "nome": "Ferro (metallo nudo)",
+   "colore_lineare": [
+    0.53,
+    0.513,
+    0.494
+   ],
+   "srgb": [
+    0.755,
+    0.744,
+    0.731
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.acciaio_inox",
+   "nome": "Acciaio inox (riferimento moderno)",
+   "colore_lineare": [
+    0.669,
+    0.639,
+    0.598
+   ],
+   "srgb": [
+    0.837,
+    0.82,
+    0.797
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.alluminio",
+   "nome": "Alluminio (riferimento del «latta»)",
+   "colore_lineare": [
+    0.916,
+    0.923,
+    0.924
+   ],
+   "srgb": [
+    0.962,
+    0.965,
+    0.966
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.argento",
+   "nome": "Argento",
+   "colore_lineare": [
+    0.991,
+    0.985,
+    0.974
+   ],
+   "srgb": [
+    0.996,
+    0.993,
+    0.988
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.oro",
+   "nome": "Oro",
+   "colore_lineare": [
+    1.0,
+    0.773,
+    0.307
+   ],
+   "srgb": [
+    1.0,
+    0.893,
+    0.59
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.rame",
+   "nome": "Rame",
+   "colore_lineare": [
+    0.932,
+    0.623,
+    0.522
+   ],
+   "srgb": [
+    0.969,
+    0.811,
+    0.75
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.ottone",
+   "nome": "Ottone",
+   "colore_lineare": [
+    0.91,
+    0.778,
+    0.423
+   ],
+   "srgb": [
+    0.959,
+    0.895,
+    0.682
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.piombo",
+   "nome": "Piombo",
+   "colore_lineare": [
+    0.626,
+    0.64,
+    0.693
+   ],
+   "srgb": [
+    0.813,
+    0.821,
+    0.851
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.ghisa_ossidata",
+   "nome": "Ghisa (superficie ossidata)",
+   "colore_lineare": [
+    0.027,
+    0.026,
+    0.026
+   ],
+   "srgb": [
+    0.179,
+    0.176,
+    0.176
+   ],
+   "metallico": 1,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  },
+  {
+   "id": "metallo.ruggine",
+   "nome": "Ruggine",
+   "colore_lineare": [
+    0.181,
+    0.057,
+    0.017
+   ],
+   "srgb": [
+    0.463,
+    0.265,
+    0.138
+   ],
+   "metallico": 0,
+   "sotto_fonte": "misurato",
+   "fonte": "physicallybased.info (database CC0, colori riflessi calcolati dagli indici di rifrazione misurati), copia GitHub AntonPalmqvist/physically-based-api v2"
+  }
+ ],
+ "metalli_nota": "Per i metalli il colore è il riflesso (F0) in spazio lineare, da usare con metallico=1 nel materiale PBR: è già il valore giusto, non va schiarito. Lo stagno (latta) non è nel database: è chiaro come l'alluminio. Il ferro riflette circa il 53%, l'alluminio e la latta oltre il 90%.",
+ "cuoi": [
+  {
+   "id": "cuoio.vegetale_mimosa_nuovo",
+   "nome": "Cuoio al vegetale (mimosa), nuovo, naturale",
+   "lab": [
+    83.1,
+    10,
+    18
+   ],
+   "srgb": [
+    0.935,
+    0.782,
+    0.681
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC13628627 (cuoio da suola conciato al vegetale, tab. 10-11)"
+  },
+  {
+   "id": "cuoio.vegetale_quebracho_nuovo",
+   "nome": "Cuoio al vegetale (quebracho), nuovo, naturale",
+   "lab": [
+    72.7,
+    16.2,
+    25.9
+   ],
+   "srgb": [
+    0.872,
+    0.653,
+    0.517
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC13628627 (cuoio da suola conciato al vegetale, tab. 10-11)"
+  },
+  {
+   "id": "cuoio.vegetale_invecchiato",
+   "nome": "Cuoio al vegetale invecchiato",
+   "lab": [
+    68,
+    16,
+    24
+   ],
+   "srgb": [
+    0.814,
+    0.605,
+    0.484
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC13765650 (capretto conciato al vegetale, invecchiato in laboratorio, tab. 6): L* 59,5-70,2, a* 14,6-17,6, b* 22,6-25,2"
+  },
+  {
+   "id": "cuoio.ingrassato_bruno",
+   "nome": "Cuoio ingrassato e lucidato a mano, bruno",
+   "lab": [
+    38,
+    12,
+    20
+   ],
+   "srgb": [
+    0.461,
+    0.32,
+    0.226
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "cuoio trattato con grasso e cera (canonico), da misurare"
+  },
+  {
+   "id": "cuoio.annerito_ferro",
+   "nome": "Cuoio annerito col ferro",
+   "lab": [
+    22,
+    2,
+    4
+   ],
+   "srgb": [
+    0.228,
+    0.202,
+    0.184
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "annerimento con ferro e tannino (canonico), da misurare"
+  }
+ ],
+ "fibre": [
+  {
+   "id": "fibra.canapa",
+   "nome": "Canapa (corda, sacchi), media",
+   "lab": [
+    71,
+    1.5,
+    12
+   ],
+   "srgb": [
+    0.728,
+    0.675,
+    0.597
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC9043397 (fibre di canapa di 16 varietà, tab. 3: L* 56-83, a* 0-5, b* 2-21)",
+   "nota": "mediana delle varietà; le più scure L* 56"
+  },
+  {
+   "id": "fibra.canapa_scura",
+   "nome": "Canapa scura",
+   "lab": [
+    58,
+    3,
+    14
+   ],
+   "srgb": [
+    0.605,
+    0.536,
+    0.452
+   ],
+   "sotto_fonte": "misurato",
+   "fonte": "PMC9043397 (fibre di canapa di 16 varietà, tab. 3: L* 56-83, a* 0-5, b* 2-21)"
+  },
+  {
+   "id": "fibra.vimini_scortecciato",
+   "nome": "Vimini di salice scortecciato",
+   "lab": [
+    75,
+    5,
+    22
+   ],
+   "srgb": [
+    0.819,
+    0.707,
+    0.567
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "vimini bianco o «buff» (canonico), da misurare"
+  },
+  {
+   "id": "fibra.vimini_con_corteccia",
+   "nome": "Vimini con la corteccia",
+   "lab": [
+    40,
+    10,
+    18
+   ],
+   "srgb": [
+    0.468,
+    0.344,
+    0.256
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "salice con corteccia, bruno-rossiccio (canonico), da misurare"
+  }
+ ],
+ "terre": [
+  {
+   "id": "terra.cruda_bruna",
+   "nome": "Terra cruda bruna (secca)",
+   "lab": [
+    55,
+    8,
+    20
+   ],
+   "srgb": [
+    0.616,
+    0.493,
+    0.382
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "terra argillosa con paglia (canonico): il ferro la rende rossa o gialla, l'umido la scurisce"
+  },
+  {
+   "id": "terra.cruda_rossa",
+   "nome": "Terra cruda rossa",
+   "lab": [
+    48,
+    18,
+    24
+   ],
+   "srgb": [
+    0.604,
+    0.398,
+    0.291
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "argilla ricca di ematite (canonico)"
+  },
+  {
+   "id": "terra.cruda_gialla",
+   "nome": "Terra cruda gialla",
+   "lab": [
+    62,
+    8,
+    30
+   ],
+   "srgb": [
+    0.708,
+    0.562,
+    0.38
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "argilla con goethite (canonico)"
+  },
+  {
+   "id": "terra.fango_bagnato",
+   "nome": "Fango bagnato",
+   "lab": [
+    32,
+    5,
+    12
+   ],
+   "srgb": [
+    0.352,
+    0.282,
+    0.222
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "terra bagnata più scura (canonico)"
+  }
+ ],
+ "sporchi": [
+  {
+   "id": "sporco.fuliggine",
+   "nome": "Fuliggine",
+   "lab": [
+    18,
+    0.5,
+    1.5
+   ],
+   "srgb": [
+    0.179,
+    0.171,
+    0.164
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "nero di carbone (canonico)"
+  },
+  {
+   "id": "sporco.farina",
+   "nome": "Farina",
+   "lab": [
+    92,
+    0.5,
+    8
+   ],
+   "srgb": [
+    0.94,
+    0.906,
+    0.85
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "farina di frumento integrale più scura (canonico)"
+  },
+  {
+   "id": "sporco.letame",
+   "nome": "Letame e paglia sporca",
+   "lab": [
+    30,
+    4,
+    12
+   ],
+   "srgb": [
+    0.327,
+    0.266,
+    0.205
+   ],
+   "sotto_fonte": "canonico",
+   "fonte": "canonico"
+  }
+ ]
+}

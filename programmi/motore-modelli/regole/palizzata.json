@@ -63,8 +63,8 @@
   }
  },
  "tratto_lungo_m": [
-  12.0,
-  14.0
+  18.0,
+  22.0
  ],
  "raggio_cerchio_m": 30.0,
  "fessura_m": [
@@ -73,10 +73,11 @@
  ],
  "graticcio": {
   "alto_m": [
-   1.2,
-   1.6
+   1.5,
+   1.9
   ],
-  "fonte": "canonico: graticcio di verghe sopra il terrapieno, alto quanto un uomo al petto"
+  "fonte": "canonico: graticcio di verghe sopra il terrapieno, alto quanto un uomo al petto",
+  "fonte_alto": "parapetto di graticcio sul terrapieno all'altezza del petto di chi sta in cima (ricostruzioni di castellari, es. Castell Henllys): 1,5-1,9 m; prima 1,2 m leggeva come una staccionata"
  },
  "terrapieno": {
   "alto_m": [
@@ -151,5 +152,54 @@
  "scortecciati": 0.75,
  "fonti": {
   "scortecciati": "ricostruzioni archeologiche (Groß Raden, Archeon, Sutton Hoo): pali scortecciati e grigi, fessure da ritiro lunghe, piede scurito; la corteccia resta su pochi pali"
- }
+ },
+ "terreno": {
+  "margine_x_m": 1.0,
+  "fuori_m": 3.0,
+  "dentro_m": 3.2,
+  "oltre_fossato_m": 1.8,
+  "fonte": "misura d'uso: nel set da 10 la palizzata deve occupare quasi tutto il pezzo di terreno (tratto 18-22 m, prima 12-14 m su un terreno di 16 x 9 m)"
+ },
+ "gomito": {
+  "corridoio_m": [
+   2.6,
+   3.4
+  ],
+  "sormonto_m": [
+   1.2,
+   2.2
+  ],
+  "fonte": "ingressi a gomito di castellari e palizzate altomedievali (schermo di pali dietro il varco e ritorno): canonico, misure stimate"
+ },
+ "porta": {
+  "dal_generatore": true,
+  "tipo_della_porta": {
+   "porta_con_torretta": "porta_a_torre",
+   "varco_con_battenti": "varco_con_battenti",
+   "porta_a_gomito": [
+    "varco_con_battenti",
+    "porta_con_tettoia"
+   ]
+  },
+  "togli": [
+   "suolo",
+   "carte",
+   "prato",
+   "erba",
+   "terreno",
+   "piante",
+   "acqua",
+   "Camera",
+   "Light",
+   "Cube"
+  ],
+  "quota_m": 0.0,
+  "nota": "interruttore: con dal_generatore la palizzata lancia porta_palizzata.py con LUCE, PALIZZATA_ACCANTO=0, PALIZZATA_ALTA, PALO_D (e FOSSO) e la mette nel varco; con SCHEDE porta_esterna la mette la scena",
+  "passaggio_di_terra": 0.35,
+  "fonte_fuori": "davanti alla porta: ponte di legno sul fosso o fosso interrotto da un passaggio di terra (ingressi dei castellari e delle motte): stima delle frequenze",
+  "palizzata_alta_min_m": 2.8,
+  "nota_alta": "col graticcio basso la porta passa comunque sotto stipiti alti: un varco va attraversato in piedi e col carro (luce ≥ 2,4 m)"
+ },
+ "prato_passo_m": 0.14,
+ "fonte_prato": "misura d'uso: carte d'erba ogni 14 cm (recinzione 11 cm), perché la palizzata lunga col prato fitto porta il set oltre i 32 MB"
 }

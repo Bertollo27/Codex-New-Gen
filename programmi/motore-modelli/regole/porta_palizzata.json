@@ -1,0 +1,141 @@
+{
+ "formato": "regole/1",
+ "pezzo": "porta_palizzata",
+ "nota": "Porta della palizzata (G4, difese). Struttura minima in codice/porta_palizzata.py; variabili e coerenze dalla scheda; palo, fossato e camminamento letti da regole/palizzata.json («aggancio»).",
+ "aggancio": {
+  "chi_decide": "la porta: luce, stipiti e punti dove la palizzata si chiude sono scritti in porta_palizzata.json di ogni esemplare («agganci»)",
+  "luce_m": [
+   2.6,
+   3.4
+  ],
+  "stipite_diametro_m": [
+   0.3,
+   0.45
+  ],
+  "stipiti": "asse a ±(luce/2 + diametro/2); la palizzata riprende da ±(luce/2 + diametro)",
+  "palizzata": "stessa altezza e stesso palo di regole/palizzata.json; la porta porta con sé un tratto di 2,2-3,0 m per lato",
+  "ponte": "dal varco (y=-0,25) al bordo di fuori del fossato + 0,6 m; piano a raso col varco",
+  "torre": "ritti agli angoli: x=±asse degli stipiti, y da -0,15 a profondità-0,15; tetto da tetto.py (conico_o_piramidale, solo_tetto)",
+  "fonte": "stima, concordata col thread delle recinzioni e della palizzata"
+ },
+ "misure": {
+  "larghezza_varco": {
+   "campo": [
+    2.6,
+    3.4
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json: passa un carro (2,2-2,5 m) col gioco; uguale alla luce prevista da regole/palizzata.json"
+  },
+  "altezza_varco": {
+   "campo": [
+    2.4,
+    3.2
+   ],
+   "moda": 2.7,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json: passa un carro col fieno basso o un cavaliere chinato"
+  },
+  "stipite_diametro": {
+   "campo": [
+    0.3,
+    0.45
+   ],
+   "moda": 0.36,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json: più grossi dei pali della palizzata (0,20-0,32)"
+  },
+  "anta_spessore": {
+   "campo": [
+    0.05,
+    0.09
+   ],
+   "moda": 0.065,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json: tavoloni spaccati e piallati d'ascia"
+  },
+  "torre_alta": {
+   "campo": [
+    5.5,
+    7.5
+   ],
+   "moda": 6.3,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json: piano di guardia 1,5-2,5 m sopra le punte della palizzata, come la torretta di regole/palizzata.json"
+  },
+  "ponte_largo": {
+   "campo": [
+    2.4,
+    3.2
+   ],
+   "moda": 2.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json"
+  },
+  "ponte_campata": {
+   "campo": [
+    2.0,
+    3.2
+   ],
+   "moda": 2.6,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json: distanza fra due cavalletti di pali: travi di tronco da 0,25-0,3 m"
+  },
+  "tavola_ponte_larga": {
+   "campo": [
+    0.18,
+    0.32
+   ],
+   "moda": 0.24,
+   "unita": "m",
+   "fonte": "scheda delle variabili porta_palizzata.json"
+  }
+ },
+ "segni": {
+  "piede_marcio": {
+   "cursore": "usura",
+   "motivo": "pali e stipiti marciscono a filo del terreno o dell'acqua (FHWA: decay at the waterline)"
+  },
+  "anta_ceduta": {
+   "cursore": "usura",
+   "probabilita": 0.5,
+   "motivo": "cancelli vecchi: l'anta cala dal lato libero e striscia, l'arco consumato in terra"
+  },
+  "tavole_mancanti_o_rotte": {
+   "cursore": "usura",
+   "motivo": "USDA timber decks, FHWA: tavole del ponte marce, spezzate o mancanti"
+  },
+  "rattoppo_chiaro": {
+   "cursore": "usura",
+   "motivo": "tavola o palo nuovo e chiaro al posto del marcio"
+  }
+ },
+ "fonti_foto": [
+  "Hen Domen (Montgomeryshire), ricostruzione di Higham e Barker: varco col ponte, camminamenti presunti (intarch.ac.uk/journal/issue8/huggett)",
+  "Bachritterburg Kanzach: torre a ritti di quercia di Eschelbronn 1271, piano di difesa a sbalzo da Amorbach (Mittelstraß, BLB Rekonstruktion Turmburg)",
+  "Arazzo di Bayeux, scena 19: assedio di Dinan, palizzata col ponte e le torce",
+  "FHWA Bridge visual inspection e USDA Forest Service timber decks: tavole del ponte marce, allentate o mancanti, piede dei pali marcio a filo d'acqua"
+ ],
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "porta_palizzata",
+  "tutte": true,
+  "file": "schede-variabili/porta_palizzata.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "battenti": "struttura.battenti",
+   "costruzione_anta": "struttura.costruzione_anta",
+   "aperta": "struttura.aperta",
+   "chiusura": "struttura.chiusura",
+   "sopra": "sopra_addosso.sopra",
+   "oggetti": "sopra_addosso.oggetti",
+   "fuori": "attorno.fuori",
+   "dentro": "attorno.dentro",
+   "ferramenta": "materiali_finitura_decoro.ferramenta",
+   "legno": "materiali_finitura_decoro.legno"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "formato": "materiale/1",
+ "id": "legno.pino",
+ "gruppo": "materiale",
+ "famiglia": "legno",
+ "titolo": "Pino",
+ "peso": 0.2,
+ "descrizione": "giallo-arancio, anelli tardivi bruno-rossicci molto marcati e resinosi, nodi grossi e scuri",
+ "colori": {
+  "base": [
+   0.68,
+   0.48,
+   0.27
+  ],
+  "vena": [
+   0.5,
+   0.29,
+   0.14
+  ],
+  "chiaro": [
+   0.78,
+   0.6,
+   0.38
+  ]
+ },
+ "passo_anelli": 0.007,
+ "contrasto_vena": 0.75,
+ "nodi_per": 2.2,
+ "intarsio": [
+  0.86,
+  0.74,
+  0.55
+ ],
+ "fonte": "colori indicativi (sRGB) da campioni noti di pino silvestre segato; anelli tardivi più scuri e larghi dell'abete (thread degli impianti dei mestieri, 25/12)",
+ "lusso": 0.03,
+ "fonte_lusso": "scala di Nico (24/12: contadino, borghese a metà, nobile, re in cima; gradini intermedi aggiunti su suo invito)"
+}

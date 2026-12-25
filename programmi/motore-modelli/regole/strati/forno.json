@@ -1,0 +1,294 @@
+[
+ {
+  "tipo": "cupola_addossata",
+  "cupola": "argilla",
+  "bocca": "arco_a_tutto_sesto",
+  "chiusura": "aperta",
+  "cappa": "nessuna",
+  "sotto": "legnaia_ad_arco",
+  "dentro": "fuoco_acceso",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "tirabrace_di_ferro",
+   "spazzatoio"
+  ],
+  "pani": [
+   "cestini_di_lievitazione"
+  ],
+  "segni": [
+   "crepe_a_raggiera_sulla_cupola",
+   "rattoppo_d_argilla_fresca"
+  ],
+  "madia": "madia_a_tronco_scavato",
+  "legna": "fascine_ammucchiate",
+  "a_terra": [
+   "sacchi_di_farina"
+  ],
+  "superficie": "argilla_crepata",
+  "legno": "castagno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cupola_in_cassa_di_muratura",
+  "cupola": "mattoni",
+  "bocca": "arco_ribassato",
+  "chiusura": "sportello_di_ferro",
+  "cappa": "cappa_sopra_la_bocca",
+  "sotto": "ceneraio_piccolo",
+  "dentro": "pani_che_cuociono",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "pale_piccole",
+   "rastrelliera_a_muro"
+  ],
+  "pani": [
+   "pani_tondi_sulla_tavola",
+   "pagnotte_sullo_scaffale"
+  ],
+  "segni": [
+   "piano_davanti_consumato"
+  ],
+  "madia": "tavola_su_cavalletti",
+  "legna": "ciocchi_spaccati",
+  "a_terra": [
+   "sacchi_di_farina",
+   "setaccio_e_staio"
+  ],
+  "superficie": "intonaco_di_calce",
+  "legno": "quercia",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "bocca_nel_muro_cupola_fuori",
+  "cupola": "pietra",
+  "bocca": "architrave_di_pietra",
+  "chiusura": "lastra_di_pietra_appoggiata",
+  "cappa": "foro_sopra_la_bocca",
+  "sotto": "pieno",
+  "dentro": "freddo_e_pulito",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "secchio_d_acqua"
+  ],
+  "pani": [
+   "focacce"
+  ],
+  "segni": [],
+  "madia": "nessuna",
+  "legna": "poca",
+  "a_terra": [
+   "cesta_di_pani"
+  ],
+  "superficie": "pietra_annerita",
+  "legno": "castagno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cupola_addossata",
+  "cupola": "pietra",
+  "bocca": "arco_ribassato",
+  "chiusura": "tavola_di_legno",
+  "cappa": "cappa_sopra_la_bocca",
+  "sotto": "legnaia_ad_arco",
+  "dentro": "braci_spinte_di_lato",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "tirabrace_di_ferro",
+   "pale_piccole",
+   "secchio_d_acqua"
+  ],
+  "pani": [
+   "pani_tondi_sulla_tavola"
+  ],
+  "segni": [
+   "bocca_sbrecciata",
+   "piano_davanti_consumato"
+  ],
+  "madia": "madia_a_cassa_con_coperchio",
+  "legna": "ciocchi_spaccati",
+  "a_terra": [
+   "setaccio_e_staio",
+   "cesta_di_pani"
+  ],
+  "superficie": "pietra_annerita",
+  "legno": "quercia",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "cupola_in_cassa_di_muratura",
+  "cupola": "pietra",
+  "bocca": "arco_a_tutto_sesto",
+  "chiusura": "lastra_di_pietra_appoggiata",
+  "cappa": "nessuna",
+  "sotto": "legnaia_ad_arco",
+  "dentro": "pani_che_cuociono",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "spazzatoio",
+   "rastrelliera_a_muro"
+  ],
+  "pani": [
+   "cestini_di_lievitazione",
+   "pagnotte_sullo_scaffale"
+  ],
+  "segni": [
+   "crepe_a_raggiera_sulla_cupola"
+  ],
+  "madia": "madia_a_cassa_con_coperchio",
+  "legna": "fascine_ammucchiate",
+  "a_terra": [
+   "sacchi_di_farina"
+  ],
+  "superficie": "intonaco_di_calce",
+  "legno": "abete",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "bocca_nel_muro_cupola_fuori",
+  "cupola": "mattoni",
+  "bocca": "arco_a_tutto_sesto",
+  "chiusura": "sportello_di_ferro",
+  "cappa": "cappa_sopra_la_bocca",
+  "sotto": "legnaia_ad_arco",
+  "dentro": "fuoco_acceso",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "tirabrace_di_ferro",
+   "spazzatoio"
+  ],
+  "pani": [],
+  "segni": [
+   "bocca_sbrecciata"
+  ],
+  "madia": "tavola_su_cavalletti",
+  "legna": "fascine_ammucchiate",
+  "a_terra": [
+   "sacchi_di_farina",
+   "cesta_di_pani"
+  ],
+  "superficie": "argilla_crepata",
+  "legno": "abete",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "cupola_addossata",
+  "cupola": "mattoni",
+  "bocca": "architrave_di_pietra",
+  "chiusura": "aperta",
+  "cappa": "foro_sopra_la_bocca",
+  "sotto": "ceneraio_piccolo",
+  "dentro": "freddo_e_pulito",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "pale_piccole",
+   "rastrelliera_a_muro",
+   "spazzatoio"
+  ],
+  "pani": [
+   "pagnotte_sullo_scaffale",
+   "focacce"
+  ],
+  "segni": [
+   "rattoppo_d_argilla_fresca"
+  ],
+  "madia": "madia_a_cassa_con_coperchio",
+  "legna": "poca",
+  "a_terra": [
+   "setaccio_e_staio"
+  ],
+  "superficie": "intonaco_di_calce",
+  "legno": "quercia",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "cupola_in_cassa_di_muratura",
+  "cupola": "argilla",
+  "bocca": "architrave_di_pietra",
+  "chiusura": "tavola_di_legno",
+  "cappa": "cappa_sopra_la_bocca",
+  "sotto": "pieno",
+  "dentro": "braci_spinte_di_lato",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "tirabrace_di_ferro",
+   "secchio_d_acqua"
+  ],
+  "pani": [
+   "pani_tondi_sulla_tavola",
+   "focacce"
+  ],
+  "segni": [
+   "piano_davanti_consumato",
+   "bocca_sbrecciata"
+  ],
+  "madia": "madia_a_tronco_scavato",
+  "legna": "ciocchi_spaccati",
+  "a_terra": [
+   "sacchi_di_farina"
+  ],
+  "superficie": "argilla_crepata",
+  "legno": "castagno",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "cupola_addossata",
+  "cupola": "argilla",
+  "bocca": "arco_a_tutto_sesto",
+  "chiusura": "lastra_di_pietra_appoggiata",
+  "cappa": "nessuna",
+  "sotto": "pieno",
+  "dentro": "pani_che_cuociono",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "pale_piccole",
+   "spazzatoio",
+   "secchio_d_acqua"
+  ],
+  "pani": [
+   "cestini_di_lievitazione",
+   "pani_tondi_sulla_tavola"
+  ],
+  "segni": [
+   "crepe_a_raggiera_sulla_cupola",
+   "bocca_sbrecciata"
+  ],
+  "madia": "tavola_su_cavalletti",
+  "legna": "fascine_ammucchiate",
+  "a_terra": [
+   "cesta_di_pani",
+   "sacchi_di_farina"
+  ],
+  "superficie": "argilla_crepata",
+  "legno": "abete",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "bocca_nel_muro_cupola_fuori",
+  "cupola": "pietra",
+  "bocca": "arco_ribassato",
+  "chiusura": "tavola_di_legno",
+  "cappa": "foro_sopra_la_bocca",
+  "sotto": "ceneraio_piccolo",
+  "dentro": "freddo_e_pulito",
+  "attrezzi": [
+   "pala_lunga_di_legno",
+   "tirabrace_di_ferro",
+   "rastrelliera_a_muro"
+  ],
+  "pani": [
+   "pagnotte_sullo_scaffale"
+  ],
+  "segni": [
+   "piano_davanti_consumato",
+   "rattoppo_d_argilla_fresca"
+  ],
+  "madia": "nessuna",
+  "legna": "poca",
+  "a_terra": [
+   "setaccio_e_staio"
+  ],
+  "superficie": "pietra_annerita",
+  "legno": "quercia",
+  "lusso": 0.4
+ }
+]

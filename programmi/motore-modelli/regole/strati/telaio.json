@@ -1,0 +1,259 @@
+[
+ {
+  "tipo": "telaio_a_pedali_stretto",
+  "licci": "due_licci",
+  "sospensione": "carrucole_sul_castello",
+  "cassa": "cassa_appesa_in_alto",
+  "arresto": "ruota_a_denti_e_arpione",
+  "sedile": "panca_incastrata",
+  "tela": "a_meta",
+  "disegno": "tela_semplice",
+  "sul_telaio": [
+   "navetta_nel_passo",
+   "navette_sul_petto"
+  ],
+  "segni": [
+   "subbio_lucido_d_uso",
+   "peluria_e_fili_a_terra"
+  ],
+  "accanto": [
+   "filatoio_a_ruota_grande",
+   "cesta_di_gomitoli_e_matasse"
+  ],
+  "posto": "davanti_alla_finestra",
+  "legno": "quercia",
+  "filato": "lana_naturale",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "telaio_a_pedali_stretto",
+  "licci": "quattro_licci",
+  "sospensione": "rullo_a_bilanciere",
+  "cassa": "cassa_su_perni_in_basso",
+  "arresto": "leva_nei_fori",
+  "sedile": "sgabello",
+  "tela": "appena_ordita",
+  "disegno": "saia_diagonale",
+  "sul_telaio": [
+   "tempiale",
+   "forbici_appese"
+  ],
+  "segni": [
+   "filo_rotto_annodato"
+  ],
+  "accanto": [
+   "arcolaio",
+   "incannatoio",
+   "conocchia_appoggiata"
+  ],
+  "posto": "vicino_alla_porta",
+  "legno": "faggio",
+  "filato": "lino",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "telaio_verticale_a_pesi",
+  "licci": "due_licci",
+  "sospensione": "carrucole_sul_castello",
+  "cassa": "cassa_appesa_in_alto",
+  "arresto": "corda_avvolta",
+  "sedile": "panca_incastrata",
+  "tela": "a_meta",
+  "disegno": "righe_colorate",
+  "sul_telaio": [
+   "navette_sul_petto"
+  ],
+  "segni": [
+   "peluria_e_fili_a_terra"
+  ],
+  "accanto": [
+   "conocchia_appoggiata",
+   "cesta_di_gomitoli_e_matasse"
+  ],
+  "posto": "davanti_alla_finestra",
+  "legno": "abete",
+  "filato": "lana_naturale",
+  "lusso": 0.0
+ },
+ {
+  "tipo": "telaio_largo_a_due",
+  "licci": "quattro_licci",
+  "sospensione": "carrucole_sul_castello",
+  "cassa": "cassa_appesa_in_alto",
+  "arresto": "ruota_a_denti_e_arpione",
+  "sedile": "panca_lunga_per_due",
+  "tela": "quasi_finita",
+  "disegno": "saia_diagonale",
+  "sul_telaio": [
+   "navetta_nel_passo",
+   "tempiale",
+   "lucerna_appesa"
+  ],
+  "segni": [
+   "subbio_lucido_d_uso",
+   "licci_rattoppati_con_spago"
+  ],
+  "accanto": [
+   "orditoio_a_muro",
+   "panno_piegato_finito",
+   "incannatoio"
+  ],
+  "posto": "davanti_alla_finestra",
+  "legno": "quercia",
+  "filato": "lana_tinta",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "telaio_a_pedali_stretto",
+  "licci": "tre_licci",
+  "sospensione": "leve_in_alto",
+  "cassa": "cassa_appesa_in_alto",
+  "arresto": "corda_avvolta",
+  "sedile": "panca_incastrata",
+  "tela": "quasi_finita",
+  "disegno": "saia_diagonale",
+  "sul_telaio": [
+   "navette_sul_petto",
+   "forbici_appese"
+  ],
+  "segni": [
+   "licci_rattoppati_con_spago",
+   "filo_rotto_annodato"
+  ],
+  "accanto": [
+   "filatoio_a_ruota_grande",
+   "arcolaio"
+  ],
+  "posto": "in_mezzo_alla_stanza",
+  "legno": "abete",
+  "filato": "lana_naturale",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "telaio_verticale_a_pesi",
+  "licci": "tre_licci",
+  "sospensione": "rullo_a_bilanciere",
+  "cassa": "cassa_su_perni_in_basso",
+  "arresto": "leva_nei_fori",
+  "sedile": "sgabello",
+  "tela": "quasi_finita",
+  "disegno": "quadri",
+  "sul_telaio": [
+   "navetta_nel_passo"
+  ],
+  "segni": [
+   "subbio_lucido_d_uso"
+  ],
+  "accanto": [
+   "filatoio_a_ruota_grande",
+   "panno_piegato_finito"
+  ],
+  "posto": "in_mezzo_alla_stanza",
+  "legno": "quercia",
+  "filato": "lana_tinta",
+  "lusso": 0.12
+ },
+ {
+  "tipo": "telaio_a_pedali_stretto",
+  "licci": "due_licci",
+  "sospensione": "rullo_a_bilanciere",
+  "cassa": "cassa_su_perni_in_basso",
+  "arresto": "ruota_a_denti_e_arpione",
+  "sedile": "sgabello",
+  "tela": "a_meta",
+  "disegno": "righe_colorate",
+  "sul_telaio": [
+   "tempiale",
+   "navette_sul_petto"
+  ],
+  "segni": [
+   "peluria_e_fili_a_terra",
+   "subbio_lucido_d_uso"
+  ],
+  "accanto": [
+   "cesta_di_gomitoli_e_matasse",
+   "conocchia_appoggiata"
+  ],
+  "posto": "vicino_alla_porta",
+  "legno": "noce",
+  "filato": "lana_tinta",
+  "lusso": 0.55
+ },
+ {
+  "tipo": "telaio_largo_a_due",
+  "licci": "due_licci",
+  "sospensione": "leve_in_alto",
+  "cassa": "cassa_su_perni_in_basso",
+  "arresto": "leva_nei_fori",
+  "sedile": "panca_lunga_per_due",
+  "tela": "appena_ordita",
+  "disegno": "quadri",
+  "sul_telaio": [
+   "lucerna_appesa",
+   "forbici_appese"
+  ],
+  "segni": [
+   "filo_rotto_annodato",
+   "peluria_e_fili_a_terra"
+  ],
+  "accanto": [
+   "arcolaio",
+   "orditoio_a_muro",
+   "cesta_di_gomitoli_e_matasse"
+  ],
+  "posto": "in_mezzo_alla_stanza",
+  "legno": "faggio",
+  "filato": "lana_naturale",
+  "lusso": 0.4
+ },
+ {
+  "tipo": "telaio_verticale_a_pesi",
+  "licci": "quattro_licci",
+  "sospensione": "leve_in_alto",
+  "cassa": "cassa_appesa_in_alto",
+  "arresto": "corda_avvolta",
+  "sedile": "panca_incastrata",
+  "tela": "appena_ordita",
+  "disegno": "tela_semplice",
+  "sul_telaio": [],
+  "segni": [
+   "licci_rattoppati_con_spago"
+  ],
+  "accanto": [
+   "incannatoio",
+   "conocchia_appoggiata",
+   "arcolaio"
+  ],
+  "posto": "vicino_alla_porta",
+  "legno": "faggio",
+  "filato": "lino",
+  "lusso": 0.0
+ },
+ {
+  "tipo": "telaio_a_pedali_stretto",
+  "licci": "due_licci",
+  "sospensione": "carrucole_sul_castello",
+  "cassa": "cassa_appesa_in_alto",
+  "arresto": "leva_nei_fori",
+  "sedile": "panca_incastrata",
+  "tela": "a_meta",
+  "disegno": "tela_semplice",
+  "sul_telaio": [
+   "navetta_nel_passo",
+   "lucerna_appesa"
+  ],
+  "segni": [
+   "subbio_lucido_d_uso",
+   "peluria_e_fili_a_terra"
+  ],
+  "accanto": [
+   "filatoio_a_ruota_grande",
+   "orditoio_a_muro",
+   "panno_piegato_finito"
+  ],
+  "posto": "davanti_alla_finestra",
+  "legno": "abete",
+  "filato": "lino",
+  "lusso": 0.25
+ }
+]

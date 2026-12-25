@@ -22,6 +22,7 @@ cx = sum(p.x for p in pts) / len(pts); cy = sum(p.y for p in pts) / len(pts)
 lar = max(max(p.x for p in pts) - min(p.x for p in pts), 1.5)
 cam = bpy.data.cameras.new("cam"); cam.lens = 28; co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 d = 0.95 * lar + 1.6
+if ag.get("vista_azimut") and len(a) <= i + 2: AZ = float(ag["vista_azimut"])          # dal lato dove stanno gli attrezzi
 if (ag.get("macine") or {}).get("vista_azimut"): AZ = float(ag["macine"]["vista_azimut"])     # dove il davanti è chiuso da travi (cassa del mulino a vento)
 az = math.radians(AZ)
 g = Vector((cx, cy, 0.85))
@@ -33,6 +34,12 @@ if not os.environ.get("MIRA") and ag.get("macine"):      # mulino: a metà fra l
     mc = ag["macine"]; os.environ["MIRA"] = f"{mc.get('x_vista', mc['x'])},{mc.get('y_vista', mc['y'] + 0.2)},{max(0.9, mc['base_z'] * 0.75)},{4.6 + 0.4 * max(0, ing[0] - 4.4) + mc.get('vista_in_piu', 0)}"
 if not os.environ.get("MIRA") and ag.get("bocca"):       # forni: la bocca e quel che c'è attorno (madia, pale)
     bo = ag["bocca"]; os.environ["MIRA"] = f"{bo['x']},{bo['y'] - 0.3},{bo['altezza_piano'] * 0.9},{4.6 + 0.3 * max(0, ing[0] - 4.6)}"
+if not os.environ.get("MIRA") and ag.get("tornio"):       # tornio del vasaio: la ruota e la bottega attorno
+    to = ag["tornio"]; os.environ["MIRA"] = f"{to['x']},{to['y'] + 0.2},{to['testa_z'] * 0.8},4.8"
+if not os.environ.get("MIRA") and ag.get("fornace"):      # fornace all'aperto: la bocca, la fornace e quel che c'è attorno
+    fn = ag["fornace"]; os.environ["MIRA"] = f"{fn['x']},{fn['y'] - 0.6},{fn['cima_z'] * 0.45},{6.2 + 1.2 * max(0, fn['raggio'] - 1.0)}"
+if not os.environ.get("MIRA") and ag.get("telaio"):      # telaio: il centro del telaio all'altezza del petto
+    te = ag["telaio"]; os.environ["MIRA"] = f"{(te['x0'] + te['x1']) / 2},{(te['y_davanti'] + te['y_dietro']) / 2},{te.get('petto_z', 1.1) * 0.9},{4.4 + 0.5 * max(0, te['x1'] - te['x0'] - 1.6)}"
 if os.environ.get("MIRA"):                     # MIRA="x,y,z,distanza": inquadratura da vicino
     mx, my, mz, d = map(float, os.environ["MIRA"].split(",")); g = Vector((mx, my, mz)); cx, cy = mx, my; co.location = Vector((cx + d * math.sin(az), cy - d * math.cos(az), ALT))
 co.rotation_euler = (g - co.location).to_track_quat("-Z", "Y").to_euler()

@@ -1,0 +1,34 @@
+{
+ "formato": "regole/1",
+ "pezzo": "fornace",
+ "nota": "Fornace del vasaio all'aperto (impianti dei mestieri, 25/12). Struttura minima in codice/fornace.py (parti comuni in codice/mestieri_comune.py); variabili, misure e coerenze dalla scheda ricerca-reale/schede-variabili/fornace_vasaio.json; tinte in materiali/tinte/fornace.json. Il tornio è un altro pezzo (tornio).",
+ "misure": {},
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "variabili": {
+  "scheda": "fornace_vasaio",
+  "tutte": true,
+  "file": "schede-variabili/fornace_vasaio.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "copertura": "struttura.copertura",
+   "parete": "struttura.parete",
+   "prefurnio": "struttura.prefurnio",
+   "fossa": "struttura.fossa",
+   "momento": "sopra_addosso.momento",
+   "segni": "sopra_addosso.segni",
+   "attorno": "attorno.attorno",
+   "argilla": "materiali_finitura_decoro.argilla",
+   "essenza": "materiali_finitura_decoro.legno"
+  },
+  "nota": "ogni fornace scrive in regole.variabili valore e stato; la copertura provvisoria va con la fornace carica o in cottura, la bocca aperta con quella vuota o sfornata (scheda, coerenza copertura_e_carico); il fumo non si costruisce (il .glb non porta i volumi)"
+ }
+}
