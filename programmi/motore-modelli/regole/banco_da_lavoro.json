@@ -1,0 +1,401 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "banco_da_lavoro",
+ "nodo": "O12221 mobile",
+ "nota": "Struttura minima del banco da lavoro: un piano spesso (una o due assi) su un sostegno (gambe divaricate a tenone passante, cavalletti, ceppi di tronco) e ciò che il mestiere ci lascia sopra e addosso. Tipo, mestiere, gambe, accessori (arresto di piallatura, fori per il valletto, ripiano), piano, legno, sopra e posizione vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/banco_da_lavoro.json). Riferimenti dal vero: Mendelsche Hausbuch (Norimberga 1425-1600: falegnami, bottai, calzolai al banco: piano spesso, gambe divaricate passanti con cunei, valletto, arresto di piallatura dentato), banco di Saalburg (romano, gambe divaricate passanti), banchi da bottega con lo sportello ribaltabile sulla strada (Pompei, Hausbuch, vedute del XV sec.); il piano usato si incava nel mezzo, si riempie di tagli, colpi e macchie del mestiere, le teste si fendono.",
+ "misure": {
+  "alto_lavoro": {
+   "campo": [
+    0.72,
+    0.9
+   ],
+   "moda": 0.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili: alto 0,4-0,9 m, moda 0,8 (stima); il banco da piedi sta all'altezza del polso"
+  },
+  "alto_basso": {
+   "campo": [
+    0.4,
+    0.5
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "scheda delle variabili: banco basso 0,4-0,5 m"
+  },
+  "alto_vendita": {
+   "campo": [
+    0.75,
+    0.9
+   ],
+   "moda": 0.82,
+   "unita": "m",
+   "fonte": "canonico: lo sportello ribaltato all'altezza del davanzale della bottega"
+  },
+  "lungo": {
+   "campo": [
+    1.4,
+    2.6
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili: lungo 1,2-3 m, moda 2 (stima)"
+  },
+  "lungo_basso": {
+   "campo": [
+    1.2,
+    1.7
+   ],
+   "moda": 1.45,
+   "unita": "m",
+   "fonte": "canonico: panche da calzolaio e da bottaio, a cavalcioni"
+  },
+  "lungo_vendita": {
+   "campo": [
+    1.1,
+    1.7
+   ],
+   "moda": 1.4,
+   "unita": "m",
+   "fonte": "canonico: sportelli di bottega larghi quanto l'apertura"
+  },
+  "profondo": {
+   "campo": [
+    0.45,
+    0.75
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "scheda delle variabili: profondo 0,4-0,8, moda 0,55 (stima)"
+  },
+  "profondo_basso": {
+   "campo": [
+    0.26,
+    0.36
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "canonico: il banco da sedere si cavalca"
+  },
+  "profondo_vendita": {
+   "campo": [
+    0.4,
+    0.55
+   ],
+   "moda": 0.46,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "spessore_piano": {
+   "campo": [
+    0.07,
+    0.13
+   ],
+   "moda": 0.1,
+   "unita": "m",
+   "fonte": "scheda delle variabili: spessore 0,06-0,15, moda 0,1 (stima)"
+  },
+  "spessore_asse": {
+   "campo": [
+    0.05,
+    0.075
+   ],
+   "moda": 0.06,
+   "unita": "m",
+   "fonte": "canonico: tavola su cavalletti, panca bassa e sportello sono assi, non piani"
+  },
+  "gamba": {
+   "campo": [
+    0.075,
+    0.11
+   ],
+   "moda": 0.09,
+   "unita": "m",
+   "fonte": "canonico: gambe squadrate d'ascia 8-11 cm"
+  },
+  "divaricata_gradi": {
+   "campo": [
+    4,
+    9
+   ],
+   "moda": 6,
+   "unita": "gradi",
+   "fonte": "canonico: Saalburg e Hausbuch, gambe aperte di pochi gradi"
+  },
+  "ceppo_diametro": {
+   "campo": [
+    0.3,
+    0.45
+   ],
+   "moda": 0.36,
+   "unita": "m",
+   "fonte": "canonico: rocchi di tronco da spaccare usati come sostegno"
+  },
+  "testa_martello_lunga": {
+   "campo": [
+    0.065,
+    0.114
+   ],
+   "moda": 0.09,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega: 3 teste di martello di Coppergate 65-114 mm (Ottaway 1989)"
+  },
+  "testa_ascia_lunga": {
+   "campo": [
+    0.057,
+    0.152
+   ],
+   "moda": 0.12,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega: 4 teste d'ascia di Coppergate 57-152 mm"
+  },
+  "incudine_alta": {
+   "campo": [
+    0.3,
+    0.45
+   ],
+   "moda": 0.36,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega (stima): incudine su ceppo, piano all'altezza del polso"
+  },
+  "mola_diametro": {
+   "campo": [
+    0.4,
+    1.0
+   ],
+   "moda": 0.6,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega (canonico)"
+  },
+  "scalpello_lungo": {
+   "campo": [
+    0.077,
+    0.155
+   ],
+   "moda": 0.11,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega: Coppergate 77-155 mm (ferro)"
+  },
+  "trivella_lunga": {
+   "campo": [
+    0.074,
+    0.327
+   ],
+   "moda": 0.2,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega: 8 trivelle di Coppergate 74-327 mm"
+  },
+  "forbici_a_molla_lunghe": {
+   "campo": [
+    0.13,
+    0.205
+   ],
+   "moda": 0.17,
+   "unita": "m",
+   "fonte": "scheda attrezzo_bottega: forbici a molla di Coppergate 129-204 mm"
+  }
+ },
+ "struttura": {
+  "traverse": {
+   "opzioni": [
+    "lunghe_basse",
+    "a_H",
+    "nessuna"
+   ],
+   "pesi": [
+    0.5,
+    0.35,
+    0.15
+   ],
+   "fonte": "canonico: le gambe divaricate passanti reggono anche senza traverse (Saalburg)"
+  },
+  "valletto_presente": {
+   "opzioni": [
+    true,
+    false
+   ],
+   "pesi": [
+    0.7,
+    0.3
+   ],
+   "fonte": "canonico: il valletto piantato in un foro o appeso al muro"
+  }
+ },
+ "segni": {
+  "piano_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "a forza di piallare e strofinare il piano si incava nel mezzo e lo spigolo davanti si arrotonda"
+  },
+  "colpi_e_tagli": {
+   "cursore": "usura",
+   "conteggio": [
+    6,
+    28
+   ],
+   "motivo": "colpi di martello, tagli di coltello e di sega che sconfinano nel piano"
+  },
+  "macchie": {
+   "cursore": "usura",
+   "probabilita": 0.75,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "olio, colla, tinta, sangue o cera secondo il mestiere, dove si lavora"
+  },
+  "crepe_di_testa": {
+   "cursore": "eta",
+   "probabilita": 0.65,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il legno spesso si fende dalle teste seccando: fessure che partono dalla testa e si chiudono verso il mezzo"
+  },
+  "bruciature": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il fabbro appoggia il ferro caldo: bruciature tonde e striscie nere"
+  },
+  "tarlo": {
+   "cursore": "eta",
+   "probabilita": 0.25,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "forellini di tarlo più fitti in basso, sul legno chiaro"
+  },
+  "piedi_sporchi": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "terra e umido salgono dal pavimento: piedi più scuri, spigoli sbrecciati"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "tipo",
+   "mestiere",
+   "legno",
+   "materiale",
+   "posizione",
+   "gambe",
+   "accessori",
+   "piano",
+   "sopra"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.tavola_su_cavalletti",
+    "tipo.banco_pesante_a_quattro_gambe",
+    "tipo.banco_basso_da_sedere",
+    "tipo.banco_con_morsa_di_legno",
+    "tipo.banco_di_vendita_ribaltabile"
+   ],
+   "mestiere": [
+    "mestiere.falegname",
+    "mestiere.calzolaio_o_conciatore",
+    "mestiere.fabbro",
+    "mestiere.tessitore_o_sarto",
+    "mestiere.macellaio",
+    "mestiere.casa"
+   ],
+   "gambe": [
+    "gambe.quattro_divaricate_a_tenone",
+    "gambe.cavalletti",
+    "gambe.blocchi_di_tronco"
+   ],
+   "accessori": [
+    "accessori.nessuno",
+    "accessori.arresto_di_piallatura",
+    "accessori.fori_per_valletto",
+    "accessori.ripiano_sotto"
+   ],
+   "sopra": [
+    "sopra.attrezzi_sparsi",
+    "sopra.pezzo_in_lavorazione",
+    "sopra.trucioli",
+    "sopra.vuoto"
+   ],
+   "posizione": [
+    "posizione.sotto_la_finestra",
+    "posizione.contro_il_muro",
+    "posizione.al_centro_della_bottega",
+    "posizione.sotto_la_tettoia_esterna"
+   ],
+   "legno": [
+    "legno.quercia",
+    "legno.faggio",
+    "legno.olmo"
+   ],
+   "piano": [
+    "piano.asse_unica_spessa",
+    "piano.due_assi"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda sono costruiti; dove un valore non ha senso per il tipo (gambe dello sportello, morsa da calzolaio) la forma lo segna «non si applica» con il motivo"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/banco_da_lavoro.json",
+  "scheda": "banco_da_lavoro",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "mestiere": "forma_base.mestiere",
+   "sopra": "sopra_addosso.sopra",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "tipo",
+    "mestiere"
+   ],
+   [
+    "gambe",
+    "accessori",
+    "piano"
+   ],
+   [
+    "legno",
+    "sopra"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "gambe.cavalletti": [
+    "tipo=banco_basso_da_sedere",
+    "tipo=banco_con_morsa_di_legno",
+    "tipo=banco_di_vendita_ribaltabile"
+   ],
+   "accessori.arresto_di_piallatura": [
+    "tipo=banco_basso_da_sedere",
+    "tipo=banco_di_vendita_ribaltabile"
+   ],
+   "accessori.fori_per_valletto": [
+    "tipo=banco_basso_da_sedere",
+    "tipo=banco_di_vendita_ribaltabile"
+   ],
+   "accessori.ripiano_sotto": [
+    "tipo=banco_di_vendita_ribaltabile"
+   ]
+  }
+ }
+}

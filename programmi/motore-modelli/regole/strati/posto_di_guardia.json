@@ -1,0 +1,12 @@
+[
+ {"tipo":"riparo_addossato","pareti":"graticcio_e_argilla","manto":"paglia","arredi":["panca","braciere","rastrelliera_di_lance","corno_appeso"],"fuori":"legna_accatastata","legno":"quercia","stato":"stato.vecchio"},
+ {"tipo":"casotto_di_tavole","pareti":"assi_verticali","manto":"scandole","arredi":["panca","scudo_appeso","mantello_al_piolo"],"fuori":"ceppo_e_secchio","legno":"pino_o_abete","stato":"stato.usato"},
+ {"tipo":"garitta_su_pali","pareti":"assi_verticali","manto":"corteccia","arredi":["rastrelliera_di_lance","corno_appeso"],"fuori":"niente","legno":"castagno","stato":"stato.nuovo"},
+ {"tipo":"riparo_addossato","pareti":"assi_verticali","manto":"canna","arredi":["panca","scudo_appeso","rastrelliera_di_lance"],"fuori":"niente","legno":"pino_o_abete","stato":"stato.usato"},
+ {"tipo":"casotto_di_tavole","pareti":"graticcio_e_argilla","manto":"paglia","arredi":["panca","braciere","mantello_al_piolo","corno_appeso"],"fuori":"legna_accatastata","legno":"quercia","stato":"stato.in_rovina"},
+ {"tipo":"riparo_addossato","pareti":"aperta","manto":"scandole","arredi":["panca","braciere"],"fuori":"ceppo_e_secchio","legno":"castagno","stato":"stato.vecchio"},
+ {"tipo":"garitta_su_pali","pareti":"assi_verticali","manto":"scandole","arredi":["scudo_appeso","corno_appeso","mantello_al_piolo"],"fuori":"legna_accatastata","legno":"quercia","stato":"stato.vecchio"},
+ {"tipo":"casotto_di_tavole","pareti":"assi_verticali","manto":"corteccia","arredi":["panca","rastrelliera_di_lance","scudo_appeso","braciere"],"fuori":"niente","legno":"castagno","stato":"stato.usato"},
+ {"tipo":"riparo_addossato","pareti":"graticcio_e_argilla","manto":"canna","arredi":["panca","mantello_al_piolo"],"fuori":"ceppo_e_secchio","legno":"pino_o_abete","stato":"stato.nuovo"},
+ {"tipo":"casotto_di_tavole","pareti":"aperta","manto":"paglia","arredi":["panca","braciere","rastrelliera_di_lance","corno_appeso","scudo_appeso"],"fuori":"legna_accatastata","legno":"quercia","stato":"stato.usato"}
+]

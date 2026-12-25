@@ -1,0 +1,126 @@
+{
+ "formato": "regole/1",
+ "pezzo": "posto_di_guardia",
+ "nota": "Posto di guardia (G4, difese). Struttura minima in codice/posto_di_guardia.py; legno e trame dalla bottega delle difese (difese_legno.py); tetto da tetto.py, braciere da braciere.py.",
+ "misure": {
+  "lungo": {
+   "campo": [
+    2.0,
+    3.2
+   ],
+   "moda": 2.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili posto_di_guardia.json"
+  },
+  "profondo": {
+   "campo": [
+    1.5,
+    2.3
+   ],
+   "moda": 1.8,
+   "unita": "m",
+   "fonte": "scheda delle variabili posto_di_guardia.json"
+  },
+  "gronda": {
+   "campo": [
+    1.9,
+    2.4
+   ],
+   "moda": 2.1,
+   "unita": "m",
+   "fonte": "scheda delle variabili posto_di_guardia.json"
+  },
+  "garitta_piano": {
+   "campo": [
+    2.6,
+    3.6
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili posto_di_guardia.json"
+  }
+ },
+ "tinte": {
+  "scudo": [
+   [
+    0.62,
+    0.12,
+    0.1
+   ],
+   [
+    0.86,
+    0.78,
+    0.55
+   ],
+   [
+    0.15,
+    0.25,
+    0.45
+   ],
+   [
+    0.2,
+    0.35,
+    0.18
+   ],
+   [
+    0.85,
+    0.62,
+    0.15
+   ]
+  ],
+  "mantello": [
+   [
+    0.42,
+    0.3,
+    0.2
+   ],
+   [
+    0.3,
+    0.32,
+    0.22
+   ],
+   [
+    0.5,
+    0.18,
+    0.14
+   ],
+   [
+    0.35,
+    0.35,
+    0.38
+   ]
+  ],
+  "fonte": "colori indicativi a occhio (sRGB): smalti araldici di base e lane tinte comuni"
+ },
+ "braciere_tipo": "braciere_di_ferro",
+ "segni": {
+  "piede_marcio": {
+   "cursore": "usura",
+   "motivo": "pali marci al piede come la palizzata"
+  },
+  "fuliggine": {
+   "cursore": "usura",
+   "motivo": "travi e pareti annerite sopra il braciere"
+  },
+  "argilla_caduta": {
+   "cursore": "usura",
+   "motivo": "graticcio: l'argilla cade in basso per la pioggia e gli urti e lascia vedere le verghe"
+  }
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "posto_di_guardia",
+  "tutte": true,
+  "file": "schede-variabili/posto_di_guardia.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "pareti": "struttura.pareti",
+   "arredi": "sopra_addosso.arredi",
+   "fuori": "attorno.fuori",
+   "legno": "materiali_finitura_decoro.legno",
+   "manto": "struttura.manto"
+  }
+ }
+}

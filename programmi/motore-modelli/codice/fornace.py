@@ -158,10 +158,11 @@ if __name__ == "__main__":
     def annerimento(col, du_m, dz_m, forza):
         """Annerimento sopra la bocca: un ventaglio che si allarga salendo e sfuma (fumo e fiamme che escono), un velo
         continuo che scurisce la trama, più nero appena sopra l'arco."""
-        larg = 0.32 + 0.55 * np.clip(dz_m, 0, None)
-        s = smooth(1.8, 0.0, dz_m) * smooth(larg, larg * 0.2, np.abs(du_m)) * (dz_m > -0.05) * forza
-        s = s + 0.4 * smooth(0.25, 0.0, dz_m) * smooth(WB * 0.9, WB * 0.45, np.abs(du_m)) * (dz_m > -0.02) * forza
-        return annerisci(col, np.clip(s, 0, 0.9))
+        # come nelle foto delle fornaci in uso: nero pieno appena sopra la bocca, poi un ventaglio largo che sale fino in cima
+        larg = 0.35 + 0.6 * np.clip(dz_m, 0, None)
+        s = (0.55 + 0.45 * smooth(2.6, 0.1, dz_m)) * smooth(larg, larg * 0.15, np.abs(du_m)) * (dz_m > -0.05) * forza * 1.15
+        s = s + 0.5 * smooth(0.35, 0.0, dz_m) * smooth(WB * 1.0, WB * 0.5, np.abs(du_m)) * (dz_m > -0.02) * forza
+        return annerisci(col, np.clip(s, 0, 0.92))
 
     # ------------------------------------------------------------------ pareti a pianta di ellisse
     def ellisse_tab(ax, ay, n=2400):
@@ -175,6 +176,8 @@ if __name__ == "__main__":
         U, V, dep, col = MU.superficie(tipo_s, Lp, h, seme, du=du)
         TH = np.interp(U, s_t, th_t); XX = ax * np.cos(TH); YY = ay * np.sin(TH); ZZ = z0 + V
         col = MU.fuliggine(U, V, col, ful, seme + 9)
+        if not dentro:                                                       # anni di cotture: la parete si scurisce verso l'alto
+            col = annerisci(col, 0.1 + 0.2 * smooth(z0, ZTOP + 0.3, ZZ) * (0.85 + 0.15 * vrum(U.shape, 20, seme + 3)))
         if segni_su and not dentro:
             davanti = np.sin(TH) < 0
             for sb, yb in BOCCHE:
@@ -268,10 +271,10 @@ if __name__ == "__main__":
     # ------------------------------------------------------------------ prefurnio: canale, arco, fossa
     def arco_conci(nome, cx, y0, verso):
         """Conci dell'arco sulla faccia esterna (pietra o mattoni di coltello) o architrave con due stipiti."""
-        dep_ = 0.26; yb = y0 + (0.03 if verso < 0 else -0.03)
+        dep_ = 0.26; yb = y0 + (-0.03 if verso < 0 else 0.03)            # sporgono 3 cm, il resto dentro il muro
         def pos_pr(P):                                                  # prisma (x, zarco) estruso lungo y verso l'interno
-            Q = ruota(P, "x", math.pi / 2)
-            if verso > 0: Q = Q * [1, -1, 1]
+            Q = ruota(P, "x", math.pi / 2)                              # z dell'estrusione -> -y
+            if verso < 0: Q = Q * [1, -1, 1]                            # bocca davanti: dentro è verso +y
             return Q + [cx, yb, 0.0]
         if prefurnio == "architrave_di_pietra":
             pid = lambda P, N, k, s=0: np.repeat(SC_(MU.PI["tinte"][0])[None], len(P), 0) * (0.82 + 0.18 * LG.rumore(P, 14, 12, s))[:, None]
@@ -447,7 +450,7 @@ if __name__ == "__main__":
             return ruota(Q, "z", ang) + np.asarray(pos, float)
         o = solido(LG, nome, bm, 0, col, m_crudo if stato == "crudo" else m_cotto, posa=posa, locale=loc); POT.append(o); return H
 
-    def carico(stato, frazione=1.0, settore=None):
+    def carico(stato, frazione=1.0, settore=None, alto=None):
         """Vasi impilati sul piano forato: olle e brocche dritte sotto, catini e scodelle capovolti sopra bocca a bocca,
         anelli d'argilla fra un vaso e l'altro (distanziatori)."""
         g = np.random.default_rng(SEME + 110); passo = 0.27; n = 0
@@ -456,16 +459,20 @@ if __name__ == "__main__":
                 x = ix + (passo / 2 if int(round((iy + AY) / (passo * 0.9))) % 2 else 0) + g.normal(0, 0.015); y = iy + g.normal(0, 0.015)
                 if (x / (AX - 0.14)) ** 2 + (y / (AY - 0.14)) ** 2 > 1 or g.random() > frazione: continue
                 if settore and abs(np.angle(np.exp(1j * (math.atan2(y, x) - settore[0])))) > settore[1]: continue
-                f1 = g.choice(["olla", "olla", "brocca"]); H1 = vaso(f"carico_{n}_a", f1, (x, CY + y, ZPF + 0.004), stato, s=g.uniform(0.85, 1.0), ang=g.uniform(0, 6.28), seme=SEME + 500 + n)
-                if g.random() < 0.75:
-                    f2 = g.choice(["catino", "scodella", "olla"]); z2 = ZPF + H1 + 0.012
-                    vaso(f"carico_{n}_b", f2, (x, CY + y, z2), stato, s=g.uniform(0.6, 0.75) if f2 == "catino" else g.uniform(0.85, 1.0), capovolto=True, ang=g.uniform(0, 6.28), seme=SEME + 700 + n)
+                # pila fino quasi all'orlo (le fornaci si caricano piene): a strati, dritti e capovolti bocca a bocca
+                zc = ZPF + 0.004; liv = 0
+                while zc < (alto if alto is not None else ZTOP - 0.16):
+                    su = liv % 2 == 1
+                    f1 = g.choice(["catino", "scodella", "olla"]) if su else g.choice(["olla", "olla", "brocca"])
+                    s1 = (g.uniform(0.6, 0.75) if f1 == "catino" else g.uniform(0.85, 1.0))
+                    H1 = vaso(f"carico_{n}_{liv}", f1, (x + g.normal(0, 0.01), CY + y + g.normal(0, 0.01), zc), stato, s=s1, capovolto=su, ang=g.uniform(0, 6.28), seme=SEME + 500 + 37 * n + liv)
+                    zc += H1 + 0.012; liv += 1
                 n += 1
         return n
 
     if VEDE_DENTRO:
         if momento == "carica_pronta": carico("crudo", 1.0, settore=(-math.pi / 2, 1.9))
-        elif momento == "appena_sfornata": carico("cotto", 0.35)
+        elif momento == "appena_sfornata": carico("cotto", 0.4, alto=ZPF + 0.25)   # si sta sfornando: resta lo strato di fondo
         else:                                                              # fredda e vuota: cenere, qualche coccio e anelli rotti
             g = np.random.default_rng(SEME + 120)
             for k in range(14):
@@ -535,7 +542,7 @@ if __name__ == "__main__":
             cb = math.cos(zr * math.pi / 2); p = np.array([(AX + T) * cb * math.cos(a), CY + (AY + T) * cb * math.sin(a), ZTOP + hc * math.sin(zr * math.pi / 2)])
             nrm = np.array([cb * math.cos(a) / (AX + T), cb * math.sin(a) / (AY + T), math.sin(zr * math.pi / 2) / hc]); nrm /= np.linalg.norm(nrm)
             tb = tubo([p - nrm * 0.05, p + nrm * 0.02], rb + 0.012, 14)
-            solido(LG, f"sfiatatoio_{k}", tb, 0, lambda P, N, kk: annerisci(np.repeat((CRUDO * 0.9)[None], len(P), 0), np.full(len(P), 0.6)), m_terra)
+            solido(LG, f"sfiatatoio_{k}", tb, 0, lambda P, N, kk: annerisci(np.repeat((CRUDO * 0.8)[None], len(P), 0), np.full(len(P), 0.85)), m_terra)
         if IN_COTTURA:                                                     # bagliore dalla cima
             bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=32, radius=cima)
             solido(LG, "bagliore_cima", bm, 0, lambda P, N, k: np.repeat((SC_(TINTE["brace_rossa"]) * 0.7)[None], len(P), 0), m_brace, posa=posa_rt(0, (0, CY, ZTOP + hc - 0.08)))

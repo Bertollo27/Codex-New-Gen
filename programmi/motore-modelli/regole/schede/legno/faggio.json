@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "legno.faggio",
+ "gruppo": "legno",
+ "titolo": "Faggio",
+ "descrizione": "il legno scelto dalla scheda delle variabili porta con sé il materiale legno.faggio (colori e venatura)",
+ "preferenze": {
+  "materiale": {
+   "legno.faggio": 10
+  }
+ },
+ "fonte": "collega la variabile «legno» delle schede-variabili al materiale (banco da lavoro)",
+ "si_applica": [
+  "*"
+ ]
+}

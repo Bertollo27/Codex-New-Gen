@@ -186,12 +186,13 @@ def tipo_lucerna():
     global H_LUME, R_LUME, TOP, ATT, WALL_Y
     H = R.misura("alto_lucerna"); L = R.misura("lungo_lucerna"); nb = R.scelta("becchi_lucerna") if PUNTE == "una" else (2 if PUNTE == "due_tre" else 3)
     if PUNTE != "una": nota("punte", f"{nb} becchi")
-    terracotta = MATE == "terracotta"; Rb = L * 0.34; Rt = L * 0.42; SP = 0.004 if terracotta else 0.0018
+    # scodellina bassa, larga più che alta, con il becco pizzicato (lucerne medievali di terracotta e di ferro: Met)
+    terracotta = MATE == "terracotta"; Rb = L * 0.28; Rt = L * 0.47; SP = 0.004 if terracotta else 0.0018; H = H * 0.8
     z0 = 0.0
     piede_h = 0.0
     if APP == "piede":
-        piede_h = H * 1.4
-        prof = [(0.0, Rb * 0.95), (0.004, Rb * 0.98), (0.008, Rb * 0.7), (piede_h * 0.5, Rb * 0.32), (piede_h - 0.004, Rb * 0.42), (piede_h + 0.002, Rb * 0.7), (piede_h + 0.002, 0.0)]
+        piede_h = max(0.012, H * 0.45)          # piedino corto ad anello, non un calice
+        prof = [(0.0, Rb * 1.1), (0.003, Rb * 1.14), (0.006, Rb * 0.95), (piede_h * 0.6, Rb * 0.82), (piede_h + 0.002, Rb * 0.92), (piede_h + 0.002, 0.0)]
         if terracotta: pezzo("piede", girato(prof, 40), 0.0016, 2, smusso=0.0, spigoli=0.0, materia="oggetto", colore=TER["base"], extra=tinta_terracotta, posa=mondo)
         else: metallo("piede", girato(prof, 40), 0.0014)
         APPOGGIO.append("piede"); z0 = piede_h
@@ -201,12 +202,12 @@ def tipo_lucerna():
         k = np.ones_like(a)
         for ab in becchi:
             da = np.abs(((a - ab + math.pi) % (2 * math.pi)) - math.pi)
-            k += 0.55 * t ** 1.3 * np.exp(-(da / 0.32) ** 2) - 0.1 * t * np.exp(-((da - 0.55) / 0.2) ** 2)
+            k += 0.85 * t ** 1.6 * np.exp(-(da / 0.26) ** 2) - 0.14 * t * np.exp(-((da - 0.45) / 0.16) ** 2)
         return k
     na = 72; A = np.linspace(0, 2 * math.pi, na, endpoint=False); rows = []
     for u in np.linspace(0.0, 1.0, 6): rows.append((z0, Rb * u, 0.0))
     for t in np.linspace(0.1, 1.0, 12):
-        zz = z0 + H * t; rr = Rb + (Rt - Rb) * math.sin(t * math.pi / 2) ** 0.8; rows.append((zz, rr, t))
+        zz = z0 + H * t; rr = Rb + (Rt - Rb) * math.sin(t * math.pi / 2) ** 0.55; rows.append((zz, rr, t))
     Pg = np.zeros((len(rows), na, 3))
     for i, (zz, rr, t) in enumerate(rows):
         k = lobo(A, t) if t > 0 else np.ones(na); Pg[i, :, 0] = rr * k * np.cos(A); Pg[i, :, 1] = rr * k * np.sin(A); Pg[i, :, 2] = zz
@@ -251,8 +252,12 @@ def tipo_lucerna():
     # stoppini: dall'olio salgono lungo il becco e sporgono di 5-10 mm
     for k, ab in enumerate(becchi):
         rr_ = (Rb + (Rt - Rb)) * lobo(np.array([ab]), 1.0)[0]
-        p0 = np.array([0.4 * rr_ * math.cos(ab), 0.4 * rr_ * math.sin(ab), zo - 0.001]); p1 = np.array([rr_ * 1.02 * math.cos(ab), rr_ * 1.02 * math.sin(ab), z0 + H + 0.005])
-        P = np.array([p0 + (p1 - p0) * t + np.array([0, 0, 0.003 * math.sin(math.pi * t)]) for t in np.linspace(0, 1, 12)])
+        # lo stoppino giace nel canale del becco: segue la parete interna (raggio → quota) e sporge appena dalla punta
+        ts_ = np.linspace(0.1, 1.0, 40); rads = np.array([(Rb + (Rt - Rb) * math.sin(t * math.pi / 2) ** 0.55) * lobo(np.array([ab]), t)[0] for t in ts_])
+        def zpar(r): return z0 + H * float(np.interp(r, rads, ts_)) + 0.0004
+        u_ = np.array([math.cos(ab), math.sin(ab), 0.0]); rp = [0.35 * rr_, 0.6 * rr_] + list(np.linspace(rads[np.searchsorted(ts_, 0.6)], rr_ * 0.97, 8))
+        P = np.array([u_ * r + [0, 0, (zo - 0.001) if i == 0 else max(zpar(r) - SP * 0.6, zo + 0.0005)] for i, r in enumerate(rp)])
+        p1 = u_ * rr_ * 1.04 + [0, 0, z0 + H + 0.003]; P = np.r_[P, [p1]]; P = liscia(P, 0.002)
         nm = f"stoppino_{k + 1}"
         pezzo(nm, tubo(P, 0.0018, 6), 0.0007, 2, smusso=0.0, spigoli=0.0, materia="oggetto", colore=TIN["stoppino"], posa=mondo,
               extra=lambda P_, N_, c, p1=p1: mescola(mescola(c, smooth(0.02, 0.006, np.linalg.norm(P_ - p1, axis=1)), TIN["carbonizzato"], 1.0), smooth(0.0, 0.004, zo - P_[:, 2]), TIN["olio_lume"] * 0.5, 0.7))
@@ -313,12 +318,12 @@ def tipo_grasso():
         #  a suo modo, con lo spigolo vivo dove due faccette si incontrano; non solchi regolari)
         from scipy.spatial import cKDTree
         fianco = smooth(0.8, 0.5, np.abs(N[:, 2]))
-        gf = np.random.default_rng(SEME_P + 61); idx = gf.choice(len(P), size=min(len(P), 70), replace=False)
+        gf = np.random.default_rng(SEME_P + 61); idx = gf.choice(len(P), size=min(len(P), 34), replace=False)
         C = P[idx]; _, near = cKDTree(C).query(P)
         T = gf.normal(0, 1, (len(C), 3)); T -= N[idx] * np.sum(T * N[idx], 1)[:, None]; T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9
         k_ = gf.uniform(0.04, 0.09, len(C))
         dz = np.sum((P - C[near]) * T[near], 1) * k_[near]
-        P -= N * (fianco * np.clip(dz + 0.0012, 0, 0.0028))[:, None]
+        P -= N * (fianco * np.clip(dz + 0.001, 0, 0.0022))[:, None]
         sopra = smooth(0.6, 0.9, N[:, 2])                                          # piano superiore spianato a raspa: grana fine
         P -= N * (sopra * 0.0004 * (rumore(P, 140, 2, 639) > 0.15))[:, None]
         P += N * (0.0015 * rumore(P, 5, 2, 633))[:, None]
@@ -844,7 +849,7 @@ def muro_con(nome, x0, x1, z0, z1, y0, y1, fiamme_mondo, buco=None):
         pezzo(nome, prisma([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0, z1), 0.009, 0, smusso=0.01, spigoli=0.004, materia="oggetto", colore=TIN["intonaco"], locale=loc, extra=_ex)
         return [nome]
     xa, xb, za, zb, prof = buco; parti = []
-    for k, (a_, b_, c_, d_) in enumerate(((x0, x1, z0, za), (x0, x1, zb, z1), (x0, xa, za, zb), (xb, x1, za, zb))):
+    for k, (a_, b_, c_, d_) in enumerate(((x0, x1, z0, za), (x0, x1, zb, z1), (x0, xa, za - 0.02, zb + 0.02), (xb, x1, za - 0.02, zb + 0.02))):   # i fianchi entrano nei corsi sopra e sotto: niente fessure agli angoli
         nm = f"{nome}_{k + 1}"; pezzo(nm, prisma([(a_, y0), (b_, y0), (b_, y1), (a_, y1)], c_, d_), 0.009, 0, smusso=0.006, spigoli=0.004, materia="oggetto", colore=TIN["intonaco"], locale=loc, extra=_ex)
         parti.append(nm)
     for k in range(1, 4): unisci(f"{nome}_{k + 1}", f"{nome}_1", f"{nome}_2") if k > 1 else None

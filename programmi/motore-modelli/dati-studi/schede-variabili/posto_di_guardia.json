@@ -1,0 +1,285 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "posto_di_guardia",
+ "nodo": "E2231 (difese, servizio)",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread delle difese, 25/12): canonico e stime",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "villaggi fortificati ricostruiti (Düppel, Bachritterburg Kanzach)",
+  "schede delle armi della guardia (arma_in_asta, scudo, elmo_aperto)"
+ ],
+ "pezzo_motore": "posto_di_guardia",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "riparo_addossato",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "tettoia a una falda addossata alla palizzata, dentro, accanto alla porta: aperta davanti, chiusa ai fianchi"
+     },
+     {
+      "id": "casotto_di_tavole",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "casotto chiuso su tre lati col vano della porta, tetto a due falde"
+     },
+     {
+      "id": "garitta_su_pali",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      },
+      "nota": "cassetta di tavole su quattro pali, alta sulla palizzata, con la scala: si guarda fuori"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "campo": [
+     2.0,
+     3.2
+    ],
+    "moda": 2.5,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "ci stanno due uomini seduti e la rastrelliera"
+   },
+   {
+    "id": "profondo",
+    "campo": [
+     1.5,
+     2.3
+    ],
+    "moda": 1.8,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "gronda",
+    "campo": [
+     1.9,
+     2.4
+    ],
+    "moda": 2.1,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "un uomo con l'elmo passa sotto"
+   },
+   {
+    "id": "garitta_piano",
+    "campo": [
+     2.6,
+     3.6
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "stima",
+    "nota": "il piano della garitta circa all'altezza delle punte della palizzata, così chi sta dentro vede fuori dal parapetto"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "pareti",
+    "valori": [
+     {
+      "id": "assi_verticali",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_e_argilla",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.5
+       }
+      },
+      "nota": "pannelli di verghe intrecciate spalmati di argilla e paglia"
+     },
+     {
+      "id": "aperta",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "solo i pali e il tetto"
+     }
+    ]
+   },
+   {
+    "id": "manto",
+    "valori": [
+     {
+      "id": "scandole",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "canna",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corteccia",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "arredi",
+    "tipo": "insieme",
+    "nota": "più valori insieme: ognuno esce da solo con la sua frequenza",
+    "valori": [
+     {
+      "id": "panca",
+      "frequenza": 0.85,
+      "fonte": "canonico",
+      "nota": "panca di tavola su due ceppi o su gambe"
+     },
+     {
+      "id": "braciere",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "nota": "braciere per scaldarsi di notte (pezzo braciere.py)"
+     },
+     {
+      "id": "rastrelliera_di_lance",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "rastrelliera a muro con 2-4 lance e un'alabarda"
+     },
+     {
+      "id": "scudo_appeso",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corno_appeso",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "corno per dare l'allarme appeso a un piolo"
+     },
+     {
+      "id": "mantello_al_piolo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "fuori",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceppo_e_secchio",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legna_accatastata",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "poca legna per il braciere, accatastata al fianco"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pino_o_abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.pareti",
+  "sopra_addosso.arredi"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "dentro la palizzata accanto alla porta",
+   "in piazza"
+  ],
+  "esclusi": [
+   "in aperta campagna"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "come_porta",
+   "parti": [
+    "legno",
+    "porta"
+   ],
+   "regola": "stesso legno della porta e della palizzata",
+   "fonte": "canonico"
+  },
+  {
+   "id": "garitta_aperta",
+   "parti": [
+    "tipo",
+    "pareti"
+   ],
+   "regola": "la garitta ha il parapetto di assi, mai il graticcio",
+   "fonte": "canonico"
+  }
+ ],
+ "segni_dal_reale": [
+  {
+   "id": "piede_marcio",
+   "caso": "pali marci al piede (come la palizzata)"
+  },
+  {
+   "id": "fuliggine",
+   "caso": "tetto e trave annerite sopra il braciere"
+  }
+ ]
+}

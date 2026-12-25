@@ -1,0 +1,352 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "casa_signore",
+ "nodo": "E2231 (case, potere)",
+ "data": "2026-12-25",
+ "stato": "seconda compilazione sul reale (thread delle difese, 25/12): Boothby Pagnell, Stokesay, Longthorpe; misure stimate",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso patrizio-nobile, abitato, estate",
+ "fonti_generali": [
+  "https://britishlistedbuildings.co.uk/101360056-boothby-manor-house-boothby-pagnell",
+  "https://www.english-heritage.org.uk/visit/places/stokesay-castle/history-and-stories/description/",
+  "https://www.english-heritage.org.uk/visit/places/longthorpe-tower/history/description/"
+ ],
+ "pezzo_motore": "casa_signore",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sala_su_volte",
+      "frequenza": 0.3,
+      "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)",
+      "nota": "sala e camera al primo piano sopra un sottotetto a volte (due vani), scala esterna alla porta della sala, camino col fusto tondo"
+     },
+     {
+      "id": "sala_con_camera",
+      "frequenza": 0.3,
+      "fonte": "Stokesay Castle (English Heritage, descrizione)",
+      "nota": "sala alta a un piano col focolare in mezzo e le finestre grandi sui due lati, ala della camera a due piani a un capo, torre all'altro"
+     },
+     {
+      "id": "casaforte_a_torre",
+      "frequenza": 0.25,
+      "fonte": "Longthorpe Tower (English Heritage)",
+      "nota": "sala più piccola con la torre di tre piani addossata a un capo, porta della torre al primo piano verso la camera"
+     },
+     {
+      "id": "casa_lunga_grande",
+      "frequenza": 0.15,
+      "fonte": "canonico (case di piccoli signori di graticcio)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.2
+       }
+      },
+      "nota": "casa lunga più grande e più alta di quelle contadine, graticcio su zoccolo"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "sala_lunga",
+    "campo": [
+     11.0,
+     17.0
+    ],
+    "moda": 13.5,
+    "unita": "m",
+    "fonte": "stima (sale padronali del XII-XIII secolo)"
+   },
+   {
+    "id": "sala_larga",
+    "campo": [
+     6.5,
+     9.5
+    ],
+    "moda": 7.8,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "sottovolta_alta",
+    "campo": [
+     2.6,
+     3.4
+    ],
+    "moda": 3.0,
+    "unita": "m",
+    "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)"
+   },
+   {
+    "id": "sala_alta",
+    "campo": [
+     4.0,
+     6.5
+    ],
+    "moda": 5.0,
+    "unita": "m",
+    "fonte": "Stokesay Castle (English Heritage, descrizione); Boothby Pagnell, casa padronale normanna (scheda 1360056)",
+    "nota": "la sala di Stokesay è alta fino al tetto"
+   },
+   {
+    "id": "altezza_torre",
+    "campo": [
+     11.0,
+     17.0
+    ],
+    "moda": 13.0,
+    "unita": "m",
+    "fonte": "Longthorpe Tower (English Heritage)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "muri",
+    "valori": [
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.45,
+      "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)",
+      "nota": "pietrame calcareo a corsi coi cantonali e le cornici di pietra tagliata"
+     },
+     {
+      "id": "conci_squadrati",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietrame",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_su_zoccolo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "difesa",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.35,
+      "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)"
+     },
+     {
+      "id": "fossato",
+      "frequenza": 0.25,
+      "fonte": "Stokesay Castle (English Heritage, descrizione)"
+     },
+     {
+      "id": "muro_di_cinta",
+      "frequenza": 0.25,
+      "fonte": "Stokesay Castle (English Heritage, descrizione)",
+      "nota": "a Stokesay il muro di cinta (abbattuto nel 1640) e il fossato"
+     },
+     {
+      "id": "palizzata",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "tetto",
+    "valori": [
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.35,
+      "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)",
+      "nota": "lastre di Collyweston"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "solo graticcio"
+     }
+    ]
+   },
+   {
+    "id": "camino",
+    "valori": [
+     {
+      "id": "fusto_tondo_su_base",
+      "frequenza": 0.4,
+      "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)",
+      "nota": "petto del camino di pietra tagliata, base quadrata col cappuccio a capanna, fusto tondo sottile col bordo a toro"
+     },
+     {
+      "id": "lanterna_del_fumo",
+      "frequenza": 0.35,
+      "fonte": "Stokesay Castle (English Heritage, descrizione)",
+      "nota": "focolare in mezzo alla sala e lanterna sul colmo"
+     },
+     {
+      "id": "comignolo_quadro",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "annessi",
+    "tipo": "insieme",
+    "nota": "più valori insieme: ognuno esce da solo con la sua frequenza",
+    "valori": [
+     {
+      "id": "stalla",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granaio",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cappella_privata",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "piccionaia",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "la piccionaia era un privilegio del signore"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "finestre",
+    "valori": [
+     {
+      "id": "bifore",
+      "frequenza": 0.45,
+      "fonte": "Boothby Pagnell, casa padronale normanna (scheda 1360056)",
+      "nota": "due luci a tutto sesto con la colonnina"
+     },
+     {
+      "id": "finestre_alte_a_due_luci",
+      "frequenza": 0.3,
+      "fonte": "Stokesay Castle (English Heritage, descrizione)",
+      "nota": "finestre alte e strette a due luci della sala aperta"
+     },
+     {
+      "id": "feritoie_e_monofore",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stemma",
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sopra_la_porta",
+      "frequenza": 0.5,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.muri",
+  "struttura.difesa",
+  "attorno.annessi"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "centro del villaggio",
+   "altura",
+   "bordo verso i campi del signore"
+  ],
+  "esclusi": [
+   "in fila con le case contadine"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "una_sola",
+   "parti": [
+    "tipo",
+    "villaggio"
+   ],
+   "regola": "al massimo una casa del signore per villaggio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "tetto_e_muri",
+   "parti": [
+    "tetto",
+    "muri"
+   ],
+   "regola": "paglia solo con muri di graticcio",
+   "fonte": "canonico"
+  },
+  {
+   "id": "lanterna",
+   "parti": [
+    "camino",
+    "tipo"
+   ],
+   "regola": "la lanterna del fumo solo sulla sala aperta (sala con camera, casa lunga)",
+   "fonte": "Stokesay Castle (English Heritage, descrizione)"
+  }
+ ],
+ "segni_dal_reale": [
+  {
+   "id": "aperture_murate",
+   "caso": "Boothby Pagnell, casa padronale normanna (scheda 1360056): porta e finestre del XII secolo murate, coi loro archi di scarico ancora visibili"
+  },
+  {
+   "id": "finestra_cambiata",
+   "caso": "Boothby Pagnell, casa padronale normanna (scheda 1360056): una finestra del XVI secolo a quattro luci inserita nel muro antico"
+  },
+  {
+   "id": "cinta_abbattuta",
+   "caso": "Stokesay Castle (English Heritage, descrizione): il muro di cinta abbattuto (1640), restano i tratti bassi"
+  }
+ ]
+}

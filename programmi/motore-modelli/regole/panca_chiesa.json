@@ -1,0 +1,183 @@
+{
+ "formato": "regole/1",
+ "pezzo": "panca_chiesa",
+ "nota": "Panche e banchi della navata (G4, luoghi sacri). Struttura minima in codice/panca_chiesa.py: tipo (pietra al muro, panca a gambe, banco a testate), testate col loro profilo, cima e gomito, intaglio della faccia, seduta, schienale, mensola, inginocchiatoio, pedana, file coordinate. Variabili e coerenze dalla scheda ricerca-reale/schede-variabili/panca_chiesa.json; qui misure, segni e tinte.",
+ "misure": {
+  "lungo": {
+   "campo": [
+    1.6,
+    3.6
+   ],
+   "moda": 2.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: un banco tiene 3-6 persone a ~0,5 m l'una; le file di navata coprono da muro a corridoio"
+  },
+  "seduta_alta": {
+   "campo": [
+    0.4,
+    0.47
+   ],
+   "moda": 0.43,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: come le sedute dei tavoli (sedia.json); i banchi medievali stanno un po' più bassi dei moderni"
+  },
+  "seduta_profonda": {
+   "campo": [
+    0.25,
+    0.36
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: sedili medievali stretti, 10-14 in"
+  },
+  "testata_alta": {
+   "campo": [
+    0.65,
+    1.18
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: V&A: Suffolk XV sec. 65 cm (senza poppyhead), 71 cm; con poppyhead 109,5 e 117,6 cm (O176571, O176134)"
+  },
+  "testata_larga": {
+   "campo": [
+    0.35,
+    0.56
+   ],
+   "moda": 0.48,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: V&A: 34,6-35,6 cm le semplici, 46-55,5 cm quelle col gomito"
+  },
+  "testata_spessa": {
+   "campo": [
+    0.065,
+    0.137
+   ],
+   "moda": 0.09,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: V&A: 6,35 cm (Devon), 8,5 cm (O176571), 13,7 cm (O176134)"
+  },
+  "passo_file": {
+   "campo": [
+    0.78,
+    0.95
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "scheda delle variabili panca_chiesa.json: distanza fra una fila e l'altra per stare in ginocchio"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "segni": {
+  "poppyhead_mancante": {
+   "cursore": "eta",
+   "probabilita": 0.18,
+   "motivo": "caso reale V&A O100761: «has suffered the loss of its distinctive poppy-head»: resta il collarino con la frattura del legno"
+  },
+  "figura_mancante": {
+   "cursore": "eta",
+   "probabilita": 0.2,
+   "motivo": "caso reale V&A O100755: «There was originally a carved figure on the elbow rest»: resta il moncone sul gomito"
+  },
+  "volto_scalpellato": {
+   "cursore": "eta",
+   "probabilita": 0.25,
+   "motivo": "caso reale V&A O100761: «damage to the figure's face» (iconoclastia: il muso o il volto spianato a colpi di scalpello)"
+  },
+  "seduta_consumata": {
+   "cursore": "usura",
+   "probabilita": 0.8,
+   "intensita": [
+    0.001,
+    0.004
+   ],
+   "motivo": "incavi lucidi sulla seduta e sul bordo davanti, dove si siede e ci si alza da secoli"
+  },
+  "graffiti": {
+   "cursore": "eta",
+   "conteggio": [
+    0,
+    3
+   ],
+   "motivo": "iniziali, croci e tacche incise col coltello sulle sedute e sulle testate (graffiti nelle chiese, comuni nei banchi)"
+  },
+  "spigoli_lucidi": {
+   "cursore": "usura",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    0.8
+   ],
+   "motivo": "cima delle testate e cimasa dello schienale lucidate e scurite dalle mani"
+  },
+  "tarlo": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "fori di tarlo nel legno vecchio, più nei piedi delle testate"
+  },
+  "giunti_di_malta_rotti": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    0.9
+   ],
+   "motivo": "panca di pietra al muro: malta dei giunti caduta, umido di risalita al piede"
+  }
+ },
+ "tinte": {
+  "rosso_dipinto": [
+   0.55,
+   0.14,
+   0.1
+  ],
+  "verde_dipinto": [
+   0.2,
+   0.36,
+   0.22
+  ],
+  "intonaco": [
+   0.86,
+   0.84,
+   0.78
+  ],
+  "lucido_mani": [
+   0.18,
+   0.11,
+   0.06
+  ],
+  "fonte": "colori indicativi a occhio; tracce di policromia sui banchi del Suffolk"
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "panca_chiesa",
+  "tutte": true,
+  "file": "schede-variabili/panca_chiesa.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "file": "forma_base.file",
+   "schienale": "struttura.schienale",
+   "mensola_libri": "struttura.mensola_libri",
+   "inginocchiatoio": "struttura.inginocchiatoio",
+   "pedana": "struttura.pedana",
+   "decoro_testata": "sopra_addosso.decoro_testata",
+   "cima_testata": "sopra_addosso.cima_testata",
+   "gomito": "sopra_addosso.gomito",
+   "oggetti": "attorno.oggetti",
+   "legno": "materiali_finitura_decoro.legno",
+   "pietra": "materiali_finitura_decoro.pietra",
+   "finitura": "materiali_finitura_decoro.finitura"
+  }
+ }
+}

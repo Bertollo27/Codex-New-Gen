@@ -560,68 +560,58 @@ def frange(nome, Pd, U, V, capi="u"):
 
 # ---------------------------------------------------------------- piegati in pila (cassa, tavola, piedi del letto)
 def pila(nome, cx, cy, z0, L, W, n_pezzi=1, rz=0.0, sopra=()):
-    """Pila di panni piegati: ogni panno è un pacco di strati, pieghe tonde da un lato, orli dall'altro, leggero scalino."""
+    """Pila di panni piegati, dalle foto di lenzuola di lino piegate in un cassone: ogni panno è già piegato per il largo
+    (nb strati, che ne fanno lo spessore e il peso) e a fisarmonica per il lungo (na strati). La piega si posa con la stoffa
+    simulata, con l'autocollisione e sopra i panni di sotto: gli orli delle pieghe restano tondi e gonfi, i piani si
+    schiacciano un po' sotto il peso, il lembo dell'ultimo strato sporge e ricade."""
     rg = np.random.default_rng(int(RR.integers(1, 10 ** 9)))
-    na = max(1, int(math.ceil(L / 0.55))); nb = max(1, int(math.ceil(W / 0.45)))
+    na = max(2, int(math.ceil(L / 0.45))); nb = max(1, int(math.ceil(W / 0.45)))
     a, b = L / na, W / nb
-    strati = min(16, na * nb) if na * nb > 1 else 2; t = SPESS * 0.8 + 0.0004            # un telo piegato: tanti strati sottili, poca aria
-    z = z0; nomi = []
+    sp = SPESS * nb + 0.0006                                   # spessore del panno già piegato per il largo
+    rf = max(0.0035, sp * 1.2)                                 # raggio della piega: la tela non si piega a spigolo
+    z = z0; nomi = []; sost_p = list(SOST)
     for k in range(n_pezzi):
-        h = strati * t; ox, oy, ang = float(rg.uniform(-0.012, 0.012)), float(rg.uniform(-0.012, 0.012)), rz + float(rg.uniform(-0.05, 0.05))
-        nth = 160; th = np.linspace(-math.pi, math.pi, nth, endpoint=False)
-        se = lambda c, e: np.sign(c) * np.abs(c) ** e
-        zs = np.linspace(0, h, strati * 6 + 1); an = []
-        for zz in zs:
-            g = zz / (2 * t); lay = min(strati // 2, int(g)); s_ = g % 1             # strati a coppie: ogni coppia è una piega
-            sx = a / 2 + 0.002 * math.sin(lay * 2.1 + k); sy = b / 2 + 0.0015 * math.cos(lay * 1.7 + k)
-            x = sx * se(np.cos(th), 0.05); y = sy * se(np.sin(th), 0.05)
-            piega = np.cos(th) > 0.7                                        # lato della piega: ogni coppia di strati fa un dorso tondo
-            dent = np.where(piega, t * 0.5 * (math.sqrt(max(0.0, 1 - (2 * s_ - 1) ** 2)) - 1), -0.00035 * (abs(2 * s_ - 1) > 0.9))
-            x = x + dent * np.cos(th) * (np.abs(np.cos(th)) > 0.7); y = y + dent * np.sin(th) * (np.abs(np.cos(th)) <= 0.7)
-            x = x + 0.003 * math.sin(lay * 3.3 + k) * (np.cos(th) < -0.7)   # orli sfalsati dal lato aperto
-            an.append(np.c_[x, y, np.full(nth, zz)])
-        A = np.array(an)
-        # cima appena gonfia, fondo piatto
-        piega_c = lambda X: -0.0008 * np.exp(-(X / 0.004) ** 2)                     # piega di mezzo sulla cima
-        bm = bmesh.new(); Vv = [[bm.verts.new(tuple(map(float, A[i, j]))) for j in range(nth)] for i in range(len(zs))]
-        for i in range(len(zs) - 1):
-            for j in range(nth): bm.faces.new((Vv[i][j], Vv[i][(j + 1) % nth], Vv[i + 1][(j + 1) % nth], Vv[i + 1][j]))
-        # tappo in cima a griglia fitta (anelli concentrici), sotto un tappo semplice
-        prev = Vv[-1]
-        for r in [0.985, 0.96, 0.9, 0.75, 0.55, 0.35, 0.15]:
-            ring = [bm.verts.new((float(A[-1, j, 0] * r), float(A[-1, j, 1] * r), float(h + 0.0015 * (1 - r ** 2) + piega_c(A[-1, j, 0] * r)))) for j in range(nth)]
-            for j in range(nth): bm.faces.new((prev[j], prev[(j + 1) % nth], ring[(j + 1) % nth], ring[j]))
-            prev = ring
-        cen = bm.verts.new((0.0, 0.0, float(h + 0.0015 + piega_c(np.array([0.0]))[0])))
-        for j in range(nth): bm.faces.new((prev[j], prev[(j + 1) % nth], cen))
-        bm.faces.new(Vv[0][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        M = rot("z", ang)
-        for v in bm.verts:
-            p = M @ np.array(v.co[:]); v.co = (p[0] + cx + ox, p[1] + cy + oy, p[2] + z)
-        nm = f"{nome}_{k + 1}" if n_pezzi > 1 else nome
-        def colp(P, N, c, cx=cx + ox, cy=cy + oy, z0_=z, h=h, a=a, b=b, ang=ang):
-            Q = (P - [cx, cy, z0_]) @ rot("z", ang)                          # nel pacco
-            u = np.clip(Q[:, 0] + a / 2, 0, a); v = np.clip(Q[:, 1] + b / 2, 0, b)
-            cb = np.repeat(BASE[None, :], len(P), 0); cb, _ = disegno(u, v, a * 4, b * 2, cb, np.zeros(len(P)))
-            lato = np.abs(N[:, 2]) < 0.5; lay = np.floor((Q[:, 2]) / t)
-            cb = mixv(cb, lato & (((Q[:, 2] / t) % 1) > 0.82), cb * 0.65, 0.8)
+        ang = rz + float(rg.uniform(-0.06, 0.06)); ox, oy = float(rg.uniform(-0.015, 0.015)), float(rg.uniform(-0.015, 0.015))
+        lembo = float(rg.uniform(0.02, 0.07))                   # l'ultimo strato sporge
+        Ltot = na * a + (na - 1) * math.pi * rf + lembo
+        cella = 0.011
+        U, V = stoffa.griglia(Ltot, b * float(rg.uniform(0.97, 1.0)), cella)
+        seg = a + math.pi * rf; m = np.minimum((U // seg).astype(int), na - 1); r_ = U - m * seg
+        piano = r_ <= a
+        verso = np.where(m % 2 == 0, 1.0, -1.0)
+        x_p = verso * (r_ - a / 2)
+        th_ = np.clip((r_ - a) / rf, 0, math.pi)
+        x_a = verso * (a / 2 + rf * np.sin(th_))
+        x = np.where(piano | (m == na - 1), np.where(m == na - 1, verso * (r_ - a / 2), x_p), x_a)
+        zz = 2 * rf * m + np.where(piano | (m == na - 1), 0.0, rf * (1 - np.cos(th_)))
+        y = V - b / 2 + 0.004 * np.sin(m * 1.7 + k)             # strati appena sfalsati
+        Ploc = np.stack([x, y, zz + 0.002], -1)
+        Ploc = Ploc + 0.002 * np.stack([rumore(np.c_[U.ravel(), V.ravel(), U.ravel() * 0], 4, 2, int(rg.integers(1, 999))).reshape(U.shape) - 0.5 for _ in range(3)], -1) * [1, 1, 0.3]
+        M = rot("z", ang); P0 = Ploc @ M.T + [cx + ox, cy + oy, z]
+        P = stoffa.simula(P0, sost_p, None, MAT_S, 45, 20, distanza=max(0.0015, sp * 0.45), autocollisione=True,
+                          scala_materiale={"massa": stoffa.MATERIALI[MAT_S]["massa"] * nb, "flessione": stoffa.MATERIALI[MAT_S]["flessione"] * nb ** 2})
+        Pd = stoffa.infittisci(P, 3)
+        bm = stoffa.bm_griglia(Pd, verso=(0, 0, 1))
+        nu, nv = Pd.shape[:2]; Ud, Vd = np.meshgrid(np.linspace(0, Ltot, nu), np.linspace(0, b, nv), indexing="ij")
+        mp = stoffa.Mappa(Pd, Ud, Vd)
+        def colp(P_, N, c, mp=mp, Ltot=Ltot):
+            u, v = mp(P_); cb = np.repeat(BASE[None, :], len(P_), 0); cb, _ = disegno(u * L / Ltot, v * nb, L, W, cb, np.zeros(len(P_)))
             if ORLI == "balza_ricamata" or DIS == "righe_colorate_ai_capi":
-                cb = mixv(cb, lato & (Q[:, 0] < -a / 2 + 0.01) & (lay % 2 == 0), FILO if ORLI == "balza_ricamata" else ACCENTO, 0.6)
+                cb = mixv(cb, (u > Ltot - lembo - 0.04).astype(float), FILO if ORLI == "balza_ricamata" else ACCENTO, 0.6)
             ratio = np.clip(c / (np.mean(c, 0, keepdims=True) + 1e-6), 0.5, 1.3); return cb * (0.6 + 0.4 * ratio)
-        pezzo(nm, bm, 0.0022, 2, smusso=0.0, spigoli=0.0, materia="tessuto", extra=colp, foglio=None)
+        nm = f"{nome}_{k + 1}" if n_pezzi > 1 else nome
+        sost_p.append(stoffa.arrays(bm))
+        ogg(nm, bm, 0.003, BASE, materia="tessuto", foglio=sp, extra=colp, urta=False)
         if k == 0: unisci(nm, *sopra) if sopra else None
         else: unisci(nm, nomi[-1])
         nomi.append(nm)
-        if ORLI == "frange":            # le frange spuntano dal lato aperto di uno strato
-            bms = bmesh.new(); zz = z + h * 0.5
-            for j in range(9):
-                yy = -b / 2 + 0.04 + j * (b - 0.08) / 8
-                p0 = M @ np.array([-a / 2 + 0.004, yy, zz - z]) + [cx + ox, cy + oy, z]
-                p1 = M @ np.array([-a / 2 - 0.035, yy + 0.004, zz - z - 0.004]) + [cx + ox, cy + oy, z]
-                p2 = M @ np.array([-a / 2 - 0.05, yy + 0.006, zz - z - 0.03]) + [cx + ox, cy + oy, z]
-                tubo_in(bms, fitto([p0, p1, p2], 0.004), 0.0015, 5)
+        if ORLI == "frange":            # le frange spuntano dall'orlo del lembo di sopra
+            bms = bmesh.new(); fine = Pd[-1]
+            for j in range(0, nv, max(1, nv // 9)):
+                p0 = fine[j]; dx = Pd[-1, j] - Pd[-4, j]; dx = dx / (np.linalg.norm(dx) + 1e-9)
+                tubo_in(bms, fitto([p0 - dx * 0.003, p0 + dx * 0.03 + [0, 0, -0.004], p0 + dx * 0.045 + [0, 0, -0.025]], 0.004), 0.0015, 5)
             bmesh.ops.recalc_face_normals(bms, faces=bms.faces); ogg(nm + "_frange", bms, 0.0015, BASE * 0.92, materia="tessuto", urta=False); unisci(nm + "_frange", nm)
-        z += h - 0.0006
+        z = float(Pd[..., 2].max()) + 0.002
     return z, nomi
 
 # ---------------------------------------------------------------- cuscino imbottito

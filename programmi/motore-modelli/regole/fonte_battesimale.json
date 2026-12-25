@@ -1,0 +1,121 @@
+{
+ "formato": "regole/1",
+ "pezzo": "fonte_battesimale",
+ "nota": "Fonte battesimale di chiesa di villaggio (G4, luoghi sacri). Struttura minima in codice/fonte_battesimale.py: gradini, sostegno del tipo (piede, fusto a nicchie, colonnine), vasca cava a tornio (tonda, ottagonale, quadrata) col decoro in rilievo, fodera di piombo, coperchio, graffe o cicatrici delle graffe, vicini. Variabili, frequenze e coerenze dalla scheda ricerca-reale/schede-variabili/fonte_battesimale.json; qui misure, segni e tinte.",
+ "misure": {
+  "alto": {
+   "campo": [
+    0.86,
+    1.09
+   ],
+   "moda": 0.98,
+   "unita": "m",
+   "fonte": "scheda delle variabili fonte_battesimale.json: Met fine XI sec. 0,86 m; V&A Inghilterra fine XIV 1,09 m; Siena 1482-1500 0,985 m (arredo_chiesa.json)"
+  },
+  "vasca_diametro": {
+   "campo": [
+    0.6,
+    1.1
+   ],
+   "moda": 0.72,
+   "unita": "m",
+   "fonte": "scheda delle variabili fonte_battesimale.json: Met XII sec. 0,60-0,66; V&A piombo XIII sec. 0,65; Inghilterra XIV 0,94 m; il fonte dei Paesi Bassi da 1,30 m è da città"
+  },
+  "bacino_profondo": {
+   "campo": [
+    0.25,
+    0.4
+   ],
+   "moda": 0.32,
+   "unita": "m",
+   "fonte": "scheda delle variabili fonte_battesimale.json: vasca da immersione del neonato"
+  },
+  "bordo_spesso": {
+   "campo": [
+    0.06,
+    0.12
+   ],
+   "moda": 0.08,
+   "unita": "m",
+   "fonte": "scheda delle variabili fonte_battesimale.json: stima"
+  },
+  "coperchio_alto": {
+   "campo": [
+    0.05,
+    0.6
+   ],
+   "moda": 0.08,
+   "unita": "m",
+   "fonte": "scheda delle variabili fonte_battesimale.json: coperchio piatto pochi cm; a cuspide di quercia Rouen 1520-50 alto 0,48 m"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo danno le schede di stato; il resto la scheda delle variabili"
+ },
+ "segni": {
+  "bordo_scheggiato": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    3
+   ],
+   "motivo": "urti sul bordo della vasca (secchi, coperchio pesante calato male); caso reale: bordi di fonti romanici scheggiati in più punti"
+  },
+  "bordo_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.002,
+    0.006
+   ],
+   "motivo": "il bordo davanti si consuma dove il prete appoggia mani e braccia e tiene il bambino"
+  },
+  "graffe_strappate": {
+   "cursore": "eta",
+   "probabilita": 1.0,
+   "motivo": "caso reale comune: alla Riforma i coperchi chiusi a chiave furono tolti e le graffe di ferro strappate dal bordo; restano tasche rotte chiuse col piombo e colature di ruggine (segni_del_bordo = cicatrici_di_graffe_tolte)"
+  }
+ },
+ "tinte": {
+  "rosso": [
+   0.55,
+   0.14,
+   0.1
+  ],
+  "ocra": [
+   0.74,
+   0.56,
+   0.26
+  ],
+  "piombo": [
+   0.36,
+   0.37,
+   0.38
+  ],
+  "fonte": "colori indicativi a occhio (tracce di policromia medievale: cinabro, ocra); piombo da colori-materiali.json"
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "fonte_battesimale",
+  "tutte": true,
+  "file": "schede-variabili/fonte_battesimale.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "pianta_vasca": "forma_base.pianta_vasca",
+   "decoro_vasca": "struttura.decoro_vasca",
+   "basamento": "struttura.basamento",
+   "interno": "struttura.interno",
+   "coperchio": "sopra_addosso.coperchio",
+   "segni_del_bordo": "sopra_addosso.segni_del_bordo",
+   "posto": "attorno.posto",
+   "vicini": "attorno.vicini",
+   "pietra": "materiali_finitura_decoro.pietra",
+   "colore": "materiali_finitura_decoro.colore"
+  }
+ }
+}

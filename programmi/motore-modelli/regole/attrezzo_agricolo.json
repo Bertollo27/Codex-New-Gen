@@ -1,0 +1,52 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "attrezzo_agricolo",
+ "nodo": "O1222 attrezzo (campo, orto, aia, bosco)",
+ "nota": "Struttura minima dell'attrezzo agricolo (nota del motore nella scheda: testa piatta, a lama o a denti + asta + innesto): un'asta di legno (dritta o curva naturale, frassino, nocciolo o salice, quercia, faggio) e una testa (ferro forgiato, legno con l'orlo di ferro, tutta di legno) unite a occhio, a codolo, legate o nate dallo stesso ramo; messo dove il contadino lo lascia (appoggiato al muro, appeso ai pioli, nel campo coricato o piantato nella terra) con gli altri attrezzi dello stesso lavoro accanto. Attrezzo, uso, testa, innesto, manico, addosso (terra o fango, fieno o paglia, cote appesa), posizione, legno del manico e finitura vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/attrezzo_agricolo.json). Forme dal vero: vanga di frassino d'un pezzo di Southwark (London Museum 739844), pala di quercia di Hen Domen (Museum Wales), falcetto di Londra (London Museum 36160); forme canoniche dai calendari dei mesi (Salterio di Luttrell, Très Riches Heures, Tacuinum Sanitatis).",
+ "misure": {
+  "lama_falce": {"campo": [0.6, 0.9], "moda": 0.75, "unita": "m", "fonte": "scheda: lame di falce medievali 60-90 cm"},
+  "lama_falcetto_corda": {"campo": [0.3, 0.42], "moda": 0.38, "unita": "m", "fonte": "scheda: falcetto di Londra L 414 mm, apertura 175 mm, lama larga 32 mm (London Museum 36160)"},
+  "vanga_larga": {"campo": [0.14, 0.18], "moda": 0.16, "unita": "m", "fonte": "scheda: London Museum 739844 (159 mm), Hen Domen (160 mm)"},
+  "vanga_lunga": {"campo": [0.92, 1.1], "moda": 0.97, "unita": "m", "fonte": "scheda: vanga di frassino d'un pezzo di Southwark L 973 mm"},
+  "vanga_lama_alta": {"campo": [0.27, 0.33], "moda": 0.31, "unita": "m", "fonte": "scheda: pala di quercia di Hen Domen, lama 315×160×18 mm"},
+  "asta_lunga": {"campo": [1.1, 1.8], "moda": 1.4, "unita": "m", "fonte": "stima dall'iconografia: zappa 1,1-1,4 m, forche e rastrelli 1,5-1,8 m"},
+  "falce_asta": {"campo": [1.45, 1.75], "moda": 1.6, "unita": "m", "fonte": "stima dall'iconografia (asta all'altezza della spalla)"},
+  "zappa_lama": {"campo": [0.16, 0.24], "moda": 0.2, "unita": "m", "fonte": "stima dall'iconografia (Luttrell, Tacuinum)"},
+  "alto_pioli": {"campo": [1.4, 1.75], "moda": 1.55, "unita": "m", "fonte": "stima: pioli a portata di mano sul muro della rimessa"},
+  "inclinazione_al_muro": {"campo": [10, 20], "moda": 14, "unita": "gradi", "fonte": "stima d'uso: un'asta appoggiata sta in piedi da sé fra 10 e 20 gradi"}
+ },
+ "struttura": {
+  "compagni": {"opzioni": [0, 1, 2], "pesi": [0.3, 0.45, 0.25], "fonte": "stima: altri attrezzi dello stesso lavoro accanto"},
+  "piantato": {"opzioni": [true, false], "pesi": [0.55, 0.45], "fonte": "stima: nel campo vanga e forche si piantano nella terra, gli altri si posano"}
+ },
+ "segni": {
+  "ruggine": {"cursore": "eta", "probabilita": 0.5, "intensita": [0.25, 0.9], "motivo": "il ferro lasciato all'aperto arrugginisce dove la terra non lo lucida"},
+  "manico_consumato": {"cursore": "usura", "probabilita": 0.8, "intensita": [0.3, 1.0], "motivo": "il legno si scurisce e si liscia dove le mani lo stringono"},
+  "dente_mancante": {"cursore": "usura", "probabilita": 0.25, "intensita": [0.5, 1.0], "motivo": "scheda, coerenza «denti uguali»: un dente mancante solo da uso (V-RIP); resta il foro vuoto o il moncone"},
+  "filo_consumato": {"cursore": "usura", "probabilita": 0.6, "intensita": [0.3, 1.0], "motivo": "lama e orlo si consumano più da un lato, quello che lavora di più"}
+ },
+ "schede": {
+  "ordine": ["stato", "attrezzo", "uso", "testa", "innesto", "manico", "addosso", "posizione", "legno_del_manico", "finitura"],
+  "materiale": "legno",
+  "pronti": {
+   "attrezzo": ["attrezzo.zappa", "attrezzo.vanga_di_legno_ferrata", "attrezzo.vanga_tutta_ferro", "attrezzo.falcetto", "attrezzo.falce_fienaia", "attrezzo.forcone_di_legno", "attrezzo.forca_di_ferro", "attrezzo.rastrello_di_legno", "attrezzo.correggiato", "attrezzo.roncola", "attrezzo.mazza_da_zolle", "attrezzo.vaglio_o_ventilabro"],
+   "uso": ["uso.campo", "uso.orto", "uso.fienile_o_aia", "uso.bosco"],
+   "testa": ["testa.tutta_di_legno", "testa.legno_con_orlo_di_ferro", "testa.ferro_forgiato"],
+   "innesto": ["innesto.a_occhio", "innesto.a_codolo", "innesto.legato", "innesto.ramo_naturale"],
+   "manico": ["manico.dritto", "manico.curvo_naturale", "manico.con_maniglie_falce"],
+   "addosso": ["addosso.niente", "addosso.terra_o_fango", "addosso.fieno_o_paglia", "addosso.cote_appesa"],
+   "posizione": ["posizione.appoggiato_al_muro", "posizione.appeso_a_pioli", "posizione.nel_campo"],
+   "legno_del_manico": ["legno_del_manico.frassino", "legno_del_manico.nocciolo_o_salice", "legno_del_manico.quercia", "legno_del_manico.faggio"],
+   "finitura": ["finitura.grezza", "finitura.levigata_dall_uso", "finitura.marchio_del_fabbro"]
+  },
+  "nota_pronti": "«in mano» vuole l'abitante: la forma espone costruisci_in_mano per il generatore degli abitanti, che aggancia l'attrezzo alle prese vere delle mani; «sul carro» vuole il pianale del carro (thread degli annessi e del carro): non ancora nel motore. Dove testa, innesto o manico non si danno per quell'attrezzo (falcetto legato, forcone di ferro) la forma lo segna «non si applica» col motivo."
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/attrezzo_agricolo.json", "scheda": "attrezzo_agricolo",
+  "gruppi": {"attrezzo": "forma_base.attrezzo", "uso": "forma_base.uso", "posizione": "attorno.posizione"},
+  "tutte": true, "salta": [],
+  "etichetta": [["attrezzo", "uso"], ["testa", "innesto"], ["addosso"], ["posizione"]],
+  "esclude_con": {}
+ }
+}

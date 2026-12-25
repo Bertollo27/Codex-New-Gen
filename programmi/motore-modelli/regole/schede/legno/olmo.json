@@ -1,0 +1,16 @@
+{
+ "formato": "scheda/1",
+ "id": "legno.olmo",
+ "gruppo": "legno",
+ "titolo": "Olmo",
+ "descrizione": "il legno scelto dalla scheda delle variabili porta con sé il materiale legno.olmo (colori e venatura)",
+ "preferenze": {
+  "materiale": {
+   "legno.olmo": 10
+  }
+ },
+ "fonte": "collega la variabile «legno» delle schede-variabili al materiale (banco da lavoro)",
+ "si_applica": [
+  "*"
+ ]
+}

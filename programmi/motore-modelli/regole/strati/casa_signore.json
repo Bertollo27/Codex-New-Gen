@@ -1,0 +1,12 @@
+[
+ {"tipo": "sala_su_volte", "muri": "pietra_a_corsi", "difesa": "muro_di_cinta", "tetto": "lastre_di_pietra", "camino": "fusto_tondo_su_base", "annessi": ["piccionaia"], "finestre": "bifore", "stemma": "sopra_la_porta", "stato": "vecchio"},
+ {"tipo": "sala_con_camera", "muri": "pietrame", "difesa": "fossato", "tetto": "scandole", "camino": "lanterna_del_fumo", "annessi": ["stalla", "granaio"], "finestre": "finestre_alte_a_due_luci", "stemma": "nessuno", "stato": "usato", "torre": true},
+ {"tipo": "casaforte_a_torre", "muri": "conci_squadrati", "difesa": "nessuna", "tetto": "lastre_di_pietra", "camino": "comignolo_quadro", "annessi": ["granaio"], "finestre": "feritoie_e_monofore", "stemma": "sopra_la_porta", "stato": "usato"},
+ {"tipo": "casa_lunga_grande", "muri": "graticcio_su_zoccolo", "difesa": "palizzata", "tetto": "paglia", "camino": "lanterna_del_fumo", "annessi": ["stalla", "granaio"], "finestre": "feritoie_e_monofore", "stemma": "nessuno", "stato": "usato"},
+ {"tipo": "sala_su_volte", "muri": "conci_squadrati", "difesa": "nessuna", "tetto": "coppi", "camino": "comignolo_quadro", "annessi": ["cappella_privata", "stalla"], "finestre": "bifore", "stemma": "sopra_la_porta", "stato": "nuovo"},
+ {"tipo": "sala_con_camera", "muri": "pietra_a_corsi", "difesa": "muro_di_cinta", "tetto": "lastre_di_pietra", "camino": "lanterna_del_fumo", "annessi": ["cappella_privata"], "finestre": "bifore", "stemma": "sopra_la_porta", "stato": "vecchio", "torre": false},
+ {"tipo": "casaforte_a_torre", "muri": "pietrame", "difesa": "fossato", "tetto": "scandole", "camino": "fusto_tondo_su_base", "annessi": ["piccionaia", "stalla"], "finestre": "feritoie_e_monofore", "stemma": "nessuno", "stato": "vecchio"},
+ {"tipo": "casa_lunga_grande", "muri": "graticcio_su_zoccolo", "difesa": "nessuna", "tetto": "paglia", "camino": "comignolo_quadro", "annessi": ["piccionaia", "granaio"], "finestre": "finestre_alte_a_due_luci", "stemma": "sopra_la_porta", "stato": "usato"},
+ {"tipo": "sala_su_volte", "muri": "pietra_a_corsi", "difesa": "palizzata", "tetto": "scandole", "camino": "fusto_tondo_su_base", "annessi": ["granaio"], "finestre": "finestre_alte_a_due_luci", "stemma": "nessuno", "stato": "usato"},
+ {"tipo": "sala_con_camera", "muri": "conci_squadrati", "difesa": "nessuna", "tetto": "coppi", "camino": "fusto_tondo_su_base", "annessi": ["stalla", "piccionaia", "cappella_privata"], "finestre": "bifore", "stemma": "sopra_la_porta", "stato": "nuovo", "torre": true}
+]

@@ -1,0 +1,503 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "attrezzo_agricolo",
+ "nodo": "O1212/O1213/O1217 con impugnatura (testa pesante, asta, denti)",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "Luttrell Psalter ca. 1330 e Très Riches Heures ca. 1416: lavori dei mesi (canonico)",
+  "reperti di attrezzi in ferro del Museum of London e scavi rurali inglesi (scritto, misure tipiche)",
+  "Bayeux e calendari scolpiti delle cattedrali (canonico)",
+  "London Museum, collezioni online (oggetti 739844, 36160)",
+  "Museum Wales, Collections Online (pala di Hen Domen)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "attrezzo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "zappa",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vanga_di_legno_ferrata",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 1.5,
+        "primo_rinascimento": 0.6
+       }
+      },
+      "nota": "lama di legno con orlo di ferro"
+     },
+     {
+      "id": "vanga_tutta_ferro",
+      "frequenza": 0.04,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.2,
+        "primo_rinascimento": 2.5
+       }
+      }
+     },
+     {
+      "id": "falcetto",
+      "frequenza": 0.14,
+      "fonte": "canonico"
+     },
+     {
+      "id": "falce_fienaia",
+      "frequenza": 0.09,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0.6,
+        "primo_rinascimento": 1.67
+       }
+      },
+      "stimati": {
+       "V-EPO": [
+        "primo_rinascimento"
+       ]
+      }
+     },
+     {
+      "id": "forcone_di_legno",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "forca_di_ferro",
+      "frequenza": 0.03,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "rastrello_di_legno",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "correggiato",
+      "frequenza": 0.07,
+      "fonte": "canonico",
+      "nota": "due bastoni legati da una cinghia, per battere il grano"
+     },
+     {
+      "id": "roncola",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mazza_da_zolle",
+      "frequenza": 0.04,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vaglio_o_ventilabro",
+      "frequenza": 0.05,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "uso",
+    "principale": true,
+    "valori": [
+     {
+      "id": "campo",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "orto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fienile_o_aia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "bosco",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo",
+    "unita": "m",
+    "fonte": "misurato: vanga di frassino d'un pezzo, Southwark XII-XV sec., L 973 mm, larga 159 mm (London Museum 739844); pala di quercia Hen Domen, lama 315×160×18 mm (Museum Wales); il resto stima da iconografia",
+    "per_valore": {
+     "zappa": {
+      "campo": [
+       1.0,
+       1.4
+      ],
+      "moda": 1.2
+     },
+     "falce_fienaia": {
+      "campo": [
+       1.5,
+       1.9
+      ],
+      "moda": 1.7
+     },
+     "forcone_di_legno": {
+      "campo": [
+       1.5,
+       2.2
+      ],
+      "moda": 1.8
+     },
+     "rastrello_di_legno": {
+      "campo": [
+       1.5,
+       2.0
+      ],
+      "moda": 1.7
+     },
+     "falcetto": {
+      "campo": [
+       0.35,
+       0.55
+      ],
+      "moda": 0.45
+     },
+     "correggiato": {
+      "campo": [
+       1.4,
+       1.9
+      ],
+      "moda": 1.6
+     },
+     "vanga_di_legno_ferrata": {
+      "campo": [
+       0.9,
+       1.1
+      ],
+      "moda": 0.97
+     }
+    }
+   },
+   {
+    "id": "lama_falce",
+    "campo": [
+     0.6,
+     0.9
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "scritto: lame di falce medievali 60-90 cm"
+   },
+   {
+    "id": "lama_falcetto_corda",
+    "campo": [
+     0.3,
+     0.42
+    ],
+    "moda": 0.38,
+    "unita": "m",
+    "fonte": "misurato: falcetto di Londra XVI-XVII sec., L 414 mm, apertura 175 mm, lama larga 32 mm (London Museum 36160); campo allargato con stima"
+   },
+   {
+    "id": "vanga_larga",
+    "campo": [
+     0.14,
+     0.18
+    ],
+    "moda": 0.16,
+    "unita": "m",
+    "fonte": "misurato: London Museum 739844 (159 mm), Hen Domen (160 mm)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "testa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "tutta_di_legno",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "borghese": 0.5,
+        "re": 0.25
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "legno_con_orlo_di_ferro",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ferro_forgiato",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "borghese": 1.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "innesto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_occhio",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_codolo",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "legato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "ramo_naturale",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "nota": "forconi e rastrelli da un ramo biforcuto"
+     }
+    ]
+   },
+   {
+    "id": "manico",
+    "principale": false,
+    "valori": [
+     {
+      "id": "dritto",
+      "frequenza": 0.65,
+      "fonte": "canonico"
+     },
+     {
+      "id": "curvo_naturale",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "con_maniglie_falce",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "esclude_con": [
+       "attrezzo!=falce_fienaia"
+      ]
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     },
+     {
+      "id": "terra_o_fango",
+      "frequenza": 0.25,
+      "fonte": "stima"
+     },
+     {
+      "id": "fieno_o_paglia",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     },
+     {
+      "id": "cote_appesa",
+      "frequenza": 0.05,
+      "fonte": "canonico",
+      "nota": "la falce porta con sé la cote nel corno"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "appoggiato_al_muro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "appeso_a_pioli",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "in_mano",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "nel_campo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_carro",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno_del_manico",
+    "principale": false,
+    "valori": [
+     {
+      "id": "frassino",
+      "frequenza": 0.5,
+      "fonte": "scritto"
+     },
+     {
+      "id": "nocciolo_o_salice",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.15,
+      "fonte": "stima"
+     },
+     {
+      "id": "faggio",
+      "frequenza": 0.1,
+      "fonte": "stima"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "grezza",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "levigata_dall_uso",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "marchio_del_fabbro",
+      "frequenza": 0.0,
+      "fonte": "canonico",
+      "nota": "raro"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.attrezzo",
+  "forma_base.uso",
+  "struttura.testa",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto",
+   "stalla",
+   "bottega",
+   "cantina",
+   "cucina"
+  ],
+  "esclusi": [
+   "camera",
+   "sala_di_rappresentanza",
+   "chiesa",
+   "scrittoio",
+   "attorno_tavola_pasto"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "testa_e_manico",
+   "parti": [
+    "testa",
+    "manico"
+   ],
+   "regola": "se A allora B: testa di ferro a occhio con manico dritto di frassino; tutta di legno con manico dello stesso pezzo",
+   "fonte": "canonico"
+  },
+  {
+   "id": "denti_uguali",
+   "parti": [
+    "denti"
+   ],
+   "regola": "stesso tipo e passo per tutti; un dente mancante solo da V-STA o V-RIP",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [
+  "oggi il motore non ha attrezzi: servono testa (piatta, a lama, a denti) + asta + innesto"
+ ],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

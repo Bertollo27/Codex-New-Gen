@@ -88,8 +88,12 @@ def tinta_ferro(P, N, c):
     return c
 
 def tinta_bronzo(P, N, c):
-    c = mescola(c, smooth(0.55, 0.9, rumore(P, 55, 3, 505)) * smooth(0.3, 0.9, rumore(P, 8, 3, 507)), BRONZO["patina"], 0.5)
-    return c * (1 - 0.2 * smooth(0.2, 0.9, rumore(P, 12, 3, 509)))[:, None]
+    """Ottone e bronzo d'uso (V&A O92547): bruniti scuri e caldi in modo uniforme, appena più chiari dove si
+    strofinano (orli e parti sporgenti in alto), il verderame solo in puntini fini nei sottosquadri. Niente macchie
+    larghe: su una materia tutta metallica una macchia di patina riflette il buio e si legge come mimetica."""
+    c = c * (0.82 + 0.1 * smooth(0.3, 0.8, rumore(P, 3, 2, 509)))[:, None]                      # brunitura uniforme, ondeggia appena
+    c = mescola(c, smooth(0.2, 0.9, N[:, 2]) * smooth(0.6, 0.9, rumore(P, 4, 2, 511)), BRONZO["chiaro"], 0.25)   # lucido dove passa lo straccio
+    return mescola(c, smooth(-0.2, -0.7, N[:, 2]) * smooth(0.82, 0.95, rumore(P, 260, 2, 505)), BRONZO["patina"], 0.35)
 
 def tinta_terracotta(P, N, c):
     c = mescola(c, smooth(0.2, 0.9, rumore(P, 14, 3, 621)), TER["scuro"], 0.35)
@@ -117,6 +121,9 @@ def vasca(nome, prof, spess, lati, colore, materia, extra, locale=None, togli=No
         bmesh.ops.delete(bm, geom=[f for f, k in zip(list(bm.faces), m) if k], context="FACES_ONLY")
     pezzo(nome, bm, 0.0012, 2, smusso=0.0, spigoli=0.0, materia=materia, colore=colore, extra=extra, foglio=spess, posa=mondo, locale=locale)
     if unito: unisci(nome, *unito)
+    if nome == "vasca": VASCA_PROF[:] = list(prof); VASCA_SP[0] = spess
+
+VASCA_PROF = []; VASCA_SP = [0.0]
 
 def profilo_fitto(curva, n=26):
     """Ricampiona una curva (z, r) a passo uniforme (vertici fitti per i contatti)."""
@@ -142,23 +149,31 @@ def letto_di_fuoco(zfondo, curva_in, livello, cupola, unito, rmax=None):
     if rmax is None:                                   # il raggio dove la parete interna arriva al livello del carbone
         rs = np.linspace(0, ORLO_R, 400); zz = np.array([curva_in(r) for r in rs]); i = int(np.argmax(zz >= livello))
         rl = float(rs[i - 1]) if i > 0 else float(rs[-1]) * 0.95
-    prof = [(curva_in(r) + 0.0012, r) for r in np.linspace(0.0, rl * 0.985, 14)]
+    # il letto sta 4 mm dentro la parete: sulla parete quasi verticale la quota letta da curva_in cade sul foglio
+    # della vasca e il carbone usciva attraverso il metallo (macchie bianche e nere sul fianco)
+    prof = [(curva_in(r) + 0.0012, max(r - 0.004 * (r / rl) ** 3, 0.0)) for r in np.linspace(0.0, rl * 0.985, 14)]
     prof += [(livello + cupola * (1 - (r / rl) ** 2), r) for r in np.linspace(rl * 0.985, 0.0, 12)]
+    if VASCA_PROF:                                     # mai oltre la parete: raggio della vasca a quella quota meno spessore e 2 mm
+        zv = np.array([q[0] for q in VASCA_PROF]); rv = np.array([q[1] for q in VASCA_PROF]); o = np.argsort(zv)
+        def rmur(z): return float(np.interp(z, zv[o], np.maximum.accumulate(rv[o]))) - VASCA_SP[0] - 0.002
+        prof = [(z, min(r, max(rmur(z), 0.0))) for z, r in prof]
     prof[0] = (prof[0][0], 1e-6); prof[-1] = (prof[-1][0], 1e-6)
     def sup(r): return livello + cupola * (1 - (np.clip(r / rl, 0, 1)) ** 2)
     def _tl(P, N, c):
-        c = mescola(c, smooth(0.3, 0.8, rumore(P, 40, 3, 801)), TIN["forgia_cenere"], 0.85 if not ACCESO else 0.55)
-        if ACCESO: c = mescola(c, smooth(0.7, 0.9, rumore(P, 25, 2, 803)) * smooth(0.0, 0.6, N[:, 2]), TIN["forgia_brace_rossa"] * 0.45, 0.5)
+        # cenere fine e grigia (grana minuta, non macchie): dove è sottile traspare il nero, la brace solo a puntini
+        c = mescola(c, 0.55 + 0.45 * smooth(0.3, 0.8, rumore(P, 160, 2, 801)), TIN["forgia_cenere"] * 0.8, 0.8 if not ACCESO else 0.55)
+        if ACCESO: c = mescola(c, smooth(0.8, 0.92, rumore(P, 120, 2, 803)) * smooth(0.0, 0.6, N[:, 2]), TIN["forgia_brace_rossa"] * 0.45, 0.6)
         return c
     pezzo("letto", girato(prof, 48), 0.003, 2, smusso=0.0, spigoli=0.0, materia="oggetto", colore=TIN["forgia_carbone"], extra=_tl, posa=mondo,
           locale=lambda P, N: P + N * (0.004 * rumore(P, 18, 3, 805) * smooth(0.2, 0.8, N[:, 2]))[:, None])
     unisci("letto", *unito); LETTO = "letto"
     # pezzi di carbone di legna (spigolosi, con le fessure della fibra) e braci
-    g = np.random.default_rng(SEME_P + 81); n = int(np.clip(rl * 300, 24, 110))
+    g = np.random.default_rng(SEME_P + 81); sc0 = float(np.clip(rl / 0.2, 0.45, 1.0)); n = int(np.clip(rl * 300 / sc0 ** 1.5, 24, 140))
     spenti, accese = [], []
     for k in range(n):
         a = g.uniform(0, 6.28); r = rl * math.sqrt(g.uniform(0, 0.8)); x, y = r * math.cos(a), r * math.sin(a)
-        L = g.uniform(0.014, 0.038); w = g.uniform(0.01, 0.022); h = g.uniform(0.008, 0.017)
+        sc = float(np.clip(rl / 0.2, 0.45, 1.0))                  # in un vaso piccolo il carbone è minuto (spezzato a mano)
+        L = g.uniform(0.014, 0.038) * sc; w = g.uniform(0.01, 0.022) * sc; h = g.uniform(0.008, 0.017) * sc
         bm = prisma([(-L / 2, -w / 2), (L / 2, -w / 2 + g.normal(0, 0.002)), (L / 2 * 0.8, w / 2), (-L / 2 * 0.9, w / 2 * 0.9)], -h / 2, h / 2)
         Rm = ruota_su([g.normal(0, 0.35), g.normal(0, 0.35), 1.0]) @ np.array([[math.cos(a * 3), -math.sin(a * 3), 0], [math.sin(a * 3), math.cos(a * 3), 0], [0, 0, 1]])
         cen = np.array([x, y, sup(r) + h * 0.15])
@@ -166,18 +181,18 @@ def letto_di_fuoco(zfondo, curva_in, livello, cupola, unito, rmax=None):
         (accese if ACCESO and g.random() < (0.45 if FIAMMA else 0.3) * (1.3 - r / rl) else spenti).append(bm)
     def _tc(P, N, c):                                  # fessure della fibra e cenere chiara sugli spigoli in alto
         c = mescola(c, (np.sin(P[:, 0] * 900 + 3 * rumore(P, 30, 2, 811)) > 0.82), TIN["carbone"] * 0.4, 0.7)
-        return mescola(c, smooth(0.5, 0.9, N[:, 2]) * smooth(0.4, 0.8, rumore(P, 60, 2, 813)), TIN["cenere"], 0.7)
+        return mescola(c, smooth(0.5, 0.9, N[:, 2]) * smooth(0.4, 0.8, rumore(P, 60, 2, 813)), TIN["cenere"] * 0.75, 0.5)
     if spenti:
         pezzo("carboni", unisci_bm(spenti), 0.0016, 2, smusso=0.0, spigoli=0.0015, materia="oggetto", colore=TIN["carbone_lucido"], extra=_tc, posa=mondo)
         unisci("carboni", "letto")
     if accese:
         def _tb(P, N, c):                              # la brace arde nelle fessure, la cenere la vela sopra
-            c = mescola(c, smooth(0.55, 0.85, rumore(P, 50, 2, 815)), TIN["forgia_brace_gialla"], 0.5)
+            c = mescola(c, smooth(0.55, 0.85, rumore(P, 50, 2, 815)), TIN["forgia_brace_gialla"] * 0.6, 0.5)
             c = mescola(c, smooth(0.2, 0.6, rumore(P, 35, 2, 819)), TIN["forgia_carbone"], 0.75)                 # parte del pezzo ancora nera
             return mescola(c, smooth(0.5, 0.9, N[:, 2]) * smooth(0.35, 0.7, rumore(P, 45, 2, 817)), TIN["cenere"] * 0.35, 0.9)
-        pezzo("braci", unisci_bm(accese), 0.0016, 2, smusso=0.0, spigoli=0.0015, materia="fiamma", colore=TIN["forgia_brace_rossa"], extra=_tb, posa=mondo)
+        pezzo("braci", unisci_bm(accese), 0.0016, 2, smusso=0.0, spigoli=0.0015, materia="fiamma", colore=TIN["forgia_brace_rossa"] * 0.55, extra=_tb, posa=mondo)
         unisci("braci", "letto")
-        FIAMME.append((np.array([0, 0, sup(0) + 0.03]), 0.15 if not FIAMMA else 0.5))
+        FIAMME.append((np.array([0, 0, sup(0) + 0.03 + 0.1 * min(1.0, rl / 0.2)]), (0.15 if not FIAMMA else 0.5) * min(1.0, (rl / 0.2) ** 2)))
     if FIAMMA:
         for j in range(int(g.integers(3, 6))):
             a = g.uniform(0, 6.28); r = rl * g.uniform(0, 0.5)
@@ -361,6 +376,7 @@ def tipo_scaldino():
     col = TER["base"] if terr else BRONZO["base"]; mat = "oggetto" if terr else "metallo"
     def _ts(P, N, c):
         c = tinta_terracotta(P, N, c) if terr else tinta_bronzo(P, N, c)
+        if not terr: return mescola(c, smooth(zb + Hv - 0.025, zb + Hv, P[:, 2]), TIN["fuliggine"], 0.35)     # il fumo vela l'orlo d'ottone, uniforme
         return mescola(c, smooth(zb + Hv - 0.02, zb + Hv, P[:, 2]) * smooth(0.3, 0.8, rumore(P, 15, 3, 841)), TIN["fuliggine"], 0.55)
     tog = fori_traforo(zb + Hv * 0.82, Hv * 0.12, int(Rv * 2 * math.pi / 0.03), 0.004) if DEC == "traforo" else None
     if tog is not None:
@@ -544,19 +560,20 @@ if SOPRA == "treppiede_con_pentola":
         ht = 1.15; ap = np.array([0, 0, ht]); g = np.random.default_rng(SEME_P + 17)
         for k in range(3):
             a = k * 2 * math.pi / 3 + 0.5; base = np.array([(ORLO_R + 0.22) * math.cos(a), (ORLO_R + 0.22) * math.sin(a), 0.0])
-            P = fitto(np.array([base + [0, 0, -0.005], ap + (base - ap) * 0.04]), 0.01)
+            P = fitto(np.array([base + [0, 0, -0.005], ap + (ap - base) * 0.07]), 0.01)          # le pertiche si incrociano in cima
             ferro(f"pertica_{k + 1}", tubo(P, 0.009, 8), 0.0012); APPOGGIO.append(f"pertica_{k + 1}")
         unisci("pertica_2", "pertica_1"); unisci("pertica_3", "pertica_1")
-        ferro("legatura", anello_toro(0.022, 0.006, (0, 0, ht - 0.03), "z", 24, 8), 0.0009, unito=["pertica_*"])
+        zl = ht - 0.05; rl_ = (ht - zl) / ht * (ORLO_R + 0.22) + 0.009 + 0.002
+        ferro("legatura", anello_toro(rl_, 0.006, (0, 0, zl), "z", 32, 8), 0.0009, unito=["pertica_1"])        # corda di ferro attorno alle tre pertiche
         Rp = 0.13; zp = 0.3
-        catena_maglie(np.array([0, 0, ht - 0.05]), np.array([0, 0, zp + Rp * 1.2 + Rp * 0.9 + 0.01]), 0.012, 0.003, "catena", mondo, FERRO["base"], extra=tinta_ferro, unito=["legatura"])
+        catena_maglie(np.array([0, 0, ht - 0.004]), np.array([0, 0, zp + Rp * 1.2 + Rp * 0.9 + 0.004]), 0.012, 0.003, "catena", mondo, FERRO["base"], extra=tinta_ferro, unito=["pertica_1"])
         pentola("pentola", 0.0, 0.0, zp, Rp, [])
         unisci("pentola_staffa", "catena")
         difetto("sopra", "paiolo appeso alla catena del treppiede, il fondo nero di fumo", "sopra «treppiede con pentola»")
     else:
         # crocera: anello che posa sull'orlo con tre bracci verso il centro; la pentola posa sui bracci
         Rt = ORLO_R * (1.11 if TIPO == "braciere_di_bronzo" else 0.97); zt = ORLO_Z + 0.004
-        ferro("treppiede", anello_toro(Rt, 0.006, (0, 0, zt), "z", 120, 8), 0.001, unito=[BORDO])
+        ferro("treppiede", anello_toro(Rt, 0.006, (0, 0, zt - 0.0015), "z", 160, 8), 0.001, unito=[BORDO])
         Rp = min(0.16, ORLO_R * 0.6)
         for k in range(3):
             a = k * 2 * math.pi / 3 + 0.3; u = np.array([math.cos(a), math.sin(a), 0])
@@ -590,7 +607,7 @@ elif SOPRA == "spiedo":
     unisci("carne", "spiedo")
     difetto("sopra", "spiedo con pezzi di carne sulle forcelle, la manovella da un lato", "sopra «spiedo»")
 elif SOPRA == "grata":
-    W = min(0.42, ORLO_R * 1.6); zg = ORLO_Z + 0.0015 if TIPO != "focolare_a_terra" else 0.13
+    W = (ORLO_R * 1.41 if TIPO != "braciere_di_bronzo" else ORLO_R * 1.56) if TIPO != "focolare_a_terra" else 0.42; zg = ORLO_Z + 0.0015 if TIPO != "focolare_a_terra" else 0.13
     fr = np.array([[-W / 2, -W / 2], [W / 2, -W / 2], [W / 2, W / 2], [-W / 2, W / 2], [-W / 2, -W / 2]])
     P = fitto(np.c_[fr, np.full(5, zg)], 0.004)
     ferro("grata", piatto(P, 0.014, 0.006, su=(0, 0, 1)), 0.0011, unito=([BORDO] if TIPO != "focolare_a_terra" else []))
@@ -623,7 +640,7 @@ if DEC == "stemma":
         Rloc = ORLO_R * 0.97
         for v in bm.verts:
             x, z_, y = v.co.x, v.co.y, v.co.z
-            a = x / Rloc - math.pi / 2; rr = Rloc + 0.004 + y + 0.003 * (1 - (x / (ws / 2)) ** 2) * (1 - abs(z_) / hs)     # sbalzo al centro
+            a = x / Rloc - math.pi / 2; rr = Rloc + 0.0025 + y + 0.003 * (1 - (x / (ws / 2)) ** 2) * (1 - abs(z_) / hs)     # sbalzo al centro
             v.co = (rr * math.cos(a), rr * math.sin(a), zc + z_)
         def _ts(P, N, c):
             c = mescola(c, smooth(0.004, 0.0015, np.abs(P[:, 0])) * smooth(-0.03, -0.02, P[:, 2] - zc) * 0 + 0, TIN["scudo_rosso"], 0.0)
@@ -654,7 +671,7 @@ elif POS == "accanto_al_letto":
     W = RP * 2; nA = int(W / 0.22) + 1; ww = W / nA
     for k in range(nA):
         x0 = -W / 2 + k * ww
-        pezzo(f"asse_{k + 1}", prisma([(x0 + 0.002, -RP), (x0 + ww - 0.002, -RP), (x0 + ww - 0.002, RP), (x0 + 0.002, RP)], -0.03, 0.0), 0.005, 1, smusso=0.003, spigoli=0.002,
+        pezzo(f"asse_{k + 1}", prisma([(x0 + 0.0008, -RP), (x0 + ww - 0.0008, -RP), (x0 + ww - 0.0008, RP), (x0 + 0.0008, RP)], -0.03, 0.0), 0.005, 1, smusso=0.003, spigoli=0.002,
               extra=lambda P, N, c: _cenere(P, mescola(c, smooth(0.45, 0.9, rumore(P, 6, 3, 921)), COL["sporco"], 0.3)))
         if k: unisci(f"asse_{k + 1}", f"asse_{k}")
     pavi = [f"asse_{k + 1}" for k in range(nA)]
@@ -692,7 +709,7 @@ elif POS == "corpo_di_guardia":
         f, _ = _fuga(P); return P - np.c_[np.zeros((len(P), 2)), 0.004 * smooth(0.012, 0.003, f) * (P[:, 2] > -0.006)]
     pezzo("pavimento", prisma(cont, -0.05, 0.0), 0.004, 2, smusso=0.008, spigoli=0.002, materia="oggetto", colore=pt, extra=_tl, incidi=_il)
     difetto("appoggio", "sulle lastre di pietra del corpo di guardia", "posizione «corpo di guardia»")
-BASE = pavi if POS == "accanto_al_letto" else ["pavimento"]
+BASE = ["asse_*"] if POS == "accanto_al_letto" else ["pavimento"]
 
 if VIC == "legna":
     # catasta di legna spaccata accanto, a sinistra del braciere (lato +X), ceppi coricati e uno appoggiato
@@ -723,10 +740,10 @@ elif VIC == "attizzatoio_e_paletta":
     ferro("attizzatoio", tubo(P, 0.0055, 8), 0.0009); unisci("attizzatoio", *BASE)
     ferro("attizzatoio_anello", anello_toro(0.025, 0.0045, (-L / 2 - 0.025, yv, 0.0045), "z", 24, 8), 0.0008, unito=["attizzatoio"]); unisci("attizzatoio_anello", *BASE)
     yp = yv - 0.1
-    Pm = fitto(np.array([[-0.28, yp, 0.005], [0.12, yp - 0.02, 0.012]]), 0.006)
+    Pm = fitto(np.array([[-0.28, yp, 0.0022], [0.12, yp - 0.02, 0.01]]), 0.006)
     ferro("paletta_manico", tubo(Pm, 0.005, 8), 0.0009); unisci("paletta_manico", *BASE)
     pala = [(0.11, -0.055), (0.27, -0.065), (0.29, 0.0), (0.27, 0.065), (0.11, 0.055)]
-    bm = griglia(np.array([[[0.11 + (0.29 - 0.11) * i / 10, (j / 8 - 0.5) * (0.11 + 0.02 * i / 10), 0.004 + 0.012 * (abs(j / 8 - 0.5) * 2) ** 2] for j in range(9)] for i in range(11)]))
+    bm = griglia(np.array([[[0.11 + (0.29 - 0.11) * i / 10, (j / 8 - 0.5) * (0.11 + 0.02 * i / 10), 0.004 + 0.012 * (abs(j / 8 - 0.5) * 2) ** 2 - 0.0022] for j in range(9)] for i in range(11)]))
     for v in bm.verts: v.co.y += yp - 0.02
     ferro("paletta", bm, 0.0009) if False else pezzo("paletta", bm, 0.001, 2, smusso=0.0, spigoli=0.0, materia="metallo", colore=FERRO["base"], extra=lambda P, N, c: mescola(tinta_ferro(P, N, c), smooth(0.3, 0.8, rumore(P, 30, 3, 951)), TIN["cenere"], 0.6), foglio=0.002, posa=mondo)
     unisci("paletta", "paletta_manico"); unisci("paletta", *BASE)

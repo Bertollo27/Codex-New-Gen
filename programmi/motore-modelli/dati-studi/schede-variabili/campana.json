@@ -1,0 +1,462 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "campana",
+ "nodo": "O (oggetto appeso) / E (supporto)",
+ "data": "2026-12-24",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "dove_puo_stare": {
+  "ammessi": [
+   "chiesa",
+   "cappella",
+   "torre del signore"
+  ],
+  "esclusi": [
+   "case",
+   "botteghe"
+  ]
+ },
+ "stato": "prima compilazione del thread del metodo, ampliata dal thread luoghi sacri (25/12) con la campana vera del V&A O58550 e la struttura che la regge",
+ "fonti_generali": [
+  "campane medievali conservate",
+  "campanili a vela",
+  "V&A API v2: campana dell'Essex 1275-1300, Italia 1273 (misurato)",
+  "Met: campane 1411, 1494, XIII sec., campana di chiesa 1597 alta 0,39 m (misurato)",
+  "V&A O58550: campana di Steeple (Essex), Londra ca. 1400, 62,7 cm alta, 63,5 cm di bocca, 150 kg, fianchi ripidi, cordoni a tre linee, scritta gotica rilevata 'Sca Juliana', croce in un rombo e scudo del fonditore, ansa tonda con sostegni ad angolo, crepa verticale dalla bocca; trovata «cracked and lying in the churchyard»"
+ ],
+ "pezzo_motore": "libreria-regole/codice/campana.py",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "supporto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "campanile_a_vela",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "muro a vela sopra la facciata con una o due luci ad arco: luce ≥ diametro + 0,25 m (accordo col thread della chiesa)"
+     },
+     {
+      "id": "torre_campanaria",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "nota": "cella campanaria della torre: castello di travi di quercia dentro i muri, finestre a feritoia o bifore"
+     },
+     {
+      "id": "castello_di_legno_a_terra",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      },
+      "nota": "castello di travi accanto alla chiesa, con tettuccio: campane in attesa della torre o chiese povere"
+     },
+     {
+      "id": "trave_sul_tetto",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.2
+       }
+      },
+      "nota": "campanella su una trave a cavalletto sopra il colmo del tetto, con tettuccio a due falde"
+     }
+    ]
+   },
+   {
+    "id": "profilo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "gotico",
+      "frequenza": 0.75,
+      "fonte": "misurato",
+      "nota": "labbro largo e svasato, vita dritta, spalla stretta (V&A O58550, Essex ca. 1400: «steep-sided»)"
+     },
+     {
+      "id": "alveare_alto",
+      "frequenza": 0.25,
+      "fonte": "scritto",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 3.0,
+        "primo_rinascimento": 0.2
+       }
+      },
+      "nota": "campana «a pan di zucchero» o ad alveare, più alta che larga, labbro poco svasato (XI-XIII sec.)"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "diametro_bocca",
+    "campo": [
+     0.25,
+     1.2
+    ],
+    "moda": 0.6,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "V&A O58550 0,635 m; Met campana di chiesa 1597 alta 0,39 m; campane di villaggio 0,4-0,9"
+   },
+   {
+    "id": "altezza_su_diametro",
+    "campo": [
+     0.72,
+     1.0
+    ],
+    "moda": 0.8,
+    "unita": "",
+    "fonte": "misurato",
+    "nota": "V&A O58550: 62,7 cm alta con l'ansa, 63,5 cm di bocca (corpo ≈ 0,8 Ø)"
+   },
+   {
+    "id": "labbro_su_diametro",
+    "campo": [
+     0.066,
+     0.083
+    ],
+    "moda": 0.074,
+    "unita": "",
+    "fonte": "scritto",
+    "nota": "spessore del labbro (dove batte il battaglio) ≈ 1/12-1/15 del diametro, regola dei fonditori"
+   },
+   {
+    "id": "massa_su_diametro_cubo",
+    "campo": [
+     530,
+     700
+    ],
+    "moda": 600,
+    "unita": "kg/m3",
+    "fonte": "misurato",
+    "nota": "V&A O58550: 150 kg per 0,635 m (600 × 0,635³ = 154)"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "numero",
+    "valori": [
+     {
+      "id": "una",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.6,
+        "re": 0.4
+       }
+      }
+     },
+     {
+      "id": "due",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tre",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "appesa",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ceppo_con_mezza_ruota",
+      "frequenza": 0.45,
+      "fonte": "canonico",
+      "nota": "ceppo di quercia con mezza ruota per la corda: si suona a battuta (dal XIV-XV sec.)"
+     },
+     {
+      "id": "ceppo_con_leva",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2.0,
+        "primo_rinascimento": 0.6
+       }
+      },
+      "nota": "ceppo con una leva di legno da cui pende la corda (sistema più antico)"
+     },
+     {
+      "id": "ceppo_fisso_e_martello",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "campana ferma, suonata tirando il battaglio con la corda (rintocchi, campane piccole)"
+     }
+    ]
+   },
+   {
+    "id": "corona",
+    "valori": [
+     {
+      "id": "anse_a_corona",
+      "frequenza": 0.55,
+      "fonte": "canonico",
+      "nota": "sei anse fuse in corona sulla testa, legate al ceppo con staffe di ferro"
+     },
+     {
+      "id": "ansa_unica",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "un'ansa grossa e tonda con sostegni ad angolo (V&A O58550: «thick round loop with angled supports»)"
+     }
+    ]
+   },
+   {
+    "id": "cordoni",
+    "valori": [
+     {
+      "id": "tre_fili_per_fascia",
+      "frequenza": 0.6,
+      "fonte": "misurato",
+      "nota": "modanature di tre linee parallele alla base, sopra la base e in testa (V&A O58550)"
+     },
+     {
+      "id": "fili_singoli",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "battaglio",
+    "valori": [
+     {
+      "id": "a_pera",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "battaglio di ferro battuto con la palla a pera e la coda"
+     },
+     {
+      "id": "a_palla",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "corda",
+    "valori": [
+     {
+      "id": "corda_che_scende",
+      "frequenza": 0.75,
+      "fonte": "canonico"
+     },
+     {
+      "id": "corda_con_maniglia_di_lana",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 2.0
+       }
+      },
+      "nota": "fascia di lana colorata dove si impugna (sally)"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "scritta",
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2.0,
+        "re": 0.4
+       }
+      }
+     },
+     {
+      "id": "fascia_a_lettere_rilevate",
+      "frequenza": 0.45,
+      "fonte": "misurato",
+      "nota": "iscrizione in lettere gotiche rilevate in una fascia fra due cordoni, sotto la spalla (V&A O58550: «Sca Juliana»)"
+     },
+     {
+      "id": "croce_e_marchio_del_fonditore",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "nota": "croce fiorita in un rombo e scudo del fonditore nella fascia (V&A O58550)"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "valori": [
+     {
+      "id": "sopra_la_facciata",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "torre_a_lato",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accanto_alla_chiesa",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni_attorno",
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "guano_e_piume",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "piccioni e taccole nelle celle campanarie: macchie bianche su travi e davanzali"
+     },
+     {
+      "id": "corda_logora",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "bronzo",
+    "valori": [
+     {
+      "id": "verde_patina",
+      "frequenza": 0.6,
+      "fonte": "canonico",
+      "nota": "all'aperto (vela, trave): patina verde chiara con colature"
+     },
+     {
+      "id": "bruno",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "al coperto in una cella: bruno scuro con riflessi"
+     }
+    ]
+   },
+   {
+    "id": "legno_ceppo",
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.8,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.supporto",
+  "forma_base.profilo",
+  "struttura.appesa",
+  "struttura.numero"
+ ],
+ "coerenza": [
+  {
+   "id": "diametro_e_supporto",
+   "parti": [
+    "diametro_bocca",
+    "supporto"
+   ],
+   "regola": "campanile a vela solo fino a 0,7 m di bocca",
+   "fonte": "canonico"
+  },
+  {
+   "id": "vela_e_numero",
+   "parti": [
+    "supporto",
+    "numero"
+   ],
+   "regola": "a vela una luce per campana (1 o 2); tre solo in torre o castello",
+   "fonte": "canonico"
+  },
+  {
+   "id": "trave_una_piccola",
+   "parti": [
+    "supporto",
+    "numero",
+    "diametro_bocca"
+   ],
+   "regola": "sulla trave del tetto una sola campana fino a 0,45 m",
+   "fonte": "canonico"
+  },
+  {
+   "id": "campane_scalate",
+   "parti": [
+    "numero",
+    "diametro_bocca"
+   ],
+   "regola": "con più campane i diametri scendono di ~1/6 l'una (note diverse), stesso profilo e stesso fonditore",
+   "fonte": "canonico"
+  },
+  {
+   "id": "bronzo_e_posto",
+   "parti": [
+    "bronzo",
+    "supporto"
+   ],
+   "regola": "verde_patina più probabile all'aperto (vela, trave), bruno in torre",
+   "fonte": "canonico"
+  },
+  {
+   "id": "fissa_senza_ruota",
+   "parti": [
+    "appesa",
+    "corda"
+   ],
+   "regola": "col ceppo fisso la corda scende dal battaglio",
+   "fonte": "canonico"
+  }
+ ],
+ "segni": {
+  "nota": "danni da casi reali: crepa verticale dalla bocca (V&A O58550, «a long crack running vertically from the base»), labbro consumato dove batte il battaglio, colature di verderame sul legno, staffe arrugginite"
+ }
+}

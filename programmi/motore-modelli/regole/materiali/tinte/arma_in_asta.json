@@ -1,0 +1,52 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "arma_in_asta",
+ "colori": {
+  "acciaio_brunito": [
+   0.25,
+   0.26,
+   0.3
+  ],
+  "acciaio_chiaro": [
+   0.62,
+   0.63,
+   0.64
+  ],
+  "oro_dorato": [
+   0.78,
+   0.6,
+   0.25
+  ],
+  "scaglia_di_forgia": [
+   0.22,
+   0.2,
+   0.19
+  ],
+  "velluto_cremisi": [
+   0.45,
+   0.05,
+   0.08
+  ],
+  "nappa_rossa": [
+   0.62,
+   0.12,
+   0.1
+  ],
+  "nappa_gialla": [
+   0.8,
+   0.62,
+   0.2
+  ],
+  "frassino": [
+   0.72,
+   0.6,
+   0.44
+  ],
+  "unto_della_mano": [
+   0.38,
+   0.28,
+   0.18
+  ]
+ },
+ "fonte": "foto dei pezzi del Met (ferro forgiato, brunito, dorato all'acquaforte); velluto e nappe dalle alabarde da corte"
+}

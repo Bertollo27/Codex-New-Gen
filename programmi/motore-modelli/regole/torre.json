@@ -1,0 +1,140 @@
+{
+ "formato": "regole/1",
+ "pezzo": "torre",
+ "nota": "Torre (G4, difese e potere). Struttura minima in codice/torre.py: pietra con edifici_speciali.py (pareti, aperture, blocchi), legno con difese_legno.py; tetto da tetto.py, battente da porta.py, luci da finestra.py, scala esterna da scala.py.",
+ "misure": {
+  "lato_pietra": {
+   "campo": [
+    5.5,
+    9.0
+   ],
+   "moda": 7.75,
+   "unita": "m",
+   "fonte": "scheda delle variabili torre.json: Longthorpe Tower (English Heritage, descrizione)"
+  },
+  "alta_pietra": {
+   "campo": [
+    10.0,
+    18.0
+   ],
+   "moda": 13.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili torre.json: Longthorpe Tower (English Heritage, descrizione)"
+  },
+  "muro_spesso": {
+   "campo": [
+    1.2,
+    2.2
+   ],
+   "moda": 1.6,
+   "unita": "m",
+   "fonte": "scheda delle variabili torre.json: stima (torri d'abitazione inglesi, scale nello spessore del muro)"
+  },
+  "lato_legno": {
+   "campo": [
+    2.6,
+    4.2
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "scheda delle variabili torre.json: torre di guardia sperimentale carolingia (EXARC Journal)"
+  },
+  "alta_legno": {
+   "campo": [
+    6.0,
+    11.0
+   ],
+   "moda": 8.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili torre.json: torre di guardia sperimentale carolingia (EXARC Journal)"
+  },
+  "tronco_diametro": {
+   "campo": [
+    0.2,
+    0.3
+   ],
+   "moda": 0.25,
+   "unita": "m",
+   "fonte": "scheda delle variabili torre.json: torre di guardia sperimentale carolingia (EXARC Journal)"
+  }
+ },
+ "muro_per_scheda": {
+  "pietrame": "pietrame",
+  "pietra_a_corsi": "pietra_a_corsi",
+  "conci_squadrati": "conci_squadrati"
+ },
+ "stemma": [
+  [
+   0.62,
+   0.12,
+   0.1
+  ],
+  [
+   0.15,
+   0.25,
+   0.45
+  ],
+  [
+   0.12,
+   0.35,
+   0.18
+  ],
+  [
+   0.08,
+   0.08,
+   0.08
+  ],
+  [
+   0.7,
+   0.55,
+   0.15
+  ]
+ ],
+ "segni": {
+  "parapetto_caduto": {
+   "cursore": "usura",
+   "motivo": "Corbridge: parapetto merlato caduto tranne un lato, blocchi al piede",
+   "fonte": "https://www.historicengland.org.uk/listing/the-list/list-entry/1044750"
+  },
+  "contrafforte_staccato": {
+   "cursore": "usura",
+   "motivo": "Longthorpe: il cedimento ha staccato il contrafforte nord-est",
+   "fonte": "https://www.english-heritage.org.uk/visit/places/longthorpe-tower/history/description/"
+  },
+  "piano_senza_travi": {
+   "cursore": "usura",
+   "motivo": "Corbridge: il secondo piano senza travi; in rovina tetto e solai caduti"
+  },
+  "piede_marcio": {
+   "cursore": "usura",
+   "motivo": "torri di legno: pali marci al piede come la palizzata"
+  },
+  "assi_mancanti": {
+   "cursore": "usura",
+   "motivo": "tavole del parapetto e del piano perse"
+  }
+ },
+ "set": {
+  "a_se": true
+ },
+ "variabili": {
+  "scheda": "torre",
+  "tutte": true,
+  "file": "schede-variabili/torre.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "dove": "forma_base.dove",
+   "piani": "struttura.piani",
+   "ingresso": "struttura.ingresso",
+   "muratura": "struttura.muratura",
+   "contrafforti": "struttura.contrafforti",
+   "coronamento": "sopra_addosso.coronamento",
+   "tetto": "sopra_addosso.tetto",
+   "manto": "sopra_addosso.manto",
+   "aperture": "sopra_addosso.aperture",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "legno": "materiali_finitura_decoro.legno"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "formato": "materiale/1",
+ "id": "tinte.attrezzo_agricolo",
+ "gruppo": "materiale",
+ "famiglia": "tinte",
+ "titolo": "Tinte degli attrezzi agricoli e del loro terreno",
+ "descrizione": "terra arata umida e secca, terra dell'orto, lettiera del bosco, assi della rimessa",
+ "fonte": "stima da foto di campi arati e rimesse di legno (terre brune di pianura, assi di abete ingrigite)",
+ "colori": {
+  "terra_arata": [0.33, 0.25, 0.18],
+  "terra_arata_secca": [0.53, 0.44, 0.33],
+  "terra_orto": [0.24, 0.18, 0.13],
+  "foglia_secca": [0.55, 0.36, 0.18],
+  "foglia_secca_scura": [0.36, 0.24, 0.14],
+  "asse_rimessa": [0.52, 0.43, 0.33],
+  "asse_rimessa_grigia": [0.5, 0.48, 0.45]
+ }
+}
