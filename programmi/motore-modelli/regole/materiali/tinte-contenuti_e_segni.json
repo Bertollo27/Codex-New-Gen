@@ -1411,6 +1411,36 @@
    0.33,
    0.22
   ],
+  "tuorlo": [
+   0.86,
+   0.6,
+   0.12
+  ],
+  "albume_secco": [
+   0.84,
+   0.82,
+   0.7
+  ],
+  "cavolo_marcio": [
+   0.42,
+   0.4,
+   0.2
+  ],
+  "lichene_verde": [
+   0.5,
+   0.57,
+   0.3
+  ],
+  "legno_lucidato_mani": [
+   0.58,
+   0.5,
+   0.4
+  ],
+  "piombo_ossidato": [
+   0.62,
+   0.63,
+   0.62
+  ],
   "fondo_insegna_verde": [
    0.2,
    0.36,
@@ -1600,6 +1630,51 @@
    0.45,
    0.55,
    0.56
+  ],
+  "bronzo_scurito": [
+   0.36,
+   0.29,
+   0.14
+  ],
+  "bronzo_toccato": [
+   0.8,
+   0.64,
+   0.33
+  ],
+  "rame_scurito": [
+   0.4,
+   0.21,
+   0.11
+  ],
+  "bollo_inciso": [
+   0.2,
+   0.15,
+   0.1
+  ],
+  "lana_sudicia": [
+   0.74,
+   0.69,
+   0.58
+  ],
+  "tela_balla": [
+   0.62,
+   0.55,
+   0.42
+  ],
+  "corda_canapa": [
+   0.6,
+   0.51,
+   0.36
+  ],
+  "coppo_pesa": [
+   0.66,
+   0.36,
+   0.24
+  ],
+  "coppo_pesa_scuro": [
+   0.46,
+   0.24,
+   0.16
   ],
   "latte": [
    0.9,
@@ -2032,5 +2107,5 @@
    0.55
   ]
  },
- "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi · arma_in_asta: foto dei pezzi del Met (ferro forgiato, brunito, dorato all'acquaforte); velluto e nappe dalle alabarde da corte · attrezzo_agricolo: stima da foto di campi arati e rimesse di legno (terre brune di pianura, assi di abete ingrigite) · bancarella: canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02) · bancone: tinte indicative sRGB del bancone della taverna (thread degli impianti dei mestieri, 25/12): formaggio stagionato, candela di sego, aglio e cipolle, prosciutto, frasca, paglia, macchie di vino e birra · croce_piazza: licheni crostosi grigio-verdi e gialli delle pietre all'aperto, frattura fresca più chiara della pietra esposta, legno esposto ingrigito (canonico, a occhio: da misurare) · forgia: forgia (25/12): carbone di legna nero opaco con facce lucide di frattura (canonico); colori del ferro scaldato: giallo-arancio a 900-1000 °C (tabelle dei colori di tempra e di calore, scritto); legno carbonizzato all'ugello (Ingenium 1969.1093.001); acqua della tinozza scura con velo di cenere; da misurare · forno_comune: argilla cruda bruno-ocra e argilla cotta rossiccia dei forni a cupola (canonico, a occhio da foto d'uso: da misurare) · insegna: fondi delle insegne dipinte (verde, rosso, bianco di calce, blu) dall'iconografia dei mestieri; colatura di ruggine su pietra e intonaco (NPS Preservation Brief 44, a occhio) · lume: lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare · secchio: secchio (25/12): colori a occhio, canonici (latte, lisciva di cenere, pece); tannino_ferro = macchia nero-bluastra che il ferro bagnato lascia sulla quercia (reazione tannino-ferro, scritto); da misurare; pittura_ocra = seconda tinta dei secchi del fuoco dipinti (stemmi a due colori, canonico) · tessuti_casa: tessuti della casa: fibre (canapa, lino, lana, seta) naturali e sbiancate, tinte medievali canoniche (guado, robbia, grana, reseda, galla), giunchi della stuoia; colori indicativi, non misurati"
+ "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi · arma_in_asta: foto dei pezzi del Met (ferro forgiato, brunito, dorato all'acquaforte); velluto e nappe dalle alabarde da corte · attrezzo_agricolo: stima da foto di campi arati e rimesse di legno (terre brune di pianura, assi di abete ingrigite) · bancarella: canonico (miniature di mercato del Tacuinum Sanitatis; carne e pesce da campioni fotografici d'uso; stoffe verde e giallo da tinte di guado+reseda e reseda, USU-X02) · bancone: tinte indicative sRGB del bancone della taverna (thread degli impianti dei mestieri, 25/12): formaggio stagionato, candela di sego, aglio e cipolle, prosciutto, frasca, paglia, macchie di vino e birra · croce_piazza: licheni crostosi grigio-verdi e gialli delle pietre all'aperto, frattura fresca più chiara della pietra esposta, legno esposto ingrigito (canonico, a occhio: da misurare) · forgia: forgia (25/12): carbone di legna nero opaco con facce lucide di frattura (canonico); colori del ferro scaldato: giallo-arancio a 900-1000 °C (tabelle dei colori di tempra e di calore, scritto); legno carbonizzato all'ugello (Ingenium 1969.1093.001); acqua della tinozza scura con velo di cenere; da misurare · forno_comune: argilla cruda bruno-ocra e argilla cotta rossiccia dei forni a cupola (canonico, a occhio da foto d'uso: da misurare) · gogna: tuorlo, albume, cavolo marcio da campioni fotografici d'uso; lichene verde dall'asse dei ceppi di Aldbury (scansione CC BY, riferimenti-reali/gogna); legno lucidato dalle mani e piombo ossidato delle staffe murate (canonico) · insegna: fondi delle insegne dipinte (verde, rosso, bianco di calce, blu) dall'iconografia dei mestieri; colatura di ruggine su pietra e intonaco (NPS Preservation Brief 44, a occhio) · lume: lume (25/12): colori canonici a occhio (sego giallognolo, cera d'api ambra, corno ambrato traslucido, pece della torcia); fiamma: base azzurra, corpo giallo chiaro, punta aranciata (canonico); da misurare · pesa: bronzo scurito e toccato dalla serie di pesi a bicchiere di Norimberga (scansione CC0, riferimenti-reali/pesa); rame scurito dei piatti, bollo, lana sudicia, tela della balla e corda di canapa da campioni fotografici d'uso (canonico); coppi della loggia da campioni fotografici di coppi vecchi (canonico) · secchio: secchio (25/12): colori a occhio, canonici (latte, lisciva di cenere, pece); tannino_ferro = macchia nero-bluastra che il ferro bagnato lascia sulla quercia (reazione tannino-ferro, scritto); da misurare; pittura_ocra = seconda tinta dei secchi del fuoco dipinti (stemmi a due colori, canonico) · tessuti_casa: tessuti della casa: fibre (canapa, lino, lana, seta) naturali e sbiancate, tinte medievali canoniche (guado, robbia, grana, reseda, galla), giunchi della stuoia; colori indicativi, non misurati"
 }

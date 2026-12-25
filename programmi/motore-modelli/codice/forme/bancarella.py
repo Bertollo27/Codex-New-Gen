@@ -25,7 +25,8 @@ MER = R.scheda("merce") or "verdura_e_frutta"; CON = R.scheda("contenitori") or 
 ATE = R.scheda("a_terra") or "niente"; TELO = R.scheda("telo") or "canapa_grezza"; INS = R.scheda("insegna") or "nessuna"
 _var = R.registro.get("variabili", {})
 def non_si_applica(g, perche):
-    if g in _var: _var[g]["stato"] = f"non si applica: {perche}"
+    # il valore scelto resta in «scelto»: la prova di copertura non lo conta fra quelli costruiti
+    if g in _var: _var[g].update(scelto=_var[g].get("valore"), valore="non_si_applica", stato=f"non si applica: {perche}")
 RR = R.caso("bancarella")
 LUS = float(getattr(R, "lusso", None) if getattr(R, "lusso", None) is not None else 0.25)
 

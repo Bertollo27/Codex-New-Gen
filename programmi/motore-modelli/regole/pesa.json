@@ -1,0 +1,300 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "pesa",
+ "nodo": "E2232 · pesa e misure pubbliche del mercato",
+ "nota": "Struttura minima della pesa: un sostegno (o la pietra, il banco, il muro) e lo strumento che misura. Tipo, sostegno, piatti, pesi, carico, posto, vicino, metallo del giogo e stato dalla scheda delle variabili (ricerca-reale/schede-variabili/pesa.json). Sacchi, ceste e botti vengono dai loro generatori (catena). Casi reali in riferimenti-reali/pesa/ (serie di pesi a bicchiere di Norimberga, museo della farmacia di Cracovia, CC0).",
+ "misure": {
+  "lunghezza_giogo": {
+   "campo": [
+    0.8,
+    1.6
+   ],
+   "moda": 1.15,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "diametro_piatto": {
+   "campo": [
+    0.4,
+    0.8
+   ],
+   "moda": 0.55,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_appensione": {
+   "campo": [
+    2.0,
+    2.8
+   ],
+   "moda": 2.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "lunghezza_stadera": {
+   "campo": [
+    0.8,
+    1.8
+   ],
+   "moda": 1.2,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "lato_pietra_misure": {
+   "campo": [
+    0.9,
+    1.8
+   ],
+   "moda": 1.2,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_banco": {
+   "campo": [
+    0.75,
+    0.9
+   ],
+   "moda": 0.82,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_piatti_da_terra": {
+   "campo": [
+    0.22,
+    0.6
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "misura d'uso: il piatto si carica senza alzare il sacco più del ginocchio"
+  },
+  "altezza_tettoia_loggia": {
+   "campo": [
+    2.6,
+    3.4
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "misura d'uso: trave della loggia sopra la pesa appesa"
+  }
+ },
+ "struttura": {
+  "numero_conche": {
+   "opzioni": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pesi": [
+    0.2,
+    0.35,
+    0.3,
+    0.15
+   ],
+   "fonte": "pietre delle misure con due-cinque conche di capacità diverse (mensae ponderariae, pietre dei rasieri: canonico)"
+  },
+  "numero_pesi": {
+   "opzioni": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "pesi": [
+    0.15,
+    0.25,
+    0.25,
+    0.2,
+    0.15
+   ],
+   "fonte": "serie di pesi a raddoppio (libbra, mezza, quarto...): canonico"
+  },
+  "catene_piatto": {
+   "opzioni": [
+    3,
+    4
+   ],
+   "pesi": [
+    0.55,
+    0.45
+   ],
+   "fonte": "piatti tondi a tre catene, piattaforme quadre a quattro (canonico)"
+  },
+  "tacche_stadera": {
+   "opzioni": [
+    12,
+    16,
+    20,
+    24
+   ],
+   "pesi": [
+    0.2,
+    0.3,
+    0.3,
+    0.2
+   ],
+   "fonte": "stadere con le tacche delle libbre sul braccio lungo (canonico)"
+  }
+ },
+ "segni": {
+  "legno_spaccato": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "pali e travi all'aperto si ingrigiscono e si spaccano lungo la vena, di più sulle teste e al piede"
+  },
+  "ferri_arrugginiti": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "catene, ganci e piattine arrugginiscono e lasciano colature rosse sotto di loro"
+  },
+  "patina_bronzo": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il bronzo all'aperto si scurisce e prende il verde nei solchi; dove si tocca resta lucido e dorato (serie di Norimberga)"
+  },
+  "conche_lucidate": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il grano versato e il rasiere lisciano le conche e il piano della pietra: più chiari e lisci del resto"
+  },
+  "piatti_ammaccati": {
+   "cursore": "usura",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "i piatti di rame si ammaccano sull'orlo e sul fondo a forza di sacchi buttati sopra"
+  },
+  "licheni_e_muschio": {
+   "cursore": "eta",
+   "probabilita": 0.75,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "licheni a rosette sulla pietra e sul legno in basso, dove resta l'umido"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "pesa",
+   "sostegno_pesa",
+   "piatti_pesa",
+   "pesi_pesa",
+   "carico_pesa",
+   "posto_pesa",
+   "vicino_pesa",
+   "metallo_pesa",
+   "condizione_pesa"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma",
+  "pronti": {
+   "pesa": [
+    "pesa.bilancia_grande_appesa",
+    "pesa.stadera_appesa",
+    "pesa.pietra_delle_misure",
+    "pesa.banco_del_pesatore",
+    "pesa.misure_murate"
+   ],
+   "sostegno_pesa": [
+    "sostegno_pesa.cavalletto_a_treppiede",
+    "sostegno_pesa.trave_su_due_pali",
+    "sostegno_pesa.braccio_murato"
+   ],
+   "piatti_pesa": [
+    "piatti_pesa.tavole_a_catene",
+    "piatti_pesa.piatti_di_rame",
+    "piatti_pesa.ceste_appese"
+   ],
+   "pesi_pesa": [
+    "pesi_pesa.serie_a_bicchiere",
+    "pesi_pesa.pesi_a_campana",
+    "pesi_pesa.pietre_tarate"
+   ],
+   "carico_pesa": [
+    "carico_pesa.niente",
+    "carico_pesa.sacco_sul_piatto",
+    "carico_pesa.cesta_di_merce",
+    "carico_pesa.balla_di_lana"
+   ],
+   "posto_pesa": [
+    "posto_pesa.piazza_del_mercato",
+    "posto_pesa.sotto_la_loggia",
+    "posto_pesa.contro_il_muro_del_palazzo"
+   ],
+   "vicino_pesa": [
+    "vicino_pesa.niente",
+    "vicino_pesa.sacchi_in_attesa",
+    "vicino_pesa.botte_e_misure_del_vino"
+   ],
+   "metallo_pesa": [
+    "metallo_pesa.ferro_battuto",
+    "metallo_pesa.bronzo"
+   ],
+   "condizione_pesa": [
+    "condizione_pesa.tenuta_bene",
+    "condizione_pesa.vecchia_e_consumata"
+   ]
+  },
+  "legno_pesa": "quercia"
+ },
+ "variabili": {
+  "file": "schede-variabili/pesa.json",
+  "scheda": "pesa",
+  "gruppi": {
+   "pesa": "forma_base.tipo",
+   "sostegno_pesa": "struttura.sostegno",
+   "piatti_pesa": "struttura.piatti",
+   "pesi_pesa": "struttura.pesi",
+   "carico_pesa": "sopra_addosso.carico",
+   "posto_pesa": "attorno.posto",
+   "vicino_pesa": "attorno.vicino",
+   "metallo_pesa": "materiali_finitura_decoro.metallo_giogo",
+   "condizione_pesa": "materiali_finitura_decoro.stato"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "pesa",
+    "sostegno_pesa",
+    "piatti_pesa"
+   ],
+   [
+    "pesi_pesa",
+    "metallo_pesa",
+    "condizione_pesa"
+   ],
+   [
+    "carico_pesa",
+    "posto_pesa",
+    "vicino_pesa"
+   ]
+  ],
+  "esclude_con": {}
+ },
+ "set": {
+  "sfoltire": true
+ }
+}

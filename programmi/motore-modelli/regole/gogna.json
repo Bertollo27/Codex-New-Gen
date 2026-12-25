@@ -1,0 +1,305 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "gogna",
+ "nodo": "E2232 · strumenti della giustizia di piazza",
+ "nota": "Struttura minima della gogna: un piano (terra, pedana o palco) e lo strumento (berlina, ceppi, palo, colonna col collare). Tipo, palco, posti, chiusura, tettuccio, cose addosso, posto, vicino, legno e condizione dalla scheda delle variabili (ricerca-reale/schede-variabili/gogna.json). Casi reali in riferimenti-reali/gogna/ (ceppi di Aldbury e Warslow, gogna a colonna austriaca).",
+ "misure": {
+  "altezza_collo_berlina": {
+   "campo": [
+    1.35,
+    1.6
+   ],
+   "moda": 1.48,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "larghezza_tavola_berlina": {
+   "campo": [
+    0.7,
+    2.2
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "foro_collo": {
+   "campo": [
+    0.11,
+    0.15
+   ],
+   "moda": 0.13,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "foro_polso": {
+   "campo": [
+    0.06,
+    0.085
+   ],
+   "moda": 0.07,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_ceppi": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "foro_caviglia": {
+   "campo": [
+    0.075,
+    0.1
+   ],
+   "moda": 0.085,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "lato_palo": {
+   "campo": [
+    0.16,
+    0.28
+   ],
+   "moda": 0.22,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_palco": {
+   "campo": [
+    0.0,
+    2.2
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  },
+  "altezza_collare": {
+   "campo": [
+    1.4,
+    1.75
+   ],
+   "moda": 1.55,
+   "unita": "m",
+   "fonte": "scheda delle variabili (canonico)"
+  }
+ },
+ "struttura": {
+  "gradini_colonna": {
+   "opzioni": [
+    1,
+    2,
+    3
+   ],
+   "pesi": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "fonte": "gogne a colonna su uno-tre gradini (Pranger, colonna infame: canonico)"
+  },
+  "maglie_catena_collare": {
+   "opzioni": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "pesi": [
+    0.15,
+    0.25,
+    0.25,
+    0.2,
+    0.15
+   ],
+   "fonte": "catena corta fra la staffa piombata e il collare (canonico)"
+  }
+ },
+ "segni": {
+  "legno_eroso": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il legno all'aperto si consuma e marcisce a sacche dove l'acqua ristagna: sul bordo di sopra delle assi e attorno ai fori il legno si mangia fino a bucarsi (ceppi di Aldbury)"
+  },
+  "fori_lucidati": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "collo, polsi e caviglie lucidano e allargano i fori: più chiari e lisci del resto"
+  },
+  "spacchi_legno": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "la quercia esposta si ingrigisce e si spacca lungo la vena, di più sulle teste e al piede dei ritti"
+  },
+  "ferri_arrugginiti": {
+   "cursore": "eta",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "piattine, cardini e catene arrugginiscono e lasciano colature rosse sul legno e sulla pietra sotto di loro"
+  },
+  "licheni_e_muschio": {
+   "cursore": "eta",
+   "probabilita": 0.75,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "licheni verdi e gialli sull'asse di sotto e sulla pietra al piede (Aldbury, Warslow)"
+  },
+  "pezzo_mancante": {
+   "cursore": "abbandono",
+   "probabilita": 0.35,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "quando la gogna non si usa più il legno sparisce per primo: resta la soglia di pietra coi ferri (Warslow) o manca l'asse di sopra"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "gogna",
+   "palco_gogna",
+   "posti_gogna",
+   "chiusura_gogna",
+   "tettuccio_gogna",
+   "addosso_gogna",
+   "posto_gogna",
+   "vicino_gogna",
+   "materia_gogna",
+   "condizione_gogna"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma",
+  "pronti": {
+   "gogna": [
+    "gogna.berlina_a_palo",
+    "gogna.ceppi_per_i_piedi",
+    "gogna.ceppi_e_palo_della_frusta",
+    "gogna.collare_alla_colonna",
+    "gogna.berlina_girevole_coperta"
+   ],
+   "palco_gogna": [
+    "palco_gogna.a_terra",
+    "palco_gogna.pedana_bassa",
+    "palco_gogna.palco_alto_con_scala"
+   ],
+   "posti_gogna": [
+    "posti_gogna.uno",
+    "posti_gogna.due",
+    "posti_gogna.tre"
+   ],
+   "chiusura_gogna": [
+    "chiusura_gogna.lucchetto_e_staffa",
+    "chiusura_gogna.perno_a_chiavetta",
+    "chiusura_gogna.chiavistello"
+   ],
+   "tettuccio_gogna": [
+    "tettuccio_gogna.nessuno",
+    "tettuccio_gogna.a_capanna_sul_palo"
+   ],
+   "addosso_gogna": [
+    "addosso_gogna.niente",
+    "addosso_gogna.ortaggi_marci_lanciati",
+    "addosso_gogna.cartello_del_reato",
+    "addosso_gogna.catene_e_ferri_appesi"
+   ],
+   "posto_gogna": [
+    "posto_gogna.piazza_del_mercato",
+    "posto_gogna.contro_il_muro_del_palazzo",
+    "posto_gogna.sagrato"
+   ],
+   "vicino_gogna": [
+    "vicino_gogna.niente",
+    "vicino_gogna.secchio_e_fango",
+    "vicino_gogna.panca_della_guardia"
+   ],
+   "materia_gogna": [
+    "materia_gogna.quercia",
+    "materia_gogna.castagno",
+    "materia_gogna.olmo"
+   ],
+   "condizione_gogna": [
+    "condizione_gogna.nuova_di_carpentiere",
+    "condizione_gogna.in_uso_da_anni",
+    "condizione_gogna.abbandonata"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/gogna.json",
+  "scheda": "gogna",
+  "gruppi": {
+   "gogna": "forma_base.tipo",
+   "palco_gogna": "struttura.palco",
+   "posti_gogna": "struttura.posti",
+   "chiusura_gogna": "struttura.chiusura",
+   "tettuccio_gogna": "struttura.tettuccio",
+   "addosso_gogna": "sopra_addosso.addosso",
+   "posto_gogna": "attorno.posto",
+   "vicino_gogna": "attorno.vicino",
+   "materia_gogna": "materiali_finitura_decoro.materia",
+   "condizione_gogna": "materiali_finitura_decoro.stato"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "gogna",
+    "palco_gogna",
+    "posti_gogna"
+   ],
+   [
+    "chiusura_gogna",
+    "tettuccio_gogna",
+    "materia_gogna",
+    "condizione_gogna"
+   ],
+   [
+    "addosso_gogna",
+    "posto_gogna",
+    "vicino_gogna"
+   ]
+  ],
+  "esclude_con": {
+   "palco_gogna.a_terra": [
+    "gogna=berlina_girevole_coperta"
+   ],
+   "tettuccio_gogna.a_capanna_sul_palo": [
+    "gogna=ceppi_per_i_piedi",
+    "gogna=collare_alla_colonna",
+    "gogna=berlina_girevole_coperta"
+   ],
+   "chiusura_gogna.perno_a_chiavetta": [
+    "gogna=collare_alla_colonna"
+   ],
+   "posti_gogna.tre": [
+    "gogna=collare_alla_colonna"
+   ]
+  }
+ },
+ "set": {
+  "sfoltire": true
+ }
+}

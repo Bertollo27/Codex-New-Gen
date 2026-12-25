@@ -38,7 +38,8 @@ POS = R.scheda("posto_croce") or "piazza_del_mercato"; VIC = R.scheda("vicino_cr
 MAT = R.scheda("materia_croce") or "pietra"; DEC = R.scheda("decoro_croce") or "liscio"
 _var = R.registro.get("variabili", {})
 def non_si_applica(g, perche):
-    if g in _var: _var[g]["stato"] = f"non si applica: {perche}"
+    # il valore scelto resta in «scelto»: la prova di copertura non lo conta fra quelli costruiti
+    if g in _var: _var[g].update(scelto=_var[g].get("valore"), valore="non_si_applica", stato=f"non si applica: {perche}")
 RR = R.caso("croce_piazza")
 LUS = float(getattr(R, "lusso", None) if getattr(R, "lusso", None) is not None else 0.25)
 

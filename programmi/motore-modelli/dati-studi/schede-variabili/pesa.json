@@ -1,0 +1,68 @@
+{"formato": "scheda-variabili/1", "entita": "pesa", "nodo": "E2232 (edifici speciali) · pesa e misure pubbliche del mercato",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Creare piazza e mercato del villaggio», 25/12): canonico, da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio con mercato, basso medioevo, regione centro_europea, clima temperato, lusso artigiano, in uso, giorno di mercato",
+ "fonti_generali": [
+  "pesa pubblica a bracci uguali (tron, trone, balance publique): giogo di ferro appeso a un cavalletto di travi o a una trave della loggia, due piatti di tavole o di rame appesi a catene, la merce da una parte e i pesi dall'altra",
+  "stadera (statera, steelyard): giogo a bracci disuguali col romano che scorre sulle tacche, gancio per la merce, appesa a un braccio o a un treppiede (miniature e statuti dei mercati)",
+  "pietra delle misure (pietra dei rasieri, mensa ponderaria): blocco di pietra con le conche delle misure del grano, il foro di scarico sotto ognuna e il rasiere per spianare",
+  "misure lineari murate: sbarre o tacche di pietra della canna, del braccio e del piede murate accanto alla porta del palazzo o della chiesa",
+  "banco del pesatore con la bilancia piccola e la serie di pesi a bicchiere (pesi annidati) o a campana"],
+ "pezzo_motore": "pesa",
+ "principali": ["forma_base.tipo", "struttura.sostegno", "sopra_addosso.carico", "attorno.posto"],
+ "dove_puo_stare": {"ammessi": ["mercato", "piazza", "sotto_loggia", "davanti_al_palazzo"], "esclusi": ["dentro casa", "campagna"],
+   "per_tipo": {"misure_murate": {"ammessi": ["davanti_al_palazzo", "piazza"]}}},
+ "coerenza": [
+  {"id": "giogo_e_pesi", "parti": ["giogo", "pesi"], "regola": "se A allora B: bilancia a bracci uguali → serie di pesi; stadera → romano sul braccio lungo, niente serie", "fonte": "canonico"},
+  {"id": "piatti_gemelli", "parti": ["piatti"], "regola": "stesso valore per i due piatti", "fonte": "canonico"}],
+ "sezioni": {
+  "forma_base": [
+   {"id": "tipo", "principale": true, "valori": [
+    {"id": "bilancia_grande_appesa", "frequenza": 0.3, "fonte": "canonico", "nota": "giogo lungo 1-1,6 m, piatti larghi per sacchi e balle"},
+    {"id": "stadera_appesa", "frequenza": 0.25, "fonte": "canonico", "nota": "braccio lungo graduato col romano, gancio corto per la merce"},
+    {"id": "pietra_delle_misure", "frequenza": 0.2, "fonte": "canonico", "nota": "blocco con 2-5 conche di capacità diverse e il foro di scarico"},
+    {"id": "banco_del_pesatore", "frequenza": 0.15, "fonte": "canonico", "nota": "tavolo con la bilancia piccola, i pesi e la cassetta"},
+    {"id": "misure_murate", "frequenza": 0.1, "fonte": "canonico", "nota": "sbarre di ferro e tacche della canna e del braccio murate nella parete", "sposta": {"V-LUS": {"misero": 0.2, "re": 1.8}}, "stimati": {"V-LUS": ["re"]}}]}],
+  "misure": [
+   {"id": "lunghezza_giogo", "campo": [0.8, 1.6], "moda": 1.15, "unita": "m", "fonte": "canonico"},
+   {"id": "diametro_piatto", "campo": [0.4, 0.8], "moda": 0.55, "unita": "m", "fonte": "canonico"},
+   {"id": "altezza_appensione", "campo": [2.0, 2.8], "moda": 2.4, "unita": "m", "fonte": "canonico"},
+   {"id": "lunghezza_stadera", "campo": [0.8, 1.8], "moda": 1.2, "unita": "m", "fonte": "canonico"},
+   {"id": "lato_pietra_misure", "campo": [0.9, 1.8], "moda": 1.2, "unita": "m", "fonte": "canonico"},
+   {"id": "altezza_banco", "campo": [0.75, 0.9], "moda": 0.82, "unita": "m", "fonte": "canonico"}],
+  "struttura": [
+   {"id": "sostegno", "principale": true, "valori": [
+    {"id": "cavalletto_a_treppiede", "frequenza": 0.4, "fonte": "canonico", "nota": "tre pertiche legate in cima col gancio"},
+    {"id": "trave_su_due_pali", "frequenza": 0.35, "fonte": "canonico", "nota": "trave orizzontale su due pali piantati con le saette"},
+    {"id": "braccio_murato", "frequenza": 0.25, "fonte": "canonico", "nota": "braccio di legno con la saetta murato in una parete"}]},
+   {"id": "piatti", "principale": false, "valori": [
+    {"id": "tavole_a_catene", "frequenza": 0.45, "fonte": "canonico", "nota": "piattaforma quadra di assi appesa a quattro catene"},
+    {"id": "piatti_di_rame", "frequenza": 0.35, "fonte": "canonico", "sposta": {"V-LUS": {"misero": 0.3, "re": 1.6}}, "stimati": {"V-LUS": ["re"]}},
+    {"id": "ceste_appese", "frequenza": 0.2, "fonte": "canonico"}]},
+   {"id": "pesi", "principale": false, "valori": [
+    {"id": "serie_a_bicchiere", "frequenza": 0.35, "fonte": "canonico", "nota": "pesi annidati di bronzo nella custodia col coperchio"},
+    {"id": "pesi_a_campana", "frequenza": 0.35, "fonte": "canonico", "nota": "pesi di ferro o di pietra a campana con l'anello"},
+    {"id": "pietre_tarate", "frequenza": 0.3, "fonte": "canonico", "nota": "pietre squadrate col bollo e l'anello di ferro piombato"}]}],
+  "sopra_addosso": [
+   {"id": "carico", "principale": true, "valori": [
+    {"id": "niente", "frequenza": 0.35, "fonte": "canonico"},
+    {"id": "sacco_sul_piatto", "frequenza": 0.3, "fonte": "canonico"},
+    {"id": "cesta_di_merce", "frequenza": 0.2, "fonte": "canonico"},
+    {"id": "balla_di_lana", "frequenza": 0.15, "fonte": "canonico"}]}],
+  "attorno": [
+   {"id": "posto", "principale": true, "valori": [
+    {"id": "piazza_del_mercato", "frequenza": 0.5, "fonte": "canonico"},
+    {"id": "sotto_la_loggia", "frequenza": 0.25, "fonte": "canonico", "nota": "sotto una tettoia di travi aperta sui lati"},
+    {"id": "contro_il_muro_del_palazzo", "frequenza": 0.25, "fonte": "canonico"}]},
+   {"id": "vicino", "principale": false, "valori": [
+    {"id": "niente", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "sacchi_in_attesa", "frequenza": 0.3, "fonte": "canonico"},
+    {"id": "botte_e_misure_del_vino", "frequenza": 0.25, "fonte": "canonico"}]}],
+  "materiali_finitura_decoro": [
+   {"id": "metallo_giogo", "principale": false, "valori": [
+    {"id": "ferro_battuto", "frequenza": 0.65, "fonte": "canonico"},
+    {"id": "bronzo", "frequenza": 0.35, "fonte": "canonico", "sposta": {"V-LUS": {"misero": 0.2, "re": 2.0}}, "stimati": {"V-LUS": ["re"]}}]},
+   {"id": "stato", "principale": false, "valori": [
+    {"id": "tenuta_bene", "frequenza": 0.45, "fonte": "canonico"},
+    {"id": "vecchia_e_consumata", "frequenza": 0.55, "fonte": "canonico", "nota": "legno grigio e spaccato, catene arrugginite, conche lisce dall'uso, pietra coi licheni"}]}]}
+}

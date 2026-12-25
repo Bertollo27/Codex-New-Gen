@@ -1,0 +1,122 @@
+[
+ {
+  "lusso": 0.25,
+  "pesa": "bilancia_grande_appesa",
+  "sostegno_pesa": "cavalletto_a_treppiede",
+  "piatti_pesa": "piatti_di_rame",
+  "pesi_pesa": "pesi_a_campana",
+  "carico_pesa": "sacco_sul_piatto",
+  "posto_pesa": "piazza_del_mercato",
+  "vicino_pesa": "niente",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "vecchia_e_consumata"
+ },
+ {
+  "lusso": 0.4,
+  "pesa": "bilancia_grande_appesa",
+  "sostegno_pesa": "trave_su_due_pali",
+  "piatti_pesa": "tavole_a_catene",
+  "pesi_pesa": "pietre_tarate",
+  "carico_pesa": "balla_di_lana",
+  "posto_pesa": "sotto_la_loggia",
+  "vicino_pesa": "sacchi_in_attesa",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "tenuta_bene"
+ },
+ {
+  "lusso": 0.55,
+  "pesa": "bilancia_grande_appesa",
+  "sostegno_pesa": "braccio_murato",
+  "piatti_pesa": "ceste_appese",
+  "pesi_pesa": "serie_a_bicchiere",
+  "carico_pesa": "niente",
+  "posto_pesa": "contro_il_muro_del_palazzo",
+  "vicino_pesa": "botte_e_misure_del_vino",
+  "metallo_pesa": "bronzo",
+  "condizione_pesa": "vecchia_e_consumata"
+ },
+ {
+  "lusso": 0.25,
+  "pesa": "stadera_appesa",
+  "sostegno_pesa": "trave_su_due_pali",
+  "piatti_pesa": "tavole_a_catene",
+  "pesi_pesa": "pesi_a_campana",
+  "carico_pesa": "cesta_di_merce",
+  "posto_pesa": "piazza_del_mercato",
+  "vicino_pesa": "sacchi_in_attesa",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "vecchia_e_consumata"
+ },
+ {
+  "lusso": 0.4,
+  "pesa": "stadera_appesa",
+  "sostegno_pesa": "cavalletto_a_treppiede",
+  "piatti_pesa": "piatti_di_rame",
+  "pesi_pesa": "serie_a_bicchiere",
+  "carico_pesa": "sacco_sul_piatto",
+  "posto_pesa": "sotto_la_loggia",
+  "vicino_pesa": "niente",
+  "metallo_pesa": "bronzo",
+  "condizione_pesa": "tenuta_bene"
+ },
+ {
+  "lusso": 0.25,
+  "pesa": "pietra_delle_misure",
+  "sostegno_pesa": "cavalletto_a_treppiede",
+  "piatti_pesa": "tavole_a_catene",
+  "pesi_pesa": "pesi_a_campana",
+  "carico_pesa": "niente",
+  "posto_pesa": "piazza_del_mercato",
+  "vicino_pesa": "niente",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "vecchia_e_consumata"
+ },
+ {
+  "lusso": 0.4,
+  "pesa": "pietra_delle_misure",
+  "sostegno_pesa": "trave_su_due_pali",
+  "piatti_pesa": "piatti_di_rame",
+  "pesi_pesa": "pietre_tarate",
+  "carico_pesa": "cesta_di_merce",
+  "posto_pesa": "sotto_la_loggia",
+  "vicino_pesa": "sacchi_in_attesa",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "tenuta_bene"
+ },
+ {
+  "lusso": 0.55,
+  "pesa": "banco_del_pesatore",
+  "sostegno_pesa": "cavalletto_a_treppiede",
+  "piatti_pesa": "piatti_di_rame",
+  "pesi_pesa": "serie_a_bicchiere",
+  "carico_pesa": "sacco_sul_piatto",
+  "posto_pesa": "piazza_del_mercato",
+  "vicino_pesa": "botte_e_misure_del_vino",
+  "metallo_pesa": "bronzo",
+  "condizione_pesa": "tenuta_bene"
+ },
+ {
+  "lusso": 0.25,
+  "pesa": "banco_del_pesatore",
+  "sostegno_pesa": "trave_su_due_pali",
+  "piatti_pesa": "tavole_a_catene",
+  "pesi_pesa": "pietre_tarate",
+  "carico_pesa": "niente",
+  "posto_pesa": "sotto_la_loggia",
+  "vicino_pesa": "niente",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "vecchia_e_consumata"
+ },
+ {
+  "lusso": 0.4,
+  "pesa": "misure_murate",
+  "sostegno_pesa": "braccio_murato",
+  "piatti_pesa": "tavole_a_catene",
+  "pesi_pesa": "pesi_a_campana",
+  "carico_pesa": "balla_di_lana",
+  "posto_pesa": "contro_il_muro_del_palazzo",
+  "vicino_pesa": "niente",
+  "metallo_pesa": "ferro_battuto",
+  "condizione_pesa": "vecchia_e_consumata"
+ }
+]
