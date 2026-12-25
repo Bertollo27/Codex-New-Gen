@@ -1,0 +1,36 @@
+{
+ "formato": "libreria-regole/1",
+ "pezzo": "capanno degli attrezzi (annesso del cortile): a sé su pali infissi, a sé su dormiente e pietre angolari, addossato alla casa",
+ "nota": "generatore comune codice/annesso.py (ANNESSO=capanno), costruttore in codice/annesso_capanno.py; frequenze, misure e coerenze dalla scheda ricerca-reale/schede-variabili/capanno.json. Numeri del motore senza studio (porta 0,78-0,95 × 1,62-1,78 m, pali intermedi ogni 1,5 m nelle pareti di assi orizzontali, feritoia 10 × 38 cm, finestrella 38 × 30 cm, barile 0,6-0,8 m, mola Ø 0,5-0,66 m) = misura d'uso da musei all'aperto e ricostruzioni.",
+ "set": {
+  "a_se": true,
+  "sfoltire": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato lo dà la scheda delle variabili (materiali_finitura_decoro.stato)"
+ },
+ "variabili": {
+  "scheda": "capanno",
+  "tutte": true,
+  "file": "schede-variabili/capanno.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "forma_del_tetto": "forma_base.forma_del_tetto",
+   "pareti": "struttura.pareti",
+   "tetto": "struttura.tetto",
+   "porta": "struttura.porta",
+   "chiusura": "struttura.chiusura",
+   "luce": "struttura.finestra",
+   "dentro": "sopra_addosso.dentro",
+   "segni": "sopra_addosso.segni",
+   "fuori": "attorno.fuori",
+   "suolo": "attorno.suolo",
+   "legno": "materiali_finitura_decoro.legno",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "stato": "materiali_finitura_decoro.stato"
+  }
+ }
+}

@@ -1,0 +1,564 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "capanno_attrezzi",
+ "nodo": "E221 (edificio, annesso) · tipo capanno_attrezzi di annesso_rustico",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread annessi e cortili, 25/12): canonico da musei all'aperto, iconografia dei mesi e casi reali di capanni vecchi; stime da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino, abitato, estate",
+ "fonti_generali": [
+  "musei all'aperto (Weald & Downland, Campus Galli, Archeon): capanni di assi o graticcio, a sé o addossati alla casa, porta di tavole con traverse a Z e cardini di cuoio o di ferro (canonico)",
+  "calendari dei mesi e Salterio Luttrell: vanghe, zappe, forche, rastrelli, falci e mole a pedale attorno agli annessi (canonico)",
+  "pareti di assi orizzontali incastrate nelle scanalature dei pali (Bohlenständerbau) nell'Europa centrale e del nord (canonico)",
+  "asse mancante da un caso reale: foto di fienili e capanni vecchi con un'asse caduta (es. shopify stock «old barn with missing section», tigersheds «replace damaged shed board»): resta il vuoto dal piede alla traversa alta, le traverse si vedono dentro, un moncone scheggiato resta inchiodato in basso e i chiodi sporgono dalle traverse (stima)"
+ ],
+ "pezzo_motore": "capanno (codice/annesso.py + annesso_capanno.py)",
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "a_se_su_pali_infissi",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "a_se_su_dormiente_e_pietre",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "trave di base posata su pietre angolari contro l'umido"
+     },
+     {
+      "id": "addossato_alla_casa",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "nota": "una falda appoggiata al muro della casa"
+     }
+    ]
+   },
+   {
+    "id": "forma_del_tetto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "una_falda",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "due_falde",
+      "frequenza": 0.4,
+      "fonte": "canonico",
+      "nota": "solo per i capanni a sé"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "larghezza",
+    "campo": [
+     1.6,
+     3.2
+    ],
+    "moda": 2.2,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "profondita",
+    "campo": [
+     1.2,
+     2.4
+    ],
+    "moda": 1.6,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "altezza_gronda",
+    "campo": [
+     1.7,
+     2.2
+    ],
+    "moda": 1.9,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "pareti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "assi_verticali",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "assi_orizzontali_nei_pali",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.5,
+        "nordica": 2,
+        "mediterranea": 0.3
+       }
+      }
+     },
+     {
+      "id": "graticcio",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "graticcio_intonacato",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.5,
+        "re": 1.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "tetto",
+    "principale": true,
+    "valori": [
+     {
+      "id": "paglia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "assi",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "zolle",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "nordica": 3,
+        "mediterranea": 0.1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "porta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "chiusa",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "socchiusa",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "spalancata",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "si vede dentro"
+     }
+    ]
+   },
+   {
+    "id": "chiusura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nottola_di_legno",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cappio_di_corda",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "chiavistello_di_ferro",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "finestra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "feritoia",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "finestrella_con_sportello",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "dentro",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "attrezzi_appesi",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "vanghe_e_zappe_appoggiate",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "barile",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceste_impilate",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacchi",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "segni",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "assi_marce_al_piede",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "asse_mancante",
+      "frequenza": 0.15,
+      "fonte": "stima",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 4
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "muschio_sul_tetto",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rattoppo",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STA": {
+        "nuovo": 0,
+        "rudere": 3
+       }
+      },
+      "stimati": {
+       "V-STA": [
+        "rudere"
+       ]
+      }
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "fuori",
+    "principale": false,
+    "insieme": true,
+    "valori": [
+     {
+      "id": "scala_a_pioli_appoggiata",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mola_su_cavalletto",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.4,
+        "re": 1.6
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "carriola_a_mano",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "barella a due stanghe, la carriola a ruota arriva dal XIII secolo"
+     },
+     {
+      "id": "ceppo_e_cunei",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "suolo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "erba_rada",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "terra_battuta",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fango",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "castagno",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "quercia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "abete",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "con_corteccia",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scortecciato",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "imbiancato_a_calce",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nuovo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "stagionato",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "logoro",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.tipo",
+  "struttura.pareti",
+  "struttura.tetto",
+  "struttura.porta"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "cortile",
+   "dietro la casa",
+   "accanto all'orto",
+   "accanto alla tettoia"
+  ],
+  "esclusi": [
+   "piazza",
+   "dentro casa",
+   "sopra un fosso"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "addossato_una_falda",
+   "parti": [
+    "tipo",
+    "forma_del_tetto"
+   ],
+   "regola": "addossato alla casa: una falda che scende dal muro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "zolle_poco_pendenti",
+   "parti": [
+    "tetto"
+   ],
+   "regola": "zolle solo con pendenza bassa (15-30°), paglia sopra i 40°",
+   "fonte": "canonico"
+  },
+  {
+   "id": "intonaco_su_graticcio",
+   "parti": [
+    "pareti",
+    "finitura"
+   ],
+   "regola": "la calce va sull'intonaco o sulle assi, mai sulla corteccia",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stesso_legno",
+   "parti": [
+    "pali",
+    "assi"
+   ],
+   "regola": "stesso legno salvo V-RIP",
+   "fonte": "canonico"
+  }
+ ]
+}

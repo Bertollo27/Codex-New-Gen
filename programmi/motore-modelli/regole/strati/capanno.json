@@ -1,0 +1,231 @@
+[
+ {
+  "tipo": "a_se_su_pali_infissi",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "paglia",
+  "porta": "spalancata",
+  "chiusura": "nottola_di_legno",
+  "luce": "finestrella_con_sportello",
+  "dentro": [
+   "attrezzi_appesi",
+   "barile"
+  ],
+  "segni": [
+   "asse_mancante"
+  ],
+  "fuori": [
+   "scala_a_pioli_appoggiata"
+  ],
+  "suolo": "erba_rada",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "a_se_su_dormiente_e_pietre",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_orizzontali_nei_pali",
+  "tetto": "scandole",
+  "porta": "socchiusa",
+  "chiusura": "chiavistello_di_ferro",
+  "luce": "feritoia",
+  "dentro": [
+   "vanghe_e_zappe_appoggiate",
+   "sacchi"
+  ],
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "fuori": [
+   "mola_su_cavalletto"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "addossato_alla_casa",
+  "pareti": "graticcio_intonacato",
+  "tetto": "zolle",
+  "porta": "chiusa",
+  "chiusura": "cappio_di_corda",
+  "luce": "nessuna",
+  "dentro": [
+   "ceste_impilate"
+  ],
+  "segni": [
+   "rattoppo"
+  ],
+  "fuori": [
+   "carriola_a_mano",
+   "ceppo_e_cunei"
+  ],
+  "suolo": "fango",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "a_se_su_pali_infissi",
+  "forma_del_tetto": "una_falda",
+  "pareti": "graticcio",
+  "tetto": "assi",
+  "porta": "spalancata",
+  "chiusura": "nottola_di_legno",
+  "luce": "feritoia",
+  "dentro": [
+   "vanghe_e_zappe_appoggiate",
+   "ceste_impilate",
+   "barile"
+  ],
+  "segni": [
+   "niente"
+  ],
+  "fuori": [
+   "ceppo_e_cunei"
+  ],
+  "suolo": "erba_rada",
+  "legno": "abete",
+  "stato": "nuovo",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "addossato_alla_casa",
+  "pareti": "assi_verticali",
+  "tetto": "scandole",
+  "porta": "socchiusa",
+  "chiusura": "nottola_di_legno",
+  "luce": "nessuna",
+  "dentro": [
+   "attrezzi_appesi",
+   "sacchi"
+  ],
+  "segni": [
+   "assi_marce_al_piede",
+   "muschio_sul_tetto"
+  ],
+  "fuori": [
+   "scala_a_pioli_appoggiata"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "a_se_su_dormiente_e_pietre",
+  "forma_del_tetto": "una_falda",
+  "pareti": "assi_orizzontali_nei_pali",
+  "tetto": "paglia",
+  "porta": "spalancata",
+  "chiusura": "chiavistello_di_ferro",
+  "luce": "finestrella_con_sportello",
+  "dentro": [
+   "attrezzi_appesi",
+   "vanghe_e_zappe_appoggiate"
+  ],
+  "segni": [
+   "asse_mancante",
+   "rattoppo"
+  ],
+  "fuori": [
+   "niente"
+  ],
+  "suolo": "fango",
+  "legno": "quercia",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "a_se_su_pali_infissi",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio_intonacato",
+  "tetto": "paglia",
+  "porta": "chiusa",
+  "chiusura": "cappio_di_corda",
+  "luce": "feritoia",
+  "dentro": [
+   "sacchi"
+  ],
+  "segni": [
+   "muschio_sul_tetto"
+  ],
+  "fuori": [
+   "carriola_a_mano"
+  ],
+  "suolo": "erba_rada",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "addossato_alla_casa",
+  "pareti": "graticcio",
+  "tetto": "zolle",
+  "porta": "spalancata",
+  "chiusura": "nottola_di_legno",
+  "luce": "finestrella_con_sportello",
+  "dentro": [
+   "barile",
+   "attrezzi_appesi"
+  ],
+  "segni": [
+   "niente"
+  ],
+  "fuori": [
+   "mola_su_cavalletto",
+   "scala_a_pioli_appoggiata"
+  ],
+  "suolo": "terra_battuta",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "a_se_su_dormiente_e_pietre",
+  "forma_del_tetto": "due_falde",
+  "pareti": "assi_verticali",
+  "tetto": "assi",
+  "porta": "chiusa",
+  "chiusura": "chiavistello_di_ferro",
+  "luce": "nessuna",
+  "dentro": [
+   "ceste_impilate"
+  ],
+  "segni": [
+   "assi_marce_al_piede",
+   "asse_mancante"
+  ],
+  "fuori": [
+   "ceppo_e_cunei"
+  ],
+  "suolo": "erba_rada",
+  "legno": "abete",
+  "stato": "logoro",
+  "finitura": "imbiancato_a_calce"
+ },
+ {
+  "tipo": "a_se_su_pali_infissi",
+  "forma_del_tetto": "una_falda",
+  "pareti": "assi_orizzontali_nei_pali",
+  "tetto": "assi",
+  "porta": "socchiusa",
+  "chiusura": "cappio_di_corda",
+  "luce": "feritoia",
+  "dentro": [
+   "vanghe_e_zappe_appoggiate"
+  ],
+  "segni": [
+   "rattoppo"
+  ],
+  "fuori": [
+   "niente"
+  ],
+  "suolo": "fango",
+  "legno": "castagno",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ }
+]
