@@ -1,0 +1,302 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "legna_accatastata",
+ "nodo": "E (ambiente, pezzo mobile) — pezzo singolo O12222",
+ "data": "2026-12-24",
+ "stato": "prima compilazione (thread oggetti reali): canonico, scritto e stime; il Met non conserva attrezzi agricoli né di bottega (LIM-O1222-08)",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "iconografia dei mesi (novembre-dicembre: raccolta della legna, canonico)",
+  "consuetudini di legnatico (scritto)"
+ ],
+ "pezzo_motore": null,
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "forma",
+    "principale": true,
+    "valori": [
+     {
+      "id": "catasta_contro_il_muro",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "catasta_libera_tra_pali",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "fascine",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "re": 0.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "tronchi_interi",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mucchio_disordinato",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 2,
+        "borghese": 0.3,
+        "re": 0.15
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "pezzatura",
+    "principale": true,
+    "valori": [
+     {
+      "id": "ciocchi_spaccati",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "rami",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tondelli",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "ceppi",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "lungo_pezzo",
+    "campo": [
+     0.3,
+     1.2
+    ],
+    "moda": 0.5,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "alta_catasta",
+    "campo": [
+     0.5,
+     2.0
+    ],
+    "moda": 1.2,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "lunga_catasta",
+    "campo": [
+     1.0,
+     6.0
+    ],
+    "moda": 2.5,
+    "unita": "m",
+    "fonte": "stima"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "copertura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuna",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tettoia",
+      "frequenza": 0.35,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "freddo_umido": 2,
+        "mediterraneo": 0.5
+       }
+      }
+     },
+     {
+      "id": "cortecce_sopra",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "base",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_terra",
+      "frequenza": 0.5,
+      "fonte": "stima"
+     },
+     {
+      "id": "su_traversi",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.6,
+      "fonte": "stima"
+     },
+     {
+      "id": "neve",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-STG": {
+        "inverno": 8,
+        "estate": 0
+       }
+      }
+     },
+     {
+      "id": "ascia_piantata_nel_ceppo",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "muschio",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posizione",
+    "principale": true,
+    "valori": [
+     {
+      "id": "muro_della_casa",
+      "frequenza": 0.4,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cortile",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sotto_la_tettoia",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "accanto_al_forno",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-MES": {
+        "forno": 5,
+        "bottega_fabbro": 3
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "faggio_quercia",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "conifera",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "sposta": {
+       "V-CLI": {
+        "montano": 3,
+        "freddo_umido": 2
+       }
+      }
+     },
+     {
+      "id": "misto",
+      "frequenza": 0.2,
+      "fonte": "stima"
+     }
+    ]
+   }
+  ]
+ },
+ "principali": [
+  "forma_base.forma",
+  "forma_base.pezzatura",
+  "attorno.posizione"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto",
+   "stalla",
+   "cucina",
+   "bottega"
+  ],
+  "esclusi": [
+   "camera",
+   "sala_di_rappresentanza",
+   "chiesa",
+   "attorno_tavola_pasto"
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "catasta_ordinata",
+   "parti": [
+    "ciocchi della catasta"
+   ],
+   "regola": "stessa pezzatura e direzione; il disordine viene da V-CUR trascurato",
+   "fonte": "canonico"
+  }
+ ],
+ "note_motore": [],
+ "ordine_di_scelta": "funzione nel contesto → posti e ingombro → lusso e altre scale → seme (LEGGIMI)"
+}

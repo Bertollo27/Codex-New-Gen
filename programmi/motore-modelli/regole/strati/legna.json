@@ -1,0 +1,92 @@
+[
+ {
+  "forma": "catasta_contro_il_muro",
+  "pezzatura": "ciocchi_spaccati",
+  "copertura": "tettoia",
+  "base": "su_traversi",
+  "sopra": "niente",
+  "posizione": "muro_della_casa",
+  "essenza": "faggio_quercia"
+ },
+ {
+  "forma": "catasta_libera_tra_pali",
+  "pezzatura": "ciocchi_spaccati",
+  "copertura": "cortecce_sopra",
+  "base": "su_traversi",
+  "sopra": "neve",
+  "posizione": "cortile",
+  "essenza": "conifera"
+ },
+ {
+  "forma": "fascine",
+  "pezzatura": "rami",
+  "copertura": "nessuna",
+  "base": "a_terra",
+  "sopra": "niente",
+  "posizione": "muro_della_casa",
+  "essenza": "misto"
+ },
+ {
+  "forma": "tronchi_interi",
+  "pezzatura": "tondelli",
+  "copertura": "nessuna",
+  "base": "su_traversi",
+  "sopra": "muschio",
+  "posizione": "cortile",
+  "essenza": "conifera"
+ },
+ {
+  "forma": "mucchio_disordinato",
+  "pezzatura": "ciocchi_spaccati",
+  "copertura": "nessuna",
+  "base": "a_terra",
+  "sopra": "ascia_piantata_nel_ceppo",
+  "posizione": "cortile",
+  "essenza": "faggio_quercia"
+ },
+ {
+  "forma": "catasta_contro_il_muro",
+  "pezzatura": "tondelli",
+  "copertura": "nessuna",
+  "base": "su_traversi",
+  "sopra": "niente",
+  "posizione": "sotto_la_tettoia",
+  "essenza": "faggio_quercia"
+ },
+ {
+  "forma": "catasta_contro_il_muro",
+  "pezzatura": "ceppi",
+  "copertura": "nessuna",
+  "base": "a_terra",
+  "sopra": "niente",
+  "posizione": "accanto_al_forno",
+  "essenza": "misto"
+ },
+ {
+  "forma": "catasta_libera_tra_pali",
+  "pezzatura": "rami",
+  "copertura": "nessuna",
+  "base": "a_terra",
+  "sopra": "niente",
+  "posizione": "sotto_la_tettoia",
+  "essenza": "faggio_quercia"
+ },
+ {
+  "forma": "catasta_contro_il_muro",
+  "pezzatura": "ciocchi_spaccati",
+  "copertura": "tettoia",
+  "base": "a_terra",
+  "sopra": "ascia_piantata_nel_ceppo",
+  "posizione": "accanto_al_forno",
+  "essenza": "faggio_quercia"
+ },
+ {
+  "forma": "mucchio_disordinato",
+  "pezzatura": "ceppi",
+  "copertura": "nessuna",
+  "base": "a_terra",
+  "sopra": "muschio",
+  "posizione": "muro_della_casa",
+  "essenza": "misto"
+ }
+]

@@ -1,0 +1,471 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "secchio",
+ "nodo": "O1215 cavo con manico",
+ "nota": "Struttura minima del secchio: un corpo cavo aperto in alto (doghe con fondo e cerchi, oppure cuoio cucito, oppure lamiera chiodata) e un modo di prenderlo (manico ad arco, corda, doghe alte forate). Tipo, uso, cerchi, manico, contenuto, posizione e legno vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/secchio.json).",
+ "misure": {
+  "alto_secchio_a_doghe": {
+   "campo": [
+    0.25,
+    0.4
+   ],
+   "moda": 0.33,
+   "unita": "m",
+   "fonte": "misurato: secchio di quercia del pozzo di Castell-y-Bere, H 390 mm (Museum Wales); il resto stima"
+  },
+  "alto_secchio_di_cuoio": {
+   "campo": [
+    0.28,
+    0.4
+   ],
+   "moda": 0.34,
+   "unita": "m",
+   "fonte": "canonico: secchi di cuoio per l'acqua e il fuoco"
+  },
+  "alto_secchio_di_metallo": {
+   "campo": [
+    0.2,
+    0.32
+   ],
+   "moda": 0.26,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "alto_mastello_a_due_prese": {
+   "campo": [
+    0.18,
+    0.3
+   ],
+   "moda": 0.24,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "alto_mungitoio_con_una_doga_lunga": {
+   "campo": [
+    0.18,
+    0.3
+   ],
+   "moda": 0.24,
+   "unita": "m",
+   "fonte": "canonico: mungitoio (piggin) a una doga lunga"
+  },
+  "diametro_su_alto_secchio_a_doghe": {
+   "campo": [
+    0.85,
+    1.15
+   ],
+   "moda": 0.95,
+   "unita": "m",
+   "fonte": "misurato: Castell-y-Bere 0,87; il resto stima (scheda: 0,85-1,3)"
+  },
+  "diametro_su_alto_secchio_di_cuoio": {
+   "campo": [
+    0.62,
+    0.85
+   ],
+   "moda": 0.72,
+   "unita": "m",
+   "fonte": "canonico: il secchio di cuoio è più alto che largo"
+  },
+  "diametro_su_alto_secchio_di_metallo": {
+   "campo": [
+    1.0,
+    1.25
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "diametro_su_alto_mastello_a_due_prese": {
+   "campo": [
+    1.6,
+    2.4
+   ],
+   "moda": 1.9,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "diametro_su_alto_mungitoio_con_una_doga_lunga": {
+   "campo": [
+    1.0,
+    1.3
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "bocca_su_fondo": {
+   "campo": [
+    0.84,
+    1.06
+   ],
+   "moda": 0.92,
+   "unita": "m",
+   "fonte": "canonico: i secchi da pozzo si stringono verso la bocca (spruzzano meno); i mastelli si allargano"
+  },
+  "bocca_su_fondo_mastello": {
+   "campo": [
+    1.05,
+    1.22
+   ],
+   "moda": 1.12,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "spessore_doga": {
+   "campo": [
+    0.01,
+    0.018
+   ],
+   "moda": 0.013,
+   "unita": "m",
+   "fonte": "stima (Castell-y-Bere: doghe di quercia sottili)"
+  },
+  "larghezza_doga": {
+   "campo": [
+    0.05,
+    0.09
+   ],
+   "moda": 0.07,
+   "unita": "m",
+   "fonte": "stima (studio sul reale del secchio da fare; scheda secchio.json)"
+  },
+  "capruggine": {
+   "campo": [
+    0.018,
+    0.035
+   ],
+   "moda": 0.025,
+   "unita": "m",
+   "fonte": "stima: il fondo sta qualche centimetro sopra il piede delle doghe"
+  },
+  "fascia_ferro": {
+   "campo": [
+    0.016,
+    0.03
+   ],
+   "moda": 0.022,
+   "unita": "m",
+   "fonte": "misura d'uso"
+  },
+  "fascia_legno": {
+   "campo": [
+    0.012,
+    0.02
+   ],
+   "moda": 0.016,
+   "unita": "m",
+   "fonte": "misura d'uso: verghe di nocciolo spaccate"
+  },
+  "orecchia": {
+   "campo": [
+    0.035,
+    0.07
+   ],
+   "moda": 0.05,
+   "unita": "m",
+   "fonte": "misura d'uso: le due doghe che portano il manico sporgono sopra l'orlo"
+  },
+  "doga_lunga": {
+   "campo": [
+    0.1,
+    0.2
+   ],
+   "moda": 0.15,
+   "unita": "m",
+   "fonte": "canonico: mungitoio"
+  },
+  "presa": {
+   "campo": [
+    0.05,
+    0.09
+   ],
+   "moda": 0.07,
+   "unita": "m",
+   "fonte": "misura d'uso: doghe forate del mastello"
+  },
+  "arco_su_raggio": {
+   "campo": [
+    1.12,
+    1.35
+   ],
+   "moda": 1.22,
+   "unita": "m",
+   "fonte": "misura d'uso: altezza dell'arco del manico rispetto al raggio della bocca"
+  },
+  "riempimento": {
+   "campo": [
+    0.45,
+    0.85
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "stima"
+  },
+  "spessore_cuoio": {
+   "campo": [
+    0.004,
+    0.007
+   ],
+   "moda": 0.005,
+   "unita": "m",
+   "fonte": "canonico: cuoio grosso cucito"
+  },
+  "lamiera": {
+   "campo": [
+    0.0012,
+    0.002
+   ],
+   "moda": 0.0015,
+   "unita": "m",
+   "fonte": "stima"
+  },
+  "fessura_secco": {
+   "campo": [
+    0.0015,
+    0.004
+   ],
+   "moda": 0.0025,
+   "unita": "m",
+   "fonte": "stima: un secchio lasciato asciutto si restringe e le doghe si aprono di qualche millimetro"
+  }
+ },
+ "struttura": {
+  "assi_fondo": {
+   "opzioni": [
+    2,
+    3
+   ],
+   "pesi": [
+    0.55,
+    0.45
+   ],
+   "fonte": "stima"
+  },
+  "giri_cerchio_legno": {
+   "opzioni": [
+    1,
+    2
+   ],
+   "pesi": [
+    0.6,
+    0.4
+   ],
+   "fonte": "canonico: un cerchio di verga può essere una fascia doppia"
+  }
+ },
+ "segni": {
+  "doga_sostituita": {
+   "cursore": "usura",
+   "probabilita": 0.2,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "una doga rotta è stata sostituita (riparazione V-RIP): legno più chiaro e appena più spesso"
+  },
+  "cerchio_scivolato": {
+   "cursore": "eta",
+   "probabilita": 0.25,
+   "intensita": [
+    0.008,
+    0.025
+   ],
+   "motivo": "il legno asciutto si è ristretto e un cerchio è sceso verso il fondo"
+  },
+  "fessure_secco": {
+   "cursore": "eta",
+   "probabilita": 0.35,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "lasciato vuoto e asciutto, il legno si restringe e fra le doghe si aprono fessure"
+  },
+  "orlo_consumato": {
+   "cursore": "usura",
+   "probabilita": 0.6,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "l'orlo batte contro le pietre del pozzo e il bordo delle vasche: si arrotonda e si scheggia"
+  },
+  "piede_marcio": {
+   "cursore": "eta",
+   "probabilita": 0.3,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "il piede delle doghe sta sempre sul bagnato: il legno di testa scurisce, si sfibra e si consuma"
+  },
+  "ruggine": {
+   "cursore": "eta",
+   "probabilita": 0.65,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il ferro bagnato arrugginisce e sulla quercia lascia colature scure (tannino e ferro)"
+  },
+  "ammaccature": {
+   "cursore": "usura",
+   "conteggio": [
+    0,
+    3
+   ],
+   "motivo": "urti contro le pietre del pozzo e le vasche"
+  },
+  "cucitura_aperta": {
+   "cursore": "eta",
+   "probabilita": 0.25,
+   "intensita": [
+    0.5,
+    1.0
+   ],
+   "motivo": "un tratto della cucitura del cuoio ha ceduto e il lembo si scosta"
+  },
+  "muschio": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "al pozzo il piede resta umido: muschio e verde nelle fessure basse"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "legno",
+   "materiale",
+   "tipo",
+   "uso",
+   "cerchi",
+   "manico",
+   "contenuto",
+   "posizione"
+  ],
+  "materiale": "legno",
+  "pronti": {
+   "tipo": [
+    "tipo.secchio_a_doghe",
+    "tipo.secchio_di_cuoio",
+    "tipo.secchio_di_metallo",
+    "tipo.mastello_a_due_prese",
+    "tipo.mungitoio_con_una_doga_lunga"
+   ],
+   "uso": [
+    "uso.acqua_dal_pozzo",
+    "uso.mungitura",
+    "uso.bucato",
+    "uso.fuoco",
+    "uso.bottega"
+   ],
+   "cerchi": [
+    "cerchi.legno",
+    "cerchi.ferro"
+   ],
+   "manico": [
+    "manico.corda",
+    "manico.ferro_ad_arco",
+    "manico.doga_forata"
+   ],
+   "contenuto": [
+    "contenuto.vuoto",
+    "contenuto.acqua",
+    "contenuto.latte",
+    "contenuto.altro"
+   ],
+   "posizione": [
+    "posizione.al_pozzo",
+    "posizione.a_terra_in_cucina",
+    "posizione.stalla",
+    "posizione.appeso",
+    "posizione.in_mano"
+   ],
+   "legno": [
+    "legno.quercia",
+    "legno.abete",
+    "legno.castagno"
+   ]
+  },
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma; il legno passa al materiale con le schede regole/schede/legno/"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/secchio.json",
+  "scheda": "secchio",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "uso": "forma_base.uso",
+   "posizione": "attorno.posizione"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "tipo",
+    "uso"
+   ],
+   [
+    "cerchi",
+    "manico",
+    "legno"
+   ],
+   [
+    "contenuto"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "uso.acqua_dal_pozzo": [
+    "tipo=mastello_a_due_prese",
+    "tipo=mungitoio_con_una_doga_lunga"
+   ],
+   "uso.mungitura": [
+    "tipo=secchio_di_cuoio",
+    "tipo=mastello_a_due_prese"
+   ],
+   "uso.bucato": [
+    "tipo=mungitoio_con_una_doga_lunga",
+    "tipo=secchio_di_cuoio"
+   ],
+   "uso.fuoco": [
+    "tipo=mungitoio_con_una_doga_lunga",
+    "tipo=mastello_a_due_prese"
+   ],
+   "manico.doga_forata": [
+    "tipo=secchio_di_cuoio",
+    "tipo=secchio_di_metallo"
+   ],
+   "manico.ferro_ad_arco": [
+    "tipo=secchio_di_cuoio"
+   ],
+   "contenuto.latte": [
+    "uso=acqua_dal_pozzo",
+    "uso=bucato",
+    "uso=fuoco",
+    "uso=bottega"
+   ],
+   "posizione.al_pozzo": [
+    "uso=mungitura",
+    "uso=bottega"
+   ],
+   "posizione.appeso": [
+    "contenuto=acqua",
+    "contenuto=latte",
+    "contenuto=altro",
+    "tipo=mastello_a_due_prese"
+   ],
+   "posizione.in_mano": [
+    "tipo=mastello_a_due_prese"
+   ]
+  },
+  "nota": "il manico del mastello e del mungitoio è di forma (doghe forate), quello del cuoio è una cinghia: la forma segna «non si applica» quando la scheda chiede altro. I cerchi non si applicano a cuoio e lamiera."
+ }
+}

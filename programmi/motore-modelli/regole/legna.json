@@ -1,0 +1,280 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "legna",
+ "nodo": "E (ambiente, pezzo mobile) — pezzo singolo O12222",
+ "nota": "Struttura minima della legna accatastata: pezzi di legno (ciocchi spaccati, rami, tondelli, ceppi, tronchi) posati a strati su un piano, dove ciascuno poggia su quelli sotto. Forma, pezzatura, copertura, base, cose sopra, posizione ed essenza vengono dalla scheda delle variabili (ricerca-reale/schede-variabili/legna_accatastata.json). La catasta è una parte sola: i contatti fra i pezzi li dà la posa a strati (profilo di appoggio), non il controllo.",
+ "misure": {
+  "lungo_ciocchi": {
+   "campo": [
+    0.3,
+    0.55
+   ],
+   "moda": 0.4,
+   "unita": "m",
+   "fonte": "scheda delle variabili (lungo_pezzo 0,3-1,2, moda 0,5), parte dei ciocchi da stufa e camino"
+  },
+  "lungo_rami": {
+   "campo": [
+    0.8,
+    1.2
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (lungo_pezzo), parte lunga: rami e fascine"
+  },
+  "lungo_tondelli": {
+   "campo": [
+    0.5,
+    1.0
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "scheda delle variabili (lungo_pezzo)"
+  },
+  "lungo_ceppi": {
+   "campo": [
+    0.3,
+    0.45
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "scheda delle variabili (lungo_pezzo), rotelle segate"
+  },
+  "lungo_tronchi": {
+   "campo": [
+    2.4,
+    3.6
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08): tronchi interi portati dal bosco, tagliati a misura di carro"
+  },
+  "diametro_ciocchi": {
+   "campo": [
+    0.14,
+    0.32
+   ],
+   "moda": 0.22,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08): diametro del tronco da cui si spacca il ciocco"
+  },
+  "diametro_rami": {
+   "campo": [
+    0.025,
+    0.06
+   ],
+   "moda": 0.04,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08)"
+  },
+  "diametro_tondelli": {
+   "campo": [
+    0.05,
+    0.12
+   ],
+   "moda": 0.08,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08)"
+  },
+  "diametro_ceppi": {
+   "campo": [
+    0.3,
+    0.5
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08)"
+  },
+  "diametro_tronchi": {
+   "campo": [
+    0.22,
+    0.4
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08)"
+  },
+  "diametro_fascina": {
+   "campo": [
+    0.25,
+    0.38
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "stima (legna non misurata: LIM-O1222-08): fascina legata con due ritorte"
+  },
+  "alta_catasta": {
+   "campo": [
+    0.6,
+    1.6
+   ],
+   "moda": 1.1,
+   "unita": "m",
+   "fonte": "scheda delle variabili (0,5-2,0, moda 1,2): il modello resta sotto 1,6 m"
+  },
+  "lunga_catasta": {
+   "campo": [
+    1.2,
+    3.0
+   ],
+   "moda": 2.2,
+   "unita": "m",
+   "fonte": "scheda delle variabili (1-6 m, moda 2,5): il modello resta sotto 3 m, oltre si ripete"
+  },
+  "alta_tettoia": {
+   "campo": [
+    2.1,
+    2.5
+   ],
+   "moda": 2.3,
+   "unita": "m",
+   "fonte": "misura d'uso: gronda della tettoia sulla legnaia"
+  }
+ },
+ "struttura": {},
+ "segni": {
+  "ingrigito": {
+   "cursore": "eta",
+   "probabilita": 0.5,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "le teste dei ciocchi al sole e alla pioggia ingrigiscono"
+  },
+  "fessure": {
+   "cursore": "eta",
+   "probabilita": 0.55,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il legno che stagiona si spacca a raggiera dalla testa"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "forma",
+   "pezzatura",
+   "copertura",
+   "base",
+   "sopra",
+   "posizione",
+   "essenza"
+  ],
+  "pronti": {
+   "forma": [
+    "forma.catasta_contro_il_muro",
+    "forma.catasta_libera_tra_pali",
+    "forma.fascine",
+    "forma.tronchi_interi",
+    "forma.mucchio_disordinato"
+   ],
+   "pezzatura": [
+    "pezzatura.ciocchi_spaccati",
+    "pezzatura.rami",
+    "pezzatura.tondelli",
+    "pezzatura.ceppi"
+   ],
+   "copertura": [
+    "copertura.nessuna",
+    "copertura.tettoia",
+    "copertura.cortecce_sopra"
+   ],
+   "base": [
+    "base.a_terra",
+    "base.su_traversi"
+   ],
+   "sopra": [
+    "sopra.niente",
+    "sopra.neve",
+    "sopra.ascia_piantata_nel_ceppo",
+    "sopra.muschio"
+   ],
+   "posizione": [
+    "posizione.muro_della_casa",
+    "posizione.cortile",
+    "posizione.sotto_la_tettoia",
+    "posizione.accanto_al_forno"
+   ],
+   "essenza": [
+    "essenza.faggio_quercia",
+    "essenza.conifera",
+    "essenza.misto"
+   ]
+  },
+  "nota_pronti": "tutti i valori sono costruiti; la variabile «legno» della scheda qui si chiama «essenza»"
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/legna_accatastata.json",
+  "scheda": "legna_accatastata",
+  "gruppi": {
+   "forma": "forma_base.forma",
+   "pezzatura": "forma_base.pezzatura",
+   "posizione": "attorno.posizione",
+   "essenza": "materiali_finitura_decoro.legno"
+  },
+  "tutte": true,
+  "salta": [
+   "legno"
+  ],
+  "etichetta": [
+   [
+    "forma",
+    "pezzatura"
+   ],
+   [
+    "copertura",
+    "base"
+   ],
+   [
+    "sopra",
+    "essenza"
+   ],
+   [
+    "posizione"
+   ]
+  ],
+  "esclude_con": {
+   "forma.fascine": [
+    "pezzatura=ciocchi_spaccati",
+    "pezzatura=tondelli",
+    "pezzatura=ceppi"
+   ],
+   "pezzatura.rami": [
+    "forma=tronchi_interi"
+   ],
+   "forma.tronchi_interi": [
+    "pezzatura=ciocchi_spaccati",
+    "pezzatura=rami",
+    "pezzatura=ceppi"
+   ],
+   "pezzatura.ceppi": [
+    "forma=fascine",
+    "forma=tronchi_interi"
+   ],
+   "forma.catasta_contro_il_muro": [
+    "posizione=cortile"
+   ],
+   "copertura.tettoia": [
+    "posizione=sotto_la_tettoia",
+    "forma=mucchio_disordinato"
+   ],
+   "copertura.cortecce_sopra": [
+    "posizione=sotto_la_tettoia",
+    "forma=fascine",
+    "forma=mucchio_disordinato"
+   ],
+   "sopra.neve": [
+    "copertura=tettoia",
+    "posizione=sotto_la_tettoia"
+   ],
+   "base.su_traversi": [
+    "forma=mucchio_disordinato"
+   ]
+  },
+  "nota": "le tre principali sono quelle della scheda; «tutte» porta nella catena anche copertura, base, sopra ed essenza. Le fascine sono di rami, i tronchi interi sono tondi, la catasta contro il muro vuole un muro"
+ }
+}
