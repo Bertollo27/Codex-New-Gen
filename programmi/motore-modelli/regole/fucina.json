@@ -1,0 +1,178 @@
+{
+ "formato": "regole/1",
+ "pezzo": "fucina",
+ "nota": "Fucina del villaggio (edifici speciali, 25/12). Frequenze, misure e coerenze nella scheda ricerca-reale/schede-variabili/fucina.json. Il corpo è una casa (codice/casa.py) con le scelte fissate dalla fucina; la forgia viene da codice/forgia.py.",
+ "set": {
+  "a_se": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ]
+ },
+ "misure": {
+  "tettoia_profonda": {
+   "campo": [
+    3.0,
+    4.5
+   ],
+   "moda": 3.6,
+   "fonte": "scheda fucina"
+  },
+  "tettoia_alta_gronda": {
+   "campo": [
+    2.1,
+    2.6
+   ],
+   "moda": 2.3,
+   "fonte": "scheda fucina"
+  },
+  "tettoia_staccata_lunga": {
+   "campo": [
+    4.0,
+    6.0
+   ],
+   "moda": 4.8,
+   "fonte": "scheda fucina"
+  },
+  "tettoia_staccata_larga": {
+   "campo": [
+    3.6,
+    5.0
+   ],
+   "moda": 4.2,
+   "fonte": "scheda fucina"
+  },
+  "incudine_lunga": {
+   "campo": [
+    0.28,
+    0.5
+   ],
+   "moda": 0.38,
+   "fonte": "scheda fucina"
+  },
+  "incudine_larga": {
+   "campo": [
+    0.1,
+    0.18
+   ],
+   "moda": 0.14,
+   "fonte": "scheda fucina"
+  },
+  "incudine_alta": {
+   "campo": [
+    0.2,
+    0.42
+   ],
+   "moda": 0.28,
+   "fonte": "scheda fucina"
+  },
+  "ceppo_diametro": {
+   "campo": [
+    0.45,
+    0.7
+   ],
+   "moda": 0.55,
+   "fonte": "scheda fucina"
+  },
+  "piano_incudine": {
+   "campo": [
+    0.68,
+    0.82
+   ],
+   "moda": 0.75,
+   "fonte": "scheda fucina"
+  },
+  "travaglio_lungo": {
+   "campo": [
+    2.2,
+    2.8
+   ],
+   "moda": 2.5,
+   "fonte": "scheda fucina"
+  },
+  "travaglio_largo": {
+   "campo": [
+    0.85,
+    1.1
+   ],
+   "moda": 0.95,
+   "fonte": "scheda fucina"
+  },
+  "travaglio_alto": {
+   "campo": [
+    1.9,
+    2.3
+   ],
+   "moda": 2.1,
+   "fonte": "scheda fucina"
+  },
+  "travaglio_palo": {
+   "campo": [
+    0.2,
+    0.3
+   ],
+   "moda": 0.24,
+   "fonte": "scheda fucina"
+  },
+  "mola_diametro": {
+   "campo": [
+    0.6,
+    1.1
+   ],
+   "moda": 0.8,
+   "fonte": "scheda fucina"
+  },
+  "mola_spessa": {
+   "campo": [
+    0.1,
+    0.18
+   ],
+   "moda": 0.13,
+   "fonte": "scheda fucina"
+  },
+  "ferro_bue_lungo": {
+   "campo": [
+    0.09,
+    0.11
+   ],
+   "moda": 0.1,
+   "fonte": "scheda fucina"
+  },
+  "ferro_cavallo_lungo": {
+   "campo": [
+    0.11,
+    0.14
+   ],
+   "moda": 0.125,
+   "fonte": "scheda fucina"
+  }
+ },
+ "variabili": {
+  "scheda": "fucina",
+  "tutte": true,
+  "file": "schede-variabili/fucina.json",
+  "gruppi": {
+   "disposizione": "forma_base.disposizione",
+   "corpo": "forma_base.corpo",
+   "parti": "struttura.parti",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "muro": "materiali_finitura_decoro.muro",
+   "manto": "materiali_finitura_decoro.copertura"
+  },
+  "etichetta": [
+   [
+    "disposizione",
+    "corpo"
+   ],
+   [
+    "parti"
+   ],
+   [
+    "muro",
+    "manto"
+   ]
+  ]
+ }
+}

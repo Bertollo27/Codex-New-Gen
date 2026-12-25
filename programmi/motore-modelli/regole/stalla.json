@@ -1,0 +1,201 @@
+{
+ "formato": "regole/1",
+ "pezzo": "stalla",
+ "nota": "Stalla e fienile del villaggio (edifici speciali, 25/12). Frequenze, misure e coerenze nella scheda ricerca-reale/schede-variabili/stalla.json. Pareti con aperture vere da edifici_speciali.py, tetti da tetto.py, portoni da porta.py.",
+ "set": {
+  "a_se": true
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ]
+ },
+ "misure": {
+  "stalla_lunga": {
+   "campo": [
+    7.0,
+    12.0
+   ],
+   "moda": 9.0,
+   "fonte": "scheda stalla"
+  },
+  "stalla_larga": {
+   "campo": [
+    5.5,
+    8.0
+   ],
+   "moda": 6.5,
+   "fonte": "scheda stalla"
+  },
+  "stalla_alta_piano": {
+   "campo": [
+    2.5,
+    3.1
+   ],
+   "moda": 2.8,
+   "fonte": "scheda stalla"
+  },
+  "fienile_alto": {
+   "campo": [
+    2.0,
+    3.0
+   ],
+   "moda": 2.4,
+   "fonte": "scheda stalla"
+  },
+  "navata_lunga": {
+   "campo": [
+    10.0,
+    18.0
+   ],
+   "moda": 13.0,
+   "fonte": "scheda stalla"
+  },
+  "navata_larga": {
+   "campo": [
+    7.0,
+    9.5
+   ],
+   "moda": 8.0,
+   "fonte": "scheda stalla"
+  },
+  "navata_alta": {
+   "campo": [
+    3.2,
+    4.5
+   ],
+   "moda": 3.8,
+   "fonte": "scheda stalla"
+  },
+  "pilastri_lunga": {
+   "campo": [
+    8.0,
+    14.0
+   ],
+   "moda": 10.0,
+   "fonte": "scheda stalla"
+  },
+  "pilastri_larga": {
+   "campo": [
+    5.0,
+    7.5
+   ],
+   "moda": 6.0,
+   "fonte": "scheda stalla"
+  },
+  "pilastri_alta": {
+   "campo": [
+    4.0,
+    5.5
+   ],
+   "moda": 4.6,
+   "fonte": "scheda stalla"
+  },
+  "pilastro_lato": {
+   "campo": [
+    0.45,
+    0.7
+   ],
+   "moda": 0.55,
+   "fonte": "scheda stalla"
+  },
+  "granaio_lungo": {
+   "campo": [
+    3.0,
+    5.0
+   ],
+   "moda": 3.8,
+   "fonte": "scheda stalla"
+  },
+  "granaio_largo": {
+   "campo": [
+    2.4,
+    3.6
+   ],
+   "moda": 3.0,
+   "fonte": "scheda stalla"
+  },
+  "granaio_alto": {
+   "campo": [
+    1.8,
+    2.4
+   ],
+   "moda": 2.1,
+   "fonte": "scheda stalla"
+  },
+  "fungo_alto": {
+   "campo": [
+    0.6,
+    1.0
+   ],
+   "moda": 0.8,
+   "fonte": "scheda stalla"
+  },
+  "cappello_diametro": {
+   "campo": [
+    0.45,
+    0.75
+   ],
+   "moda": 0.6,
+   "fonte": "scheda stalla"
+  },
+  "portone_largo": {
+   "campo": [
+    2.4,
+    3.6
+   ],
+   "moda": 3.0,
+   "fonte": "scheda stalla"
+  },
+  "pagliaio_diametro": {
+   "campo": [
+    2.4,
+    4.4
+   ],
+   "moda": 3.2,
+   "fonte": "scheda stalla"
+  },
+  "pagliaio_alto": {
+   "campo": [
+    3.0,
+    5.0
+   ],
+   "moda": 3.8,
+   "fonte": "scheda stalla"
+  }
+ },
+ "muro_per_scheda": {
+  "pietra_non_a_corsi": "pietrame",
+  "pietra_a_corsi": "pietra_a_corsi",
+  "mattoni": "mattoni",
+  "tavolato": "tavolato",
+  "conci": "conci_squadrati"
+ },
+ "variabili": {
+  "scheda": "stalla",
+  "tutte": true,
+  "file": "schede-variabili/stalla.json",
+  "gruppi": {
+   "tipo": "forma_base.tipo",
+   "ventilazione": "struttura.ventilazione",
+   "parti": "struttura.parti",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "muro": "materiali_finitura_decoro.muro",
+   "manto": "materiali_finitura_decoro.copertura"
+  },
+  "etichetta": [
+   [
+    "tipo"
+   ],
+   [
+    "ventilazione",
+    "parti"
+   ],
+   [
+    "muro",
+    "manto"
+   ]
+  ]
+ }
+}

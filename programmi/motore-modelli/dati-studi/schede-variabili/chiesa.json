@@ -1,0 +1,933 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "chiesa",
+ "nodo": "E221 edificio · speciali · chiesa",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread edifici speciali): misure di Escomb, Heath e High Worsall; il resto canonico da sostituire",
+ "caso_medio": "villaggio, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, abitato, estate",
+ "fonti_generali": [
+  "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)",
+  "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+  "misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)",
+  "Thompson, The Ground Plan of the English Parish Church (1911): navata senza navatelle con coro rettangolare il tipo più comune; abside nel tipo «del Kent» e nel romanico continentale; torre per lo più a ovest sopra l'ingresso, a volte fra navata e coro",
+  "edificio_speciale.json (scheda generale del tipo chiesa)"
+ ],
+ "pezzo_motore": "libreria-regole/regole/chiesa.json",
+ "principali": [
+  "forma_base.pianta",
+  "forma_base.campanile",
+  "forma_base.portale",
+  "struttura.finestre",
+  "struttura.contrafforti",
+  "materiali_finitura_decoro.muro"
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "pianta",
+    "principale": true,
+    "valori": [
+     {
+      "id": "cappella_a_una_cella",
+      "frequenza": 0.25,
+      "fonte": "misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)",
+      "nota": "una sola aula, piccola; l'altare contro il muro est"
+     },
+     {
+      "id": "navata_e_coro_quadrato",
+      "frequenza": 0.4,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)",
+      "sposta": {
+       "V-REG": {
+        "britannica": 1.8,
+        "mediterranea": 0.5
+       }
+      },
+      "nota": "coro più stretto e più basso della navata, arco fra i due"
+     },
+     {
+      "id": "navata_e_abside",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2,
+        "francese": 1.5,
+        "britannica": 0.5
+       }
+      },
+      "nota": "abside semicircolare larga quasi quanto la navata o un po' meno"
+     },
+     {
+      "id": "navata_coro_e_abside",
+      "frequenza": 0.1,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 1.4,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "tre celle che scendono di larghezza e altezza"
+     }
+    ]
+   },
+   {
+    "id": "campanile",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.12,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+      "nota": "campana appesa a un palo o a una trave nel sagrato"
+     },
+     {
+      "id": "a_vela_sulla_facciata",
+      "frequenza": 0.38,
+      "fonte": "canonico (Escomb: piccola vela sul timpano ovest)",
+      "nota": "muro forato che sale sopra il timpano, una o due arcate con la campana"
+     },
+     {
+      "id": "a_vela_sull_arco_del_coro",
+      "frequenza": 0.08,
+      "fonte": "canonico",
+      "nota": "vela sul timpano fra navata e coro"
+     },
+     {
+      "id": "torre_in_facciata",
+      "frequenza": 0.25,
+      "fonte": "canonico (Thompson: torre per lo più a ovest sopra l'ingresso)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 1.4,
+        "re": 2
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "torre_sul_fianco",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2.5
+       }
+      },
+      "nota": "campanile staccato o accostato, tipico italiano"
+     },
+     {
+      "id": "torre_sopra_il_coro",
+      "frequenza": 0.05,
+      "fonte": "canonico (Thompson: torri fra navata e coro, Dover, Breamore)",
+      "esclude_con": [
+       "pianta=cappella_a_una_cella"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "portale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "arco_semplice",
+      "frequenza": 0.35,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)",
+      "nota": "porta stretta a tutto sesto, conci a raggiera"
+     },
+     {
+      "id": "arco_a_ordini",
+      "frequenza": 0.25,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 1.5,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      },
+      "nota": "due o tre archi rientranti con colonnine, lunetta"
+     },
+     {
+      "id": "architrave_e_lunetta",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "architrave dritto e lunetta liscia o scolpita sotto l'arco di scarico"
+     },
+     {
+      "id": "arco_acuto",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0.6,
+        "primo_rinascimento": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "posizione_portale",
+    "principale": false,
+    "valori": [
+     {
+      "id": "in_facciata",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sul_fianco_sud",
+      "frequenza": 0.45,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+      "nota": "Heath e Escomb: ingresso sul fianco"
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "navata_lunga",
+    "campo": [
+     7,
+     20
+    ],
+    "moda": 12,
+    "unita": "m",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»); misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)"
+   },
+   {
+    "id": "navata_larga",
+    "campo": [
+     4.2,
+     8
+    ],
+    "moda": 5.5,
+    "unita": "m (fuori)",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "cappella_lunga",
+    "campo": [
+     6,
+     11
+    ],
+    "moda": 9,
+    "unita": "m",
+    "fonte": "misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)"
+   },
+   {
+    "id": "coro_su_navata_larga",
+    "campo": [
+     0.6,
+     0.85
+    ],
+    "moda": 0.7,
+    "unita": "rapporto",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "coro_lungo_su_largo",
+    "campo": [
+     0.9,
+     1.6
+    ],
+    "moda": 1.0,
+    "unita": "rapporto",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "abside_raggio_su_navata_larga",
+    "campo": [
+     0.32,
+     0.48
+    ],
+    "moda": 0.42,
+    "unita": "rapporto",
+    "fonte": "canonico"
+   },
+   {
+    "id": "muro_spesso",
+    "campo": [
+     0.6,
+     1.2
+    ],
+    "moda": 0.75,
+    "unita": "m",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "muro_alto_navata",
+    "campo": [
+     4.0,
+     7.5
+    ],
+    "moda": 5.2,
+    "unita": "m",
+    "fonte": "stima da Escomb (finestre a 4,0 m da terra, finestra ovest a 7,8 m)"
+   },
+   {
+    "id": "finestra_larga_fuori",
+    "campo": [
+     0.2,
+     0.6
+    ],
+    "moda": 0.38,
+    "unita": "m",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "finestra_alta_fuori",
+    "campo": [
+     0.6,
+     1.6
+    ],
+    "moda": 0.85,
+    "unita": "m",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "davanzale_alto",
+    "campo": [
+     2.2,
+     4.2
+    ],
+    "moda": 3.2,
+    "unita": "m",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "strombo_dentro_su_fuori",
+    "campo": [
+     1.6,
+     2.4
+    ],
+    "moda": 1.95,
+    "unita": "rapporto",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "porta_larga",
+    "campo": [
+     0.85,
+     1.6
+    ],
+    "moda": 1.0,
+    "unita": "m",
+    "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+   },
+   {
+    "id": "porta_alta",
+    "campo": [
+     2.0,
+     3.2
+    ],
+    "moda": 2.4,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "campanile_alto",
+    "campo": [
+     8,
+     30
+    ],
+    "moda": 15,
+    "unita": "m",
+    "fonte": "canonico (edificio_speciale.json)"
+   },
+   {
+    "id": "torre_lato",
+    "campo": [
+     3.5,
+     7
+    ],
+    "moda": 4.8,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "vela_sopra_il_colmo",
+    "campo": [
+     1.2,
+     3.5
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "arcata_vela_larga",
+    "campo": [
+     0.5,
+     1.0
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "campana_diametro",
+    "campo": [
+     0.3,
+     0.8
+    ],
+    "moda": 0.45,
+    "unita": "m",
+    "fonte": "canonico"
+   },
+   {
+    "id": "contrafforte_largo",
+    "campo": [
+     0.5,
+     1.0
+    ],
+    "moda": 0.7,
+    "unita": "m",
+    "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+   },
+   {
+    "id": "contrafforte_sporto",
+    "campo": [
+     0.1,
+     0.6
+    ],
+    "moda": 0.2,
+    "unita": "m",
+    "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+    "nota": "piatti (lesene) 0,1-0,25; a gradoni fino a 0,6 in basso"
+   },
+   {
+    "id": "pendenza_tetto",
+    "campo": [
+     22,
+     55
+    ],
+    "moda": 40,
+    "unita": "gradi",
+    "fonte": "studio E221 (22-55°); nella chiesa la dà la scheda della copertura"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "finestre",
+    "principale": true,
+    "valori": [
+     {
+      "id": "monofore_strombate",
+      "frequenza": 0.6,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»); scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+     },
+     {
+      "id": "feritoie",
+      "frequenza": 0.25,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 2,
+        "pieno_medioevo": 1.2,
+        "primo_rinascimento": 0.3
+       }
+      },
+      "nota": "strette e alte, una per muro"
+     },
+     {
+      "id": "bifore",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "borghese": 1.5,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "contrafforti",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.35,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+     },
+     {
+      "id": "lesene_piatte",
+      "frequenza": 0.4,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+      "nota": "agli angoli e a metà di ogni muro"
+     },
+     {
+      "id": "a_gradoni",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-EPO": {
+        "alto_medioevo": 0,
+        "pieno_medioevo": 0.5,
+        "primo_rinascimento": 2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "coronamento",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.45,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+     },
+     {
+      "id": "cornice_semplice",
+      "frequenza": 0.3,
+      "fonte": "canonico"
+     },
+     {
+      "id": "archetti_pensili",
+      "frequenza": 0.25,
+      "fonte": "canonico (romanico lombardo e renano: archetti sotto la gronda fra le lesene)",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 2,
+        "centro_europea": 1.5,
+        "britannica": 0.3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "parti",
+    "tipo": "insieme",
+    "principale": false,
+    "valori": [
+     {
+      "id": "marcapiano",
+      "frequenza": 0.25,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+     },
+     {
+      "id": "portico",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sacrestia",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "oculo_in_facciata",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0,
+        "borghese": 1.3,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "meridiana",
+      "frequenza": 0.08,
+      "fonte": "misurato (Escomb: meridiana 0,48 m a 4,9 m da terra)"
+     },
+     {
+      "id": "finestrelle_nel_timpano",
+      "frequenza": 0.15,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "addosso",
+    "tipo": "insieme",
+    "principale": true,
+    "valori": [
+     {
+      "id": "croce_in_cima",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "campana_visibile",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "solo con vela o torre aperta"
+     },
+     {
+      "id": "muschio_e_licheni",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "edera",
+      "frequenza": 0.06,
+      "fonte": "canonico",
+      "sposta": {
+       "V-ABB": {
+        "abitato": 0.5,
+        "poco_frequentato": 1,
+        "rovina_antica": 6
+       }
+      },
+      "stimati": {}
+     },
+     {
+      "id": "intonaco_caduto",
+      "frequenza": 0.08,
+      "fonte": "canonico"
+     },
+     {
+      "id": "niente",
+      "frequenza": 0.06,
+      "fonte": "canonico"
+     }
+    ],
+    "nota": "più valori insieme"
+   }
+  ],
+  "attorno": [
+   {
+    "id": "attorno",
+    "principale": true,
+    "valori": [
+     {
+      "id": "sagrato_erboso",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sagrato_lastricato",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 1.4,
+        "re": 2.5
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "cimitero_recintato",
+      "frequenza": 0.3,
+      "fonte": "misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)"
+     },
+     {
+      "id": "croce_del_sagrato",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "tasso_o_albero",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "muro",
+    "principale": true,
+    "valori": [
+     {
+      "id": "pietrame",
+      "frequenza": 0.45,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722) (grey stone rubble)"
+     },
+     {
+      "id": "pietra_a_corsi",
+      "frequenza": 0.25,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+     },
+     {
+      "id": "conci_squadrati",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "borghese": 1.5,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "mattoni",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "centro_europea": 1.5,
+        "mediterranea": 1.3,
+        "britannica": 0.4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "finitura",
+    "principale": false,
+    "valori": [
+     {
+      "id": "a_vista",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scialbo_di_calce",
+      "frequenza": 0.3,
+      "fonte": "canonico (molte chiese rurali imbiancate, oggi spesso ripulite)"
+     },
+     {
+      "id": "intonaco",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "cantonali",
+    "principale": false,
+    "valori": [
+     {
+      "id": "stessa_pietra",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "pietra_squadrata_chiara",
+      "frequenza": 0.5,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722) (golden sandstone dressings)"
+     }
+    ]
+   },
+   {
+    "id": "manto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "tegole_piane",
+      "frequenza": 0.3,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+     },
+     {
+      "id": "coppi",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3,
+        "britannica": 0.2
+       }
+      }
+     },
+     {
+      "id": "ardesia",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "lastre_di_pietra",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "scandole",
+      "frequenza": 0.1,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paglia",
+      "frequenza": 0.05,
+      "fonte": "canonico (chiese col tetto di paglia del Norfolk)"
+     }
+    ]
+   },
+   {
+    "id": "decoro",
+    "principale": false,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.55,
+      "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+     },
+     {
+      "id": "portale_scolpito",
+      "frequenza": 0.15,
+      "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "borghese": 1.5,
+        "re": 3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "conci_bicromi",
+      "frequenza": 0.08,
+      "fonte": "canonico (romanico toscano e ligure: fasce bianche e scure)",
+      "sposta": {
+       "V-REG": {
+        "mediterranea": 3
+       }
+      }
+     },
+     {
+      "id": "affresco_in_lunetta",
+      "frequenza": 0.12,
+      "fonte": "canonico"
+     },
+     {
+      "id": "mensole_scolpite",
+      "frequenza": 0.1,
+      "fonte": "canonico (Kilpeck: teste scolpite sotto la gronda)"
+     }
+    ]
+   }
+  ]
+ },
+ "coerenza": [
+  {
+   "id": "celle_scendono",
+   "parti": [
+    "navata",
+    "coro",
+    "abside"
+   ],
+   "regola": "ogni cella verso est è più stretta e più bassa della precedente; il colmo scende",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  {
+   "id": "vela_sul_timpano",
+   "parti": [
+    "campanile",
+    "facciata"
+   ],
+   "regola": "la vela sta sul timpano a capanna e prende lo spessore del muro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "stessa_muratura",
+   "parti": [
+    "navata",
+    "coro",
+    "abside",
+    "torre"
+   ],
+   "regola": "stessa muratura in tutte le celle; la torre può essere più regolare (conci) salvo V-RIP",
+   "fonte": "canonico"
+  },
+  {
+   "id": "finestre_uguali",
+   "parti": [
+    "finestre"
+   ],
+   "regola": "stesso tipo e stessa quota del davanzale su tutte le finestre di una cella; la facciata e l'abside possono averne una più grande",
+   "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+  },
+  {
+   "id": "marcapiano_e_finestre",
+   "parti": [
+    "marcapiano",
+    "finestre"
+   ],
+   "regola": "se c'è il marcapiano le finestre ci stanno sopra",
+   "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+  },
+  {
+   "id": "contrafforti_e_lesene",
+   "parti": [
+    "contrafforti",
+    "archetti_pensili"
+   ],
+   "regola": "gli archetti pensili corrono fra una lesena e l'altra",
+   "fonte": "canonico (romanico lombardo)"
+  },
+  {
+   "id": "orientamento",
+   "parti": [
+    "pianta"
+   ],
+   "regola": "abside o coro a est, ingresso a ovest o a sud",
+   "fonte": "canonico"
+  }
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "villaggio",
+   "borgo",
+   "città",
+   "campagna (cappella)"
+  ],
+  "esclusi": [],
+  "per_tipo": {
+   "cappella_a_una_cella": {
+    "ammessi_preferiti": [
+     "campagna",
+     "incrocio",
+     "castello"
+    ]
+   }
+  }
+ }
+}

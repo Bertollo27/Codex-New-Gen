@@ -1,0 +1,150 @@
+[
+ {
+  "tipo": "stalla_con_fienile_sopra",
+  "ventilazione": "tavole_distanziate",
+  "parti": [
+   "finestra_del_fieno_con_trave_e_carrucola",
+   "porta_carraia"
+  ],
+  "addosso": [
+   "fieno_che_sporge",
+   "nidi_di_rondine"
+  ],
+  "attorno": "pagliaio",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "paglia",
+  "lusso": 0.15
+ },
+ {
+  "tipo": "stalla_con_fienile_sopra",
+  "ventilazione": "graticcio_di_mattoni",
+  "parti": [
+   "rastrelliera_e_mangiatoia"
+  ],
+  "addosso": [
+   "attrezzi_appesi",
+   "edera"
+  ],
+  "attorno": "letamaio",
+  "muro": "mattoni",
+  "copertura": "coppi",
+  "lusso": 0.35
+ },
+ {
+  "tipo": "stalla_con_fienile_sopra",
+  "ventilazione": "fessure_verticali",
+  "parti": [
+   "scala_a_pioli",
+   "porta_carraia"
+  ],
+  "addosso": [
+   "nidi_di_rondine"
+  ],
+  "attorno": "bovini",
+  "muro": "pietra_a_corsi",
+  "copertura": "lastre_di_pietra",
+  "lusso": 0.3
+ },
+ {
+  "tipo": "fienile_a_navata",
+  "ventilazione": "tavole_distanziate",
+  "parti": [
+   "porta_carraia",
+   "finestra_del_fieno_con_trave_e_carrucola"
+  ],
+  "addosso": [
+   "fieno_che_sporge"
+  ],
+  "attorno": "carro_del_fieno",
+  "muro": "tavolato",
+  "copertura": "scandole",
+  "lusso": 0.2
+ },
+ {
+  "tipo": "fienile_a_navata",
+  "ventilazione": "graticcio_di_mattoni",
+  "parti": [
+   "porta_carraia",
+   "rastrelliera_e_mangiatoia"
+  ],
+  "addosso": [
+   "edera",
+   "attrezzi_appesi"
+  ],
+  "attorno": "niente",
+  "muro": "mattoni",
+  "copertura": "tegole_piane",
+  "lusso": 0.45
+ },
+ {
+  "tipo": "fienile_a_navata",
+  "ventilazione": "fessure_verticali",
+  "parti": [
+   "rastrelliera_e_mangiatoia"
+  ],
+  "addosso": [
+   "fieno_che_sporge"
+  ],
+  "attorno": "pagliaio",
+  "muro": "conci",
+  "copertura": "ardesia",
+  "lusso": 0.5
+ },
+ {
+  "tipo": "fienile_aperto_su_pilastri",
+  "ventilazione": "nessuna",
+  "parti": [
+   "finestra_del_fieno_con_trave_e_carrucola",
+   "scala_a_pioli"
+  ],
+  "addosso": [
+   "fieno_che_sporge"
+  ],
+  "attorno": "carro_del_fieno",
+  "muro": "pietra_non_a_corsi",
+  "copertura": "coppi",
+  "lusso": 0.25
+ },
+ {
+  "tipo": "fienile_aperto_su_pilastri",
+  "ventilazione": "nessuna",
+  "parti": [
+   "niente"
+  ],
+  "addosso": [
+   "attrezzi_appesi"
+  ],
+  "attorno": "bovini",
+  "muro": "mattoni",
+  "copertura": "paglia",
+  "lusso": 0.2
+ },
+ {
+  "tipo": "granaio_su_pilastrini",
+  "ventilazione": "tavole_distanziate",
+  "parti": [
+   "scala_a_pioli"
+  ],
+  "addosso": [
+   "niente"
+  ],
+  "attorno": "niente",
+  "muro": "tavolato",
+  "copertura": "scandole",
+  "lusso": 0.3
+ },
+ {
+  "tipo": "granaio_su_pilastrini",
+  "ventilazione": "nessuna",
+  "parti": [
+   "niente"
+  ],
+  "addosso": [
+   "nidi_di_rondine"
+  ],
+  "attorno": "letamaio",
+  "muro": "tavolato",
+  "copertura": "lastre_di_pietra",
+  "lusso": 0.2
+ }
+]

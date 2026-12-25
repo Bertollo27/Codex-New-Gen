@@ -1,0 +1,414 @@
+{
+ "formato": "regole/1",
+ "pezzo": "chiesa",
+ "nota": "Chiesa o cappella del villaggio (edifici speciali, 25/12). Misure dalla scheda ricerca-reale/schede-variabili/chiesa.json; le scelte (frequenze, sposta, coerenze) le legge chiesa.py dalla stessa scheda. Muri, tetti, porte e finestre vengono dai loro generatori.",
+ "set": {
+  "a_se": true
+ },
+ "misure": {
+  "navata_lunga": {
+   "campo": [
+    7,
+    20
+   ],
+   "moda": 12,
+   "unita": "m",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»); misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)"
+  },
+  "navata_larga": {
+   "campo": [
+    4.2,
+    8
+   ],
+   "moda": 5.5,
+   "unita": "m (fuori)",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "cappella_lunga": {
+   "campo": [
+    6,
+    11
+   ],
+   "moda": 9,
+   "unita": "m",
+   "fonte": "misurato (cappella di High Worsall: 10 × 6 m, muri 2 m, cimitero 55 × 40 m; fonti-villaggio-2)"
+  },
+  "coro_su_navata_larga": {
+   "campo": [
+    0.6,
+    0.85
+   ],
+   "moda": 0.7,
+   "unita": "rapporto",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "coro_lungo_su_largo": {
+   "campo": [
+    0.9,
+    1.6
+   ],
+   "moda": 1.0,
+   "unita": "rapporto",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "abside_raggio_su_navata_larga": {
+   "campo": [
+    0.32,
+    0.48
+   ],
+   "moda": 0.42,
+   "unita": "rapporto",
+   "fonte": "canonico"
+  },
+  "muro_spesso": {
+   "campo": [
+    0.6,
+    1.2
+   ],
+   "moda": 0.75,
+   "unita": "m",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "muro_alto_navata": {
+   "campo": [
+    4.0,
+    7.5
+   ],
+   "moda": 5.2,
+   "unita": "m",
+   "fonte": "stima da Escomb (finestre a 4,0 m da terra, finestra ovest a 7,8 m)"
+  },
+  "finestra_larga_fuori": {
+   "campo": [
+    0.2,
+    0.6
+   ],
+   "moda": 0.38,
+   "unita": "m",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "finestra_alta_fuori": {
+   "campo": [
+    0.6,
+    1.6
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "davanzale_alto": {
+   "campo": [
+    2.2,
+    4.2
+   ],
+   "moda": 3.2,
+   "unita": "m",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "strombo_dentro_su_fuori": {
+   "campo": [
+    1.6,
+    2.4
+   ],
+   "moda": 1.95,
+   "unita": "rapporto",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "porta_larga": {
+   "campo": [
+    0.85,
+    1.6
+   ],
+   "moda": 1.0,
+   "unita": "m",
+   "fonte": "misurato (Escomb, chiesa anglosassone ancora in uso: navata 13,24 × 4,42 m, coro 3,07 × 3,11 m, muri 0,69 m, arco del coro 1,6 × 4,6 m, finestre esterne 0,38 × 0,81 m a 4,0 m da terra, porta 0,91-0,99 m; Wikipedia «Escomb Church»)"
+  },
+  "porta_alta": {
+   "campo": [
+    2.0,
+    3.2
+   ],
+   "moda": 2.4,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "campanile_alto": {
+   "campo": [
+    8,
+    30
+   ],
+   "moda": 15,
+   "unita": "m",
+   "fonte": "canonico (edificio_speciale.json)"
+  },
+  "torre_lato": {
+   "campo": [
+    3.5,
+    7
+   ],
+   "moda": 4.8,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "vela_sopra_il_colmo": {
+   "campo": [
+    1.2,
+    3.5
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "arcata_vela_larga": {
+   "campo": [
+    0.5,
+    1.0
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "campana_diametro": {
+   "campo": [
+    0.3,
+    0.8
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "contrafforte_largo": {
+   "campo": [
+    0.5,
+    1.0
+   ],
+   "moda": 0.7,
+   "unita": "m",
+   "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+  },
+  "contrafforte_sporto": {
+   "campo": [
+    0.1,
+    0.6
+   ],
+   "moda": 0.2,
+   "unita": "m",
+   "fonte": "scritto (Heath Chapel, Shropshire, XII sec.: navata e coro senza torre, contrafforti piatti agli angoli e a metà di ogni muro, marcapiano con le finestre sopra, una finestrella per muro a tutto sesto molto strombata, portale a due ordini con zig-zag e lunetta liscia, tetti di tegole piane; Historic England 1383722)"
+  },
+  "pendenza_tetto": {
+   "campo": [
+    22,
+    55
+   ],
+   "moda": 40,
+   "unita": "gradi",
+   "fonte": "studio E221 (22-55°); nella chiesa la dà la scheda della copertura"
+  },
+  "ghiera_finestra": {
+   "campo": [
+    0.14,
+    0.24
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "canonico (conci delle monofore romaniche, Heath: dressings)"
+  },
+  "ghiera_portale": {
+   "campo": [
+    0.24,
+    0.4
+   ],
+   "moda": 0.3,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "passo_ordini": {
+   "campo": [
+    0.11,
+    0.17
+   ],
+   "moda": 0.14,
+   "unita": "m",
+   "fonte": "canonico (Heath: portale a due ordini)"
+  },
+  "coro_alto_su_navata": {
+   "campo": [
+    0.72,
+    0.9
+   ],
+   "moda": 0.82,
+   "unita": "rapporto",
+   "fonte": "canonico (celle che scendono, Escomb)"
+  },
+  "umido_al_piede": {
+   "campo": [
+    0.2,
+    0.55
+   ],
+   "moda": 0.35,
+   "unita": "m",
+   "fonte": "stima (risalita capillare nei muri di pietra senza zoccolo)"
+  },
+  "passo_finestre": {
+   "campo": [
+    2.8,
+    4.5
+   ],
+   "moda": 3.4,
+   "unita": "m",
+   "fonte": "stima da Escomb (2 finestre sul fianco sud di 13 m) e Heath (una per muro per cella)"
+  },
+  "cornice_alta": {
+   "campo": [
+    0.14,
+    0.24
+   ],
+   "moda": 0.18,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "archetto_luce": {
+   "campo": [
+    0.35,
+    0.6
+   ],
+   "moda": 0.45,
+   "unita": "m",
+   "fonte": "canonico (romanico lombardo)"
+  },
+  "croce_alta": {
+   "campo": [
+    0.6,
+    1.2
+   ],
+   "moda": 0.85,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "torre_alta_su_navata": {
+   "campo": [
+    1.6,
+    3.0
+   ],
+   "moda": 2.2,
+   "unita": "rapporto all'altezza del colmo della navata",
+   "fonte": "canonico; campanile_alto 8-30 m"
+  },
+  "lesena_sporto": {
+   "campo": [
+    0.08,
+    0.2
+   ],
+   "moda": 0.12,
+   "unita": "m",
+   "fonte": "scritto (Heath: flat shallow buttresses)"
+  },
+  "gradoni_sporto": {
+   "campo": [
+    0.35,
+    0.65
+   ],
+   "moda": 0.5,
+   "unita": "m",
+   "fonte": "canonico"
+  },
+  "portico_profondo": {
+   "campo": [
+    2.0,
+    3.2
+   ],
+   "moda": 2.5,
+   "unita": "m",
+   "fonte": "canonico (Escomb: portico sud del XIV sec.)"
+  },
+  "sacrestia_lato": {
+   "campo": [
+    2.5,
+    4.0
+   ],
+   "moda": 3.0,
+   "unita": "m",
+   "fonte": "canonico"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato"
+  ],
+  "nota": "lo stato dalle schede di stato; tutto il resto dalla scheda delle variabili"
+ },
+ "porta_per_portale": {
+  "arco_semplice": "arco_a_tutto_sesto",
+  "arco_a_ordini": "arco_a_tutto_sesto",
+  "architrave_e_lunetta": "architrave_dritto_di_pietra",
+  "arco_acuto": "arco_a_sesto_acuto"
+ },
+ "finestra_per_tipo": {
+  "monofore_strombate": "ad_arco",
+  "feritoie": "feritoia_strombata",
+  "bifore": "bifora"
+ },
+ "chiusura_per_lusso": [
+  [
+   0.0,
+   "tela_oliata_o_carta"
+  ],
+  [
+   0.15,
+   "corno_o_pergamena"
+  ],
+  [
+   0.4,
+   "vetro_a_tondi_legati_a_piombo"
+  ],
+  [
+   0.7,
+   "vetrata_colorata"
+  ]
+ ],
+ "muro_per_scheda": {
+  "pietrame": "pietrame",
+  "pietra_a_corsi": "pietra_a_corsi",
+  "conci_squadrati": "conci_squadrati",
+  "mattoni": "mattoni"
+ },
+ "pietra_scura_bicromia": "pietra-basalto",
+ "variabili": {
+  "scheda": "chiesa",
+  "tutte": true,
+  "file": "schede-variabili/chiesa.json",
+  "gruppi": {
+   "pianta": "forma_base.pianta",
+   "campanile": "forma_base.campanile",
+   "portale": "forma_base.portale",
+   "posizione_portale": "forma_base.posizione_portale",
+   "finestre": "struttura.finestre",
+   "contrafforti": "struttura.contrafforti",
+   "coronamento": "struttura.coronamento",
+   "parti": "struttura.parti",
+   "addosso": "sopra_addosso.addosso",
+   "attorno": "attorno.attorno",
+   "muro": "materiali_finitura_decoro.muro",
+   "finitura": "materiali_finitura_decoro.finitura",
+   "cantonali": "materiali_finitura_decoro.cantonali",
+   "manto": "materiali_finitura_decoro.manto",
+   "decoro": "materiali_finitura_decoro.decoro"
+  },
+  "etichetta": [
+   [
+    "pianta",
+    "campanile"
+   ],
+   [
+    "portale",
+    "finestre",
+    "contrafforti"
+   ],
+   [
+    "muro",
+    "manto",
+    "decoro"
+   ]
+  ]
+ }
+}
