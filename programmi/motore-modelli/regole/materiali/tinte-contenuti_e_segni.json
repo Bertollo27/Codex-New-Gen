@@ -470,6 +470,51 @@
    0.5,
    0.22,
    0.16
+  ],
+  "vimini": [
+   0.72,
+   0.58,
+   0.38
+  ],
+  "vimini_scuro": [
+   0.45,
+   0.33,
+   0.2
+  ],
+  "vimini_grigio": [
+   0.55,
+   0.52,
+   0.46
+  ],
+  "giunco": [
+   0.66,
+   0.6,
+   0.38
+  ],
+  "uovo": [
+   0.86,
+   0.78,
+   0.64
+  ],
+  "uovo_bruno": [
+   0.72,
+   0.52,
+   0.36
+  ],
+  "piuma": [
+   0.88,
+   0.86,
+   0.8
+  ],
+  "pesce_dorso": [
+   0.25,
+   0.3,
+   0.32
+  ],
+  "cavolo_scuro": [
+   0.3,
+   0.42,
+   0.22
   ]
  },
  "fonte": "grigio_esposto misurato (rovere esposto 9 mesi, ricerca-reale/usura/colori/colori-materiali.json); gli altri stimati, da sostituire con gli studi"
