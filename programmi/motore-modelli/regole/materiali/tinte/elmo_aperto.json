@@ -1,0 +1,57 @@
+{
+ "formato": "tinte/1",
+ "pezzo": "elmo_aperto",
+ "colori": {
+  "elmo_ferro": [
+   0.5,
+   0.51,
+   0.52
+  ],
+  "elmo_brunito": [
+   0.2,
+   0.2,
+   0.23
+  ],
+  "elmo_dipinto_nero": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "elmo_dipinto_rosso": [
+   0.5,
+   0.1,
+   0.08
+  ],
+  "elmo_velluto": [
+   0.35,
+   0.06,
+   0.1
+  ],
+  "elmo_velluto_verde": [
+   0.08,
+   0.25,
+   0.14
+  ],
+  "elmo_lino": [
+   0.82,
+   0.78,
+   0.68
+  ],
+  "elmo_cuoio": [
+   0.4,
+   0.25,
+   0.14
+  ],
+  "elmo_maglia": [
+   0.42,
+   0.42,
+   0.43
+  ],
+  "testa_legno": [
+   0.62,
+   0.46,
+   0.3
+  ]
+ },
+ "fonte": "foto dei pezzi del Met (ferro grezzo, brunito, dipinto di nero; celate coperte di velluto con ribattini dorati)"
+}

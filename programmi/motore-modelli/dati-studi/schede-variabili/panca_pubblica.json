@@ -1,0 +1,453 @@
+{
+ "formato": "scheda-variabili/1",
+ "entita": "panca_pubblica",
+ "nodo": "E2232 (arredo di piazza) · sedute all'aperto di uso comune",
+ "data": "2026-12-25",
+ "stato": "prima compilazione (thread «Creare piazza e mercato del villaggio», 25/12): canonico + 4 scansioni reali per forme e danni, da sostituire con lo studio sul reale",
+ "caso_medio": "villaggio con piazza, basso medioevo, regione centro_europea, clima temperato, lusso contadino-artigiano, in uso, estate",
+ "fonti_generali": [
+  "panche di via in pietra lungo le facciate dei palazzi italiani (Firenze: palazzi Medici, Strozzi, Rucellai), murate col bordo a toro",
+  "asse su due ceppi o su due pietre davanti alle case e nelle piazze dei villaggi (iconografia dei mesi, Bruegel)",
+  "panca attorno al tiglio o all'olmo della piazza (Dorflinde, olmo del paese), di assi su pioli o di pietra a gradino",
+  "lastre su pietre di rincalzo nei sagrati e lungo i sentieri; mezzo tronco spianato",
+  "scansioni: libreria-regole/riferimenti-reali/panca_pubblica/ (asse su ceppi, lastra su pietre, sedile di pietra, mezzo tronco; CC BY)"
+ ],
+ "pezzo_motore": "panca_pubblica",
+ "principali": [
+  "forma_base.tipo",
+  "struttura.schienale",
+  "sopra_addosso.sopra",
+  "materiali_finitura_decoro.stato"
+ ],
+ "dove_puo_stare": {
+  "ammessi": [
+   "all_aperto",
+   "piazza",
+   "mercato",
+   "sagrato",
+   "davanti_alla_casa",
+   "sotto_l_albero"
+  ],
+  "esclusi": [
+   "dentro casa"
+  ],
+  "per_tipo": {
+   "panca_attorno_all_albero": {
+    "ammessi": [
+     "piazza",
+     "sagrato"
+    ]
+   },
+   "panca_di_pietra_murata": {
+    "ammessi": [
+     "piazza",
+     "davanti_alla_casa",
+     "sagrato"
+    ]
+   }
+  }
+ },
+ "coerenza": [
+  {
+   "id": "appoggi_gemelli",
+   "parti": [
+    "appoggi"
+   ],
+   "regola": "stesso tipo e materiale per gli appoggi; le differenze solo da riparazioni (V-RIP: una pietra di rincalzo, un ceppo rifatto)",
+   "fonte": "scansione lastra su pietre"
+  },
+  {
+   "id": "murata_contro_muro",
+   "parti": [
+    "panca",
+    "muro"
+   ],
+   "regola": "se A allora B: panca murata → sta contro una facciata, che fa da schienale",
+   "fonte": "canonico"
+  },
+  {
+   "id": "albero_e_panca",
+   "parti": [
+    "panca",
+    "albero"
+   ],
+   "regola": "se A allora B: panca attorno all'albero → l'albero c'è, il tronco al centro",
+   "fonte": "canonico"
+  },
+  {
+   "id": "consumo_dove_si_siede",
+   "parti": [
+    "piano"
+   ],
+   "regola": "il piano è lisciato e più scuro (legno) o lucido (pietra) nei posti, non sui capi; muschio solo sulle facce verticali e in basso",
+   "fonte": "scansioni asse su ceppi e sedile di pietra"
+  }
+ ],
+ "sezioni": {
+  "forma_base": [
+   {
+    "id": "tipo",
+    "principale": true,
+    "valori": [
+     {
+      "id": "asse_su_ceppi",
+      "frequenza": 0.25,
+      "fonte": "misurato",
+      "nota": "asse spessa su due ceppi tondi (scansione zdenkoroman)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.5,
+        "re": 0.3
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "panca_a_quattro_gambe",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "asse spessa con quattro gambe divaricate infilate in fori passanti, a cuneo"
+     },
+     {
+      "id": "lastra_su_pietre",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "nota": "lastra di pietra su due o tre pietre (scansioni terrielsimmons)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.3,
+        "re": 0.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "panca_di_pietra_murata",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "panca di via murata lungo la facciata, conci e piano col bordo a toro",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.2,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "panca_attorno_all_albero",
+      "frequenza": 0.12,
+      "fonte": "canonico",
+      "nota": "panca poligonale di assi su pioli attorno al tronco dell'albero della piazza",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.6,
+        "re": 1.4
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "misero",
+        "re"
+       ]
+      }
+     },
+     {
+      "id": "mezzo_tronco",
+      "frequenza": 0.08,
+      "fonte": "misurato",
+      "nota": "tronco spaccato a metà col piano spianato, su due zeppe o direttamente a terra (scansione parelaxel)",
+      "sposta": {
+       "V-LUS": {
+        "misero": 1.8,
+        "re": 0.1
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "misure": [
+   {
+    "id": "altezza_seduta",
+    "campo": [
+     0.36,
+     0.48
+    ],
+    "moda": 0.43,
+    "unita": "m",
+    "fonte": "misurato",
+    "nota": "le scansioni stanno fra 0,38 e 0,46"
+   },
+   {
+    "id": "profondita_seduta",
+    "campo": [
+     0.24,
+     0.45
+    ],
+    "moda": 0.32,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "lunghezza_panca",
+    "campo": [
+     1.2,
+     3.4
+    ],
+    "moda": 2.0,
+    "unita": "m",
+    "fonte": "stima"
+   },
+   {
+    "id": "spessore_asse",
+    "campo": [
+     0.05,
+     0.1
+    ],
+    "moda": 0.065,
+    "unita": "m",
+    "fonte": "misurato"
+   },
+   {
+    "id": "spessore_lastra",
+    "campo": [
+     0.1,
+     0.2
+    ],
+    "moda": 0.14,
+    "unita": "m",
+    "fonte": "misurato"
+   }
+  ],
+  "struttura": [
+   {
+    "id": "schienale",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nessuno",
+      "frequenza": 0.55,
+      "fonte": "canonico"
+     },
+     {
+      "id": "il_muro_dietro",
+      "frequenza": 0.3,
+      "fonte": "canonico",
+      "nota": "la panca sta contro la facciata, la schiena va al muro"
+     },
+     {
+      "id": "spalliera_di_assi",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "due ritti alti dietro con un'asse traversa per la schiena",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.3,
+        "re": 1.8
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bordo",
+    "principale": false,
+    "valori": [
+     {
+      "id": "spigolo_vivo",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "smussato_dall_uso",
+      "frequenza": 0.35,
+      "fonte": "misurato"
+     },
+     {
+      "id": "sagomato_a_toro",
+      "frequenza": 0.15,
+      "fonte": "canonico",
+      "nota": "solo pietra e lusso alto: il bordo davanti arrotondato a toro",
+      "sposta": {
+       "V-LUS": {
+        "misero": 0.1,
+        "re": 2.0
+       }
+      },
+      "stimati": {
+       "V-LUS": [
+        "re"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sopra_addosso": [
+   {
+    "id": "sopra",
+    "principale": true,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "cesta_posata",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "una cesta di chi si è seduto a riposare"
+     },
+     {
+      "id": "sacco_posato",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     },
+     {
+      "id": "brocca_e_boccali",
+      "frequenza": 0.2,
+      "fonte": "canonico",
+      "nota": "una brocca e due boccali, di chi beve sotto l'albero"
+     }
+    ]
+   }
+  ],
+  "attorno": [
+   {
+    "id": "posto",
+    "principale": false,
+    "valori": [
+     {
+      "id": "piazza",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "contro_la_facciata",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "sagrato",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "vicino",
+    "principale": false,
+    "valori": [
+     {
+      "id": "niente",
+      "frequenza": 0.5,
+      "fonte": "canonico"
+     },
+     {
+      "id": "albero_che_fa_ombra",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "paracarro_di_pietra",
+      "frequenza": 0.25,
+      "fonte": "canonico",
+      "nota": "un paracarro o una pietra d'angolo accanto"
+     }
+    ]
+   }
+  ],
+  "materiali_finitura_decoro": [
+   {
+    "id": "legno",
+    "principale": false,
+    "valori": [
+     {
+      "id": "quercia",
+      "frequenza": 0.6,
+      "fonte": "canonico"
+     },
+     {
+      "id": "castagno",
+      "frequenza": 0.25,
+      "fonte": "canonico"
+     },
+     {
+      "id": "olmo",
+      "frequenza": 0.15,
+      "fonte": "canonico"
+     }
+    ]
+   },
+   {
+    "id": "pietra",
+    "principale": false,
+    "valori": [
+     {
+      "id": "arenaria",
+      "frequenza": 0.45,
+      "fonte": "canonico"
+     },
+     {
+      "id": "calcare",
+      "frequenza": 0.35,
+      "fonte": "canonico"
+     },
+     {
+      "id": "granito",
+      "frequenza": 0.2,
+      "fonte": "misurato",
+      "nota": "la lastra della scansione"
+     }
+    ]
+   },
+   {
+    "id": "stato",
+    "principale": true,
+    "valori": [
+     {
+      "id": "nuova",
+      "frequenza": 0.2,
+      "fonte": "canonico"
+     },
+     {
+      "id": "consumata_dall_uso",
+      "frequenza": 0.5,
+      "fonte": "misurato",
+      "nota": "legno grigio coi nodi, piano lisciato e scuro nei posti, spacchi radiali alle teste"
+     },
+     {
+      "id": "sbrecciata_e_rincalzata",
+      "frequenza": 0.3,
+      "fonte": "misurato",
+      "nota": "spigolo rotto, una pietra di rincalzo sotto un capo, l'asse spaccata con la graffa di ferro, muschio e felci sotto (scansioni)"
+     }
+    ]
+   }
+  ]
+ }
+}

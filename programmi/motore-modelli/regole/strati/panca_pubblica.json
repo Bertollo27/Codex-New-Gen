@@ -1,0 +1,122 @@
+[
+ {
+  "lusso": 0.12,
+  "panca_pubblica": "asse_su_ceppi",
+  "schienale_panca": "nessuno",
+  "bordo_panca": "smussato_dall_uso",
+  "sopra_panca": "cesta_posata",
+  "posto_panca": "piazza",
+  "vicino_panca": "paracarro_di_pietra",
+  "legno_panca": "quercia",
+  "pietra_panca": "arenaria",
+  "stato_panca": "consumata_dall_uso"
+ },
+ {
+  "lusso": 0.12,
+  "panca_pubblica": "asse_su_ceppi",
+  "schienale_panca": "spalliera_di_assi",
+  "bordo_panca": "spigolo_vivo",
+  "sopra_panca": "niente",
+  "posto_panca": "sagrato",
+  "vicino_panca": "niente",
+  "legno_panca": "castagno",
+  "pietra_panca": "calcare",
+  "stato_panca": "sbrecciata_e_rincalzata"
+ },
+ {
+  "lusso": 0.25,
+  "panca_pubblica": "panca_a_quattro_gambe",
+  "schienale_panca": "il_muro_dietro",
+  "bordo_panca": "smussato_dall_uso",
+  "sopra_panca": "brocca_e_boccali",
+  "posto_panca": "contro_la_facciata",
+  "vicino_panca": "niente",
+  "legno_panca": "olmo",
+  "pietra_panca": "granito",
+  "stato_panca": "consumata_dall_uso"
+ },
+ {
+  "lusso": 0.4,
+  "panca_pubblica": "panca_a_quattro_gambe",
+  "schienale_panca": "spalliera_di_assi",
+  "bordo_panca": "sagomato_a_toro",
+  "sopra_panca": "sacco_posato",
+  "posto_panca": "piazza",
+  "vicino_panca": "albero_che_fa_ombra",
+  "legno_panca": "quercia",
+  "pietra_panca": "granito",
+  "stato_panca": "nuova"
+ },
+ {
+  "lusso": 0.12,
+  "panca_pubblica": "lastra_su_pietre",
+  "schienale_panca": "nessuno",
+  "bordo_panca": "spigolo_vivo",
+  "sopra_panca": "niente",
+  "posto_panca": "sagrato",
+  "vicino_panca": "niente",
+  "legno_panca": "quercia",
+  "pietra_panca": "granito",
+  "stato_panca": "sbrecciata_e_rincalzata"
+ },
+ {
+  "lusso": 0.25,
+  "panca_pubblica": "lastra_su_pietre",
+  "schienale_panca": "il_muro_dietro",
+  "bordo_panca": "smussato_dall_uso",
+  "sopra_panca": "cesta_posata",
+  "posto_panca": "contro_la_facciata",
+  "vicino_panca": "paracarro_di_pietra",
+  "legno_panca": "quercia",
+  "pietra_panca": "arenaria",
+  "stato_panca": "consumata_dall_uso"
+ },
+ {
+  "lusso": 0.55,
+  "panca_pubblica": "panca_di_pietra_murata",
+  "schienale_panca": "il_muro_dietro",
+  "bordo_panca": "sagomato_a_toro",
+  "sopra_panca": "brocca_e_boccali",
+  "posto_panca": "piazza",
+  "vicino_panca": "niente",
+  "legno_panca": "quercia",
+  "pietra_panca": "calcare",
+  "stato_panca": "consumata_dall_uso"
+ },
+ {
+  "lusso": 0.25,
+  "panca_pubblica": "panca_attorno_all_albero",
+  "schienale_panca": "nessuno",
+  "bordo_panca": "smussato_dall_uso",
+  "sopra_panca": "niente",
+  "posto_panca": "piazza",
+  "vicino_panca": "niente",
+  "legno_panca": "castagno",
+  "pietra_panca": "arenaria",
+  "stato_panca": "consumata_dall_uso"
+ },
+ {
+  "lusso": 0.7,
+  "panca_pubblica": "panca_attorno_all_albero",
+  "schienale_panca": "nessuno",
+  "bordo_panca": "sagomato_a_toro",
+  "sopra_panca": "sacco_posato",
+  "posto_panca": "sagrato",
+  "vicino_panca": "paracarro_di_pietra",
+  "legno_panca": "quercia",
+  "pietra_panca": "arenaria",
+  "stato_panca": "nuova"
+ },
+ {
+  "lusso": 0.0,
+  "panca_pubblica": "mezzo_tronco",
+  "schienale_panca": "nessuno",
+  "bordo_panca": "smussato_dall_uso",
+  "sopra_panca": "niente",
+  "posto_panca": "sagrato",
+  "vicino_panca": "albero_che_fa_ombra",
+  "legno_panca": "quercia",
+  "pietra_panca": "calcare",
+  "stato_panca": "sbrecciata_e_rincalzata"
+ }
+]

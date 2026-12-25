@@ -1,0 +1,292 @@
+{
+ "formato": "regole-pezzo/1",
+ "pezzo": "panca_pubblica",
+ "nodo": "E2232 · arredo di piazza: sedute di uso comune",
+ "nota": "Struttura minima della panca pubblica: un piano per sedersi e ciò che lo regge. Tipo, schienale, bordo, cose posate sopra, posto, vicino, legno, pietra e stato dalla scheda delle variabili (ricerca-reale/schede-variabili/panca_pubblica.json). Casi reali in riferimenti-reali/panca_pubblica/ (asse su ceppi, lastra su pietre, sedile di pietra, mezzo tronco: scansioni CC BY).",
+ "misure": {
+  "altezza_seduta": {
+   "campo": [
+    0.36,
+    0.48
+   ],
+   "moda": 0.43,
+   "unita": "m",
+   "fonte": "scheda delle variabili (misurato)"
+  },
+  "profondita_seduta": {
+   "campo": [
+    0.24,
+    0.45
+   ],
+   "moda": 0.32,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "lunghezza_panca": {
+   "campo": [
+    1.2,
+    3.4
+   ],
+   "moda": 2.0,
+   "unita": "m",
+   "fonte": "scheda delle variabili (stima)"
+  },
+  "spessore_asse": {
+   "campo": [
+    0.05,
+    0.1
+   ],
+   "moda": 0.065,
+   "unita": "m",
+   "fonte": "scheda delle variabili (misurato)"
+  },
+  "spessore_lastra": {
+   "campo": [
+    0.1,
+    0.2
+   ],
+   "moda": 0.14,
+   "unita": "m",
+   "fonte": "scheda delle variabili (misurato)"
+  }
+ },
+ "struttura": {
+  "pietre": {
+   "valori": {
+    "arenaria": "pietra-arenaria-bruna",
+    "calcare": "pietra-calcare-chiaro",
+    "granito": "pietra-granito"
+   },
+   "grana_a_cristalli": [
+    "granito"
+   ],
+   "fonte": "materiali di pietra della libreria"
+  },
+  "alberi_di_piazza": {
+   "opzioni": [
+    [
+     "tiglio",
+     "adulto"
+    ],
+    [
+     "olmo",
+     "adulto"
+    ],
+    [
+     "castagno",
+     "adulto"
+    ],
+    [
+     "tiglio",
+     "vecchio"
+    ],
+    [
+     "olmo",
+     "giovane"
+    ]
+   ],
+   "fonte": "tiglio e olmo del paese (Dorflinde, olmo della piazza: canonico)"
+  },
+  "legni_coi_lembi_di_corteccia": {
+   "valori": [
+    "castagno"
+   ],
+   "probabilita_altri": 0.3,
+   "fonte": "il castagno tiene la corteccia a lembi sui ceppi (canonico)"
+  },
+  "alberi_vicini": {
+   "opzioni": [
+    [
+     "tiglio",
+     "giovane"
+    ],
+    [
+     "olmo",
+     "giovane"
+    ],
+    [
+     "castagno",
+     "giovane"
+    ],
+    [
+     "tiglio",
+     "adulto"
+    ]
+   ],
+   "fonte": "alberelli piantati davanti alle case e nelle piazzette (canonico)"
+  }
+ },
+ "segni": {
+  "spacchi_legno": {
+   "cursore": "eta",
+   "probabilita": 0.85,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "il legno all'aperto si ingrigisce e si spacca lungo la vena; i ceppi e i tronchi si aprono a raggiera sulle teste (scansioni dell'asse su ceppi e del mezzo tronco)"
+  },
+  "seduta_lucidata": {
+   "cursore": "usura",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "dove ci si siede il piano si liscia e si scurisce (legno) o si lucida (pietra), anche la costa davanti; i capi restano grezzi (scansione dell'asse su ceppi)"
+  },
+  "licheni_e_muschio": {
+   "cursore": "eta",
+   "probabilita": 0.75,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "licheni a rosette sul piano dove non ci si siede, muschio a cuscinetti sulle facce verticali in basso (scansione del sedile di pietra)"
+  },
+  "ferri_arrugginiti": {
+   "cursore": "eta",
+   "probabilita": 0.9,
+   "intensita": [
+    0.4,
+    1.0
+   ],
+   "motivo": "graffe e chiodi arrugginiscono"
+  },
+  "pietra_sbrecciata": {
+   "cursore": "eta",
+   "probabilita": 0.7,
+   "intensita": [
+    0.3,
+    1.0
+   ],
+   "motivo": "le coste della lastra si sbrecciano a scaglie e gli angoli si rompono, con la frattura fresca più chiara (scansione della lastra su pietre)"
+  }
+ },
+ "schede": {
+  "ordine": [
+   "stato",
+   "materiale",
+   "panca_pubblica",
+   "schienale_panca",
+   "bordo_panca",
+   "sopra_panca",
+   "posto_panca",
+   "vicino_panca",
+   "legno_panca",
+   "pietra_panca",
+   "stato_panca"
+  ],
+  "materiale": "legno",
+  "nota_pronti": "tutti i valori della scheda delle variabili sono costruiti dalla forma",
+  "pronti": {
+   "panca_pubblica": [
+    "panca_pubblica.asse_su_ceppi",
+    "panca_pubblica.panca_a_quattro_gambe",
+    "panca_pubblica.lastra_su_pietre",
+    "panca_pubblica.panca_di_pietra_murata",
+    "panca_pubblica.panca_attorno_all_albero",
+    "panca_pubblica.mezzo_tronco"
+   ],
+   "schienale_panca": [
+    "schienale_panca.nessuno",
+    "schienale_panca.il_muro_dietro",
+    "schienale_panca.spalliera_di_assi"
+   ],
+   "bordo_panca": [
+    "bordo_panca.spigolo_vivo",
+    "bordo_panca.smussato_dall_uso",
+    "bordo_panca.sagomato_a_toro"
+   ],
+   "sopra_panca": [
+    "sopra_panca.niente",
+    "sopra_panca.cesta_posata",
+    "sopra_panca.sacco_posato",
+    "sopra_panca.brocca_e_boccali"
+   ],
+   "posto_panca": [
+    "posto_panca.piazza",
+    "posto_panca.contro_la_facciata",
+    "posto_panca.sagrato"
+   ],
+   "vicino_panca": [
+    "vicino_panca.niente",
+    "vicino_panca.albero_che_fa_ombra",
+    "vicino_panca.paracarro_di_pietra"
+   ],
+   "legno_panca": [
+    "legno_panca.quercia",
+    "legno_panca.castagno",
+    "legno_panca.olmo"
+   ],
+   "pietra_panca": [
+    "pietra_panca.arenaria",
+    "pietra_panca.calcare",
+    "pietra_panca.granito"
+   ],
+   "stato_panca": [
+    "stato_panca.nuova",
+    "stato_panca.consumata_dall_uso",
+    "stato_panca.sbrecciata_e_rincalzata"
+   ]
+  }
+ },
+ "parti": [],
+ "variabili": {
+  "file": "schede-variabili/panca_pubblica.json",
+  "scheda": "panca_pubblica",
+  "gruppi": {
+   "panca_pubblica": "forma_base.tipo",
+   "schienale_panca": "struttura.schienale",
+   "bordo_panca": "struttura.bordo",
+   "sopra_panca": "sopra_addosso.sopra",
+   "posto_panca": "attorno.posto",
+   "vicino_panca": "attorno.vicino",
+   "legno_panca": "materiali_finitura_decoro.legno",
+   "pietra_panca": "materiali_finitura_decoro.pietra",
+   "stato_panca": "materiali_finitura_decoro.stato"
+  },
+  "tutte": true,
+  "salta": [],
+  "etichetta": [
+   [
+    "panca_pubblica",
+    "schienale_panca",
+    "bordo_panca"
+   ],
+   [
+    "legno_panca",
+    "pietra_panca",
+    "stato_panca"
+   ],
+   [
+    "sopra_panca",
+    "posto_panca",
+    "vicino_panca"
+   ]
+  ],
+  "esclude_con": {
+   "schienale_panca.spalliera_di_assi": [
+    "panca_pubblica=lastra_su_pietre",
+    "panca_pubblica=mezzo_tronco",
+    "panca_pubblica=panca_attorno_all_albero",
+    "panca_pubblica=panca_di_pietra_murata"
+   ],
+   "schienale_panca.il_muro_dietro": [
+    "panca_pubblica=panca_attorno_all_albero"
+   ],
+   "bordo_panca.sagomato_a_toro": [
+    "panca_pubblica=mezzo_tronco"
+   ],
+   "vicino_panca.albero_che_fa_ombra": [
+    "panca_pubblica=panca_attorno_all_albero"
+   ],
+   "posto_panca.contro_la_facciata": [
+    "panca_pubblica=panca_attorno_all_albero"
+   ]
+  }
+ },
+ "set": {
+  "sfoltire": true
+ }
+}
