@@ -438,19 +438,58 @@ def cerniera_e_chiusura(pref, x_cern, x_chiu, zc, h, yf, sotto, sopra, ruota=Non
         ferro(f"{pref}_bocchetta", piazza(boc)); unisci(f"{pref}_bocchetta", sopra)
 
 def tettuccio(nome, xc, yc, ztop, W, D, sotto):
-    """Tettuccio a capanna: due tavole a spiovente su un colmo, con le teste dei chiodi."""
-    sp = math.radians(float(RR.uniform(28, 38))); L = D / 2 / math.cos(sp)
+    """Tettuccio a capanna come quelli delle gogne e dei crocifissi di campagna: per falda 4-6 assicelle spesse 2,2 cm, larghe
+    diverse e con le fughe, inchiodate su due puntoni che scendono dal colmo; in cima due assi di colmo a sella che coprono la
+    giunta; le teste delle assi sporgono in gronda e si vedono, una o due un po' storte o più corte (rifatte)."""
+    rg = np.random.default_rng(SEME_P + 301)
+    sp = math.radians(float(rg.uniform(28, 38))); L = D / 2 / math.cos(sp) + 0.04
     zr = ztop + 0.16                                   # colmo sorretto da un monaco piantato nel cappello
-    bms = []
-    for s in (-1, 1):
-        a = np.array([xc, yc, zr + 0.035 + 0.012])
-        bm = scatola(-W / 2, W / 2, 0, L, -0.012, 0.012)
-        bms.append(muovi(bm, rot_x(s * (-sp)) @ np.diag([1, s, 1]), a))
-    legno_(nome, fondi(bms), 0, vox=0.004, extra=legno_colore(301), locale=spacchi(301, 0, 0.5))
+    T = 0.022; HP = 0.05                               # spessore delle assi, altezza dei puntoni
     legno_(nome + "_monaco", asta([(xc, yc, ztop - 0.04), (xc, yc, zr)], 0.06, 0.06), 2, vox=0.004, extra=legno_colore(303))
-    legno_(nome + "_colmo", asta([(xc - W / 2, yc, zr), (xc + W / 2, yc, zr)], 0.07, 0.07), 0, vox=0.004, extra=legno_colore(302))
-    unisci(nome + "_monaco", *sotto); unisci(nome + "_colmo", nome + "_monaco"); unisci(nome, nome + "_colmo")
-    difetto("tettuccio", "due tavole a spiovente in cima, per la pioggia", "tettuccio della scheda delle variabili")
+    legno_(nome + "_colmo", asta([(xc - W / 2 + 0.04, yc, zr), (xc + W / 2 - 0.04, yc, zr)], 0.07, 0.07), 0, vox=0.004, extra=legno_colore(302))
+    unisci(nome + "_monaco", *sotto); unisci(nome + "_colmo", nome + "_monaco")
+    a0 = np.array([xc, yc, zr + 0.035])                # spigolo alto della falda, sopra il colmo
+    for s in (-1, 1):
+        M = rot_x(s * (-sp)) @ np.diag([1, s, 1])      # locale: x lungo il colmo, y giù per la falda, z fuori dalla falda
+        for j, xp in enumerate((-W / 2 + 0.07, W / 2 - 0.07)):     # puntoni sotto le assi
+            nm = legno_(f"{nome}_puntone_{'ab'[s > 0]}_{j + 1}", muovi(scatola(xp - 0.025, xp + 0.025, -0.02, L - 0.06, -HP, 0.002), M, a0 - M @ np.array([0, 0, 0.035])), 1, vox=0.0035, extra=legno_colore(310 + j + 2 * (s > 0), macchie=False))
+            unisci(nm, nome + "_colmo")
+        YC = (L * 0.45, L - 0.09)                      # due correnti lungo il colmo, chiodati sopra i puntoni: reggono le assi
+        for j, yy in enumerate(YC):
+            nm = legno_(f"{nome}_corrente_{'ab'[s > 0]}_{j + 1}", muovi(scatola(-W / 2 + 0.03, W / 2 - 0.03, yy - 0.022, yy + 0.022, 0.0005, 0.035), M, a0 - M @ np.array([0, 0, 0.035])), 0, vox=0.003, extra=legno_colore(315 + j + 2 * (s > 0), macchie=False))
+            unisci(nm, f"{nome}_puntone_{'ab'[s > 0]}_*")
+        # assicelle: larghezze diverse, fughe di 3-7 mm, lunghezze e teste un po' diverse
+        larg = []; tot = 0.0
+        while tot < W - 0.05:
+            w_ = float(rg.uniform(0.11, 0.19)); larg.append(w_); tot += w_ + float(rg.uniform(0.003, 0.007))
+        k_ = W / tot; x = -W / 2
+        rifatta = int(rg.integers(0, len(larg))) if COND != "nuova_di_carpentiere" and rg.random() < 0.6 else -1
+        for k, w_ in enumerate(larg):
+            w_ *= k_; fug = float(rg.uniform(0.003, 0.007)) * k_
+            l_ = L + float(rg.uniform(-0.03, 0.03)) - (0.05 if k == rifatta else 0)
+            bm = scatola(x, x + w_ - fug, 0.0, l_, 0.0, T)
+            tw = float(rg.normal(0, 0.012 if k != rifatta else 0.03))            # una storta: chiodata male o rifatta
+            Rz = np.array([[math.cos(tw), -math.sin(tw), 0], [math.sin(tw), math.cos(tw), 0], [0, 0, 1]])
+            for v in bm.verts:                         # imbarcata: i bordi lunghi si alzano un poco (il legno ritira)
+                u = (v.co.x - x) / max(1e-3, w_ - fug) * 2 - 1; v.co.z += 0.003 * u * u * min(1.0, KC)
+            muovi(bm, Rz, (x + w_ / 2 - (x + w_ / 2) * math.cos(tw), -(x + w_ / 2) * math.sin(tw), 0))
+            nm = legno_(f"{nome}_asse_{'ab'[s > 0]}_{k + 1}", muovi(bm, M, a0), 1, vox=0.003, smusso=0.002,
+                        extra=legno_colore(320 + k + 11 * (s > 0), macchie=False) if k != rifatta else (lambda P, N, c: mescola(c, np.ones(len(P)), TIN["legno_argentato"], 0.35)),
+                        locale=spacchi(320 + k, 1, 0.2) if k % 3 == 1 else None)
+            unisci(nm, f"{nome}_corrente_{'ab'[s > 0]}_*")
+            for j, yy in enumerate(YC):                # un chiodo a testa larga per asse su ogni corrente
+                p = M @ np.array([x + (w_ - fug) / 2 + float(rg.uniform(-0.015, 0.015)), yy, T + 0.001]) + a0
+                ferro(f"{nm}_chiodo_{j + 1}", sfera(tuple(p), 0.0075, (1, 1, 1), 1), vox=0.0012)
+                unisci(f"{nm}_chiodo_{j + 1}", nm); RUGGINI.append((float(p[0]), float(p[1]), float(p[2]), 0.012))
+            x += w_
+        if rifatta >= 0: difetto("tettuccio", "un'assicella rifatta, più chiara, più corta e un po' storta", "riparazioni dei tettucci di campagna (canonico)")
+    # colmo a sella: due assi strette lungo il colmo che coprono la giunta delle falde
+    for s in (-1, 1):
+        M = rot_x(s * (-sp)) @ np.diag([1, s, 1])
+        bm = scatola(-W / 2 - 0.015, W / 2 + 0.015, -0.035, 0.075, T - 0.002, T + 0.018)
+        nm = legno_(f"{nome}_sella_{'ab'[s > 0]}", muovi(bm, M, a0), 0, vox=0.003, smusso=0.002, extra=legno_colore(340 + (s > 0), macchie=False))
+        unisci(nm, f"{nome}_asse_{'ab'[s > 0]}_*")
+    difetto("tettuccio", "tettuccio a capanna di assicelle con le fughe su due puntoni, colmo a sella, teste in vista in gronda", "tettucci dei crocifissi e delle gogne di campagna (canonico)")
 
 def berlina(xc, giro=False):
     """Berlina a palo: un palo (o due per più posti) con la tavola a due metà davanti, all'altezza del collo."""
