@@ -245,6 +245,7 @@ class Cortile:
             # spessore: pieno in mezzo, arrotondato verso gronda e timpani (orli tondi della paglia)
             fs = smooth(0.0, 0.25, S) * 0.15 + 0.85; fu = 0.55 + 0.45 * smooth(0.0, 0.2, np.minimum(U - X0, X1 - U))
             if manto == "zolle": fs = fs * 0 + 1; fu = fu * 0 + 1
+            orlo = 1 + (orlo - 1) * smooth(0.45, 0.0, S)                            # sfrangiato solo verso la gronda
             T_ = th * fs * fu * orlo + 0.01 * mac + sac
             P = base(U, S) + nrm * T_[..., None]
             G.foglio(L, nome, nu, nv, P, np.stack([U, S], -1))
@@ -326,6 +327,39 @@ class Cortile:
                 u += w; k += 1
             if lato > 0 or forma == "una_falda":
                 self._colmo_assi(base, nrm, X0, X1, Ls, forma)
+        elif manto == "lastre_di_pietra":
+            # lastre di pietra a corsi decrescenti dalla gronda al colmo (come le «piagne» e le «ciappe» dei tetti di montagna e i
+            # tetti di lastre del Cotswold): lastre spesse 2,5-4 cm, larghe 0,2-0,5 m, file sfalsate, posate su listelli
+            nomiL = ["lastra", "lastra_b", "lastra_c"]
+            for k, f in enumerate((1.0, 0.78, 1.1)):
+                if nomiL[k] not in L.mat:
+                    t = G.t_pietra(self.n(), {**self.PI, "tinte": [list(np.clip(np.array(c_) * f, 0, 1)) for c_ in self.PI["tinte"]]})
+                    t = G.sporca(t, self.n(), [0.3, 0.3, 0.27], 0.35 + 0.15 * st, macchia=18)          # lastre vecchie: scurite e macchiate
+                    if muschio: t = G.sporca(G.sporca(t, self.n(), [0.26, 0.32, 0.14], 0.45, macchia=14), self.n(), [0.55, 0.56, 0.42], 0.3, macchia=6)
+                    L.materiale(nomiL[k], t)
+            for s0 in np.arange(0.05, Ls, 0.3):
+                a = base(np.array([X0]), np.array([s0]))[0] + nrm * 0.015; b = base(np.array([X1]), np.array([s0]))[0] + nrm * 0.015
+                G.asse(L, "asse2", a, b, 0.06, 0.03, nrm, self.n())
+            s = -0.04; riga = 0
+            while s < Ls - 0.05:
+                esp = 0.24 - 0.12 * min(1.0, s / max(Ls, 0.5)) + rr.uniform(-0.015, 0.015); lun = esp * 2.3
+                u = X0 - rr.uniform(0, 0.12) - (0.12 if riga % 2 else 0)
+                while u < X1:
+                    w = min(rr.uniform(0.2, 0.48) * (1.25 - 0.5 * s / Ls), X1 + 0.06 - u)
+                    if w > 0.06:
+                        sp = rr.uniform(0.025, 0.04); s_top = min(s + lun, Ls + 0.03)
+                        lift = 0.03 + sp * (1.0 if riga else 0.4)
+                        a = base(np.array([u + w / 2]), np.array([s]))[0] + nrm * lift; b = base(np.array([u + w / 2]), np.array([s_top]))[0] + nrm * 0.035
+                        rot = rr.normal(0, 0.05); ex = np.array([1.0, 0, 0]); su_ = nrm + ex * rot
+                        G.asse(L, nomiL[int(rr.integers(3))], a, b, w - rr.uniform(0.005, 0.03), sp, su_ / np.linalg.norm(su_), self.n(), smusso=0.014, storta=0.006)
+                    u += w
+                s += esp; riga += 1
+            if lato > 0 or forma == "una_falda":                                  # colmo: lastre a cavallo, rincalzate di malta di terra
+                top = base(np.linspace(X0 + 0.05, X1 - 0.05, 2), np.array([Ls, Ls]))
+                x = X0 + 0.03
+                while x < X1 - 0.05:
+                    w = rr.uniform(0.25, 0.4); c = base(np.array([min(x + w / 2, X1 - 0.1)]), np.array([Ls]))[0] + nrm * 0.07
+                    G.sasso(L, "pietra", c + [0, 0, 0.03], [w, 0.3, 0.12], self.n(), piatto=1, sud=2); x += w * 0.9
         if zavorra and manto in ("scandole", "assi", "zolle"):
             for s0 in (Ls * 0.3, Ls * 0.75):
                 a = base(np.array([X0 - 0.05]), np.array([s0]))[0] + nrm * 0.08; b = base(np.array([X1 + 0.05]), np.array([s0]))[0] + nrm * 0.08
@@ -401,6 +435,205 @@ class Cortile:
         return Zz
 
 
+    # ---------------------------------------------------------------- tratto del muro della casa dietro un annesso addossato
+    def muro_casa(self, xa, xb, y, Hw, Sw=0.5):
+        """Muro di pietra non a corsi (regole E2231-R02/R03) da xa a xb sul piano y (faccia verso y<0), spesso Sw, alto Hw."""
+        import muro as MU
+        L, rr = self.L, self.rr; Lw = xb - xa
+        PM = {"concio_h": rr.uniform(0.18, 0.28), "concio_w_su_h": rr.uniform(1.3, 2.1), "giunto_su_h": 0.113, "rilievo_su_h": 0.056, "pietra": self.PI}
+        U, V, dep, col = MU.faccia(Lw, Hw, self.n(), PM, du=0.008, umido=0.3)
+        L.materiale("muro_casa", dict(col=col, alt=dep, tile=(Lw, Hw), ruvido=0.9, forza=1.0))
+        from scipy.ndimage import gaussian_filter as _gf
+        dg = _gf(dep, 1.5)[::3, ::3]; U3, V3 = U[::3, ::3], V[::3, ::3]               # maglia a 2,4 cm, trama a 8 mm (rilievo fine nelle normali)
+        Pm = np.stack([U3 + xa, np.full(U3.shape, y + 0.01) - dg, V3], -1)
+        G.foglio(L, "muro_casa", U3.shape[0], U3.shape[1], Pm, np.stack([U3, V3], -1))
+        for xs in (xa, xb):
+            Q = np.array([[[xs, y, 0], [xs, y, Hw]], [[xs, y + Sw, 0], [xs, y + Sw, Hw]]])
+            G.foglio(L, "muro_casa", 2, 2, Q if xs == xa else Q[::-1], np.array([[[0, 0], [0, Hw]], [[Sw, 0], [Sw, Hw]]]))
+        Q = np.array([[[xa, y, Hw], [xa, y + Sw, Hw]], [[xb, y, Hw], [xb, y + Sw, Hw]]])
+        G.foglio(L, "muro_casa", 2, 2, Q, np.array([[[0, 0], [0, Sw]], [[Lw, 0], [Lw, Sw]]]))
+
+    # ---------------------------------------------------------------- asse col bordo rosicchiato (porci che mordono il legno)
+    def asse_rosicchiata(self, o, ex, ez, en, larga, alta, spessa, morsi=True, mat="asse"):
+        """Asse ritta: o = spigolo in basso a sinistra sulla faccia davanti, ex lungo la larghezza, ez in alto, en verso fuori.
+        Con morsi il bordo basso ha tacche tonde come quelle lasciate dai denti dei maiali (2-6 cm, a grappolo verso un lato,
+        legno fresco chiaro nel morso: caso reale dei recinti e delle porte dei porcili)."""
+        L, rr = self.L, self.rr; o, ex, ez, en = (np.asarray(v, float) for v in (o, ex, ez, en))
+        if "morso" not in L.mat: L.materiale("morso", G.t_legno(self.n(), self.LG, 0.05, tile=(0.15, 0.15), nu=128, nv=128))
+        xs = np.linspace(0, larga, 28); yb = np.zeros_like(xs)
+        if morsi:
+            c0 = rr.uniform(0.2, 0.8) * larga
+            for _ in range(rr.integers(3, 7)):
+                xc = np.clip(c0 + rr.normal(0, larga * 0.22), 0, larga); r_ = rr.uniform(0.02, 0.035); dd = rr.uniform(0.02, 0.06)
+                yb = np.maximum(yb, dd * np.sqrt(np.clip(1 - ((xs - xc) / r_) ** 2, 0, 1)))
+            yb += 0.002 * np.sin(xs * 260) * (yb > 0)
+        def P(x, y, n): return o + ex * x[:, None] + ez * y[:, None] + en * n
+        fr_b, fr_t = P(xs, yb, 0.0), P(xs, np.full_like(xs, alta), 0.0)
+        bk_b, bk_t = P(xs, yb, -spessa), P(xs, np.full_like(xs, alta), -spessa)
+        uv = lambda y: np.c_[xs, y]
+        G.foglio(L, mat, len(xs), 2, np.stack([fr_b, fr_t], 1), np.stack([uv(yb), uv(np.full_like(xs, alta))], 1))
+        G.foglio(L, mat, len(xs), 2, np.stack([bk_t, bk_b], 1), np.stack([uv(np.full_like(xs, alta)), uv(yb)], 1))
+        G.foglio(L, "morso" if morsi else mat, len(xs), 2, np.stack([bk_b, fr_b], 1), np.stack([np.c_[xs, np.full_like(xs, -spessa)], np.c_[xs, np.zeros_like(xs)]], 1))
+        G.foglio(L, mat, len(xs), 2, np.stack([fr_t, bk_t], 1), np.stack([np.c_[xs, np.zeros_like(xs)], np.c_[xs, np.full_like(xs, spessa)]], 1))
+        for i, sg in ((0, -1), (-1, 1)):
+            Q = np.array([[fr_b[i], fr_t[i]], [bk_b[i], bk_t[i]]]); Q = Q if sg > 0 else Q[::-1]
+            G.foglio(L, mat, 2, 2, Q, np.array([[[0, yb[i]], [0, alta]], [[spessa, yb[i]], [spessa, alta]]]))
+
+    # ---------------------------------------------------------------- palo dove i maiali si strofinano
+    def palo_sfregato(self, base, alto, r):
+        """Palo infisso con la fascia dove i maiali si strofinano dopo il bagno di fango (caso reale: alberi e pali «da grattatoio»
+        dei suini, fascia da ~0,2 a ~0,75 m): lì la corteccia è consumata, il legno è liscio, scuro di fango seccato e lucido."""
+        L, rr = self.L, self.rr; base = np.asarray(base, float)
+        if "palo_fango" not in L.mat:
+            t = G.sporca(G.t_legno(self.n(), self.LG, 1.4, tile=(0.3, 0.6), nu=128, nv=256), self.n(), [0.24, 0.19, 0.13], 0.75, macchia=10)
+            t["ruvido"] = 0.4; L.materiale("palo_fango", t)
+        z0, z1 = rr.uniform(0.15, 0.25), rr.uniform(0.65, 0.8); inc = np.array([rr.normal(0, 0.02), rr.normal(0, 0.02), 1.0])
+        P = lambda a, b, n: base + np.linspace(a, b, n)[:, None] * inc
+        G.verga(L, "palo_corteccia", P(-0.05, z0 + 0.02, 4), r, self.n(), rastrema=0.0, k=12)
+        G.verga(L, "palo_fango", P(z0 - 0.01, z1 + 0.01, 6), r * 0.9, self.n(), rastrema=0.0, k=12)
+        G.verga(L, "palo_corteccia", P(z1 - 0.02, alto, 6), r, self.n(), rastrema=0.12, k=12)
+        for zz in (z0, z1):                                                      # orlo della corteccia rotta a sfrangiature
+            for _ in range(5):
+                a = rr.uniform(0, 2 * math.pi); c = base + inc * zz + np.array([math.cos(a), math.sin(a), 0]) * r * 0.97
+                G.asse(L, "palo_corteccia", c, c + inc * rr.uniform(0.02, 0.05) * (1 if zz == z1 else -1) * -1, rr.uniform(0.02, 0.05), 0.006, np.array([math.cos(a), math.sin(a), 0]), self.n())
+        return base + inc * alto
+
+    # ---------------------------------------------------------------- pietra a secco, tronchi, trogoli, fango, secchio
+    def pietre(self, nome="pietra"):
+        """Tre varianti di tinta della stessa pietra (le pietre di un muro non sono tutte uguali)."""
+        L = self.L; nomi = [nome, nome + "_b", nome + "_c"]
+        for k, f in ((1, 0.82), (2, 1.12)):
+            if nomi[k] not in L.mat:
+                L.materiale(nomi[k], G.t_pietra(self.n(), {**self.PI, "tinte": [list(np.clip(np.array(t) * f * np.array([1.0, 0.98 + 0.03 * k, 0.95 + 0.04 * k]), 0, 1)) for t in self.PI["tinte"]]}))
+        return nomi
+
+    def pietra_posata(self, nome, c, dim, rot, inclina=0.0):
+        """Pietra spaccata posata a letto: cubo arrotondato e irregolare, girato di rot attorno a z (lato lungo lungo il muro)."""
+        L = self.L; G.sasso(L, nome, [0, 0, 0], dim, self.n(), sud=2, squadra=self.rr.uniform(0.6, 0.9))
+        Vv, F, UV = L.dati[nome][-1]
+        if inclina: ct, st_ = math.cos(inclina), math.sin(inclina); Vv = Vv @ np.array([[1, 0, 0], [0, ct, -st_], [0, st_, ct]]).T
+        ca, sa = math.cos(rot), math.sin(rot); Vv = Vv @ np.array([[ca, sa, 0], [-sa, ca, 0], [0, 0, 1]]) + np.asarray(c)
+        L.dati[nome][-1] = (Vv, F, UV + self.rr.uniform(0, 3, 2))
+
+    def muretto(self, A, B, h, sp, z0=0.0, alto_fn=None, buchi=(), nome="pietra"):
+        """Muretto a secco fra A e B: corsi di pietre spaccate posate a letto sulle due facce (faccia a piombo con poca scarpa),
+        pietre passanti ogni tanto, giunti stretti; i corsi bassi hanno pietre più grandi. alto_fn(s) per i timpani; buchi (s0,s1,z0,z1)."""
+        L, rr = self.L, self.rr; A = np.asarray(A, float); B = np.asarray(B, float); nomi = self.pietre(nome)
+        d = B - A; Lp = float(np.linalg.norm(d)); d = d / Lp; nn = np.array([-d[1], d[0]]); rot = math.atan2(d[1], d[0])
+        alto = alto_fn or (lambda s: h)
+        z = z0; riga = 0; hmax = max(alto(0.0), alto(Lp / 2), alto(Lp))
+        while z < hmax - 0.03:
+            g_ = 1.0 - 0.35 * (z - z0) / max(hmax, 0.5)                              # pietre più grandi in basso
+            hc = rr.uniform(0.07, 0.14) * (0.8 + 0.5 * g_)
+            for lato in (-1, 1):
+                s = -rr.uniform(0, 0.15)
+                while s < Lp:
+                    w = rr.uniform(0.18, 0.4) * (0.7 + 0.5 * g_)
+                    if s < 0: w = w + s; s = 0.0                                          # testate: la pietra finisce a filo del muro
+                    if Lp - (s + w) < 0.14: w = Lp - s
+                    if w < 0.06: s += max(w, 0.06); continue
+                    sc = s + w / 2
+                    if z + hc * 0.5 > alto(np.clip(sc, 0, Lp)) + 0.02 or any(b[0] < sc < b[1] and b[2] < z + hc / 2 < b[3] for b in buchi): s += w; continue
+                    scarpa = (z - z0) / max(h, 0.3) * sp * 0.12
+                    passante = rr.random() < 0.08 and lato == 1
+                    dep = (sp - 2 * scarpa) if passante else rr.uniform(0.5, 0.62) * (sp - 2 * scarpa)
+                    off = lato * (sp / 2 - scarpa - dep / 2 - rr.uniform(0.0, 0.012))
+                    c = np.array([A[0] + d[0] * sc + nn[0] * off, A[1] + d[1] * sc + nn[1] * off, z + hc * 0.5])
+                    self.pietra_posata(nomi[int(rr.integers(3))], c, [w * 0.98, dep, hc * 1.06], rot + rr.normal(0, 0.03), inclina=rr.normal(0, 0.03))
+                    s += w
+            z += hc * rr.uniform(0.97, 1.0); riga += 1
+        # zeppe: scaglie piccole nei giunti delle facce
+        for _ in range(int(Lp * h * 6)):
+            sc = rr.uniform(0.05, Lp - 0.05); zz = rr.uniform(z0 + 0.05, max(z0 + 0.06, min(alto(sc), h) - 0.05)); lato = rr.choice([-1, 1])
+            if any(b[0] < sc < b[1] and b[2] < zz < b[3] for b in buchi): continue
+            c = np.array([A[0] + d[0] * sc + nn[0] * lato * (sp / 2 - 0.03), A[1] + d[1] * sc + nn[1] * lato * (sp / 2 - 0.03), zz])
+            self.pietra_posata(nomi[int(rr.integers(3))], c, [rr.uniform(0.05, 0.1), 0.06, rr.uniform(0.025, 0.04)], rot + rr.normal(0, 0.3))
+
+    def testa(self, c, asse, r):
+        """Testa tagliata di un tronco: disco con anelli e spacchi (UV 0-1 sul disco)."""
+        L = self.L
+        if "testa_tronco" not in L.mat: L.materiale("testa_tronco", G.t_testa(self.n(), self.LG, self.st))
+        asse = np.asarray(asse, float); asse = asse / np.linalg.norm(asse); e1 = np.cross(asse, [0, 0, 1.0])
+        if np.linalg.norm(e1) < 1e-3: e1 = np.array([1.0, 0, 0])
+        e1 /= np.linalg.norm(e1); e2 = np.cross(asse, e1); aa = np.linspace(0, 2 * math.pi, 17)[:-1]
+        ring = np.asarray(c) + r * (np.cos(aa)[:, None] * e1 + np.sin(aa)[:, None] * e2)
+        V = np.vstack([ring, c]); UV = np.vstack([np.c_[0.5 + 0.48 * np.cos(aa), 0.5 + 0.48 * np.sin(aa)], [0.5, 0.5]])
+        L.aggiungi("testa_tronco", V, [[i, (i + 1) % 16, 16] for i in range(16)], UV)
+
+    def tronchi(self, A, B, z0, z1, nrm, r, fase=0.0, sporgi=0.18, buchi=()):
+        """Parete di tronchi sovrapposti (a incastro agli angoli: le teste sporgono); fase = mezzo tronco per le pareti di fianco."""
+        L, rr = self.L, self.rr; A = np.asarray(A, float); B = np.asarray(B, float)
+        d = B - A; Lp = float(np.linalg.norm(d)); d = d / Lp
+        z = z0 + r * (0.85 + fase)
+        while z < z1 - r * 0.4:
+            rr_ = r * rr.uniform(0.85, 1.12); segs = [(-sporgi, Lp + sporgi)]
+            for (s0, s1, za, zb) in buchi:
+                if za < z < zb: segs = [(-sporgi, s0), (s1, Lp + sporgi)]
+            for a_, b_ in segs:
+                if b_ - a_ < 0.15: continue
+                P = np.array([np.r_[A + d * t, z + 0.01 * math.sin(t * 2.1 + z * 7)] for t in np.linspace(a_, b_, 8)])
+                G.verga(L, "palo_corteccia", P, rr_, self.n(), rastrema=0.15, k=10)
+                for t_, sgn in ((a_, -1), (b_, 1)):                                          # testa tagliata: anelli e spacchi
+                    self.testa(np.r_[A + d * (t_ + sgn * 0.002), z], np.r_[d, 0] * sgn, rr_ * (1 - 0.15 * (sgn > 0)) * 0.97)
+            z += 2 * r * 0.88
+
+    def trogolo(self, kind, c, Lt, ang=0.0):
+        L, rr = self.L, self.rr; c = np.asarray(c, float); ca, sa = math.cos(ang), math.sin(ang)
+        ex = np.array([ca, sa, 0.0]); ey = np.array([-sa, ca, 0.0])
+        if "acqua" not in L.mat: L.materiale("acqua", dict(col=lin(np.array([0.16, 0.17, 0.13]))[None, None, :] * np.ones((8, 8, 3)), alt=np.zeros((8, 8)), tile=(1, 1), ruvido=0.06, forza=0.1))
+        if kind in ("tronco_scavato", "mezzo_tronco_scavato"):
+            rt = rr.uniform(0.13, 0.19) if kind == "tronco_scavato" else rr.uniform(0.11, 0.16)
+            aa = np.linspace(math.pi, 2 * math.pi, 14); prof_o = np.c_[np.cos(aa) * rt, np.sin(aa) * rt]
+            prof = np.vstack([prof_o, np.c_[np.cos(aa[::-1]) * rt * 0.75, np.sin(aa[::-1]) * rt * 0.72]])
+            G.estrudi(L, "palo_corteccia", np.linspace(c - ex * Lt / 2 + [0, 0, rt], c + ex * Lt / 2 + [0, 0, rt], 6), prof, su=[0, 0, 1], tappi=False)
+            if "testa_tronco" not in L.mat: L.materiale("testa_tronco", G.t_testa(self.n(), self.LG, self.st))
+            for sx in (-1, 1):
+                ring = np.array([c + ex * sx * Lt / 2 + ey * p[0] + [0, 0, rt + p[1]] for p in prof_o]); cen = c + ex * sx * Lt / 2 + [0, 0, rt * 0.4]
+                uv = np.array([[0.5 + 0.48 * p[0] / rt, 0.5 + 0.48 * p[1] / rt] for p in prof_o])
+                L.aggiungi("testa_tronco", np.vstack([ring, cen]), [[i, i + 1, 14] if sx > 0 else [i + 1, i, 14] for i in range(13)], np.vstack([uv, [[0.5, 0.5 - 0.48 * 0.6]]]))
+            hw = rt * 0.62; zw = rt * 0.55
+            G.foglio(L, "acqua", 2, 2, np.array([[c - ex * (Lt / 2 - 0.03) - ey * hw + [0, 0, zw], c - ex * (Lt / 2 - 0.03) + ey * hw + [0, 0, zw]], [c + ex * (Lt / 2 - 0.03) - ey * hw + [0, 0, zw], c + ex * (Lt / 2 - 0.03) + ey * hw + [0, 0, zw]]]), np.zeros((2, 2, 2)))
+        elif kind == "pietra_scavata":
+            wt, ht, sp = rr.uniform(0.35, 0.5), rr.uniform(0.22, 0.32), 0.07
+            G.asse(L, "pietra", c - ex * Lt / 2 + [0, 0, sp / 2], c + ex * Lt / 2 + [0, 0, sp / 2], wt, sp, [0, 0, 1], self.n(), smusso=0.02)
+            for s_ in (-1, 1):
+                G.asse(L, "pietra", c - ex * Lt / 2 + ey * s_ * (wt / 2 - sp / 2) + [0, 0, ht / 2], c + ex * Lt / 2 + ey * s_ * (wt / 2 - sp / 2) + [0, 0, ht / 2], ht, sp, ey * s_, self.n(), smusso=0.02, storta=0.004)
+                G.asse(L, "pietra", c + ex * s_ * (Lt / 2 - sp / 2) - ey * (wt / 2 - sp) + [0, 0, ht / 2], c + ex * s_ * (Lt / 2 - sp / 2) + ey * (wt / 2 - sp) + [0, 0, ht / 2], ht, sp, ex * s_, self.n(), smusso=0.02)
+            G.foglio(L, "acqua", 2, 2, np.array([[c - ex * (Lt / 2 - sp) - ey * (wt / 2 - sp) + [0, 0, ht * 0.6], c - ex * (Lt / 2 - sp) + ey * (wt / 2 - sp) + [0, 0, ht * 0.6]], [c + ex * (Lt / 2 - sp) - ey * (wt / 2 - sp) + [0, 0, ht * 0.6], c + ex * (Lt / 2 - sp) + ey * (wt / 2 - sp) + [0, 0, ht * 0.6]]]), np.zeros((2, 2, 2)))
+        else:                                                                         # due assi a V con le testate
+            h = rr.uniform(0.18, 0.25)
+            for s_ in (-1, 1):
+                nn = ey * s_ * 0.7 + np.array([0, 0, 0.7]); nn = nn / np.linalg.norm(nn) * np.array([1, 1, 1])
+                G.asse(L, "asse", c - ex * Lt / 2 + ey * s_ * h * 0.5 + [0, 0, h * 0.55], c + ex * Lt / 2 + ey * s_ * h * 0.5 + [0, 0, h * 0.55], h * 1.4, 0.03, -ey * s_ * 0.7 + np.array([0, 0, 0.7]), self.n())
+            for s_ in (-1, 1):
+                G.asse(L, "asse2", c + ex * s_ * (Lt / 2 + 0.015) + [0, 0, h * 0.5], c + ex * s_ * (Lt / 2 + 0.015) + [0, 0, h * 0.5] + ey * 0.001, h * 1.1, 0.03, ex * s_, self.n())
+                G.asse(L, "asse2", c + ex * s_ * (Lt / 2 + 0.015) - ey * h * 1.0 + [0, 0, h * 0.55], c + ex * s_ * (Lt / 2 + 0.015) + ey * h * 1.0 + [0, 0, h * 0.55], h * 1.1, 0.03, ex * s_, self.n())
+
+    def secchio(self, c):
+        L, rr = self.L, self.rr; c = np.asarray(c, float); h = rr.uniform(0.26, 0.34); r0 = rr.uniform(0.13, 0.16)
+        G.tornio(L, "asse", [(0.0, 0.01), (r0 * 0.88, 0.01), (r0 * 0.9, 0.0), (r0, h), (r0 * 0.93, h), (r0 * 0.83, 0.03), (0.0, 0.03)], c, k=24)
+        if "ferro" not in L.mat: L.materiale("ferro", G.t_tinta([0.18, 0.16, 0.15], 0.55))
+        for zz in (0.05, h - 0.05):
+            rz = r0 * 0.9 + (r0 - r0 * 0.9) * zz / h + 0.004; aa = np.linspace(0, 2 * math.pi, 33)
+            G.estrudi(L, "ferro", np.c_[c[0] + rz * np.cos(aa), c[1] + rz * np.sin(aa), np.full(33, c[2] + zz)], G.rettangolo(0.006, 0.03, 0.001), su=[0, 0, 1], tappi=False)
+        G.estrudi(L, "corda", np.array([[c[0] + r0 * math.cos(t), c[1], c[2] + h + 0.12 * math.sin(t)] for t in np.linspace(0, math.pi, 9)]), G.tondo(0.006, 5), tappi=False)
+        if "pastone" not in L.mat: L.materiale("pastone", G.t_tinta([0.42, 0.36, 0.24], 0.4))
+        G.tornio(L, "pastone", [(0.0, h * 0.75), (r0 * 0.95, h * 0.75)], c, k=20)
+
+    def schizzi(self, A, B, nrm, alto=0.45, z0=0.0, nome="fango_schizzi"):
+        """Fango schizzato sul piede di una parete piana: foglio sottile a chiazze irregolari, più fitto in basso."""
+        L, rr = self.L, self.rr
+        if nome not in L.mat: L.materiale(nome, G.t_terra(self.n(), razzolata=False, fango=0.9))
+        A = np.asarray(A, float); B = np.asarray(B, float); d = B - A; Lp = float(np.linalg.norm(d)); d = d / Lp; nrm = np.asarray(nrm, float)
+        du = 0.015; S, Z = np.meshgrid(np.arange(0, Lp, du), np.arange(z0, z0 + alto, du), indexing="ij")
+        q = G.rumore(*S.shape, 3, 3, self.n()) * 0.6 + G.rumore(*S.shape, 10, 5, self.n()) * 0.6
+        m = q > -0.4 + 2.6 * ((Z - z0) / alto) ** 0.8
+        P = np.stack([A[0] + d[0] * S + nrm[0] * 0.004, A[1] + d[1] * S + nrm[1] * 0.004, Z], -1)
+        idx = np.arange(S.size).reshape(S.shape); F = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1)
+        mc = m[:-1, :-1] & m[1:, :-1] & m[1:, 1:] & m[:-1, 1:]
+        if mc.any(): L.aggiungi(nome, P.reshape(-1, 3), F[mc].reshape(-1, 4)[:, ::-1] if np.cross(np.r_[d[:2], 0], [0, 0, 1]) @ nrm > 0 else F[mc].reshape(-1, 4), np.stack([S, Z], -1).reshape(-1, 2))
+
+
 # ============================================================================ pollaio
 def pollaio(C, R, SC, estrai, estrai_molti, misura, avvisi):
     """Pollaio: casotto a terra, su pali, di assi, addossato al muro, o stia di vimini; con scaletta, botola, nidi, posatoi."""
@@ -451,6 +684,7 @@ def pollaio(C, R, SC, estrai, estrai_molti, misura, avvisi):
 
     # ---- suolo e recinto (attorno)
     GX0, GX1 = x0 - 1.4, x1 + 1.4; GY0, GY1 = y0 - (2.4 if recinto != "nessuno" else 1.4), y1 + 1.0
+    if tipo == "stia_di_vimini": GX0, GX1, GY0, GY1 = x0 - 0.7, x1 + 0.9, y0 - 0.9, y1 + 0.5
     if tipo == "addossato_al_muro": GY1 = y1 + 0.75
     C.suolo(GX0, GX1, GY0, GY1, suolo, sterco=0.8 if "colature_di_sterco" in segni else 0.3)
     if suolo == "paglia_sparsa": C.fili_paglia([0, y0 - 0.6], 1.2, 220)
@@ -460,22 +694,7 @@ def pollaio(C, R, SC, estrai, estrai_molti, misura, avvisi):
 
     # ---- addossato: tratto di muro della casa dietro (pietra non a corsi, regole E2231-R02/R03)
     if tipo == "addossato_al_muro":
-        import muro as MU
-        Lw = W + 2.2; Hw = max(2.4, Hg + 1.4); Sw = 0.5
-        PM = {"concio_h": rr.uniform(0.18, 0.28), "concio_w_su_h": rr.uniform(1.3, 2.1), "giunto_su_h": 0.113, "rilievo_su_h": 0.056, "pietra": C.PI}
-        U, V, dep, col = MU.faccia(Lw, Hw, C.n(), PM, du=0.008, umido=0.3)
-        L.materiale("muro_casa", dict(col=col[::-1, ::-1] * 0 + col, alt=dep, tile=(Lw, Hw), ruvido=0.9, forza=1.0))
-        nu_, nv_ = U.shape
-        from scipy.ndimage import gaussian_filter as _gf
-        dg = _gf(dep, 1.5)[::3, ::3]; U3, V3 = U[::3, ::3], V[::3, ::3]               # maglia a 2,4 cm, trama a 8 mm (rilievo fine nelle normali)
-        Pm = np.stack([U3 - Lw / 2, np.full(U3.shape, y1 + 0.01) - dg, V3], -1)
-        G.foglio(L, "muro_casa", U3.shape[0], U3.shape[1], Pm, np.stack([U3, V3], -1))
-        # testa e cima del muro (spessore)
-        for xs in (-Lw / 2, Lw / 2):
-            Q = np.array([[[xs, y1, 0], [xs, y1, Hw]], [[xs, y1 + Sw, 0], [xs, y1 + Sw, Hw]]])
-            G.foglio(L, "muro_casa", 2, 2, Q if xs < 0 else Q[::-1], np.array([[[0, 0], [0, Hw]], [[Sw, 0], [Sw, Hw]]]))
-        Q = np.array([[[-Lw / 2, y1, Hw], [-Lw / 2, y1 + Sw, Hw]], [[Lw / 2, y1, Hw], [Lw / 2, y1 + Sw, Hw]]])
-        G.foglio(L, "muro_casa", 2, 2, Q, np.array([[[0, 0], [0, Sw]], [[Lw, 0], [Lw, Sw]]]))
+        Hw = max(2.4, Hg + 1.4); C.muro_casa(-(W + 2.2) / 2, (W + 2.2) / 2, y1, Hw)
 
     # ---- stia di vimini (cesta a campana per la chioccia coi pulcini)
     if tipo == "stia_di_vimini":
@@ -676,7 +895,7 @@ def pollaio(C, R, SC, estrai, estrai_molti, misura, avvisi):
 
     # ---- acqua e cibo
     if acqua != "niente":
-        cw = np.array([rr.uniform(x0 + 0.1, x1 - 0.1) * 0.5 + 0.55, y0 - rr.uniform(0.5, 1.0), 0.0])
+        cw = np.array([rr.uniform(x0 + 0.1, x1 - 0.1) * 0.5 + 0.55, y0 - rr.uniform(0.5, 1.0), 0.0]) if tipo != "stia_di_vimini" else np.array([x1 + 0.45, y0 - 0.35, 0.0])
         if acqua == "mezzo_tronco_scavato":                                            # mezzo tronco col cavo
             Lt = rr.uniform(0.6, 1.0); rt = rr.uniform(0.11, 0.16)
             aa = np.linspace(math.pi, 2 * math.pi, 14); prof_o = np.c_[np.cos(aa) * rt, np.sin(aa) * rt]
@@ -705,6 +924,13 @@ def pollaio(C, R, SC, estrai, estrai_molti, misura, avvisi):
 
 
 COSTRUTTORI = {"pollaio": pollaio}
+def costruttore(pezzo):
+    """Il pollaio sta qui; ogni altro annesso nel suo modulo annesso_<pezzo>.py, caricato solo quando serve
+    (così un annesso in lavorazione non ferma gli altri)."""
+    if pezzo not in COSTRUTTORI:
+        import importlib
+        COSTRUTTORI[pezzo] = getattr(importlib.import_module("annesso_" + pezzo), pezzo)
+    return COSTRUTTORI[pezzo]
 
 
 # ============================================================================ main
@@ -759,14 +985,12 @@ if __name__ == "__main__":
     PI = mat_(["pietra-calcare-arenaria", "pietra-granito", "pietra-arenaria-bruna", "pietra-gneiss"][int(R.caso("pietra").integers(4))])
     L = G.Lavoro(SEME); rng = np.random.default_rng(SEME * 7 + 11)
     C = Cortile(L, SEME, stato, LG, PI, rng); C.legno_scelto = legno_s; C.finitura = finitura
-    if finitura == "imbiancato_a_calce":                                       # calce a pennellate sul legno: si stacca a chiazze, più sotto la gronda
-        for nm_ in ("asse", "asse2", "palo"):
-            t_ = L.mat[nm_]; nu_, nv_ = t_["col"].shape[:2]
-            cop = smooth(-1.2 - 0.4 * C.st, 0.2, G.rumore(nu_, nv_, 12, 50, SEME + len(nm_)) + 0.3 * G.rumore(nu_, nv_, 3, 3, SEME + 3))
-            L.mat[nm_] = dict(t_, col=t_["col"] * (1 - 0.88 * cop[..., None]) + lin([0.85, 0.84, 0.79]) * 0.88 * cop[..., None] * (1 + 0.04 * G.rumore(nu_, nv_, 2, 30, SEME))[..., None])
+    if finitura == "imbiancato_a_calce":                                       # scialbo di calce che si scrosta lungo la fibra (t_legno, calce=True)
+        L.mat["asse"] = G.t_legno(SEME + 6, LG, C.st, calce=True); L.mat["asse2"] = G.t_legno(SEME + 7, LG, C.st, calce=True)
+        L.mat["palo"] = G.t_legno(SEME + 5, LG, C.st * 1.2, tile=(0.3, 1.0), nu=192, nv=640, calce=True)
     if finitura == "con_corteccia": L.mat["palo"] = L.mat["palo_corteccia"]          # pali e correnti con la corteccia
     avvisi = []
-    scelte, misure, righe, ingombro = COSTRUTTORI[PEZZO](C, R, SC, estrai, estrai_molti, misura, avvisi)
+    scelte, misure, righe, ingombro = costruttore(PEZZO)(C, R, SC, estrai, estrai_molti, misura, avvisi)
     L.costruisci(PEZZO)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, PEZZO + ".blend"))
     R.registro["scelte"].update(scelte); R.registro["misure"].update(misure)

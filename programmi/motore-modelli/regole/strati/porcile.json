@@ -1,0 +1,175 @@
+[
+ {
+  "tipo": "capanno_con_corte",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio",
+  "tetto": "paglia",
+  "recinto": "graticcio_robusto",
+  "suolo": "fango_con_pozza",
+  "porta": "apertura_bassa",
+  "cancello": "graticcio_legato",
+  "segni": [
+   "fango_schizzato",
+   "rattoppo"
+  ],
+  "trogolo": "tronco_scavato",
+  "vicino": "letamaio",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "capanno_con_corte",
+  "forma_del_tetto": "una_falda",
+  "pareti": "tronchi_sovrapposti",
+  "tetto": "scandole",
+  "recinto": "pali_e_traverse",
+  "suolo": "terra_grufolata",
+  "porta": "tavola_scorrevole",
+  "cancello": "pali_infilati",
+  "segni": [
+   "palo_lucidato_dallo_sfregamento"
+  ],
+  "trogolo": "pietra_scavata",
+  "vicino": "niente",
+  "legno": "abete",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "capanno_con_corte",
+  "forma_del_tetto": "una_falda",
+  "pareti": "pietra_a_secco",
+  "tetto": "lastre_di_pietra",
+  "recinto": "muretto_a_secco",
+  "suolo": "paglia_sporca",
+  "porta": "porticina_su_cardini",
+  "cancello": "cancelletto_di_tavole",
+  "segni": [
+   "tavola_rosicchiata",
+   "muschio_sul_tetto"
+  ],
+  "trogolo": "assi_a_cassetta",
+  "vicino": "secchio_del_pastone",
+  "legno": "quercia",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "tettoia_aperta_con_recinto",
+  "pareti": "assi",
+  "tetto": "assi",
+  "recinto": "steccato_di_tavole",
+  "suolo": "fango_con_pozza",
+  "cancello": "cancelletto_di_tavole",
+  "segni": [
+   "tavola_rosicchiata",
+   "fango_schizzato"
+  ],
+  "trogolo": "tronco_scavato",
+  "vicino": "letamaio",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "tettoia_aperta_con_recinto",
+  "pareti": "graticcio",
+  "tetto": "zolle",
+  "recinto": "graticcio_robusto",
+  "suolo": "terra_grufolata",
+  "cancello": "graticcio_legato",
+  "segni": [
+   "palo_lucidato_dallo_sfregamento"
+  ],
+  "trogolo": "pietra_scavata",
+  "vicino": "niente",
+  "legno": "quercia",
+  "stato": "logoro",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "cella_di_pietra_a_volta",
+  "suolo": "fango_con_pozza",
+  "porta": "apertura_bassa",
+  "cancello": "pali_infilati",
+  "segni": [
+   "fango_schizzato"
+  ],
+  "trogolo": "pietra_scavata",
+  "vicino": "secchio_del_pastone",
+  "legno": "abete",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "addossato_al_muro",
+  "pareti": "assi",
+  "tetto": "paglia",
+  "recinto": "pali_e_traverse",
+  "suolo": "paglia_sporca",
+  "porta": "porticina_su_cardini",
+  "cancello": "pali_infilati",
+  "segni": [
+   "rattoppo"
+  ],
+  "trogolo": "tronco_scavato",
+  "vicino": "niente",
+  "legno": "abete",
+  "stato": "nuovo",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "addossato_al_muro",
+  "pareti": "tronchi_sovrapposti",
+  "tetto": "assi",
+  "recinto": "steccato_di_tavole",
+  "suolo": "fango_con_pozza",
+  "porta": "tavola_scorrevole",
+  "cancello": "cancelletto_di_tavole",
+  "segni": [
+   "tavola_rosicchiata"
+  ],
+  "trogolo": "assi_a_cassetta",
+  "vicino": "letamaio",
+  "legno": "quercia",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ },
+ {
+  "tipo": "capanno_con_corte",
+  "forma_del_tetto": "due_falde",
+  "pareti": "graticcio",
+  "tetto": "paglia",
+  "recinto": "pali_e_traverse",
+  "suolo": "terra_grufolata",
+  "porta": "apertura_bassa",
+  "cancello": "graticcio_legato",
+  "segni": [
+   "niente"
+  ],
+  "trogolo": "tronco_scavato",
+  "vicino": "secchio_del_pastone",
+  "legno": "castagno",
+  "stato": "logoro",
+  "finitura": "scortecciato"
+ },
+ {
+  "tipo": "addossato_al_muro",
+  "pareti": "pietra_a_secco",
+  "tetto": "lastre_di_pietra",
+  "recinto": "muretto_a_secco",
+  "suolo": "fango_con_pozza",
+  "porta": "tavola_scorrevole",
+  "cancello": "pali_infilati",
+  "segni": [
+   "fango_schizzato",
+   "muschio_sul_tetto"
+  ],
+  "trogolo": "pietra_scavata",
+  "vicino": "niente",
+  "legno": "castagno",
+  "stato": "stagionato",
+  "finitura": "con_corteccia"
+ }
+]
