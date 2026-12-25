@@ -15,7 +15,7 @@ MATERIALI = json.load(open(os.path.join(QUI, "..", "regole", "stoffa.json"), enc
 
 def arrays(bm):
     """Copia vertici e facce di un bmesh (prima di darlo a pezzo, che lo libera): serve come sostegno della caduta."""
-    bm.verts.ensure_lookup_table()
+    bm.verts.index_update(); bm.verts.ensure_lookup_table()   # su un bmesh appena creato gli indici valgono -1
     V = np.array([v.co[:] for v in bm.verts], float); F = [tuple(v.index for v in f.verts) for f in bm.faces]
     return V, F
 
