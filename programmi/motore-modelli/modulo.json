@@ -13,7 +13,8 @@
   "componenti": [
     { "nome": "Python", "versione": "3.13", "consegna": "scaricato", "fonte": "https://www.python.org", "licenza": "PSF" },
     { "nome": "bpy (Blender come modulo Python)", "versione": "5.3", "consegna": "scaricato", "fonte": "https://pypi.org/project/bpy/", "licenza": "GPL-3.0 (attrezzo, non ridistribuito)" },
-    { "nome": "numpy, scipy", "versione": "recenti", "consegna": "scaricato", "fonte": "https://pypi.org", "licenza": "BSD" }
+    { "nome": "numpy, scipy", "versione": "recenti", "consegna": "scaricato", "fonte": "https://pypi.org", "licenza": "BSD" },
+    { "nome": "trimesh, Pillow", "versione": "recenti", "consegna": "scaricato", "fonte": "https://pypi.org", "licenza": "MIT, HPND" }
   ],
   "installa": ["lo prepara il Banco della scena: programmi\\banco-scena\\strumenti\\prepara-motore.ps1 -Repo <cartella del repository>"],
   "configura": ["variabile RICERCA facoltativa: cartella degli studi sul reale; senza, usa dati-studi/ qui dentro"],
