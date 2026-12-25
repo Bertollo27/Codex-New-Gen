@@ -9,7 +9,7 @@
 #  - lungo i solchi i ciottoli affondano; fra le pietre cresce l'erba dove non si passa (ai bordi, non nelle carreggiate);
 #  - nel fango restano impronte di zoccoli (a ferro di cavallo, 12 cm) e di piedi, più fitte dove si passa.
 # La strada corre lungo x; y è il traverso. Si guarda da y<0.
-import math, os, sys, json
+import math, os, sys, json, subprocess
 import numpy as np
 from scipy.ndimage import gaussian_filter, zoom, label, binary_dilation, grey_dilation
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -655,6 +655,7 @@ if __name__ == "__main__":
         th = np.linspace(0, 2 * math.pi, 40); P = np.stack([x + 0.08 * np.cos(th), y + 0.08 * np.sin(th), np.full(40, float(zq(x, y)) + 0.015)], -1)
         V, F, U, info = FR.verga(P, 0.009, 0.009, SEME + 8401, lati=6); G("ferro").aggiungi(V, F, lin([0.18, 0.12, 0.08]) * np.ones((len(V), 3)))
 
+    CIPPI = []
     # ================================================================ bordi: muretto a secco, siepe, paracarri, pietra miliare o croce, case
     def muretto(t_lin, alto, seme0, sostegno=False):
         """Muretto a secco lungo la strada (t = traverso): filari di pietre irregolari, testa di pietre di coltello."""
@@ -721,7 +722,9 @@ if __name__ == "__main__":
                 sasso((x, y, z0 + 1.55), (0.5, 0.16, 0.14), SEME + 9302, 0.0, (0, 0), spigolo=0.3, fratture=1, piatto=1.0, nome="cordolo")
                 sasso((x, y, z0 + 1.62), (0.16, 0.15, 0.4), SEME + 9303, 0.0, (0, 0), spigolo=0.3, fratture=1, piatto=1.0, nome="cordolo")
                 R.registro["misure"]["bordo_" + str(k_)] = "croce di pietra"
-            else:                                                      # cippo: pietra fitta tonda in cima, con le tacche
+            elif REG["cippo"]["dal_generatore"]:                       # cippo vero dal suo generatore (catena, cippo_confine): faccia del segno verso la strada
+                CIPPI.append((x, y, z0, 0.0 if sgn > 0 else math.pi, k_))
+            else:                                                      # cippo semplice: pietra fitta tonda in cima
                 V, F, _ = FR.blocco((0.32, 0.22, 0.95), 6, SEME + 9310, spigolo=0.55, rumore=0.03, fratture=1, piatto=0.7)
                 V[:, 2] += 0.47; V = V + np.array([x, y, z0 - 0.15]); N = FR.normali_vertici(V, F)
                 G("cordolo").aggiungi(V, F, np.ones((len(V), 3)) * 0.9, FR.uv_box(V, N, 0.45)); R.registro["misure"]["bordo_" + str(k_)] = "cippo"
@@ -795,6 +798,23 @@ if __name__ == "__main__":
     msu.scrivi(mat_suolo())
     for nome, m in MG.items(): m.scrivi(M(nome if nome != "nucleo" else "nucleo"))
     ntri = sum(m.ntri for m in MG.values()) + msu.ntri
+    for x_c, y_c, z_c, a_c, k_c in CIPPI:                              # cippo dal suo generatore, importato al bordo della strada
+        tmp = os.path.join(OUT, f"_cippo{k_c}"); os.makedirs(tmp, exist_ok=True)
+        sc_c = {"luogo": "bordo_strada", "stato": "inclinato" if STATO in ("vecchio", "in_rovina") and R.caso("cippo_st").random() < 0.5 else "dritto"}
+        try:
+            subprocess.run([sys.executable, os.path.join(QUI, "cippo_confine.py"), str(SEME + 31 + k_c), tmp], env={**os.environ, "SCHEDE": json.dumps(sc_c)}, check=True, timeout=900, capture_output=True)
+            from mathutils import Matrix
+            bl = [f for f in os.listdir(tmp) if f.endswith(".blend")][0]
+            with bpy.data.libraries.load(os.path.join(tmp, bl)) as (src, dst):
+                dst.objects = [n for n in src.objects if not any(n.startswith(t) for t in REG["cippo"]["togli"])]
+            Mc = Matrix.Translation((x_c, y_c, z_c + REG["cippo"]["quota_m"])) @ Matrix.Rotation(a_c, 4, "Z")
+            for o in dst.objects:
+                if o is None: continue
+                bpy.context.scene.collection.objects.link(o); o.matrix_world = Mc @ o.matrix_basis; o.name = "cippo_" + o.name.replace(" ", "_")
+                if o.type == "MESH": ntri += len(o.data.polygons)
+            R.registro["misure"]["bordo_" + str(k_c)] = "cippo (dal generatore cippo_confine)"
+        except Exception as e:
+            R.registro["misure"]["bordo_" + str(k_c)] = f"cippo non costruito ({type(e).__name__})"; R.avvisi.append("cippo non costruito: " + type(e).__name__)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "suolo.blend"))
     G_ = REG["variabili"]["gruppi"]
     def voce(nome, valore, stato="costruito", nota=None):
